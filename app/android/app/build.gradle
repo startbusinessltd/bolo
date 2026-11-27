@@ -1,0 +1,90 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace = "ltd.bsoft.bolo"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "ltd.bsoft.bolo"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode 4
+        versionName "1.0.3"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    // Release key lives outside the code (D:/deploy/bolo/keystore.local.properties: storeFile, storePassword,
+    // keyAlias, keyPassword). Without that file the release build is left unsigned.
+    // -PboloSign=<path to a .properties> signs the normal ltd.bsoft.bolo build with that key instead.
+    def keyProps = new Properties()
+    def keyFile = file(project.hasProperty('boloSign') ? project.property('boloSign') : 'D:/deploy/bolo/keystore.local.properties')
+    if (keyFile.exists()) keyFile.withInputStream { keyProps.load(it) }
+    // Test build: gradlew assembleRelease -PboloTest=<path to a test keystore .properties>. Signed with that test key and
+    // installed as ltd.bsoft.bolo.test, so it sits next to the store app instead of replacing it.
+    def testProps = new Properties()
+    def useTest = project.hasProperty('boloTest') && file(project.property('boloTest')).exists()
+    def testFile = useTest ? file(project.property('boloTest')) : null
+    if (useTest) testFile.withInputStream { testProps.load(it) }
+    signingConfigs {
+        release {
+            if (keyFile.exists()) {
+                storeFile file(keyProps['storeFile'])
+                storePassword keyProps['storePassword']
+                keyAlias keyProps['keyAlias']
+                keyPassword keyProps['keyPassword']
+            }
+        }
+        test {
+            if (useTest) {
+                storeFile file(testProps['storeFile'])
+                storePassword testProps['storePassword']
+                keyAlias testProps['keyAlias']
+                keyPassword testProps['keyPassword']
+            }
+        }
+    }
+    buildTypes {
+        release {
+            if (useTest) {
+                signingConfig signingConfigs.test
+                applicationIdSuffix '.test'
+                versionNameSuffix '-test'
+            } else if (keyFile.exists()) signingConfig signingConfigs.release
+            debuggable false
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+repositories {
+    flatDir{
+        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+    implementation project(':capacitor-cordova-android-plugins')
+}
+
+apply from: 'capacitor.build.gradle'
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) {
+        apply plugin: 'com.google.gms.google-services'
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}

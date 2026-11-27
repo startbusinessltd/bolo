@@ -1,0 +1,173 @@
+// /games — the Games tab: level and streak, the daily challenge, every quiz, speaking challenge, voice game and duel.
+import { motion } from 'framer-motion';
+import { ArrowRight, Check, ChevronRight, Flame, Medal as MedalGlyph, Trophy } from 'lucide-react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Aurora, Bar, IconBadge, PhotoCard, Pill, Screen, Skeleton, Swoosh, Title, item, stagger } from '@/components/ui';
+import { GAMES, HERO, QUIZ_GAMES, type QuizGame } from '@/lib/data';
+import { api } from '@/lib/api';
+import { haptic, levelFromXp, useStore } from '@/lib/store';
+import { SectionTitle, iconFor } from './parts/ExploreParts';
+import { SKILL_LABEL, dailyDoneToday, quizIcon } from './parts/QuizKit';
+
+/** Where a game card leads, decided by its engine. */
+function routeFor(g: QuizGame): string {
+  switch (g.engine) {
+    case 'live': return '/live?mode=chat&topic=Conversation%20challenge';
+    case 'scenario': return `/scenario/${g.ref ?? 'cafe'}`;
+    case 'duel': return '/community?mode=challenge';
+    case 'arena': return `/game/${g.ref ?? 'wordchain'}`;
+    default: return `/quiz/${g.id}`;
+  }
+}
+const QUIZ_ENGINES = ['mcq', 'listen', 'order', 'spell'];
+const quizzes = QUIZ_GAMES.filter((g) => QUIZ_ENGINES.includes(g.engine));
+const speaking = QUIZ_GAMES.filter((g) => g.id !== 'daily' && !QUIZ_ENGINES.includes(g.engine) && g.engine !== 'duel' && g.engine !== 'arena');
+const multiplayer = QUIZ_GAMES.filter((g) => g.engine === 'duel');
+const daily = QUIZ_GAMES.find((g) => g.id === 'daily');
+
+function Tile({ icon, title, blurb, tag, onClick }: { icon: ReactNode; title: string; blurb: string; tag?: string; onClick: () => void }) {
+  return (
+    <motion.button variants={item} whileTap={{ scale: 0.97 }} onClick={() => { haptic(); onClick(); }} className="glass rounded-xl3 p-4 text-left flex flex-col items-start min-h-[168px]">
+      <IconBadge size={44}>{icon}</IconBadge>
+      <div className="font-display font-bold text-[15px] leading-tight mt-3">{title}</div>
+      <p className="text-[13px] text-muted leading-snug mt-1 line-clamp-2 flex-1">{blurb}</p>
+      {tag && <span className="mt-2.5 inline-flex items-center h-7 px-2.5 rounded-full text-[12px] font-semibold text-cyan border border-cyan/50">{tag}</span>}
+    </motion.button>
+  );
+}
+
+export default function Games() {
+  const navigate = useNavigate();
+  const progress = useStore((s) => s.progress);
+  const localXp = useStore((s) => s.xp);
+  const localStreak = useStore((s) => s.streak);
+  const [sync, setSync] = useState<'loading' | 'ok' | 'error'>('loading');
+  const [dailyDone] = useState(dailyDoneToday);
+
+  useEffect(() => {
+    let on = true;
+    api.progress().then(() => { if (on) setSync('ok'); }).catch(() => { if (on) setSync('error'); });
+    return () => { on = false; };
+  }, []);
+
+  // server progress when we have it; otherwise what this phone remembers (never a crash, never a made-up number)
+  const local = levelFromXp(localXp);
+  const lv = progress ? { level: progress.level, into: progress.into, need: progress.need, streak: progress.streak, xp: progress.xp } : { ...local, streak: localStreak, xp: localXp };
+  const medals = progress ? Object.values(progress.medals).reduce((a, b) => a + b, 0) : 0;
+  const waiting = sync === 'loading' && !progress;
+
+  return (
+    <Screen nav>
+      <Aurora />
+      <motion.div variants={stagger} initial="hidden" animate="show" className="space-y-3 pb-8">
+        <motion.div variants={item} className="pt-2 pb-1"><Title lead="Play a little, learn a lot">Your <em>games</em></Title></motion.div>
+
+        {/* level, XP and streak */}
+        <motion.div variants={item} className="relative overflow-hidden glass rounded-xl3 p-4" aria-busy={waiting}>
+          {waiting ? (
+            <div className="space-y-3"><Skeleton className="h-9 w-1/2" /><Skeleton className="h-2 w-full" /><Skeleton className="h-4 w-1/3" /></div>
+          ) : (
+            <>
+              <Swoosh className="opacity-40" />
+              <div className="relative flex items-start justify-between gap-3">
+                <div>
+                  <div className="text-[13px] text-muted">Level</div>
+                  <div className="font-display font-extrabold text-[44px] leading-none tabular-nums mt-1">{lv.level}</div>
+                </div>
+                <Pill tone={lv.streak > 0 ? 'amber' : 'neutral'} icon={<Flame size={14} />}>{lv.streak} day{lv.streak === 1 ? '' : 's'}</Pill>
+              </div>
+              <Bar value={lv.need ? (lv.into / lv.need) * 100 : 0} className="relative mt-4 !h-2.5" />
+              <div className="relative flex justify-between text-[13px] text-muted mt-2"><span className="tabular-nums">{lv.into} / {lv.need} XP</span><span className="tabular-nums">{lv.xp} XP in total</span></div>
+              {sync === 'error' && <p className="relative text-[13px] text-amber mt-2 leading-snug">Could not reach the server. Showing what is saved on this phone.</p>}
+            </>
+          )}
+        </motion.div>
+
+        {/* daily challenge */}
+        {daily && (
+          <motion.div variants={item}>
+            <PhotoCard image={HERO.mic} side="right" minH={164} onClick={() => navigate(routeFor(daily))} className={dailyDone ? '' : '!border-cyan/60'}>
+              <div className="max-w-[68%]">
+                {dailyDone ? <Pill tone="mint" icon={<Check size={14} />}>Done today</Pill> : <Pill tone="accent">Today</Pill>}
+                <div className="font-display font-extrabold text-[20px] leading-tight mt-2.5">{daily.title}</div>
+                <p className="text-[13px] text-muted leading-snug mt-1">{dailyDone ? 'Nicely done. Play again any time for practice.' : daily.blurb}</p>
+                <span className="mt-3 inline-flex items-center gap-1.5 h-9 px-4 rounded-full text-[13px] font-semibold text-cyan border border-cyan/60">{dailyDone ? 'Play again' : 'Start'}<ArrowRight size={14} /></span>
+              </div>
+            </PhotoCard>
+          </motion.div>
+        )}
+
+        {/* leaderboard + rewards */}
+        <motion.div variants={item} className="grid grid-cols-2 gap-3">
+          <button onClick={() => { haptic(); navigate('/leaderboard'); }} className="glass rounded-xl3 p-4 text-left min-h-[96px]">
+            <div className="flex items-center justify-between"><IconBadge tone="soft"><Trophy size={18} /></IconBadge><ChevronRight size={18} className="text-dim" /></div>
+            <div className="font-display font-bold text-[15px] mt-2.5">Leaderboard</div>
+            <div className="text-[13px] text-muted">See where you stand</div>
+          </button>
+          <button onClick={() => { haptic(); navigate('/rewards'); }} className="glass rounded-xl3 p-4 text-left min-h-[96px]">
+            <div className="flex items-center justify-between"><IconBadge tone="soft"><MedalGlyph size={18} /></IconBadge><ChevronRight size={18} className="text-dim" /></div>
+            <div className="font-display font-bold text-[15px] mt-2.5">Rewards</div>
+            <div className="text-[13px] text-muted tabular-nums">{progress ? `${medals} medal${medals === 1 ? '' : 's'} · ${progress.badges.length} badge${progress.badges.length === 1 ? '' : 's'}` : 'Medals and badges'}</div>
+          </button>
+        </motion.div>
+
+        {/* weekly challenges */}
+        {progress && progress.weekly.length > 0 && (
+          <motion.div variants={item} className="glass rounded-xl3 p-4">
+            <div className="font-display font-bold text-[16px]">This week</div>
+            <ul className="mt-3 space-y-3.5">
+              {progress.weekly.map((w) => {
+                const done = w.goal > 0 && w.done >= w.goal;
+                return (
+                  <li key={w.id}>
+                    <div className="flex items-center justify-between gap-3 text-[14px]">
+                      <span className="flex items-center gap-1.5 min-w-0">{done && <Check size={15} className="text-mint shrink-0" />}<span className="truncate">{w.title}</span></span>
+                      <span className="text-muted tabular-nums shrink-0">{Math.min(w.done, w.goal)} / {w.goal}</span>
+                    </div>
+                    <Bar value={w.goal > 0 ? (w.done / w.goal) * 100 : 0} className="mt-1.5 !h-1.5" />
+                  </li>
+                );
+              })}
+            </ul>
+          </motion.div>
+        )}
+
+        <Section title="Quizzes" aside={`${quizzes.length} games`}>
+          {quizzes.map((g) => { const I = quizIcon(g.icon); return <Tile key={g.id} icon={<I size={20} strokeWidth={2.2} />} title={g.title} blurb={g.blurb} tag={SKILL_LABEL[g.skill]} onClick={() => navigate(routeFor(g))} />; })}
+        </Section>
+        <Section title="Speaking challenges" aside="Use your voice">
+          {speaking.map((g) => { const I = quizIcon(g.icon); return <Tile key={g.id} icon={<I size={20} strokeWidth={2.2} />} title={g.title} blurb={g.blurb} tag={SKILL_LABEL[g.skill]} onClick={() => navigate(routeFor(g))} />; })}
+        </Section>
+        <Section title="Voice games" aside="Play with Bolo">
+          {GAMES.map((g) => { const I = iconFor(g.icon); return <Tile key={g.id} icon={<I size={20} strokeWidth={2.2} />} title={g.title} blurb={g.blurb} onClick={() => navigate(`/game/${g.id}`)} />; })}
+        </Section>
+
+        {multiplayer.length > 0 && (
+          <motion.div variants={item} className="pt-3">
+            <SectionTitle aside="Real people, live">Multiplayer</SectionTitle>
+            {multiplayer.map((g) => {
+              const I = quizIcon(g.icon);
+              return (
+                <button key={g.id} onClick={() => { haptic(); navigate(routeFor(g)); }} className="w-full glass rounded-xl3 p-4 text-left flex items-center gap-3 min-h-[76px]">
+                  <IconBadge size={44}><I size={20} strokeWidth={2.2} /></IconBadge>
+                  <div className="flex-1 min-w-0"><div className="font-display font-bold text-[15px]">{g.title}</div><div className="text-[13px] text-muted leading-snug">{g.blurb}</div></div>
+                  <ChevronRight size={18} className="text-dim shrink-0" />
+                </button>
+              );
+            })}
+          </motion.div>
+        )}
+      </motion.div>
+    </Screen>
+  );
+}
+
+function Section({ title, aside, children }: { title: string; aside?: string; children: ReactNode }) {
+  return (
+    <motion.section variants={item} className="pt-3">
+      <SectionTitle aside={aside}>{title}</SectionTitle>
+      <motion.div variants={stagger} initial="hidden" animate="show" className="grid grid-cols-2 gap-3">{children}</motion.div>
+    </motion.section>
+  );
+}

@@ -1,0 +1,325 @@
+// Progress and rewards for Bolo: XP, streak, medals, badges, leaderboard, weekly challenges and the 7-day plan.
+// The server decides every number; the client only reports what happened (with an idempotency id).
+// Quiz and game results earn only with a server-issued ticket; call XP comes from the server's own call log.
+import crypto from 'node:crypto';
+import { limit, requireAuth } from './auth.js';
+import { callFor, jsonStore, peekProfile } from './community.js';
+
+const DAY = 86400000;
+const IST = 5.5 * 3600000;                                   // days are Indian calendar days (Asia/Kolkata, no DST)
+const DAILY_CAP = 600;
+const KINDS = ['session', 'quiz', 'game', 'call', 'vocab'];
+const SKILLS = ['vocabulary', 'grammar', 'pronunciation', 'listening', 'speaking', 'conversation'];
+const MULT = { easy: 4, medium: 6, hard: 9 };
+const MEDALS = ['bronze', 'silver', 'gold', 'platinum'];
+const PLAN_KINDS = ['talk', 'vocab', 'quiz', 'scenario', 'assessment'];
+const QUIZ_MAX = 30;                                         // questions one result may report
+const MEDALS_A_DAY = 12;
+const TICKETS_OPEN = 20;                                     // open game tickets per account; the oldest is dropped
+const TICKET_MAX_MS = 2 * 3600000;
+const TICKET_MIN_MS = (() => { const v = Number(process.env.QUIZ_MIN_MS_PER_Q || NaN); return Number.isFinite(v) && v >= 0 ? v : 2000; })();   // per question
+const EARNED_DAYS = 30;                                      // how long an id that earned something is remembered
+const EARNED_MAX = 5000;
+
+const db = jsonStore('progress.json', {});                   // mobile -> record
+
+export const dayOf = (t = Date.now()) => new Date(t + IST).toISOString().slice(0, 10);
+const dayAdd = (d, n) => new Date(Date.parse(`${d}T00:00:00Z`) + n * DAY).toISOString().slice(0, 10);
+const weekStart = (d) => dayAdd(d, -((new Date(`${d}T00:00:00Z`).getUTCDay() + 6) % 7));       // Monday
+const int = (v, lo, hi) => { const n = Math.floor(Number(v)); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : lo; };
+export const levelFromXp = (xp) => ({ level: Math.floor(xp / 500) + 1, into: xp % 500, need: 500 });
+
+function rec(mobile) {
+  const r = (db.data[mobile] ||= { xp: 0, streak: 0, lastDay: '', daily: {}, badges: [], medals: { bronze: 0, silver: 0, gold: 0, platinum: 0 },
+    stats: { speakSeconds: 0, sessions: 0, words: 0, quizzes: 0, quizCorrect: 0, quizTotal: 0, calls: 0, callSeconds: 0, bySkill: {} },
+    ids: [], imported: false, pron80: 0, gram80: 0, plan: null, plans: 0, createdAt: Date.now() });
+  r.earned ||= []; r.tickets ||= [];                         // records written before tickets existed
+  return r;
+}
+const dayRec = (r, d) => (r.daily[d] ||= { xp: 0, speak: 0, medals: 0, words: 0, calls: 0, vocab: 0 });
+
+export function medalFor(correct, total, difficulty) {
+  if (!(total >= 5)) return null;
+  const pct = correct / total;
+  if (pct >= 1 && difficulty === 'hard') return 'platinum';
+  return pct >= 0.9 ? 'gold' : pct >= 0.75 ? 'silver' : pct >= 0.6 ? 'bronze' : null;
+}
+
+/** A game starts: the ticket its result must carry to earn anything. */
+export function startGame(mobile, gameId, difficulty, now = Date.now()) {
+  const r = rec(mobile);
+  const id = crypto.randomBytes(12).toString('base64url');
+  r.tickets = [...r.tickets.filter((t) => now - t.at <= TICKET_MAX_MS).slice(-(TICKETS_OPEN - 1)), { id, gameId, difficulty, at: now }];
+  db.save();
+  return id;
+}
+/** The open ticket this result belongs to (removed: one result per ticket), or null when it earns nothing. */
+function takeTicket(r, ev, total, now) {
+  const i = typeof ev.ticket === 'string' ? r.tickets.findIndex((t) => t.id === ev.ticket) : -1;
+  const t = r.tickets[i];
+  if (!t || t.gameId !== ev.gameId || now - t.at < total * TICKET_MIN_MS || now - t.at > TICKET_MAX_MS) return null;
+  r.tickets.splice(i, 1);
+  return t;
+}
+
+/**
+ * XP an event is worth before the daily cap, plus the stat changes. Mutates the record; returns { raw, medal, reason }.
+ * `call` is the server's own log entry ({ seconds }) for a call event.
+ */
+function apply(r, ev, today, now, call) {
+  const d = dayRec(r, today);
+  const s = r.stats;
+  let raw = 0; let medal = null; let reason;
+  if (ev.kind === 'session') {
+    const sec = int(ev.seconds, 0, 1800);                                // at most 30 minutes count per event
+    raw = Math.floor(sec / 60 * 5) + 10;
+    s.sessions++; s.speakSeconds += sec; d.speak += sec;
+  } else if (ev.kind === 'quiz' || ev.kind === 'game') {
+    const total = int(ev.total, 0, QUIZ_MAX);
+    const correct = int(ev.correct, 0, total);
+    const ticket = takeTicket(r, ev, total, now);
+    s.quizzes++; s.quizCorrect += correct; s.quizTotal += total;                 // stats are kept either way
+    if (SKILLS.includes(ev.skill) && total > 0) {
+      const k = (s.bySkill[ev.skill] ||= { correct: 0, total: 0 });
+      k.correct += correct; k.total += total;
+    }
+    if (!ticket) reason = 'NO_TICKET';                                           // no XP, medal, badge or weekly credit
+    else {
+      raw = correct * MULT[ticket.difficulty];                                   // the difficulty the game was started with
+      if (total >= 5 && correct / total >= 0.8) { if (ev.skill === 'pronunciation') r.pron80++; if (ev.skill === 'grammar') r.gram80++; }
+      medal = d.medals < MEDALS_A_DAY ? medalFor(correct, total, ticket.difficulty) : null;
+      if (medal) { r.medals[medal]++; d.medals++; }
+    }
+  } else if (ev.kind === 'call') {
+    const sec = int(call.seconds, 0, 1800);                                      // measured by the signaling server
+    if (sec > 0) { s.calls++; s.callSeconds += sec; d.speak += sec; }
+    if (sec >= 60 && d.calls < 5) { d.calls++; raw = Math.floor(Math.min(sec, 1200) / 60 * 3); }       // 5 rewarded calls a day
+  } else if (ev.kind === 'vocab') {
+    const words = int(ev.words, 0, 50);
+    const paid = Math.min(words, 20 - d.vocab);                          // 20 rewarded words a day
+    d.vocab += paid; raw = paid * 2;
+    s.words += words; d.words += words;
+  }
+  return { raw, medal, reason };
+}
+
+function badgesFor(r) {
+  const s = r.stats;
+  const earned = {
+    vocabulary: s.words >= 50,
+    speaking: s.speakSeconds + s.callSeconds >= 3600,
+    confidence: r.streak >= 7 || s.calls >= 10,
+    pronunciation: r.pron80 >= 5,
+    grammar: r.gram80 >= 10,
+    conversation: s.sessions >= 20,
+  };
+  const fresh = Object.keys(earned).filter((id) => earned[id] && !r.badges.some((b) => b.id === id));
+  for (const id of fresh) r.badges.push({ id, at: Date.now() });
+  return fresh;
+}
+
+function weekly(r, today) {
+  const sum = { speak: 0, medals: 0, words: 0 };
+  for (let d = weekStart(today); d <= today; d = dayAdd(d, 1)) { const x = r.daily[d]; if (x) { sum.speak += x.speak || 0; sum.medals += x.medals || 0; sum.words += x.words || 0; } }
+  const row = (id, title, goal, done) => ({ id, title, goal, done: Math.min(goal, done) });
+  return [row('speak30', 'Speak 30 minutes', 30, Math.floor(sum.speak / 60)), row('medals3', 'Win 3 medals', 3, sum.medals), row('words20', 'Learn 20 words', 20, sum.words)];
+}
+
+const last7 = (r, today) => { let n = 0; for (let i = 0; i < 7; i++) n += r.daily[dayAdd(today, -i)]?.xp || 0; return n; };
+
+export function progressOf(mobile, now = Date.now()) {
+  const r = rec(mobile);
+  const today = dayOf(now);
+  const week = [];
+  for (let i = 6; i >= 0; i--) week.push(r.daily[dayAdd(today, -i)]?.xp || 0);
+  return { xp: r.xp, ...levelFromXp(r.xp), streak: r.lastDay === today || r.lastDay === dayAdd(today, -1) ? r.streak : 0, todayXp: r.daily[today]?.xp || 0,
+    badges: r.badges, medals: { ...r.medals }, stats: { ...r.stats, bySkill: { ...r.stats.bySkill } }, week, weekly: weekly(r, today) };
+}
+
+/** `lookup(callId, mobile)` answers { id, seconds } for a finished call the account took part in, else null. */
+export function recordEvent(mobile, ev, now = Date.now(), lookup = callFor) {
+  const r = rec(mobile);
+  const nothing = (reason) => ({ gained: 0, ...(reason ? { reason } : {}), progress: progressOf(mobile, now), newBadges: [], medal: null });
+  let call = null; let key = ev.id;
+  if (ev.kind === 'call') {
+    call = lookup(typeof ev.callId === 'string' ? ev.callId : ev.id.startsWith('c-') ? ev.id.slice(2) : '', mobile);
+    if (!call) return nothing('NO_CALL');
+    key = `c-${call.id}`;                                    // one credit per call, whatever id the client sends
+  }
+  const seen = (id) => r.ids.includes(id) || r.earned.some((e) => e[0] === id);
+  if (seen(key) || seen(ev.id)) return nothing();
+  const today = dayOf(now);
+  const { raw, medal, reason } = apply(r, ev, today, now, call);
+  if (raw > 0 || medal || call) {                            // an id that was credited is remembered for 30 days
+    const old = dayAdd(today, -EARNED_DAYS);
+    r.earned = [...r.earned.filter((e) => e[1] >= old), [key, today]].slice(-EARNED_MAX);
+  } else { r.ids.push(key); if (r.ids.length > 200) r.ids.splice(0, r.ids.length - 200); }
+  const d = dayRec(r, today);
+  const gained = Math.max(0, Math.min(raw, DAILY_CAP - d.xp));
+  d.xp += gained; r.xp += gained;
+  if (raw > 0 && r.lastDay !== today) { r.streak = r.lastDay === dayAdd(today, -1) ? r.streak + 1 : 1; r.lastDay = today; }
+  const cutoff = dayAdd(today, -20);
+  for (const k of Object.keys(r.daily)) if (k < cutoff) delete r.daily[k];
+  const newBadges = badgesFor(r);
+  db.save();
+  return { gained, ...(reason ? { reason } : {}), progress: progressOf(mobile, now), newBadges, medal };
+}
+
+// ---------------------------------------------------------------- 7-day plan
+const SCENARIO = { career: ['job-interview', 'Job interview practice'], travel: ['airport-check-in', 'At the airport'], exams: ['speaking-test', 'Speaking test warm-up'], relationships: ['meeting-new-people', 'Meeting new people'], culture: ['festival-chat', 'Talking about festivals'] };
+const FOCUS_WORDS = { vocabulary: 'vocabulary', grammar: 'grammar', pronunciation: 'pronunciation', listening: 'listening', speaking: 'speaking', conversation: 'conversation' };
+
+/** The skill with the lowest accuracy so far (needs at least 3 answers), or null. */
+export function weakestSkill(bySkill = {}) {
+  let worst = null;
+  for (const [k, v] of Object.entries(bySkill)) {
+    if (!SKILLS.includes(k) || !(v?.total >= 3)) continue;
+    const acc = v.correct / v.total;
+    if (!worst || acc < worst.acc) worst = { skill: k, acc };
+  }
+  return worst ? worst.skill : null;
+}
+
+const text = (v, n) => (typeof v === 'string' ? v.replace(/[<>{}\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, n) : '');
+function planInput(mobile, profile) {
+  const c = peekProfile(mobile);
+  const p = profile && typeof profile === 'object' ? profile : {};
+  const list = (v) => (Array.isArray(v) ? v.map((x) => text(x, 32)).filter(Boolean).slice(0, 8) : []);
+  const interests = list(p.interests); const goals = list(p.goals);
+  return { level: text(p.level, 4) || c?.level || 'B1', learnLang: text(p.learnLang, 3) || c?.learnLang || 'en', goals, interests: interests.length ? interests : (c?.interests || []).slice(0, 8) };
+}
+
+export function fallbackPlan(input, skill) {
+  const focus = skill ? FOCUS_WORDS[skill] : input.goals[0] ? `${input.goals[0]} speaking` : 'speaking confidence';
+  const quizSkill = skill || 'grammar';
+  const second = quizSkill === 'listening' ? 'vocabulary' : 'listening';
+  const interest = input.interests[0] || 'your day';
+  const [sref, stitle] = SCENARIO[input.goals.find((g) => SCENARIO[g])] || ['ordering-food', 'Ordering food'];
+  const day = (n, title, kind, ref, minutes) => ({ day: n, title, kind, ref, minutes, done: false });
+  return { focus, days: [
+    day(1, 'Introduce yourself', 'talk', 'introduce-yourself', 8),
+    day(2, `Words for ${interest}`, 'vocab', interest, 6),
+    day(3, `Quick ${quizSkill} quiz`, 'quiz', quizSkill, 6),
+    day(4, stitle, 'scenario', sref, 10),
+    day(5, `Talk about ${interest}`, 'talk', interest, 10),
+    day(6, `${second[0].toUpperCase()}${second.slice(1)} challenge`, 'quiz', second, 8),
+    day(7, 'Weekly speaking assessment', 'assessment', 'weekly', 10),
+  ] };
+}
+
+/** Accept an LLM plan only when it is complete and well-formed; otherwise null (the template is used). */
+export function cleanPlan(j) {
+  if (!j || typeof j !== 'object' || !Array.isArray(j.days) || j.days.length < 7) return null;
+  const days = [];
+  for (let i = 0; i < 7; i++) {
+    const x = j.days[i] || {};
+    const title = text(x.title, 60); const ref = text(x.ref, 60);
+    if (!title || !PLAN_KINDS.includes(x.kind)) return null;
+    days.push({ day: i + 1, title, kind: x.kind, ref: ref || title.toLowerCase(), minutes: int(x.minutes, 3, 30), done: false });
+  }
+  days[0] = { ...days[0], kind: 'talk' };
+  days[6] = { day: 7, title: 'Weekly speaking assessment', kind: 'assessment', ref: 'weekly', minutes: int(days[6].minutes, 5, 30), done: false };
+  for (const d of days) if (d.kind === 'quiz' && !SKILLS.includes(d.ref)) d.ref = 'grammar';
+  return { focus: text(j.focus, 60), days };
+}
+
+async function buildPlan(mobile, profile, { llm, parseJson } = {}) {
+  const r = rec(mobile);
+  const input = planInput(mobile, profile);
+  const skill = weakestSkill(r.stats.bySkill);
+  let made = null;
+  if (llm && parseJson) {
+    try {
+      const sys = `You plan one week of spoken-language practice for a learner in the voice app "Bolo". Level CEFR ${input.level}, learning language code "${input.learnLang}". Goals: ${input.goals.join(', ') || 'confidence'}. Interests: ${input.interests.join(', ') || 'everyday life'}. ${skill ? `Their weakest skill is ${skill}; make it the focus.` : ''}
+Day 1 is "Introduce yourself" (kind talk). Day 7 is "Weekly speaking assessment" (kind assessment). Days 2-6 mix kinds and use the learner's interests. Titles are at most 5 words, in English.
+kind is one of talk, vocab, quiz, scenario, assessment. ref: for talk and vocab the topic in a few words; for quiz one of ${SKILLS.join(', ')}; for scenario a short slug like job-interview; for assessment "weekly". minutes 5-15.
+Return ONLY JSON: {"focus": "max 4 words", "days": [7 of {"title": string, "kind": string, "ref": string, "minutes": number}]}`;
+      const out = await Promise.race([llm([{ role: 'system', content: sys }, { role: 'user', content: 'Make my plan for this week.' }], { temperature: 0.6, maxTokens: 700 }), new Promise((_, no) => setTimeout(() => no(new Error('plan timeout')), 15000).unref())]);
+      made = cleanPlan(parseJson(out));
+    } catch { /* no provider or a bad answer: the template below */ }
+  }
+  const base = fallbackPlan(input, skill);
+  r.plans = (r.plans || 0) + 1;
+  r.plan = { week: r.plans, createdAt: Date.now(), focus: (skill ? base.focus : made?.focus) || base.focus, days: (made || base).days };
+  db.save();
+  return r.plan;
+}
+
+// ---------------------------------------------------------------- routes
+export function mountProgress(app, deps = {}) {
+  const auth = requireAuth(true);
+  const bad = (res) => res.status(400).json({ error: 'BAD_REQUEST' });
+  const building = new Map();           // mobile -> Promise<Plan>, so two quick calls never make two plans
+  const plan = (mobile, profile) => {
+    if (!building.has(mobile)) building.set(mobile, buildPlan(mobile, profile, deps).finally(() => building.delete(mobile)));
+    return building.get(mobile);
+  };
+
+  // numbers must be real JSON numbers: no strings, arrays, null, NaN or negatives
+  const amount = (v) => v === undefined || (typeof v === 'number' && Number.isFinite(v) && v >= 0);
+  const count = (v, max) => Number.isInteger(v) && v >= 0 && v <= max;
+
+  app.get('/api/progress', auth, limit('pget', 120), (req, res) => res.json(progressOf(req.user.mobile)));
+
+  app.post('/api/progress/start', auth, limit('pstart', 30), (req, res) => {
+    const { gameId, difficulty } = req.body && typeof req.body === 'object' ? req.body : {};
+    if (typeof gameId !== 'string' || !/^[A-Za-z0-9_-]{1,40}$/.test(gameId) || typeof difficulty !== 'string' || !Object.hasOwn(MULT, difficulty)) return bad(res);
+    res.json({ ticket: startGame(req.user.mobile, gameId, difficulty) });
+  });
+
+  app.post('/api/progress/event', auth, limit('pevent', 120), (req, res) => {
+    const ev = req.body;
+    if (!ev || typeof ev !== 'object' || typeof ev.id !== 'string' || !ev.id || ev.id.length > 80 || !KINDS.includes(ev.kind)) return bad(res);
+    if (!amount(ev.seconds) || !amount(ev.words)) return bad(res);
+    if (ev.kind === 'quiz' || ev.kind === 'game') {
+      if (!count(ev.total, QUIZ_MAX) || !count(ev.correct, ev.total)) return bad(res);
+      if (ev.difficulty !== undefined && (typeof ev.difficulty !== 'string' || !Object.hasOwn(MULT, ev.difficulty))) return bad(res);
+    }
+    res.json(recordEvent(req.user.mobile, ev));
+  });
+
+  app.post('/api/progress/import', auth, limit('pimport', 10), (req, res) => {
+    if (!amount(req.body?.xp) || !amount(req.body?.streak)) return bad(res);
+    const r = rec(req.user.mobile);
+    if (!r.imported) {
+      const today = dayOf();
+      r.imported = true;
+      r.xp += int(req.body?.xp, 0, 5000);                                // old on-device XP: not today's XP, not on the weekly board
+      const streak = int(req.body?.streak, 0, 30);
+      if (streak > r.streak) { r.streak = streak; if (r.lastDay !== today) r.lastDay = dayAdd(today, -1); }     // lapses unless they practise today
+      badgesFor(r);
+      db.save();
+    }
+    res.json(progressOf(req.user.mobile));
+  });
+
+  app.get('/api/leaderboard', auth, limit('board', 60), (req, res) => {
+    const range = req.query.range === 'all' ? 'all' : 'week';
+    const today = dayOf();
+    const rows = [];
+    for (const [mobile, r] of Object.entries(db.data)) {
+      const p = peekProfile(mobile);
+      if (!p || !p.username || !p.privacy?.onLeaderboard) continue;
+      rows.push({ mobile, uid: p.uid, username: p.username, avatar: p.avatar, xp: range === 'all' ? r.xp : last7(r, today), level: levelFromXp(r.xp).level });
+    }
+    rows.sort((a, b) => b.xp - a.xp || (a.username < b.username ? -1 : 1));
+    let me = null;
+    const out = rows.map(({ mobile, ...row }, i) => { const ranked = { rank: i + 1, ...row }; if (mobile === req.user.mobile) me = ranked; return ranked; });   // the mobile is dropped here
+    res.json({ top: out.filter((x) => x.xp > 0).slice(0, 50), me });
+  });
+
+  app.get('/api/plan', auth, limit('plan', 30), async (req, res) => {
+    const r = rec(req.user.mobile);
+    res.json({ plan: r.plan || await plan(req.user.mobile, null) });
+  });
+  app.post('/api/plan/refresh', auth, limit('planmake', 6), async (req, res) => res.json({ plan: await plan(req.user.mobile, req.body?.profile) }));
+  app.post('/api/plan/done', auth, limit('plan', 30), async (req, res) => {
+    const day = req.body?.day;
+    if (!Number.isInteger(day) || day < 1 || day > 7) return bad(res);
+    const r = rec(req.user.mobile);
+    const p = r.plan || await plan(req.user.mobile, null);
+    p.days[day - 1].done = true;
+    db.save();
+    res.json({ plan: p });
+  });
+}

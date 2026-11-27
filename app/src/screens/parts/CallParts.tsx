@@ -1,0 +1,227 @@
+// Shared pieces of the community-call screens (CallLobby + CallRoom).
+// Only the public identity of the other person is ever rendered here: avatar, username, language, level.
+import { motion, useReducedMotion } from 'framer-motion';
+import { Ban, Check, Flag, Loader2, Search, TriangleAlert } from 'lucide-react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { Orb } from '@/components/Orb';
+import { Button, Sheet, spring } from '@/components/ui';
+import { ApiError, api, type ReportReason } from '@/lib/api';
+import { REPORT_REASONS, avatarById } from '@/lib/data';
+import type { CallError, MatchPref } from '@/lib/rtc';
+import { haptic } from '@/lib/store';
+
+export const mmss = (s: number) => `${String(Math.floor(Math.max(0, s) / 60)).padStart(2, '0')}:${String(Math.max(0, s) % 60).padStart(2, '0')}`;
+
+/** Initial on the avatar's own gradient (the two colours come from AVATARS in data.ts). Never a photo. */
+export function PeerAvatar({ avatar, username, size = 72 }: { avatar: string; username: string; size?: number }) {
+  const a = avatarById(avatar);
+  return (
+    <div aria-hidden className="rounded-full grid place-items-center shrink-0 font-display font-extrabold text-white" style={{ width: size, height: size, fontSize: size * 0.4, background: `linear-gradient(145deg, ${a.from}, ${a.to})` }}>
+      {(username[0] || '?').toUpperCase()}
+    </div>
+  );
+}
+
+/** Searching visual: the app orb with a spinning sweep and two calm pulses. */
+export function Radar() {
+  const reduce = useReducedMotion();
+  return (
+    <div className="relative grid place-items-center" aria-hidden>
+      {!reduce && [0, 1].map((i) => (
+        <motion.span key={i} className="absolute rounded-full border border-cyan/50" style={{ width: 120, height: 120 }}
+          animate={{ scale: [1, 2], opacity: [0.5, 0] }} transition={{ duration: 2.8, delay: i * 1.4, repeat: Infinity, ease: 'easeOut' }} />
+      ))}
+      <Orb size={120} state="thinking"><Search size={40} /></Orb>
+    </div>
+  );
+}
+
+/** Ring that empties as the time to answer runs out. */
+export function CountdownRing({ left, total, size = 132, children }: { left: number; total: number; size?: number; children: ReactNode }) {
+  const stroke = 6; const r = (size - stroke) / 2; const c = 2 * Math.PI * r;
+  const part = total > 0 ? Math.max(0, Math.min(1, left / total)) : 0;
+  return (
+    <div className="relative grid place-items-center" style={{ width: size, height: size }} role="timer" aria-label={`${left} seconds left to answer`}>
+      <svg width={size} height={size} className="absolute inset-0 -rotate-90" aria-hidden>
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgb(var(--line) / 0.1)" strokeWidth={stroke} />
+        <motion.circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={left <= 5 ? 'rgb(var(--amber))' : 'rgb(var(--cyan))'} strokeWidth={stroke} strokeLinecap="round" strokeDasharray={c}
+          initial={false} animate={{ strokeDashoffset: c * (1 - part) }} transition={{ duration: 1, ease: 'linear' }} />
+      </svg>
+      {children}
+    </div>
+  );
+}
+
+/** Round call control with a visible label. 56 px target. */
+export function ControlButton({ icon, label, onClick, tone = 'neutral', active = false, disabled = false, busy = false }: {
+  icon: ReactNode; label: string; onClick: () => void; tone?: 'neutral' | 'danger' | 'warn'; active?: boolean; disabled?: boolean; busy?: boolean;
+}) {
+  const look = tone === 'danger' ? 'bg-rose text-white' : tone === 'warn' ? 'border border-rose/40 bg-rose/10 text-rose' : active ? 'bg-cyan/20 text-cyan border border-cyan/50' : 'bg-ink/5 text-ink hairline';
+  return (
+    <div className="flex flex-col items-center gap-1.5 min-w-0">
+      <motion.button aria-label={label} aria-pressed={tone === 'neutral' ? active : undefined} disabled={disabled} whileTap={disabled ? undefined : { scale: 0.9 }} transition={spring}
+        onClick={() => { haptic(); onClick(); }} className={`w-14 h-14 rounded-full grid place-items-center ${look} ${disabled ? 'opacity-40' : ''}`}>
+        {busy ? <Loader2 size={22} className="animate-spin" aria-hidden /> : icon}
+      </motion.button>
+      <span className="text-[12px] text-muted text-center leading-tight">{label}</span>
+    </div>
+  );
+}
+
+/** Matching preference. "Opposite gender" is shown but cannot be picked unless the user's gender is male or female. */
+export function PrefPicker({ value, onChange, canOpposite }: { value: MatchPref; onChange: (v: MatchPref) => void; canOpposite: boolean }) {
+  const options: { value: MatchPref; label: string }[] = [{ value: 'any', label: 'Anyone' }, { value: 'opposite', label: 'Opposite gender' }, { value: 'same', label: 'Same gender' }];
+  return (
+    <div className="glass rounded-xl2 p-1 flex gap-1" role="radiogroup" aria-label="Who to match with">
+      {options.map((o) => {
+        const off = o.value === 'opposite' && !canOpposite; const on = o.value === value;
+        return (
+          <button key={o.value} role="radio" aria-checked={on} aria-disabled={off} disabled={off} onClick={() => { haptic(); onChange(o.value); }}
+            className={`relative flex-1 min-h-[48px] rounded-2xl px-2 py-1.5 text-center ${off ? 'opacity-40 cursor-not-allowed' : ''}`}>
+            {on && <motion.span initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={spring} className="absolute inset-0 rounded-2xl bg-cyan/15 border border-cyan/50" />}
+            <span className={`relative block text-[13px] font-medium leading-tight ${on ? 'text-cyan' : 'text-ink/80'}`}>{o.label}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+const RULES = [
+  'No harassment, insults or sexual talk.',
+  'Do not ask for or share personal details: real name, phone, address, social accounts, money.',
+  'Report and Block are one tap, during the call and right after it.',
+  'Repeated reports pause calling on an account.',
+];
+export function RulesSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
+  return (
+    <Sheet open={open} onClose={onClose} title="Community rules">
+      <ul className="space-y-3 mb-5">
+        {RULES.map((r) => (
+          <li key={r} className="flex gap-3 text-[14px] text-ink/90"><Check size={18} className="text-mint shrink-0 mt-0.5" aria-hidden /><span>{r}</span></li>
+        ))}
+      </ul>
+      <Button variant="ghost" onClick={onClose}>Got it</Button>
+    </Sheet>
+  );
+}
+
+function Failure({ children }: { children: ReactNode }) {
+  return <p role="alert" className="flex gap-2 text-[13px] text-rose mb-3"><TriangleAlert size={16} className="shrink-0 mt-0.5" aria-hidden /><span>{children}</span></p>;
+}
+
+/** Pick a reason, send the report (the server also blocks the person), then `onDone`. */
+export function ReportSheet({ open, onClose, uid, username, callId, onDone }: { open: boolean; onClose: () => void; uid: string; username: string; callId: string; onDone: () => void }) {
+  const [busy, setBusy] = useState<ReportReason | ''>('');
+  const [fail, setFail] = useState('');
+  useEffect(() => { if (open) { setFail(''); setBusy(''); } }, [open]);
+  const submit = async (reason: ReportReason) => {
+    if (busy) return;
+    setBusy(reason); setFail('');
+    try { await api.report(uid, callId, reason); setBusy(''); onDone(); }
+    catch (e) {
+      setBusy('');
+      setFail(e instanceof ApiError && e.code === 'NO_CALL' ? 'We could not link this report to your call. You can still block this person.' : 'The report was not sent. Check your connection and tap a reason again.');
+    }
+  };
+  return (
+    <Sheet open={open} onClose={() => { if (!busy) onClose(); }} title={`Report ${username}`}>
+      <p className="text-[14px] text-muted mb-3">What went wrong? This ends the call and blocks them for you.</p>
+      {fail && <Failure>{fail}</Failure>}
+      <div className="space-y-2 mb-4">
+        {REPORT_REASONS.map((r) => (
+          <button key={r.id} disabled={!!busy} onClick={() => { haptic(); void submit(r.id); }} className={`w-full min-h-[52px] rounded-2xl hairline bg-ink/5 px-4 flex items-center justify-between gap-3 text-left text-[15px] text-ink ${busy && busy !== r.id ? 'opacity-40' : ''}`}>
+            <span>{r.label}</span>
+            {busy === r.id ? <Loader2 size={18} className="animate-spin text-cyan shrink-0" aria-label="Sending" /> : <Flag size={16} className="text-dim shrink-0" aria-hidden />}
+          </button>
+        ))}
+      </div>
+      <Button variant="ghost" disabled={!!busy} onClick={onClose}>Cancel</Button>
+    </Sheet>
+  );
+}
+
+/** Confirm, block, then `onDone`. */
+export function BlockSheet({ open, onClose, uid, username, onDone }: { open: boolean; onClose: () => void; uid: string; username: string; onDone: () => void }) {
+  const [busy, setBusy] = useState(false);
+  const [fail, setFail] = useState(false);
+  useEffect(() => { if (open) { setFail(false); setBusy(false); } }, [open]);
+  const go = async () => {
+    if (busy) return;
+    setBusy(true); setFail(false);
+    try { await api.block(uid); setBusy(false); onDone(); } catch { setBusy(false); setFail(true); }
+  };
+  return (
+    <Sheet open={open} onClose={() => { if (!busy) onClose(); }} title={`Block ${username}?`}>
+      <p className="text-[14px] text-muted mb-4">You will not be matched with {username} again. This ends the call. You can unblock people in Privacy.</p>
+      {fail && <Failure>Could not block right now. Check your connection and try again.</Failure>}
+      <div className="flex gap-3">
+        <Button variant="ghost" disabled={busy} onClick={onClose}>Cancel</Button>
+        <Button variant="danger" disabled={busy} icon={busy ? <Loader2 size={18} className="animate-spin" aria-hidden /> : <Ban size={18} aria-hidden />} onClick={() => void go()}>{busy ? 'Blocking' : 'Block'}</Button>
+      </div>
+    </Sheet>
+  );
+}
+
+/** Plain-words copy for every way a search or call can fail. */
+export const ERROR_COPY: Record<Exclude<CallError, ''>, { title: string; body: string }> = {
+  MIC: { title: 'Microphone is blocked', body: 'Calls need your microphone. On the phone: Settings, Apps, Bolo, Permissions, then allow Microphone. In a browser: tap the lock icon next to the address and allow Microphone. Then try again.' },
+  OFFLINE: { title: 'No connection', body: 'We could not reach Bolo. Check your internet and try again.' },
+  PROFILE_INCOMPLETE: { title: 'Finish your call profile', body: 'Calls need a username, your gender and an 18+ confirmation.' },
+  SUSPENDED: { title: 'Calls are paused', body: 'Calling is paused for 24 hours after several reports about this account. You can keep practising with your tutor meanwhile.' },
+  RATE_LIMIT: { title: 'Too many searches', body: 'You have searched many times in a few minutes. Take a short break and try again.' },
+  BUSY: { title: 'Already in a call', body: 'This account is already searching or in a call on another device. End it there, then try again.' },
+  PREF_NEEDS_GENDER: { title: 'Opposite gender is not available', body: 'That preference needs Man or Woman set in your profile. You can search with Anyone instead.' },
+  CALLS_OFF: { title: 'Calls are switched off', body: 'You turned community calls off in Privacy. Switch them on to find a partner.' },
+  CONNECT_FAILED: { title: 'Could not connect audio', body: 'A partner was found, but the voice connection could not be set up on this network. Switch between Wi-Fi and mobile data and try again.' },
+  AUTH: { title: 'Please sign in again', body: 'Your session could not be confirmed. Try again, or sign out and back in from Profile.' },
+  BAD_STATE: { title: 'Something went wrong', body: 'The call service did not accept that step. Please try again.' },
+};
+
+/** Conversation starters. Static on purpose: no AI call during a private call. */
+export interface StarterTopic { id: string; label: string; lines: string[]; }
+const T = (id: string, label: string, lines: string[]): StarterTopic => ({ id, label, lines });
+const STARTERS: Record<string, StarterTopic[]> = {
+  en: [
+    T('hello', 'Say hello', ['Hi! How is your day going so far?', 'Nice to meet you. How long have you been learning English?']),
+    T('hobby', 'Hobbies', ['What do you like to do in your free time?', 'Is there a hobby you would love to try one day?']),
+    T('food', 'Food', ['What is your favourite dish, and who makes it best?', 'What did you eat today? Was it good?']),
+    T('travel', 'Travel', ['Which place would you love to visit, and why?', 'Tell me about the best trip you have taken.']),
+    T('work', 'Work or study', ['What do you do, and what do you like about it?', 'What are you studying or working on these days?']),
+    T('films', 'Movies and music', ['Which movie could you watch again and again?', 'What kind of music do you listen to?']),
+  ],
+  hi: [
+    T('hello', 'नमस्ते', ['नमस्ते! आपका दिन कैसा चल रहा है?', 'आपसे मिलकर अच्छा लगा। आप हिंदी कब से सीख रहे हैं?']),
+    T('hobby', 'शौक', ['खाली समय में आपको क्या करना पसंद है?', 'कोई ऐसा शौक है जो आप कभी आज़माना चाहते हैं?']),
+    T('food', 'खाना', ['आपका पसंदीदा खाना क्या है?', 'आज आपने क्या खाया? कैसा लगा?']),
+    T('travel', 'घूमना', ['आप कहाँ घूमने जाना चाहते हैं, और क्यों?', 'अपनी सबसे अच्छी यात्रा के बारे में बताइए।']),
+    T('work', 'काम या पढ़ाई', ['आप क्या करते हैं, और उसमें क्या अच्छा लगता है?', 'आजकल आप क्या पढ़ रहे हैं या किस पर काम कर रहे हैं?']),
+    T('films', 'फ़िल्में और संगीत', ['कौन सी फ़िल्म आप बार-बार देख सकते हैं?', 'आप किस तरह का संगीत सुनते हैं?']),
+  ],
+  es: [
+    T('hello', 'Saludar', ['¡Hola! ¿Qué tal va tu día?', 'Mucho gusto. ¿Cuánto tiempo llevas aprendiendo español?']),
+    T('hobby', 'Aficiones', ['¿Qué te gusta hacer en tu tiempo libre?', '¿Hay alguna afición que te gustaría probar?']),
+    T('food', 'Comida', ['¿Cuál es tu plato favorito?', '¿Qué has comido hoy? ¿Estaba rico?']),
+    T('travel', 'Viajes', ['¿Qué lugar te gustaría visitar y por qué?', 'Cuéntame sobre tu mejor viaje.']),
+    T('work', 'Trabajo o estudios', ['¿A qué te dedicas y qué te gusta de ello?', '¿Qué estás estudiando o haciendo estos días?']),
+    T('films', 'Cine y música', ['¿Qué película podrías ver una y otra vez?', '¿Qué tipo de música escuchas?']),
+  ],
+  fr: [
+    T('hello', 'Dire bonjour', ['Bonjour ! Comment se passe ta journée ?', 'Enchanté. Depuis combien de temps apprends-tu le français ?']),
+    T('hobby', 'Loisirs', ['Qu’est-ce que tu aimes faire pendant ton temps libre ?', 'Y a-t-il un loisir que tu aimerais essayer ?']),
+    T('food', 'Cuisine', ['Quel est ton plat préféré ?', 'Qu’est-ce que tu as mangé aujourd’hui ? C’était bon ?']),
+    T('travel', 'Voyages', ['Quel endroit aimerais-tu visiter, et pourquoi ?', 'Parle-moi de ton meilleur voyage.']),
+    T('work', 'Travail ou études', ['Que fais-tu dans la vie, et qu’est-ce qui te plaît ?', 'Qu’est-ce que tu étudies en ce moment ?']),
+    T('films', 'Films et musique', ['Quel film pourrais-tu revoir encore et encore ?', 'Quel genre de musique écoutes-tu ?']),
+  ],
+  de: [
+    T('hello', 'Begrüßen', ['Hallo! Wie läuft dein Tag bisher?', 'Schön, dich kennenzulernen. Wie lange lernst du schon Deutsch?']),
+    T('hobby', 'Hobbys', ['Was machst du gern in deiner Freizeit?', 'Gibt es ein Hobby, das du gern ausprobieren würdest?']),
+    T('food', 'Essen', ['Was ist dein Lieblingsgericht?', 'Was hast du heute gegessen? War es lecker?']),
+    T('travel', 'Reisen', ['Welchen Ort möchtest du besuchen, und warum?', 'Erzähl mir von deiner schönsten Reise.']),
+    T('work', 'Arbeit oder Studium', ['Was machst du beruflich, und was gefällt dir daran?', 'Was lernst oder studierst du gerade?']),
+    T('films', 'Filme und Musik', ['Welchen Film könntest du immer wieder sehen?', 'Welche Musik hörst du gern?']),
+  ],
+};
+/** Starters for a language; `native` is false when only the English ideas are available for it. */
+export const startersFor = (lang: string): { topics: StarterTopic[]; native: boolean } => (STARTERS[lang] ? { topics: STARTERS[lang], native: true } : { topics: STARTERS.en, native: false });

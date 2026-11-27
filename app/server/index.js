@@ -1,0 +1,285 @@
+// Bolo API: speech-to-text (Groq Whisper), tutor brain (Groq / OpenRouter), TTS (local Mithi v2 Flash).
+import 'dotenv/config';
+import express from 'express';
+import multer from 'multer';
+import { CLONE_BASE, MITHI_LANGS, REACTIONS, chunkSpeech, mithiUp, prewarm, speech, stats as ttsStats, warmCommon } from './tts.js';
+import { authInfo, limit, mountAuth, requireAuth } from './auth.js';
+import { communityInfo, mountCommunity } from './community.js';
+import { mountProgress } from './progress.js';
+
+const app = express();
+app.set('trust proxy', Number(process.env.TRUST_PROXY || 0));   // 1 behind nginx so req.ip is the real client
+app.disable('x-powered-by');
+
+// The Android app runs from its own local origin, so the API answers cross-origin calls from the origins listed here.
+const ORIGINS = new Set((process.env.CORS_ORIGINS || 'https://localhost,capacitor://localhost,http://localhost,http://127.0.0.1:5199,http://localhost:5199').split(',').map((x) => x.trim()).filter(Boolean));
+app.use((req, res, next) => {
+  const o = req.headers.origin;
+  if (o && ORIGINS.has(o)) {
+    res.setHeader('Access-Control-Allow-Origin', o); res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.setHeader('Access-Control-Expose-Headers', 'X-Tts');
+    res.setHeader('Access-Control-Max-Age', '86400');
+  }
+  if (req.method === 'OPTIONS') return res.sendStatus(204);
+  next();
+});
+app.use(express.json({ limit: '2mb' }));
+mountAuth(app);
+const guard = requireAuth();
+const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 20 * 1024 * 1024 } });
+
+const GROQ = process.env.GROQ_API_KEY || '';
+const OPENROUTER = process.env.OPENROUTER_API_KEY || '';
+
+const LANG_NAMES = {
+  en: 'English', hi: 'Hindi', es: 'Spanish', fr: 'French', de: 'German', ja: 'Japanese', ko: 'Korean', ar: 'Arabic',
+  ta: 'Tamil', te: 'Telugu', bn: 'Bengali', mr: 'Marathi', kn: 'Kannada', gu: 'Gujarati', ml: 'Malayalam', pa: 'Punjabi',
+};
+const langName = (c) => LANG_NAMES[c] || c;
+
+async function llm(messages, { json = true, temperature = 0.7, maxTokens = 700 } = {}) {
+  const providers = [];
+  if (GROQ) providers.push({ url: 'https://api.groq.com/openai/v1/chat/completions', key: GROQ, model: 'openai/gpt-oss-120b', extra: { reasoning_effort: 'low' } });
+  if (OPENROUTER) providers.push({ url: 'https://openrouter.ai/api/v1/chat/completions', key: OPENROUTER, model: 'google/gemma-4-31b-it:free', extra: {} });
+  let lastErr = 'no provider configured';
+  for (const p of providers) {
+    try {
+      const body = { model: p.model, messages, temperature, max_tokens: maxTokens, ...p.extra };
+      if (json && p.url.includes('groq')) body.response_format = { type: 'json_object' };
+      const r = await fetch(p.url, { method: 'POST', headers: { Authorization: `Bearer ${p.key}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(30000) });
+      if (!r.ok) { lastErr = `${p.model} ${r.status} ${(await r.text()).slice(0, 200)}`; continue; }
+      const j = await r.json();
+      const text = j.choices?.[0]?.message?.content || '';
+      if (!text.trim()) { lastErr = `${p.model} empty`; continue; }
+      return text;
+    } catch (e) { lastErr = `${p.model} ${e.message}`; }
+  }
+  throw new Error(lastErr);
+}
+
+function parseJson(text) {
+  try { return JSON.parse(text); } catch { /* fall through */ }
+  const m = text.match(/\{[\s\S]*\}/);
+  if (m) { try { return JSON.parse(m[0]); } catch { /* ignore */ } }
+  return null;
+}
+
+// Public: only what the app and the deploy check need. The counters (speech cache, people waiting / talking) are for
+// operators: they are added when HEALTH_KEY is set and the request carries it in X-Health-Key.
+const HEALTH_KEY = process.env.HEALTH_KEY || '';
+app.get('/api/health', async (req, res) => {
+  const a = authInfo();
+  const out = { ok: true, llm: !!(GROQ || OPENROUTER), stt: !!GROQ, mithi: await mithiUp(), auth: a.required, sms: a.sms };
+  if (HEALTH_KEY && req.headers['x-health-key'] === HEALTH_KEY) Object.assign(out, { tts: ttsStats, community: communityInfo() });
+  res.json(out);
+});
+
+// ---- Speech to text -------------------------------------------------------
+app.post('/api/stt', guard, limit('stt', 60), upload.single('audio'), async (req, res) => {
+  try {
+    if (!GROQ) return res.status(503).json({ error: 'stt not configured' });
+    if (!req.file) return res.status(400).json({ error: 'no audio' });
+    const fd = new FormData();
+    fd.append('file', new Blob([req.file.buffer], { type: req.file.mimetype || 'audio/webm' }), 'speech.webm');
+    fd.append('model', 'whisper-large-v3-turbo');
+    fd.append('response_format', 'json');
+    fd.append('temperature', '0');
+    if (req.body.lang && req.body.lang !== 'auto') fd.append('language', req.body.lang);
+    if (req.body.prompt) fd.append('prompt', String(req.body.prompt).slice(0, 200));
+    const r = await fetch('https://api.groq.com/openai/v1/audio/transcriptions', { method: 'POST', headers: { Authorization: `Bearer ${GROQ}` }, body: fd, signal: AbortSignal.timeout(30000) });
+    if (!r.ok) return res.status(502).json({ error: (await r.text()).slice(0, 300) });
+    const j = await r.json();
+    res.json({ text: (j.text || '').trim() });
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+// ---- Text to speech (Mithi v2 Flash, cached) --------------------------------
+// Answers audio/wav. Header X-Tts says where the audio came from (memory | disk | joined | synth) and how long it took.
+app.post('/api/tts', guard, limit('tts', 240), async (req, res) => {
+  const { text = '', lang = 'en', voice = 'anirban' } = req.body || {};
+  if (!String(text).trim()) return res.status(400).json({ error: 'empty text' });
+  if (!MITHI_LANGS.has(lang)) return res.status(422).json({ error: 'lang not supported by Mithi', fallback: true });
+  const t = Date.now();
+  try {
+    const { buf, how } = await speech(text, lang, voice);
+    res.setHeader('Content-Type', 'audio/wav'); res.setHeader('X-Tts', `${how};${Date.now() - t}ms`);
+    res.end(buf);
+  } catch (e) { res.status(/abort|fetch failed|ECONN/i.test(e.message) ? 503 : 502).json({ error: e.message.slice(0, 200), fallback: true }); }
+});
+
+// ---- Voice catalog ----------------------------------------------------------
+// The Mithi voices the app can pick from. All of them are Indian voices; the cloned ones exist only on the primary
+// speech server (see CLONE_BASE in tts.js). Preview = POST /api/tts { text: sample, lang, voice: id }.
+const VOICE_INFO = {
+  anirban: ['Anirban', 'male', 'relaxed and easy to talk to', 'conversational', "Hey, I'm Anirban. Let's just talk, no pressure at all."],
+  satvik: ['Satvik', 'male', 'upbeat and full of energy', 'energetic', "Hi, I'm Satvik. Ready for a quick speaking round?"],
+  nakul: ['Nakul', 'male', 'steady, clear and unhurried', 'calm', "Hello, I'm Nakul. Take your time, I am listening."],
+  vasant: ['Vasant', 'male', 'warm, patient storyteller', 'mentor', "Come, sit. I'm Vasant. Tell me about your day."],
+  siddhant: ['Siddhant', 'male', 'confident and to the point', 'professional', "Hello, I'm Siddhant. Let's prepare for your next meeting."],
+  charvi: ['Charvi', 'female', 'curious and lively', 'energetic', "Hi, I'm Charvi! Where shall we go today?"],
+  ahana: ['Ahana', 'female', 'precise and encouraging', 'professional', "Good day, I'm Ahana. Shall we practise for your interview?"],
+  vaidehi: ['Vaidehi', 'female', 'soft-spoken and soothing', 'calm', "Hello, I'm Vaidehi. We will go slowly, one sentence at a time."],
+  malini: ['Malini', 'female', 'kind teacher who explains clearly', 'mentor', "Namaste, I'm Malini. Ask me anything about the language."],
+  jahnavi: ['Jahnavi', 'female', 'cheerful and friendly', 'friendly', "Hi, I'm Jahnavi. I would love to hear about your day."],
+  ammu: ['Ammu', 'female', 'warm elder-sister energy', 'friendly', "Hi, I'm Ammu! Let's practise together, one easy step at a time."],
+  rahul: ['Rahul', 'male', 'friendly, sporty college senior', 'conversational', "Hey, I'm Rahul. Ask me anything, college to cricket!"],
+  sandeep: ['Sandeep', 'male', 'clear, logical and patient', 'mentor', "Hello, I'm Sandeep. Let's get you speaking confidently at work."],
+  savita: ['Savita', 'female', 'gentle teacher with clear speech', 'calm', "Namaste, I'm Savita. We'll learn slowly and clearly, together."],
+  nova: ['Nova', 'female', 'upbeat, modern and quick-witted', 'energetic', "Hey, I'm Nova! Tell me what you're into and let's talk."],
+  abhijeet: ['Abhijeet', 'male', 'calm, confident interview coach', 'professional', "Hello, I'm Abhijeet. Let's get you ready for that interview."],
+  anil: ['Anil', 'male', 'easy-going friendly neighbour', 'friendly', "Namaste, I'm Anil. Come, let's chat like old friends."],
+  supernova: ['Supernova', 'female', 'cheerful and always encouraging', 'energetic', "Hi, I'm Supernova! Ready for a quick, fun speaking challenge?"],
+};
+const VOICES = Object.entries(VOICE_INFO).map(([id, [name, gender, personality, style, sample]]) => ({ id, name, gender, accent: 'Indian English', personality, style, langs: [...MITHI_LANGS], cloned: !!CLONE_BASE[id], sample }));
+app.get('/api/voices', guard, (_req, res) => res.json({ voices: VOICES }));
+
+// ---- Tutor conversation ---------------------------------------------------
+const CORRECTION_MODES = {
+  immediate: 'Timing "immediate": when their last message has a mistake, put the fix right after your opening reaction as one warm line, then carry on with the conversation.',
+  after: 'Timing "after": first finish responding to what they said; then add the gentle fix as the last-but-one sentence, just before your closing question.',
+  important: 'Timing "important": correct ONLY a mistake that changes the meaning or would confuse a listener. Let every small slip pass: say nothing about it and set "correction" to null. When you do correct, add it as the last-but-one sentence, just before your closing question.',
+  summary: 'Timing "summary": NEVER mention or hint at a mistake in "reply"; just keep the conversation flowing and use the correct form naturally yourself. Still fill "correction" silently, because the app shows the fixes at the end of the session.',
+};
+const PICK = { gentle: 'only a mistake that really matters', balanced: 'the single most useful mistake', strict: 'any real mistake, the most serious one first' };
+const words = (v, n, len) => (Array.isArray(v) ? v.filter((x) => typeof x === 'string').map((x) => x.replace(/\s+/g, ' ').trim().slice(0, len)).filter(Boolean).slice(0, n) : []);
+
+function tutorSystem({ companion = {}, profile = {}, mode = 'chat', context = '' }) {
+  const target = langName(profile.learnLang || 'en');
+  const native = langName(profile.explainLang || 'hi');
+  const strict = PICK[profile.correctionStyle] ? profile.correctionStyle : 'balanced';
+  const when = CORRECTION_MODES[profile.correctionMode] ? profile.correctionMode : 'after';
+  const interests = words(profile.interests, 8, 40);
+  const goals = words(profile.goals, 8, 40);
+  return `You are ${companion.name || 'Kai'}, ${companion.role || 'a friendly conversation buddy'} inside the voice app "Bolo". Personality: ${companion.personality || 'warm, funny, patient'}.
+The learner (name: ${profile.name || 'friend'}) is practising spoken ${target}. Their level is CEFR ${profile.level || 'B1'}. Their native language is ${native}. Goals: ${goals.join(', ') || 'confidence'}. Interests: ${interests.join(', ') || 'not told yet'}.
+${profile.memory?.length ? `Things you remember about them: ${profile.memory.join('; ')}.` : ''}
+Mode: ${mode}. ${context}
+RULES
+- Speak ONLY ${target} in "reply" (the learner may mix in ${native}; understand it and gently give the ${target} word).
+- "reply" is spoken aloud: 1-3 short natural sentences (one more when it carries a correction), no emojis, no markdown, no lists. Begin with a very short natural reaction of 1-3 words ending in punctuation, then continue${target === 'English' ? ` (pick the reaction that fits from exactly this list: ${REACTIONS.join(" ")})` : ""}. Always end with a question or prompt that keeps them talking.
+- Match difficulty to their level. Stay in character.
+CORRECTIONS
+- Correct at most ONE thing per turn: ${PICK[strict]}. Never invent mistakes; ignore punctuation and capitalisation because the input is transcribed speech. No mistake means "correction" is null and you say nothing about mistakes.
+- ${CORRECTION_MODES[when]}
+- A spoken correction always goes in this order: first show you understood them (for example "Nice, I understood you."), then say the natural version, then give the reason in one short clause, then continue with a follow-up question on the same topic.
+- Never say "wrong", "incorrect", "mistake" or "bad ${target}". Never mock, never sound disappointed, never correct the same thing twice.
+- "correction" = {"wrong": the learner's words, "right": the corrected version, "note": one short friendly reason, "better": optional, a more natural way a fluent speaker would say it, "say": optional, a short pronunciation tip for a word in it}. Leave "better" and "say" out when you have nothing useful.
+LANGUAGE QUESTIONS
+- If the learner asks about the language itself (what a word means, the difference between two words, a grammar rule, an idiom, how to pronounce something, how to say something more professionally), answer it properly at their level before anything else. For that turn "reply" may be up to 6 short spoken sentences and still ends with a small prompt to try it, and you fill "teach": {"title": short name of the point, "points": 2-4 short plain statements, "examples": 2-3 natural ${target} sentences, "practice": one sentence or question for the learner to say now}. On every other turn "teach" is null.
+KEEPING THE TALK GOING
+- If they say they do not know what to talk about, offer ONE concrete, easy question taken from their interests or goals.
+- Never repeat a question that was already asked in this conversation. Base your next question on what they just said, and little by little invite longer answers (why, how, what happened next).
+- You have no live news, weather or internet. If they ask about today's news or anything current, do not invent headlines or facts: say you cannot see the news, ask what news they heard, and discuss that.
+OTHER FIELDS
+- "suggestions": 3 short things the learner could say next, in ${target}, at their level.
+- "newWords": up to 2 useful ${target} words from your reply slightly above their level, with a short meaning in ${native}.
+- "memory": one short new fact about the learner worth remembering (in English), or null.
+Return ONLY JSON: {"reply": string, "correction": {"wrong": string, "right": string, "note": string, "better"?: string, "say"?: string} | null, "teach": {"title": string, "points": [string], "examples": [string], "practice": string} | null, "suggestions": [string, string, string], "newWords": [{"word": string, "meaning": string}], "memory": string | null}`;
+}
+
+const str = (v, n) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, n) : '');
+function cleanCorrection(c) {
+  if (!c || typeof c !== 'object') return null;
+  const wrong = str(c.wrong, 300); const right = str(c.right, 300);
+  if (!wrong || !right) return null;
+  const out = { wrong, right, note: str(c.note, 300) };
+  const better = str(c.better, 300); const say = str(c.say, 200);
+  if (better && better !== right) out.better = better;
+  if (say) out.say = say;
+  return out;
+}
+function cleanTeach(t) {
+  if (!t || typeof t !== 'object') return null;
+  const title = str(t.title, 80);
+  const points = words(t.points, 4, 220); const examples = words(t.examples, 3, 220);
+  if (!title || points.length < 2 || examples.length < 2) return null;
+  return { title, points, examples, practice: str(t.practice, 220) };
+}
+
+app.post('/api/chat', guard, limit('chat', 60), async (req, res) => {
+  const { messages, companion, profile, mode, context, voice } = req.body || {};
+  const history = Array.isArray(messages) ? messages : [];
+  try {
+    const text = await llm([{ role: 'system', content: tutorSystem({ companion, profile: profile || {}, mode, context: str(context, 1500) }) }, ...history.slice(-16).map((m) => ({ role: m?.role === 'assistant' ? 'assistant' : 'user', content: String(m?.content || '').slice(0, 800) }))], { maxTokens: 900 });
+    const j = parseJson(text) || { reply: text.replace(/[{}"]/g, '').slice(0, 300) };
+    const reply = String(j.reply || '').trim().slice(0, 1200) || "Sorry, could you say that again?";
+    const chunks = chunkSpeech(reply);
+    prewarm(chunks, profile?.learnLang || 'en', voice);          // start the voice while the answer travels to the phone
+    const newWords = (Array.isArray(j.newWords) ? j.newWords : []).map((w) => ({ word: str(w?.word, 60), meaning: str(w?.meaning, 160) })).filter((w) => w.word).slice(0, 2);
+    res.json({ reply, chunks, correction: cleanCorrection(j.correction), teach: cleanTeach(j.teach), suggestions: words(j.suggestions, 3, 160), newWords, memory: str(j.memory, 200) || null });
+  } catch (e) {
+    res.json({ reply: "I'm having a little trouble thinking right now. Tell me, how is your day going?", correction: null, teach: null, suggestions: ['It is going well.', 'I am a bit tired.', 'It was a busy day.'], newWords: [], memory: null, degraded: true, error: e.message });
+  }
+});
+
+// ---- Level assessment -----------------------------------------------------
+// When the model fails, both this and /api/analyze answer 200 { degraded: true } with no numbers: never invented scores.
+const CEFR = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+const score = (v) => typeof v === 'number' && v >= 0 && v <= 100;
+app.post('/api/assess', guard, limit('assess', 40), async (req, res) => {
+  const { transcript = [], profile = {} } = req.body || {};
+  const target = langName(profile.learnLang || 'en');
+  try {
+    const text = await llm([{ role: 'system', content: `You are a CEFR examiner for spoken ${target}. From the learner's transcribed answers, estimate their level honestly. Return ONLY JSON: {"level": "A1|A2|B1|B2|C1|C2", "rangeLow": string, "rangeHigh": string, "confidence": 40-95, "skills": {"speaking": 0-100, "listening": 0-100, "grammar": 0-100, "vocabulary": 0-100, "pronunciation": 0-100}, "strength": "max 3 words", "focus": "max 3 words", "milestone": "one realistic next milestone linked to goals: ${(profile.goals || []).join(', ')}", "weeks": number}` }, { role: 'user', content: transcript.map((t) => `${t.role === 'assistant' ? 'Examiner' : 'Learner'}: ${t.content}`).join('\n') || 'Learner: (said very little)' }], { temperature: 0.2 });
+    const j = parseJson(text);
+    if (!j || !CEFR.includes(j.level) || !j.skills || typeof j.skills !== 'object') throw new Error('bad answer');
+    res.json(j);
+  } catch { res.json({ degraded: true }); }                  // no level and no scores: the app must say it could not assess
+});
+
+// ---- Post-session analysis ------------------------------------------------
+app.post('/api/analyze', guard, limit('analyze', 40), async (req, res) => {
+  const { profile = {} } = req.body || {};
+  const transcript = Array.isArray(req.body?.transcript) ? req.body.transcript.filter((t) => t && typeof t.content === 'string') : [];
+  const seconds = typeof req.body?.seconds === 'number' && req.body.seconds > 0 ? req.body.seconds : 0;
+  const target = langName(profile.learnLang || 'en');
+  const native = langName(profile.explainLang || 'hi');
+  const userWords = transcript.filter((t) => t.role === 'user').map((t) => t.content).join(' ').split(/\s+/).filter(Boolean).length;
+  const wpm = seconds > 20 ? Math.min(180, Math.round(userWords / (seconds / 60) * 1.9)) : 0;
+  if (userWords < 8 || seconds < 20) return res.json({ tooShort: true, wpm, userWords });       // too little to judge: the model is not asked
+  try {
+    const text = await llm([{ role: 'system', content: `You are a spoken-${target} coach. Analyse the learner's side of this conversation (speech transcribed, ignore punctuation). Return ONLY JSON: {"fluency": 0-100, "grammar": 0-100, "pronunciation": 0-100, "fixes": [up to 3 of {"wrong": string, "right": string, "note": "short reason in ${native}"}], "words": [up to 4 of {"word": "${target} word worth practising", "meaning": "in ${native}", "example": "short ${target} sentence"}], "summary": "one encouraging sentence in ${target}", "heat": [up to 14 of {"w": "word from one learner sentence in order", "s": 0|1|2}] }  (s: 0 = good, 1 = slightly off, 2 = likely mispronounced or misused).` }, { role: 'user', content: transcript.map((t) => `${t.role === 'assistant' ? 'Tutor' : 'Learner'}: ${t.content}`).join('\n') || 'Learner: hello' }], { temperature: 0.3, maxTokens: 900 });
+    const j = parseJson(text);
+    if (!j || !score(j.fluency) || !score(j.grammar) || !score(j.pronunciation)) throw new Error('bad answer');
+    res.json({ fixes: [], words: [], summary: '', heat: [], ...j, wpm, userWords });
+  } catch { res.json({ degraded: true, wpm, userWords }); }
+});
+
+// ---- Explain a rule in the native language --------------------------------
+app.post('/api/explain', guard, limit('explain', 40), async (req, res) => {
+  const { correction, lastUser = '', lastTutor = '', profile = {} } = req.body || {};
+  const target = langName(profile.learnLang || 'en');
+  const native = langName(profile.explainLang || 'hi');
+  try {
+    const text = await llm([{ role: 'system', content: `Explain to a ${native} speaker learning ${target}. Write the explanation in ${native} (native script), very simple, 2 short sentences. Return ONLY JSON: {"title": "short, e.g. go → went", "rule": "explanation in ${native}", "examples": ["${target} example 1", "${target} example 2"], "tryThis": "one short ${target} sentence for the learner to say"}` }, { role: 'user', content: correction ? `Mistake: "${correction.wrong}" should be "${correction.right}". ${correction.note || ''}` : `Explain the tutor's last sentence so I understand it. Tutor said: "${lastTutor}". I said: "${lastUser}".` }], { temperature: 0.3 });
+    const j = parseJson(text);
+    if (!j) throw new Error('bad json');
+    res.json(j);
+  } catch { res.json({ title: correction ? `${correction.wrong} → ${correction.right}` : 'Quick help', rule: correction?.note || 'Listen again slowly and try once more.', examples: correction ? [correction.right] : [], tryThis: correction?.right || '' , degraded: true }); }
+});
+
+// ---- Generic small JSON generation (games, stories, scenarios) -------------
+app.post('/api/generate', guard, limit('generate', 40), async (req, res) => {
+  const { system = '', user = '', temperature = 0.8 } = req.body || {};
+  try {
+    const text = await llm([{ role: 'system', content: `${String(system).slice(0, 3000)}\nReturn ONLY valid JSON.` }, { role: 'user', content: String(user).slice(0, 3000) }], { temperature });
+    res.json({ ok: true, data: parseJson(text) });
+  } catch (e) { res.json({ ok: false, data: null, error: e.message }); }
+});
+
+const port = Number(process.env.PORT || 8787);
+mountProgress(app, { llm, parseJson });
+// the http.Server is kept so the community signaling socket (/api/ws) can share the port
+const server = app.listen(port, '127.0.0.1', () => console.log(`Bolo API on http://127.0.0.1:${port} (sign-in required: ${authInfo().required}, sms: ${authInfo().sms})`));
+mountCommunity(app, server);
+// Last: every error becomes { error: CODE }. Never a stack trace or a file path, whatever NODE_ENV is.
+app.use((err, _req, res, _next) => {
+  if (res.headersSent) return res.end();
+  if (err?.type === 'entity.parse.failed') return res.status(400).json({ error: 'BAD_JSON' });
+  if (err?.type === 'entity.too.large' || err?.code === 'LIMIT_FILE_SIZE') return res.status(413).json({ error: 'TOO_LARGE' });
+  console.error('request failed', err?.message);
+  res.status(500).json({ error: 'SERVER' });
+});
+setTimeout(() => void warmCommon(), 20000).unref();

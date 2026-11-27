@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Bolo</string>
+    <string name="title_activity_main">Bolo</string>
+    <string name="package_name">ltd.bsoft.bolo</string>
+    <string name="custom_url_scheme">ltd.bsoft.bolo</string>
+</resources>

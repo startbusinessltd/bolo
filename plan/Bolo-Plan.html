@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bolo — AI Language Companion · Product Plan</title>
+<style>
+@page{size:A4;margin:16mm 15mm 16mm}
+*{box-sizing:border-box}
+body{font-family:"Segoe UI",Arial,sans-serif;color:#1b1f2a;font-size:9.6pt;line-height:1.5;margin:0}
+h1{font-size:24pt;margin:0 0 2mm}
+h2{font-size:15pt;margin:8mm 0 3mm;padding-bottom:1.5mm;border-bottom:2px solid #1b1f2a;page-break-after:avoid}
+h3{font-size:11pt;margin:5mm 0 2mm;page-break-after:avoid}
+p{margin:0 0 2.5mm}
+ul,ol{margin:0 0 3mm;padding-left:5mm}
+li{margin:.6mm 0}
+table{width:100%;border-collapse:collapse;margin:1mm 0 4mm;font-size:8.8pt}
+th{text-align:left;background:#eef1f6;padding:2mm 2.5mm;border:1px solid #cfd5e0;font-weight:600}
+td{padding:2mm 2.5mm;border:1px solid #cfd5e0;vertical-align:top}
+tr{page-break-inside:avoid}
+td ul{margin:0;padding-left:4mm}
+.sub{color:#555d6e;font-size:11pt;margin-bottom:2mm}
+.meta{color:#555d6e;font-size:9pt}
+.flow{font-family:Consolas,monospace;font-size:8.6pt;background:#f6f7fa;border:1px solid #cfd5e0;padding:3mm 4mm;white-space:pre;line-height:1.55;page-break-inside:avoid}
+.pb{page-break-before:always}
+.n{width:7mm;text-align:center;font-weight:600}
+</style>
+</head>
+<body>
+
+<h1>Bolo — AI Language Companion</h1>
+<div class="sub">Product plan: features, screen-wise flow, technology, business model and roadmap</div>
+<div class="meta">Version 1.0 · November 2026 · Working name "Bolo" · 27 screens · Zero-typing app</div>
+
+<h2>1. Vision</h2>
+<p>Most people don't fail at a language because of grammar. They fail because they never get enough real, low-pressure speaking time. Bolo gives every learner an AI companion they can talk to all day — morning, lunch, in the car, before an interview — in many languages. It corrects gently, remembers the learner's life, adapts to their mood and level, and keeps every session fresh with personas, roleplays, games and stories.</p>
+<h3>Core principles</h3>
+<ul>
+  <li><b>Zero typing:</b> taps, chips, swipes, steppers, voice and OS autofill only. The keyboard never opens.</li>
+  <li><b>Voice-first:</b> one tap on the companion starts a real conversation.</li>
+  <li><b>One main action per screen</b>, short copy.</li>
+  <li><b>Correct without interrupting:</b> fixes appear beside the conversation, not over it.</li>
+  <li><b>Native-language safety net:</b> "Explain in Hindi" (or the user's language) is always one tap away.</li>
+  <li><b>User-controlled AI:</b> memory, reminders and voice data are visible, editable and deletable.</li>
+  <li><b>Dark and light theme</b>, both supported.</li>
+</ul>
+<h3>Promise</h3>
+<table>
+  <tr><th>We promise</th><th>We never claim</th></tr>
+  <tr><td>Measurable weekly progress (minutes spoken, skills, CEFR level range)</td><td>"Fluent in 90 days"</td></tr>
+  <tr><td>Personal milestones with honest time estimates</td><td>Guaranteed exam scores or official certification</td></tr>
+  <tr><td>Privacy by default — audio not stored unless the user opts in</td><td>Hidden data collection</td></tr>
+</table>
+
+<h2>2. Key product decisions</h2>
+<table>
+  <tr><th style="width:18%">Area</th><th style="width:27%">Basic approach</th><th>Bolo approach</th></tr>
+  <tr><td><b>Entry</b></td><td>Sign-up before value</td><td>Guest session first; account created after the first successful conversation, to save progress.</td></tr>
+  <tr><td><b>Assessment</b></td><td>Fixed 2-minute test</td><td>Adaptive 60–120 s voice conversation; difficulty moves in real time and stops when confident.</td></tr>
+  <tr><td><b>Level result</b></td><td>Single label "B1"</td><td>"Learning DNA": CEFR range + confidence % + five skill levels + strengths and focus areas.</td></tr>
+  <tr><td><b>Sign-up</b></td><td>Forced Google/Truecaller</td><td>Optional and consent-based: Google one-tap, or phone-number hint + auto-read OTP.</td></tr>
+  <tr><td><b>Corrections</b></td><td>Pop-up after every mistake</td><td>Contextual engine: correct form used inside the reply, side card, repeats grouped, strictness set by user.</td></tr>
+  <tr><td><b>Memory</b></td><td>Hidden memory</td><td>Visible memory list — view, edit, pause or delete every remembered fact.</td></tr>
+  <tr><td><b>Reminders</b></td><td>Fixed daily call</td><td>Smart reminders that learn free time, respect quiet hours and back off if ignored.</td></tr>
+  <tr><td><b>Progress map</b></td><td>Static level path</td><td>Dynamic Skill Galaxy: 300+ micro-skills updated from real conversations.</td></tr>
+  <tr><td><b>Plans</b></td><td>3 fixed plans</td><td>Free, Pro, Family (School later) with fair-use voice minutes.</td></tr>
+</table>
+
+<h2>3. Advanced and futuristic features</h2>
+<p>Phase: 1 = MVP · 2 = Engagement · 3 = Launch · 4 = Frontier.</p>
+<table id="feat"><tr><th style="width:4%">#</th><th style="width:24%">Feature</th><th>What it does</th><th style="width:9%">Phase</th></tr></table>
+
+<h3>Languages</h3>
+<table>
+  <tr><th style="width:20%">Phase</th><th>Languages</th></tr>
+  <tr><td>MVP</td><td>English (explanations in Hindi / English)</td></tr>
+  <tr><td>Phase 2</td><td>Spanish, French, German, Japanese, Korean, Arabic, Hindi (for non-Hindi speakers)</td></tr>
+  <tr><td>Phase 4</td><td>Mandarin, Italian, Portuguese, Russian + Tamil, Telugu, Kannada, Bengali, Marathi; 40+ over time</td></tr>
+</table>
+
+<h3>Companions (personas — archetypes, no celebrity likeness)</h3>
+<table>
+  <tr><th style="width:22%">Companion</th><th>Personality</th><th style="width:34%">Best for</th></tr>
+  <tr><td>Kai — Chill Buddy</td><td>Funny, patient, slang-friendly</td><td>Daily casual talk, confidence</td></tr>
+  <tr><td>Ada — Interview Coach</td><td>Formal, precise, strict corrections</td><td>Job interviews, office English</td></tr>
+  <tr><td>Kaka — Chai-wala Uncle</td><td>Warm, storyteller, slow speech</td><td>Beginners, listening practice</td></tr>
+  <tr><td>Lumi — Travel Guide</td><td>Curious, energetic</td><td>Travel, culture, roleplays</td></tr>
+  <tr><td>Veer — Business Mentor</td><td>Calm, strategic</td><td>Presentations, negotiation, meetings</td></tr>
+</table>
+
+<h2 class="pb">4. App flow</h2>
+<p>27 screens in total: 10 onboarding, 12 learning, 5 control &amp; system. Bottom navigation has 4 tabs: Home · Explore · Progress · Profile. Live conversation is one tap away from every tab.</p>
+<div class="flow">ONBOARDING
+  01 Splash → 02 Welcome → 03 Language → 04 Goal &amp; Native Language → 05 Voice Permission
+  → 06 Adaptive Voice Assessment → 07 Learning DNA (result) → 08 Account (save progress)
+  → 09 Companion Selection → 10 Daily Rhythm → 11 HOME
+
+HOME TAB       11 Home → 12 Live Conversation ⇄ 27 Explain Sheet → 13 Recap → 14 Vocabulary Studio
+EXPLORE TAB    15 Explore → 16 Companion Profile / 17 Scenario / 18 Game Arena / 19 Story → 12 Live
+PROGRESS TAB   20 Dashboard → 21 Conversation Timeline · 22 Skill Galaxy
+PROFILE TAB    23 Control Center → 24 Membership
+SYSTEM         25 Incoming Call (daily touchpoint) → 12 Live
+               26 Achievement Celebration (after recap / streak / level-up)</div>
+
+<h3>Learning loop (runs after every session)</h3>
+<div class="flow">Conversation → Analysis → Correction → Practice (flashcards) → Skill update → Personalised next session</div>
+<p>Transcripts are scored, mistakes become flashcards, flashcards are woven into the next conversation, and the skill graph decides what the companion should steer toward next.</p>
+
+<h2>5. Screen-wise plan</h2>
+<div id="screens"></div>
+
+<h2 class="pb">6. Zero-typing rules</h2>
+<table>
+  <tr><th style="width:25%">Normally typed</th><th>Bolo replacement</th></tr>
+  <tr><td>Name</td><td>Google one-tap, or say it once by voice</td></tr>
+  <tr><td>Phone number</td><td>OS phone-number hint picker (tap to select)</td></tr>
+  <tr><td>OTP</td><td>SMS auto-read</td></tr>
+  <tr><td>Search</td><td>Voice search + category chips</td></tr>
+  <tr><td>Time / numbers</td><td>Time chips and steppers</td></tr>
+  <tr><td>Answers</td><td>Voice, or suggested-reply chips (tap mode)</td></tr>
+  <tr><td>Payment</td><td>UPI intent / Play Billing sheet — no card entry in-app</td></tr>
+  <tr><td>Delete / confirm</td><td>Hold-to-confirm button</td></tr>
+</table>
+
+<h2>7. States and edge cases</h2>
+<table>
+  <tr><th style="width:18%">State</th><th>Behaviour</th></tr>
+  <tr><td><b>Loading</b></td><td>Companion "thinking" animation + one honest line ("Analysing 8 minutes of speech…"); skeleton cards, never blank screens.</td></tr>
+  <tr><td><b>Empty</b></td><td>One line + one action, e.g. "Your first conversation will appear here — Talk now".</td></tr>
+  <tr><td><b>Mic denied</b></td><td>Tap mode (listen + choose reply chips) and an "Open settings" button.</td></tr>
+  <tr><td><b>Weak network</b></td><td>Switch to lite voice, auto-reconnect within 5 s, resume with context; offline drills after 15 s.</td></tr>
+  <tr><td><b>Didn't catch that</b></td><td>Companion asks again naturally; after two misses, hint chips + "Say it in Hindi".</td></tr>
+  <tr><td><b>Long silence</b></td><td>6 s gentle prompt · 12 s suggested replies · 30 s auto-pause, no penalty.</td></tr>
+  <tr><td><b>Free limit reached</b></td><td>Finish the current turn, show Recap, then a soft upgrade card — never cut mid-sentence.</td></tr>
+  <tr><td><b>Errors</b></td><td>Plain-language message + retry; OTP has resend timer and "call me instead".</td></tr>
+  <tr><td><b>Unsafe content</b></td><td>Companion steers away; repeated abuse ends session; stricter in Kids mode.</td></tr>
+</table>
+<h3>Accessibility</h3>
+<ul>
+  <li>WCAG 2.2 AA contrast in dark and light themes; colour always paired with ✓ / ✗ icons.</li>
+  <li>Live subtitles always available, adjustable size; screen-reader labels for every control.</li>
+  <li>Tap mode for noisy places or speech difficulties; companion speed 0.6×–1.2×.</li>
+  <li>Touch targets ≥ 48 px; reduce-motion and haptics settings respected.</li>
+</ul>
+
+<h2>8. Technology</h2>
+<table>
+  <tr><th style="width:20%">Layer</th><th>Components</th></tr>
+  <tr><td><b>App</b></td><td>Flutter (Android + iOS), Rive animations for the companion orb, on-device voice activity detection and noise suppression.</td></tr>
+  <tr><td><b>Real-time voice</b></td><td>LiveKit (WebRTC, self-hosted) + voice agent workers handling turn-taking, interruptions (barge-in) and backchannels.</td></tr>
+  <tr><td><b>Speech-to-text</b></td><td>Streaming STT (Deepgram / Whisper); Sarvam for Indian languages.</td></tr>
+  <tr><td><b>AI brain</b></td><td>LLM router: Claude ⇄ OpenAI with automatic fallback; smaller model for free tier.</td></tr>
+  <tr><td><b>Text-to-speech</b></td><td>ElevenLabs / Azure Neural; Sarvam for Indian languages. One distinct voice per companion.</td></tr>
+  <tr><td><b>Pronunciation</b></td><td>Phoneme-level pronunciation assessment API (e.g. Azure).</td></tr>
+  <tr><td><b>Intelligence</b></td><td>Post-call analysis worker (grammar, fluency, WPM, filler words), correction verifier (second check before showing a fix), skill-graph engine, memory store (vector DB).</td></tr>
+  <tr><td><b>Backend</b></td><td>Spring Boot API (OTP auth, plans, progress, flashcards, payments), MySQL + pgvector, Redis, job queue, S3 only for opted-in audio.</td></tr>
+</table>
+<h3>Latency target (user stops speaking → companion starts speaking)</h3>
+<table>
+  <tr><th>End-of-turn detection</th><th>STT final</th><th>LLM first token</th><th>TTS first audio</th><th>Total</th></tr>
+  <tr><td>~200 ms</td><td>~150 ms</td><td>~250 ms</td><td>~150 ms</td><td><b>~750 ms p50 · &lt;1.2 s p95</b></td></tr>
+</table>
+<p>Achieved through streaming at every step, starting the LLM on partial transcripts, sentence-by-sentence TTS, Mumbai-region servers and warm worker pools.</p>
+
+<h2>9. Trust, safety and privacy</h2>
+<ul>
+  <li><b>Privacy by default:</b> raw audio processed in memory and discarded; transcripts deletable anytime. Consent flows aligned with India's DPDP Act 2023; GDPR-ready for global launch.</li>
+  <li><b>Minors:</b> age gate, Kids mode with stricter filters, no personal memory, no multiplayer, parent view in Family plan.</li>
+  <li><b>Accent Mirror (voice cloning):</b> own voice only, explicit consent, generated on request, never stored, watermarked.</li>
+  <li><b>Correction accuracy:</b> second-pass verification + "Was this helpful?" feedback + linguist-reviewed test sets per language.</li>
+</ul>
+
+<h2>10. Business model</h2>
+<table>
+  <tr><th style="width:12%">Plan</th><th style="width:22%">Price (proposed)</th><th style="width:22%">Voice</th><th>Includes</th></tr>
+  <tr><td><b>Free</b></td><td>₹0</td><td>~15 min / week (lite voice)</td><td>1 language, 2 companions, Recap, Vocabulary Studio, 1 game/day</td></tr>
+  <tr><td><b>Pro</b></td><td>₹349/month or ₹2,499/year</td><td>Fair use up to 60 min/day</td><td>All languages and companions, scenarios, stories, pronunciation heatmaps, exam simulators</td></tr>
+  <tr><td><b>Family</b></td><td>₹599/month</td><td>4 seats, shared pool</td><td>Everything in Pro + Kids mode + parent view</td></tr>
+  <tr><td><b>School</b></td><td>Per seat, yearly</td><td>Class quotas</td><td>Teacher dashboard, assignments, class leaderboards (Phase 4)</td></tr>
+</table>
+<p><b>Cost note:</b> AI voice costs roughly ₹1–3 per spoken minute depending on providers. Measure the real cost in Phase 0 before fixing prices; free tier runs on the cheaper lite pipeline.</p>
+<h3>Growth and retention</h3>
+<ul>
+  <li>Three daily touchpoints (morning / lunch / night) as "incoming calls".</li>
+  <li>Memory follow-ups ("How did the interview go?") and daily story cliffhangers.</li>
+  <li>Auto-generated share cards for streaks and level-ups; referral gives both users 7 days of Pro.</li>
+  <li>Streak freeze and weekly progress report (optional WhatsApp summary).</li>
+</ul>
+
+<h2 class="pb">11. Roadmap</h2>
+<table>
+  <tr><th style="width:22%">Phase</th><th style="width:14%">Timeline</th><th>Scope</th></tr>
+  <tr><td><b>Phase 0 — Design &amp; proof</b></td><td>Weeks 1–2</td><td>Design all 27 screens (dark + light), companion voices and personalities, voice latency proof (&lt;1 s), real cost per minute.</td></tr>
+  <tr><td><b>Phase 1 — MVP</b></td><td>Weeks 3–8</td><td>14 screens (list below), English with Hindi/English explanations, 3 companions, correction engine v1, streaks, OTP login, closed beta with ~200 users.</td></tr>
+  <tr><td><b>Phase 2 — Engagement</b></td><td>Weeks 9–14</td><td>8 languages, Explore, Scenarios, Voice Games, Story Universe season 1, Incoming Call touchpoints, Memory, Timeline, emotion-adaptive tutor.</td></tr>
+  <tr><td><b>Phase 3 — Launch</b></td><td>Weeks 15–18</td><td>Membership + Play Billing / UPI, Skill Galaxy, pronunciation heatmaps, achievements and share cards, Play Store and App Store release.</td></tr>
+  <tr><td><b>Phase 4 — Frontier</b></td><td>Month 5+</td><td>Indian languages, Accent Mirror, AR Real-World Missions, multiplayer voice rooms, car &amp; smartwatch modes, offline lite mode, exam simulators, School plan.</td></tr>
+</table>
+<h3>MVP screens (14)</h3>
+<p>03 Language · 04 Goal &amp; Native Language · 05 Voice Permission · 06 Adaptive Assessment · 07 Learning DNA · 08 Account · 09 Companion Selection · 11 Home · 12 Live Conversation · 27 Explain Sheet · 13 Recap · 14 Vocabulary Studio · 20 Dashboard (basic) · 23 Control Center</p>
+<h3>MVP definition of done</h3>
+<ul>
+  <li>Install → first conversation in under 60 seconds.</li>
+  <li>Voice reply p50 under 800 ms on 4G.</li>
+  <li>Correction precision ≥ 90% on a human-rated sample.</li>
+  <li>Keyboard never opens in any flow.</li>
+  <li>Crash-free sessions ≥ 99.5%.</li>
+</ul>
+<h3>Team</h3>
+<ul>
+  <li>1 product designer · 2 Flutter engineers · 1 backend engineer (Spring Boot) · 1 AI/voice engineer</li>
+  <li>Part-time: linguist per language, QA</li>
+</ul>
+
+<h2>12. Success metrics</h2>
+<table>
+  <tr><th>Metric</th><th>Target</th></tr>
+  <tr><td>North-star: weekly minutes spoken per active learner</td><td>60+ min</td></tr>
+  <tr><td>Day-1 / Day-30 retention</td><td>45% / 20%</td></tr>
+  <tr><td>Average minutes spoken per active day</td><td>9 min</td></tr>
+  <tr><td>Free → paid conversion</td><td>4–6%</td></tr>
+  <tr><td>Learning quality</td><td>Skills mastered per month ↑, repeat-error rate ↓, CEFR range movement per 30 days</td></tr>
+  <tr><td>Experience quality</td><td>Reply latency p50/p95, "didn't catch that" rate, session completion, correction dismiss rate</td></tr>
+</table>
+
+<h2>13. Risks and mitigations</h2>
+<table>
+  <tr><th style="width:26%">Risk</th><th>Mitigation</th></tr>
+  <tr><td>AI cost per minute</td><td>Lite pipeline for free tier, model tiering, caching, fair-use caps; measure in Phase 0.</td></tr>
+  <tr><td>Latency on Indian 4G</td><td>Mumbai-region servers, streaming end-to-end, lite voice fallback.</td></tr>
+  <tr><td>Wrong corrections</td><td>Second-pass verifier, confidence threshold, user feedback, linguist test sets.</td></tr>
+  <tr><td>Indian-language speech accuracy</td><td>Indic-specialised STT/TTS, accent-diverse testing, mixed-language (Hinglish) tolerant prompts.</td></tr>
+  <tr><td>Minors and safety</td><td>Age gate, Kids mode, content filters, no multiplayer for minors.</td></tr>
+  <tr><td>Voice data / cloning misuse</td><td>No audio stored by default, consent logs, watermarking, own-voice-only cloning.</td></tr>
+  <tr><td>AI provider outage</td><td>LLM router with automatic fallback; tap mode if voice is down.</td></tr>
+  <tr><td>App-store billing rules</td><td>Play Billing for in-app digital goods; UPI only where policy allows.</td></tr>
+</table>
+
+<h2>14. Next steps</h2>
+<ol>
+  <li>Finalise app name, companion list and MVP language.</li>
+  <li>Voice proof of concept: LiveKit + streaming STT → LLM → TTS; measure latency and ₹ per minute.</li>
+  <li>Design the 14 MVP screens, then start Phase 1 development.</li>
+  <li>Record 5 companion voice samples and test with 20 target learners.</li>
+</ol>
+
+<script>
+const F=[
+["Neural Conversation Engine","Full-duplex voice: interrupt anytime, natural 'mm-hmm' backchannels, smart turn detection, sub-second replies. Feels like a phone call, not a chatbot.","1"],
+["Code-Switch Understanding","User can speak Hinglish / Tanglish / mixed sentences; companion understands, replies in the target language and nudges the missing word.","1"],
+["Living Companions","Five personalities with distinct voices, humour and correction styles; switch any time of day.","1"],
+["Contextual Correction Engine","Uses the correct form inside its reply, shows a side card, groups repeated mistakes, follows Gentle / Balanced / Strict setting.","1"],
+["Emotion-Adaptive Tutor","Detects hesitation, pace and energy from voice (opt-in). Nervous → slows down and encourages; confident → raises the challenge.","2"],
+["Living Memory Graph","Remembers job, plans, people and follows up next day. Every memory visible, editable, deletable.","2"],
+["Shadow Mode","Speak along with native audio; syllable-level scoring shows which sound drifted.","2"],
+["Story Universe","Daily branching voice-drama episodes where the learner is a character; spoken choices change the plot.","2"],
+["Scenario Simulations","100+ roleplays (interview, airport, doctor, salary talk) with mission checklist, difficulty and AI mood.","2"],
+["Voice Game Arena","Word Chain, 20 Questions, Spot the Lie, Debate, Tongue Twisters — 2-minute replayable games.","2"],
+["Cultural Intelligence","Etiquette, idioms, humour and regional variants (e.g. Mexican vs Castilian Spanish).","2"],
+["Dynamic Skill Galaxy","300+ micro-skills that light up from real conversation evidence; shows exactly what is mastered and what is next.","3"],
+["Predictive Plateau Detection","Spots skills that stopped improving and reshapes the next sessions around them.","3"],
+["Ambient Companion","Opt-in calendar awareness: 'Client call at 3 — want a 5-minute warm-up?'; reminders learn free time.","3"],
+["Accent Mirror","Hear your own sentence re-spoken in your own voice with native pronunciation (consent-based, never stored).","4"],
+["Real-World Missions (AR)","Point the camera at a menu, sign or room; companion asks you to describe, order or bargain.","4"],
+["Hands-free Modes","Car and walk mode through earbuds; smartwatch 60-second drills.","4"],
+["Multiplayer Voice Rooms","2–4 learners with an AI moderator for debates and group roleplays (adults only, moderated).","4"],
+["Exam Simulators","IELTS / TOEFL / JLPT-style speaking mocks with unofficial band estimate and improvement plan.","4"],
+["Offline Lite Mode","On-device drills without internet; progress syncs later.","4"]];
+document.getElementById('feat').innerHTML+=F.map((f,i)=>`<tr><td class="n">${i+1}</td><td><b>${f[0]}</b></td><td>${f[1]}</td><td>Phase ${f[2]}</td></tr>`).join('');
+
+const S=[
+["A. Onboarding (10 screens)",[
+[1,"Splash","Brand moment while the voice engine warms up.",["Animated companion orb + app name + one-line tagline","Pre-loads audio and companion voices"],"No interaction; auto-advance in 1.5 s","Slow device: orb keeps animating, no spinner"],
+[2,"Welcome","Explain the value in 10 seconds.",["3 swipe cards: talk any language · gentle corrections · daily companion","Greetings in multiple scripts","'Begin' button; 'I already have an account' link"],"Swipe / tap Begin; existing user → Google one-tap","Returning user skips to Home"],
+[3,"Language Selection","Pick the language to learn.",["Grid of language cards with native-script names and learner counts","Tabs: Popular · Indian · All","Tapping a card plays 'Hello' in that language"],"One tap selects and advances; or say 'I want to learn Spanish'","Many languages: 'Show all' expands the grid"],
+[4,"Goal & Native Language","Know why they learn and which language explains best.",["Goal chips: Career, Travel, Exams, Confidence, Culture, Relationships","'Explain things in' chips: Hindi, English, Tamil, Bengali, Marathi…","Daily intensity: Casual 5 min · Regular 10 · Serious 20"],"Chips and segmented control only; device language pre-selected","Nothing chosen: button disabled with hint"],
+[5,"Voice Permission","Build trust before the OS microphone prompt.",["Mic illustration","3 privacy promises: noise filtered on phone, audio not stored by default, you control memory","'Enable microphone' and 'Not now — tap mode'"],"One button opens OS prompt","Denied: tap mode + 'Open settings' guide"],
+[6,"Adaptive Voice Assessment","Find level through a 60–120 s real conversation, not a test.",["Companion asks questions; live subtitles for both sides","Difficulty meter rising/falling","Ring timer that ends early when confident","Help chips: Slower · Explain in Hindi · Skip"],"Just speak; chips if stuck","6 s silence: suggested answers appear"],
+[7,"Learning DNA (Result)","Honest, motivating result.",["CEFR level with range and confidence (e.g. B1, range A2+–B1+, 82%)","Five skill bars: Speaking, Listening, Grammar, Vocabulary, Pronunciation","Strength + focus chips","First milestone with time estimate","'Save my progress' button"],"Tap a skill to hear your best moment; one button","Low confidence: 'We'll refine after 3 chats'"],
+[8,"Account Creation","Save progress after value is shown.",["Continue with Google","Phone number suggested by the OS (tap 'Use')","OTP boxes auto-filled, 'Code detected' status","Optional toggle: weekly progress on WhatsApp"],"Tap suggested number; OTP auto-read","OTP fails: resend timer + 'Call me instead'"],
+[9,"Companion Selection","Choose a personality by hearing it.",["Large companion card: name, role, personality tags","▶ 3-second voice sample","Row of small avatars to switch","'Talk with <name>' button"],"Swipe carousel; tap ▶; one button","Offline: show subtitle of sample line"],
+[10,"Daily Rhythm","Set daily touchpoints that feel like a friend calling.",["Morning / Lunch / Night slots with on/off toggle and time chip","Daily goal stepper (5/10/20 min)","Smart timing + quiet hours toggle","'Start' button"],"Time chips and stepper, no clock typing","Notifications denied: in-app nudges only"]]],
+["B. Learning (12 screens)",[
+[11,"Home","One hero: the companion. Tap and talk.",["Greeting, streak count, daily-goal ring","Big companion orb with memory-based opener ('How did yesterday's interview go?')","Two cards: Today's story episode · Words due for practice","Bottom nav: Home · Explore · Progress · Profile"],"Tap orb = start call; long-press = switch companion","New user: opener 'Tell me about your day'"],
+[12,"Live Conversation","The core screen: a natural voice call.",["Companion orb reacts to voice; waveform for the user","Live subtitles (toggle)","Correction side card: 'goed → went'","Emotion cue: 'Sensed hesitation — slowing down'","Timer + topic","Controls: Slow · Explain in Hindi · Hint · Pause · End"],"Speak; interrupt anytime; icon buttons only","Weak network: lite voice + auto-reconnect"],
+[13,"Recap","Turn the chat into measurable progress in 20 seconds.",["XP earned, minutes, words per minute","Three score rings: Fluency, Grammar, Pronunciation","Top 3 fixes with ▶ correct audio","New words auto-added to practice","'Practise 5 words' button"],"Tap ▶ to hear; swipe a fix away = known","Analysis in progress: scores first, details load in"],
+[14,"Vocabulary Studio","Voice flashcards with spaced repetition from own mistakes.",["Word + pronunciation guide + example from the user's own chat","Listen button; big mic to speak","Syllable colours (green/yellow/red) + feedback line","Due counter, session dots"],"Swipe right = got it, left = again; hold mic","Nothing due: 'All caught up — talk to learn more'"],
+[15,"Explore","Browse everything to talk about.",["Chips: For you · Scenarios · Games · Stories · Companions","'Because your goal is Career' row","Cards with level and duration","Voice search button"],"Tap cards; voice search; no text field","Pro-only cards show a lock"],
+[16,"Companion Profile","Know a companion before calling.",["Avatar, name, role, goal-match %","Personality meters: patience, strictness, humour","'Talks about' topic chips","Voice sample, 'Call' button"],"Tap a topic chip = call starts on that topic","Pro companion: sample still free"],
+[17,"Scenario Simulation","Roleplay a real situation with a mission.",["Scene title (e.g. Job Interview · TechCorp)","Role cards: You / AI","3-step mission checklist","Difficulty: Easy · Normal · Hard; AI mood: Friendly · Formal · Tough","'Enter scene' button"],"Chips only; missions tick automatically as you speak","Mission failed: replay with hints, no penalty"],
+[18,"Voice Game Arena","Fast voice games for 2-minute breaks.",["Score, combo, lives, countdown ring","Game board (e.g. word chain list)","Listening orb with instant ✓ / ✗","Hint and pause chips"],"Speak your move; tap hint","Game over: share card + play again"],
+[19,"Story Universe","Daily branching voice-drama.",["Episode title, season, language and level","'Previously' 15 s recap","Character line + 'What do you do?'","Two decision chips","Season progress bar"],"Say or tap the choice","Next episode locked until tomorrow"],
+[20,"Progress Dashboard","Show progress clearly.",["Level progress (B1 → B1+) with estimate","Weekly minutes bar chart","Tiles: words learned, words per minute, filler words ↓","Skill radar (5 skills)","Week / Month chips"],"Tap a tile for history","First week: 'Trends appear after 3 chats'"],
+[21,"Conversation Timeline","History of every session.",["List: companion, topic, date, duration, score","Expanded session: transcript with pronunciation heatmap (green/yellow/red words)","'You vs native' audio compare","Filter chips by companion"],"Tap a word to hear both versions","Empty: 'Your first chat will appear here'"],
+[22,"Skill Galaxy","All micro-skills as a living map.",["Clusters: Grammar, Small talk, Career, Travel…","Mastered / growing / locked states","Count (e.g. 86 / 312)","'Next unlock' card with 2-min practice"],"Pinch / pan; tap a skill = targeted 2-min chat","Reduce-motion: simple grid view"]]],
+["C. Control & System (5 screens)",[
+[23,"Control Center (Profile & Settings)","Full control of the AI using toggles only.",["Correction style: Gentle / Balanced / Strict","Voice speed slider; subtitles, emotion-adaptive, haptics, smart reminders toggles","Memory: 'Kai remembers 14 things — Manage'","Languages, privacy (delete transcripts/recordings), theme Dark / Light / Auto"],"Segmented controls, sliders, toggles; hold-to-confirm deletes","Destructive actions need a second confirmation"],
+[24,"Membership","Clear, honest plans.",["Free / Pro / Family cards, recommended plan highlighted","Monthly / yearly toggle with saving","Feature icons","'Start Pro — pay with UPI'; cancel-anytime note"],"Tap plan → native UPI / Play Billing sheet","Payment failed: retry or choose another UPI app"],
+[25,"Incoming Call","Daily habit engine that feels like a friend calling.",["Full-screen call UI: '<Companion> is calling…'","Topic preview + duration (e.g. 'Lunch chat · 3 min')","Answer · Snooze 15 min · Decline"],"Swipe up to answer; tap snooze","Ignored 3 times: frequency reduces automatically"],
+[26,"Achievement Celebration","Reward streaks, level-ups and missions.",["Animated badge (e.g. 14-day streak) + XP","Companion congratulates in its voice","Auto-generated share card","Share · Continue"],"Tap share → WhatsApp / Instagram; tap to continue","Reduce-motion: static badge"],
+[27,"Explain Sheet","Explain a rule in the native language during a call.",["Bottom sheet over the dimmed call","Rule in Hindi (e.g. go → went)","Two examples with ▶ audio","Say-it-once mini check","'Got it — continue' returns to same moment"],"Opened from the Explain button in the call","No recent mistake: shows last 3 fixes"]]]];
+const esc=t=>t.replace(/</g,'&lt;').replace(/>/g,'&gt;');
+let h='';
+for(const [g,rows] of S){
+  h+=`<h3>${g}</h3><table><tr><th class="n">#</th><th style="width:17%">Screen</th><th style="width:38%">What's on the screen</th><th style="width:22%">Zero-typing interaction</th><th>Edge state</th></tr>`;
+  h+=rows.map(r=>`<tr><td class="n">${r[0]}</td><td><b>${r[1]}</b><br><span style="color:#555d6e">${r[2]}</span></td><td><ul>${r[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></td><td>${r[4]}</td><td>${r[5]}</td></tr>`).join('');
+  h+='</table>';
+}
+document.getElementById('screens').innerHTML=h;
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+node_modules
+dist
+.env
+
+# Android (Capacitor) build outputs and machine-local files
+android/.gradle/
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/build/
+android/local.properties
+android/.kotlin/
+*.apk
+*.aab
+*.jks
+*.keystore
+keystore*.properties

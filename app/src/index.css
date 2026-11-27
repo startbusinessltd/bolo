@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root, :root[data-theme='dark'] {
+  --bg: 10 10 13; --surface: 19 19 24; --surface2: 28 28 35; --line: 255 255 255;
+  --ink: 246 246 248; --muted: 162 162 176; --dim: 112 112 128;
+  /* single brand accent "Iris" (token names kept: cyan = accent, violet = accent light) */
+  --cyan: 139 116 255; --violet: 184 164 255; --mint: 52 211 153; --amber: 255 181 71; --rose: 255 92 122;
+  --line-a: 0.08; --card-a: 1; color-scheme: dark;
+}
+:root[data-theme='light'] {
+  --bg: 246 246 249; --surface: 255 255 255; --surface2: 237 237 243; --line: 17 17 26;
+  --ink: 17 17 24; --muted: 90 90 108; --dim: 128 128 146;
+  --cyan: 98 72 232; --violet: 132 104 245; --mint: 13 148 100; --amber: 180 110 8; --rose: 210 50 85;
+  --line-a: 0.09; --card-a: 1; color-scheme: light;
+}
+* { -webkit-tap-highlight-color: transparent; }
+html, body, #root { height: 100%; }
+body { margin: 0; background: rgb(var(--bg)); color: rgb(var(--ink)); font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overscroll-behavior: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid rgb(var(--cyan)); outline-offset: 2px; border-radius: 12px; }
+.no-scrollbar::-webkit-scrollbar { display: none; } .no-scrollbar { scrollbar-width: none; }
+
+@layer components {
+  .glass { background: rgb(var(--surface)); border: 1px solid rgb(var(--line) / var(--line-a)); }
+  .hairline { border: 1px solid rgb(var(--line) / var(--line-a)); }
+  .grad-text { color: rgb(var(--cyan)); }
+  .accent { color: rgb(var(--cyan)); }
+  .grad-btn { background: linear-gradient(135deg, #6a4df5, #8b74ff 55%, #a48dff); color: #fff; }
+  .eyebrow { font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(var(--muted)); }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }

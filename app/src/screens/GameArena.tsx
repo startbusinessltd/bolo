@@ -1,0 +1,276 @@
+import { AnimatePresence, motion } from 'framer-motion';
+import { Heart, Lightbulb, Mic, MicOff, Pause, Play, RotateCcw, Trophy, Zap } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import { Button, Chip, CountUp, IconBadge, PhotoCard, Pill, Ring, Screen, Swoosh, Title, item, spring, stagger } from '@/components/ui';
+import { Orb, type OrbState } from '@/components/Orb';
+import { companionById, gameById, langByCode } from '@/lib/data';
+import { useStore, type Turn } from '@/lib/store';
+import { api } from '@/lib/api';
+import { audioCtx, ensureMic, listenOnce, speak, stopListening, stopSpeaking } from '@/lib/voice';
+import { Caption, NumDot, iconFor } from './parts/ExploreParts';
+import { Debate, Twenty, Twister, WordChain, type GameCtx } from './parts/ExploreGames';
+
+type Status = 'ready' | 'playing' | 'paused' | 'over';
+const HOW: Record<string, string[]> = {
+  wordchain: ['Bolo says a word.', 'You say a word that starts with its last letter.', '12 seconds a turn. No repeats.'],
+  twenty: ['Bolo thinks of something.', 'Ask yes or no questions by voice.', 'Guess it in 20 questions or fewer.'],
+  twister: ['Read the twister on screen.', 'Tap the orb and say it clearly.', '5 rounds. Every matched word scores.'],
+  debate: ['You get a topic and a side.', 'Tap the orb and argue for up to 45 seconds.', 'Bolo scores your argument.'],
+};
+const BOARDS = { wordchain: WordChain, twenty: Twenty, twister: Twister, debate: Debate } as const;
+const STATUS_LINE: Record<OrbState, string> = { idle: 'Tap the orb to speak', listening: 'Listening… tap to send', thinking: 'Thinking…', speaking: 'Speaking…', paused: 'Paused' };
+
+const bestKey = (id: string) => `bolo-best-${id}`;
+const readBest = (id: string) => { try { return Number(localStorage.getItem(bestKey(id))) || 0; } catch { return 0; } };
+const writeBest = (id: string, n: number) => { try { localStorage.setItem(bestKey(id), String(n)); } catch { /* storage off */ } };
+
+export default function GameArena() {
+  const { id = '' } = useParams();
+  const navigate = useNavigate();
+  const game = gameById(id);
+  const learnLang = useStore((s) => s.learnLang);
+  const companion = companionById(useStore((s) => s.companionId));
+  const language = langByCode(learnLang);
+
+  const [status, setStatus] = useState<Status>('ready');
+  const [run, setRun] = useState(0);
+  const [score, setScore] = useState(0);
+  const [combo, setCombo] = useState(1);
+  const [lives, setLives] = useState(3);
+  const [orb, setOrbState] = useState<OrbState>('idle');
+  const [ring, setRing] = useState({ value: 100, text: '' });
+  const [hint, setHint] = useState('');
+  const [hintOpen, setHintOpen] = useState(false);
+  const [resumeTick, setResumeTick] = useState(0);
+  const [micNote, setMicNote] = useState(false);
+  const [starting, setStarting] = useState(false);
+  const [result, setResult] = useState<{ score: number; best: number; xp: number; newBest: boolean } | null>(null);
+
+  const r = useRef({
+    status: 'ready' as Status, mounted: true, score: 0, combo: 1, lives: 3, orb: 'idle' as OrbState, hearId: 0, seconds: 0, spoken: 0,
+    turns: [] as Turn[], timer: { total: 0, left: 0, running: false, shown: -1, onExpire: () => {} }, tap: null as (() => void) | null, hintAction: null as (() => void) | null,
+  }).current;
+
+  useEffect(() => { r.mounted = true; return () => { r.mounted = false; r.hearId++; stopListening(false); stopSpeaking(); }; }, [r]);
+
+  const engine = useMemo(() => {
+    const go = (s: Status) => { r.status = s; setStatus(s); };
+    const live = () => r.mounted && r.status === 'playing';
+    const setOrb = (s: OrbState) => { r.orb = s; setOrbState(s); };
+    const pause = () => { if (r.status !== 'playing') return; go('paused'); r.hearId++; stopListening(false); stopSpeaking(); setOrb('paused'); };
+    const resume = () => { if (r.status !== 'paused') return; go('playing'); setOrb('idle'); setResumeTick((t) => t + 1); };
+
+    const finish = () => {
+      if (r.status === 'over' || r.status === 'ready') return;
+      go('over'); r.hearId++; r.timer.running = false; stopListening(false); stopSpeaking(); setOrb('idle');
+      const sc = r.score, xp = Math.round(sc / 10) + 5, prev = readBest(game.id), newBest = sc > prev;
+      if (newBest) writeBest(game.id, sc);
+      const st = useStore.getState();
+      // addSession already credits session.xp, so only one of the two paths runs.
+      if (r.spoken >= 3) st.addSession({ id: String(Date.now()), date: Date.now(), seconds: Math.round(r.seconds), companionId: st.companionId, topic: game.title, kind: 'game', transcript: r.turns.slice(), xp });
+      else st.addXp(xp);
+      setResult({ score: sc, best: Math.max(prev, sc), xp, newBest });
+      if (sc > 100 && newBest) window.setTimeout(() => { if (r.mounted) useStore.getState().celebrate({ kind: 'game', title: 'New high score!', sub: game.title, xp }); }, 900);
+    };
+
+    const ctx: GameCtx = {
+      lang: learnLang, langName: language.name,
+      live,
+      setOrb,
+      hear: async (o = {}) => {
+        if (!live()) return null;
+        const my = ++r.hearId;
+        if (!(await ensureMic())) { setMicNote(true); pause(); return null; }
+        if (!live() || my !== r.hearId) return null;
+        setOrb('listening');
+        const res = await listenOnce({ noSpeechMs: 7000, endSilenceMs: 900, ...o });
+        if (!live() || my !== r.hearId || res.reason === 'cancel') return null;
+        if (!res.blob) { setOrb('idle'); return ''; }
+        setOrb('thinking');
+        const text = (await api.stt(res.blob, learnLang)).trim();
+        if (!live() || my !== r.hearId) return null;
+        setOrb('idle');
+        return text;
+      },
+      say: async (text, o) => {
+        if (!live()) return;
+        setOrb('speaking');
+        await speak(text, { lang: o?.lang ?? learnLang, voice: companion.voice, rate: o?.rate });
+        if (live() && r.orb === 'speaking') setOrb('idle');
+      },
+      addScore: (n) => { r.score += Math.max(0, Math.round(n)); setScore(r.score); },
+      hit: (base) => { r.score += Math.round(base * r.combo); r.combo += 1; setScore(r.score); setCombo(r.combo); },
+      miss: () => { r.combo = 1; r.lives = Math.max(0, r.lives - 1); setCombo(1); setLives(r.lives); if (r.lives === 0) finish(); return r.lives; },
+      startTimer: (sec, onExpire) => { r.timer = { total: sec, left: sec, running: true, shown: sec, onExpire }; setRing({ value: 100, text: String(sec) }); },
+      stopTimer: () => { r.timer.running = false; },
+      setRing: (value, text) => { r.timer.running = false; setRing({ value, text }); },
+      setHint: (text, action) => { r.hintAction = action ?? null; setHint(text); },
+      onTap: (fn) => { r.tap = fn; },
+      log: (role, text) => { if (!text) return; r.turns.push({ role, content: text }); if (role === 'user') r.spoken += 1; },
+      end: finish,
+    };
+    return { ctx, go, live, setOrb, pause, resume, finish };
+  }, [r, game.id, game.title, learnLang, language.name, companion.voice]);
+
+  // game clock + turn countdown (the countdown only runs while it is the learner's move)
+  useEffect(() => {
+    if (status !== 'playing') return;
+    const iv = window.setInterval(() => {
+      r.seconds += 0.1;
+      const t = r.timer;
+      if (!t.running || (r.orb !== 'listening' && r.orb !== 'idle')) return;
+      t.left -= 0.1;
+      const shown = Math.max(0, Math.ceil(t.left));
+      if (shown !== t.shown) { t.shown = shown; setRing({ value: (shown / t.total) * 100, text: String(shown) }); }
+      if (t.left <= 0) { t.running = false; t.onExpire(); }
+    }, 100);
+    return () => clearInterval(iv);
+  }, [status, r]);
+
+  const begin = async () => {
+    if (starting) return;
+    setStarting(true); setMicNote(false);
+    audioCtx();
+    const ok = await ensureMic();
+    if (!r.mounted) return;
+    setStarting(false);
+    if (!ok) { setMicNote(true); return; }
+    Object.assign(r, { score: 0, combo: 1, lives: 3, seconds: 0, spoken: 0, turns: [], tap: null, hintAction: null });
+    r.timer.running = false; r.hearId++;
+    setScore(0); setCombo(1); setLives(3); setRing({ value: 100, text: '' }); setHint(''); setHintOpen(false); setResult(null);
+    engine.setOrb('idle'); setRun((n) => n + 1); engine.go('playing');
+  };
+
+  const orbTap = () => {
+    if (status !== 'playing') { if (status === 'paused') engine.resume(); return; }
+    if (r.orb === 'listening') stopListening(true);
+    else if (r.orb === 'speaking') stopSpeaking();
+    else if (r.orb === 'idle') r.tap?.();
+  };
+  const showHint = () => { setHintOpen((o) => !o); if (!hintOpen && r.orb === 'idle' && r.status === 'playing') r.hintAction?.(); };
+
+  const Board = BOARDS[game.id as keyof typeof BOARDS] ?? WordChain;
+  const GameIcon = iconFor(game.icon);
+  const inPlay = status === 'playing' || status === 'paused';
+  const low = r.timer.running && Number(ring.text) <= 3;
+
+  const footer = status === 'ready'
+    ? <Button icon={<Play size={18} />} onClick={begin} disabled={starting}>{starting ? 'Getting ready…' : 'Start'}</Button>
+    : status === 'over'
+      ? <div className="flex gap-3"><Button variant="ghost" className="flex-1" onClick={() => navigate('/explore')}>Done</Button><Button className="flex-1" icon={<RotateCcw size={18} />} onClick={begin} disabled={starting}>Play again</Button></div>
+      : undefined;
+
+  const titleWords = game.title.split(' ');
+  const titleTail = titleWords.length > 1 ? titleWords.pop() : undefined;
+  const best = readBest(game.id);
+  const headline = result ? (result.newBest && result.score > 0 ? 'New best' : lives === 0 ? 'Out of lives' : 'Game over') : '';
+
+  return (
+    <Screen back title={status === 'ready' ? undefined : game.title} scroll={false} footer={footer}>
+      <div className="h-full flex flex-col">
+        {/* HUD */}
+        {inPlay && (
+          <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="shrink-0 pb-3">
+            <div className="grid grid-cols-3 gap-2">
+              <div className="glass rounded-xl2 px-3 py-2.5">
+                <Caption className="!text-[12px]">Score</Caption>
+                <div className="font-display font-extrabold text-[28px] leading-none mt-1.5"><CountUp to={score} duration={0.4} /></div>
+              </div>
+              <div className="glass rounded-xl2 px-3 py-2.5">
+                <Caption className="!text-[12px]">Combo</Caption>
+                <motion.div key={combo} initial={{ scale: 1.2 }} animate={{ scale: 1 }} transition={spring} className={`font-display font-extrabold text-[28px] leading-none mt-1.5 tabular-nums flex items-center gap-1 origin-left ${combo > 1 ? 'text-cyan' : ''}`}><Zap size={18} />×{combo}</motion.div>
+              </div>
+              <div className="glass rounded-xl2 px-3 py-2.5">
+                <Caption className="!text-[12px]">Lives</Caption>
+                <div className="flex gap-1 mt-1.5 h-7 items-center" role="img" aria-label={`${lives} lives left`}>
+                  {[0, 1, 2].map((i) => <motion.span key={i} animate={{ scale: i < lives ? 1 : 0.8, opacity: i < lives ? 1 : 0.35 }} transition={spring}><Heart size={20} className={i < lives ? 'text-rose' : 'text-dim'} fill={i < lives ? 'currentColor' : 'none'} /></motion.span>)}
+                </div>
+              </div>
+            </div>
+            <div className="flex justify-center pt-3">
+              <Ring value={ring.value} size={52} stroke={4} color={low ? 'rgb(var(--rose))' : 'rgb(var(--cyan))'} label={undefined}><span className="tabular-nums">{ring.text}</span></Ring>
+            </div>
+          </motion.div>
+        )}
+
+        {/* board */}
+        <div className="relative flex-1 min-h-0">
+          {status === 'ready' && (
+            <motion.div variants={stagger} initial="hidden" animate="show" className="h-full overflow-y-auto no-scrollbar space-y-3 pb-4">
+              <motion.div variants={item}>
+                <PhotoCard image={game.image} side="cover" minH={200}>
+                  <div className="flex items-center gap-2">
+                    <IconBadge size={44}><GameIcon size={20} strokeWidth={2.2} /></IconBadge>
+                    {best > 0 && <Pill icon={<Trophy size={14} className="text-cyan" />}>Best {best}</Pill>}
+                  </div>
+                  <Title lead={`Played in ${language.name}`} className="mt-3">{titleWords.join(' ')}{titleTail && <> <em>{titleTail}</em></>}</Title>
+                  <p className="text-muted text-[14px] mt-1.5 leading-snug">{game.blurb}</p>
+                </PhotoCard>
+              </motion.div>
+              <motion.div variants={item} className="glass rounded-xl3 p-4">
+                <div className="font-display font-bold text-[16px]">How to play</div>
+                <ol className="mt-3.5 space-y-3.5">
+                  {(HOW[game.id] ?? []).map((line, i) => (
+                    <li key={line} className="flex items-center gap-3 text-[15px] leading-snug"><NumDot n={i + 1} />{line}</li>
+                  ))}
+                </ol>
+              </motion.div>
+              {micNote && <p className="text-[13px] text-amber flex items-center gap-2"><MicOff size={14} />Allow the microphone to play.</p>}
+            </motion.div>
+          )}
+
+          {inPlay && (
+            <div className={`h-full overflow-y-auto no-scrollbar transition-opacity ${status === 'paused' ? 'opacity-30' : ''}`}>
+              <Board key={run} ctx={engine.ctx} resumeTick={resumeTick} />
+            </div>
+          )}
+          <AnimatePresence>
+            {status === 'paused' && (
+              <motion.div key="paused" initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 grid place-items-center">
+                <div className="text-center">
+                  <div className="font-display font-extrabold text-[26px]">Paused</div>
+                  <p className="text-muted text-[14px] mt-1">{micNote ? 'Allow the microphone, then resume.' : 'Tap resume when you are ready.'}</p>
+                </div>
+              </motion.div>
+            )}
+            {inPlay && hintOpen && hint && (
+              <motion.div key="hint" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 12 }} onClick={() => setHintOpen(false)} role="status" className="absolute left-0 right-0 bottom-2 rounded-xl2 bg-surface2 border border-cyan/60 px-4 py-3 text-[14px] flex items-start gap-2.5">
+                <Lightbulb size={16} className="text-cyan shrink-0 mt-0.5" />{hint}
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {status === 'over' && result && (
+            <motion.div variants={stagger} initial="hidden" animate="show" className="h-full flex flex-col justify-center gap-3">
+              <motion.div variants={item} className="relative overflow-hidden glass rounded-xl3 p-5">
+                <Swoosh />
+                <div className="relative">
+                  <div className="flex items-center gap-2.5"><IconBadge><Trophy size={18} /></IconBadge><span className="font-display font-bold text-[16px]">{headline}</span></div>
+                  <div className="font-display font-extrabold text-[64px] leading-none tracking-tight mt-5"><CountUp to={result.score} duration={1.1} /></div>
+                  <Caption className="mt-1.5">points in {game.title}</Caption>
+                </div>
+              </motion.div>
+              <motion.div variants={item} className="grid grid-cols-2 gap-3">
+                <div className="glass rounded-xl3 p-4"><Caption>Best</Caption><div className="font-display font-extrabold text-[32px] leading-none tabular-nums mt-2">{result.best}</div></div>
+                <div className="glass rounded-xl3 p-4"><Caption>XP earned</Caption><div className="font-display font-extrabold text-[32px] leading-none text-cyan mt-2">+<CountUp to={result.xp} /></div></div>
+              </motion.div>
+            </motion.div>
+          )}
+        </div>
+
+        {/* mic + controls */}
+        {inPlay && (
+          <div className="shrink-0 pt-1 pb-[max(10px,env(safe-area-inset-bottom))]">
+            <div className="flex items-center justify-between">
+              <Chip icon={<Lightbulb size={16} />} active={hintOpen} onClick={showHint} className={hint ? '' : 'opacity-40 pointer-events-none'}>Hint</Chip>
+              <Orb size={72} state={orb} onClick={orbTap} label={STATUS_LINE[orb]} className="-my-5">{status === 'paused' ? <Play size={26} /> : <Mic size={26} />}</Orb>
+              <Chip icon={status === 'paused' ? <Play size={16} /> : <Pause size={16} />} active={status === 'paused'} onClick={status === 'paused' ? engine.resume : engine.pause}>{status === 'paused' ? 'Resume' : 'Pause'}</Chip>
+            </div>
+            <p className="text-center text-[13px] text-muted mt-1" aria-live="polite">{STATUS_LINE[orb]}</p>
+          </div>
+        )}
+      </div>
+    </Screen>
+  );
+}

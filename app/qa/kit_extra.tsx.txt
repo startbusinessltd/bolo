@@ -1,0 +1,62 @@
+/** Quiet page backdrop: one soft accent glow at the top. Put once behind a screen's content. */
+export function Aurora(_props: { hue?: [string, string] } = {}) {
+  return (
+    <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
+      <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[620px] h-[420px] rounded-full" style={{ background: 'radial-gradient(closest-side, rgb(var(--cyan) / 0.22), transparent)' }} />
+    </div>
+  );
+}
+
+/** Screen heading: small muted lead line + big two-tone title. Wrap the accent word in <em>: <Title lead="Rest and recover">Your <em>sleep</em></Title> */
+export function Title({ lead, children, className = '' }: { lead?: ReactNode; children: ReactNode; className?: string }) {
+  return (
+    <div className={className}>
+      {lead && <p className="text-[15px] text-muted mb-1">{lead}</p>}
+      <h1 className="font-display font-extrabold text-[30px] leading-[1.1] tracking-tight [&_em]:not-italic [&_em]:text-cyan">{children}</h1>
+    </div>
+  );
+}
+
+/** Image with graceful fallback (renders nothing if the file is missing, so the parent's background shows). */
+export function Img({ src, alt = '', className = '' }: { src?: string; alt?: string; className?: string }) {
+  const [ok, setOk] = useState(true);
+  if (!src || !ok) return null;
+  return <img src={src} alt={alt} loading="lazy" draggable={false} onError={() => setOk(false)} className={className} />;
+}
+
+/**
+ * Hero card with a photo that fades into the card colour.
+ * `side="right"`: photo on the right, content on the left. `side="cover"`: full-bleed photo with a bottom fade.
+ */
+export function PhotoCard({ image, side = 'cover', children, className = '', onClick, minH = 180 }: { image?: string; side?: 'cover' | 'right'; children: ReactNode; className?: string; onClick?: () => void; minH?: number }) {
+  return (
+    <motion.div onClick={onClick ? () => { haptic(); onClick(); } : undefined} whileTap={onClick ? { scale: 0.985 } : undefined} role={onClick ? 'button' : undefined} tabIndex={onClick ? 0 : undefined}
+      className={`relative overflow-hidden rounded-xl3 hairline bg-surface ${onClick ? 'cursor-pointer' : ''} ${className}`} style={{ minHeight: minH }}>
+      <div aria-hidden className="absolute inset-0" style={{ background: 'radial-gradient(120% 90% at 100% 0%, rgb(var(--cyan) / 0.28), transparent 60%)' }} />
+      <Img src={image} className={side === 'right' ? 'absolute top-0 right-0 h-full w-[62%] object-cover' : 'absolute inset-0 w-full h-full object-cover'} />
+      <div aria-hidden className="absolute inset-0" style={{ background: side === 'right' ? 'linear-gradient(90deg, rgb(var(--surface)) 34%, rgb(var(--surface) / 0.55) 58%, transparent 90%)' : 'linear-gradient(180deg, rgb(var(--surface) / 0.05) 20%, rgb(var(--surface) / 0.7) 62%, rgb(var(--surface)) 100%)' }} />
+      <div className="relative h-full p-4 flex flex-col justify-end" style={{ minHeight: minH }}>{children}</div>
+    </motion.div>
+  );
+}
+
+/** Decorative accent streak for a card corner (place inside a `relative overflow-hidden` card). */
+export function Swoosh({ className = '' }: { className?: string }) {
+  return (
+    <svg aria-hidden viewBox="0 0 200 120" className={`absolute right-0 bottom-0 w-[58%] pointer-events-none ${className}`} fill="none">
+      <path d="M40 130 C 90 80, 140 70, 210 10" stroke="rgb(var(--cyan))" strokeOpacity="0.55" strokeWidth="10" strokeLinecap="round" />
+      <path d="M70 130 C 120 90, 160 80, 215 40" stroke="rgb(var(--violet))" strokeOpacity="0.3" strokeWidth="4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** Round accent icon badge used at the top-left of metric cards. */
+export function IconBadge({ children, size = 40, tone = 'solid' }: { children: ReactNode; size?: number; tone?: 'solid' | 'soft' }) {
+  return <div className={`rounded-full grid place-items-center shrink-0 ${tone === 'solid' ? 'grad-btn shadow-glow' : 'bg-cyan/15 text-cyan'}`} style={{ width: size, height: size }}>{children}</div>;
+}
+
+/** Small status pill: <Pill tone="accent" icon={<Flame size={14} />}>15 days left</Pill> */
+export function Pill({ children, icon, tone = 'neutral' }: { children: ReactNode; icon?: ReactNode; tone?: 'neutral' | 'accent' | 'solid' | 'mint' | 'amber' | 'rose' }) {
+  const t = { neutral: 'bg-ink/5 text-ink/90 hairline', accent: 'text-cyan border border-cyan/60', solid: 'grad-btn', mint: 'text-mint bg-mint/10 border border-mint/40', amber: 'text-amber bg-amber/10 border border-amber/40', rose: 'text-rose bg-rose/10 border border-rose/40' }[tone];
+  return <span className={`inline-flex items-center gap-1.5 h-8 px-3 rounded-full text-[13px] font-semibold whitespace-nowrap ${t}`}>{icon}{children}</span>;
+}
