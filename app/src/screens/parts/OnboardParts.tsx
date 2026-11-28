@@ -4,8 +4,11 @@ import type { ReactNode } from 'react';
 import { Bar, Title, item } from '@/components/ui';
 import type { Dna } from '@/lib/store';
 
-/** Step progress shown at the top of the setup steps. */
-export function StepBar({ value, step, total = 4 }: { value: number; step: number; total?: number }) {
+/** Number of setup screens after sign-in (language … identity). */
+export const SETUP_STEPS = 9;
+/** Step progress shown at the top of the setup steps: `step` of the whole setup, so the bar is only full at the end. */
+export function StepBar({ step, total = SETUP_STEPS }: { step: number; total?: number }) {
+  const value = Math.round((step / total) * 100);
   return (
     <motion.div variants={item} className="mb-6">
       <div className="flex items-center justify-between mb-2">

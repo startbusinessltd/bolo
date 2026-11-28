@@ -21,7 +21,7 @@ export default function Goal() {
     <Screen back footer={<Button disabled={goals.length === 0} icon={<ArrowRight size={20} />} onClick={() => navigate('/permission')}>Continue</Button>}>
       <Aurora />
       <motion.div variants={stagger} initial="hidden" animate="show" className="pb-6">
-        <StepBar value={50} step={2} />
+        <StepBar step={2} />
         <Heading lead="Why are you learning?">Your <em>mission</em></Heading>
 
         <motion.div variants={item} className="grid grid-cols-3 gap-3">

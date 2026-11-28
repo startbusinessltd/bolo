@@ -76,8 +76,7 @@ export default function Assessment() {
   const skip = () => {
     if (done.current) return; done.current = true;
     stop(); stopSpeaking();
-    useStore.getState().set({ dna: DEFAULT_DNA });
-    navigate('/dna', { replace: true });
+    later();   // no level is stored for a check that was skipped: an unmeasured level stays unmeasured
   };
 
   const openExplain = async () => {
@@ -100,7 +99,7 @@ export default function Assessment() {
 
   return (
     <Screen back
-      right={live ? <Ring size={44} stroke={3} value={Math.min(100, (c.seconds / LIMIT) * 100)}><span className="tabular-nums text-[11px] font-semibold">{mmss(Math.min(c.seconds, LIMIT))}</span></Ring> : undefined}
+      right={live ? <Ring size={48} stroke={3} value={Math.min(100, (c.seconds / LIMIT) * 100)}><span className="tabular-nums text-[12px] font-semibold">{mmss(Math.min(c.seconds, LIMIT))}</span></Ring> : undefined}
       footer={
         stage === 'intro' ? <Button icon={<Mic size={20} />} onClick={begin}>Start level check</Button>
           : live && n >= 2 ? <Button variant="soft" icon={<Check size={20} />} onClick={() => void finish()}>I’m done</Button>
@@ -140,7 +139,7 @@ export default function Assessment() {
 
           <div className="flex flex-col items-center">
             <Orb size={96} image={kai.image} state={c.phase} onClick={c.interrupt} label="Tap to interrupt">K</Orb>
-            <div className="text-center text-[13px] text-muted -mt-3 mb-4" aria-live="polite">{PHASE_LABEL[c.phase]}</div>
+            <div className="text-center text-[13px] text-muted -mt-3 mb-4" aria-live="polite">{c.trouble ? <span className="text-amber">{c.trouble === 'offline' ? 'Your phone is offline. Kai cannot hear you.' : c.trouble === 'unreachable' ? 'Cannot reach Kai. Check your internet.' : 'Kai is not available right now.'}</span> : PHASE_LABEL[c.phase]}</div>
           </div>
 
           <div className="mb-3">
@@ -162,7 +161,7 @@ export default function Assessment() {
           </AnimatePresence>
 
           <div className="min-h-[68px] mt-3 px-1 flex flex-col justify-center">
-            {c.phase === 'listening' ? <div className="w-full"><Wave /></div>
+            {c.phase === 'listening' && !c.trouble ? <div className="w-full"><Wave /></div>
               : lastUser ? (
                 <motion.div key={lastUser} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
                   <div className="text-[12px] text-dim mb-0.5">You said</div>
@@ -182,6 +181,7 @@ export default function Assessment() {
           <div className="flex flex-wrap gap-2 mt-4">
             <Chip icon={<Turtle size={16} />} onClick={() => void c.replay()}>Slower</Chip>
             <Chip icon={<Languages size={16} />} onClick={() => void openExplain()}>Explain in {explainName}</Chip>
+            {c.trouble && <Chip icon={<RotateCcw size={16} />} onClick={() => void c.retry()} className="!text-cyan !border-cyan/60">Try again</Chip>}
             <Chip icon={<SkipForward size={16} />} onClick={skip}>Skip</Chip>
           </div>
         </div>

@@ -6,6 +6,7 @@ import { Aurora, Button, Card, IconBadge, PhotoCard, Screen, item, stagger } fro
 import { HERO } from '@/lib/data';
 import { haptic } from '@/lib/store';
 import { ensureMic } from '@/lib/voice';
+import { MIC_BLOCKED_HELP } from '@/native';
 import { Heading, StepBar } from './parts/OnboardParts';
 
 const PROMISES = [
@@ -42,7 +43,7 @@ export default function Permission() {
       }>
       <Aurora />
       <motion.div variants={stagger} initial="hidden" animate="show" className="pb-6">
-        <StepBar value={75} step={3} />
+        <StepBar step={3} />
         <Heading lead="Bolo listens only while you talk">Your <em>voice</em></Heading>
 
         <motion.div variants={item}>
@@ -66,7 +67,7 @@ export default function Permission() {
           {state === 'denied' && (
             <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} role="alert" className="mt-3 rounded-xl3 p-4 bg-rose/10 border border-rose/40">
               <div className="flex items-center gap-2 font-display font-bold text-rose"><MicOff size={18} />Microphone is blocked</div>
-              <p className="text-[14px] text-ink/85 mt-2">Tap the lock icon in your browser’s address bar, set Microphone to Allow, then try again.</p>
+              <p className="text-[14px] text-ink/85 mt-2">{MIC_BLOCKED_HELP} You can also continue in tap mode.</p>
             </motion.div>
           )}
         </AnimatePresence>

@@ -19,6 +19,7 @@ export default function CompanionSelect() {
   const [playing, setPlaying] = useState<string | null>(null);
   const [width, setWidth] = useState(372);
   const wrap = useRef<HTMLDivElement>(null);
+  const strip = useRef<HTMLDivElement>(null);
   const x = useMotionValue(0);
   const current = COMPANIONS[index];
   const cardW = Math.max(240, width - 64);
@@ -32,6 +33,11 @@ export default function CompanionSelect() {
   }, []);
   useEffect(() => { const a = animate(x, -index * step, spring); return () => a.stop(); }, [index, step, x]);
   useEffect(() => () => stopSpeaking(), []);
+  // The row of small portraits scrolls inside itself; the chosen one is kept in view.
+  useEffect(() => {
+    const row = strip.current; const el = row?.children[index] as HTMLElement | undefined;
+    if (row && el) row.scrollTo({ left: el.offsetLeft - (row.clientWidth - el.clientWidth) / 2, behavior: 'smooth' });
+  }, [index, width]);
 
   const goTo = (i: number) => {
     const n = Math.max(0, Math.min(COMPANIONS.length - 1, i));
@@ -95,10 +101,10 @@ export default function CompanionSelect() {
           </motion.div>
         </motion.div>
 
-        <motion.div variants={item} className="flex justify-center gap-1 mt-2" role="tablist" aria-label="Companions">
+        <motion.div variants={item} ref={strip} className="relative flex gap-1 mt-2 px-5 overflow-x-auto no-scrollbar" role="tablist" aria-label="Companions">
           {COMPANIONS.map((c, i) => (
-            <motion.button key={c.id} role="tab" aria-selected={i === index} aria-label={c.name} whileTap={{ scale: 0.9 }} animate={{ scale: i === index ? 1 : 0.82, opacity: i === index ? 1 : 0.6 }} transition={spring}
-              onClick={() => { haptic(); goTo(i); }} className="w-[52px] h-[52px] grid place-items-center rounded-full">
+            <motion.button key={c.id} role="tab" aria-selected={i === index} aria-label={c.name} whileTap={{ scale: 0.9 }} animate={{ opacity: i === index ? 1 : 0.6 }} transition={spring}
+              onClick={() => { haptic(); goTo(i); }} className="w-[48px] h-[48px] shrink-0 grid place-items-center rounded-full">
               <MiniOrb size={38} image={c.image} ring={i === index}>{c.name[0]}</MiniOrb>
             </motion.button>
           ))}

@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { setAuthToken } from './config';
 import type { LangCode } from './data';
+import type { ProgressEvent } from './api';
 
 export interface Correction { wrong: string; right: string; note: string; /** a more natural alternative */ better?: string; /** pronunciation tip */ say?: string; }
 export type CorrectionMode = 'immediate' | 'after' | 'important' | 'summary';
@@ -15,6 +16,8 @@ export interface Progress {
   stats: { speakSeconds: number; sessions: number; words: number; quizzes: number; quizCorrect: number; quizTotal: number; calls: number; callSeconds: number; bySkill: Record<string, { correct: number; total: number }> };
   week: number[]; weekly: { id: string; title: string; goal: number; done: number }[];
 }
+/** A progress event the server has not confirmed yet (lib/owed.ts sends and removes them; any `kind`). */
+export interface OutboxItem { ev: ProgressEvent; /** account it belongs to */ uid: string; at: number; /** times it was sent */ tries: number; /** times the server answered that it does not know this call yet */ unknown?: number; }
 export interface Turn { role: 'user' | 'assistant'; content: string; correction?: Correction | null; }
 export interface VocabCard { id: string; word: string; meaning: string; example: string; lang: LangCode; box: number; due: number; added: number; }
 export interface HeatWord { w: string; s: 0 | 1 | 2; }
@@ -26,6 +29,10 @@ export interface Session {
   scores?: { fluency: number; grammar: number; pronunciation: number };
   fixes?: Correction[]; words?: { word: string; meaning: string; example?: string }[];
   heat?: HeatWord[]; summary?: string; wpm?: number; xp: number;
+  /** XP the server really gave for this talk. Absent until the server has answered (then `xp` above is only this phone's estimate). */
+  credited?: number;
+  /** the server said today's XP limit held back some or all of this talk's XP (`capped` in its answer) */
+  xpCapped?: boolean;
 }
 export interface Dna {
   level: string; rangeLow: string; rangeHigh: string; confidence: number;
@@ -58,6 +65,12 @@ interface State {
   tutorVoice: string;
   /** last progress received from the server (null until first sync) */
   progress: Progress | null; xpImported: boolean;
+  /** while the one-time import is pending: on-device XP the server has already counted through outbox events (sync.ts leaves it out of the import) */
+  xpCredited: number;
+  /** the setup step a signed-in learner reached ('' = none yet): the app reopens there instead of at step 1 */
+  onboardAt: string;
+  /** progress events waiting for the server's answer: written before they are sent, removed only when it confirms (lib/owed.ts) */
+  outbox: OutboxItem[];
   learnLang: LangCode; explainLang: LangCode;
   goals: string[]; intensity: 5 | 10 | 20;
   micGranted: boolean;
@@ -94,7 +107,7 @@ const initial = {
   onboarded: false, guest: true, name: '', phone: '', token: '',
   uid: '', username: '', avatar: 'a1', gender: '' as Gender, adult: false, interests: [] as string[],
   privacy: { showLevel: true, allowCalls: true, onLeaderboard: true } as Privacy, pendingIdentity: false, needsUsername: false,
-  tutorVoice: '', progress: null as Progress | null, xpImported: false,
+  tutorVoice: '', progress: null as Progress | null, xpImported: false, xpCredited: 0, onboardAt: '', outbox: [] as OutboxItem[],
   learnLang: 'en' as LangCode, explainLang: 'hi' as LangCode,
   goals: [] as string[], intensity: 10 as 5 | 10 | 20, micGranted: false, dna: null as Dna | null,
   companionId: 'kai',
@@ -106,6 +119,25 @@ const initial = {
   sessions: [] as Session[], vocab: [] as VocabCard[], memory: [] as string[], mastered: [] as string[],
   storyProgress: 0, pendingCelebration: null as State['pendingCelebration'],
 };
+
+/** A saved store is only trusted field by field: a value of the wrong kind (an old build, a damaged file) is dropped so the default is used. */
+function sane(p: Partial<State>): Partial<State> {
+  const out = { ...p } as Record<string, unknown>; const d = initial as Record<string, unknown>;
+  for (const k of Object.keys(out)) {
+    if (!(k in d)) continue;
+    const v = out[k], def = d[k];
+    const ok = Array.isArray(def) ? Array.isArray(v) : def === null ? v === null || (typeof v === 'object' && !Array.isArray(v)) : typeof def === 'number' ? typeof v === 'number' && Number.isFinite(v) : typeof v === typeof def && v !== null;
+    if (!ok) delete out[k];
+  }
+  const dna = out.dna as Dna | null | undefined;
+  if (dna && (typeof dna.level !== 'string' || !dna.skills || typeof dna.skills !== 'object')) out.dna = null;
+  const pr = out.progress as Progress | null | undefined;
+  if (pr && (typeof pr.xp !== 'number' || !pr.stats || !pr.medals || !Array.isArray(pr.badges) || !Array.isArray(pr.week) || !Array.isArray(pr.weekly))) out.progress = null;
+  else if (pr) out.progress = soundProgress(pr);               // a kept copy is read with every number and list made sound
+  if (Array.isArray(out.sessions)) out.sessions = (out.sessions as Session[]).filter((x) => x && typeof x.id === 'string' && Array.isArray(x.transcript));
+  if (Array.isArray(out.vocab)) out.vocab = (out.vocab as VocabCard[]).filter((x) => x && typeof x.word === 'string');
+  return out as Partial<State>;
+}
 
 export const useStore = create<State>()(
   persist(
@@ -144,11 +176,32 @@ export const useStore = create<State>()(
         set({ ...initial, todayKey: dayKey(), ...(keepDevice ? { micGranted: s.micGranted, settings: { ...initial.settings, theme: s.settings.theme, haptics: s.settings.haptics } } : {}) });
       },
     }),
-    { name: 'bolo-v1', merge: (saved, cur) => { const p = (saved || {}) as Partial<State>; return { ...cur, ...p, settings: { ...cur.settings, ...(p.settings || {}) }, privacy: { ...cur.privacy, ...(p.privacy || {}) } }; } },
+    { name: 'bolo-v1', merge: (saved, cur) => { const p = sane((saved || {}) as Partial<State>); return { ...cur, ...p, settings: { ...cur.settings, ...(p.settings || {}) }, privacy: { ...cur.privacy, ...(p.privacy || {}) } }; } },
   ),
 );
 
 // ---- selectors / helpers ----
+/**
+ * The server's progress made safe to draw: every number is a finite number, every list a list, every medal counted.
+ * null when there is nothing usable. Screens read `store.progress` through this, so an odd answer (or an old saved
+ * copy) can show a zero but can never blank a screen.
+ */
+export function soundProgress(p: Progress | null | undefined): Progress | null {
+  if (!p || typeof p !== 'object' || Array.isArray(p)) return null;
+  const n = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : 0);
+  const o = (v: unknown) => (v && typeof v === 'object' && !Array.isArray(v) ? v as Record<string, unknown> : {});
+  const st = o(p.stats), md = o(p.medals);
+  const bySkill: Progress['stats']['bySkill'] = {};
+  for (const [k, v] of Object.entries(o(st.bySkill))) { const x = o(v); bySkill[k] = { correct: n(x.correct), total: n(x.total) }; }
+  return {
+    xp: n(p.xp), level: Math.max(1, n(p.level)), into: n(p.into), need: n(p.need) > 0 ? n(p.need) : 500, streak: n(p.streak), todayXp: n(p.todayXp),
+    badges: (Array.isArray(p.badges) ? p.badges : []).filter((b) => b && typeof b.id === 'string').map((b) => ({ id: b.id, at: n(b.at) })),
+    medals: { bronze: n(md.bronze), silver: n(md.silver), gold: n(md.gold), platinum: n(md.platinum) },
+    stats: { speakSeconds: n(st.speakSeconds), sessions: n(st.sessions), words: n(st.words), quizzes: n(st.quizzes), quizCorrect: n(st.quizCorrect), quizTotal: n(st.quizTotal), calls: n(st.calls), callSeconds: n(st.callSeconds), bySkill },
+    week: (Array.isArray(p.week) ? p.week : []).map(n),
+    weekly: (Array.isArray(p.weekly) ? p.weekly : []).filter((w) => w && typeof w.id === 'string').map((w) => ({ id: w.id, title: typeof w.title === 'string' ? w.title : '', goal: n(w.goal), done: n(w.done) })),
+  };
+}
 export const dueVocab = (vocab: VocabCard[]) => vocab.filter((v) => v.due <= Date.now());
 export const minutesTodayOf = (s: { minutesToday: number; todayKey: string }) => (s.todayKey === dayKey() ? s.minutesToday : 0);
 export const levelFromXp = (xp: number) => ({ level: Math.floor(xp / 500) + 1, into: xp % 500, need: 500 });
@@ -159,9 +212,15 @@ export const weekMinutes = (sessions: Session[]) => {
   return out.map((m) => Math.round(m));
 };
 /** Profile slice sent to the tutor API. */
+/**
+ * The learner's measured CEFR level, or '' when it was never measured. A skipped or failed level check used to store a
+ * placeholder ("B1, 40% confidence"): that is not a measurement and is never shown or sent as one.
+ */
+export const measuredLevel = (dna: Dna | null | undefined): string =>
+  (!dna || !dna.level || (dna.level === 'B1' && dna.confidence === 40 && dna.strength === 'Ready to start' && dna.focus === 'Everyday conversation') ? '' : dna.level);
 export const tutorProfile = () => {
   const s = useStore.getState();
-  return { name: s.name, learnLang: s.learnLang, explainLang: s.explainLang, goals: s.goals, level: s.dna?.level || 'B1', correctionStyle: s.settings.correctionStyle, correctionMode: s.settings.correctionMode, interests: s.interests.slice(0, 8), memory: s.memory.slice(0, 8) };
+  return { name: s.name, learnLang: s.learnLang, explainLang: s.explainLang, goals: s.goals, level: measuredLevel(s.dna), correctionStyle: s.settings.correctionStyle, correctionMode: s.settings.correctionMode, interests: s.interests.slice(0, 8), memory: s.memory.slice(0, 8) };
 };
 export const haptic = (ms: number | number[] = 12) => { try { if (useStore.getState().settings.haptics) navigator.vibrate?.(ms); } catch { /* unsupported */ } };
 /** Voice the tutor speaks with: the learner's chosen voice, else the companion's own. */

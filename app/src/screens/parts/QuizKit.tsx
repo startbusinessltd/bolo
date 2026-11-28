@@ -18,6 +18,19 @@ export const quizIcon = (name: string): LucideIcon => ICONS[name] ?? Sparkles;
 
 export const SKILL_LABEL: Record<string, string> = { vocabulary: 'Vocabulary', grammar: 'Grammar', pronunciation: 'Pronunciation', listening: 'Listening', speaking: 'Speaking', conversation: 'Conversation' };
 export const DIFFICULTIES: { value: Difficulty; label: string; sub: string }[] = [{ value: 'easy', label: 'Easy', sub: '4 XP each' }, { value: 'medium', label: 'Medium', sub: '6 XP each' }, { value: 'hard', label: 'Hard', sub: '9 XP each' }];
+/**
+ * The server's reward rules (CONTRACT-V4, section 2). The server alone decides XP and medals; these numbers are used
+ * only to explain an answer it already gave ("this round added 4 of 24 XP: daily limit").
+ */
+export const XP_PER: Record<Difficulty, number> = { easy: 4, medium: 6, hard: 9 };
+export const DAILY_XP_CAP = 600;
+export const MEDALS_A_DAY = 12;
+export function medalRule(correct: number, total: number, difficulty: Difficulty): Medal | null {
+  if (total < 5) return null;
+  const pct = correct / total;
+  if (pct >= 1 && difficulty === 'hard') return 'platinum';
+  return pct >= 0.9 ? 'gold' : pct >= 0.75 ? 'silver' : pct >= 0.6 ? 'bronze' : null;
+}
 /** A sensible starting difficulty from the learner's assessed level. */
 export const difficultyFor = (dna: Dna | null): Difficulty => { const l = dna?.level ?? ''; return l.startsWith('A') ? 'easy' : l.startsWith('C') ? 'hard' : 'medium'; };
 
@@ -33,12 +46,14 @@ export interface Outcome {
   correct: boolean;
   /** not attempted (mic, speech-to-text or audio unavailable): never rewarded */
   skipped?: boolean;
+  /** skipped because it could not be attempted at all (microphone blocked, speech-to-text down): never the learner's miss */
+  unable?: boolean;
   /** attempted, but no judge was available: no score, not a win, left out of the total */
   notJudged?: boolean;
   score?: number;
 }
 /** Props every round component receives. `lang` is the language the round content is written in. */
-export interface RoundProps { lang: string; voice: string; last: boolean; onDone: (o: Outcome) => void; }
+export interface RoundProps { lang: string; voice: string; last: boolean; onDone: (o: Outcome) => void; /** the game is covered by a sheet (Quit this game?): countdowns wait */ paused?: boolean; }
 
 // ---- "played today" marker for the daily challenge (this screen family's own localStorage key)
 const DAILY_KEY = 'bolo-games-daily-done';

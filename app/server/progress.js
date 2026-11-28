@@ -3,7 +3,8 @@
 // Quiz and game results earn only with a server-issued ticket; call XP comes from the server's own call log.
 import crypto from 'node:crypto';
 import { limit, requireAuth } from './auth.js';
-import { callFor, jsonStore, peekProfile } from './community.js';
+import { avatarOf, callFor, peekProfile } from './community.js';
+import { jsonStore } from './store.js';
 
 const DAY = 86400000;
 const IST = 5.5 * 3600000;                                   // days are Indian calendar days (Asia/Kolkata, no DST)
@@ -15,7 +16,9 @@ const MEDALS = ['bronze', 'silver', 'gold', 'platinum'];
 const PLAN_KINDS = ['talk', 'vocab', 'quiz', 'scenario', 'assessment'];
 const QUIZ_MAX = 30;                                         // questions one result may report
 const MEDALS_A_DAY = 12;
-const TICKETS_OPEN = 20;                                     // open game tickets per account; the oldest is dropped
+const TICKETS_OPEN = 5;                                      // open game tickets per account; the oldest is dropped
+const SESSION_MIN_S = 30;                                    // a tutor session shorter than this is not a session: no XP, no stats
+const CALL_MIN_S = 60;                                       // a call this long earns XP and counts toward the confidence badge
 const TICKET_MAX_MS = 2 * 3600000;
 const TICKET_MIN_MS = (() => { const v = Number(process.env.QUIZ_MIN_MS_PER_Q || NaN); return Number.isFinite(v) && v >= 0 ? v : 2000; })();   // per question
 const EARNED_DAYS = 30;                                      // how long an id that earned something is remembered
@@ -34,6 +37,9 @@ function rec(mobile) {
     stats: { speakSeconds: 0, sessions: 0, words: 0, quizzes: 0, quizCorrect: 0, quizTotal: 0, calls: 0, callSeconds: 0, bySkill: {} },
     ids: [], imported: false, pron80: 0, gram80: 0, plan: null, plans: 0, createdAt: Date.now() });
   r.earned ||= []; r.tickets ||= [];                         // records written before tickets existed
+  r.playedUntil ||= 0;
+  // calls of 60 s or more (the confidence badge). Older records only have the totals: the most such calls they can hold.
+  r.longCalls ??= Math.min(r.stats.calls || 0, Math.floor((r.stats.callSeconds || 0) / CALL_MIN_S));
   return r;
 }
 const dayRec = (r, d) => (r.daily[d] ||= { xp: 0, speak: 0, medals: 0, words: 0, calls: 0, vocab: 0 });
@@ -53,11 +59,20 @@ export function startGame(mobile, gameId, difficulty, now = Date.now()) {
   db.save();
   return id;
 }
-/** The open ticket this result belongs to (removed: one result per ticket), or null when it earns nothing. */
+/**
+ * The open ticket this result belongs to (removed: one result per ticket), or null when it earns nothing.
+ * The time floor is per account, not per ticket: playing `total` questions takes `total x TICKET_MIN_MS`, and that
+ * time cannot be the same time another paid result of the account was played in. `playedUntil` is where the
+ * account's paid play time ends so far; a game counts from its ticket or from there, whichever is later. So tickets
+ * opened side by side pay one after the other, at the pace of one person playing, however many are open.
+ */
 function takeTicket(r, ev, total, now) {
   const i = typeof ev.ticket === 'string' ? r.tickets.findIndex((t) => t.id === ev.ticket) : -1;
   const t = r.tickets[i];
-  if (!t || t.gameId !== ev.gameId || now - t.at < total * TICKET_MIN_MS || now - t.at > TICKET_MAX_MS) return null;
+  if (!t || t.gameId !== ev.gameId || now - t.at > TICKET_MAX_MS) return null;
+  const from = Math.max(t.at, Math.min(r.playedUntil, now));
+  if (now - from < total * TICKET_MIN_MS) return null;
+  r.playedUntil = from + total * TICKET_MIN_MS;
   r.tickets.splice(i, 1);
   return t;
 }
@@ -69,11 +84,11 @@ function takeTicket(r, ev, total, now) {
 function apply(r, ev, today, now, call) {
   const d = dayRec(r, today);
   const s = r.stats;
-  let raw = 0; let medal = null; let reason;
+  let raw = 0; let medal = null; let reason; let medalDue = null;
+  const capped = [];                                                     // which daily limits held something back: 'medals' | 'calls' | 'words' ('xp' is added by the caller)
   if (ev.kind === 'session') {
     const sec = int(ev.seconds, 0, 1800);                                // at most 30 minutes count per event
-    raw = Math.floor(sec / 60 * 5) + 10;
-    s.sessions++; s.speakSeconds += sec; d.speak += sec;
+    if (sec >= SESSION_MIN_S) { raw = Math.floor(sec / 60 * 5) + 10; s.sessions++; s.speakSeconds += sec; d.speak += sec; }
   } else if (ev.kind === 'quiz' || ev.kind === 'game') {
     const total = int(ev.total, 0, QUIZ_MAX);
     const correct = int(ev.correct, 0, total);
@@ -87,20 +102,25 @@ function apply(r, ev, today, now, call) {
     else {
       raw = correct * MULT[ticket.difficulty];                                   // the difficulty the game was started with
       if (total >= 5 && correct / total >= 0.8) { if (ev.skill === 'pronunciation') r.pron80++; if (ev.skill === 'grammar') r.gram80++; }
-      medal = d.medals < MEDALS_A_DAY ? medalFor(correct, total, ticket.difficulty) : null;
+      const won = medalFor(correct, total, ticket.difficulty);
+      medal = d.medals < MEDALS_A_DAY ? won : null;
+      if (won && !medal) { capped.push('medals'); medalDue = won; }
       if (medal) { r.medals[medal]++; d.medals++; }
     }
   } else if (ev.kind === 'call') {
     const sec = int(call.seconds, 0, 1800);                                      // measured by the signaling server
     if (sec > 0) { s.calls++; s.callSeconds += sec; d.speak += sec; }
-    if (sec >= 60 && d.calls < 5) { d.calls++; raw = Math.floor(Math.min(sec, 1200) / 60 * 3); }       // 5 rewarded calls a day
+    if (sec >= CALL_MIN_S) r.longCalls++;                                        // only these count toward the confidence badge
+    if (sec >= CALL_MIN_S && d.calls < 5) { d.calls++; raw = Math.floor(Math.min(sec, 1200) / 60 * 3); }       // 5 rewarded calls a day
+    else if (sec >= CALL_MIN_S) capped.push('calls');
   } else if (ev.kind === 'vocab') {
     const words = int(ev.words, 0, 50);
     const paid = Math.min(words, 20 - d.vocab);                          // 20 rewarded words a day
     d.vocab += paid; raw = paid * 2;
+    if (paid < words) capped.push('words');
     s.words += words; d.words += words;
   }
-  return { raw, medal, reason };
+  return { raw, medal, reason, capped, medalDue };
 }
 
 function badgesFor(r) {
@@ -108,7 +128,7 @@ function badgesFor(r) {
   const earned = {
     vocabulary: s.words >= 50,
     speaking: s.speakSeconds + s.callSeconds >= 3600,
-    confidence: r.streak >= 7 || s.calls >= 10,
+    confidence: r.streak >= 7 || r.longCalls >= 10,
     pronunciation: r.pron80 >= 5,
     grammar: r.gram80 >= 10,
     conversation: s.sessions >= 20,
@@ -149,7 +169,7 @@ export function recordEvent(mobile, ev, now = Date.now(), lookup = callFor) {
   const seen = (id) => r.ids.includes(id) || r.earned.some((e) => e[0] === id);
   if (seen(key) || seen(ev.id)) return nothing();
   const today = dayOf(now);
-  const { raw, medal, reason } = apply(r, ev, today, now, call);
+  const { raw, medal, reason, capped, medalDue } = apply(r, ev, today, now, call);
   if (raw > 0 || medal || call) {                            // an id that was credited is remembered for 30 days
     const old = dayAdd(today, -EARNED_DAYS);
     r.earned = [...r.earned.filter((e) => e[1] >= old), [key, today]].slice(-EARNED_MAX);
@@ -157,12 +177,16 @@ export function recordEvent(mobile, ev, now = Date.now(), lookup = callFor) {
   const d = dayRec(r, today);
   const gained = Math.max(0, Math.min(raw, DAILY_CAP - d.xp));
   d.xp += gained; r.xp += gained;
+  if (gained < raw) capped.unshift('xp');                    // the daily XP limit took some or all of it
   if (raw > 0 && r.lastDay !== today) { r.streak = r.lastDay === dayAdd(today, -1) ? r.streak + 1 : 1; r.lastDay = today; }
   const cutoff = dayAdd(today, -20);
   for (const k of Object.keys(r.daily)) if (k < cutoff) delete r.daily[k];
   const newBadges = badgesFor(r);
   db.save();
-  return { gained, ...(reason ? { reason } : {}), progress: progressOf(mobile, now), newBadges, medal };
+  // `capped` says why a reward was reduced or withheld (absent when nothing was): `due` = the XP the result was worth
+  // before the daily limit, `medalDue` = the medal the daily medal limit held back
+  const why = capped.length ? { capped, ...(capped.includes('xp') ? { due: raw } : {}), ...(medalDue ? { medalDue } : {}) } : {};
+  return { gained, ...(reason ? { reason } : {}), ...why, progress: progressOf(mobile, now), newBadges, medal };
 }
 
 // ---------------------------------------------------------------- 7-day plan
@@ -194,7 +218,8 @@ export function fallbackPlan(input, skill) {
   const quizSkill = skill || 'grammar';
   const second = quizSkill === 'listening' ? 'vocabulary' : 'listening';
   const interest = input.interests[0] || 'your day';
-  const [sref, stitle] = SCENARIO[input.goals.find((g) => SCENARIO[g])] || ['ordering-food', 'Ordering food'];
+  // goals are the client's words: only an own key of SCENARIO counts ("constructor" or "toString" is not a scenario)
+  const [sref, stitle] = SCENARIO[input.goals.find((g) => Object.hasOwn(SCENARIO, g))] || ['ordering-food', 'Ordering food'];
   const day = (n, title, kind, ref, minutes) => ({ day: n, title, kind, ref, minutes, done: false });
   return { focus, days: [
     day(1, 'Introduce yourself', 'talk', 'introduce-yourself', 8),
@@ -261,34 +286,40 @@ export function mountProgress(app, deps = {}) {
 
   app.get('/api/progress', auth, limit('pget', 120), (req, res) => res.json(progressOf(req.user.mobile)));
 
-  app.post('/api/progress/start', auth, limit('pstart', 30), (req, res) => {
-    const { gameId, difficulty } = req.body && typeof req.body === 'object' ? req.body : {};
+  // Every route that changes progress answers only after the change is on disk (db.flush()): what the app was told
+  // it earned is not lost when the process dies right after the answer.
+  app.post('/api/progress/start', auth, limit('pstart', 30), async (req, res) => {
+    const { gameId, difficulty } = req.body;
     if (typeof gameId !== 'string' || !/^[A-Za-z0-9_-]{1,40}$/.test(gameId) || typeof difficulty !== 'string' || !Object.hasOwn(MULT, difficulty)) return bad(res);
-    res.json({ ticket: startGame(req.user.mobile, gameId, difficulty) });
+    const ticket = startGame(req.user.mobile, gameId, difficulty);
+    await db.flush();
+    res.json({ ticket });
   });
 
-  app.post('/api/progress/event', auth, limit('pevent', 120), (req, res) => {
+  app.post('/api/progress/event', auth, limit('pevent', 120), async (req, res) => {
     const ev = req.body;
-    if (!ev || typeof ev !== 'object' || typeof ev.id !== 'string' || !ev.id || ev.id.length > 80 || !KINDS.includes(ev.kind)) return bad(res);
+    if (typeof ev.id !== 'string' || !ev.id || ev.id.length > 80 || !KINDS.includes(ev.kind)) return bad(res);
     if (!amount(ev.seconds) || !amount(ev.words)) return bad(res);
     if (ev.kind === 'quiz' || ev.kind === 'game') {
       if (!count(ev.total, QUIZ_MAX) || !count(ev.correct, ev.total)) return bad(res);
       if (ev.difficulty !== undefined && (typeof ev.difficulty !== 'string' || !Object.hasOwn(MULT, ev.difficulty))) return bad(res);
     }
-    res.json(recordEvent(req.user.mobile, ev));
+    const out = recordEvent(req.user.mobile, ev);
+    await db.flush();
+    res.json(out);
   });
 
-  app.post('/api/progress/import', auth, limit('pimport', 10), (req, res) => {
-    if (!amount(req.body?.xp) || !amount(req.body?.streak)) return bad(res);
+  app.post('/api/progress/import', auth, limit('pimport', 10), async (req, res) => {
+    if (!amount(req.body.xp) || !amount(req.body.streak)) return bad(res);
     const r = rec(req.user.mobile);
     if (!r.imported) {
       const today = dayOf();
       r.imported = true;
-      r.xp += int(req.body?.xp, 0, 5000);                                // old on-device XP: not today's XP, not on the weekly board
-      const streak = int(req.body?.streak, 0, 30);
+      r.xp += int(req.body.xp, 0, 5000);                                 // old on-device XP: not today's XP, not on the weekly board
+      const streak = int(req.body.streak, 0, 30);
       if (streak > r.streak) { r.streak = streak; if (r.lastDay !== today) r.lastDay = dayAdd(today, -1); }     // lapses unless they practise today
       badgesFor(r);
-      db.save();
+      await db.flush();
     }
     res.json(progressOf(req.user.mobile));
   });
@@ -296,15 +327,18 @@ export function mountProgress(app, deps = {}) {
   app.get('/api/leaderboard', auth, limit('board', 60), (req, res) => {
     const range = req.query.range === 'all' ? 'all' : 'week';
     const today = dayOf();
+    rec(req.user.mobile);                                    // the asker always has a record, so `me` does not depend on what was called first
     const rows = [];
     for (const [mobile, r] of Object.entries(db.data)) {
       const p = peekProfile(mobile);
-      if (!p || !p.username || !p.privacy?.onLeaderboard) continue;
-      rows.push({ mobile, uid: p.uid, username: p.username, avatar: p.avatar, xp: range === 'all' ? r.xp : last7(r, today), level: levelFromXp(r.xp).level });
+      // a username under review gives the real name away: it is not shown to anyone until a new one is saved
+      if (!p || !p.username || p.usernameReview || !p.privacy?.onLeaderboard) continue;
+      rows.push({ mobile, uid: p.uid, username: p.username, avatar: avatarOf(p), xp: range === 'all' ? r.xp : last7(r, today), level: levelFromXp(r.xp).level });
     }
     rows.sort((a, b) => b.xp - a.xp || (a.username < b.username ? -1 : 1));
-    let me = null;
-    const out = rows.map(({ mobile, ...row }, i) => { const ranked = { rank: i + 1, ...row }; if (mobile === req.user.mobile) me = ranked; return ranked; });   // the mobile is dropped here
+    let me = null; let rank = 0;
+    // equal XP shares a rank (1, 2, 2, 4); the mobile is dropped here
+    const out = rows.map(({ mobile, ...row }, i) => { if (i === 0 || row.xp !== rows[i - 1].xp) rank = i + 1; const ranked = { rank, ...row }; if (mobile === req.user.mobile) me = ranked; return ranked; });
     res.json({ top: out.filter((x) => x.xp > 0).slice(0, 50), me });
   });
 
@@ -312,14 +346,16 @@ export function mountProgress(app, deps = {}) {
     const r = rec(req.user.mobile);
     res.json({ plan: r.plan || await plan(req.user.mobile, null) });
   });
-  app.post('/api/plan/refresh', auth, limit('planmake', 6), async (req, res) => res.json({ plan: await plan(req.user.mobile, req.body?.profile) }));
+  app.post('/api/plan/refresh', auth, limit('planmake', 6), async (req, res) => res.json({ plan: await plan(req.user.mobile, req.body.profile) }));
   app.post('/api/plan/done', auth, limit('plan', 30), async (req, res) => {
-    const day = req.body?.day;
+    const day = req.body.day;
     if (!Number.isInteger(day) || day < 1 || day > 7) return bad(res);
     const r = rec(req.user.mobile);
     const p = r.plan || await plan(req.user.mobile, null);
-    p.days[day - 1].done = true;
-    db.save();
+    const d = Array.isArray(p?.days) ? p.days[day - 1] : null;
+    if (!d) return bad(res);                                             // a stored plan with fewer days (never written by this server)
+    d.done = true;
+    await db.flush();
     res.json({ plan: p });
   });
 }

@@ -1,11 +1,13 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, Layers, RotateCcw, SearchX, Volume2, X } from 'lucide-react';
+import { Check, CloudOff, CloudUpload, Layers, Loader2, RotateCcw, SearchX, Volume2, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Orb } from '@/components/Orb';
+import { useOldServer, useOnline } from '@/components/Safety';
 import { Aurora, Button, Card, Chip, CountUp, EmptyState, IconButton, Ring, Screen, Swoosh, Title, item, stagger } from '@/components/ui';
 import { api } from '@/lib/api';
 import { companionById } from '@/lib/data';
+import { onOwedSettled, owedEvents, settle } from '@/lib/owed';
 import { useStore, type Turn } from '@/lib/store';
 import { speak, stopSpeaking } from '@/lib/voice';
 import { NATIVE_FONT } from './parts/CoreExplainSheet';
@@ -30,6 +32,26 @@ export default function Recap() {
   const [failed, setFailed] = useState(false);
   const [short, setShort] = useState(false);   // the server said there was too little speech
   const [attempt, setAttempt] = useState(0);
+
+  // XP is only "earned" once the server has said so (`session.credited`, written by lib/sync.ts). Until then this
+  // screen says what is really true: being sent, waiting on this phone for a connection, or not accepted.
+  const credited = session?.credited;
+  const eventId = `s-${id}`;
+  const [xpState, setXpState] = useState<'sending' | 'later' | 'none'>('sending');
+  const online = useOnline(); const oldServer = useOldServer();     // why the XP is not saved yet, in honest words
+  const [sendTry, setSendTry] = useState(0);
+  const hasEvent = !!session && session.kind !== 'assessment';
+  useEffect(() => {
+    if (!hasEvent || credited !== undefined) return;
+    // no event waiting for this talk: it is from an older version of the app, or the server did not take it
+    if (!owedEvents().some((e) => e.id === eventId)) { setXpState('none'); return; }
+    let on = true;
+    setXpState('sending');
+    const hear = (s: { state: string }) => { if (on && s.state !== 'done') setXpState(s.state === 'later' ? 'later' : 'none'); };
+    const off = onOwedSettled((eid, s) => { if (eid === eventId) hear(s); });
+    void settle(eventId).then(hear);
+    return () => { on = false; off(); };
+  }, [hasEvent, credited, eventId, sendTry]);
 
   const hasSession = !!session;
   const analysed = !!session?.scores;
@@ -72,6 +94,8 @@ export default function Recap() {
   const say = (t: string) => void speak(t, { lang: learnLang, voice: companion.voice });
   const goHome = () => navigate('/home', { replace: true });
   const done = analysed || failed || tooShort;
+  const saved = credited !== undefined;
+  const xpNote = saved ? ' Your XP is saved.' : xpState === 'later' ? (session && session.xp > 0 ? ' The talk is kept on this phone; its XP is added once it reaches Bolo.' : ' The talk is kept on this phone.') : '';
 
   return (
     <Screen
@@ -106,10 +130,34 @@ export default function Recap() {
               <Card glow className="relative overflow-hidden !p-5">
                 <Swoosh />
                 <div className="relative">
-                  <div className="font-display font-bold text-[16px]">You earned</div>
-                  <div className="mt-2 font-display font-extrabold text-[56px] leading-none text-cyan tabular-nums">
-                    +<CountUp to={session.xp} duration={1.2} /><span className="ml-2 text-[18px] font-semibold text-muted">XP</span>
-                  </div>
+                  {saved ? (
+                    <>
+                      <div className="font-display font-bold text-[16px]">You earned</div>
+                      <div className="mt-2 font-display font-extrabold text-[56px] leading-none text-cyan tabular-nums">
+                        +<CountUp to={credited} duration={1.2} /><span className="ml-2 text-[18px] font-semibold text-muted">XP</span>
+                      </div>
+                      <p className="mt-3 text-[13px] text-muted flex items-center gap-1.5"><Check size={14} strokeWidth={3} className="text-mint shrink-0" aria-hidden /><span>{credited > 0 ? (session.xpCapped ? 'Saved to your account. Today’s limit of 600 XP is reached, so only part of this talk’s XP was added.' : 'Saved to your account.')
+                        : session.xpCapped ? 'Talk saved. It added no new XP: today’s limit of 600 XP is reached. XP starts again tomorrow.'
+                          : session.seconds < 30 ? 'Talk saved. Talks under 30 seconds earn no XP.'
+                            : 'Talk saved. It added no new XP: it was already counted, or today’s XP limit is reached.'}</span></p>
+                    </>
+                  ) : xpState === 'sending' ? (
+                    <div role="status">
+                      <div className="font-display font-bold text-[16px]">Saving your XP</div>
+                      <div className="mt-3 flex items-center gap-2 text-[14px] text-muted"><Loader2 size={18} className="animate-spin text-cyan" aria-hidden />Sending this talk to your account…</div>
+                    </div>
+                  ) : xpState === 'later' ? (
+                    <div role="status">
+                      <div className="flex items-center gap-2 font-display font-bold text-[16px]"><CloudOff size={18} className="text-amber shrink-0" aria-hidden />XP not saved yet</div>
+                      <p className="mt-2 text-[14px] text-ink/90">{!online ? 'Your phone is offline, so this talk is not on your account yet.' : oldServer ? 'This server cannot save talks to your account yet (your internet is fine).' : 'This talk has not reached Bolo yet, so it is not on your account.'} The talk is kept on this phone and sent again automatically. {session.xp > 0 ? `The server adds the XP then (about ${session.xp}).` : 'Talks under 30 seconds earn no XP.'}</p>
+                      <Chip className="mt-3" icon={<CloudUpload size={16} />} onClick={() => setSendTry((n) => n + 1)}>Send now</Chip>
+                    </div>
+                  ) : (
+                    <div>
+                      <div className="font-display font-bold text-[16px]">Talk saved on this phone</div>
+                      <p className="mt-2 text-[14px] text-muted">No XP was confirmed by the server for this talk.</p>
+                    </div>
+                  )}
                   <p className="mt-3 text-[13px] text-muted">
                     {length} with {companion.name}{session.wpm ? ` · ${session.wpm} words/min` : ''}
                   </p>
@@ -132,14 +180,14 @@ export default function Recap() {
               <motion.div variants={item}>
                 <Card className="text-center space-y-1.5">
                   <div className="font-display font-bold text-[16px]">Too little speech to score</div>
-                  <p className="text-[14px] text-muted">This talk was too short for a fair score. Speak for a little longer next time. Your XP and streak are saved.</p>
+                  <p className="text-[14px] text-muted">This talk was too short for a fair score. Speak for a little longer next time.{xpNote}</p>
                 </Card>
               </motion.div>
             ) : (
               <motion.div variants={item} role="alert">
                 <Card className="text-center space-y-3">
                   <div className="font-display font-bold text-[16px]">Analysis is not available right now</div>
-                  <p className="text-[14px] text-muted">We could not analyse this talk, so there are no scores to show. Your XP and streak are saved.</p>
+                  <p className="text-[14px] text-muted">We could not analyse this talk, so there are no scores to show.{xpNote}</p>
                   <Chip icon={<RotateCcw size={16} />} onClick={() => { setFailed(false); setAttempt((n) => n + 1); }}>Try again</Chip>
                 </Card>
               </motion.div>
@@ -197,7 +245,7 @@ export default function Recap() {
                     </div>
                   </>
                 ) : (
-                  <p className="mt-1 text-[13px] text-muted">Nothing to polish this time. That was a smooth talk.</p>
+                  <p className="mt-1 text-[13px] text-muted">{analysed ? 'Nothing to polish this time. That was a smooth talk.' : `${companion.name} made no notes during this talk.`}</p>
                 )}
               </motion.div>
             )}

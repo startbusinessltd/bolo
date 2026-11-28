@@ -204,7 +204,7 @@ export const QUIZ_GAMES: QuizGame[] = [
   { id: 'picture', title: 'Picture Description', blurb: 'Describe what you see.', icon: 'Image', skill: 'speaking', engine: 'speak', rounds: 2, timed: 45 },
   { id: 'storytelling', title: 'Storytelling Challenge', blurb: 'Continue the story in your own words.', icon: 'Feather', skill: 'speaking', engine: 'speak', rounds: 2, timed: 60 },
   { id: 'rapid', title: 'Rapid-Fire Questions', blurb: 'Quick answers, no overthinking.', icon: 'Zap', skill: 'vocabulary', engine: 'mcq', rounds: 12, timed: 8 },
-  { id: 'conversation', title: 'Conversation Challenge', blurb: 'Keep a real chat going for 3 minutes.', icon: 'MessagesSquare', skill: 'conversation', engine: 'live', rounds: 1 },
+  { id: 'conversation', title: 'Open Conversation', blurb: 'Talk freely with your tutor.', icon: 'MessagesSquare', skill: 'conversation', engine: 'live', rounds: 1 },
   { id: 'spell', title: 'Spell the Word', blurb: 'Hear the word, tap the letters.', icon: 'Type', skill: 'vocabulary', engine: 'spell', rounds: 6 },
   { id: 'guess', title: 'Guess the Meaning', blurb: 'Work it out from the sentence.', icon: 'Lightbulb', skill: 'vocabulary', engine: 'mcq', rounds: 8 },
   { id: 'reallife', title: 'Real-Life Scenario', blurb: 'Handle a real situation by voice.', icon: 'Drama', skill: 'conversation', engine: 'scenario', ref: 'cafe', rounds: 1 },

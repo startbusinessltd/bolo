@@ -76,7 +76,7 @@ export default function CompanionProfile() {
           <SectionTitle>Voice sample</SectionTitle>
           <Card glow={playing} className="flex items-center gap-3 !p-3">
             <motion.button type="button" aria-label={playing ? 'Stop sample' : 'Play voice sample'} title={playing ? 'Stop sample' : 'Play voice sample'} whileTap={{ scale: 0.9 }} transition={spring} onClick={() => { haptic(); void sample(); }}
-              className="grad-btn w-12 h-12 rounded-full grid place-items-center shrink-0">
+              className="w-12 h-12 rounded-full grid place-items-center shrink-0 bg-cyan/15 text-cyan border border-cyan/60">
               {playing ? <Pause size={20} /> : <Play size={20} className="ml-0.5" />}
             </motion.button>
             <div className="flex-1 min-w-0 min-h-[40px] flex items-center">

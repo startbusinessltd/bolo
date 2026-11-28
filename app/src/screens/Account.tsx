@@ -1,15 +1,16 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Mic, RotateCcw, Smartphone, Square } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { maskMobile } from '@/components/BrandLine';
 import { Aurora, Button, Card, Chip, Screen, Toggle, Wave, item, spring, stagger } from '@/components/ui';
 import { api } from '@/lib/api';
 import { haptic, useStore } from '@/lib/store';
 import { ensureMic, listenOnce, stopListening } from '@/lib/voice';
+import { MIC_BLOCKED_SHORT } from '@/native';
 import { Heading } from './parts/OnboardParts';
 
-type MicState = 'idle' | 'listening' | 'thinking' | 'miss' | 'denied';
+type MicState = 'idle' | 'listening' | 'thinking' | 'miss' | 'denied' | 'down';
 const WEEKLY_KEY = 'bolo-weekly-summary'; // no store field for this yet (see report)
 
 /** "Hi, my name is sandeep kumar." -> "Sandeep Kumar" */
@@ -23,6 +24,8 @@ function extractName(text: string): string {
 
 export default function Account() {
   const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const fromProfile = params.get('from') === 'profile';   // opened later from the profile to add or change the name
   const set = useStore((s) => s.set);
   const phone = useStore((s) => s.phone);
   const saved = useStore((s) => (s.guest ? '' : s.name));
@@ -41,19 +44,28 @@ export default function Account() {
     if (!alive.current) return;
     if (!r.blob) { setMic('miss'); return; }
     setMic('thinking');
-    const got = extractName(await api.stt(r.blob, 'auto'));
+    let heard: string;
+    try { heard = await api.sttStrict(r.blob, 'auto'); } catch { if (alive.current) setMic('down'); return; }
+    const got = extractName(heard);
     if (!alive.current) return;
     if (!got) { setMic('miss'); return; }
     haptic(20); setName(got); setMic('idle');
   };
   const saveWeekly = (v: boolean) => { setWeekly(v); try { localStorage.setItem(WEEKLY_KEY, v ? '1' : '0'); } catch { /* storage unavailable */ } };
 
-  const hint = { idle: name ? 'Nice to meet you.' : 'Tap the mic and say your first name.', listening: 'Listening… tap to finish.', thinking: 'Got it, one second…', miss: 'Didn’t catch that. Tap and say it again.', denied: 'Mic is off. Allow it in your browser settings, then tap again.' }[mic];
+  const hint = { idle: name ? 'Nice to meet you.' : 'Tap the mic and say your first name.', listening: 'Listening… tap to finish.', thinking: 'Got it, one second…', miss: 'Didn’t catch that. Tap and say it again, or go on without a name.', denied: `${MIC_BLOCKED_SHORT} Or go on without a name.`, down: 'Bolo could not listen just now. Try again, or go on without a name.' }[mic];
+  const stuck = mic === 'miss' || mic === 'denied' || mic === 'down';
+  // Nobody is held here: the name is optional and can be added later from the profile.
+  const go = (withName: boolean) => {
+    stopListening(false);
+    if (withName) { set({ name, guest: false }); void api.saveProfile({ name }); } else set({ guest: false });
+    if (fromProfile) { if ((window.history.state as { idx?: number } | null)?.idx) navigate(-1); else navigate('/profile', { replace: true }); } else navigate('/companion');
+  };
 
   return (
     <Screen back
       footer={
-        <Button disabled={!name} icon={<ArrowRight size={20} />} onClick={() => { set({ name, guest: false }); void api.saveProfile({ name }); navigate('/companion'); }}>Continue</Button>
+        <Button disabled={!name} icon={<ArrowRight size={20} />} onClick={() => go(true)}>{fromProfile ? 'Save name' : 'Continue'}</Button>
       }>
       <Aurora />
       <motion.div variants={stagger} initial="hidden" animate="show" className="pb-6">
@@ -62,7 +74,7 @@ export default function Account() {
         <Card variants={item} glow={!!name} className="flex flex-col items-center text-center !py-6">
           <div className="self-start font-display font-bold text-[16px] text-ink">Say your name</div>
           <motion.button whileTap={{ scale: 0.94 }} transition={spring} onClick={() => { haptic(); void listen(); }} aria-label={mic === 'listening' ? 'Stop listening' : 'Say your name'}
-            className={`w-[76px] h-[76px] rounded-full grid place-items-center grad-btn mt-5 transition-opacity ${mic === 'thinking' ? 'opacity-60' : ''}`}>
+            className={`w-[76px] h-[76px] rounded-full grid place-items-center mt-5 transition-opacity border ${mic === 'listening' ? 'bg-mint/15 text-mint border-mint/60' : 'bg-cyan/15 text-cyan border-cyan/60'} ${mic === 'thinking' ? 'opacity-60' : ''}`}>
             {mic === 'listening' ? <Square size={26} /> : <Mic size={30} />}
           </motion.button>
           <div className="min-h-[56px] grid place-items-center mt-4">
@@ -72,8 +84,11 @@ export default function Account() {
                   : null}
             </AnimatePresence>
           </div>
-          <p className={`text-[14px] mt-1 max-w-[260px] ${mic === 'miss' || mic === 'denied' ? 'text-amber' : 'text-muted'}`} aria-live="polite">{hint}</p>
-          {name && mic !== 'listening' && mic !== 'thinking' && <Chip className="mt-4" icon={<RotateCcw size={15} />} onClick={() => void listen()}>Try again</Chip>}
+          <p className={`text-[14px] mt-1 max-w-[270px] ${stuck ? 'text-amber' : 'text-muted'}`} aria-live="polite">{hint}</p>
+          {(name || stuck) && mic !== 'listening' && mic !== 'thinking' && <Chip className="mt-4" icon={<RotateCcw size={15} />} onClick={() => void listen()}>Try again</Chip>}
+          {!name && !fromProfile && mic !== 'listening' && mic !== 'thinking' && (
+            <button onClick={() => { haptic(); go(false); }} className={`min-h-[48px] mt-1 px-4 text-[14px] underline underline-offset-4 decoration-ink/20 ${stuck ? 'text-ink font-semibold' : 'text-muted'}`}>Continue without a name</button>
+          )}
         </Card>
 
         <Card variants={item} className="mt-3 flex items-center gap-3">

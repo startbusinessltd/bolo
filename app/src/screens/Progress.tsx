@@ -4,9 +4,10 @@ import type { ReactNode } from 'react';
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Bar, Card, Chip, CountUp, EmptyState, IconBadge, Pill, Screen, Segmented, Skeleton, Swoosh, Title, item, stagger } from '@/components/ui';
-import { api } from '@/lib/api';
+import { api, whyFailed, type FailKind } from '@/lib/api';
+import { failCopy } from '@/components/Safety';
 import { CEFR } from '@/lib/data';
-import { levelFromXp, useStore, weekMinutes, type Dna, type Progress as ServerProgress, type Session } from '@/lib/store';
+import { levelFromXp, measuredLevel, useStore, weekMinutes, type Dna, type Progress as ServerProgress, type Session } from '@/lib/store';
 import { MinutesBars, SkillRadar } from './parts/ProgressCharts';
 import { TrendLine } from './parts/TutorParts';
 
@@ -101,7 +102,8 @@ export default function Progress() {
   const navigate = useNavigate();
   const [range, setRange] = useState<'week' | 'month'>('week');
   const sessions = useStore((s) => s.sessions);
-  const dna = useStore((s) => s.dna);
+  // only a level that was really measured counts (a skipped level check leaves nothing to show)
+  const dna = useStore((s) => (measuredLevel(s.dna) ? s.dna : null));
   const xp = useStore((s) => s.xp);
   const streak = useStore((s) => s.streak);
   const words = useStore((s) => s.vocab.length);
@@ -111,10 +113,11 @@ export default function Progress() {
   const server = useStore((s) => s.progress);
   const [sync, setSync] = useState<'loading' | 'ok' | 'offline'>('loading');
   const [tries, setTries] = useState(0);
+  const [why, setWhy] = useState<FailKind>('unreachable');
   useEffect(() => {
     let on = true;
     setSync('loading');
-    api.progress().then(() => { if (on) setSync('ok'); }).catch(() => { if (on) setSync('offline'); });
+    api.progress().then(() => { if (on) setSync('ok'); }).catch((e) => { if (on) { setWhy(whyFailed(e)); setSync('offline'); } });
     return () => { on = false; };
   }, [tries]);
 
@@ -127,7 +130,7 @@ export default function Progress() {
   const tip = useMemo(() => recommend(server, dna), [server, dna]);
 
   const lv = levelFromXp(xp);
-  const cefr = dna?.level ?? 'B1';
+  const cefr = dna?.level ?? '';
   const idx = CEFR.indexOf(cefr as (typeof CEFR)[number]);
   const next = idx >= 0 && idx < CEFR.length - 1 ? CEFR[idx + 1] : null;
 
@@ -171,10 +174,18 @@ export default function Progress() {
                 <IconBadge size={36}><Award size={18} /></IconBadge>
                 <div className="font-display font-bold text-[16px]">Your level</div>
               </div>
-              <div className="flex items-baseline gap-2 mt-4">
-                <span className="font-display font-extrabold text-[56px] leading-none text-cyan">{cefr}</span>
-                <span className="text-[15px] font-semibold text-muted">{next ? `/ ${next} next` : 'Top level reached'}</span>
-              </div>
+              {cefr ? (
+                <div className="flex items-baseline gap-2 mt-4">
+                  <span className="font-display font-extrabold text-[56px] leading-none text-cyan">{cefr}</span>
+                  <span className="text-[15px] font-semibold text-muted">{next ? `/ ${next} next` : 'Top level reached'}</span>
+                </div>
+              ) : (
+                <div className="mt-4">
+                  <div className="font-display font-extrabold text-[26px] leading-tight text-ink">Not measured yet</div>
+                  <p className="text-[13px] text-muted mt-1">Your speaking level (A1 to C2) appears after a 90-second level check.</p>
+                  <Chip className="mt-3 !text-cyan !border-cyan/60 font-semibold" icon={<ArrowRight size={15} />} onClick={() => navigate('/assessment')}>Take the level check</Chip>
+                </div>
+              )}
               <p className="text-[13px] text-muted mt-2 tabular-nums">Level {lv.level} · {lv.into} / {lv.need} XP</p>
               <Bar value={(lv.into / lv.need) * 100} className="!h-3 mt-3" />
               <p className="text-[13px] font-semibold text-ink mt-2 tabular-nums">{lv.need - lv.into} XP to go</p>
@@ -210,8 +221,8 @@ export default function Progress() {
             <Card className="flex items-center gap-3">
               <IconBadge tone="soft" size={40}><WifiOff size={18} /></IconBadge>
               <div className="flex-1 min-w-0">
-                <div className="font-display font-bold text-[15px]">Could not load your full numbers</div>
-                <div className="text-[13px] text-muted">What is saved on this phone is still shown below.</div>
+                <div className="font-display font-bold text-[15px]">{failCopy(why, 'Your full numbers').title}</div>
+                <div className="text-[13px] text-muted">{why === 'unavailable' ? 'Your full numbers cannot be loaded from our server at the moment.' : why === 'offline' ? 'Connect to the internet to load your full numbers.' : 'No answer from our server.'} What is saved on this phone is shown below.</div>
               </div>
               <Chip icon={<RotateCcw size={15} />} onClick={() => setTries((n) => n + 1)}>Retry</Chip>
             </Card>
@@ -223,7 +234,7 @@ export default function Progress() {
               <Card>
                 <div className="flex items-center justify-between gap-2 min-h-[32px]">
                   <div className="font-display font-bold text-[16px]">All time</div>
-                  {sync === 'offline' && <button onClick={() => setTries((n) => n + 1)} aria-label="Offline, showing last saved numbers. Retry"><Pill tone="amber" icon={<WifiOff size={14} />}>Offline · last saved</Pill></button>}
+                  {sync === 'offline' && <button onClick={() => setTries((n) => n + 1)} aria-label="Showing last saved numbers. Retry" className="min-h-[44px] -my-2 flex items-center"><Pill tone="amber" icon={<WifiOff size={14} />}>{why === 'offline' ? 'Offline · last saved' : 'Not updated · last saved'}</Pill></button>}
                   {sync === 'loading' && <span className="text-[12px] text-dim">Updating…</span>}
                 </div>
                 <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-5">

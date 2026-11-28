@@ -15,8 +15,8 @@ try {
   for (const d of plan.days) {
     await page.goto(page.url().split('/').slice(0, 3).join('/') + '/plan', { waitUntil: 'networkidle2' }); await sleep(1200);
     // open the day card, then use its own Start chip (the next unfinished day is started from the footer button instead)
-    await page.evaluate((title) => { const el = [...document.querySelectorAll('#stage main:not([aria-hidden]) .truncate')].find((e) => e.textContent.trim() === title); el?.closest('[aria-expanded]')?.click(); }, d.title); await sleep(500);
-    const used = await page.evaluate((title) => { const el = [...document.querySelectorAll('#stage main:not([aria-hidden]) .truncate')].find((e) => e.textContent.trim() === title); const chip = [...(el?.closest('[aria-expanded]')?.querySelectorAll('button') || [])].find((b) => b.innerText.trim() === 'Start'); if (chip) { chip.click(); return 'day Start chip'; } const f = [...document.querySelectorAll('#stage main:not([aria-hidden]) button')].find((b) => b.innerText.trim().startsWith('Start: ' + title)); if (f) { f.click(); return 'footer Start'; } return null; }, d.title);
+    await page.evaluate((title) => { const el = [...document.querySelectorAll('#stage main:not([aria-hidden]) .line-clamp-2, #stage main:not([aria-hidden]) .truncate')].find((e) => e.textContent.trim() === title); el?.closest('[aria-expanded]')?.click(); }, d.title); await sleep(500);
+    const used = await page.evaluate((title) => { const el = [...document.querySelectorAll('#stage main:not([aria-hidden]) .line-clamp-2, #stage main:not([aria-hidden]) .truncate')].find((e) => e.textContent.trim() === title); const chip = [...(el?.closest('[aria-expanded]')?.querySelectorAll('button') || [])].find((b) => b.innerText.trim() === 'Start'); if (chip) { chip.click(); return 'day Start chip'; } const f = [...document.querySelectorAll('#stage main:not([aria-hidden]) button')].find((b) => b.innerText.trim().startsWith('Start: ' + title)); if (f) { f.click(); return 'footer Start'; } return null; }, d.title);
     await sleep(1800);
     const r = { ...d, to: pathOf(page), search: await page.evaluate(() => location.search), text: (await textOf(page)).slice(0, 220) };
     await shot(page, `plan-day${d.day}-${d.kind}-target-360`);
@@ -32,10 +32,13 @@ try {
   T.ok('after 8 client-side navigations only the current screen is left in the DOM', mains.length === 1, mains);
   // API: what the assessment / analysis endpoints answer without an LLM
   const as = await http(L.token, 'POST', '/api/assess', { transcript: [{ role: 'user', content: 'hello' }], profile: {} });
-  const an = await http(L.token, 'POST', '/api/analyze', { transcript: [{ role: 'user', content: 'hello' }], seconds: 30, profile: {} });
+  // a talk long enough to be analysed (8+ learner words, 20+ s); a shorter one is answered `tooShort` since v5, before the model is asked
+  const an = await http(L.token, 'POST', '/api/analyze', { transcript: [{ role: 'user', content: 'hello, today I went to the market and bought some fresh vegetables' }], seconds: 30, profile: {} });
+  const an0 = await http(L.token, 'POST', '/api/analyze', { transcript: [{ role: 'user', content: 'hello' }], seconds: 30, profile: {} });
   T.info('/api/assess without an LLM -> ' + as.text.slice(0, 300)); T.info('/api/analyze without an LLM -> ' + an.text.slice(0, 300));
   T.ok('/api/assess without an LLM does not return a made-up CEFR level as if it were measured (needs a degraded flag at least)', as.json.degraded === true || as.status >= 500, `level ${as.json.level}, confidence ${as.json.confidence}, degraded=${as.json.degraded}`);
-  T.ok('/api/analyze without an LLM flags its numbers as degraded', an.json.degraded === true, an.text.slice(0, 120));
+  T.ok('/api/analyze without an LLM flags itself as degraded and carries no scores', an.json.degraded === true && an.json.fluency === undefined && an.json.grammar === undefined && an.json.pronunciation === undefined, an.text.slice(0, 120));
+  T.ok('/api/analyze for a one-word talk answers tooShort, with no scores', an0.json.tooShort === true && an0.json.fluency === undefined, an0.text.slice(0, 120));
 } catch (e) { T.ok('script ran to the end', false, String(e.stack || e).slice(0, 500)); }
 const res = T.done();
 await browser.close();

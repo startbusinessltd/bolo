@@ -1,10 +1,11 @@
 // /leaderboard — weekly and all-time ranking. Shows only avatar, username, level and XP (never a name or number).
 import { motion } from 'framer-motion';
-import { Crown, EyeOff, RefreshCw, Trophy, UserRound, WifiOff } from 'lucide-react';
+import { Crown, EyeOff, Trophy, UserRound } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Aurora, Bar, Button, EmptyState, Screen, Segmented, Skeleton, Title, item, stagger } from '@/components/ui';
-import { api, type LeaderRow } from '@/lib/api';
+import { FailBlock, useOldServer } from '@/components/Safety';
+import { api, whyFailed, type FailKind, type LeaderRow } from '@/lib/api';
 import { useStore } from '@/lib/store';
 import { Avatar } from './parts/QuizKit';
 
@@ -43,6 +44,8 @@ function Podium({ rows, uid }: { rows: LeaderRow[]; uid: string }) {
           <div className={`rounded-full p-[3px] ${row.uid === uid ? 'bg-cyan' : 'bg-ink/15'}`}><Avatar avatar={row.avatar} name={row.username} size={size[i]} /></div>
           <div className="font-display font-extrabold text-[13px] text-cyan mt-2 tabular-nums">#{row.rank}</div>
           <div className="font-display font-bold text-[14px] truncate w-full">{row.username}</div>
+          {/* said in words too: the ring colour alone does not tell a learner (or a screen reader) which of the three they are */}
+          {!!uid && row.uid === uid && <div className="text-[12px] font-semibold text-cyan leading-tight">You</div>}
           <div className="text-[12px] text-muted">Level {row.level}</div>
           <div className="font-display font-extrabold text-[15px] tabular-nums mt-0.5">{xpText(row.xp)}<span className="text-[12px] text-muted font-medium"> XP</span></div>
         </div>
@@ -55,10 +58,12 @@ export default function Leaderboard() {
   const navigate = useNavigate();
   const uid = useStore((s) => s.uid);
   const username = useStore((s) => s.username);
-  const hidden = useStore((s) => !s.privacy.onLeaderboard);
+  const hidden = useStore((s) => s.privacy?.onLeaderboard === false);
   const [range, setRange] = useState<Range>('week');
   const [board, setBoard] = useState<Board | null>(null);
   const [state, setState] = useState<'loading' | 'ok' | 'error'>('loading');
+  const [why, setWhy] = useState<FailKind>('unavailable');
+  const oldServer = useOldServer();                                    // no leaderboard there: nothing to join, so no prompt to pick a name
   const seq = useRef(0);
 
   const load = useCallback((which: Range) => {
@@ -67,7 +72,7 @@ export default function Leaderboard() {
     api.leaderboard(which).then((b) => {
       if (my !== seq.current) return;
       setBoard({ top: Array.isArray(b?.top) ? b.top : [], me: b?.me ?? null }); setState('ok');
-    }).catch(() => { if (my === seq.current) setState('error'); });
+    }).catch((e) => { if (my === seq.current) { setWhy(whyFailed(e)); setState('error'); } });
   }, []);
   useEffect(() => { load(range); return () => { seq.current++; }; }, [load, range]);
 
@@ -85,14 +90,14 @@ export default function Leaderboard() {
         <Title lead="Only usernames are shown here" className="pt-1 pb-1">Top <em>learners</em></Title>
         <Segmented id="leaderboard-range" options={RANGES} value={range} onChange={setRange} />
 
-        {!username && (
+        {!username && !oldServer && (
           <div className="glass rounded-xl3 p-4 flex items-center gap-3">
             <div className="w-11 h-11 rounded-full grid place-items-center bg-cyan/15 text-cyan shrink-0"><UserRound size={20} /></div>
             <p className="flex-1 text-[14px] text-muted leading-snug">Pick a username to appear on the leaderboard.</p>
             <Button variant="soft" className="!w-auto !min-h-[44px] !px-4 !text-[14px]" onClick={() => navigate('/identity?from=profile')}>Choose</Button>
           </div>
         )}
-        {!!username && hidden && (
+        {!!username && hidden && !oldServer && (
           <div className="glass rounded-xl3 p-4 flex items-center gap-3">
             <div className="w-11 h-11 rounded-full grid place-items-center bg-ink/5 text-muted shrink-0"><EyeOff size={20} /></div>
             <p className="flex-1 text-[14px] text-muted leading-snug">You are hidden from the leaderboard. You can change this in privacy.</p>
@@ -107,13 +112,7 @@ export default function Leaderboard() {
           </div>
         )}
 
-        {state === 'error' && (
-          <div className="flex flex-col items-center text-center gap-4 py-10" role="alert">
-            <div className="w-16 h-16 rounded-full grid place-items-center bg-amber/10 text-amber hairline"><WifiOff size={26} /></div>
-            <p className="text-muted max-w-[260px]">The leaderboard could not be loaded. Check your connection and try again.</p>
-            <Button className="!w-auto !px-8" icon={<RefreshCw size={18} />} onClick={() => load(range)}>Try again</Button>
-          </div>
-        )}
+        {state === 'error' && <FailBlock kind={why} what="The leaderboard" onRetry={() => load(range)} />}
 
         {state === 'ok' && top.length === 0 && (
           <EmptyState icon={<Trophy size={26} />} title={range === 'week' ? 'Nobody has earned XP this week yet. Play a game and be the first.' : 'No learners are listed yet. Play a game and be the first.'} action="Go to games" onAction={() => navigate('/games')} />

@@ -8,9 +8,17 @@ import puppeteer from 'puppeteer-core';
 
 export const WEB = (process.env.QA_WEB || 'http://127.0.0.1:5199').replace(/\/$/, '');
 export const API = (process.env.QA_API || 'http://127.0.0.1:8787').replace(/\/$/, '');
-export const SHOTS = path.resolve('qa/shots-v4');
+// QA_SET=cg (v5 calls/games cycle): its own accounts (9000042300+), token cache and screenshot folder, so two QA runs
+// can share one dev stack. Unset = the v4 behaviour, unchanged.
+const SET = process.env.QA_SET || '';
+if (SET === 'cg' && !process.env.QA_HEALTH_KEY) process.env.QA_HEALTH_KEY = 'qa-health';
+// QA_SHOTS: another folder for the screenshots (a regression re-run that must not overwrite a QA cycle's evidence)
+export const SHOTS = path.resolve(process.env.QA_SHOTS || (SET === 'cg' ? 'qa/shots-v5' : 'qa/shots-v4'));
 fs.mkdirSync(SHOTS, { recursive: true });
-const CACHE = path.join(os.tmpdir(), 'bolo-qa-v4-accounts.json');
+// QA_CG_FRESH=1 (with QA_SET=cg): the same eight people on fresh numbers 9000042400+ with usernames "Cx...", for a run on
+// a day when the cycle's own accounts have already reached the daily XP / medal limits. Its own token cache.
+const FRESH = SET === 'cg' && process.env.QA_CG_FRESH === '1';
+const CACHE = path.join(os.tmpdir(), FRESH ? 'bolo-qa-cgx-accounts.json' : SET ? `bolo-qa-${SET}-accounts.json` : 'bolo-qa-v4-accounts.json');
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export async function http(token, method, url, body) {
@@ -21,7 +29,16 @@ export async function http(token, method, url, body) {
 }
 
 /** People used by the browser tests. Real-looking names on purpose: the leak scans search for them. */
-export const PEOPLE = {
+export const PEOPLE = SET === 'cg' ? {
+  A: { mobile: '9000042300', name: 'Shrinivas Deshpande', id: { username: 'CgCalmFalcon', gender: 'male', adult: true, avatar: 'a2', level: 'B1' } },
+  B: { mobile: '9000042301', name: 'Nasreen Qureshi', id: { username: 'CgBraveLotus', gender: 'female', adult: true, avatar: 'a3', level: 'B1' } },
+  C: { mobile: '9000042302', name: 'Balwinder Dhillon', id: { username: 'CgSwiftTiger', gender: 'male', adult: true, avatar: 'a4', level: 'B1' } },
+  D: { mobile: '9000042303', name: 'Meenakshi Iyengar', id: null },
+  G: { mobile: '9000042304', name: 'Gurcharan Bhullar', id: { username: 'CgJollyRobin', gender: 'na', adult: true, avatar: 'a1', level: 'B1' } },
+  E: { mobile: '9000042305', name: 'Sharmishtha Mukherjee', id: { username: 'CgKindOwl', gender: 'female', adult: true, avatar: 'a5', level: 'B1' } },
+  F: { mobile: '9000042306', name: 'Yashwant Ranade', id: { username: 'CgEagerKite', gender: 'na', adult: true, avatar: 'a1', level: 'B1' } },
+  H: { mobile: '9000042307', name: 'Thangaraj Pandian', id: { username: 'CgWittyMaple', gender: 'other', adult: true, avatar: 'a2', level: 'B1' } },
+} : {
   A: { mobile: '9000041101', name: 'Raghavendra Kulkarni', id: { username: 'QaCalmFalcon', gender: 'male', adult: true, avatar: 'a2', level: 'B1' } },
   B: { mobile: '9000041102', name: 'Fatima Sheikh', id: { username: 'QaBraveLotus', gender: 'female', adult: true, avatar: 'a3', level: 'B1' } },
   C: { mobile: '9000041103', name: 'Devendra Chauhan', id: { username: 'QaSwiftTiger', gender: 'male', adult: true, avatar: 'a4', level: 'B1' } },
@@ -30,6 +47,8 @@ export const PEOPLE = {
   T: { mobile: '9000041106', name: 'Ananya Banerjee', id: { username: 'QaKindOwl', gender: 'female', adult: true, avatar: 'a5', level: 'B1' } },   // tutor / profile
   L: { mobile: '9000041107', name: 'Latency Probe', id: { username: 'QaEagerKite', gender: 'na', adult: true, avatar: 'a1', level: 'B1' } },
 };
+
+if (FRESH) for (const p of Object.values(PEOPLE)) { p.mobile = p.mobile.replace(/^90000423/, '90000424'); if (p.id) p.id = { ...p.id, username: p.id.username.replace(/^Cg/, 'Cx') }; }
 
 export async function account(key) {
   let cache = {}; try { cache = JSON.parse(fs.readFileSync(CACHE, 'utf8')); } catch { /* first run */ }
@@ -130,10 +149,22 @@ export const tap = (p, re) => p.evaluate((src, flags) => {
   const el = [...document.querySelectorAll('#stage button, #stage a, #stage [role=radio], #stage [role=switch]')].find((x) => !x.disabled && x.offsetParent !== null && !x.closest('main[aria-hidden=true]') && r.test((x.getAttribute('aria-label') || x.innerText || '').trim().replace(/\s+/g, ' ')));
   if (el) el.click(); return el ? (el.getAttribute('aria-label') || el.innerText).trim().replace(/\s+/g, ' ').slice(0, 50) : null;
 }, re.source, re.flags.includes('i') ? 'i' : 'i');
+/**
+ * Profile -> "Sign out" -> the confirmation sheet's own "Sign out" (signing out asks first since v5).
+ * Returns the label that was tapped last, or null when there was no Sign out button.
+ */
+export async function signOutTap(p) {
+  const first = await tap(p, /^Sign out$/);
+  if (!first) return null;
+  const sheet = await until(() => p.evaluate(() => !!document.querySelector('#stage [role=dialog]')), 3000);
+  if (!sheet) return first;                                 // a build without the sheet: the first tap already signed out
+  await sleep(450);                                         // the sheet slides in
+  return p.evaluate(() => { const b = [...document.querySelectorAll('#stage [role=dialog] button')].find((x) => !x.disabled && /^Sign out$/.test((x.innerText || '').trim())); if (b) b.click(); return b ? 'Sign out (confirmed in the sheet)' : null; });
+}
 /** Client-side navigation, the way the app itself moves (no page reload). */
 export const go = async (p, to, ms = 1200) => { await p.evaluate((t) => { history.pushState({}, '', t); dispatchEvent(new PopStateEvent('popstate')); }, to); await sleep(ms); };
 export async function until(fn, ms = 10000, step = 100) { const end = Date.now() + ms; for (;;) { const v = await fn(); if (v) return v; if (Date.now() > end) return null; await sleep(step); } }
-export const shot = (p, name) => p.screenshot({ path: path.join(SHOTS, name.endsWith('.png') ? name : name + '.png') });
+export const shot = (p, name) => p.screenshot({ path: path.join(SHOTS, (SET === 'cg' && !name.startsWith('cg-') ? 'cg-' : '') + (name.endsWith('.png') ? name : name + '.png')) });
 
 /** Layout facts of the current screen: horizontal scroll, small touch targets, text inputs, clipped text, nav state. */
 export const audit = (p) => p.evaluate(() => {

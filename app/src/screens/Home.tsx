@@ -4,7 +4,8 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { MiniOrb } from '@/components/Orb';
 import { Aurora, Card, CountUp, IconBadge, PhotoCard, Pill, Ring, Screen, Sheet, Skeleton, Swoosh, Title, item, spring, stagger } from '@/components/ui';
-import { api, type Plan } from '@/lib/api';
+import { useOldServer } from '@/components/Safety';
+import { api, whyFailed, type FailKind, type Plan } from '@/lib/api';
 import { COMPANIONS, SCENARIOS, STORY, companionById } from '@/lib/data';
 import { dueVocab, haptic, minutesTodayOf, useStore } from '@/lib/store';
 import { PLAN_KIND, isPlan, nextPlanDay } from './parts/TutorParts';
@@ -34,9 +35,12 @@ export default function Home() {
 
   // Continue learning: the next unfinished day of the server-side weekly plan (undefined = loading, null = unavailable).
   const [week, setWeek] = useState<Plan | null | undefined>(undefined);
+  const [planWhy, setPlanWhy] = useState<FailKind>('unavailable');
+  // an older server has no community calls: the tile says so instead of inviting a search that cannot work
+  const oldServer = useOldServer();
   useEffect(() => {
     let on = true;
-    api.plan().then((p) => { if (on) setWeek(isPlan(p) ? p : null); }).catch(() => { if (on) setWeek(null); });
+    api.plan().then((p) => { if (on) setWeek(isPlan(p) ? p : null); }).catch((e) => { if (on) { setPlanWhy(whyFailed(e)); setWeek(null); } });
     return () => { on = false; };
   }, []);
   const nextDay = week ? nextPlanDay(week) : null;
@@ -77,7 +81,7 @@ export default function Home() {
           <PhotoCard image={companion.image} side="right" minH={224}>
             <div className="max-w-[66%]">
               <p className="text-[13px] font-medium text-muted">Talk with {companion.name}</p>
-              <p className="mt-1 font-display font-bold text-[20px] leading-snug line-clamp-2">
+              <p className="mt-1 font-display font-bold text-[20px] leading-snug line-clamp-3">
                 {memory ? `Tell me more about: ${memory}` : 'Tell me about your day'}
               </p>
             </div>
@@ -103,8 +107,8 @@ export default function Home() {
               <IconBadge size={44}><NextIcon size={20} /></IconBadge>
               <div className="flex-1 min-w-0">
                 <div className="text-[12px] font-medium text-muted">{nextDay ? `Continue learning · day ${nextDay.day}` : 'Continue learning'}</div>
-                <div className="font-display font-bold text-[16px] leading-tight truncate">{nextDay ? nextDay.title : week ? 'Week complete — build the next one' : 'Your weekly plan'}</div>
-                <div className="text-[12px] text-muted truncate">{nextDay ? `${nextDay.minutes} min${week?.focus ? ` · ${week.focus}` : ''}` : week ? 'Every day done. Nice work.' : 'Open your plan to see this week'}</div>
+                <div className="font-display font-bold text-[16px] leading-tight line-clamp-2">{nextDay ? nextDay.title : week ? 'Week complete — build the next one' : 'Your weekly plan'}</div>
+                <div className="text-[12px] text-muted truncate">{nextDay ? `${nextDay.minutes} min${week?.focus ? ` · ${week.focus}` : ''}` : week ? 'Every day done. Nice work.' : planWhy === 'offline' ? 'You are offline · open a sample week' : planWhy === 'unreachable' ? 'Could not load · open a sample week' : 'Not available right now · sample week'}</div>
               </div>
               <ChevronRight size={20} className="text-dim shrink-0" />
             </Card>
@@ -123,7 +127,7 @@ export default function Home() {
                 <Ring value={goalPct} size={100} stroke={11}>
                   <div className="text-center leading-none">
                     <div className="font-display font-extrabold text-[26px] tabular-nums">{mins}</div>
-                    <div className="mt-1 text-[11px] font-medium text-muted">of {dailyGoal} min</div>
+                    <div className="mt-1 text-[12px] font-medium text-muted">of {dailyGoal} min</div>
                   </div>
                 </Ring>
               </div>
@@ -139,7 +143,9 @@ export default function Home() {
         {/* daily challenge + talk to a real person */}
         <motion.div variants={item} className="grid grid-cols-2 gap-3">
           <Tile icon={<CalendarCheck size={18} />} title="Daily challenge" sub="One topic, one minute" onClick={() => navigate('/quiz/daily')} />
-          <Tile icon={<PhoneCall size={18} />} title="Anonymous call" sub="Practise with a real person" onClick={() => navigate('/community')} />
+          {oldServer
+            ? <Tile icon={<PhoneCall size={18} />} title="Anonymous call" sub="Not available right now" />
+            : <Tile icon={<PhoneCall size={18} />} title="Anonymous call" sub="Practise with a real person" onClick={() => navigate('/community')} />}
         </motion.div>
 
         {/* story + practice */}
@@ -153,7 +159,7 @@ export default function Home() {
             <div className="relative font-display font-bold text-[16px]">Practice</div>
             <div className="relative mt-auto">
               <div className="font-display font-extrabold text-[48px] leading-none tabular-nums">{due.length}</div>
-              <div className="mt-1.5 text-[13px] text-muted truncate">{due.length ? `${due.length === 1 ? 'word' : 'words'} due today` : 'Talk to collect words'}</div>
+              <div className="mt-1.5 text-[13px] text-muted leading-snug">{due.length ? `${due.length === 1 ? 'word' : 'words'} due today` : 'Talk to collect words'}</div>
             </div>
           </Card>
         </motion.div>
@@ -177,7 +183,7 @@ export default function Home() {
             <IconBadge tone="soft" size={44}><Compass size={20} /></IconBadge>
             <div className="flex-1 min-w-0">
               <div className="font-display font-bold text-[16px]">Explore</div>
-              <div className="text-[13px] text-muted truncate">Role-plays, voice games, stories and tutors</div>
+              <div className="text-[13px] text-muted leading-snug">Role-plays, voice games, stories and tutors</div>
             </div>
             <ChevronRight size={20} className="text-dim shrink-0" />
           </Card>
@@ -208,9 +214,9 @@ export default function Home() {
   );
 }
 
-function Tile({ icon, title, sub, onClick }: { icon: ReactNode; title: string; sub: string; onClick: () => void }) {
+function Tile({ icon, title, sub, onClick }: { icon: ReactNode; title: string; sub: string; onClick?: () => void }) {
   return (
-    <Card onClick={onClick} className="min-w-0 flex flex-col">
+    <Card onClick={onClick} className={`min-w-0 flex flex-col ${onClick ? '' : 'opacity-60'}`} aria-disabled={onClick ? undefined : true}>
       <IconBadge tone="soft" size={36}>{icon}</IconBadge>
       <div className="mt-3 font-display font-bold text-[15px] leading-tight">{title}</div>
       <div className="mt-1 text-[12px] text-muted leading-snug">{sub}</div>

@@ -1,14 +1,15 @@
 // Community calls: gate, setup, matching and the proposed match. The live call itself is CallRoom (/community/call).
 // Everything here is driven by the real call engine (`useCall` in lib/rtc.ts); nothing is simulated.
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, Clock, Languages, Loader2, Lock, PhoneCall, PhoneOff, ShieldCheck, ShieldOff, SkipForward, Swords, TriangleAlert, Users, X } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Check, Clock, CloudOff, Languages, Loader2, Lock, MessageCircle, PhoneCall, PhoneOff, RotateCcw, ShieldCheck, ShieldOff, SkipForward, Swords, TriangleAlert, Users, WifiOff, X } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Button, Card, Chip, IconBadge, Pill, Screen, Segmented, Title, fadeUp, item, stagger } from '@/components/ui';
-import { api } from '@/lib/api';
+import { useOldServer, useOnline } from '@/components/Safety';
+import { api, whyFailed, type FailKind } from '@/lib/api';
 import { CEFR, LANGUAGES, langByCode } from '@/lib/data';
 import { lastFindOptions, useCall, type FindOptions, type MatchPref } from '@/lib/rtc';
-import { callReady, useStore } from '@/lib/store';
+import { callReady, measuredLevel, useStore } from '@/lib/store';
 import { CountdownRing, ERROR_COPY, PeerAvatar, PrefPicker, Radar, RulesSheet, mmss } from './parts/CallParts';
 
 type Level = (typeof CEFR)[number];
@@ -26,9 +27,9 @@ export default function CallLobby() {
   const username = useStore((s) => s.username);
   const adult = useStore((s) => s.adult);
   const gender = useStore((s) => s.gender);
-  const allowCalls = useStore((s) => s.privacy.allowCalls);
+  const allowCalls = useStore((s) => s.privacy?.allowCalls !== false);
   const learnLang = useStore((s) => s.learnLang);
-  const dnaLevel = useStore((s) => s.dna?.level);
+  const dnaLevel = useStore((s) => measuredLevel(s.dna));   // '' = never measured: no level is assumed for the learner
   const needsUsername = useStore((s) => s.needsUsername);
   const ready = callReady({ username, adult, gender, needsUsername });
   const canOpposite = gender === 'male' || gender === 'female';
@@ -43,7 +44,8 @@ export default function CallLobby() {
   const missed = useCall((s) => s.missed);
 
   const [lang, setLang] = useState<string>(() => { const l = lastFindOptions()?.lang; return l && LANGUAGES.some((x) => x.code === l) ? l : learnLang; });
-  const [level, setLevel] = useState<Level>(() => { const l = lastFindOptions()?.level; return isLevel(l) ? l : isLevel(dnaLevel) ? dnaLevel : 'B1'; });
+  // '' = any level: the default until a level was really measured (or picked here)
+  const [level, setLevel] = useState<Level | ''>(() => { const last = lastFindOptions(); return last ? (isLevel(last.level) ? last.level : '') : isLevel(dnaLevel) ? dnaLevel : ''; });
   const [pref, setPref] = useState<MatchPref>(() => { const p = lastFindOptions()?.pref; return p && (p !== 'opposite' || canOpposite) ? p : 'any'; });
   const [rules, setRules] = useState(false);
   // the chosen language first, then the catalogue order (fixed at mount so chips do not jump while picking)
@@ -53,16 +55,25 @@ export default function CallLobby() {
 
   // Fresh identity from the server (suspension, calls switched off on another device). The store copy is the fallback.
   const [me, setMe] = useState<'loading' | 'ok' | 'fail'>('loading');
+  const [meWhy, setMeWhy] = useState<FailKind>('unavailable');
   const [suspendedUntil, setSuspendedUntil] = useState(0);
-  useEffect(() => {
-    let live = true;
-    api.me().then((m) => { if (live) { setSuspendedUntil(m.suspendedUntil || 0); setMe('ok'); } }).catch(() => { if (live) setMe('fail'); });
-    return () => { live = false; };
+  const alive = useRef(true);
+  const checkMe = useCallback(() => {
+    setMe('loading');
+    api.me().then((m) => { if (alive.current) { setSuspendedUntil(typeof m.suspendedUntil === 'number' ? m.suspendedUntil : 0); setMe('ok'); } }).catch((e) => { if (alive.current) { setMeWhy(whyFailed(e)); setMe('fail'); } });
   }, []);
+  useEffect(() => { alive.current = true; checkMe(); return () => { alive.current = false; }; }, [checkMe]);
+  // Three different reasons a search cannot work, never mixed up: this phone is offline, or the server this app talks to
+  // is an older one without community calls (the phone's internet is fine then).
+  const online = useOnline();
+  const oldServer = useOldServer();
+  const [rechecked, setRechecked] = useState(false);                  // "Check again" was tapped on the old-server screen
   const suspended = suspendedUntil > Date.now();
 
   // The call is starting: hand over to the call screen. The search must not be cancelled by this navigation.
-  useEffect(() => { if (status === 'joining' || status === 'live') navigate('/community/call', { replace: true }); }, [status, navigate]);
+  // A finished call whose summary was not closed yet (the app was closed or reloaded mid-call) is shown there too.
+  const hasSummary = useCall((s) => s.status === 'ended' && !!s.ended);
+  useEffect(() => { if (status === 'joining' || status === 'live' || hasSummary) navigate('/community/call', { replace: true }); }, [status, hasSummary, navigate]);
 
   // Leaving the lobby (another tab, back button) stops the search and frees the microphone and the socket.
   useEffect(() => {
@@ -110,6 +121,25 @@ export default function CallLobby() {
   const heading = mode === 'challenge'
     ? <Title lead="Same topic, two speakers">Speaking <em>challenge</em></Title>
     : <Title lead="Real people, real practice">Talk to a <em>learner</em></Title>;
+
+  // ---------- an older server: no community calls there, so no search is offered ----------
+  if (oldServer && !searching && status !== 'joining' && status !== 'live') {
+    return (
+      <Screen nav footer={<Button icon={<MessageCircle size={18} aria-hidden />} onClick={() => navigate('/tutor')}>Talk to your tutor</Button>}>
+        <motion.div {...fadeUp} className="pt-4">
+          {heading}
+          <Card className="mt-5" role="status">
+            <div className="flex items-center gap-3 mb-2"><IconBadge tone="soft"><CloudOff size={18} aria-hidden /></IconBadge><div className="font-display font-bold text-[16px]">Calls are not available yet</div></div>
+            <p className="text-[14px] text-muted">Calls with other learners need a newer Bolo server than the one this app is connected to. Your internet is fine, and nothing is wrong with your phone or your profile. Your tutor still works.</p>
+          </Card>
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <Chip icon={me === 'loading' ? <Loader2 size={16} className="animate-spin" aria-hidden /> : <RotateCcw size={16} aria-hidden />} onClick={() => { if (me !== 'loading') { setRechecked(true); checkMe(); } }}>Check again</Chip>
+            {rechecked && me === 'fail' && <span className="text-[12px] text-dim" aria-live="polite">Still not available.</span>}
+          </div>
+        </motion.div>
+      </Screen>
+    );
+  }
 
   // ---------- locked: profile not ready ----------
   if (!ready) {
@@ -207,7 +237,7 @@ export default function CallLobby() {
           <Radar />
           <h1 className="font-display font-extrabold text-[24px] leading-tight" aria-live="polite">{starting ? 'Starting your call…' : status === 'connecting' ? 'Getting ready…' : 'Looking for a partner…'}</h1>
           <div className="flex flex-wrap justify-center gap-2">
-            <Pill icon={<Languages size={14} className="text-cyan" aria-hidden />}>{langByCode(o.lang).name} · {o.level}</Pill>
+            <Pill icon={<Languages size={14} className="text-cyan" aria-hidden />}>{langByCode(o.lang).name} · {o.level || 'Any level'}</Pill>
             {!starting && <Pill icon={<Clock size={14} className="text-cyan" aria-hidden />}><span className="tabular-nums">{mmss(elapsed)}</span></Pill>}
             {!starting && waiting > 0 && <Pill icon={<Users size={14} className="text-cyan" aria-hidden />}>{waiting} waiting</Pill>}
           </div>
@@ -230,7 +260,7 @@ export default function CallLobby() {
 
   // ---------- setup (idle; also after a finished call) ----------
   return (
-    <Screen nav footer={<Button disabled={suspended} icon={mode === 'challenge' ? <Swords size={18} aria-hidden /> : <PhoneCall size={18} aria-hidden />} onClick={() => start()}>Start matching</Button>}>
+    <Screen nav footer={<Button disabled={suspended || !online} icon={mode === 'challenge' ? <Swords size={18} aria-hidden /> : <PhoneCall size={18} aria-hidden />} onClick={() => start()}>Start matching</Button>}>
       <motion.div variants={stagger} initial="hidden" animate="show" className="pb-4">
         <motion.div variants={item} className="pt-4">{heading}</motion.div>
 
@@ -252,6 +282,14 @@ export default function CallLobby() {
           </motion.div>
         )}
 
+        {!online && (
+          <motion.div variants={item} initial="hidden" animate="show" className="mt-4" role="alert">
+            <Card><div className="flex gap-3"><WifiOff size={20} className="text-amber shrink-0 mt-0.5" aria-hidden />
+              <div><div className="font-display font-bold text-[15px]">Your phone is offline</div><p className="text-[13px] text-muted">Calls need the internet. Start matching works again as soon as you are connected.</p></div>
+            </div></Card>
+          </motion.div>
+        )}
+
         {suspended && (
           <motion.div variants={item} className="mt-4" role="alert">
             <Card><div className="flex gap-3"><TriangleAlert size={20} className="text-amber shrink-0 mt-0.5" aria-hidden />
@@ -269,7 +307,11 @@ export default function CallLobby() {
 
         <motion.section variants={item} className="mt-5" aria-label="Your speaking level">
           <h2 className="text-[13px] font-semibold text-muted mb-2">Your speaking level</h2>
-          <Segmented id="call-level" value={level} onChange={setLevel} options={CEFR.map((c) => ({ value: c, label: c }))} />
+          <Segmented<Level | ''> id="call-level" value={level} onChange={setLevel} options={CEFR.map((c) => ({ value: c, label: c }))} />
+          <div className="mt-2 flex items-center gap-3">
+            <Chip active={level === ''} onClick={() => setLevel('')} className="shrink-0">Any level</Chip>
+            {level === '' && <p className="text-[12px] text-muted leading-snug">{dnaLevel ? 'You are matched with learners of every level, and no level is shown for you.' : 'Your level is not measured yet, so none is shown. You are matched with learners of every level.'}</p>}
+          </div>
         </motion.section>
 
         <motion.section variants={item} className="mt-5" aria-label="Who to match with">
@@ -285,7 +327,7 @@ export default function CallLobby() {
         <motion.div variants={item} className="mt-3 flex flex-wrap items-center gap-2">
           <Chip icon={<ShieldCheck size={16} aria-hidden />} onClick={() => setRules(true)}>Community rules</Chip>
           {me === 'loading' && <span className="inline-flex items-center gap-1.5 text-[12px] text-dim"><Loader2 size={14} className="animate-spin" aria-hidden />Checking your profile</span>}
-          {me === 'fail' && <span className="text-[12px] text-dim">Could not refresh your profile. You can still try.</span>}
+          {me === 'fail' && online && <span className="text-[12px] text-dim">{meWhy === 'unreachable' ? 'No answer from Bolo just now. You can still try.' : 'Your profile could not be refreshed just now. Your internet is fine; you can still try.'}</span>}
         </motion.div>
       </motion.div>
       <RulesSheet open={rules} onClose={() => setRules(false)} />

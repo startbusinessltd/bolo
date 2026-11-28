@@ -15,7 +15,8 @@ const PORT = Number(process.env.QA_PORT || 18988);
 const BASE = `http://127.0.0.1:${PORT}`;
 const SECRET = 'qa-secret-' + crypto.randomBytes(8).toString('hex');
 const DATA = fs.mkdtempSync(path.join(os.tmpdir(), 'bolo-qa-extra-'));
-const srv = spawn(process.execPath, ['server/index.js'], { cwd: ROOT, env: { ...process.env, PORT: String(PORT), DATA_DIR: DATA, AUTH_REQUIRED: 'true', AUTH_SECRET: SECRET, MATCH_RELAX_MS: '2500', MATCH_ACCEPT_MS: '4000', NODE_ENV: '' }, stdio: ['ignore', 'pipe', 'pipe'] });
+const MIN_Q = 20;                                          // ms per question before a game ticket pays (2000 in production)
+const srv = spawn(process.execPath, ['server/index.js'], { cwd: ROOT, env: { ...process.env, PORT: String(PORT), DATA_DIR: DATA, AUTH_REQUIRED: 'true', AUTH_SECRET: SECRET, MATCH_RELAX_MS: '2500', MATCH_ACCEPT_MS: '4000', QUIZ_MIN_MS_PER_Q: String(MIN_Q), NODE_ENV: '', GROQ_API_KEY: '', OPENROUTER_API_KEY: '', FAST2SMS_API_KEY: '' }, stdio: ['ignore', 'pipe', 'pipe'] });
 let srvLog = ''; srv.stdout.on('data', (d) => { srvLog += d; }); srv.stderr.on('data', (d) => { srvLog += d; });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 for (let i = 0; i < 40; i++) { try { await fetch(BASE + '/api/health'); break; } catch { await sleep(250); } }
@@ -62,6 +63,12 @@ class Sock {
   close() { try { this.ws.close(); } catch { /* closed */ } }
 }
 const F = { lang: 'en', level: 'B1', pref: 'any', mode: 'talk' };
+/** Play one game the way the app does: ticket at the start, the result after the least time the server accepts. */
+async function play(tok, { correct, total, difficulty = 'easy', gameId = 'grammar', id, ...rest }) {
+  const ticket = (await post(tok, '/api/progress/start', { gameId, difficulty })).json.ticket;
+  await sleep(total * MIN_Q + 40);
+  return (await post(tok, '/api/progress/event', { id: id || `g-${Date.now()}-${Math.random()}`, kind: 'quiz', gameId, ticket, correct, total, ...rest })).json;
+}
 const forge = (payload) => { const body = Buffer.from(JSON.stringify(payload)).toString('base64url'); return `${body}.${crypto.createHmac('sha256', SECRET).update(body).digest('base64url')}`; };
 
 try {
@@ -141,12 +148,16 @@ try {
     const [r1, r2] = await Promise.all([post(A.token, '/api/me', { username: 'RaceName77' }), post(B.token, '/api/me', { username: 'racename77' })]);
     check('username race: exactly one wins', [r1.status, r2.status].sort().join() === '200,409', [r1.status, r2.status]);
     await post(A.token, '/api/me', { username: 'CalmFalcon11' }); await post(B.token, '/api/me', { username: 'BraveLotus22' });
-    check('old name is free again after a rename', (await post(U.token, '/api/me', { username: 'RaceName77' })).status === 200);
+    const taken = await post(U.token, '/api/me', { username: 'RaceName77' });
+    check('a name its owner just left is held for 14 days: 409 USERNAME_TAKEN for anyone else', taken.status === 409 && taken.json.error === 'USERNAME_TAKEN', `${taken.status} ${taken.text}`);
+    check('a look-alike of a taken name (capital i for l, 0 for o, an extra underscore) -> 409', (await post(U.token, '/api/me', { username: 'CaImFalcon11' })).status === 409 && (await post(U.token, '/api/me', { username: 'CalmFalc0n11' })).status === 409 && (await post(U.token, '/api/me', { username: 'Calm_Falcon11' })).status === 409);
+    check('staff-like and abusive names -> 400 BAD_USERNAME', (await post(U.token, '/api/me', { username: 'BoloSupport' })).json.error === 'BAD_USERNAME' && (await post(U.token, '/api/me', { username: 'Adm1n_Team' })).json.error === 'BAD_USERNAME' && (await post(U.token, '/api/me', { username: 'Fuck_You1' })).json.error === 'BAD_USERNAME');
     // real name set AFTER the username: the rule is only checked when the username is saved
     const V = await account('', { username: 'Priyanka_S' });
     await post(V.token, '/api/auth/profile', { name: 'Priyanka Sharma' });
     const me = (await get(V.token, '/api/me')).json;
-    check('username that contains the real name cannot survive a later real-name save', me.username !== 'Priyanka_S', `username still "${me.username}" after name became "Priyanka Sharma"`);
+    check('a real name saved after the username: nothing is renamed, the account must pick a new username (needsUsername, calls locked)', me.username === 'Priyanka_S' && me.needsUsername === true && me.callReady === false, me);
+    check('...and the old username cannot be saved again -> 400 BAD_USERNAME', (await post(V.token, '/api/me', { username: 'Priyanka_S' })).json.error === 'BAD_USERNAME');
     const W = await account('Jo Li'); const rw = await post(W.token, '/api/me', { username: 'JoLi_2001' });
     check('short real names (parts under 3 letters) are still kept out of the username', rw.status === 400, `"Jo Li" could take username JoLi_2001 (${rw.status})`);
     const sg = (await get(U.token, '/api/username/suggest')).json.names;
@@ -200,7 +211,7 @@ try {
       s1.send({ t: 'find', ...f1 }); await s1.wait('queued'); s2.send({ t: 'find', ...f2 }); await s2.wait('queued');
       const m = await s1.wait('matched', ms); const e1 = s1.frames.find((f) => f.t === 'error'); const e2 = s2.frames.find((f) => f.t === 'error');
       s1.send({ t: 'cancel' }); s2.send({ t: 'cancel' }); await sleep(100); s1.close(); s2.close(); await sleep(150);
-      return { matched: !!m, e1: e1?.code, e2: e2?.code };
+      return { matched: !!m, e1: e1?.code, e2: e2?.code, m1: m, m2: s2.frames.find((f) => f.t === 'matched') };
     };
     await post(A.token, '/api/blocks', { uid: B.uid });
     check('A blocked B: not matched even after the relax time (4.5 s)', !(await meets(A, B)).matched);
@@ -226,6 +237,13 @@ try {
     await post(N.token, '/api/me', { privacy: { allowCalls: true } });
     for (const [k, v] of [['lang', 'EN'], ['lang', 'english'], ['level', 'Z9'], ['pref', 'women'], ['mode', 'video'], ['lang', { $ne: 1 }]]) { const r = await meets(N, A, { ...F, [k]: v }, F, 400); if (r.e1 !== 'BAD_STATE') check(`find with bad ${k} -> BAD_STATE`, false, r); }
     check('find with invalid lang / level / pref / mode -> BAD_STATE', true);
+    { const { level: _drop, ...noLevel } = F; const r = await meets(N, A, noLevel, F, 400); check('find without a level field -> BAD_STATE ("" must be sent to mean "not measured")', r.e1 === 'BAD_STATE', r); }
+    // a learner whose level was never measured searches with level "": matched with any level at once, and shown without a level
+    const far = await meets(N, A, { ...F, level: 'A1' }, { ...F, level: 'C2' }, 700);
+    check('A1 and C2 are not matched in the first 0.7 s (levels two bands apart)', !far.matched, far);
+    const any = await meets(N, A, { ...F, level: '' }, { ...F, level: 'C2' }, 1500);
+    check('find with level "" (not measured) is accepted and matched with a C2 searcher at once', any.matched && !any.e1 && !any.e2, any);
+    check('...the unmeasured learner is shown to the partner with level "", never "B1"; the partner\'s own level is passed on', any.m2?.peer?.level === '' && any.m1?.peer?.level === 'C2', { seenByA: any.m2?.peer, seenByN: any.m1?.peer });
 
     section('profile changed while waiting in the queue');
     {
@@ -291,15 +309,20 @@ try {
     check('missing id -> 400', (await post(P.token, '/api/progress/event', { kind: 'quiz' })).status === 400);
     check('id 81 chars -> 400', (await post(P.token, '/api/progress/event', { id: 'x'.repeat(81), kind: 'quiz' })).status === 400);
     check('numeric id -> 400', (await post(P.token, '/api/progress/event', { id: 5, kind: 'quiz' })).status === 400);
-    check('quiz negative correct -> 0 XP', (await g({ kind: 'quiz', correct: -5, total: 10, difficulty: 'hard' })) === 0);
-    check('quiz correct > total is clamped (7 of 5 easy = 20)', (await g({ kind: 'quiz', correct: 7, total: 5, difficulty: 'easy' })) === 20);
-    check('quiz huge numbers clamp to total 50 (1e9/1e9 hard = 450)', (await g({ kind: 'quiz', correct: 1e9, total: 1e9, difficulty: 'hard' })) === 450);
+    check('quiz negative correct -> 400', (await g({ kind: 'quiz', correct: -5, total: 10, difficulty: 'hard' })) === 'HTTP400');
+    check('quiz correct > total -> 400 (not clamped)', (await g({ kind: 'quiz', correct: 7, total: 5, difficulty: 'easy' })) === 'HTTP400');
+    check('quiz huge numbers -> 400 (a result has at most 30 questions)', (await g({ kind: 'quiz', correct: 1e9, total: 1e9, difficulty: 'hard' })) === 'HTTP400' && (await g({ kind: 'quiz', correct: 31, total: 31 })) === 'HTTP400');
+    const noTicket = await ev({ kind: 'quiz', correct: 5, total: 5, difficulty: 'hard' });
+    check('a well-formed result without a ticket -> 200, 0 XP, reason NO_TICKET, no medal', noTicket.status === 200 && noTicket.json.gained === 0 && noTicket.json.reason === 'NO_TICKET' && noTicket.json.medal === null, noTicket.text.slice(0, 80));
     const p1 = (await get(P.token, '/api/progress')).json;
-    check('after 470 XP: xp=470 todayXp=470 level 1', p1.xp === 470 && p1.todayXp === 470 && p1.level === 1, [p1.xp, p1.todayXp]);
-    check('"NaN" / "Infinity" / null / object numbers -> 0 XP, no crash', (await g({ kind: 'quiz', correct: 'NaN', total: 'Infinity', difficulty: 'hard' })) === 0 && (await g({ kind: 'quiz', correct: null, total: {}, difficulty: 'hard' })) === 0 && (await g({ kind: 'call', seconds: 'Infinity' })) === 0);
-    check('session negative seconds -> flat 10', (await g({ kind: 'session', seconds: -500 })) === 10);
-    check('session 1e12 s -> capped: 160, cut by the 600 daily cap to 120', (await g({ kind: 'session', seconds: 1e12 })) === 120);
-    check('daily cap: next event earns 0', (await g({ kind: 'quiz', correct: 10, total: 10, difficulty: 'hard' })) === 0);
+    check('none of that earned anything: xp 0, todayXp 0, no medal; the refused result is in stats only', p1.xp === 0 && p1.todayXp === 0 && p1.medals.platinum === 0 && p1.stats.quizzes === 1, [p1.xp, p1.todayXp, p1.stats.quizzes]);
+    check('"NaN" / "Infinity" / null / object numbers -> 400, no crash', (await g({ kind: 'quiz', correct: 'NaN', total: 'Infinity', difficulty: 'hard' })) === 'HTTP400' && (await g({ kind: 'quiz', correct: null, total: {}, difficulty: 'hard' })) === 'HTTP400' && (await g({ kind: 'call', seconds: 'Infinity' })) === 'HTTP400');
+    check('session negative seconds -> 400', (await g({ kind: 'session', seconds: -500 })) === 'HTTP400');
+    check('a session under 30 s is not a session: 0 XP, not counted', (await g({ kind: 'session', seconds: 0 })) === 0 && (await g({ kind: 'session', seconds: 29 })) === 0 && (await get(P.token, '/api/progress')).json.stats.sessions === 0);
+    const big = []; for (let i = 0; i < 4; i++) big.push(await g({ kind: 'session', seconds: 1e12 }));
+    check('session 1e12 s counts as 30 min (160 XP); the 4th is cut to 120 by the 600 daily cap', big.join() === '160,160,160,120', big);
+    const capped = await play(P.token, { correct: 10, total: 10, difficulty: 'hard' });
+    check('daily cap: a ticketed perfect result earns 0 XP after it (its medal is still given)', capped.gained === 0 && capped.medal === 'platinum', [capped.gained, capped.medal]);
     const p2 = (await get(P.token, '/api/progress')).json;
     check('xp stops at 600 (xp, todayXp, week[6])', p2.xp === 600 && p2.todayXp === 600 && p2.week[6] === 600, [p2.xp, p2.todayXp, p2.week]);
     check('no value is NaN/null in Progress', !/null|NaN/.test(JSON.stringify(p2)), JSON.stringify(p2).slice(0, 200));
@@ -309,16 +332,16 @@ try {
     check('medals cannot be farmed by repeating a perfect result with new ids (40 posts in ~1 s)', p3.medals.platinum - before < 10, `+${p3.medals.platinum - before} platinum medals, badges now ${p3.badges.map((b) => b.id).join(',')}, weekly ${JSON.stringify(p3.weekly.map((w) => w.done))}`);
     // idempotency window (last 200 ids)
     const Q = await account('Idem Potent', { username: 'LuckyWave99', gender: 'na', adult: true });
-    const first = { id: 'first-id', kind: 'quiz', correct: 5, total: 5, difficulty: 'easy' };
-    const a1 = (await post(Q.token, '/api/progress/event', first)).json.gained; const a2 = (await post(Q.token, '/api/progress/event', first)).json.gained;
+    const a1 = (await play(Q.token, { id: 'first-id', correct: 5, total: 5 })).gained; const a2 = (await play(Q.token, { id: 'first-id', correct: 5, total: 5 })).gained;       // the 2nd has a ticket of its own: only the id stops it
     check('same id twice: 20 then 0', a1 === 20 && a2 === 0, [a1, a2]);
-    const five = await Promise.all(Array.from({ length: 5 }, () => post(Q.token, '/api/progress/event', { id: 'burst', kind: 'quiz', correct: 5, total: 5, difficulty: 'easy' })));
+    const bt = (await post(Q.token, '/api/progress/start', { gameId: 'grammar', difficulty: 'easy' })).json.ticket; await sleep(5 * MIN_Q + 40);
+    const five = await Promise.all(Array.from({ length: 5 }, () => post(Q.token, '/api/progress/event', { id: 'burst', kind: 'quiz', gameId: 'grammar', ticket: bt, correct: 5, total: 5 })));
     check('same id 5 times in parallel earns once', five.map((r) => r.json.gained).reduce((x, y) => x + y, 0) === 20);
     await sleep(61000);                                      // the 120/min limiter
     for (let i = 0; i < 110; i++) await post(Q.token, '/api/progress/event', { id: 'fill' + i, kind: 'vocab', words: 0 });
     await sleep(61000);
     for (let i = 110; i < 201; i++) await post(Q.token, '/api/progress/event', { id: 'fill' + i, kind: 'vocab', words: 0 });
-    const a3 = (await post(Q.token, '/api/progress/event', first)).json;
+    const a3 = await play(Q.token, { id: 'first-id', correct: 5, total: 5 });
     check('an id replayed after 200 other events still earns nothing', a3.gained === 0, `replay of "first-id" earned ${a3.gained} XP and medal ${a3.medal}`);
   }
 
@@ -327,40 +350,37 @@ try {
     const M = await account('Medal Maths', { username: 'MerrySpark12', gender: 'na', adult: true });
     let n = 0; const ev = async (o) => (await post(M.token, '/api/progress/event', { id: 'm' + (++n), ...o })).json;
     const cases = [[2, 5, 'easy', 8, null], [3, 5, 'easy', 12, 'bronze'], [4, 5, 'medium', 24, 'silver'], [9, 10, 'hard', 81, 'gold'], [5, 5, 'hard', 45, 'platinum'], [5, 5, 'easy', 20, 'gold'], [4, 4, 'hard', 36, null], [7, 10, 'medium', 42, 'bronze'], [0, 5, 'hard', 0, null]];
-    for (const [c, t, d, xp, medal] of cases) { const r = await ev({ kind: 'game', correct: c, total: t, difficulty: d }); check(`game ${c}/${t} ${d} -> ${xp} XP, medal ${medal}`, r.gained === xp && r.medal === medal, [r.gained, r.medal]); }
+    for (const [c, t, d, xp, medal] of cases) { const r = await play(M.token, { correct: c, total: t, difficulty: d, gameId: 'maths', kind: 'game' }); check(`game ${c}/${t} ${d} -> ${xp} XP, medal ${medal}`, r.gained === xp && r.medal === medal, [r.gained, r.medal]); }
     const u = await ev({ kind: 'quiz', correct: 5, total: 5, difficulty: 'impossible' });
-    check('unknown difficulty is rejected or earns nothing (it silently counts as medium = 30 XP)', u.gained === 0 || u.error, `gained ${u.gained}`);
-    check('call 59 s -> 0', (await ev({ kind: 'call', seconds: 59 })).gained === 0);
-    check('call 60 s -> 3', (await ev({ kind: 'call', seconds: 60 })).gained === 3);
-    check('call 1800 s -> 60 (20 min cap)', (await ev({ kind: 'call', seconds: 1800 })).gained === 60);
-    const more = []; for (let i = 0; i < 5; i++) more.push((await ev({ kind: 'call', seconds: 120 })).gained);
-    check('only 5 rewarded calls a day (2 used, then 6,6,6,0,0)', more.join() === '6,6,6,0,0', more);
+    check('unknown difficulty -> 400 BAD_REQUEST', u.error === 'BAD_REQUEST', u);
+    const cl = await ev({ kind: 'call', seconds: 1800 });
+    check('call XP cannot be claimed with client-reported seconds: 0 XP, NO_CALL, nothing counted', cl.gained === 0 && cl.reason === 'NO_CALL' && cl.progress.stats.calls === 0 && (await ev({ kind: 'call', callId: 'made-up-call-id' })).reason === 'NO_CALL', cl);
     check('vocab 15 words -> 30', (await ev({ kind: 'vocab', words: 15 })).gained === 30);
     check('vocab 15 more -> 10 (20 a day)', (await ev({ kind: 'vocab', words: 15 })).gained === 10);
     check('session 600 s -> 60', (await ev({ kind: 'session', seconds: 600 })).gained === 60);
     const p = (await get(M.token, '/api/progress')).json;
-    check('totals add up', p.xp === 8 + 12 + 24 + 81 + 45 + 20 + 36 + 42 + u.gained + 3 + 60 + 18 + 40 + 60 && p.streak === 1, [p.xp, p.streak]);
+    check('totals add up', p.xp === 8 + 12 + 24 + 81 + 45 + 20 + 36 + 42 + 30 + 10 + 60 && p.streak === 1, [p.xp, p.streak]);
     info('medals ' + JSON.stringify(p.medals) + ' stats ' + JSON.stringify(p.stats));
     // XP-trust abuse: a brand-new account, no activity at all
     const Z = await account('Xp Abuser', { username: 'BoldComet13', gender: 'na', adult: true });
     const imp = (await post(Z.token, '/api/progress/import', { xp: 999999, streak: 9999 })).json;
     info(`import abuse on a new account: xp=${imp.xp} level=${imp.level} streak=${imp.streak} badges=${imp.badges.map((b) => b.id)}`);
-    check('import is capped at 20000 XP / streak 365 and works once', imp.xp === 20000 && imp.streak === 365 && (await post(Z.token, '/api/progress/import', { xp: 5, streak: 1 })).json.xp === 20000);
-    for (let i = 0; i < 2; i++) await post(Z.token, '/api/progress/event', { id: 'z' + i, kind: 'quiz', correct: 50, total: 50, difficulty: 'hard' });
+    check('import is capped at 5000 XP / streak 30 and works once', imp.xp === 5000 && imp.streak === 30 && (await post(Z.token, '/api/progress/import', { xp: 5, streak: 1 })).json.xp === 5000, [imp.xp, imp.streak]);
+    const fab = []; for (let i = 0; i < 2; i++) fab.push((await post(Z.token, '/api/progress/event', { id: 'z' + i, kind: 'quiz', correct: 50, total: 50, difficulty: 'hard' })).status, (await post(Z.token, '/api/progress/event', { id: 'y' + i, kind: 'quiz', correct: 30, total: 30, difficulty: 'hard' })).json.reason);
     const zp = (await get(Z.token, '/api/progress')).json; const lbAll = (await get(Z.token, '/api/leaderboard?range=all')).json; const lbW = (await get(Z.token, '/api/leaderboard?range=week')).json;
     info(`abuse result: 3 requests -> xp ${zp.xp}, todayXp ${zp.todayXp}, all-time rank ${lbAll.me?.rank}, weekly rank ${lbW.me?.rank} (weekly xp ${lbW.me?.xp})`);
-    check('daily cap holds for fabricated quiz results (600)', zp.todayXp === 600);
+    check('fabricated quiz results earn nothing: 50 of 50 is 400, 30 of 30 without a ticket is NO_TICKET, todayXp stays 0', fab.join() === '400,NO_TICKET,400,NO_TICKET' && zp.todayXp === 0 && zp.xp === 5000, [fab, zp.todayXp, zp.xp]);
 
     section('leaderboard');
     check('rows carry only rank, uid, username, avatar, xp, level', lbAll.top.every((r) => Object.keys(r).sort().join() === 'avatar,level,rank,uid,username,xp'), Object.keys(lbAll.top[0] || {}));
-    check('ranks are 1..n in xp order', lbAll.top.every((r, i) => r.rank === i + 1 && (i === 0 || lbAll.top[i - 1].xp >= r.xp)));
+    check('ranks follow xp order; equal xp shares a rank (1, 2, 2, 4)', lbAll.top.every((r, i) => (i === 0 ? r.rank === 1 : lbAll.top[i - 1].xp === r.xp ? r.rank === lbAll.top[i - 1].rank : r.rank === i + 1 && lbAll.top[i - 1].xp > r.xp)), lbAll.top.map((r) => [r.rank, r.xp]));
     check('range=garbage falls back to week', JSON.stringify((await get(Z.token, '/api/leaderboard?range=%27;drop')).json) === JSON.stringify(lbW));
     await post(Z.token, '/api/me', { privacy: { onLeaderboard: false } });
     const hid = (await get(Z.token, '/api/leaderboard?range=all')).json;
     check('onLeaderboard:false -> me null and absent from top (for me)', hid.me === null && !hid.top.some((r) => r.uid === Z.uid), hid.me);
     const seenByM = (await get(M.token, '/api/leaderboard?range=all')).json;
     check('...and absent for others; their ranks close the gap', !seenByM.top.some((r) => r.uid === Z.uid) && seenByM.top[0].rank === 1);
-    const NU = await account('No Username'); await post(NU.token, '/api/progress/event', { id: 'nu', kind: 'quiz', correct: 5, total: 5 });
+    const NU = await account('No Username'); await post(NU.token, '/api/progress/event', { id: 'nu', kind: 'session', seconds: 600 });
     const nb = (await get(NU.token, '/api/leaderboard?range=all')).json;
     check('account without username: not listed, me null', nb.me === null && nb.top.every((r) => r.username));
     const all = JSON.stringify([lbAll, lbW, hid, seenByM, nb]);

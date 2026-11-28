@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Button, Chip, IconBadge, Wave, spring } from '@/components/ui';
 import { haptic } from '@/lib/store';
 import { outLevel, speak, stopSpeaking } from '@/lib/voice';
-import type { QuizItem } from '@/lib/quizbank';
+import { orderRight, type QuizItem } from '@/lib/quizbank';
 import { RoundShell, WhyBox, type RoundProps } from './QuizKit';
 
 type Of<K extends QuizItem['kind']> = Extract<QuizItem, { kind: K }>;
@@ -44,12 +44,13 @@ function SkipNoAudio({ onSkip }: { onSkip: () => void }) {
 }
 
 // ------------------------------------------------------------------ four options (mcq + listen)
-export function McqRound({ item, timed, lang, voice, last, onDone }: RoundProps & { item: Of<'mcq'> | Of<'listen'>; timed?: number }) {
+export function McqRound({ item, timed, lang, voice, last, onDone, paused = false }: RoundProps & { item: Of<'mcq'> | Of<'listen'>; timed?: number }) {
   const say = item.kind === 'listen' ? item.say : '';
   const [picked, setPicked] = useState<number | null>(null);   // -1 = ran out of time
   const [heard, setHeard] = useState(!say);
   const [replays, setReplays] = useState(0);
   const [left, setLeft] = useState(timed ?? 0);
+  const leftRef = useRef(timed ?? 0);
   const clip = useClip(lang, voice);
   const answered = picked !== null;
   const right = picked === item.answer;
@@ -62,17 +63,18 @@ export function McqRound({ item, timed, lang, voice, last, onDone }: RoundProps 
   const noAudio = !!say && clip.failed && !heard;
   const skip = () => onDone({ q: `"${say}" ${item.q}`, answer: item.options[item.answer], why: 'The clip could not be played, so this question was not counted.', correct: false, skipped: true });
 
-  // countdown for timed games; running out of time counts as a wrong answer
+  // countdown for timed games; running out of time counts as a wrong answer.
+  // It only runs while the question can be answered: it waits while the "Quit this game?" sheet covers the round.
   useEffect(() => {
-    if (!timed || answered || !heard) return;
-    const t0 = performance.now();
+    if (!timed || answered || !heard || paused) return;
+    const from = leftRef.current; const t0 = performance.now();
     const iv = window.setInterval(() => {
-      const l = Math.max(0, timed - (performance.now() - t0) / 1000);
-      setLeft(l);
+      const l = Math.max(0, from - (performance.now() - t0) / 1000);
+      leftRef.current = l; setLeft(l);
       if (l <= 0) { clearInterval(iv); haptic([20, 40, 20]); setPicked(-1); }
     }, 100);
     return () => clearInterval(iv);
-  }, [timed, answered, heard]);
+  }, [timed, answered, heard, paused]);
 
   const pick = (i: number) => { if (answered || !heard) return; stopSpeaking(); haptic(i === item.answer ? 12 : [20, 40, 20]); setPicked(i); };
   const next = () => onDone({
@@ -153,7 +155,8 @@ export function OrderRound({ item, last, onDone }: RoundProps & { item: Of<'orde
   const [tray, setTray] = useState<number[]>([]);
   const [checked, setChecked] = useState(false);
   const built = tray.map((i) => item.tiles[i]);
-  const right = built.join(' ') === item.target.join(' ');
+  const right = orderRight(item, built);
+  const other = right && built.join(' ') !== item.target.join(' ');   // another correct sentence from the same words
   const full = tray.length === item.tiles.length;
   const check = () => { haptic(right ? 12 : [20, 40, 20]); setChecked(true); };
   const tone = checked ? (right ? 'border-mint/70 bg-mint/10' : 'border-rose/70 bg-rose/10') : 'border-cyan/50 bg-cyan/10';
@@ -172,7 +175,7 @@ export function OrderRound({ item, last, onDone }: RoundProps & { item: Of<'orde
       </div>
       {checked && (
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-          <WhyBox tone={right ? 'mint' : 'rose'} title={right ? 'Correct' : 'Not quite'}><span className="block font-semibold text-ink">{item.sentence}</span>{item.why}</WhyBox>
+          <WhyBox tone={right ? 'mint' : 'rose'} title={right ? 'Correct' : 'Not quite'}>{other && <span className="block">Your sentence is correct too.</span>}<span className="block font-semibold text-ink">{item.sentence}</span>{item.why}</WhyBox>
         </motion.div>
       )}
     </RoundShell>

@@ -3,16 +3,20 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { DATA, jsonStore } from './store.js';
 
 const PROD = process.env.NODE_ENV === 'production';
-const DATA = process.env.DATA_DIR || path.resolve('data');
-fs.mkdirSync(DATA, { recursive: true });
-const USERS_FILE = path.join(DATA, 'users.json');
 const SECRET_FILE = path.join(DATA, '.secret');
 
 function loadSecret() {
   if (process.env.AUTH_SECRET) return process.env.AUTH_SECRET;
-  try { return fs.readFileSync(SECRET_FILE, 'utf8').trim(); } catch { /* first run */ }
+  let kept = null;
+  try { kept = fs.readFileSync(SECRET_FILE, 'utf8').trim(); } catch (e) {
+    if (e.code !== 'ENOENT') { console.error(`SECRET FILE UNREADABLE: ${SECRET_FILE} (${e.code || e.message}). Not starting.`); throw e; }
+  }
+  // a cut-short secret would sign tokens anyone can forge; a silent new one would sign every account out
+  if (kept !== null && kept.length < 32) { console.error(`SECRET FILE DAMAGED: ${SECRET_FILE} is too short. Restore it, or delete it (that signs every account out). Not starting.`); throw new Error('.secret is damaged'); }
+  if (kept) return kept;
   const s = crypto.randomBytes(32).toString('hex');
   fs.writeFileSync(SECRET_FILE, s, { mode: 0o600 });
   return s;
@@ -38,23 +42,17 @@ const IP_MAX = 30;
 const IP_WINDOW_MS = 60 * 60 * 1000;
 const TOKEN_DAYS = 180;
 
-// ---------------------------------------------------------------- users (tiny JSON store, written atomically)
-let users = {};
-try { users = JSON.parse(fs.readFileSync(USERS_FILE, 'utf8')); } catch { users = {}; }
-let saving = Promise.resolve();
-function saveUsers() {
-  saving = saving.then(async () => {
-    const tmp = `${USERS_FILE}.tmp`;
-    await fs.promises.writeFile(tmp, JSON.stringify(users), { mode: 0o600 });
-    await fs.promises.rename(tmp, USERS_FILE);
-  }).catch((e) => console.error('users save failed', e.message));
-  return saving;
-}
+// ---------------------------------------------------------------- users (store.js: atomic, a damaged file is never overwritten)
+const userDb = jsonStore('users.json', {});
+const users = userDb.data;
+const saveUsers = () => userDb.flush();                    // an account change is answered only once it is on disk
 
 // ---------------------------------------------------------------- helpers
 const mask = (m) => `${m.slice(0, 2)}xxxxxx${m.slice(-2)}`;
 export function national(input) {
-  let d = String(input || '').replace(/\D/g, '');
+  // a string (or a plain number); an array or an object is not a phone number
+  const raw = typeof input === 'string' ? input : typeof input === 'number' && Number.isFinite(input) ? String(input) : '';
+  let d = raw.slice(0, 32).replace(/\D/g, '');
   if (d.length === 12 && d.startsWith('91')) d = d.slice(2);
   else if (d.length === 11 && d.startsWith('0')) d = d.slice(1);
   return /^[6-9]\d{9}$/.test(d) ? d : null;
@@ -86,11 +84,15 @@ export function onAuth(event, fn) { hooks[event].push(fn); }
 function emit(event, ...args) { for (const fn of hooks[event]) { try { fn(...args); } catch (e) { console.error(`auth ${event} hook failed`, e.message); } } }
 
 // ---------------------------------------------------------------- codes (memory only; a restart just means "send again")
-const codes = new Map();      // mobile -> { hash, exp, tries, sentAt, sends: [timestamps] }
+// mobile -> { sentAt, sends: [timestamps], list: [{ sid, hash, exp, tries }] }
+// A code asked for with { bind: true } gets a random `sid` that only the asking client knows. It can be checked only
+// with that sid and has its own 5 tries, so somebody else guessing codes for the number, or asking for a new code,
+// cannot void it. A code asked for without bind (older apps) behaves as before: the newest one, 5 tries per number.
+const codes = new Map();
 const ipSends = new Map();    // ip -> [timestamps]
 setInterval(() => {
   const now = Date.now();
-  for (const [k, c] of codes) if ((c.exp || 0) < now && c.sends.every((t) => now - t > WINDOW_MS)) codes.delete(k);
+  for (const [k, c] of codes) if (c.list.every((e) => e.exp < now) && c.sends.every((t) => now - t > WINDOW_MS)) codes.delete(k);
   for (const [k, a] of ipSends) if (a.every((t) => now - t > IP_WINDOW_MS)) ipSends.delete(k);
 }, 60000).unref();
 
@@ -132,10 +134,10 @@ export function limit(name, max, windowMs = 60000) {
 
 export function mountAuth(app) {
   app.post('/api/auth/otp/send', async (req, res) => {
-    const mobile = national(req.body?.mobile);
+    const mobile = national(req.body.mobile);
     if (!mobile) return res.status(400).json({ error: 'BAD_NUMBER' });
     const now = Date.now();
-    const c = codes.get(mobile) || { sends: [] };
+    const c = codes.get(mobile) || { sends: [], list: [] };
     c.sends = c.sends.filter((t) => now - t < WINDOW_MS);
     const wait = c.sentAt ? RESEND_S - Math.floor((now - c.sentAt) / 1000) : 0;
     if (wait > 0) return res.status(429).json({ error: 'TOO_MANY', retryIn: wait });
@@ -152,21 +154,28 @@ export function mountAuth(app) {
     else if (!PROD) { devCode = code; console.log(`otp DEV code for ${mask(mobile)}: ${code}`); }
     else return res.status(503).json({ error: 'SMS_FAILED' });
 
-    c.hash = hmac(`${mobile}:${code}`); c.exp = now + TTL_MS; c.tries = 0; c.sentAt = now; c.sends.push(now);
+    const sid = req.body.bind === true ? crypto.randomBytes(12).toString('base64url') : '';
+    // bound codes stay valid next to each other until they expire (at most MAX_SENDS exist); an unbound one replaces the unbound one before it
+    c.list = [...c.list.filter((e) => e.exp > now && e.sid), { sid, hash: hmac(`${mobile}:${code}`), exp: now + TTL_MS, tries: 0 }];
+    c.sentAt = now; c.sends.push(now);
     codes.set(mobile, c); ips.push(now); ipSends.set(ip, ips);
-    res.json({ ok: true, resendIn: RESEND_S, ...(devCode ? { devCode } : {}) });
+    res.json({ ok: true, resendIn: RESEND_S, ...(sid ? { sid } : {}), ...(devCode ? { devCode } : {}) });
   });
 
   app.post('/api/auth/otp/verify', async (req, res) => {
-    const mobile = national(req.body?.mobile);
-    const code = String(req.body?.code || '').replace(/\D/g, '');
+    const mobile = national(req.body.mobile);
+    const given = req.body.code;
+    const code = (typeof given === 'string' ? given : typeof given === 'number' && Number.isFinite(given) ? String(given) : '').slice(0, 32).replace(/\D/g, '');
+    const sid = typeof req.body.sid === 'string' ? req.body.sid.slice(0, 64) : '';
     if (!mobile) return res.status(400).json({ error: 'BAD_NUMBER' });
     const c = codes.get(mobile);
-    if (!c || !c.hash || c.exp < Date.now()) return res.status(400).json({ error: 'EXPIRED' });
-    if (c.tries >= MAX_TRIES) { c.hash = null; return res.status(429).json({ error: 'TOO_MANY', retryIn: RESEND_S }); }
-    c.tries++;
-    if (code.length !== 6 || !safeEq(c.hash, hmac(`${mobile}:${code}`))) return res.status(400).json({ error: 'WRONG_CODE' });
-    c.hash = null;                                          // one use only
+    const live = (c?.list || []).filter((x) => x.exp > Date.now());
+    const e = sid ? live.find((x) => x.sid && safeEq(x.sid, sid)) : live.filter((x) => !x.sid).pop();
+    if (!e) return res.status(400).json({ error: 'EXPIRED' });
+    if (e.tries >= MAX_TRIES) return res.status(429).json({ error: 'TOO_MANY', retryIn: RESEND_S });
+    e.tries++;
+    if (code.length !== 6 || !safeEq(e.hash, hmac(`${mobile}:${code}`))) return res.status(400).json({ error: 'WRONG_CODE' });
+    c.list = [];                                            // one use only: every pending code of the number ends with the sign-in
     const isNew = !users[mobile];
     const now = new Date().toISOString();
     users[mobile] = { name: '', v: 0, createdAt: now, ...users[mobile], lastLoginAt: now };
@@ -175,8 +184,9 @@ export function mountAuth(app) {
     res.json({ token: sign(mobile), user: { mobile, name: users[mobile].name || '', isNew } });
   });
 
-  app.post('/api/auth/profile', requireAuth(true), async (req, res) => {
-    const name = String(req.body?.name || '').replace(/[<>{}\\]/g, '').trim().slice(0, 40);
+  app.post('/api/auth/profile', requireAuth(true), limit('authprofile', 10), async (req, res) => {
+    if (req.body.name !== undefined && typeof req.body.name !== 'string') return res.status(400).json({ error: 'BAD_REQUEST' });
+    const name = (req.body.name || '').slice(0, 200).replace(/[<>{}\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
     if (name) { users[req.user.mobile].name = name; await saveUsers(); emit('name', req.user.mobile, name); }
     res.json({ ok: true });
   });
@@ -188,7 +198,7 @@ export function mountAuth(app) {
     res.json({ ok: true });
   });
 
-  app.get('/api/auth/me', requireAuth(true), (req, res) => res.json({ user: req.user }));
+  app.get('/api/auth/me', requireAuth(true), limit('authme', 120), (req, res) => res.json({ user: req.user }));
 }
 
 export const authInfo = () => ({ required: AUTH_REQUIRED, sms: !!SMS.key, users: Object.keys(users).length });

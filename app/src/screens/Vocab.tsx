@@ -153,7 +153,7 @@ export default function Vocab() {
 
         {/* voice check */}
         <motion.button whileTap={{ scale: 0.92 }} transition={spring} onClick={() => { haptic(); void tryMic(); }} aria-label={mic === 'listening' ? 'Stop recording' : 'Say the word'}
-          className={`mt-4 w-16 h-16 rounded-full grid place-items-center shrink-0 ${mic === 'listening' ? 'bg-mint/15 text-mint border border-mint/60' : 'grad-btn'} ${mic === 'checking' ? 'opacity-50' : ''}`}>
+          className={`mt-4 w-16 h-16 rounded-full grid place-items-center shrink-0 ${mic === 'listening' ? 'bg-mint/15 text-mint border border-mint/60' : 'bg-cyan/15 text-cyan border border-cyan/60'} ${mic === 'checking' ? 'opacity-50' : ''}`}>
           {mic === 'listening' ? <Square size={20} fill="currentColor" /> : <Mic size={26} strokeWidth={2.3} />}
         </motion.button>
         <div className="mt-2 min-h-[24px] text-center text-[13px] font-medium" aria-live="polite">

@@ -15,4 +15,17 @@ const expired = new Set<Listener>();
 export const onSessionExpired = (fn: Listener) => { expired.add(fn); return () => { expired.delete(fn); }; };
 export const sessionExpired = () => expired.forEach((f) => f());
 
-export const BRAND_LINE = 'Bolo, powered by BSoft Digital Private Limited';
+// ---- what the server can do (not persisted: found out again at every app start) ----
+/** The endpoints that only the current server has (community, progress, plan, voices). An older server answers them with a 404 page. */
+export const NEW_API = /^\/api\/(me|voices|progress|plan|leaderboard|blocks|rtc\/config|username\/suggest|reports|calls\/feedback)(\/|\?|$)/;
+let oldServer = false;
+const serverListeners = new Set<Listener>();
+/** api.ts reports every answer of a `NEW_API` endpoint here: `missing` = it answered "no such page". */
+export const noteServer = (missing: boolean) => { if (oldServer === missing) return; oldServer = missing; serverListeners.forEach((f) => f()); };
+/** True while the server is known to be an older one without community calls, plans, leaderboards and synced XP. */
+export const serverIsOld = () => oldServer;
+export const onServerChange = (fn: Listener) => { serverListeners.add(fn); return () => { serverListeners.delete(fn); }; };
+
+export const BRAND_LINE ='Bolo, powered by BSoft Digital Private Limited';
+/** Shown on Profile. Keep in step with `versionName` in android/app/build.gradle and `version` in package.json. */
+export const APP_VERSION = '1.0.4';

@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useIsPresent, useSpring, useTransform, type HT
 import { ChevronLeft, Gamepad2, Home, Mic, Minus, PhoneCall, Plus, User } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate, type NavigateFunction } from 'react-router-dom';
 import { micLevel } from '@/lib/voice';
 import { haptic } from '@/lib/store';
 
@@ -12,6 +12,33 @@ export const fadeUp = { initial: { opacity: 0, y: 16 }, animate: { opacity: 1, y
 /** Parent/child variants for staggered lists: <motion.div variants={stagger} initial="hidden" animate="show"> + children variants={item} */
 export const stagger = { hidden: {}, show: { transition: { staggerChildren: 0.06, delayChildren: 0.05 } } };
 export const item = { hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0, transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] } } };
+
+/** The setup steps after sign-in, in order (the app reopens at the one that was reached; Back walks this list). */
+export const ONBOARD_ROUTES = ['/language', '/goal', '/permission', '/assessment', '/dna', '/account', '/companion', '/rhythm', '/identity'];
+
+/**
+ * Back from a screen. Normally one step in the history; when this screen is the first entry (the app was reopened
+ * straight onto it) the arrow still leads somewhere: the previous setup step, else Home.
+ */
+export function goBack(navigate: NavigateFunction) {
+  if ((window.history.state as { idx?: number } | null)?.idx) return navigate(-1);
+  const at = ONBOARD_ROUTES.indexOf(window.location.pathname);
+  navigate(at > 0 ? ONBOARD_ROUTES[at - 1] : at === 0 ? '/welcome' : '/home', { replace: true });
+}
+
+/**
+ * Show the sign-in screen after a sign-out, with nothing of the signed-out person behind it: the history is wound
+ * back to its first entry, which becomes `/login`. Back then leaves the app instead of flashing the same screen.
+ */
+export function goToLogin(navigate: NavigateFunction) {
+  const idx = (window.history.state as { idx?: number } | null)?.idx ?? 0;
+  if (idx <= 0) return navigate('/login', { replace: true });
+  let done = false;
+  const land = () => { if (done) return; done = true; window.removeEventListener('popstate', land); navigate('/login', { replace: true }); };
+  window.addEventListener('popstate', land);
+  window.setTimeout(land, 400);   // the history did not move (should not happen): still end on the sign-in screen
+  navigate(-idx);
+}
 
 /** Full-height screen wrapper with page transition, safe areas and optional header/footer/nav. */
 export function Screen({ children, footer, nav = false, back = false, title, right, scroll = true, className = '', pad = true }: {
@@ -26,7 +53,7 @@ export function Screen({ children, footer, nav = false, back = false, title, rig
       style={{ zIndex: present ? 1 : 0, pointerEvents: present ? undefined : 'none' }} aria-hidden={present ? undefined : true} className={`absolute inset-0 flex flex-col ${className}`}>
       {(back || title || right) && (
         <header className="flex items-center gap-2 px-4 pt-[max(14px,env(safe-area-inset-top))] pb-2 min-h-[56px] shrink-0">
-          {back && <IconButton label="Back" onClick={() => (typeof back === 'function' ? back() : navigate(-1))}><ChevronLeft size={22} /></IconButton>}
+          {back && <IconButton label="Back" onClick={() => (typeof back === 'function' ? back() : goBack(navigate))}><ChevronLeft size={22} /></IconButton>}
           <div className="flex-1 min-w-0 font-display font-semibold text-lg truncate">{title}</div>
           {right}
         </header>
@@ -134,7 +161,7 @@ export function Segmented<T extends string | number>({ options, value, onChange,
           {/* No shared layoutId here: a layoutId inside a leaving screen kept its exit from ever finishing. */}
           {o.value === value && <motion.span key={`seg-${id}`} initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={spring} className="absolute inset-0 rounded-2xl bg-cyan/15 border border-cyan/50" />}
           <span className={`relative block text-[14px] font-medium ${o.value === value ? 'text-cyan' : 'text-ink/80'}`}>{o.label}</span>
-          {o.sub && <span className="relative block text-[11px] text-muted">{o.sub}</span>}
+          {o.sub && <span className="relative block text-[12px] text-muted">{o.sub}</span>}
         </button>
       ))}
     </div>
@@ -217,7 +244,7 @@ export function BottomNav() {
           <button key={to} onClick={() => { haptic(); navigate(to); }} aria-current={on ? 'page' : undefined} className="relative flex-1 min-h-[52px] flex flex-col items-center justify-center gap-0.5">
             {on && <span className="absolute top-0 w-8 h-[3px] rounded-full bg-cyan" />}
             <Icon size={22} className={on ? 'text-cyan' : 'text-dim'} />
-            <span className={`text-[11px] ${on ? 'text-cyan font-medium' : 'text-dim'}`}>{label}</span>
+            <span className={`text-[12px] leading-none ${on ? 'text-cyan font-medium' : 'text-dim'}`}>{label}</span>
           </button>
         );
       })}

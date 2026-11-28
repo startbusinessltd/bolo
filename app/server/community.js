@@ -6,44 +6,25 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { WebSocketServer } from 'ws';
 import { limit, onAuth, requireAuth, verifyToken } from './auth.js';
+import { DATA, jsonStore } from './store.js';
 
-const DATA = process.env.DATA_DIR || path.resolve('data');
-fs.mkdirSync(DATA, { recursive: true });
 const num = (name, def) => { const v = Number(process.env[name]); return Number.isFinite(v) && v > 0 ? v : def; };
-
-/** Tiny JSON store, written atomically (tmp + rename); saves that pile up while one is waiting are merged. */
-export function jsonStore(name, initial) {
-  const file = path.join(DATA, name);
-  let data = initial;
-  try { data = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { /* first run */ }
-  let saving = Promise.resolve();
-  let queued = false;
-  const save = () => {
-    if (queued) return saving;
-    queued = true;
-    saving = saving.then(async () => {
-      queued = false;
-      const tmp = `${file}.tmp`;
-      await fs.promises.writeFile(tmp, JSON.stringify(data), { mode: 0o600 });
-      await fs.promises.rename(tmp, file);
-    }).catch((e) => console.error(`${name} save failed`, e.message));
-    return saving;
-  };
-  return { data, save };
-}
 
 // ---------------------------------------------------------------- profiles
 export const GENDERS = ['male', 'female', 'other', 'na'];
 export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+export const AVATARS = ['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a8'];       // the ids of AVATARS in src/lib/data.ts: keep the two lists the same
 const REASONS = ['harassment', 'inappropriate', 'spam', 'underage', 'personal_info', 'other'];
 const WEEK_MS = 7 * 86400000;
 const SUSPEND_MS = 24 * 3600000;
+const BLOCKS_MAX = 500;
+const NAME_HOLD_MS = 14 * 86400000;               // a username its owner left cannot be taken by someone else for this long
 
 const db = jsonStore('community.json', {});       // mobile -> profile
 const profiles = db.data;
 const byUid = new Map();
-const byName = new Map();
-for (const [m, p] of Object.entries(profiles)) { byUid.set(p.uid, m); if (p.username) byName.set(p.username.toLowerCase(), m); }
+const byName = new Map();                         // nameKey -> mobile of the account that has the name now
+const held = new Map();                           // nameKey -> { mobile, until }: a name its owner renamed away from
 
 export const peekProfile = (mobile) => profiles[mobile] || null;
 export function profileOf(mobile) {
@@ -51,7 +32,7 @@ export function profileOf(mobile) {
   if (!p) {
     let uid;
     do { uid = `u${crypto.randomBytes(9).toString('base64url')}`; } while (byUid.has(uid));
-    p = profiles[mobile] = { uid, username: '', gender: '', adult: false, avatar: '', level: 'B1', learnLang: 'en', interests: [], privacy: { showLevel: true, allowCalls: true, onLeaderboard: true }, blocked: [], reports: [], suspendedUntil: 0, createdAt: Date.now() };
+    p = profiles[mobile] = { uid, username: '', gender: '', adult: false, avatar: '', level: '', learnLang: 'en', interests: [], privacy: { showLevel: true, allowCalls: true, onLeaderboard: true }, blocked: [], reports: [], suspendedUntil: 0, createdAt: Date.now() };
     byUid.set(uid, mobile);
     db.save();
   }
@@ -63,44 +44,105 @@ const suspended = (p, now = Date.now()) => (p.suspendedUntil || 0) > now;
 const gate = (p, now = Date.now()) => (!callReady(p) ? 'PROFILE_INCOMPLETE' : suspended(p, now) ? 'SUSPENDED' : !p.privacy.allowCalls ? 'CALLS_OFF' : null);
 export function meOf(mobile) {
   const p = profileOf(mobile);
-  return { uid: p.uid, username: p.username, gender: p.gender, adult: p.adult === true, avatar: p.avatar, level: p.level, learnLang: p.learnLang, interests: p.interests, privacy: { ...p.privacy }, callReady: callReady(p), needsUsername: p.usernameReview === true, suspendedUntil: suspended(p) ? p.suspendedUntil : 0 };
+  return { uid: p.uid, username: p.username, gender: p.gender, adult: p.adult === true, avatar: avatarOf(p), level: levelOf(p), learnLang: p.learnLang, interests: p.interests, privacy: { ...p.privacy }, callReady: callReady(p), needsUsername: p.usernameReview === true, suspendedUntil: suspended(p) ? p.suspendedUntil : 0 };
 }
-const publicUser = (p) => ({ uid: p.uid, username: p.username, avatar: p.avatar });
+/** The CEFR level saved on the profile, or '' when it was never measured (a new profile has none; nothing is guessed). */
+const levelOf = (p) => (LEVELS.includes(p.level) ? p.level : '');
+/** What another user may be sent as an avatar: an id from the catalog, or '' (free text stored by an older server never goes out). */
+export const avatarOf = (p) => (AVATARS.includes(p.avatar) ? p.avatar : '');
+const publicUser = (p) => ({ uid: p.uid, username: p.username, avatar: avatarOf(p) });
 
 // ---------------------------------------------------------------- usernames
 const realParts = (real) => {
-  const low = String(real || '').toLowerCase();
+  const low = (typeof real === 'string' ? real : '').toLowerCase();
   const parts = low.split(/[^a-z0-9]+/).filter((x) => x.length >= 3);
   const joined = low.replace(/[^a-z0-9]/g, '');
   if (joined.length >= 3) parts.push(joined);
   return parts;
 };
-/** true when the name obeys the format rules and does not give away the real name. */
+// Every word check reads the name the way a person does: without underscores, and with digits as the letters they
+// stand in for ("Adm1n", "B0lo_Support", "Chi_rag"). 1 is read both as i and as l.
+const flat = (name) => name.toLowerCase().replace(/_/g, '');
+const LEET = { 0: 'o', 3: 'e', 4: 'a', 5: 's', 7: 't', 8: 'b' };
+const unleet = (s, one) => s.replace(/[0134578]/g, (d) => (d === '1' ? one : LEET[d]));
+const readings = (name) => { const f = flat(name); return [f, unleet(f, 'i'), unleet(f, 'l')]; };
+/** One key for names that look the same on a phone screen: case, underscores, l / I / 1, O / 0, Z / 2, S / 5, B / 8. */
+export const nameKey = (name) => flat(name).replace(/[i1]/g, 'l').replace(/0/g, 'o').replace(/2/g, 'z').replace(/5/g, 's').replace(/8/g, 'b');
+// Names that would pass for staff, and abuse. Matched anywhere in the name: usernames are picked from the server's own
+// suggestions (none of which contain these), so being strict costs honest users nothing.
+const RESERVED = ['admin', 'moderator', 'support', 'official', 'bolo', 'bsoft', 'staff', 'system', 'helpdesk', 'helpline', 'customercare', 'security', 'police'];
+// Left out on purpose because they sit inside ordinary names and words: "shit" (Harshit, Akshita, Kshitij), "rape" (grape), "cock" (peacock), "randi" (Brandi).
+const RUDE = ['fuck', 'bitch', 'cunt', 'dick', 'pussy', 'porn', 'sex', 'nude', 'rapist', 'slut', 'whore', 'bastard', 'asshole', 'nigger', 'nigga', 'faggot', 'penis', 'vagina', 'boobs', 'horny', 'madarchod', 'madarchot', 'behenchod', 'bhenchod', 'benchod', 'bhosdi', 'bhosad', 'chutiya', 'chutia', 'gandu', 'gaand', 'lauda', 'lavda', 'lawda', 'harami', 'kutiya'];
+const BANNED = [...RESERVED, ...RUDE];
+/** true when the name obeys the format rules, is not a staff or abusive name, and does not give away the real name. */
 export function usernameOk(name, real = '') {
-  if (typeof name !== 'string' || !/^[A-Za-z][A-Za-z0-9_]{2,15}$/.test(name) || /\d{5,}/.test(name)) return false;
-  const low = name.toLowerCase();
-  return !realParts(real).some((part) => low.includes(part));
+  if (typeof name !== 'string' || !/^[A-Za-z][A-Za-z0-9_]{2,15}$/.test(name)) return false;
+  if (/\d{5,}/.test(flat(name))) return false;                       // 5+ digits in a row, with or without underscores between them
+  const seen = readings(name);
+  const has = (word) => seen.some((s) => s.includes(word));
+  return !BANNED.some(has) && !realParts(real).some(has);
+}
+/** May `mobile` have this name now? Not when another account has a look-alike, or left one less than 14 days ago. */
+function nameFree(name, mobile, now = Date.now()) {
+  const k = nameKey(name);
+  const owner = byName.get(k);
+  if (owner && owner !== mobile) return false;
+  const h = held.get(k);
+  return !(h && h.mobile !== mobile && h.until > now);
+}
+/** `mobile` stops using its username: the name is kept for it for 14 days, then anyone may take it. */
+function releaseName(mobile, p, now = Date.now()) {
+  const k = nameKey(p.username);
+  if (byName.get(k) !== mobile) return;
+  // two accounts of an older server may hold look-alikes of each other: the name then stays with the other one
+  const twin = Object.keys(profiles).find((m) => m !== mobile && profiles[m].username && nameKey(profiles[m].username) === k);
+  if (twin) { byName.set(k, twin); return; }
+  byName.delete(k);
+  const until = now + NAME_HOLD_MS;
+  p.oldNames = [...(p.oldNames || []).filter((h) => h.until > now && h.k !== k), { k, until }].slice(-5);
+  held.set(k, { mobile, until });
+}
+for (const [m, p] of Object.entries(profiles)) {
+  byUid.set(p.uid, m);
+  if (p.username && !byName.has(nameKey(p.username))) byName.set(nameKey(p.username), m);
+  for (const h of p.oldNames || []) if (h.until > Date.now()) held.set(h.k, { mobile: m, until: h.until });
 }
 const ADJ = ['Talk', 'Chat', 'Sunny', 'Brave', 'Happy', 'Calm', 'Swift', 'Bright', 'Lucky', 'Kind', 'Bold', 'Cool', 'Smart', 'Jolly', 'Merry', 'Witty', 'Eager', 'Fresh'];
 const NOUN = ['Star', 'Tiger', 'Panda', 'Falcon', 'River', 'Comet', 'Mango', 'Lotus', 'Kite', 'Rider', 'Voice', 'Spark', 'Owl', 'Lion', 'Wave', 'Peak', 'Robin', 'Maple'];
 const pick = (a) => a[crypto.randomInt(a.length)];
-export function suggestNames(real = '', n = 6) {
+export function suggestNames(real = '', n = 6, mobile = '') {
   const out = new Set();
   for (let i = 0; i < 400 && out.size < n; i++) {
     const name = `${pick(ADJ)}${pick(NOUN)}${crypto.randomInt(10, 100)}`;
-    if (usernameOk(name, real) && !byName.has(name.toLowerCase())) out.add(name);
+    if (usernameOk(name, real) && nameFree(name, mobile)) out.add(name);
   }
   return [...out];
 }
 
 // ---------------------------------------------------------------- call log (who really talked to whom)
-const callDb = jsonStore('calls.json', []);          // the last 500, so reports still work after a restart
-const calls = new Map((Array.isArray(callDb.data) ? callDb.data : []).map((c) => [c.id, c]));
+// One row per match, on disk as well as in memory, so a call can be reported, rated and credited after a restart.
+// A running call writes its length so far every 10 s: a call cut by a crash or a restart is credited up to there.
+const CALLS_KEEP = 5000;
+const CALL_BEAT_MS = 10000;
+const callDb = jsonStore('calls.json', []);
+const rows = callDb.data;
+for (let i = rows.length - 1; i >= 0; i--) if (!rows[i] || typeof rows[i] !== 'object' || typeof rows[i].id !== 'string') rows.splice(i, 1);       // not a row
+const cutShort = rows.filter((c) => c.start && !c.end);
+for (const c of cutShort) c.end = 'restart';                // was running when the process stopped: closed with the last length written
+const calls = new Map(rows.map((c) => [c.id, c]));
+if (cutShort.length) { console.log(`call log: ${cutShort.length} call(s) were cut by the last stop; closed with the length saved so far`); callDb.save(); }
+/** Add a row, or save a change to one. Over 5000 rows the matches nobody accepted go first, then the oldest rows. */
 function logCall(c) {
-  calls.set(c.id, c);
-  while (calls.size > 5000) calls.delete(calls.keys().next().value);
-  callDb.data.length = 0;
-  callDb.data.push(...[...calls.values()].slice(-500));
+  if (!calls.has(c.id)) {
+    calls.set(c.id, c); rows.push(c);
+    if (rows.length > CALLS_KEEP) {
+      let drop = rows.length - (CALLS_KEEP - 250);
+      const kept = [];
+      for (const r of rows) { if (drop > 0 && !r.start && !matches.has(r.id)) { drop--; calls.delete(r.id); } else kept.push(r); }
+      while (kept.length > CALLS_KEEP) calls.delete(kept.shift().id);
+      rows.length = 0; rows.push(...kept);
+    }
+  }
   callDb.save();
 }
 const sharedCall = (callId, m1, m2) => {
@@ -128,7 +170,8 @@ function accepts(a, b, now, o) {
   if ((a.blocked || []).includes(b.uid)) return false;
   if ((a.skip || []).includes(b.id)) return false;                    // said no to each other in this search
   const waited = now - a.since;
-  if (waited < o.levelRelaxMs && Math.abs(LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level)) > 1) return false;
+  // '' = the level was never measured: such a learner matches as "any level" and is never filtered out by level
+  if (a.level && b.level && waited < o.levelRelaxMs && Math.abs(LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level)) > 1) return false;
   if (waited < o.recentRelaxMs && (a.recent || []).slice(-o.recentKeep).some((r) => r.peer === b.id && now - r.at < o.recentWindowMs)) return false;
   return true;
 }
@@ -150,6 +193,8 @@ const MAX_FRAME = 16 * 1024;
 const FIND_MAX = num('FIND_MAX', 30);
 const FIND_WINDOW_MS = 10 * 60000;
 const MAX_SOCKS = 2;           // signed-in sockets one account may hold (a reconnect replaces the oldest idle one)
+const PROBE_MS = 1500;         // an older socket of the account must answer a ping this fast when a newer one needs its place
+const LATE_MS = 3000;          // an `end` that crossed with the server ending the same call or match: ignored, not an error
 const TOPICS = ['Describe your favourite festival and why you love it.', 'Talk about a movie you watched recently.', 'Describe your perfect weekend.', 'What food from your city should everyone try?', 'Talk about a person who inspires you.', 'Describe your daily routine from morning to night.', 'What would you do with one free day and no phone?', 'Talk about a place you want to visit and why.', 'Describe your first day at school, college or work.', 'What is one skill you want to learn this year?'];
 
 const socks = new Map();       // mobile -> Set of the signed-in sockets of that account, oldest first
@@ -204,7 +249,7 @@ function pair(ea, eb, now) {
   for (const [c, other] of [[m.a, eb], [m.b, ea]]) {
     c.state = 'matched'; c.match = m;
     const p = profileOf(other.mobile);
-    send(c, { t: 'matched', callId: id, peer: { uid: p.uid, username: p.username, avatar: p.avatar, lang: other.lang, level: p.privacy.showLevel ? other.level : '' }, expires: Math.round(ACCEPT_MS / 1000) });
+    send(c, { t: 'matched', callId: id, peer: { uid: p.uid, username: p.username, avatar: avatarOf(p), lang: other.lang, level: p.privacy.showLevel ? other.level : '' }, expires: Math.round(ACCEPT_MS / 1000) });
   }
   m.timer = setTimeout(() => unmatch(m, null, false), ACCEPT_MS);
 }
@@ -212,7 +257,9 @@ function pair(ea, eb, now) {
 /** A match that never became a call. `by` said no (null = the 15 s ran out); `again` puts `by` back in the queue too. */
 function unmatch(m, by, again) {
   clearTimeout(m.timer); matches.delete(m.id);
+  const now = Date.now();
   for (const [c, e, other] of [[m.a, m.ea, m.eb], [m.b, m.eb, m.ea]]) {
+    c.endedAt = now;
     const leaver = by ? c === by : !m.acc.has(c);
     if (!leaver) { requeue(c, e, other.mobile); send(c, { t: 'declined' }); }
     else if (by && again) { requeue(c, e, other.mobile); send(c, { t: 'queued', waiting: waitingFor(e) }); }
@@ -228,28 +275,63 @@ function startCall(m) {
   const topic = m.ea.mode === 'challenge' ? pick(TOPICS) : undefined;
   for (const c of [m.a, m.b]) { c.state = 'call'; send(c, { t: 'start', callId: m.id, initiator: c === m.a, ...(topic ? { topic } : {}) }); }
   m.timer = setTimeout(() => endCall(m, null, 'timeout'), CALL_MAX_MS);
+  // the length so far goes to the call log every 10 s, so a crash or restart loses at most the last 10 s of a call
+  m.beat = setInterval(() => { const row = calls.get(m.id); if (row && !row.end) { row.seconds = Math.max(0, Math.round((Date.now() - m.startAt) / 1000)); callDb.save(); } }, CALL_BEAT_MS);
+  m.beat.unref();
 }
 
 function endCall(m, by, why) {
-  clearTimeout(m.timer); matches.delete(m.id);
-  const seconds = Math.max(0, Math.round((Date.now() - m.startAt) / 1000));
+  clearTimeout(m.timer); clearInterval(m.beat); matches.delete(m.id);
+  const now = Date.now();
+  const seconds = Math.max(0, Math.round((now - m.startAt) / 1000));
   const log = calls.get(m.id); if (log) { log.seconds = seconds; log.end = why; logCall(log); }
   for (const c of [m.a, m.b]) {
     send(c, { t: 'ended', callId: m.id, reason: why === 'timeout' ? 'timeout' : c === by ? 'you' : why === 'drop' ? 'drop' : 'peer', seconds });
-    idle(c);
+    idle(c); c.endedAt = now;
   }
+}
+
+/** Is this socket still there? It must answer a ping within PROBE_MS. */
+function probe(conn) {
+  return new Promise((done) => {
+    if (conn.state === 'gone' || conn.ws.readyState !== 1) return done(false);
+    const pong = () => { clearTimeout(timer); done(true); };
+    const timer = setTimeout(() => { conn.ws.off('pong', pong); done(false); }, PROBE_MS);
+    conn.ws.once('pong', pong);
+    try { conn.ws.ping(); } catch { clearTimeout(timer); conn.ws.off('pong', pong); done(false); }
+  });
+}
+/**
+ * A newer socket of the same account needs to know whether an older one is alive (the phone changed network: the old
+ * connection never closed, it just went silent). A dead one is closed now, with its queue entry, match or call,
+ * instead of holding the account's one live slot until the 20 s ping round finds it. Resolves true when it is alive.
+ */
+async function dropIfDead(old) {
+  const alive = await probe(old);
+  if (!alive && old.state !== 'gone') { kick(old, 4002, 'stale'); try { old.ws.terminate(); } catch { /* gone */ } }
+  return alive;
 }
 
 function find(conn, f, now = Date.now()) {
   if (verifyToken(conn.token)?.mobile !== conn.mobile) { fail(conn, 'AUTH'); return kick(conn, 4001, 'auth'); }       // signed out or expired since `auth`
   if (conn.state !== 'idle') return fail(conn, 'BAD_STATE');
   const lang = typeof f.lang === 'string' && /^[a-z]{2,3}$/.test(f.lang) ? f.lang : null;
-  const level = LEVELS.includes(f.level) ? f.level : null;
+  const level = f.level === '' || LEVELS.includes(f.level) ? f.level : null;                // '' = not measured: any level
   const pref = ['any', 'opposite', 'same'].includes(f.pref) ? f.pref : null;
   const mode = ['talk', 'challenge'].includes(f.mode) ? f.mode : null;
-  if (!lang || !level || !pref || !mode) return fail(conn, 'BAD_STATE');
+  if (!lang || level === null || !pref || !mode) return fail(conn, 'BAD_STATE');
   const other = live.get(conn.mobile);
-  if (other && other !== conn) return fail(conn, 'BUSY');
+  if (other && other !== conn) {
+    // BUSY only when the other socket really is there; a dead one is replaced and this search goes ahead
+    if (conn.probing) return undefined;
+    conn.probing = true;
+    dropIfDead(other).then((alive) => {
+      conn.probing = false;
+      if (conn.state !== 'idle') return;
+      if (alive) fail(conn, 'BUSY'); else find(conn, f);
+    }).catch((e) => { conn.probing = false; console.error('ws probe failed', e.message); });
+    return undefined;
+  }
   const p = profileOf(conn.mobile);
   const why = gate(p, now);
   if (why) return fail(conn, why);
@@ -287,11 +369,16 @@ function onFrame(conn, raw, isBinary) {
     }
     clearTimeout(conn.authTimer); conn.authed();
     conn.mobile = user.mobile; conn.token = f.token; conn.state = 'idle';
+    // a reconnect: an older socket of this account that is queued, matched or in a call is checked at once
+    for (const c of mine) if (c.state !== 'idle') dropIfDead(c).catch((e) => console.error('ws probe failed', e.message));
     mine.add(conn); socks.set(user.mobile, mine);
     const p = profileOf(user.mobile);
     return send(conn, { t: 'ready', uid: p.uid, username: p.username });
   }
   const m = conn.match;
+  // the call or match of this socket was just ended from the other side (the peer hung up at the same moment, a block,
+  // the accept window): an `end` that was already on its way is not the client's mistake
+  const late = now - (conn.endedAt || 0) < LATE_MS;
   switch (f.t) {
     case 'ping': return send(conn, { t: 'pong' });
     case 'find': return find(conn, f, now);
@@ -315,7 +402,7 @@ function onFrame(conn, raw, isBinary) {
     case 'end':
       if (conn.state === 'call') return endCall(m, conn, 'end');
       if (conn.state === 'matched') return unmatch(m, conn, false);
-      return fail(conn, 'BAD_STATE');
+      return late ? undefined : fail(conn, 'BAD_STATE');
     case 'next': {
       if (conn.state === 'matched') return unmatch(m, conn, true);
       if (conn.state === 'call') endCall(m, conn, 'end');
@@ -352,6 +439,17 @@ function dropFromQueue(mobile, code) {
   fail(c, code);
 }
 
+/**
+ * `mobile` blocked or reported `peer`: whatever the two have going right now stops. A pending match is cancelled
+ * (`ended` reason `you` here, `declined` there and the other side keeps searching); a running call ends for both.
+ */
+function separate(mobile, peer) {
+  const c = live.get(mobile); const m = c?.match;
+  if (!m || (m.a === c ? m.b : m.a).mobile !== peer) return;
+  if (c.state === 'matched') { unmatch(m, c, false); send(c, { t: 'ended', callId: m.id, reason: 'you', seconds: 0 }); }
+  else if (c.state === 'call') endCall(m, c, 'end');
+}
+
 // sign-out: every signaling socket of the account is closed; a call ends for the peer with reason `drop`
 onAuth('signout', (mobile) => { for (const c of [...(socks.get(mobile) || [])]) { fail(c, 'AUTH'); kick(c, 4001, 'signed out'); } });
 // a real name saved after the username: the username must be chosen again when it now gives the name away
@@ -374,21 +472,23 @@ export function mountCommunity(app, server) {
 
   app.get('/api/me', auth, limit('meget', 120), (req, res) => res.json(meOf(req.user.mobile)));
 
-  app.post('/api/me', auth, limit('me', 30), (req, res) => {
-    const b = req.body && typeof req.body === 'object' ? req.body : {};
+  app.post('/api/me', auth, limit('me', 30), async (req, res) => {
+    const b = req.body;
     const mobile = req.user.mobile;
     const p = profileOf(mobile);
+    const now = Date.now();
     const next = {};
-    if (b.username !== undefined) {
+    // the name the account already has (and that is not under review) is not a change: the app sends it with every profile save
+    if (b.username !== undefined && !(b.username === p.username && p.username && !p.usernameReview)) {
       if (!usernameOk(b.username, req.user.name)) return bad(res, 'BAD_USERNAME');
-      const owner = byName.get(b.username.toLowerCase());
-      if (owner && owner !== mobile) return bad(res, 'USERNAME_TAKEN', 409);
+      // taken = somebody else has it or a look-alike of it (TaIkStar / Ta1kStar / Talk_Star), or left it under 14 days ago
+      if (!nameFree(b.username, mobile, now)) return bad(res, 'USERNAME_TAKEN', 409);
       next.username = b.username;
     }
     if (b.gender !== undefined) { if (!GENDERS.includes(b.gender)) return bad(res); next.gender = b.gender; }
     if (b.adult !== undefined) { if (typeof b.adult !== 'boolean') return bad(res); next.adult = b.adult; }
-    if (b.avatar !== undefined) { if (typeof b.avatar !== 'string' || !/^[A-Za-z0-9_-]{1,32}$/.test(b.avatar)) return bad(res); next.avatar = b.avatar; }
-    if (b.level !== undefined) { if (!LEVELS.includes(b.level)) return bad(res); next.level = b.level; }
+    if (b.avatar !== undefined) { if (!AVATARS.includes(b.avatar)) return bad(res); next.avatar = b.avatar; }      // an id from the catalog, never free text
+    if (b.level !== undefined) { if (b.level !== '' && !LEVELS.includes(b.level)) return bad(res); next.level = b.level; }      // '' = not measured
     if (b.learnLang !== undefined) { if (typeof b.learnLang !== 'string' || !/^[a-z]{2,3}$/.test(b.learnLang)) return bad(res); next.learnLang = b.learnLang; }
     if (b.interests !== undefined) {
       if (!Array.isArray(b.interests)) return bad(res);
@@ -400,39 +500,45 @@ export function mountCommunity(app, server) {
       for (const k of ['showLevel', 'allowCalls', 'onLeaderboard']) if (b.privacy[k] !== undefined) { if (typeof b.privacy[k] !== 'boolean') return bad(res); next.privacy[k] = b.privacy[k]; }
     }
     if (next.username !== undefined && next.username !== p.username) {
-      if (p.username) byName.delete(p.username.toLowerCase());
-      byName.set(next.username.toLowerCase(), mobile);
+      if (p.username) releaseName(mobile, p, now);
+      byName.set(nameKey(next.username), mobile);
     }
     Object.assign(p, next);
     if (next.username !== undefined) delete p.usernameReview;          // it was just checked against the real name
-    db.save();
     const why = gate(p);
     if (why) dropFromQueue(mobile, why);                               // no longer call-ready: out of the queue / pending match
+    // searching for the opposite gender needs a gender of male or female: a search that was valid when it started is not any more
+    else if (live.get(mobile)?.entry?.pref === 'opposite' && p.gender !== 'male' && p.gender !== 'female') dropFromQueue(mobile, 'PREF_NEEDS_GENDER');
+    await db.flush();                                                  // answered only once the change is on disk
     res.json(meOf(mobile));
   });
 
-  app.get('/api/username/suggest', auth, limit('suggest', 30), (req, res) => res.json({ names: suggestNames(req.user.name) }));
+  app.get('/api/username/suggest', auth, limit('suggest', 30), (req, res) => res.json({ names: suggestNames(req.user.name, 6, req.user.mobile) }));
 
-  app.get('/api/blocks', auth, (req, res) => {
+  app.get('/api/blocks', auth, limit('blocksget', 60), (req, res) => {
     const p = profileOf(req.user.mobile);
     res.json({ blocked: p.blocked.map((uid) => profiles[byUid.get(uid)]).filter(Boolean).map(publicUser) });
   });
-  const target = (req) => { const m = typeof req.body?.uid === 'string' ? byUid.get(req.body.uid) : null; return m && m !== req.user.mobile ? m : null; };
-  const block = (p, uid) => { if (!p.blocked.includes(uid)) { p.blocked.push(uid); if (p.blocked.length > 500) p.blocked.shift(); } };
-  app.post('/api/blocks', auth, limit('blocks', 30), (req, res) => {
+  const target = (req) => { const m = typeof req.body.uid === 'string' ? byUid.get(req.body.uid) : null; return m && m !== req.user.mobile ? m : null; };
+  /** false when the list is full: nobody is ever dropped from it to make room. */
+  const block = (p, uid) => { if (p.blocked.includes(uid)) return true; if (p.blocked.length >= BLOCKS_MAX) return false; p.blocked.push(uid); return true; };
+  app.post('/api/blocks', auth, limit('blocks', 30), async (req, res) => {
     const m = target(req);
     if (!m) return bad(res, 'NO_USER', 404);
-    block(profileOf(req.user.mobile), profiles[m].uid); db.save();
+    if (!block(profileOf(req.user.mobile), profiles[m].uid)) return bad(res, 'BLOCK_LIST_FULL');
+    separate(req.user.mobile, m);                                      // a pending match or running call between the two ends now
+    await db.flush();
     res.json({ ok: true });
   });
-  app.post('/api/blocks/remove', auth, limit('blocks', 30), (req, res) => {
+  app.post('/api/blocks/remove', auth, limit('blocks', 30), async (req, res) => {
     const p = profileOf(req.user.mobile);
-    p.blocked = p.blocked.filter((u) => u !== req.body?.uid); db.save();
+    const kept = p.blocked.filter((u) => u !== req.body.uid);
+    if (kept.length !== p.blocked.length) { p.blocked = kept; await db.flush(); }
     res.json({ ok: true });
   });
 
   app.post('/api/reports', auth, limit('reports', 10, 3600000), async (req, res) => {
-    const { callId, reason } = req.body || {};
+    const { callId, reason } = req.body;
     if (!REASONS.includes(reason)) return bad(res);
     const m = target(req);
     const call = m ? sharedCall(callId, req.user.mobile, m) : null;
@@ -440,31 +546,38 @@ export function mountCommunity(app, server) {
     const now = Date.now();
     const me = profileOf(req.user.mobile);
     const them = profiles[m];
-    block(me, them.uid);
-    them.reports = (them.reports || []).filter((r) => now - r.at < WEEK_MS && r.by !== me.uid);
-    them.reports.push({ by: me.uid, at: now, reason });
-    const willSuspend = them.reports.length >= 3 && !suspended(them, now);       // 3 distinct reporters in 7 days
+    block(me, them.uid);                                               // a full block list does not stop the report
+    separate(req.user.mobile, m);
+    // A report counts toward a suspension once per reporter in 7 days, and only about a match from the last 7 days.
+    // A repeat (the same person again, about an old or a new call) is filed for review and changes nothing else: it
+    // keeps the date of the first report, so it ages out. Reports that already led to a suspension are not used twice.
+    const reports = (them.reports || []).filter((r) => now - r.at < WEEK_MS);
+    const counted = !reports.some((r) => r.by === me.uid) && now - (call.at || call.start || 0) < WEEK_MS;
+    if (counted) reports.push({ by: me.uid, at: now, reason });
+    them.reports = reports;
+    const lastSuspension = (them.suspendedUntil || 0) - SUSPEND_MS;      // when the last suspension began
+    const willSuspend = counted && !suspended(them, now) && reports.filter((r) => r.at > lastSuspension).length >= 3;       // 3 distinct reporters in 7 days
     if (willSuspend) them.suspendedUntil = now + SUSPEND_MS;
-    db.save();
     // the review file is server-side only; it is the one place the two mobile numbers are written together
-    const line = { at: new Date(now).toISOString(), callId, reason, callSeconds: call.seconds || 0, reporter: { mobile: req.user.mobile, uid: me.uid, username: me.username }, reported: { mobile: m, uid: them.uid, username: them.username }, suspended: willSuspend };
+    const line = { at: new Date(now).toISOString(), callId, reason, callSeconds: call.seconds || 0, reporter: { mobile: req.user.mobile, uid: me.uid, username: me.username }, reported: { mobile: m, uid: them.uid, username: them.username }, counted, suspended: willSuspend };
     try { await fs.promises.appendFile(path.join(DATA, 'reports.jsonl'), `${JSON.stringify(line)}\n`, { mode: 0o600 }); } catch (e) { console.error('report append failed', e.message); }
     if (willSuspend) dropFromQueue(m, 'SUSPENDED');
+    await db.flush();
     res.json({ ok: true });
   });
 
-  app.post('/api/calls/feedback', auth, limit('feedback', 30), (req, res) => {
-    const { callId, rating } = req.body || {};
+  app.post('/api/calls/feedback', auth, limit('feedback', 30), async (req, res) => {
+    const { callId, rating } = req.body;
     if (!Number.isInteger(rating) || rating < 1 || rating > 5) return bad(res);
     const c = typeof callId === 'string' ? calls.get(callId) : null;
     const who = c && c.start ? (c.a === req.user.mobile ? 'a' : c.b === req.user.mobile ? 'b' : null) : null;
     if (!who) return bad(res, 'NO_CALL', 404);
     c.fb = { ...(c.fb || {}), [who]: rating };
-    logCall(c);
+    await callDb.flush();
     res.json({ ok: true });
   });
 
-  app.get('/api/rtc/config', auth, (req, res) => {
+  app.get('/api/rtc/config', auth, limit('rtc', 60), (req, res) => {
     const iceServers = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }];
     const urls = (process.env.TURN_URLS || '').split(',').map((x) => x.trim()).filter(Boolean);
     const secret = process.env.TURN_SECRET || '';
@@ -475,14 +588,19 @@ export function mountCommunity(app, server) {
     res.json({ iceServers });
   });
 
-  if (!server) return;
+  /** A wanted stop of the server: every running call is closed in the call log (reason `drop` for both sides) so it can still be credited. */
+  const shutdown = () => { for (const m of [...matches.values()]) if (m.startAt) endCall(m, null, 'drop'); };
+  if (!server) return { shutdown };
   const wss = new WebSocketServer({ noServer: true, maxPayload: MAX_FRAME, perMessageDeflate: false });
   const waitingAuth = new Map();          // ip -> sockets that have not signed in yet
   server.on('upgrade', (req, socket, head) => {
-    let pathname = '';
-    try { pathname = new URL(req.url, 'http://x').pathname; } catch { /* not ours */ }
-    const fwd = app.get('trust proxy') ? String(req.headers['x-forwarded-for'] || '').split(',').pop().trim() : '';
-    const ip = fwd || socket.remoteAddress || 'x';
+    socket.on('error', () => { /* a client that went away mid-handshake */ });
+    let pathname = ''; let ip = 'x';
+    try {
+      pathname = new URL(req.url, 'http://x').pathname;
+      const fwd = app.get('trust proxy') ? String(req.headers['x-forwarded-for'] || '').split(',').pop().trim() : '';
+      ip = fwd || socket.remoteAddress || 'x';
+    } catch { /* not ours */ }
     if (pathname !== '/api/ws' || wss.clients.size >= 5000 || (waitingAuth.get(ip) || 0) >= 20) return socket.destroy();
     wss.handleUpgrade(req, socket, head, (ws) => {
       waitingAuth.set(ip, (waitingAuth.get(ip) || 0) + 1);
@@ -501,5 +619,6 @@ export function mountCommunity(app, server) {
   setInterval(() => { for (const ws of wss.clients) { if (ws.alive === false) { ws.terminate(); continue; } ws.alive = false; try { ws.ping(); } catch { /* closing */ } } }, 20000).unref();
   // the waiting-time relaxations need the queue to be looked at again even when nobody new arrives
   setInterval(() => { if (queue.length > 1) tryMatch(); }, 1000).unref();
-  setInterval(() => { const now = Date.now(); for (const [k, a] of finds) if (a.every((t) => now - t > FIND_WINDOW_MS)) finds.delete(k); for (const [k, a] of recent) if (a.every((r) => now - r.at > MATCH.recentWindowMs)) recent.delete(k); }, 60000).unref();
+  setInterval(() => { const now = Date.now(); for (const [k, a] of finds) if (a.every((t) => now - t > FIND_WINDOW_MS)) finds.delete(k); for (const [k, a] of recent) if (a.every((r) => now - r.at > MATCH.recentWindowMs)) recent.delete(k); for (const [k, h] of held) if (h.until <= now) held.delete(k); }, 60000).unref();
+  return { shutdown };
 }

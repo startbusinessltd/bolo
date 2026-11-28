@@ -5,11 +5,12 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Aurora, Bar, Button, EmptyState, IconBadge, Pill, Screen, Segmented, Sheet, Skeleton, Title, item as itemV, stagger } from '@/components/ui';
 import { QUIZ_GAMES, companionById, langByCode, type QuizGame } from '@/lib/data';
-import { api, type Difficulty } from '@/lib/api';
+import { api, cappedBy, type Difficulty } from '@/lib/api';
+import { onOwedSettled, owe, settle, type Settled } from '@/lib/owed';
 import { useStore, voiceOf } from '@/lib/store';
 import { audioCtx, stopListening, stopSpeaking } from '@/lib/voice';
 import { familyOf, loadItems, type QuizItem } from '@/lib/quizbank';
-import { DIFFICULTIES, SKILL_LABEL, difficultyFor, markDailyDone, medalTitle, quizIcon, type Outcome } from './parts/QuizKit';
+import { DAILY_XP_CAP, DIFFICULTIES, SKILL_LABEL, XP_PER, difficultyFor, markDailyDone, medalRule, medalTitle, quizIcon, type Outcome } from './parts/QuizKit';
 import { McqRound, OrderRound, SpellRound } from './parts/QuizRounds';
 import { SAY_PASS, SPEAK_PASS, SayRound, SpeakRound } from './parts/QuizVoice';
 import { QuizResult, type SaveState } from './parts/QuizResult';
@@ -21,10 +22,10 @@ function rulesFor(game: QuizGame): string[] {
   switch (game.engine) {
     case 'mcq': return [`${n}, four choices each.`, game.timed ? `${game.timed} seconds a question. Running out of time counts as wrong.` : 'No timer. Read, think, tap.', 'You see the right answer and why after every question.'];
     case 'listen': return [`${n}. Each clip plays once.`, 'You can replay a clip twice.', 'Then pick the right answer.'];
-    case 'order': return [`${n}. Tap the words into a sentence.`, 'Tap a word in the tray to take it back.', 'Check when every word is placed.'];
+    case 'order': return [`${n}. Tap the words into a sentence.`, 'The capital letter starts it and the final mark ends it. Tap a word in the tray to take it back.', 'Check when every word is placed.'];
     case 'spell': return [`${n}. Hear the word and read the hint.`, 'Tap the letters in order. Hard adds two extra letters.', 'Tap a letter in the row to remove it.'];
     case 'say': return [`${n}. Listen to the line, then record yourself.`, `${SAY_PASS}% of the words matched counts as correct.`, 'One retry per line. A skipped line is not counted.'];
-    case 'speak': return [`${n}, up to ${game.timed ?? 60} seconds of speaking each.`, 'Your coach scores it and shows a stronger version.', `A score of ${SPEAK_PASS} or more counts as a win.`];
+    case 'speak': return [`${n}, up to ${game.timed ?? 60} seconds of speaking each.`, 'Your coach scores it and shows a stronger version.', `A score of ${SPEAK_PASS} or more counts as a win. A round that cannot be recorded or judged is not counted.`];
     default: return [];
   }
 }
@@ -53,8 +54,10 @@ export default function Quiz() {
   const [confirm, setConfirm] = useState(false);
 
   // runId doubles as the server idempotency key; `sent` makes sure one finished game is reported exactly once.
-  const r = useRef({ alive: true, load: 0, runId: '', sent: '', outcomes: [] as Outcome[], plays: 0, ticket: Promise.resolve('') }).current;
+  const r = useRef({ alive: true, load: 0, runId: '', sent: '', outcomes: [] as Outcome[], plays: 0, ticket: Promise.resolve(''), result: { correct: 0, total: 0, difficulty: 'medium' as Difficulty }, cheered: '', onSettled: null as null | ((s: Settled) => void) }).current;
   useEffect(() => { r.alive = true; return () => { r.alive = false; r.load++; stopListening(false); stopSpeaking(); }; }, [r]);
+  // The server's answer for this game: the first one, or a later one when the result had to wait for a connection.
+  useEffect(() => onOwedSettled((id, s) => { if (r.alive && id === r.runId && r.sent === id) r.onSettled?.(s); }), [r]);
 
   if (!game || !fam) {
     return (
@@ -85,24 +88,43 @@ export default function Quiz() {
   const finish = (all: Outcome[]) => {
     stopListening(false); stopSpeaking();
     // Left out of the total: a round that could not be attempted (no microphone / speech-to-text / audio) and a spoken
-    // answer nobody could judge. Only a free-speaking round the learner chose to skip still counts as a miss.
-    const scored = all.filter((o) => !o.notJudged && (fam === 'speak' || !o.skipped));
+    // answer nobody could judge. Only a free-speaking round the learner chose to skip (silence) still counts as a miss.
+    const scored = all.filter((o) => !o.notJudged && !o.unable && (fam === 'speak' || !o.skipped));
     const correct = scored.filter((o) => o.correct).length, total = scored.length;
     setOutcomes(all); setTally({ correct, total }); setStage('result');
     // nothing was judged or attempted: no event is sent, so no XP, medal or stats
-    if (!scored.some((o) => !o.skipped)) { setSave({ state: 'none', unjudged: all.some((o) => o.notJudged) }); return; }
+    if (!scored.some((o) => !o.skipped)) { setSave({ state: 'none', unjudged: all.some((o) => o.notJudged), unable: all.some((o) => o.unable) }); return; }
     if (game.id === 'daily') markDailyDone();
     const my = r.runId;
     if (r.sent === my) return;
     r.sent = my;
+    r.result = { correct, total, difficulty };
     setSave({ state: 'saving' });
-    void r.ticket.then((ticket) => api.track({ id: my, kind: 'quiz', gameId: game.id, skill: game.skill, difficulty, correct, total, ...(ticket ? { ticket } : {}) })).then((res) => {
-      if (!r.alive || r.runId !== my) return;
-      if (!res) { setSave({ state: 'offline' }); return; }
+    // The result is written to this phone first and sent from there (lib/owed.ts): if the server cannot be reached now it
+    // is sent again when the connection is back or the app starts next, with the same id and ticket, so it counts once.
+    const ticketSoon = Promise.race([r.ticket, new Promise<string>((done) => { window.setTimeout(() => done(''), 8000); })]);
+    void ticketSoon.then((ticket) => { owe({ id: my, kind: 'quiz', gameId: game.id, skill: game.skill, difficulty, correct, total, ...(ticket ? { ticket } : {}) }); void settle(my); });
+  };
+
+  r.onSettled = (s) => {
+    const my = r.runId; const { correct, total } = r.result;
+    if (s.state === 'later') { setSave({ state: 'later' }); return; }
+    if (s.state === 'dropped') { setSave({ state: 'rejected' }); return; }
+    {
+      const res = s.res;
       // `reason` = the server did not accept this game for rewards: nothing was earned, so no medal or badge is shown
       const refused = res.gained === 0 && !!res.reason;
-      setSave({ state: 'saved', gained: res.gained, medal: refused ? null : res.medal, badges: refused ? [] : res.newBadges, refused });
-      if (refused || (!res.medal && !res.newBadges.length)) return;
+      // Why less than the score is worth: the server gives no reason, but its rules are fixed (QuizKit), so a shortfall
+      // with today's XP at the limit is the daily limit, and a missing medal on a medal score is the daily medal limit.
+      // Newer servers say it themselves (`capped`, `due`, `medalDue`); the working-out below is kept for older ones.
+      const said = cappedBy(res);
+      const due = said?.includes('xp') && typeof res.due === 'number' ? res.due : correct * XP_PER[r.result.difficulty];
+      const xpCapped = !refused && (said ? said.includes('xp') : res.gained < due && (res.progress?.todayXp ?? 0) >= DAILY_XP_CAP);
+      const dueMedal = medalRule(correct, total, r.result.difficulty);
+      const medalCapped = refused ? null : said ? (said.includes('medals') ? res.medalDue ?? dueMedal : null) : !s.again && !res.medal && dueMedal ? dueMedal : null;
+      setSave({ state: 'saved', gained: res.gained, medal: refused ? null : res.medal, badges: refused ? [] : res.newBadges, refused, due, xpCapped, medalCapped, again: s.again });
+      if (refused || (!res.medal && !res.newBadges.length) || r.cheered === my) return;
+      r.cheered = my;
       window.setTimeout(() => {
         if (!r.alive || r.runId !== my) return;
         // The overlay adds its `xp` to the local counter when it is closed, but the server total is already in the
@@ -110,8 +132,9 @@ export default function Quiz() {
         const unsub = useStore.subscribe((s) => { if (s.pendingCelebration) return; unsub(); if (s.progress && s.xp !== s.progress.xp) s.set({ xp: s.progress.xp }); });
         useStore.getState().celebrate({ kind: 'game', title: res.medal ? `${medalTitle(res.medal)} medal!` : 'New badge unlocked!', sub: `${game.title}: ${correct} of ${total} correct.`, xp: res.gained });
       }, 1400);
-    });
+    }
   };
+  const sendNow = () => { if (save.state !== 'later') return; setSave({ state: 'saving' }); void settle(r.runId).then((s) => { if (s.state === 'dropped') r.onSettled?.(s); }); };
 
   const onDone = (o: Outcome) => {
     if (stage !== 'playing' || r.outcomes.length !== index) return;   // ignore a double tap on Next
@@ -176,7 +199,7 @@ export default function Quiz() {
           {fellBack && index === 0 && fam === 'speak' && <p className="text-[13px] text-muted leading-snug mb-3 flex items-start gap-2"><Info size={15} className="shrink-0 mt-0.5" />The task is shown in English. Answer in {language.name}.</p>}
           {/* one round at a time: the keyed wrapper remounts the round, so its audio, mic and timers always stop first */}
           <motion.div key={`${run}-${index}`} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.22 }} className="flex-1 flex flex-col">
-            {(current.kind === 'mcq' || current.kind === 'listen') && <McqRound item={current} timed={game.engine === 'mcq' ? game.timed : undefined} {...common} />}
+            {(current.kind === 'mcq' || current.kind === 'listen') && <McqRound item={current} timed={game.engine === 'mcq' ? game.timed : undefined} paused={confirm} {...common} />}
             {current.kind === 'order' && <OrderRound item={current} {...common} />}
             {current.kind === 'spell' && <SpellRound item={current} {...common} />}
             {current.kind === 'say' && <SayRound item={current} {...common} />}
@@ -185,7 +208,7 @@ export default function Quiz() {
         </div>
       )}
 
-      {stage === 'result' && <QuizResult game={game} difficulty={difficulty} outcomes={outcomes} correct={tally.correct} total={tally.total} save={save} />}
+      {stage === 'result' && <QuizResult game={game} difficulty={r.result.total || r.result.correct ? r.result.difficulty : difficulty} outcomes={outcomes} correct={tally.correct} total={tally.total} save={save} onSendNow={sendNow} />}
 
       <Sheet open={confirm} onClose={() => setConfirm(false)} title="Quit this game?">
         <p className="text-[15px] text-muted leading-snug">Your answers so far will not be saved, and no XP is earned for an unfinished game.</p>

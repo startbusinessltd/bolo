@@ -11,7 +11,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 export default function Splash() {
   const navigate = useNavigate();
   useEffect(() => {
-    const t = window.setTimeout(() => { const st = useStore.getState(); navigate(st.onboarded ? (st.token ? '/home' : '/login') : '/welcome', { replace: true }); }, 1800);
+    const t = window.setTimeout(() => { const st = useStore.getState(); navigate(st.onboarded ? (st.token ? '/home' : '/login') : st.token && st.onboardAt ? st.onboardAt : '/welcome', { replace: true }); }, 1800);
     return () => clearTimeout(t);
   }, [navigate]);
 

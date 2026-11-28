@@ -23,7 +23,9 @@ function messageFor(e: unknown): NonNullable<Msg> {
     case 'SMS_FAILED': return { text: 'Could not send the text. Try again.', tone: 'amber' };
     case 'WRONG_CODE': return { text: 'Wrong code. Try again.', tone: 'rose' };
     case 'EXPIRED': return { text: 'That code expired. Tap resend.', tone: 'amber' };
-    default: return { text: 'Something went wrong. Check your connection.', tone: 'amber' };
+    case 'TIMEOUT': return { text: 'No answer from Bolo. Check your internet and try again.', tone: 'amber' };
+    case 'NETWORK': return { text: typeof navigator !== 'undefined' && navigator.onLine === false ? 'Your phone is offline. Connect and try again.' : 'Could not reach Bolo. Check your internet and try again.', tone: 'amber' };
+    default: return { text: 'Something went wrong on our side. Please try again.', tone: 'amber' };
   }
 }
 
@@ -53,6 +55,7 @@ export default function Login() {
   const [resendLeft, setResendLeft] = useState(0);
   const [devCode, setDevCode] = useState('');
   const busyRef = useRef(false);
+  const sid = useRef('');   // ties the code to the send that asked for it (a resend gives a new one; '' on an older server)
   const alive = useRef(true);
   const shake = useAnimationControls();
   const valid = VALID.test(digits);
@@ -61,7 +64,7 @@ export default function Login() {
     alive.current = true;
     // Already signed in (e.g. opened /login by hand): move on.
     const st = useStore.getState();
-    if (st.token) navigate(st.onboarded ? '/home' : '/language', { replace: true });
+    if (st.token) navigate(st.onboarded ? '/home' : st.onboardAt || '/language', { replace: true });
     return () => { alive.current = false; };
   }, [navigate]);
 
@@ -73,6 +76,7 @@ export default function Login() {
     try {
       const r = await api.sendOtp(digits);
       if (!alive.current) return;
+      sid.current = typeof r.sid === 'string' ? r.sid : '';
       setStep('code');
       setResendLeft(r.resendIn > 0 ? r.resendIn : 30);
       setDevCode(r.devCode || '');
@@ -88,7 +92,7 @@ export default function Login() {
     if (busyRef.current || c.length !== 6) return;
     setWorking(true); setMsg(null);
     try {
-      const { token, user } = await api.verifyOtp(digits, c);
+      const { token, user } = await api.verifyOtp(digits, c, sid.current || undefined);
       haptic(20);
       // a different number than the one this phone last held: the new person starts from a clean app
       const held = useStore.getState().phone;
@@ -96,11 +100,16 @@ export default function Login() {
       useStore.getState().set({ token, phone: user.mobile, guest: false, ...(user.name ? { name: user.name } : {}) });
       // Signing out clears the phone, so "already set up" comes from the account: one that has its community name
       // finished the setup steps before and goes straight in.
+      // An account that was here before does not repeat the setup: it has its community name, or its saved first
+      // name (the name step comes after the level check), or the server cannot say right now (an older server, no
+      // connection): never make a returning learner walk ten screens again because one call failed.
       if (!useStore.getState().onboarded && !user.isNew) {
-        const me = await api.me().catch(() => null);
-        if (me?.username && useStore.getState().token === token) useStore.getState().set({ onboarded: true, ...(LANGUAGES.some((l) => l.code === me.learnLang) ? { learnLang: me.learnLang as LangCode } : {}) });
+        let unknown = false;
+        const me = await api.me().catch(() => { unknown = true; return null; });
+        if (useStore.getState().token === token && (me?.username || user.name || unknown)) useStore.getState().set({ onboarded: true, ...(me && LANGUAGES.some((l) => l.code === me.learnLang) ? { learnLang: me.learnLang as LangCode } : {}) });
       }
-      navigate(useStore.getState().onboarded ? '/home' : '/language', { replace: true });
+      const now = useStore.getState();
+      navigate(now.onboarded ? '/home' : now.onboardAt || '/language', { replace: true });
     } catch (e) {
       if (!alive.current) return;
       setMsg(messageFor(e));
@@ -110,7 +119,7 @@ export default function Login() {
     } finally { setWorking(false); }
   };
 
-  const changeNumber = () => { if (busyRef.current) return; setStep('number'); setCode(''); setDevCode(''); setMsg(null); setResendLeft(0); };
+  const changeNumber = () => { if (busyRef.current) return; sid.current = ''; setStep('number'); setCode(''); setDevCode(''); setMsg(null); setResendLeft(0); };
 
   const onKey = (k: string) => {
     if (busyRef.current) return;

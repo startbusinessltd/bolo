@@ -99,6 +99,7 @@ async function connect(user) {
   s.ready = await s.wait('ready');
   return s;
 }
+const AV = { A: 'a1', B: 'a2', C: 'a3', D: 'a4', E: 'a5' };      // avatar ids from the catalog (AVATARS); anything else is 400 now
 const FIND = { t: 'find', lang: 'en', level: 'B1', pref: 'any', mode: 'talk' };
 /** Two users search and must be matched with each other; returns the callId (or null). */
 async function matchPair(s1, s2, extra = {}, ms = 4000) {
@@ -123,6 +124,8 @@ async function main() {
   check('matcher: level within one band', compatible(side(1, { level: 'A2' }), side(2, { level: 'B1' }), now, o));
   check('matcher: level two bands apart refused', !compatible(side(1, { level: 'A1' }), side(2, { level: 'B1' }), now, o));
   check('matcher: any level after both waited 12 s', compatible(side(1, { level: 'A1', since: now - 12000 }), side(2, { level: 'C2', since: now - 12000 }), now, o));
+  check('matcher: a side with no measured level ("") matches every level at once, both ways', compatible(side(1, { level: '' }), side(2, { level: 'C2' }), now, o) && compatible(side(1, { level: 'A1' }), side(2, { level: '' }), now, o) && compatible(side(1, { level: '' }), side(2, { level: '' }), now, o));
+  check('matcher: ...and is still held to language, mode, preference and blocks', !compatible(side(1, { level: '', lang: 'hi' }), side(2), now, o) && !compatible(side(1, { level: '', blocked: ['u2'] }), side(2), now, o) && !compatible(side(1, { level: '', pref: 'opposite' }), side(2), now, o));
   check('matcher: level relax needs both sides', !compatible(side(1, { level: 'A1', since: now - 12000 }), side(2, { level: 'C2' }), now, o));
   check('matcher: male+opposite never with male', !compatible(side(1, { pref: 'opposite' }), side(2), now - 0, o) && !compatible(side(1, { pref: 'opposite', since: now - 600000 }), side(2, { since: now - 600000 }), now, o));
   check('matcher: male+opposite with female', compatible(side(1, { pref: 'opposite' }), side(2, { gender: 'female' }), now, o));
@@ -152,8 +155,8 @@ async function main() {
     check('unit: a ticket older than 2 h earns nothing', recordEvent(m, quiz5('u4', k2), t0 + 2 * 3600000 + 1).reason === 'NO_TICKET');
     const k3 = startGame(m, 'grammar', 'easy', t0);
     check('unit: ...and still earns at exactly 2 h', recordEvent(m, quiz5('u5', k3), t0 + 2 * 3600000).gained === 20);
-    const first = Array.from({ length: 21 }, () => startGame(m, 'grammar', 'easy', t0));
-    check('unit: 20 open tickets per account, the oldest is dropped', recordEvent(m, quiz5('u6', first[0]), t0 + 60000).reason === 'NO_TICKET' && recordEvent(m, quiz5('u7', first[1]), t0 + 60000).gained === 20);
+    const first = Array.from({ length: 6 }, () => startGame(m, 'grammar', 'easy', t0));
+    check('unit: 5 open tickets per account, the oldest is dropped', recordEvent(m, quiz5('u6', first[0]), t0 + 60000).reason === 'NO_TICKET' && recordEvent(m, quiz5('u7', first[1]), t0 + 60000).gained === 20);
     // an id that earned is refused long after 200 newer ids (bug 11)
     const before = progressOf(m, t0);
     for (let i = 0; i < 260; i++) recordEvent(m, { id: `fill-${i}`, kind: 'vocab', words: 0 }, t0 + 61000);
@@ -172,7 +175,15 @@ async function main() {
     check('unit: the same call under another event id is not counted twice', c1b.gained === 0 && c1b.progress.stats.calls === 1 && c1b.progress.stats.callSeconds === 120, c1b);
     const cx = call({ id: 'c-nope' }); const cy = recordEvent(m, { id: 'c-k1', kind: 'call' }, t0, lookup);
     check('unit: unknown call, or a call of other people -> 0 XP, NO_CALL, nothing recorded', cx.gained === 0 && cx.reason === 'NO_CALL' && cx.progress.stats.calls === 1 && cy.reason === 'NO_CALL' && cy.progress.stats.calls === 0, { cx: cx.reason, cy: cy.reason });
-    const got = ['k2', 'k3', 'k4', 'k5', 'k6', 'k7'].map((k) => call({ id: `c-${k}` }).gained);
+    const six = ['k2', 'k3', 'k4', 'k5', 'k6', 'k7'].map((k) => call({ id: `c-${k}` }));
+    const got = six.map((r) => r.gained);
+    check('unit: the answer says why: `capped: ["calls"]` only for the call the 5-a-day rule withheld (not for the 59 s one)', six[0].capped === undefined && six[1].capped === undefined && same(six[5].capped, ['calls']) && six[5].due === undefined, six.map((r) => r.capped));
+    // the daily medal limit and the daily word limit name themselves too
+    const mm = '9000000003'; let lastMedal = null;
+    for (let i = 0; i < 13; i++) { const k = startGame(mm, 'grammar', 'easy', t0 + i * 60000); lastMedal = recordEvent(mm, quiz5(`med-${i}`, k), t0 + i * 60000 + 5 * MIN_Q + 1); if (i === 11) check('unit: the 12th medal of the day is still given, nothing is called capped', lastMedal.medal === 'gold' && lastMedal.capped === undefined, lastMedal); }
+    check('unit: the 13th medal score of the day -> medal null, `capped: ["medals"]`, `medalDue: "gold"`, XP still paid', lastMedal.medal === null && same(lastMedal.capped, ['medals']) && lastMedal.medalDue === 'gold' && lastMedal.gained === 20, lastMedal);
+    const wv = recordEvent('9000000004', { id: 'w-1', kind: 'vocab', words: 25 }, t0);
+    check('unit: 25 words in a day -> 40 XP for the 20 rewarded ones, `capped: ["words"]`', wv.gained === 40 && same(wv.capped, ['words']) && wv.due === undefined, wv);
     check('unit: call 59 s -> 0, 60 s -> 3, 50 min -> 60 (20 min cap), then 3, 3, and the 6th rewarded call of the day -> 0', same(got, [0, 3, 60, 3, 3, 0]), got);
   }
 
@@ -226,7 +237,7 @@ async function main() {
   // ------------------------------------------------------------------ profile + usernames
   section('community profile and usernames');
   const me0 = await get(A, '/api/me');
-  check('GET /api/me shape, new account not call-ready', me0.status === 200 && same(Object.keys(me0.json).sort(), ['adult', 'avatar', 'callReady', 'gender', 'interests', 'learnLang', 'level', 'needsUsername', 'privacy', 'suspendedUntil', 'uid', 'username'].sort()) && me0.json.callReady === false && me0.json.needsUsername === false && me0.json.username === '' && typeof me0.json.uid === 'string' && me0.json.uid.length >= 8, me0.json);
+  check('GET /api/me shape, new account not call-ready', me0.status === 200 && same(Object.keys(me0.json).sort(), ['adult', 'avatar', 'callReady', 'gender', 'interests', 'learnLang', 'level', 'needsUsername', 'privacy', 'suspendedUntil', 'uid', 'username'].sort()) && me0.json.callReady === false && me0.json.needsUsername === false && me0.json.username === '' && me0.json.level === '' && typeof me0.json.uid === 'string' && me0.json.uid.length >= 8, me0.json);
   const sug = await get(A, '/api/username/suggest');
   const names = sug.json.names || [];
   check('suggest gives 6 valid, distinct names', names.length === 6 && new Set(names).size === 6 && names.every((n) => /^[A-Za-z][A-Za-z0-9_]{2,15}$/.test(n) && !/\d{5,}/.test(n)), names);
@@ -243,6 +254,7 @@ async function main() {
   for (const u of [B, C, D]) { const s = await get(u, '/api/username/suggest'); const r = await post(u, '/api/me', { username: (s.json.names || [])[0] }); if (r.status !== 200) check(`username for ${u.key}`, false, r.json); }
   for (const u of users) { const m = await get(u, '/api/me'); u.uid = m.json.uid; u.username = m.json.username; }
   check('every account has its own uid and username', new Set(users.map((u) => u.uid)).size === 4 && new Set(users.map((u) => u.username.toLowerCase())).size === 4 && users.every((u) => u.username));
+  { const lv = await post(A, '/api/me', { level: '' }); check('level "" (not measured) is accepted and returned as ""', lv.status === 200 && lv.json.level === '', lv.json); }
   check('bad field values -> 400', (await post(A, '/api/me', { gender: 'robot' })).status === 400 && (await post(A, '/api/me', { adult: 'yes' })).status === 400 && (await post(A, '/api/me', { level: 'Z9' })).status === 400);
 
   section('signaling: sign-in rules');
@@ -264,7 +276,7 @@ async function main() {
   wrongPath.close();
 
   const g = [[A, 'male'], [B, 'female'], [C, 'male'], [D, 'other']];
-  for (const [u, gender] of g) { const r = await post(u, '/api/me', { gender, adult: true, avatar: `av${u.key}`, level: 'B1', learnLang: 'en', interests: ['cricket', 'movies'] }); if (!r.json.callReady) check(`profile for ${u.key}`, false, r.json); }
+  for (const [u, gender] of g) { const r = await post(u, '/api/me', { gender, adult: true, avatar: AV[u.key], level: 'B1', learnLang: 'en', interests: ['cricket', 'movies'] }); if (!r.json.callReady) check(`profile for ${u.key}`, false, r.json); }
   check('username + gender + 18+ -> callReady', (await get(A, '/api/me')).json.callReady === true);
 
   const sb = await connect(B); let sc = await connect(C); const sd = await connect(D);
@@ -290,7 +302,7 @@ async function main() {
   const [ma, mb] = await Promise.all([sa.wait('matched'), sb.wait('matched')]);
   check('two compatible users get matched (same callId, 15 s to accept)', !!ma && !!mb && ma.callId === mb.callId && ma.expires === 15 && mb.expires === 15, { ma, mb });
   const callAB = ma?.callId;
-  check('matched.peer is exactly {uid, username, avatar, lang, level} of the other user', ma && mb && same(Object.keys(ma.peer).sort(), ['avatar', 'lang', 'level', 'uid', 'username']) && same(ma.peer, { uid: B.uid, username: B.username, avatar: 'avB', lang: 'en', level: 'B1' }) && same(mb.peer, { uid: A.uid, username: A.username, avatar: 'avA', lang: 'en', level: 'B1' }), { ma, mb });
+  check('matched.peer is exactly {uid, username, avatar, lang, level} of the other user', ma && mb && same(Object.keys(ma.peer).sort(), ['avatar', 'lang', 'level', 'uid', 'username']) && same(ma.peer, { uid: B.uid, username: B.username, avatar: AV.B, lang: 'en', level: 'B1' }) && same(mb.peer, { uid: A.uid, username: A.username, avatar: AV.A, lang: 'en', level: 'B1' }), { ma, mb });
   sa.send({ t: 'signal', data: { early: true } });
   check('signal before start is not relayed', await sb.none('signal', 500));
   sa.send({ t: 'accept' });
@@ -384,14 +396,14 @@ async function main() {
   const rep3 = await post(A, '/api/reports', { uid: D.uid, callId: callAD, reason: 'harassment' });
   check('report after a shared call -> ok', rep3.status === 200 && rep3.json.ok === true, rep3.json);
   const bl = await get(A, '/api/blocks');
-  check('reporting also blocks; block list is [{uid, username, avatar}]', same(bl.json.blocked, [{ uid: D.uid, username: D.username, avatar: 'avD' }]), bl.json);
+  check('reporting also blocks; block list is [{uid, username, avatar}]', same(bl.json.blocked, [{ uid: D.uid, username: D.username, avatar: AV.D }]), bl.json);
   sa.drain(); sd.drain(); sa.send(FIND); sd.send(FIND);
   check(`blocked users are never matched (waited ${RELAX + 1500} ms, past the re-match relaxation)`, await sa.none('matched', RELAX + 1500) && await sd.none('matched', 10));
   sa.send({ t: 'cancel' }); sd.send({ t: 'cancel' }); await sleep(200);
   await post(B, '/api/blocks', { uid: A.uid });
   const bl2 = await get(B, '/api/blocks');
   await post(B, '/api/blocks/remove', { uid: A.uid });
-  check('block and unblock by uid', same(bl2.json.blocked, [{ uid: A.uid, username: A.username, avatar: 'avA' }]) && same((await get(B, '/api/blocks')).json.blocked, []));
+  check('block and unblock by uid', same(bl2.json.blocked, [{ uid: A.uid, username: A.username, avatar: AV.A }]) && same((await get(B, '/api/blocks')).json.blocked, []));
   check('blocking an unknown uid -> 404', (await post(B, '/api/blocks', { uid: 'unobody' })).status === 404);
   if (process.env.QA_DATA_DIR) {
     const lines = fs.readFileSync(path.join(process.env.QA_DATA_DIR, 'reports.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
@@ -437,7 +449,7 @@ async function main() {
   sb.send({ t: 'cancel' }); await sleep(100);
 
   const sugE = (await get(E, '/api/username/suggest')).json.names || [];
-  await post(E, '/api/me', { username: 'Quillon_Vex', gender: 'other', adult: true, avatar: 'avE', level: 'B1', learnLang: 'en' });
+  await post(E, '/api/me', { username: 'Quillon_Vex', gender: 'other', adult: true, avatar: AV.E, level: 'B1', learnLang: 'en' });
   const meE = (await get(E, '/api/me')).json; E.uid = meE.uid; E.username = meE.username;
   check('account E is call-ready with a username chosen before its real name', meE.callReady === true && meE.username === 'Quillon_Vex' && meE.needsUsername === false, meE);
   const se = await connect(E);
@@ -541,8 +553,10 @@ async function main() {
   check('session of 5000 s counts 30 min -> 160 XP', c1.gained === 160 && c1.progress.xp === 449, [c1.gained, c1.progress?.xp]);
   const c2 = await ev(A, { kind: 'session', seconds: 1800 });
   check('daily cap: only 151 XP left of 600', c2.gained === 151 && c2.progress.todayXp === 600, c2.gained);
+  check('...and the answer says so: `capped: ["xp"]`, `due: 160`; an uncapped answer has neither field', same(c2.capped, ['xp']) && c2.due === 160 && c1.capped === undefined && c1.due === undefined, { c1: c1.capped, c2: c2.capped, due: c2.due });
   const c3 = await ev(A, { kind: 'session', seconds: 1800 });
   check('daily cap reached -> 0 XP', c3.gained === 0 && c3.progress.xp === 600 && c3.progress.todayXp === 600, c3.gained);
+  check('...also named: `capped: ["xp"]`, `due: 160`', same(c3.capped, ['xp']) && c3.due === 160, c3);
   check('event without id or with unknown kind -> 400', (await post(A, '/api/progress/event', { kind: 'session', seconds: 60 })).status === 400 && (await post(A, '/api/progress/event', { id: 'zz', kind: 'cheat' })).status === 400);
   const pa = (await get(A, '/api/progress')).json;
   check('level from XP (500 per level)', pa.xp === 600 && pa.level === 2 && pa.into === 100 && pa.need === 500, pa);
@@ -598,7 +612,7 @@ async function main() {
   const rowKeys = ['avatar', 'level', 'rank', 'uid', 'username', 'xp'];
   check('leaderboard rows are exactly {rank, uid, username, avatar, xp, level}', lbA.top.length >= 1 && lbA.top.every((r) => same(Object.keys(r).sort(), rowKeys)), lbA.top[0]);
   const rowA = lbA.top.find((r) => r.uid === A.uid);
-  check('leaderboard shows my username and weekly XP; me is my row', same(rowA, { rank: rowA?.rank, uid: A.uid, username: A.username, avatar: 'avA', xp: 600, level: 2 }) && same(lbA.me, rowA), lbA);
+  check('leaderboard shows my username and weekly XP; me is my row', same(rowA, { rank: rowA?.rank, uid: A.uid, username: A.username, avatar: AV.A, xp: 600, level: 2 }) && same(lbA.me, rowA), lbA);
   check('a user with onLeaderboard off is not listed', !lbA.top.some((r) => r.uid === B.uid) && (await get(B, '/api/leaderboard')).json.me === null);
   await post(B, '/api/me', { privacy: { onLeaderboard: true } });
   const lbB = (await get(B, '/api/leaderboard?range=all')).json;

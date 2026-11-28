@@ -3,7 +3,8 @@ import { AudioLines, Check, Info, Loader2, Mic2, ShieldCheck, Square, Volume2, V
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { MiniOrb } from '@/components/Orb';
 import { Aurora, Button, Card, Chip, EmptyState, IconBadge, IconButton, Pill, Screen, Sheet, Skeleton, Title, item, stagger } from '@/components/ui';
-import { api, type TutorVoice } from '@/lib/api';
+import { failCopy } from '@/components/Safety';
+import { api, whyFailed, type FailKind, type TutorVoice } from '@/lib/api';
 import { companionById, langName } from '@/lib/data';
 import { haptic, useStore } from '@/lib/store';
 import { speak, stopSpeaking } from '@/lib/voice';
@@ -46,6 +47,7 @@ export default function VoiceSelect() {
   const companion = companionById(useStore((s) => s.companionId));
   const [voices, setVoices] = useState<TutorVoice[] | null>(null);   // null = loading
   const [error, setError] = useState(false);
+  const [why, setWhy] = useState<FailKind>('unreachable');
   const [gender, setGender] = useState<GenderFilter>('all');
   const [style, setStyle] = useState('');
   const [playing, setPlaying] = useState<string | null>(null);
@@ -57,7 +59,7 @@ export default function VoiceSelect() {
   const load = useCallback(async () => {
     setVoices(null); setError(false);
     try { const v = await api.voices(); if (alive.current) setVoices(Array.isArray(v) ? v : []); }
-    catch { if (alive.current) { setVoices([]); setError(true); } }
+    catch (e) { if (alive.current) { setWhy(whyFailed(e)); setVoices([]); setError(true); } }
   }, []);
   useEffect(() => { alive.current = true; void load(); return () => { alive.current = false; stopSpeaking(); }; }, [load]);
 
@@ -123,8 +125,8 @@ export default function VoiceSelect() {
           <motion.div variants={item} role="alert">
             <Card className="flex flex-col items-center text-center gap-3 py-6">
               <IconBadge tone="soft" size={52}><WifiOff size={22} /></IconBadge>
-              <div className="text-[15px] font-semibold">Could not load the voices</div>
-              <p className="text-[13px] text-muted max-w-[260px]">Check your connection and try again. Your current voice keeps working.</p>
+              <div className="text-[15px] font-semibold">{failCopy(why, 'The voice list').title}</div>
+              <p className="text-[13px] text-muted max-w-[270px]">{why === 'offline' ? 'Connect to the internet to see the voices.' : why === 'unreachable' ? 'No answer from our server. Check your internet, or try again in a little while.' : 'More voices cannot be loaded from our server at the moment. Your internet is fine.'} Your current voice keeps working.</p>
               <Button variant="soft" className="!w-auto !min-h-[46px] !text-[14px]" onClick={() => void load()}>Try again</Button>
             </Card>
           </motion.div>

@@ -72,7 +72,7 @@ export default function LanguagePick() {
     <Screen back footer={<Button disabled={!chosen} icon={chosen ? <ArrowRight size={20} /> : undefined} onClick={next}>{chosen ? `Continue with ${chosen.name}` : 'Pick a language'}</Button>}>
       <Aurora />
       <motion.div variants={stagger} initial="hidden" animate="show" className="pb-6">
-        <StepBar value={25} step={1} />
+        <StepBar step={1} />
         <Heading lead="Pick one to hear it">Your <em>language</em></Heading>
 
         <motion.div variants={item} className="flex items-center gap-3 mb-3 min-h-[44px]">

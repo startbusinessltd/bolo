@@ -5,7 +5,7 @@ import { Ban, Check, Flag, Loader2, Search, TriangleAlert } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Orb } from '@/components/Orb';
 import { Button, Sheet, spring } from '@/components/ui';
-import { ApiError, api, type ReportReason } from '@/lib/api';
+import { ApiError, api, whyFailed, type ReportReason } from '@/lib/api';
 import { REPORT_REASONS, avatarById } from '@/lib/data';
 import type { CallError, MatchPref } from '@/lib/rtc';
 import { haptic } from '@/lib/store';
@@ -106,6 +106,14 @@ export function RulesSheet({ open, onClose }: { open: boolean; onClose: () => vo
   );
 }
 
+/** Why a report or a block did not go through, without blaming the phone's connection when the server is the cause. */
+const notSent = (e: unknown, what: string, again: string) => {
+  const k = whyFailed(e);
+  return k === 'offline' ? `${what}: your phone is offline. Connect, then ${again}.`
+    : k === 'unreachable' ? `${what}: no answer from Bolo. Check your internet; if it works, ${again} in a moment.`
+      : `${what}: our server could not take it right now. Your internet is fine. Please ${again} in a moment.`;
+};
+
 function Failure({ children }: { children: ReactNode }) {
   return <p role="alert" className="flex gap-2 text-[13px] text-rose mb-3"><TriangleAlert size={16} className="shrink-0 mt-0.5" aria-hidden /><span>{children}</span></p>;
 }
@@ -121,7 +129,7 @@ export function ReportSheet({ open, onClose, uid, username, callId, onDone }: { 
     try { await api.report(uid, callId, reason); setBusy(''); onDone(); }
     catch (e) {
       setBusy('');
-      setFail(e instanceof ApiError && e.code === 'NO_CALL' ? 'We could not link this report to your call. You can still block this person.' : 'The report was not sent. Check your connection and tap a reason again.');
+      setFail(e instanceof ApiError && e.code === 'NO_CALL' ? 'We could not link this report to your call. You can still block this person.' : notSent(e, 'The report was not sent', 'tap a reason again'));
     }
   };
   return (
@@ -144,17 +152,20 @@ export function ReportSheet({ open, onClose, uid, username, callId, onDone }: { 
 /** Confirm, block, then `onDone`. */
 export function BlockSheet({ open, onClose, uid, username, onDone }: { open: boolean; onClose: () => void; uid: string; username: string; onDone: () => void }) {
   const [busy, setBusy] = useState(false);
-  const [fail, setFail] = useState(false);
-  useEffect(() => { if (open) { setFail(false); setBusy(false); } }, [open]);
+  const [fail, setFail] = useState<'' | 'full' | 'net'>('');
+  const [why, setWhy] = useState('');
+  useEffect(() => { if (open) { setFail(''); setBusy(false); } }, [open]);
   const go = async () => {
     if (busy) return;
-    setBusy(true); setFail(false);
-    try { await api.block(uid); setBusy(false); onDone(); } catch { setBusy(false); setFail(true); }
+    setBusy(true); setFail('');
+    // BLOCK_LIST_FULL: the server keeps at most 500 blocked people and did NOT block this one, so it must not look blocked
+    try { await api.block(uid); setBusy(false); onDone(); } catch (e) { setBusy(false); setWhy(notSent(e, `${username} was not blocked`, 'try again')); setFail(e instanceof ApiError && e.code === 'BLOCK_LIST_FULL' ? 'full' : 'net'); }
   };
   return (
     <Sheet open={open} onClose={() => { if (!busy) onClose(); }} title={`Block ${username}?`}>
       <p className="text-[14px] text-muted mb-4">You will not be matched with {username} again. This ends the call. You can unblock people in Privacy.</p>
-      {fail && <Failure>Could not block right now. Check your connection and try again.</Failure>}
+      {fail === 'net' && <Failure>{why}</Failure>}
+      {fail === 'full' && <Failure>{username} was not blocked: your block list is full (500 people). Unblock someone in Privacy, then block again. You can still report this person.</Failure>}
       <div className="flex gap-3">
         <Button variant="ghost" disabled={busy} onClick={onClose}>Cancel</Button>
         <Button variant="danger" disabled={busy} icon={busy ? <Loader2 size={18} className="animate-spin" aria-hidden /> : <Ban size={18} aria-hidden />} onClick={() => void go()}>{busy ? 'Blocking' : 'Block'}</Button>
@@ -166,14 +177,19 @@ export function BlockSheet({ open, onClose, uid, username, onDone }: { open: boo
 /** Plain-words copy for every way a search or call can fail. */
 export const ERROR_COPY: Record<Exclude<CallError, ''>, { title: string; body: string }> = {
   MIC: { title: 'Microphone is blocked', body: 'Calls need your microphone. On the phone: Settings, Apps, Bolo, Permissions, then allow Microphone. In a browser: tap the lock icon next to the address and allow Microphone. Then try again.' },
-  OFFLINE: { title: 'No connection', body: 'We could not reach Bolo. Check your internet and try again.' },
+  NO_MIC: { title: 'Microphone not found', body: 'Calls need a microphone, and this device does not have one we can use. Connect a headset or a microphone, then try again.' },
+  MIC_BUSY: { title: 'Microphone is busy', body: 'The microphone could not be opened. Another app or call may be using it. Close that app, then try again.' },
+  OFFLINE: { title: 'Your phone is offline', body: 'Calls need the internet. Connect, then try again.' },
+  UNREACHABLE: { title: 'Cannot reach Bolo', body: 'No answer from our server. Check your internet; if it works, try again in a little while.' },
+  UNAVAILABLE: { title: 'Calls are not available right now', body: 'Our server cannot set up calls at the moment. Your internet is fine, and your tutor still works. Try again in a little while.' },
   PROFILE_INCOMPLETE: { title: 'Finish your call profile', body: 'Calls need a username, your gender and an 18+ confirmation.' },
   SUSPENDED: { title: 'Calls are paused', body: 'Calling is paused for 24 hours after several reports about this account. You can keep practising with your tutor meanwhile.' },
   RATE_LIMIT: { title: 'Too many searches', body: 'You have searched many times in a few minutes. Take a short break and try again.' },
   BUSY: { title: 'Already in a call', body: 'This account is already searching or in a call on another device. End it there, then try again.' },
   PREF_NEEDS_GENDER: { title: 'Opposite gender is not available', body: 'That preference needs Man or Woman set in your profile. You can search with Anyone instead.' },
   CALLS_OFF: { title: 'Calls are switched off', body: 'You turned community calls off in Privacy. Switch them on to find a partner.' },
-  CONNECT_FAILED: { title: 'Could not connect audio', body: 'A partner was found, but the voice connection could not be set up on this network. Switch between Wi-Fi and mobile data and try again.' },
+  CONNECT_FAILED: { title: 'Could not connect audio', body: 'A partner was found, but the voice connection could not be set up on this network. Nothing was counted. Switch between Wi-Fi and mobile data and try again.' },
+  NO_START: { title: 'The call did not start', body: 'Your partner left before the voice connection was ready. Nothing was counted. Try again to find someone else.' },
   AUTH: { title: 'Please sign in again', body: 'Your session could not be confirmed. Try again, or sign out and back in from Profile.' },
   BAD_STATE: { title: 'Something went wrong', body: 'The call service did not accept that step. Please try again.' },
 };

@@ -22,7 +22,7 @@ function useVoiceGuard() {
 }
 
 function MicNote({ kind }: { kind: 'denied' | 'silent' | 'stt' }) {
-  const text = { denied: 'The microphone is blocked. Allow it in your phone settings, then try again.', silent: 'We did not hear anything. Move closer to the phone and try again.', stt: 'We could not turn your voice into text just now. Check your connection and try again.' }[kind];
+  const text = { denied: 'The microphone is blocked. Allow it in your phone settings, then try again.', silent: 'We did not hear anything. Move closer to the phone and try again.', stt: 'We could not turn your voice into text just now. This is not your microphone. Try again in a moment.' }[kind];
   return <p role="alert" className="text-[14px] text-amber flex items-start gap-2 leading-snug"><MicOff size={16} className="shrink-0 mt-0.5" />{text}</p>;
 }
 
@@ -59,7 +59,7 @@ export function SayRound({ item, lang, voice, last, onDone }: RoundProps & { ite
     setPhase('done');
   };
   const finish = () => best && onDone({ q: 'Say it clearly', answer: item.text, answerLabel: 'Line', why: item.tip, yours: `${best.heard} (${best.score}%)`, correct: best.score >= SAY_PASS, score: best.score });
-  const skip = () => onDone({ q: 'Say it clearly', answer: item.text, answerLabel: 'Line', why: item.tip, correct: false, skipped: true });
+  const skip = () => onDone({ q: 'Say it clearly', answer: item.text, answerLabel: 'Line', why: item.tip, correct: false, skipped: true, unable: problem !== 'silent' });
 
   const passed = !!best && best.score >= SAY_PASS;
   const canRetry = phase === 'done' && tries < 2;
@@ -163,7 +163,10 @@ export function SpeakRound({ item, seconds, difficulty, langName, explainName, l
   const finish = () => result && onDone(result.judged
     ? { q, answer: result.better, answerLabel: 'A stronger way to say it', why: `${result.good} ${result.improve}`, yours: `${result.said} (${result.score}%)`, correct: result.score >= SPEAK_PASS, score: result.score }
     : { q, answer: '', why: 'Not judged: your coach could not be reached. This round has no score and is not counted.', yours: result.said, correct: false, notJudged: true });
-  const skip = () => onDone({ q: item.prompt, answer: '', why: 'Not attempted.', correct: false, skipped: true });
+  // Skip is only offered after a problem. Silence is the learner's own skip; a blocked microphone or speech-to-text that
+  // is down means the round could not be attempted at all, and that is never counted as a miss.
+  const unable = problem === 'denied' || problem === 'stt';
+  const skip = () => onDone({ q: item.prompt, answer: '', why: unable ? (problem === 'denied' ? 'Could not be attempted: the microphone is blocked. Not counted.' : 'Could not be attempted: your voice could not be turned into text. Not counted.') : 'Not attempted.', correct: false, skipped: true, unable });
   const again = () => { guard.begin(); setResult(null); setProblem(null); setPhase('idle'); };
 
   const passed = !!result && result.judged && result.score >= SPEAK_PASS;

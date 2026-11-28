@@ -101,14 +101,16 @@ try {
 
   // ---------------------------------------------------------------- S2: A (man, opposite) + B (woman) -> the real call
   const before = { A: await progress(A), B: await progress(B) };
-  await mark(pages.B); await tap(pages.B, /^Anyone$/); await sleep(150); await tap(pages.B, /^Start matching$/);
+  // B picks a level; A keeps the default "Any level" (these accounts have no measured level, and none is assumed since v5)
+  await mark(pages.B); await tap(pages.B, /^Anyone$/); await sleep(150); await tap(pages.B, /^B1$/); await sleep(150); await tap(pages.B, /^Start matching$/);
   const m1 = await until(async () => (await textOf(pages.A)).includes('Partner found') && (await textOf(pages.B)).includes('Partner found'), 15000);
   T.ok('preference: man + "Opposite gender" IS matched with a woman', !!m1, (await textOf(pages.A)).slice(0, 80));
   {
     const lB = await wsLog(pages.B); const ms = firstAt(lB, 'in', 'matched') - firstAt(lB, 'out', 'find'); lat.match.push(ms);
     T.info(`latency: B find -> matched (A already waiting) ${ms} ms`);
     const tA = await textOf(pages.A); const tB = await textOf(pages.B);
-    T.ok('matched screen: each side sees the OTHER username, language and level', tA.includes(B.username) && tB.includes(A.username) && /English/.test(tA) && /Level B1/.test(tA), tA.slice(0, 140));
+    T.ok('matched screen: each side sees the OTHER username and language; the level B picked is shown to A', tA.includes(B.username) && tB.includes(A.username) && /English/.test(tA) && /Level B1/.test(tA), tA.slice(0, 140));
+    T.ok('matched screen: A has no measured level, so B is shown no level for A (never a default "B1")', !/Level [ABC][12]/.test(tB), tB.slice(0, 140));
     T.ok('matched screen: countdown text "Answer in N s"', /Answer in \d+ s/.test(tA), tA.slice(0, 140));
     await shot(pages.A, 'call-05-matched-412'); await shot(pages.B, 'call-05-matched-360'); await snap('A'); await snap('B');
     T.info('matched audit 360: ' + JSON.stringify(await audit(pages.B)));
@@ -239,10 +241,13 @@ try {
     T.info('challenge live audit 360: ' + JSON.stringify(await audit(pages.B)));
     await tap(pages.B, /^Report$/); await sleep(600); await tap(pages.B, /harass/i);
     const done = await until(async () => /Call ended/.test(await textOf(pages.B)) && /Call ended/.test(await textOf(pages.C)), 6000);
-    T.ok('report from the call: the call ends for both and the reporter is thanked', !!done && /We blocked this person for you/.test(await textOf(pages.B)), (await textOf(pages.B)).slice(0, 200));
+    // the server now ends the call itself while it handles the report, so the summary can be on screen a moment before the report's own answer
+    const thanked2 = await until(async () => /We blocked this person for you/.test(await textOf(pages.B)), 4000);
+    T.ok('report from the call: the call ends for both and the reporter is thanked', !!done && !!thanked2, (await textOf(pages.B)).slice(0, 200));
     T.ok('report from the call: reported side sees a neutral reason', /They left the call/.test(await textOf(pages.C)), (await textOf(pages.C)).slice(0, 120));
     T.ok('report: server blocked C for B', (await http(B.token, 'GET', '/api/blocks')).json.blocked.some((x) => x.uid === C.uid));
-    const rep = fs.existsSync('data/reports.jsonl') ? fs.readFileSync('data/reports.jsonl', 'utf8').trim().split('\n').slice(-2).map((l) => JSON.parse(l)) : [];
+    const repFile = process.env.QA_DATA_DIR ? `${process.env.QA_DATA_DIR}/reports.jsonl` : 'data/reports.jsonl';   // a private API instance writes to its own DATA_DIR
+    const rep = fs.existsSync(repFile) ? fs.readFileSync(repFile, 'utf8').trim().split('\n').slice(-2).map((l) => JSON.parse(l)) : [];
     T.ok('report: written to DATA_DIR/reports.jsonl with reason and callId', rep.some((r) => r.reason === 'harassment' && r.reported.uid === C.uid && r.reporter.uid === B.uid && !!r.callId), rep.map((r) => r.reason));
     await tap(pages.B, /^Done$/); await tap(pages.C, /^Done$/); await sleep(1000);
   }

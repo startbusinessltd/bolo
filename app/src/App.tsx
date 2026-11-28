@@ -43,6 +43,8 @@ import Quiz from '@/screens/Quiz';
 import Leaderboard from '@/screens/Leaderboard';
 import Rewards from '@/screens/Rewards';
 import { clearAccount, useServerSync } from '@/lib/sync';
+import { ErrorBoundary } from '@/components/Safety';
+import { ONBOARD_ROUTES, goToLogin } from '@/components/ui';
 
 function useTheme() {
   const theme = useStore((s) => s.settings.theme);
@@ -113,7 +115,10 @@ export default function App() {
   const location = useLocation();
   const navigate = useNavigate();
   // The server rejected the session (401): sign out locally and ask for the number again.
-  useEffect(() => onSessionExpired(() => { if (!useStore.getState().token) return; clearAccount(); navigate('/login', { replace: true }); }), [navigate]);
+  useEffect(() => onSessionExpired(() => { if (!useStore.getState().token) return; clearAccount(); goToLogin(navigate); }), [navigate]);
+  // Remember the setup step a signed-in learner has reached, so closing the app does not send them back to step 1.
+  const token = useStore((s) => s.token); const onboarded = useStore((s) => s.onboarded);
+  useEffect(() => { if (token && !onboarded && ONBOARD_ROUTES.includes(location.pathname) && useStore.getState().onboardAt !== location.pathname) useStore.getState().set({ onboardAt: location.pathname }); }, [token, onboarded, location.pathname]);
   const visitKey = useVisitKey(location.pathname);
   return (
     <MotionConfig reducedMotion="user">
@@ -122,6 +127,7 @@ export default function App() {
         <div id="stage" className="relative w-full h-full sm:w-[412px] sm:h-[min(880px,96vh)] sm:rounded-[44px] sm:border sm:border-ink/10 sm:shadow-[0_40px_120px_rgb(0_0_0/0.55)] overflow-hidden bg-bg isolate">
           <AnimatePresence initial={false}>
             <RouteLayer key={visitKey}>
+            <ErrorBoundary key={visitKey} onHome={() => navigate(useStore.getState().token && useStore.getState().onboarded && location.pathname !== '/home' ? '/home' : '/', { replace: true })}>
             <Routes location={location}>
               <Route path="/" element={<Splash />} />
               <Route path="/welcome" element={<Welcome />} />
@@ -162,9 +168,10 @@ export default function App() {
               <Route path="/rewards" element={<Gate><Rewards /></Gate>} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
+            </ErrorBoundary>
             </RouteLayer>
           </AnimatePresence>
-          <Celebration />
+          <ErrorBoundary onHome={() => useStore.getState().celebrate(null)}><Celebration /></ErrorBoundary>
         </div>
       </div>
     </MotionConfig>

@@ -1,15 +1,16 @@
 // The live community call and its summary. All audio and state come from the real call engine (`useCall` in lib/rtc.ts).
 // Only the other person's avatar, username, language and level are shown; nothing about either person's real identity.
 import { AnimatePresence, motion } from 'framer-motion';
-import { Ban, Check, Flag, Languages, Lightbulb, Loader2, Mic, MicOff, PhoneOff, RefreshCw, SkipForward, Star, Swords, Volume1, Volume2 } from 'lucide-react';
+import { Ban, Check, CloudOff, Flag, Languages, Lightbulb, Loader2, Mic, MicOff, PhoneOff, RefreshCw, SkipForward, Sparkles, Star, Swords, Volume1, Volume2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button, Card, Chip, Pill, Screen, Wave, fadeUp, spring } from '@/components/ui';
 import { api } from '@/lib/api';
 import { langByCode } from '@/lib/data';
-import { lastFindOptions, localLevel, remoteLevel, useCall, type EndedCall, type Peer } from '@/lib/rtc';
+import { lastFindOptions, localLevel, remoteLevel, useCall, type CallCredit, type EndedCall, type Peer } from '@/lib/rtc';
 import { haptic } from '@/lib/store';
 import { BlockSheet, ControlButton, PeerAvatar, ReportSheet, mmss, startersFor } from './parts/CallParts';
+import { DAILY_XP_CAP } from './parts/QuizKit';
 
 const REASON: Record<EndedCall['reason'], string> = {
   you: 'You ended the call',
@@ -17,7 +18,31 @@ const REASON: Record<EndedCall['reason'], string> = {
   drop: 'The connection dropped',
   timeout: 'You reached the 30 minute limit',
   failed: 'The connection failed',
+  closed: 'The app was closed during the call',
 };
+
+/**
+ * What the server said about the finished call. XP is shown only when the server confirmed it; until then the line
+ * says where the call is (being saved, or kept on this phone to sync later).
+ */
+function CreditLine({ credit, seconds }: { credit: CallCredit | null; seconds: number }) {
+  if (!credit) return null;
+  const row = 'inline-flex items-start gap-2 text-[13px] leading-snug text-left';
+  if (credit.state === 'saving') return <p role="status" className={`${row} text-muted`}><Loader2 size={15} className="animate-spin shrink-0 mt-0.5" aria-hidden />Saving your call</p>;
+  if (credit.state === 'later') return <p role="status" className={`${row} text-amber`}><CloudOff size={15} className="shrink-0 mt-0.5" aria-hidden /><span>Call saved on this phone. It is sent to Bolo automatically as soon as our server can be reached; any XP is added then.</span></p>;
+  if (credit.state === 'none') return <p role="status" className={`${row} text-muted`}><span>This call could not be counted: the server has no record of it.</span></p>;
+  // The server says which daily limit applied (`capped`). An older server does not: then the limit is worked out from
+  // the fixed rules, as before.
+  const said = credit.capped;
+  if (credit.gained > 0) return <p role="status" className={`${row} text-mint font-semibold`}><Sparkles size={15} className="shrink-0 mt-0.5" aria-hidden /><span className="tabular-nums">+{credit.gained} XP for this call{said?.includes('xp') ? ` (today's limit of ${DAILY_XP_CAP} XP is reached)` : ''}</span></p>;
+  const xpLimit = `Call saved. No XP this time: you have reached today's limit of ${DAILY_XP_CAP} XP.`;
+  const callLimit = 'Call saved. No XP this time: up to 5 calls a day earn XP.';
+  const why = credit.again ? 'Call saved.'
+    : said ? (said.includes('calls') ? callLimit : said.includes('xp') ? xpLimit : 'Call saved.')
+      : seconds < 60 ? 'Call saved. Calls of one minute or more earn XP.'
+        : credit.todayXp >= DAILY_XP_CAP ? xpLimit : callLimit;
+  return <p role="status" className={`${row} text-muted`}><Check size={15} className="text-mint shrink-0 mt-0.5" aria-hidden /><span>{why}</span></p>;
+}
 
 // How many call screens are mounted (see the same note in CallLobby: StrictMode and overlapping screen transitions).
 let mounted = 0;
@@ -34,6 +59,7 @@ export default function CallRoom() {
   const muted = useCall((s) => s.muted);
   const speaker = useCall((s) => s.speaker);
   const ended = useCall((s) => s.ended);
+  const credit = useCall((s) => s.credit);
 
   const inCall = status === 'joining' || status === 'live';
   const valid = inCall || (status === 'ended' && !!ended);
@@ -77,13 +103,9 @@ export default function CallRoom() {
     return () => { off = true; document.removeEventListener('visibilitychange', ask); void lock?.release().catch(() => {}); };
   }, [inCall]);
 
-  // End / Next are confirmed by the server. If it never answers, do not leave the person stuck in a call.
+  // End / Next are confirmed by the server. If it never answers, the call engine closes the call itself after 4 s and
+  // this screen shows the summary (lib/rtc.ts `end` / `next`): nobody is left stuck, nobody is dropped on the lobby.
   const [pending, setPending] = useState<'' | 'end' | 'next'>('');
-  useEffect(() => {
-    if (!pending || !inCall) return;
-    const t = window.setTimeout(() => useCall.getState().reset(), 4000);
-    return () => window.clearTimeout(t);
-  }, [pending, inCall]);
   const hangUp = () => { if (pending) return; setPending('end'); useCall.getState().end(); };
   const nextPerson = () => { if (pending) return; setPending('next'); useCall.getState().next(); };
 
@@ -137,6 +159,7 @@ export default function CallRoom() {
           <h1 className="font-display font-extrabold text-[24px] leading-tight break-all">{p.username}</h1>
           <div className="font-display font-extrabold text-[48px] leading-none tabular-nums" aria-label={`Call length ${mmss(done.seconds)}`}>{mmss(done.seconds)}</div>
           <p className="text-[14px] text-muted">{REASON[done.reason] ?? 'The call ended'}</p>
+          <CreditLine credit={credit && credit.callId === done.callId ? credit : null} seconds={done.seconds} />
 
           {safetyNote && <p role="status" className="flex items-start gap-2 text-[14px] text-mint text-left"><Check size={18} className="shrink-0 mt-0.5" aria-hidden /><span>{safetyNote}</span></p>}
 

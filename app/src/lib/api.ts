@@ -1,32 +1,85 @@
 import type { Correction, Dna, Gender, HeatWord, Medal, Privacy, Progress, Turn } from './store';
-import { tutorProfile, useStore, voiceOf } from './store';
+import { soundProgress, tutorProfile, useStore, voiceOf } from './store';
 import type { Companion } from './data';
-import { apiUrl, authHeaders, sessionExpired } from './config';
+import { NEW_API, apiUrl, authHeaders, noteServer, sessionExpired } from './config';
 
 /** 401 for the session that is still current = it expired. A late 401 for a session that was already replaced is ignored. */
 const expiredIf = (sent: Record<string, string>) => { if (sent.Authorization && sent.Authorization === authHeaders().Authorization) sessionExpired(); };
 
+/** Longest wait for a whole answer. Tutor, speech and plan-building calls run a model and get more time. */
+const LIMIT_MS = 15000, SLOW_LIMIT_MS = 45000;
+const SLOW = /^\/api\/(chat|stt|tts|assess|analyze|explain|generate|plan\/refresh)/;
+/**
+ * One request with a time limit (headers and body). Throws ApiError: status 0 = no answer at all (code 'TIMEOUT' or
+ * 'NETWORK'), otherwise the HTTP status; an answer that is not JSON has code 'BAD_ANSWER'.
+ */
+export async function timedFetch(url: string, init: RequestInit, ms = SLOW.test(url) ? SLOW_LIMIT_MS : LIMIT_MS): Promise<Response> {
+  const ac = new AbortController();
+  const t = setTimeout(() => ac.abort(), ms);
+  try { const r = await fetch(apiUrl(url), { ...init, signal: ac.signal }); const body = await r.blob(); return new Response(body, { status: r.status, headers: r.headers }); }
+  catch { throw new ApiError(url, 0, { error: ac.signal.aborted ? 'TIMEOUT' : 'NETWORK' }); }
+  finally { clearTimeout(t); }
+}
+async function answer<T>(url: string, r: Response): Promise<T> {
+  const body = await r.json().catch(() => undefined) as unknown;
+  // an older server answers the newer endpoints with its "no such page" 404 (not JSON)
+  if (NEW_API.test(url)) noteServer(r.status === 404 && body === undefined);
+  if (!r.ok) throw new ApiError(url, r.status, (body && typeof body === 'object' ? body : null) as { error?: string; retryIn?: number } | null);
+  if (body === undefined) throw new ApiError(url, r.status, { error: 'BAD_ANSWER' });
+  return body as T;
+}
+
 async function get<T>(url: string): Promise<T> {
   const auth = authHeaders();
-  const r = await fetch(apiUrl(url), { headers: auth });
+  const r = await timedFetch(url, { headers: auth });
   if (r.status === 401) expiredIf(auth);
-  if (!r.ok) throw new ApiError(url, r.status, await r.json().catch(() => null));
-  return r.json() as Promise<T>;
+  return answer<T>(url, r);
 }
 
 async function post<T>(url: string, body: unknown): Promise<T> {
   const auth = authHeaders();
-  const r = await fetch(apiUrl(url), { method: 'POST', headers: { 'Content-Type': 'application/json', ...auth }, body: JSON.stringify(body) });
+  const r = await timedFetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', ...auth }, body: JSON.stringify(body) });
   if (r.status === 401 && !url.startsWith('/api/auth/')) expiredIf(auth);
-  if (!r.ok) throw new ApiError(url, r.status, await r.json().catch(() => null));
-  return r.json() as Promise<T>;
+  return answer<T>(url, r);
 }
 
-/** A failed API call. `code` is the server's short reason, e.g. 'BAD_NUMBER', 'WRONG_CODE', 'TOO_MANY', 'EXPIRED', 'SMS_FAILED'. */
+/** A failed API call. `code` is the server's short reason, e.g. 'BAD_NUMBER', 'WRONG_CODE', 'TOO_MANY', 'EXPIRED', 'SMS_FAILED'. `status` 0 = no answer arrived (code 'TIMEOUT' / 'NETWORK'). */
 export class ApiError extends Error {
   status: number; code: string; retryIn: number;
   constructor(url: string, status: number, body: { error?: string; retryIn?: number } | null) { super(`${url} ${status}`); this.status = status; this.code = body?.error || 'ERROR'; this.retryIn = body?.retryIn || 0; }
 }
+/**
+ * Why a call failed, for honest wording: 'offline' = this phone has no connection · 'unreachable' = no answer came
+ * (the phone's internet or the server, we cannot tell) · 'unavailable' = the server answered but cannot do this.
+ */
+export type FailKind = 'offline' | 'unreachable' | 'unavailable';
+export const whyFailed = (e: unknown): FailKind => (typeof navigator !== 'undefined' && navigator.onLine === false ? 'offline' : e instanceof ApiError && e.status === 0 ? 'unreachable' : 'unavailable');
+
+// A 200 answer is only used when it has the promised shape (a proxy or a half-updated server can answer anything).
+const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
+const must = <T>(url: string, ok: (v: unknown) => boolean) => (v: T): T => { if (!ok(v)) throw new ApiError(url, 200, { error: 'BAD_ANSWER' }); return v; };
+const isMe = (v: unknown) => isObj(v) && typeof v.uid === 'string' && isObj(v.privacy) && ['showLevel', 'allowCalls', 'onLeaderboard'].every((k) => typeof (v.privacy as Record<string, unknown>)[k] === 'boolean');
+const isProgress = (v: unknown) => isObj(v) && [v.xp, v.level, v.into, v.need, v.streak].every((n) => typeof n === 'number' && Number.isFinite(n)) && Array.isArray(v.badges) && isObj(v.medals) && isObj(v.stats) && Array.isArray(v.week) && Array.isArray(v.weekly);
+const isResult = (v: unknown) => isObj(v) && isProgress(v.progress);
+const fin = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : 0);
+const text = (v: unknown) => (typeof v === 'string' ? v : '');
+/** A `Me` that passed `isMe`, with every other field forced to its promised type: an odd value reads as "not set", never as a crash. */
+const tidyMe = (me: Me): Me => ({
+  ...me, username: text(me.username), gender: (['male', 'female', 'other', 'na'] as string[]).includes(me.gender) ? me.gender : '', adult: me.adult === true, avatar: text(me.avatar),
+  level: text(me.level), learnLang: text(me.learnLang), interests: Array.isArray(me.interests) ? me.interests.filter((x) => typeof x === 'string') : [],
+  callReady: me.callReady === true, needsUsername: me.needsUsername === true, suspendedUntil: fin(me.suspendedUntil),
+});
+/** The same for the answer to a progress event. */
+const tidyResult = (r: EventResult): EventResult => ({
+  ...r, gained: Math.max(0, fin(r.gained)), newBadges: Array.isArray(r.newBadges) ? r.newBadges.filter((b) => typeof b === 'string') : [],
+  medal: (['bronze', 'silver', 'gold', 'platinum'] as unknown[]).includes(r.medal) ? r.medal : null, progress: soundProgress(r.progress) ?? r.progress,
+});
+/** One voice of the catalog exactly as promised, or null: an entry without an id or a name is not listed. */
+const voiceRow = (v: unknown): TutorVoice | null => (isObj(v) && typeof v.id === 'string' && !!v.id && typeof v.name === 'string' && !!v.name
+  ? { id: v.id, name: v.name, gender: v.gender === 'male' ? 'male' : 'female', accent: text(v.accent), personality: text(v.personality), style: text(v.style), langs: Array.isArray(v.langs) ? v.langs.filter((l): l is string => typeof l === 'string') : [], cloned: v.cloned === true, sample: text(v.sample) } : null);
+/** One leaderboard row exactly as promised, or null: a row without a uid or a username is not drawn. */
+const rowOf = (v: unknown): LeaderRow | null => (isObj(v) && typeof v.uid === 'string' && !!v.uid && typeof v.username === 'string' && !!v.username
+  ? { rank: Math.max(1, Math.round(fin(v.rank))), uid: v.uid, username: v.username, avatar: typeof v.avatar === 'string' ? v.avatar : '', xp: Math.max(0, fin(v.xp)), level: Math.max(1, Math.round(fin(v.level))) } : null);
 export interface AuthUser { mobile: string; name: string; isNew: boolean; }
 
 export interface ChatReply { reply: string; /** the reply split into speakable pieces (the server is already synthesising the first ones) */ chunks?: string[]; correction: Correction | null; suggestions: string[]; newWords: { word: string; meaning: string }[]; memory: string | null; degraded?: boolean; /** filled when the learner asked a language question */ teach?: Teach | null; }
@@ -43,7 +96,22 @@ export type ReportReason = 'harassment' | 'inappropriate' | 'spam' | 'underage' 
 export type Skill = 'vocabulary' | 'grammar' | 'pronunciation' | 'listening' | 'speaking' | 'conversation';
 export type Difficulty = 'easy' | 'medium' | 'hard';
 export interface ProgressEvent { id: string; kind: 'session' | 'quiz' | 'game' | 'call' | 'vocab'; /** quiz / game: from `api.startGame` */ ticket?: string; /** call: the callId of the `ended` frame */ callId?: string; seconds?: number; gameId?: string; skill?: Skill; difficulty?: Difficulty; correct?: number; total?: number; words?: number; }
-export interface EventResult { gained: number; /** why nothing was earned: no valid game ticket / no such finished call */ reason?: 'NO_TICKET' | 'NO_CALL'; progress: Progress; newBadges: string[]; medal: Medal | null; }
+/** A daily limit that reduced or withheld a reward: the 600 XP, the 12 medals, the 5 rewarded calls, the 20 rewarded words. */
+export type Capped = 'xp' | 'medals' | 'calls' | 'words';
+export interface EventResult {
+  gained: number; /** why nothing was earned: no valid game ticket / no such finished call */ reason?: 'NO_TICKET' | 'NO_CALL'; progress: Progress; newBadges: string[]; medal: Medal | null;
+  /** which daily limits held something back. Absent = nothing was held back, or a server that does not say (see `cappedBy`) */
+  capped?: Capped[];
+  /** with 'xp' in `capped`: the XP this result was worth before the daily limit */
+  due?: number;
+  /** with 'medals' in `capped`: the medal the daily medal limit held back */
+  medalDue?: Medal;
+}
+/** The limits the server named for this result, or null when it named none (then the caller may still infer them from the fixed rules). */
+export const cappedBy = (r: { capped?: unknown } | null | undefined): Capped[] | null => {
+  const list = r && Array.isArray(r.capped) ? r.capped.filter((c): c is Capped => c === 'xp' || c === 'medals' || c === 'calls' || c === 'words') : [];
+  return list.length ? list : null;
+};
 export interface LeaderRow { rank: number; uid: string; username: string; avatar: string; xp: number; level: number; }
 export interface PlanDay { day: number; title: string; kind: 'talk' | 'vocab' | 'quiz' | 'scenario' | 'assessment'; ref: string; minutes: number; done: boolean; }
 export interface Plan { week: number; createdAt: number; focus: string; days: PlanDay[]; }
@@ -61,57 +129,73 @@ function keepMe(me: Me): Me {
   return me;
 }
 /** Copy the server's progress into the local store (XP and streak shown everywhere come from here). */
-function keepProgress(p: Progress): Progress { useStore.getState().set({ progress: p, xp: p.xp, streak: p.streak }); return p; }
+function keepProgress(raw: Progress): Progress {
+  // never write an answer of the wrong shape into the store; a right one is stored with every field made sound
+  const p = isProgress(raw) ? soundProgress(raw) : null;
+  if (!p) return raw;
+  const s = useStore.getState();
+  // XP earned on this phone that the server has not taken over yet (the one-time import is still pending) must not be
+  // replaced by the server's numbers: sync.ts uploads it first, and only then is the server the source of truth.
+  if (!s.xpImported && (s.xp > 0 || s.streak > 0)) s.set({ progress: p }); else s.set({ progress: p, xp: p.xp, streak: p.streak });
+  return p;
+}
 /** Runs `keep` only if the account that sent the request is still the one signed in: a late answer must never write one person's data into the next person's store. */
 function sameAccount<T>(keep: (v: T) => T): (v: T) => T { const t = useStore.getState().token; return (v) => (useStore.getState().token === t ? keep(v) : v); }
 
 export const api = {
   // -- community identity --
-  me: () => get<Me>('/api/me').then(sameAccount(keepMe)),
+  me: () => get<Me>('/api/me').then(must('/api/me', isMe)).then(tidyMe).then(sameAccount(keepMe)),
   /** Save identity fields. Throws ApiError with code BAD_USERNAME / USERNAME_TAKEN. */
-  saveMe: (p: Partial<Pick<Me, 'username' | 'gender' | 'adult' | 'avatar' | 'level' | 'learnLang' | 'interests' | 'privacy'>>) => post<Me>('/api/me', p).then(sameAccount((me) => { if (p.username !== undefined) useStore.getState().set({ pendingIdentity: false }); return keepMe(me); })),
-  suggestUsernames: () => get<{ names: string[] }>('/api/username/suggest').then((j) => j.names).catch(() => [] as string[]),
-  blocks: () => get<{ blocked: PublicUser[] }>('/api/blocks').then((j) => j.blocked).catch(() => [] as PublicUser[]),
+  saveMe: (p: Partial<Pick<Me, 'username' | 'gender' | 'adult' | 'avatar' | 'level' | 'learnLang' | 'interests' | 'privacy'>>) => post<Me>('/api/me', p).then(must('/api/me', isMe)).then(tidyMe).then(sameAccount((me) => { if (p.username !== undefined) useStore.getState().set({ pendingIdentity: false }); return keepMe(me); })),
+  suggestUsernames: () => get<{ names: string[] }>('/api/username/suggest').then((j) => (Array.isArray(j?.names) ? j.names.filter((n) => typeof n === 'string') : [])).catch(() => [] as string[]),
+  blocks: () => get<{ blocked: PublicUser[] }>('/api/blocks').then((j) => (Array.isArray(j?.blocked) ? (j.blocked as unknown[]).filter((u): u is Record<string, unknown> => isObj(u) && typeof u.uid === 'string' && !!u.uid && typeof u.username === 'string').map((u): PublicUser => ({ uid: u.uid as string, username: u.username as string, avatar: text(u.avatar) })) : [])).catch(() => [] as PublicUser[]),
   block: (uid: string) => post<{ ok: true }>('/api/blocks', { uid }),
   unblock: (uid: string) => post<{ ok: true }>('/api/blocks/remove', { uid }),
   report: (uid: string, callId: string, reason: ReportReason) => post<{ ok: true }>('/api/reports', { uid, callId, reason }),
   callFeedback: (callId: string, rating: number) => post<{ ok: true }>('/api/calls/feedback', { callId, rating }).catch(() => null),
-  rtcConfig: () => get<{ iceServers: RTCIceServer[] }>('/api/rtc/config').catch(() => ({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] as RTCIceServer[] })),
+  rtcConfig: () => get<{ iceServers: RTCIceServer[] }>('/api/rtc/config').then(must('/api/rtc/config', (j) => isObj(j) && Array.isArray(j.iceServers))).catch(() => ({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] as RTCIceServer[] })),
 
   // -- progress, rewards, plan --
-  progress: () => get<Progress>('/api/progress').then(sameAccount(keepProgress)),
+  progress: () => get<Progress>('/api/progress').then(must('/api/progress', isProgress)).then(sameAccount(keepProgress)),
   /** Register the start of a quiz / game. The ticket goes into the final `track`; without one the result earns nothing. '' when the server cannot be reached. */
   startGame: (gameId: string, difficulty: Difficulty) => post<{ ticket: string }>('/api/progress/start', { gameId, difficulty }).then((j) => (typeof j.ticket === 'string' ? j.ticket : '')).catch(() => ''),
   /** Report finished learning activity. The server decides the XP. Returns null when offline (nothing is earned). */
-  track: (e: Omit<ProgressEvent, 'id'> & { id?: string }) => post<EventResult>('/api/progress/event', { ...e, id: e.id || `${Date.now()}-${Math.random().toString(36).slice(2, 8)}` }).then(sameAccount((r) => { keepProgress(r.progress); return r; })).catch(() => null),
+  track: (e: Omit<ProgressEvent, 'id'> & { id?: string }) => post<EventResult>('/api/progress/event', { ...e, id: e.id || `${Date.now()}-${Math.random().toString(36).slice(2, 8)}` }).then(must('/api/progress/event', isResult)).then(tidyResult).then(sameAccount((r) => { keepProgress(r.progress); return r; })).catch(() => null),
+  /** `track` for an event that is kept and retried (lib/owed.ts): null = the server was not reached or is busy (send it again later), 'rejected' = the server refused the event itself (do not send it again). */
+  trackOrRetry: (e: ProgressEvent) => post<EventResult>('/api/progress/event', e).then(must('/api/progress/event', isResult)).then(tidyResult).then(sameAccount((r) => { keepProgress(r.progress); return r; })).catch((err) => (err instanceof ApiError && err.status >= 400 && err.status < 500 && ![401, 404, 408, 429].includes(err.status) ? 'rejected' as const : null)),
   /** One-time upload of XP earned before server-side progress existed. */
-  importProgress: (xp: number, streak: number) => post<Progress>('/api/progress/import', { xp, streak }).then(sameAccount((p) => { useStore.getState().set({ xpImported: true }); return keepProgress(p); })).catch(() => null),
-  leaderboard: (range: 'week' | 'all') => get<{ top: LeaderRow[]; me: LeaderRow | null }>(`/api/leaderboard?range=${range}`),
-  plan: () => get<{ plan: Plan }>('/api/plan').then((j) => j.plan),
+  importProgress: (xp: number, streak: number) => post<Progress>('/api/progress/import', { xp, streak }).then(must('/api/progress/import', isProgress)).then(sameAccount((p) => { useStore.getState().set({ xpImported: true }); return keepProgress(p); })).catch(() => null),
+  leaderboard: (range: 'week' | 'all') => get<{ top: LeaderRow[]; me: LeaderRow | null }>(`/api/leaderboard?range=${range}`).then(must('/api/leaderboard', (j) => isObj(j) && Array.isArray(j.top))).then((j) => ({ top: (j.top as unknown[]).map(rowOf).filter((r): r is LeaderRow => !!r), me: rowOf(j.me) })),
+  plan: () => get<{ plan: Plan }>('/api/plan').then(must('/api/plan', isObj)).then((j) => j.plan),
   refreshPlan: () => post<{ plan: Plan }>('/api/plan/refresh', { profile: tutorProfile() }).then((j) => j.plan),
   planDone: (day: number) => post<{ plan: Plan }>('/api/plan/done', { day }).then((j) => j.plan),
 
   // -- tutor voices --
-  voices: () => get<{ voices: TutorVoice[] }>('/api/voices').then((j) => j.voices),
+  voices: () => get<{ voices: TutorVoice[] }>('/api/voices').then(must('/api/voices', (j) => isObj(j) && Array.isArray(j.voices))).then((j) => (j.voices as unknown[]).map(voiceRow).filter((v): v is TutorVoice => !!v)),
   /** Send a 6-digit sign-in code by SMS to a 10-digit Indian mobile number. `devCode` is present only on a local dev server with no SMS key. */
-  sendOtp: (mobile: string) => post<{ ok: true; resendIn: number; devCode?: string }>('/api/auth/otp/send', { mobile }),
+  /** `bind: true` asks the server to tie the code to this request: it then answers with a `sid` that must be sent back on verify. An older server ignores `bind` and returns no `sid`. */
+  sendOtp: (mobile: string) => post<{ ok: true; resendIn: number; devCode?: string; sid?: string }>('/api/auth/otp/send', { mobile, bind: true }),
   /** Check the code. Returns the session token (store it with `set({ token })`) and the user. Throws ApiError (code WRONG_CODE / EXPIRED / TOO_MANY). */
-  verifyOtp: (mobile: string, code: string) => post<{ token: string; user: AuthUser }>('/api/auth/otp/verify', { mobile, code }),
+  verifyOtp: (mobile: string, code: string, sid?: string) => post<{ token: string; user: AuthUser }>('/api/auth/otp/verify', { mobile, code, ...(sid ? { sid } : {}) }).then(must('/api/auth/otp/verify', (j) => isObj(j) && typeof j.token === 'string' && !!j.token && isObj(j.user) && typeof j.user.mobile === 'string')),
   /** Save the display name on the account. */
   saveProfile: (p: { name?: string }) => post<{ ok: true }>('/api/auth/profile', p).catch(() => null),
   signOut: () => post<{ ok: true }>('/api/auth/signout', {}).catch(() => null),
 
-  health: () => fetch(apiUrl('/api/health')).then((r) => r.json() as Promise<{ ok: boolean; llm: boolean; stt: boolean; mithi: boolean }>).catch(() => ({ ok: false, llm: false, stt: false, mithi: false })),
+  health: () => timedFetch('/api/health', {}).then((r) => r.json() as Promise<{ ok: boolean; llm: boolean; stt: boolean; mithi: boolean }>).catch(() => ({ ok: false, llm: false, stt: false, mithi: false })),
 
   /** Tutor turn. `mode` e.g. 'chat' | 'scenario' | 'story' | 'assessment' | 'game'; `context` = extra instructions for this mode. */
   chat: (messages: Turn[], companion: Companion, opts: { mode?: string; context?: string } = {}) =>
     post<ChatReply>('/api/chat', { messages: messages.map((m) => ({ role: m.role, content: m.content })), companion: { name: companion.name, role: companion.role, personality: companion.personality }, voice: voiceOf(companion), profile: tutorProfile(), mode: opts.mode || 'chat', context: opts.context || '' }),
 
   /** Speech → text. `lang` is an ISO code or 'auto'. Returns '' on failure. */
-  stt: async (audio: Blob, lang: string, prompt?: string): Promise<string> => {
+  stt: async (audio: Blob, lang: string, prompt?: string): Promise<string> => api.sttStrict(audio, lang, prompt).catch(() => ''),
+  /** Like `stt`, but a call that failed throws ApiError, so "nothing was understood" ('') can be told apart from "the speech service was not reached". */
+  sttStrict: async (audio: Blob, lang: string, prompt?: string): Promise<string> => {
     const fd = new FormData();
     fd.append('audio', audio, 'speech.webm'); fd.append('lang', lang); if (prompt) fd.append('prompt', prompt);
-    try { const r = await fetch(apiUrl('/api/stt'), { method: 'POST', headers: authHeaders(), body: fd }); if (!r.ok) return ''; return ((await r.json()).text as string) || ''; } catch { return ''; }
+    const r = await timedFetch('/api/stt', { method: 'POST', headers: authHeaders(), body: fd });
+    const j = await answer<{ text?: unknown }>('/api/stt', r);
+    return typeof j?.text === 'string' ? j.text : '';
   },
 
   /** `degraded: true` (and no level) = the level could not be worked out right now. */

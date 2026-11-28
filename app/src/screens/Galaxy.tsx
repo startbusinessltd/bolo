@@ -109,7 +109,7 @@ function Canvas({ clusters, onPick }: { clusters: ClusterNode[]; onPick: (s: Sta
         </motion.div>
       )}
       <div className="absolute top-2 left-1/2 -translate-x-1/2 bg-surface hairline rounded-full px-3 py-1.5 text-[12px] text-muted flex items-center gap-1.5 pointer-events-none"><Move size={13} aria-hidden /> Drag to explore</div>
-      <div className="absolute bottom-2 left-5 flex gap-4 text-[12px] text-muted pointer-events-none">
+      <div className="absolute bottom-2 left-1/2 -translate-x-1/2 max-w-[calc(100%-24px)] bg-surface hairline rounded-full px-3 py-1.5 flex gap-3 text-[12px] text-muted whitespace-nowrap pointer-events-none">
         {(['mastered', 'growing', 'locked'] as StarState[]).map((st) => <span key={st} className="inline-flex items-center gap-1.5"><Mark state={st} />{TONE[st].label}</span>)}
       </div>
     </div>
@@ -166,8 +166,8 @@ export default function Galaxy() {
           <IconBadge tone="soft" size={44}><TrendingUp size={20} /></IconBadge>
           <div className="flex-1 min-w-0">
             <div className="text-[12px] text-muted">Next unlock</div>
-            <div className="font-display font-bold text-[16px] truncate">{nextUp.name}</div>
-            <div className="text-[12px] text-muted truncate">{nextUp.cluster} · 2 chats to master</div>
+            <div className="font-display font-bold text-[16px] leading-tight line-clamp-2">{nextUp.name}</div>
+            <div className="text-[12px] text-muted leading-snug">{nextUp.cluster} · 2 chats to master</div>
           </div>
           <motion.button whileTap={{ scale: 0.95 }} transition={spring} onClick={() => { haptic(); practise(nextUp); }}
             className="shrink-0 min-h-[44px] px-4 rounded-full border border-cyan/60 text-cyan font-display font-semibold text-[14px] inline-flex items-center gap-1.5">

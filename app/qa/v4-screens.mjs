@@ -3,7 +3,7 @@
 // Account T does the tutor + profile work and is signed out at the end (its cached token is dropped);
 // account D then signs in on the SAME browser through the real keypad and walks the /identity screen.
 import fs from 'node:fs';
-import { PEOPLE, Tally, WEB, account, audit, buttons, forget, go, http, launch, openUser, pathOf, shot, sleep, tap, textOf, until } from './v4-lib.mjs';
+import { PEOPLE, Tally, WEB, account, audit, buttons, forget, go, http, launch, openUser, pathOf, shot, sleep, signOutTap, tap, textOf, until } from './v4-lib.mjs';
 
 const T = Tally('v4-screens');
 const browser = await launch();
@@ -108,8 +108,10 @@ try {
     if (recapId) {
       const sess = (await store(page)).sessions.find((s) => s.id === recapId); const p1 = await prog();
       const ev = since(page.qa.bodies, b0).filter((b) => b.url.includes('/api/progress/event')).map((b) => { try { return JSON.parse(b.body); } catch { return {}; } });
-      const serverGain = p1.xp - p0.xp; const expected = Math.floor(sess.seconds / 60 * 5) + 10;
-      T.ok(`/live: the session earns server XP = floor(${Math.round(sess.seconds)} s / 60 x 5) + 10 = ${expected}`, serverGain === Math.min(expected, 600 - p0.todayXp) && p1.stats.sessions - p0.stats.sessions === 1, { serverGain, gainedInAnswers: ev.map((e) => e.gained), sessions: p1.stats.sessions - p0.stats.sessions });
+      // v5 rule (CONTRACT-V4): a talk under 30 s is not a session: 0 XP and it is not counted; from 30 s on it is 5 XP/min + 10
+      const counts = Math.round(sess.seconds) >= 30;
+      const serverGain = p1.xp - p0.xp; const expected = counts ? Math.floor(sess.seconds / 60 * 5) + 10 : 0;
+      T.ok(`/live: a talk of ${Math.round(sess.seconds)} s earns server XP ${counts ? `floor(s / 60 x 5) + 10 = ${expected} and counts as 1 session` : '0 and is not counted as a session (under 30 s)'}`, serverGain === Math.min(expected, 600 - p0.todayXp) && p1.stats.sessions - p0.stats.sessions === (counts ? 1 : 0), { serverGain, gainedInAnswers: ev.map((e) => e.gained), sessions: p1.stats.sessions - p0.stats.sessions });
       const shownXp = (tr.match(/\+\s?(\d+)\s?XP/) || tr.match(/(\d+)\s?XP/) || [])[1];
       T.ok('/recap: the XP shown equals what the server granted', shownXp === undefined ? false : Number(shownXp) === serverGain, { shownOnRecap: shownXp, storedOnSession: sess.xp, serverGranted: serverGain });
       T.ok('/recap without an LLM: scores are not invented (honest "could not analyse" state or the server fallback is labelled)', /could not|not available|unavailable|try again|limited|estimate/i.test(tr) || !/Fluency/.test(tr), tr.slice(0, 300));
@@ -148,7 +150,10 @@ try {
     const plan = (await http(U.token, 'GET', '/api/plan')).json.plan; const targets = [];
     for (const d of plan.days) {
       await go(page, '/plan', 1500);
-      const ok = await page.evaluate((title) => { const card = [...document.querySelectorAll('#stage main:not([aria-hidden]) *')].find((e) => e.children.length === 0 && e.textContent.trim() === title); let n = card; for (let i = 0; i < 6 && n; i++) { n = n.parentElement; const b = n && [...n.querySelectorAll('button')].find((x) => /^Start$/.test(x.innerText.trim())); if (b) { b.click(); return 'chip'; } } card?.click(); return card ? 'card' : null; }, d.title);
+      // a day card opens first (it shows "Start" and "Mark done"); the next unfinished day is started from the footer button instead
+      const startIn = (title) => { const card = [...document.querySelectorAll('#stage main:not([aria-hidden]) *')].find((e) => e.children.length === 0 && e.textContent.trim() === title)?.closest('[aria-expanded]'); const b = card && [...card.querySelectorAll('button')].find((x) => /^Start$/.test(x.innerText.trim())); if (b) { b.click(); return 'chip'; } if (card?.getAttribute('aria-expanded') === 'true') { const f = [...document.querySelectorAll('#stage main:not([aria-hidden]) button')].find((x) => x.innerText.trim().replace(/\s+/g, ' ').startsWith('Start: ' + title)); if (f) { f.click(); return 'footer'; } } card?.click(); return card ? 'card' : null; };
+      let ok = await page.evaluate(startIn, d.title);
+      if (ok === 'card') { await sleep(500); ok = await page.evaluate(startIn, d.title); }
       await sleep(1500); targets.push(`day ${d.day} ${d.kind}(${d.ref}) [${ok}] -> ${pathOf(page)}${await page.evaluate(() => location.search)}`);
     }
     T.info('/plan day targets: ' + targets.join(' ; '));
@@ -218,7 +223,7 @@ try {
     await go(page, '/profile', 1000); await tap(page, /^Correction preference/); await sleep(600); await shot(page, 'profile-correction-sheet-360'); T.ok('/profile: correction preference sheet opens', (await dialog(page)).length > 20, (await dialog(page)).slice(0, 120)); await tap(page, /^Done$/); await sleep(400);
     const before = await store(page);
     await page.evaluate(() => document.querySelector('#stage main:not([aria-hidden]) .overflow-y-auto')?.scrollTo(0, 99999)); await sleep(400); await shot(page, 'profile-end-360');
-    await tap(page, /^Sign out$/); await sleep(1500);
+    await signOutTap(page); await sleep(1500);
     T.ok('sign out: lands on /login', pathOf(page) === '/login', pathOf(page));
     T.ok('sign out: the old token no longer works on the server', (await http(U.token, 'GET', '/api/me')).status === 401);
     forget('T');

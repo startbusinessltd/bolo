@@ -1,14 +1,17 @@
 import { motion } from 'framer-motion';
-import { AudioLines, Award, Bell, Brain, Captions, ChevronRight, Crown, HeartPulse, Lock, LogOut, MessageSquareText, PhoneIncoming, RotateCcw, ShieldCheck, Smartphone, Trash2, TrendingUp, UserRound, Vibrate, Volume2 } from 'lucide-react';
+import { AudioLines, Award, Bell, Brain, Captions, ChevronRight, Crown, HeartPulse, Loader2, Lock, LogOut, MessageSquareText, Mic, PhoneIncoming, RotateCcw, ShieldCheck, Smartphone, Trash2, TrendingUp, UserRound, Vibrate, Volume2 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { BrandLine, maskMobile } from '@/components/BrandLine';
 import { MiniOrb } from '@/components/Orb';
-import { Bar, Button, Card, Chip, EmptyState, IconBadge, IconButton, Pill, Screen, Segmented, Sheet, Skeleton, Slider, Stepper, Title, Toggle, item, stagger } from '@/components/ui';
+import { useOldServer } from '@/components/Safety';
+import { Bar, Button, Card, Chip, EmptyState, IconBadge, IconButton, Pill, Screen, Segmented, Sheet, Skeleton, Slider, Stepper, Title, Toggle, goToLogin, item, stagger } from '@/components/ui';
 import { api } from '@/lib/api';
+import { APP_VERSION, serverIsOld } from '@/lib/config';
+import { flushBeforeLeaving } from '@/lib/owed';
 import { EXPLAIN_LANGS, LANGUAGES, PLANS, companionById, langByCode } from '@/lib/data';
-import { callReady, levelFromXp, useStore, type Settings } from '@/lib/store';
+import { callReady, levelFromXp, measuredLevel, useStore, type Settings } from '@/lib/store';
 import { clearAccount } from '@/lib/sync';
 import { speak } from '@/lib/voice';
 import { Avatar, CorrectionList, correctionLabel } from './parts/IdentityParts';
@@ -39,7 +42,7 @@ function LinkRow({ left, label, sub, onClick }: { left: ReactNode; label: string
   return (
     <motion.button whileTap={{ scale: 0.98 }} onClick={onClick} className="w-full flex items-center gap-3 min-h-[48px] text-left">
       {left}
-      <span className="flex-1 min-w-0"><span className="block text-[15px] font-semibold truncate">{label}</span>{sub && <span className="block text-[12px] text-muted truncate">{sub}</span>}</span>
+      <span className="flex-1 min-w-0"><span className="block text-[15px] font-semibold truncate">{label}</span>{sub && <span className="block text-[12px] text-muted leading-snug">{sub}</span>}</span>
       <ChevronRight size={20} className="text-dim shrink-0" />
     </motion.button>
   );
@@ -56,7 +59,20 @@ export default function Profile() {
   const planName = PLANS.find((p) => p.id === s.plan)?.name ?? 'Free';
   const mobile = maskMobile(s.phone);
   // the server call is sent first (it needs the token), then nothing of this person stays on the phone
-  const signOut = () => { void api.signOut(); clearAccount(); navigate('/login', { replace: true }); };
+  // Before that, results that are saved on this phone but not confirmed yet get one last try (a few seconds at most,
+  // and only when the phone is online and the server can take them): sign-out itself never waits on the network.
+  const [leaving, setLeaving] = useState(false);
+  const signOut = async () => {
+    if (leaving) return;
+    setLeaving(true);
+    if (!serverIsOld()) await flushBeforeLeaving(3000);
+    void api.signOut(); clearAccount(); goToLogin(navigate);
+  };
+  // Signing out removes this person's data from the phone, so it is asked first and says exactly what goes.
+  const [outOpen, setOutOpen] = useState(false);
+  const oldServer = useOldServer();
+  const waiting = s.outbox.length;                                   // results the server has not confirmed yet
+  const xpOnPhoneOnly = !s.xpImported && s.xp > 0;                   // XP that was never taken over by the server
   const [memOpen, setMemOpen] = useState(false);
   const [cleared, setCleared] = useState(false);
   const [testing, setTesting] = useState(false);
@@ -100,10 +116,10 @@ export default function Profile() {
             <div className="flex items-center gap-3">
               <Avatar id={s.avatar} name={s.username || s.name || 'You'} size={60} ring />
               <div className="flex-1 min-w-0">
-                <div className="font-display font-extrabold text-[20px] leading-tight truncate">{s.username || 'No community name yet'}</div>
-                <div className="text-[13px] text-muted mt-0.5">{s.dna?.level ? `${s.dna.level} · ` : ''}Level {lv.level} · {langByCode(s.learnLang).name}</div>
+                <div className="font-display font-extrabold text-[20px] leading-tight break-words">{s.username || 'No community name yet'}</div>
+                <div className="text-[13px] text-muted mt-0.5">{measuredLevel(s.dna) ? `${measuredLevel(s.dna)} · ` : ''}Level {lv.level} · {langByCode(s.learnLang).name}</div>
+                <div className="mt-2"><Pill tone={s.plan === 'free' ? 'neutral' : 'solid'} icon={<Crown size={14} aria-hidden />}>{planName}</Pill></div>
               </div>
-              <Pill tone={s.plan === 'free' ? 'neutral' : 'solid'} icon={<Crown size={14} aria-hidden />}>{planName}</Pill>
             </div>
             <div className="mt-3 rounded-2xl bg-surface2 hairline px-3 py-2.5 flex items-center gap-2.5">
               <Lock size={16} className="text-dim shrink-0" aria-hidden />
@@ -192,9 +208,10 @@ export default function Profile() {
         <Section title="Account">
           <div className="flex items-center gap-3 min-h-[48px]">
             <IconDot><Smartphone size={18} /></IconDot>
-            <div className="flex-1 min-w-0"><div className="text-[15px] font-semibold tabular-nums">{mobile || 'Mobile number'}</div><div className="text-[12px] text-muted">Your learning stays on this device</div></div>
+            <div className="flex-1 min-w-0"><div className="text-[15px] font-semibold tabular-nums">{mobile || 'Mobile number'}</div><div className="text-[12px] text-muted">Your talks, words and settings stay on this device</div></div>
           </div>
-          <Button variant="ghost" className="!min-h-[48px] !text-[15px]" icon={<LogOut size={18} />} onClick={signOut}>Sign out</Button>
+          <LinkRow left={<IconDot><Mic size={18} /></IconDot>} label={s.name ? `Your name: ${s.name}` : 'Add your name'} sub={s.name ? 'Say it again to change it' : 'Say it once, no typing'} onClick={() => navigate('/account?from=profile')} />
+          <Button variant="ghost" className="!min-h-[48px] !text-[15px]" icon={<LogOut size={18} />} onClick={() => setOutOpen(true)}>Sign out</Button>
         </Section>
 
         <Section title="Your data">
@@ -215,8 +232,32 @@ export default function Profile() {
           ))}
         </Section>
 
-        <motion.div variants={item} className="pt-3"><BrandLine /></motion.div>
+        <motion.div variants={item} className="pt-3"><BrandLine /><p className="text-center text-[12px] leading-4 text-muted mt-1">Version {APP_VERSION}</p></motion.div>
       </motion.div>
+
+      <Sheet open={outOpen} onClose={() => setOutOpen(false)} title="Sign out">
+        <div className="flex flex-col gap-3 pb-1">
+          <h2 className="font-display font-extrabold text-[22px] leading-tight">Sign out of this phone?</h2>
+          <div>
+            <div className="text-[13px] font-semibold text-muted mb-1.5">Removed from this phone for good</div>
+            <ul className="flex flex-col gap-1.5 text-[14px] text-ink">
+              <li className="flex items-start gap-2"><Trash2 size={15} className="text-rose shrink-0 mt-[3px]" aria-hidden /><span>Your {s.sessions.length} {s.sessions.length === 1 ? 'talk' : 'talks'} and their recaps</span></li>
+              <li className="flex items-start gap-2"><Trash2 size={15} className="text-rose shrink-0 mt-[3px]" aria-hidden /><span>Your {s.vocab.length} word {s.vocab.length === 1 ? 'card' : 'cards'} and what {companion.name} remembers</span></li>
+              <li className="flex items-start gap-2"><Trash2 size={15} className="text-rose shrink-0 mt-[3px]" aria-hidden /><span>Your level check result, goals, reminders and settings</span></li>
+            </ul>
+          </div>
+          {oldServer || xpOnPhoneOnly ? (
+            <p role="alert" className="text-[13px] text-amber leading-snug">Your {s.xp} XP and {s.streak}-day streak are only on this phone right now ({oldServer ? 'our server cannot store them yet' : 'they are not synced yet'}). Signing out deletes them too.</p>
+          ) : (
+            <p className="text-[13px] text-muted leading-snug">Kept on your account: your XP, streak, badges and community name. They come back when you sign in with the same number.</p>
+          )}
+          {waiting > 0 && !oldServer && !xpOnPhoneOnly && <p role="alert" className="text-[13px] text-amber leading-snug">{waiting} {waiting === 1 ? 'result has' : 'results have'} not reached the server yet. We try to send {waiting === 1 ? 'it' : 'them'} once more as you sign out; what cannot be sent then is lost with its XP.</p>}
+          <div className="flex gap-3 mt-1">
+            <Button variant="ghost" className="flex-1 !px-3" disabled={leaving} onClick={() => setOutOpen(false)}>Stay</Button>
+            <Button variant="danger" className="flex-1 !px-3" disabled={leaving} icon={leaving ? <Loader2 size={18} className="animate-spin" aria-hidden /> : <LogOut size={18} />} onClick={() => void signOut()}>{leaving ? 'Signing out' : 'Sign out'}</Button>
+          </div>
+        </div>
+      </Sheet>
 
       <Sheet open={corrOpen} onClose={() => setCorrOpen(false)} title="Correction preference">
         <div className="flex flex-col gap-3 pb-2">

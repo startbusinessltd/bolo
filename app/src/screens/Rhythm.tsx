@@ -34,7 +34,7 @@ export default function Rhythm() {
     <Screen back footer={<Button icon={<ArrowRight size={20} />} onClick={enter}>Continue</Button>}>
       <Aurora />
       <motion.div variants={stagger} initial="hidden" animate="show" className="pb-6">
-        <StepBar value={100} step={4} />
+        <StepBar step={8} />
         <Heading lead="Short calls, at your time" className="mb-4">Daily <em>rhythm</em></Heading>
 
         <motion.div variants={item} className="flex items-center gap-3 mb-4">

@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Aurora, Button, Card, EmptyState, IconBadge, Pill, Screen, Skeleton, Title, Toggle, item, stagger } from '@/components/ui';
 import { api, type PublicUser } from '@/lib/api';
-import { useStore, type Privacy as PrivacyPrefs } from '@/lib/store';
+import { measuredLevel, useStore, type Privacy as PrivacyPrefs } from '@/lib/store';
 import { Avatar } from './parts/IdentityParts';
 
 const ROWS: { key: keyof PrivacyPrefs; label: string; on: string; off: string; icon: ReactNode }[] = [
@@ -14,12 +14,15 @@ const ROWS: { key: keyof PrivacyPrefs; label: string; on: string; off: string; i
   { key: 'onLeaderboard', label: 'Appear on the leaderboard', on: 'Your name and XP are listed', off: 'You are not listed', icon: <Trophy size={18} /> },
 ];
 
+/** The server keeps at most this many blocked learners per account; a block beyond it is refused with BLOCK_LIST_FULL. */
+const BLOCK_LIMIT = 500;
+
 export default function Privacy() {
   const navigate = useNavigate();
   const privacy = useStore((s) => s.privacy);
   const username = useStore((s) => s.username);
   const avatar = useStore((s) => s.avatar);
-  const level = useStore((s) => s.dna?.level) || 'B1';
+  const level = useStore((s) => measuredLevel(s.dna));   // '' = never measured: nothing is shown as a level then
   const [savingKey, setSavingKey] = useState<keyof PrivacyPrefs | null>(null);
   const [message, setMessage] = useState('');
   const [blocked, setBlocked] = useState<PublicUser[] | null>(null);   // null = loading
@@ -72,7 +75,7 @@ export default function Privacy() {
                 <Avatar id={avatar} name={username} size={52} />
                 <div className="flex-1 min-w-0">
                   <div className="font-display font-extrabold text-[20px] leading-tight truncate">{username}</div>
-                  <div className="text-[13px] text-muted mt-0.5">{privacy.showLevel ? `Level ${level}` : 'Level hidden'}</div>
+                  <div className="text-[13px] text-muted mt-0.5">{!privacy.showLevel ? 'Level hidden' : level ? `Level ${level}` : 'Level not measured yet'}</div>
                 </div>
               </div>
             ) : (
@@ -134,6 +137,7 @@ export default function Privacy() {
                 ))}
               </ul>
             )}
+            {blocked && blocked.length >= BLOCK_LIMIT && <p role="status" className="text-[13px] text-amber leading-snug">Your block list is full ({BLOCK_LIMIT} learners). To block someone new, unblock someone here first.</p>}
             {blockMsg && <p role="alert" className="text-[13px] text-rose">{blockMsg}</p>}
           </Card>
         </motion.div>

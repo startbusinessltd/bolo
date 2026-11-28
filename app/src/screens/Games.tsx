@@ -1,19 +1,21 @@
 // /games — the Games tab: level and streak, the daily challenge, every quiz, speaking challenge, voice game and duel.
 import { motion } from 'framer-motion';
-import { ArrowRight, Check, ChevronRight, Flame, Medal as MedalGlyph, Trophy } from 'lucide-react';
-import { useEffect, useState, type ReactNode } from 'react';
+import { ArrowRight, Check, ChevronRight, CloudOff, Flame, Medal as MedalGlyph, Trophy } from 'lucide-react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Aurora, Bar, IconBadge, PhotoCard, Pill, Screen, Skeleton, Swoosh, Title, item, stagger } from '@/components/ui';
 import { GAMES, HERO, QUIZ_GAMES, type QuizGame } from '@/lib/data';
-import { api } from '@/lib/api';
-import { haptic, levelFromXp, useStore } from '@/lib/store';
+import { useOldServer } from '@/components/Safety';
+import { api, whyFailed, type FailKind } from '@/lib/api';
+import { flushOwed, onOwedSettled, owedEvents } from '@/lib/owed';
+import { haptic, levelFromXp, soundProgress, useStore } from '@/lib/store';
 import { SectionTitle, iconFor } from './parts/ExploreParts';
 import { SKILL_LABEL, dailyDoneToday, quizIcon } from './parts/QuizKit';
 
 /** Where a game card leads, decided by its engine. */
 function routeFor(g: QuizGame): string {
   switch (g.engine) {
-    case 'live': return '/live?mode=chat&topic=Conversation%20challenge';
+    case 'live': return '/live?mode=chat';   // an open talk with the tutor: no goal or score is promised, and the talk screen has none
     case 'scenario': return `/scenario/${g.ref ?? 'cafe'}`;
     case 'duel': return '/community?mode=challenge';
     case 'arena': return `/game/${g.ref ?? 'wordchain'}`;
@@ -39,15 +41,22 @@ function Tile({ icon, title, blurb, tag, onClick }: { icon: ReactNode; title: st
 
 export default function Games() {
   const navigate = useNavigate();
-  const progress = useStore((s) => s.progress);
-  const localXp = useStore((s) => s.xp);
-  const localStreak = useStore((s) => s.streak);
+  const saved = useStore((s) => s.progress);
+  const progress = useMemo(() => soundProgress(saved), [saved]);       // never drawn raw: an odd answer cannot blank this tab
+  const localXp = useStore((s) => (Number.isFinite(s.xp) ? s.xp : 0));
+  const localStreak = useStore((s) => (Number.isFinite(s.streak) ? s.streak : 0));
   const [sync, setSync] = useState<'loading' | 'ok' | 'error'>('loading');
+  const [why, setWhy] = useState<FailKind>('unavailable');
+  const oldServer = useOldServer();                                    // no synced XP, leaderboard, rewards or duels there
   const [dailyDone] = useState(dailyDoneToday);
+  // game results that could not be sent yet (kept on this phone, sent again automatically)
+  const waitingResults = () => owedEvents().filter((e) => e.kind === 'quiz' || e.kind === 'game').length;
+  const [unsent, setUnsent] = useState(waitingResults);
+  useEffect(() => { void flushOwed(); return onOwedSettled(() => setUnsent(waitingResults())); }, []);
 
   useEffect(() => {
     let on = true;
-    api.progress().then(() => { if (on) setSync('ok'); }).catch(() => { if (on) setSync('error'); });
+    api.progress().then(() => { if (on) setSync('ok'); }).catch((e) => { if (on) { setWhy(whyFailed(e)); setSync('error'); } });
     return () => { on = false; };
   }, []);
 
@@ -79,7 +88,8 @@ export default function Games() {
               </div>
               <Bar value={lv.need ? (lv.into / lv.need) * 100 : 0} className="relative mt-4 !h-2.5" />
               <div className="relative flex justify-between text-[13px] text-muted mt-2"><span className="tabular-nums">{lv.into} / {lv.need} XP</span><span className="tabular-nums">{lv.xp} XP in total</span></div>
-              {sync === 'error' && <p className="relative text-[13px] text-amber mt-2 leading-snug">Could not reach the server. Showing what is saved on this phone.</p>}
+              {sync === 'error' && <p role="status" className="relative text-[13px] text-amber mt-2 leading-snug">{why === 'offline' ? 'Your phone is offline.' : why === 'unreachable' ? 'No answer from Bolo just now. Check your internet.' : oldServer ? 'XP sync, the leaderboard and rewards are not available on this server yet. Your internet is fine.' : 'Your XP could not be refreshed from our server just now. Your internet is fine.'} Showing what is saved on this phone.</p>}
+              {unsent > 0 && <p role="status" className="relative text-[13px] text-amber mt-2 leading-snug flex items-start gap-2"><CloudOff size={15} className="shrink-0 mt-0.5" aria-hidden /><span>{unsent} game result{unsent === 1 ? ' is' : 's are'} saved on this phone and {unsent === 1 ? 'is' : 'are'} sent as soon as Bolo can take {unsent === 1 ? 'it' : 'them'}. XP is added then.</span></p>}
             </>
           )}
         </motion.div>
@@ -98,8 +108,8 @@ export default function Games() {
           </motion.div>
         )}
 
-        {/* leaderboard + rewards */}
-        <motion.div variants={item} className="grid grid-cols-2 gap-3">
+        {/* leaderboard + rewards (an older server has neither, so they are not offered there) */}
+        {!oldServer && <motion.div variants={item} className="grid grid-cols-2 gap-3">
           <button onClick={() => { haptic(); navigate('/leaderboard'); }} className="glass rounded-xl3 p-4 text-left min-h-[96px]">
             <div className="flex items-center justify-between"><IconBadge tone="soft"><Trophy size={18} /></IconBadge><ChevronRight size={18} className="text-dim" /></div>
             <div className="font-display font-bold text-[15px] mt-2.5">Leaderboard</div>
@@ -110,7 +120,7 @@ export default function Games() {
             <div className="font-display font-bold text-[15px] mt-2.5">Rewards</div>
             <div className="text-[13px] text-muted tabular-nums">{progress ? `${medals} medal${medals === 1 ? '' : 's'} · ${progress.badges.length} badge${progress.badges.length === 1 ? '' : 's'}` : 'Medals and badges'}</div>
           </button>
-        </motion.div>
+        </motion.div>}
 
         {/* weekly challenges */}
         {progress && progress.weekly.length > 0 && (
@@ -143,7 +153,7 @@ export default function Games() {
           {GAMES.map((g) => { const I = iconFor(g.icon); return <Tile key={g.id} icon={<I size={20} strokeWidth={2.2} />} title={g.title} blurb={g.blurb} onClick={() => navigate(`/game/${g.id}`)} />; })}
         </Section>
 
-        {multiplayer.length > 0 && (
+        {multiplayer.length > 0 && !oldServer && (
           <motion.div variants={item} className="pt-3">
             <SectionTitle aside="Real people, live">Multiplayer</SectionTitle>
             {multiplayer.map((g) => {

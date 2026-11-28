@@ -1,6 +1,6 @@
 // Player view of the interactive voice drama (one episode).
 import { AnimatePresence, motion } from 'framer-motion';
-import { MicOff } from 'lucide-react';
+import { MicOff, RotateCcw, WifiOff } from 'lucide-react';
 import { useCallback, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Bar, Card, Chip, PhotoCard, Pill, Screen, Skeleton, Wave, spring } from '@/components/ui';
@@ -39,10 +39,11 @@ export default function StoryPlayer({ index, onExit }: { index: number; onExit: 
   const finish = useCallback(() => {
     if (ended.current) return; ended.current = true;
     const turns = stop();
-    if (!turns.some((t) => t.role === 'user')) { onExit(); return; } // nothing was said: no session to recap
+    // nothing was said, or the story never answered: no session to recap
+    if (!turns.some((t, i) => t.role === 'assistant' && turns.slice(0, i).some((u) => u.role === 'user'))) { onExit(); return; }
     const st = useStore.getState();
     const id = String(Date.now()); const secs = Math.max(1, seconds.current);
-    st.addSession({ id, date: Date.now(), seconds: secs, companionId: narrator.id, topic: episode.title, kind: 'story', transcript: turns, xp: Math.round((secs / 60) * 5) + 10 });
+    st.addSession({ id, date: Date.now(), seconds: secs, companionId: narrator.id, topic: episode.title, kind: 'story', transcript: turns, xp: secs >= 30 ? Math.round((secs / 60) * 5) + 10 : 0 });
     if (index === st.storyProgress) st.set({ storyProgress: Math.min(5, st.storyProgress + 1) });
     navigate('/recap/' + id, { replace: true });
   }, [stop, onExit, narrator.id, episode.title, index, navigate]);
@@ -53,7 +54,7 @@ export default function StoryPlayer({ index, onExit }: { index: number; onExit: 
 
   const closing = userTurns >= MAX_TURNS;
   const choices = closing ? [] : c.suggestions.length ? c.suggestions.slice(0, 3) : (c.phase === 'listening' || (c.phase === 'idle' && c.turns.length > 0)) && userTurns === 0 && (learnLang === 'en' || !c.micOk) ? FIRST_CHOICES : [];
-  const orbTap = () => { if (c.phase === 'idle' && !c.turns.length) void start(); else c.interrupt(); };
+  const orbTap = () => { if (c.trouble) void c.retry(); else if (c.phase === 'idle' && !c.turns.length) void start(); else c.interrupt(); };
 
   return (
     <Screen back={() => { stop(); onExit(); }} title={STORY.title} right={<Chip className="!min-h-[40px] !px-3.5 mr-1" onClick={finish}>End episode</Chip>}>
@@ -89,8 +90,14 @@ export default function StoryPlayer({ index, onExit }: { index: number; onExit: 
         <div className="flex flex-col items-center">
           <Orb size={84} image={narrator.image} state={c.phase} onClick={orbTap} label={STATUS[c.phase]} className="-my-4">{narrator.name[0]}</Orb>
           <Wave level={c.phase === 'listening' ? micLevel : outLevel} bars={26} height={30} color={c.phase === 'listening' ? 'rgb(var(--mint))' : undefined} />
-          <p className="text-[13px] text-muted mt-2 text-center" aria-live="polite">{closing ? 'The episode is ending…' : c.misses > 1 && c.phase === 'listening' ? 'Did not catch that. Say it again or pick a choice' : STATUS[c.phase]}</p>
+          <p className="text-[13px] text-muted mt-2 text-center" aria-live="polite">{c.trouble ? 'Paused' : closing ? 'The episode is ending…' : c.misses > 1 && c.phase === 'listening' ? 'Did not catch that. Say it again or pick a choice' : STATUS[c.phase]}</p>
           {!c.micOk && <p className="text-[13px] text-amber mt-1 flex items-center gap-1.5"><MicOff size={14} />Mic is off. Tap a choice to play.</p>}
+          {c.trouble && (
+            <div className="mt-2 flex flex-col items-center gap-2" role="alert">
+              <p className="text-[13px] text-amber flex items-center gap-1.5 text-center"><WifiOff size={14} className="shrink-0" />{c.trouble === 'offline' ? 'Your phone is offline. The story is waiting.' : c.trouble === 'unreachable' ? 'Cannot reach Bolo. The story is waiting.' : 'The story is not available right now.'}</p>
+              <Chip icon={<RotateCcw size={15} />} onClick={() => void c.retry()}>Try again</Chip>
+            </div>
+          )}
         </div>
 
         <div className="space-y-2.5">

@@ -25,6 +25,7 @@ const roundLabel = (p) => p.evaluate(() => document.querySelector('#stage main:n
 
 const overlay = (p) => p.evaluate(() => [...document.querySelectorAll('#stage button')].some((b) => b.innerText.trim() === 'Continue' && !b.closest('main')));
 async function begin(p, id, difficulty) {
+  await p.bringToFront();                                       // a hidden tab gets no speech / animation callbacks, so listening clips never start there
   if (await overlay(p)) { await tap(p, /^Continue$/); await sleep(500); }
   await go(p, `/quiz/${id}`, 1200);
   await tap(p, new RegExp(`^${difficulty}`, 'i')); await sleep(250);
@@ -65,8 +66,9 @@ async function play(p, id, difficulty, plan, name) {
     if (i === 1) await shot(p, `game-${id}-feedback-${p.viewport().width}`);
     const more = await tap(p, /^(Next|See results)$/); await sleep(450);
     if (more === 'See results') break;
+    if (!more) { notes.push('feedback: no Next button in round ' + (i + 1) + ': ' + (await textOf(p)).slice(0, 140)); feedbackOk = false; break; }   // never loop for ever on a round that cannot be answered
   }
-  const saved = await until(async () => /XP earned|Score not saved|Nothing to save/.test(await textOf(p)), 8000);
+  const saved = await until(async () => /XP earned|Score not saved|Saved on this phone|Nothing to save/.test(await textOf(p)), 8000);
   await sleep(2200);
   // a medal opens the global celebration overlay ~1.4 s after the result; close it the way a learner does
   if (await overlay(p)) { await shot(p, `game-${id}-celebration-${p.viewport().width}`); await tap(p, /^Continue$/); await sleep(700); }
@@ -244,7 +246,8 @@ try {
     const api = { week: (await http(G.token, 'GET', '/api/leaderboard?range=week')).json, all: (await http(G.token, 'GET', '/api/leaderboard?range=all')).json };
     const t = await textOf(page);
     T.ok('leaderboard (week): my row shows the rank and XP the API gives', !!api.week.me && t.includes(G.username) && t.includes(String(api.week.me.xp)), { me: api.week.me, text: t.slice(0, 200) });
-    const rowsOk = api.week.top.slice(0, 10).every((r) => new RegExp(`#?${r.rank}\\s+${r.username}\\b[^#]*?${r.xp} XP`).test(t));
+    // podium rows read "Q #1 Name Level 1 444 XP" (avatar initial first), list rows "4 Q Name Level 1 3 XP"
+    const rowsOk = api.week.top.slice(0, 10).every((r) => new RegExp(`#?${r.rank}\\s+(?:\\S\\s+)?${r.username}(?: · You(?:r rank)?| You)?\\s+(?:Level ${r.level}\\s+)?${r.xp.toLocaleString('en-US')}\\s*XP`).test(t));   // my own row reads "Name · You Level 1 354 XP"
     T.ok('leaderboard: every API top row is shown with its rank, username and XP', rowsOk, { api: api.week.top.slice(0, 5).map((r) => `${r.rank} ${r.username} ${r.xp}`), text: t.slice(0, 300) });
     await tap(page, /^All time$|^All-time$|^All$/i); await sleep(1500); await shot(page, 'leaderboard-all-412');
     const t2 = await textOf(page);

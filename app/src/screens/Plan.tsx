@@ -1,9 +1,10 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Check, ChevronRight, RotateCcw, Sparkles, WifiOff } from 'lucide-react';
+import { ArrowRight, Check, ChevronRight, Sparkles } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { FailCard } from '@/components/Safety';
 import { Aurora, Bar, Button, Card, Chip, IconBadge, Pill, Screen, Skeleton, Swoosh, Title, item, stagger } from '@/components/ui';
-import { api, type Plan as PlanData, type PlanDay } from '@/lib/api';
+import { api, whyFailed, type FailKind, type Plan as PlanData, type PlanDay } from '@/lib/api';
 import { PLAN_KIND, isPlan, localPlan, nextPlanDay, planDayIndex, planRoute } from './parts/TutorParts';
 
 type Status = 'loading' | 'ready' | 'offline';
@@ -15,6 +16,7 @@ export default function Plan() {
   const [status, setStatus] = useState<Status>('loading');
   const [busy, setBusy] = useState<Busy>(null);
   const [problem, setProblem] = useState('');
+  const [why, setWhy] = useState<FailKind>('unreachable');   // why the personal plan could not be loaded
   const [picked, setPicked] = useState<number | null>(null);
   const alive = useRef(true);
   useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
@@ -23,7 +25,7 @@ export default function Plan() {
     setStatus('loading'); setProblem('');
     api.plan()
       .then((p) => { if (!alive.current) return; if (!isPlan(p)) throw new Error('bad plan'); setPlan(p); setStatus('ready'); })
-      .catch(() => { if (!alive.current) return; setPlan(localPlan()); setStatus('offline'); });
+      .catch((e) => { if (!alive.current) return; setWhy(whyFailed(e)); setPlan(localPlan()); setStatus('offline'); });
   }, []);
   useEffect(() => { load(); }, [load]);
 
@@ -58,7 +60,7 @@ export default function Plan() {
 
   const footer = status === 'loading' || !plan ? undefined
     : weekOver ? <Button icon={<Sparkles size={18} />} disabled={busy !== null} onClick={rebuild}>{busy === 'refresh' ? 'Building your week…' : 'Build next week'}</Button>
-    : primary ? <Button icon={<ArrowRight size={18} />} onClick={() => start(primary)}><span className="truncate">Start: {primary.title}</span></Button>
+    : primary ? <Button icon={<ArrowRight size={18} />} onClick={() => start(primary)}><span className="min-w-0 text-left text-[15px] leading-tight line-clamp-2">Start: {primary.title}</span></Button>
     : undefined;
 
   return (
@@ -78,14 +80,7 @@ export default function Plan() {
           <>
             {offline && (
               <motion.div variants={item}>
-                <Card className="flex items-center gap-3">
-                  <IconBadge tone="soft" size={40}><WifiOff size={18} /></IconBadge>
-                  <div className="flex-1 min-w-0">
-                    <div className="font-display font-bold text-[15px]">You are offline</div>
-                    <div className="text-[13px] text-muted">This is a sample week. Your personal plan loads when you are back online.</div>
-                  </div>
-                  <Chip icon={<RotateCcw size={15} />} onClick={load}>Retry</Chip>
-                </Card>
+                <FailCard kind={why} what="Your personal plan" onRetry={load} note="Below is a sample week you can still practise with." />
               </motion.div>
             )}
 
@@ -122,7 +117,7 @@ export default function Plan() {
                         : <IconBadge tone={isNext ? 'solid' : 'soft'} size={40}><meta.Icon size={18} /></IconBadge>}
                       <div className="flex-1 min-w-0">
                         <div className="text-[12px] font-medium text-muted">Day {i + 1}{isToday ? <span className="text-cyan font-semibold"> · Today</span> : ''}</div>
-                        <div className={`font-display font-bold text-[16px] leading-tight truncate ${d.done ? 'text-muted' : ''}`}>{d.title}</div>
+                        <div className={`font-display font-bold text-[16px] leading-tight line-clamp-2 ${d.done ? 'text-muted' : ''}`}>{d.title}</div>
                         <div className="mt-0.5 text-[12px] text-muted">{meta.label} · {d.minutes} min{d.done ? ' · Done' : ''}</div>
                       </div>
                       {!d.done && !open && <ChevronRight size={20} className="text-dim shrink-0" />}

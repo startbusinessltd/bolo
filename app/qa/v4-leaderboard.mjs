@@ -14,7 +14,7 @@ try {
     const api = (await http(G.token, 'GET', `/api/leaderboard?range=${range}`)).json; const t = await textOf(page);
     await shot(page, `leaderboard-${range}-check-360`);
     // podium rows read "#2 Name Level 1 11 XP", list rows read "4 Q Name Level 1 3 XP" (Q = avatar initial)
-    const missing = api.top.filter((r) => !new RegExp(`#?${r.rank}\\s+(?:\\S\\s+)?${r.username}\\s+Level ${r.level}\\s+${r.xp}\\s*XP`).test(t)).map((r) => `${r.rank} ${r.username} ${r.xp}`);
+    const missing = api.top.filter((r) => !new RegExp(`#?${r.rank}\\s+(?:\\S\\s+)?${r.username}(?: · You(?:r rank)?| You)?\\s+Level ${r.level}\\s+${r.xp.toLocaleString('en-US')}\\s*XP`).test(t)).map((r) => `${r.rank} ${r.username} ${r.xp}`);
     T.ok(`${range}: all ${api.top.length} API rows are on screen with the same rank, username, level and XP`, missing.length === 0, { missing, text: t.slice(0, 260) });
     T.ok(`${range}: my own row (${api.me?.rank} ${G.username} ${api.me?.xp} XP) is on screen`, !!api.me && new RegExp(`#?${api.me.rank}\\s+(?:\\S\\s+)?${G.username}`).test(t), api.me);
   }

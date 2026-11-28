@@ -2,8 +2,8 @@
 // (browser speech synthesis as fallback), and a ready-made conversation loop hook.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { motionValue } from 'framer-motion';
-import { api, type ChatReply } from './api';
-import { apiUrl, authHeaders } from './config';
+import { api, timedFetch, whyFailed, type ChatReply, type FailKind } from './api';
+import { authHeaders } from './config';
 import { useStore, voiceOf, type Correction, type Turn } from './store';
 import type { Companion } from './data';
 
@@ -34,7 +34,7 @@ function fetchTts(text: string, lang: string, voice: string): Promise<ArrayBuffe
   const hit = ttsCache.get(key); if (hit) return hit;
   const p = (async () => {
     try {
-      const r = await fetch(apiUrl('/api/tts'), { method: 'POST', headers: { 'Content-Type': 'application/json', ...authHeaders() }, body: JSON.stringify({ text, lang, voice }) });
+      const r = await timedFetch('/api/tts', { method: 'POST', headers: { 'Content-Type': 'application/json', ...authHeaders() }, body: JSON.stringify({ text, lang, voice }) });
       if (!r.ok) return null;
       const buf = await r.arrayBuffer();
       return buf.byteLength > 44 ? buf : null;
@@ -239,6 +239,11 @@ export function useConversation(opts: ConversationOptions) {
   const [misses, setMisses] = useState(0);
   const [seconds, setSeconds] = useState(0);
   const [micOk, setMicOk] = useState(true);
+  // The tutor or the speech service could not be reached. The loop stops and says so: it never pretends to listen
+  // and never makes up a reply. `retry()` picks up exactly where it stopped.
+  const [trouble, setTrouble] = useState<FailKind | null>(null);
+  const stuckAt = useRef<'greet' | 'reply' | 'listen' | null>(null);
+  const micRef = useRef(true);
   const turnsRef = useRef<Turn[]>([]); const alive = useRef(false); const paused = useRef(false); const busy = useRef(false);
 
   const lang = () => o.current.lang || useStore.getState().learnLang;
@@ -254,71 +259,111 @@ export function useConversation(opts: ConversationOptions) {
     await speak(text, { lang: lang(), voice: voiceOf(o.current.companion), onStart: () => { if (alive.current && !paused.current) setPhase('speaking'); } });
   }, []);
 
+  const halt = useCallback((at: 'greet' | 'reply' | 'listen', why: unknown) => {
+    stuckAt.current = at; paused.current = true; stopListening(false); stopSpeaking();
+    setTrouble(whyFailed(why)); setPhase('paused');
+  }, []);
+
+  /** Ask the tutor for its reply to the conversation so far (the last turn is the learner's). */
+  const ask = useCallback(async () => {
+    if (!alive.current) return;
+    setPhase('thinking'); setSuggestions([]);
+    let reply: ChatReply;
+    try {
+      reply = await api.chat(turnsRef.current, o.current.companion, { mode: o.current.mode, context: o.current.context });
+      if (!reply || typeof reply.reply !== 'string' || !reply.reply.trim()) throw new Error('empty reply');
+    } catch (e) { if (alive.current) halt('reply', e); return; }
+    if (!alive.current) return;
+    if (reply.correction) { const last = turnsRef.current[turnsRef.current.length - 1]; if (last?.role === 'user') last.correction = reply.correction; setCorrection(reply.correction); }
+    if (reply.memory) useStore.getState().addMemory(reply.memory);
+    push({ role: 'assistant', content: reply.reply }); setSuggestions(Array.isArray(reply.suggestions) ? reply.suggestions : []);
+    o.current.onReply?.(reply, turnsRef.current);
+    await tutorSay(reply.reply);
+  }, [tutorSay, halt]);
+
   const respond = useCallback(async (userText: string) => {
     if (!alive.current) return;
     setMisses(0); push({ role: 'user', content: userText }); o.current.onUser?.(userText);
-    setPhase('thinking'); setSuggestions([]);
-    const r = await api.chat(turnsRef.current, o.current.companion, { mode: o.current.mode, context: o.current.context }).catch(() => null);
-    if (!alive.current) return;
-    const reply: ChatReply = r || { reply: 'Sorry, I lost you for a second. Could you say that again?', correction: null, suggestions: [], newWords: [], memory: null };
-    if (reply.correction) { const last = turnsRef.current[turnsRef.current.length - 1]; if (last?.role === 'user') last.correction = reply.correction; setCorrection(reply.correction); }
-    if (reply.memory) useStore.getState().addMemory(reply.memory);
-    push({ role: 'assistant', content: reply.reply }); setSuggestions(reply.suggestions || []);
-    o.current.onReply?.(reply, turnsRef.current);
-    await tutorSay(reply.reply);
-  }, [tutorSay]);
+    await ask();
+  }, [ask]);
 
   const loop = useCallback(async () => {
     if (busy.current) return; busy.current = true;
     while (alive.current && !paused.current) {
-      if (!(await ensureMic())) { setMicOk(false); setPhase('idle'); break; }
+      if (!(await ensureMic())) { setMicOk(false); micRef.current = false; setPhase('idle'); break; }
       setPhase('listening');
       const res = await listenOnce();
       if (!alive.current || paused.current) break;
       if (res.reason === 'cancel') continue;
       if (!res.blob) { setMisses((m) => m + 1); continue; }
       setPhase('thinking');
-      const text = await api.stt(res.blob, lang());
+      let text = '';
+      // a recording that could not be sent is not "we did not catch that": the learner did nothing wrong
+      try { text = await api.sttStrict(res.blob, lang()); } catch (e) { if (alive.current && !paused.current) halt('listen', e); break; }
       if (!alive.current) break;
       if (!text || text.length < 2) { setMisses((m) => m + 1); continue; }
       await respond(text);
     }
     busy.current = false;
-  }, [respond]);
+  }, [respond, halt]);
+
+  /** The tutor's first line. False when the tutor could not be reached (nothing is said then). */
+  const greet = useCallback(async (): Promise<boolean> => {
+    let opener = o.current.opener;
+    if (!opener) {
+      setPhase('thinking');
+      try {
+        const r = await api.chat([{ role: 'user', content: '(The session just started. Greet me and ask your first question.)' }], o.current.companion, { mode: o.current.mode, context: o.current.context });
+        if (!r || typeof r.reply !== 'string' || !r.reply.trim()) throw new Error('empty reply');
+        opener = r.reply; setSuggestions(Array.isArray(r.suggestions) ? r.suggestions : []);
+      } catch (e) { if (alive.current) halt('greet', e); return false; }
+    }
+    if (!alive.current) return false;
+    push({ role: 'assistant', content: opener }); await tutorSay(opener);
+    return true;
+  }, [tutorSay, halt]);
 
   /** Begin the session (call from a tap so audio is allowed). */
   const start = useCallback(async () => {
     if (alive.current) return; alive.current = true; paused.current = false; audioCtx();
-    const ok = await ensureMic(); setMicOk(ok);
-    let opener = o.current.opener;
-    if (!opener) {
-      setPhase('thinking');
-      const r = await api.chat([{ role: 'user', content: '(The session just started. Greet me and ask your first question.)' }], o.current.companion, { mode: o.current.mode, context: o.current.context }).catch(() => null);
-      opener = r?.reply || o.current.companion.intro; setSuggestions(r?.suggestions || []);
-    }
-    if (!alive.current) return;
-    push({ role: 'assistant', content: opener }); await tutorSay(opener);
+    const ok = await ensureMic(); setMicOk(ok); micRef.current = ok;
+    if (!(await greet()) || !alive.current) return;
     if (ok) void loop(); else setPhase('idle');
-  }, [loop, tutorSay]);
+  }, [loop, greet]);
+
+  /** After `trouble`: try the step that failed once more (the greeting, the tutor's reply, or listening again). */
+  const retry = useCallback(async () => {
+    if (!alive.current || !stuckAt.current) return;
+    const at = stuckAt.current; stuckAt.current = null;
+    setTrouble(null); paused.current = false; busy.current = false;
+    if (at === 'greet') { if (!(await greet())) return; }
+    else if (at === 'reply' && turnsRef.current[turnsRef.current.length - 1]?.role === 'user') await ask();
+    if (!alive.current || paused.current) return;
+    if (micRef.current) void loop(); else setPhase('idle');
+  }, [greet, ask, loop]);
 
   /** Send a learner line without speaking (suggestion chip / tap mode). */
   const say = useCallback(async (text: string) => {
     if (!alive.current) return; stopSpeaking(); paused.current = true; stopListening(false);
+    stuckAt.current = null; setTrouble(null);
+    // a line that never got its answer is not sent twice
+    const last = turnsRef.current[turnsRef.current.length - 1];
+    if (last?.role === 'user') { turnsRef.current = turnsRef.current.slice(0, -1); setTurns(turnsRef.current); }
     await new Promise((r) => setTimeout(r, 60)); busy.current = false; paused.current = false;
-    await respond(text); if (alive.current && micOk) void loop();
-  }, [loop, respond, micOk]);
+    await respond(text); if (alive.current && micRef.current && !paused.current) void loop();
+  }, [loop, respond]);
 
   /** Tap while the companion talks to interrupt it; tap while listening to finish your turn now. */
   const interrupt = useCallback(() => { if (phase === 'speaking') stopSpeaking(); else if (phase === 'listening') stopListening(true); }, [phase]);
 
   const pause = useCallback(() => { paused.current = true; stopSpeaking(); stopListening(false); setPhase('paused'); }, []);
   const resume = useCallback(async () => {
-    if (!alive.current) return; paused.current = false; busy.current = false;
+    if (!alive.current || stuckAt.current) return; paused.current = false; busy.current = false;
     const p = pendingSay.current; pendingSay.current = null;
     if (p) await tutorSay(p);
     if (alive.current && !paused.current) void loop();
   }, [loop, tutorSay]);
-  const stop = useCallback(() => { alive.current = false; paused.current = false; busy.current = false; stopSpeaking(); stopListening(false); setPhase('idle'); return turnsRef.current; }, []);
+  const stop = useCallback(() => { alive.current = false; paused.current = false; busy.current = false; stuckAt.current = null; stopSpeaking(); stopListening(false); setTrouble(null); setPhase('idle'); return turnsRef.current; }, []);
   /** Repeat the companion's last line slowly; the mic waits until it finishes. */
   const replay = useCallback(async () => {
     const last = [...turnsRef.current].reverse().find((t) => t.role === 'assistant');
@@ -329,5 +374,5 @@ export function useConversation(opts: ConversationOptions) {
     paused.current = false; busy.current = false; void loop();
   }, [loop]);
 
-  return { phase, turns, suggestions, correction, clearCorrection: () => setCorrection(null), misses, seconds, micOk, start, stop, say, interrupt, pause, resume, replay };
+  return { phase, turns, suggestions, correction, clearCorrection: () => setCorrection(null), misses, seconds, micOk, trouble, retry, start, stop, say, interrupt, pause, resume, replay };
 }

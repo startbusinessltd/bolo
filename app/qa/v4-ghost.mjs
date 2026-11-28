@@ -1,7 +1,7 @@
 // Bolo v4 — "ghost screens": protected screens opened while signed out (Back button after sign-out, a deep link)
 // redirect to /login, but stay mounted underneath and come alive once somebody signs in.
 //   node qa/v4-ghost.mjs
-import { PEOPLE, Tally, account, forget, go, launch, openUser, pathOf, shot, sleep, tap, textOf } from './v4-lib.mjs';
+import { PEOPLE, Tally, account, forget, go, launch, openUser, pathOf, shot, sleep, signOutTap, tap, textOf } from './v4-lib.mjs';
 
 const T = Tally('v4-ghost');
 const browser = await launch();
@@ -13,7 +13,7 @@ const keypad = async (mobile) => { for (const d of mobile) { if (!(await tap(pag
 try {
   await go(page, '/leaderboard', 1200); await go(page, '/profile', 1200);
   await page.evaluate(() => document.querySelector('#stage main:not([aria-hidden]) .overflow-y-auto')?.scrollTo(0, 99999)); await sleep(300);
-  await tap(page, /^Sign out$/); await sleep(1500); forget('L');
+  await signOutTap(page); await sleep(1500); forget('L');
   T.ok('setup: signed out, on /login, one screen in the DOM', pathOf(page) === '/login' && (await mains()).length === 1, await mains());
   // what a learner does: Android Back after signing out (history still holds /profile and /leaderboard)
   await page.goBack(); await sleep(1200); const afterBack = pathOf(page);
@@ -38,7 +38,7 @@ try {
   await page.reload({ waitUntil: 'networkidle2' }); await sleep(1500);
   T.ok('a full reload clears the stacked screens', (await mains()).length === 1, (await mains()).length);
   await go(page, '/profile', 1200); await page.evaluate(() => document.querySelector('#stage main:not([aria-hidden]) .overflow-y-auto')?.scrollTo(0, 99999)); await sleep(300);
-  await tap(page, /^Sign out$/); await sleep(1500); forget('C');
+  await signOutTap(page); await sleep(1500); forget('C');
   await keypad(PEOPLE.G.mobile); await sleep(1500);
   if (!T.ok('signed in again through the keypad', pathOf(page) !== '/login', pathOf(page))) throw new Error('keypad sign-in did not go through');
   const m4 = (await mains()).filter((m) => m.display !== 'none' && Number(m.opacity) > 0.05);

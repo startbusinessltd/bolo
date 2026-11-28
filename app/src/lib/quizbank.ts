@@ -6,7 +6,7 @@ import { SCENARIOS } from './data';
 
 export interface McqItem { q: string; options: string[]; answer: number; why: string; }
 export interface ListenItem extends McqItem { say: string; }
-export interface OrderItem { words: string[]; why: string; }
+export interface OrderItem { words: string[]; why: string; /** other word orders that are correct sentences too (most items have none) */ alts?: string[]; }
 export interface SpellItem { word: string; hint: string; }
 export interface SayItem { text: string; tip: string; }
 export interface SpeakItem { prompt: string; image?: string; caption?: string; }
@@ -15,7 +15,7 @@ export interface SpeakItem { prompt: string; image?: string; caption?: string; }
 export type QuizItem =
   | ({ kind: 'mcq' } & McqItem)
   | ({ kind: 'listen' } & ListenItem)
-  | ({ kind: 'order'; tiles: string[]; target: string[]; sentence: string; why: string })
+  | ({ kind: 'order'; tiles: string[]; target: string[]; sentence: string; why: string; alts?: string[] })
   | ({ kind: 'spell'; tiles: string[]; letters: string[] } & SpellItem)
   | ({ kind: 'say' } & SayItem)
   | ({ kind: 'speak' } & SpeakItem);
@@ -39,7 +39,8 @@ const MEAN = (rows: Row5[]) => rows.map(([w, right, a, b, c]) => m(`What does "$
 /** "Which sentence is correct?" rows: [right, wrong, wrong, wrong, why]. */
 const GRAM = (rows: Row5[]) => rows.map(([right, a, b, c, why]) => m('Which sentence is correct?', right, a, b, c, why));
 const L = (rows: [string, string, string, string, string, string, string][]) => rows.map(([say, q, right, a, b, c, why]): ListenItem => ({ say, ...m(q, right, a, b, c, why) }));
-const O = (rows: [string, string][]) => rows.map(([s, why]): OrderItem => ({ words: s.split(' '), why }));
+/** Word-order rows: [sentence, why, ...other correct orders of the same words]. */
+const O = (rows: [string, string, ...string[]][]) => rows.map(([s, why, ...alts]): OrderItem => ({ words: s.split(' '), why, ...(alts.length ? { alts } : {}) }));
 const S = (rows: [string, string][]) => rows.map(([word, hint]): SpellItem => ({ word, hint }));
 const P = (rows: [string, string][]) => rows.map(([text, tip]): SayItem => ({ text, tip }));
 const T = (rows: string[]) => rows.map((prompt): SpeakItem => ({ prompt }));
@@ -352,7 +353,11 @@ const LISTEN: Levels<ListenItem> = {
   ]),
 };
 
-// ------------------------------------------------------------------ sentence rearrangement (each has one natural order)
+// ------------------------------------------------------------------ sentence rearrangement
+// The tiles keep the capital letter of the first word and the final mark on the last word, so a statement cannot be
+// rebuilt as a question ("They are playing in the park." / "are They playing in the park.") and a time or place
+// phrase cannot move to the front. Every item below was read with that in mind: it has one correct order, except
+// where "I" (always a capital) lets a second sentence start. Those other orders are listed and count as correct.
 const ORDER: Levels<OrderItem> = {
   easy: O([
     ['I like to drink tea.', 'Subject, verb, then what you like: I like to drink tea.'],
@@ -369,7 +374,7 @@ const ORDER: Levels<OrderItem> = {
     ['What is your name?', 'Question word + is + the thing you ask about.'],
   ]),
   medium: O([
-    ['I have never been to London.', 'Never sits between have and the main verb.'],
+    ['I have never been to London.', 'Never usually sits between have and the main verb.', 'I never have been to London.'],
     ['She does not like spicy food at all.', '"At all" comes at the end to make the negative stronger.'],
     ['What time does the last train leave?', 'Question phrase + does + subject + base verb.'],
     ['He has been waiting for an hour.', 'Has been + verb-ing, then the length of time.'],
@@ -393,7 +398,7 @@ const ORDER: Levels<OrderItem> = {
     ['The film was so boring that we left early.', 'So + adjective + that + result.'],
     ['Neither of the answers you gave was correct.', 'Neither of + plural noun takes a singular verb.'],
     ['She has been learning English for almost three years.', 'Has been + verb-ing + for + length of time.'],
-    ['Rarely have I seen such a beautiful sunset.', 'After "Rarely" at the start, have comes before the subject.'],
+    ['Rarely have I seen such a beautiful sunset.', 'After "Rarely" at the start, have comes before the subject. "I have rarely seen..." is the everyday order.', 'I have rarely seen such a beautiful sunset.'],
     ['It was the best decision I have ever made.', 'Superlative + present perfect with ever.'],
   ]),
 };
@@ -549,12 +554,19 @@ export function graphemes(word: string): string[] {
   if (Seg) { try { return Array.from(new Seg(undefined, { granularity: 'grapheme' }).segment(word), (x) => x.segment); } catch { /* fall through */ } }
   return Array.from(word);
 }
-const tileOf = (w: string, first: boolean) => { const t = w.replace(/[.,!?;:"]/g, ''); return first && t !== 'I' && !t.startsWith('I\'') ? t.charAt(0).toLowerCase() + t.slice(1) : t; };
 
 const DISTRACTORS = 'aeiourstlnmcdp';
+/** The tiles are the words exactly as written: the capital letter and the final mark stay on their words. */
 function toOrder(it: OrderItem): QuizItem {
-  const target = it.words.map((w, i) => tileOf(w, i === 0)).filter(Boolean);
-  return { kind: 'order', target, tiles: scramble(target), sentence: it.words.join(' '), why: it.why };
+  const target = it.words.filter(Boolean);
+  return { kind: 'order', target, tiles: scramble(target), sentence: target.join(' '), why: it.why, ...(it.alts?.length ? { alts: it.alts } : {}) };
+}
+const plainWords = (s: string) => s.toLowerCase().replace(/[.,!?;:"]/g, ' ').replace(/\s+/g, ' ').trim();
+/** Is this the sentence? The built order must be the target, or one of the item's listed other correct orders (compared without capitals and marks). */
+export function orderRight(it: { target: string[]; alts?: string[] }, built: string[]): boolean {
+  if (built.join(' ') === it.target.join(' ')) return true;
+  const mine = plainWords(built.join(' '));
+  return (it.alts ?? []).some((a) => plainWords(a) === mine);
 }
 function toSpell(it: SpellItem, d: Difficulty, latin: boolean): QuizItem {
   const letters = graphemes(latin ? it.word.toLowerCase() : it.word);
@@ -655,7 +667,7 @@ function brief(gameId: string, fam: Family, d: Difficulty, n: number, L: string,
   const body: Record<Family, string> = {
     mcq: `Each item is ${fill(TASKS[gameId] ?? TASKS.vocab)}. ${mcqRule}`,
     listen: `Each item has "say": one or two natural spoken sentences in ${L} (the learner only hears it), and "q": a question in ${X} whose answer is stated in "say". ${mcqRule}Options are short and written in ${X}.`,
-    order: `Each item has "sentence": one correct ${L} sentence of 4 to 10 words, separated by single spaces, that has only one natural word order, and "why": one short sentence in simple ${X} about its word order. `,
+    order: `Each item has "sentence": one correct ${L} sentence of 4 to 10 words, written normally with its capital letter and its final punctuation mark, separated by single spaces, that has only one correct word order when the first and the last word stay where they are, and "why": one short sentence in simple ${X} about its word order. `,
     spell: `Each item has "word": one single common ${L} word of 4 to 10 letters in its normal script with no spaces, and "hint": a short meaning in simple ${X} that does not contain the word. `,
     say: `Each item has "text": one natural ${L} sentence of 5 to 12 words for reading aloud, in its normal script, and "tip": one short pronunciation tip in simple ${X}. `,
     speak: gameId === 'storytelling'

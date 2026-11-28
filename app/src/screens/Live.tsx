@@ -1,17 +1,19 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { BookOpen, Captions, CaptionsOff, Check, Lightbulb, Mic, MicOff, NotebookPen, Pause, PhoneOff, Play, SlidersHorizontal, Target, Turtle, X } from 'lucide-react';
+import { BookOpen, Captions, CaptionsOff, Check, Lightbulb, Mic, MicOff, NotebookPen, Pause, PhoneOff, Play, RotateCcw, SlidersHorizontal, Target, Turtle, WifiOff, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Orb } from '@/components/Orb';
 import { Button, Chip, IconButton, Pill, Screen, Title, Wave, spring } from '@/components/ui';
 import type { Teach } from '@/lib/api';
 import { SCENARIOS, companionById, scenarioById } from '@/lib/data';
-import { useStore, type Correction, type Session } from '@/lib/store';
+import { useStore, type Correction, type Session, type Turn } from '@/lib/store';
 import { micLevel, releaseMic, useConversation } from '@/lib/voice';
 import { ExplainSheet } from './parts/CoreExplainSheet';
 import { CorrectionCard, CorrectionModeSheet, TeachCard, cleanTeach } from './parts/TutorParts';
 
 const mmss = (s: number) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+/** A talk counts once the tutor has answered the learner at least once (a line that never got an answer is not a talk). */
+const wasTalk = (turns: Turn[]) => turns.some((t, i) => t.role === 'assistant' && turns.slice(0, i).some((u) => u.role === 'user'));
 const FALLBACK_HINTS = ['Could you say that again?', 'Can you speak a little slower?', 'What does that mean?'];
 
 export default function Live() {
@@ -61,16 +63,32 @@ export default function Live() {
   const lastTutor = useMemo(() => [...c.turns].reverse().find((t) => t.role === 'assistant')?.content, [c.turns]);
   const userTurns = useMemo(() => c.turns.filter((t) => t.role === 'user'), [c.turns]);
   const lastUser = userTurns[userTurns.length - 1]?.content;
-  const connecting = started && c.turns.length === 0;
-  const live = started && !connecting;
+  // `trouble` = the tutor or the speech service cannot be reached: the screen says so and offers a retry, it never acts as if it were listening
+  const trouble = c.trouble;
+  const connecting = started && c.turns.length === 0 && !trouble;
+  const live = started && c.turns.length > 0;
 
-  const hesitant = emotionAdaptive && live && (c.misses > 0 || (userTurns.length >= 2 && userTurns.slice(-2).every((t) => t.content.trim().split(/\s+/).length <= 3)));
+  const hesitant = emotionAdaptive && live && !trouble && (c.misses > 0 || (userTurns.length >= 2 && userTurns.slice(-2).every((t) => t.content.trim().split(/\s+/).length <= 3)));
   const showHints = live && (hintOn || c.misses >= 2 || !c.micOk);
   const hints = c.suggestions.length ? c.suggestions : learnLang === 'en' ? FALLBACK_HINTS : [];
 
-  // Stop everything when the screen goes away.
+  /** Keep a finished talk: the recap, "Recent talks" and the XP event (lib/sync.ts) all start from this. */
+  const keep = (turns: Turn[], seconds: number): string => {
+    const id = String(Date.now());
+    const session: Session = { id, date: Date.now(), seconds, companionId: companion.id, topic: topicLabel, kind: mode, transcript: turns, xp: seconds >= 30 ? Math.round((seconds / 60) * 5) + 10 : 0 };   // this phone's estimate only (the server gives nothing under 30 s)
+    addSession(session);
+    return id;
+  };
+  const keepRef = useRef(keep); keepRef.current = keep;
+  const secondsRef = useRef(0); secondsRef.current = c.seconds;
+
+  // Stop everything when the screen goes away. Leaving with the phone's Back button (or any other way than
+  // "End call") must not throw the talk away: it is kept exactly as "End call" keeps it.
   const stopRef = useRef(c.stop); stopRef.current = c.stop;
-  useEffect(() => () => { stopRef.current(); releaseMic(); }, []);
+  useEffect(() => () => {
+    const turns = stopRef.current(); releaseMic();
+    if (!ended.current && wasTalk(turns)) { ended.current = true; keepRef.current(turns, secondsRef.current); }
+  }, []);
 
   // Corrections fade on their own after ~9 s (unless the learner is reading the explanation).
   const clearRef = useRef(c.clearCorrection); clearRef.current = c.clearCorrection;
@@ -113,12 +131,8 @@ export default function Live() {
     const seconds = c.seconds;
     const turns = c.stop();
     releaseMic();
-    if (turns.some((t) => t.role === 'user')) {
-      const id = String(Date.now());
-      const session: Session = { id, date: Date.now(), seconds, companionId: companion.id, topic: topicLabel, kind: mode, transcript: turns, xp: Math.round((seconds / 60) * 5) + 10 };
-      addSession(session);
-      navigate(`/recap/${id}`, { replace: true });
-    } else leave();
+    if (wasTalk(turns)) navigate(`/recap/${keep(turns, seconds)}`, { replace: true });
+    else leave();
   };
 
   const openExplain = (correction: Correction | null) => {
@@ -130,10 +144,13 @@ export default function Live() {
     if (pausedByExplain.current) { pausedByExplain.current = false; resumeCall(); }
   };
 
-  const orbTap = () => { if (!started) begin(); else if (hold || c.phase === 'paused') resumeCall(); else c.interrupt(); };
-  const orbLabel = !started ? 'Start talking' : hold ? 'Resume' : c.phase === 'listening' ? 'Tap when you are done' : 'Tap to interrupt';
+  const orbTap = () => { if (!started) begin(); else if (trouble) void c.retry(); else if (hold || c.phase === 'paused') resumeCall(); else c.interrupt(); };
+  const orbLabel = !started ? 'Start talking' : trouble ? 'Try again' : hold ? 'Resume' : c.phase === 'listening' ? 'Tap when you are done' : 'Tap to interrupt';
 
   const status = !started ? 'Tap to start talking'
+    : trouble === 'offline' ? `Your phone is offline. ${companion.name} cannot hear you.`
+    : trouble === 'unreachable' ? `Cannot reach ${companion.name}. Check your internet.`
+    : trouble ? `${companion.name} is not available right now.`
     : connecting ? `Connecting to ${companion.name}…`
     : hold ? 'Paused — tap the photo to resume'
     : c.phase === 'listening' ? 'Listening…'
@@ -142,7 +159,8 @@ export default function Live() {
     : c.phase === 'paused' ? 'Paused — tap the photo to resume'
     : c.micOk ? 'One moment…' : 'Tap a reply below';
 
-  const banner = !live ? null : !c.micOk ? { key: 'mic', tone: 'amber', icon: <MicOff size={16} />, text: 'Mic is off — tap mode' }
+  const banner = trouble ? { key: 'net', tone: 'amber', icon: <WifiOff size={16} />, text: trouble === 'offline' ? 'No internet connection' : trouble === 'unreachable' ? 'No answer from Bolo' : 'Tutor not available' }
+    : !live ? null : !c.micOk ? { key: 'mic', tone: 'amber', icon: <MicOff size={16} />, text: 'Mic is off — tap mode' }
     : c.misses === 1 ? { key: 'miss', tone: 'ink', icon: <Mic size={16} />, text: "Didn't catch that — try again" }
     : correctionMode === 'summary' && notesSaved > 0 ? { key: 'notes', tone: 'ink', icon: <NotebookPen size={15} />, text: `${notesSaved} ${notesSaved === 1 ? 'note' : 'notes'} saved for the end` } : null;
 
@@ -158,9 +176,11 @@ export default function Live() {
           <AnimatePresence mode="popLayout" initial={false}>
             {started ? (
               <motion.div key="live" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={spring} role="timer" aria-label={`Live ${mmss(c.seconds)}`}>
-                <Pill tone="mint" icon={<span className={`w-2 h-2 rounded-full bg-mint ${hold ? 'opacity-40' : ''}`} />}>
-                  {connecting ? 'Connecting' : <>Live <span className="tabular-nums">{mmss(c.seconds)}</span></>}
-                </Pill>
+                {trouble ? <Pill tone="amber" icon={<span className="w-2 h-2 rounded-full bg-amber" />}>Not connected <span className="tabular-nums">{mmss(c.seconds)}</span></Pill> : (
+                  <Pill tone="mint" icon={<span className={`w-2 h-2 rounded-full bg-mint ${hold ? 'opacity-40' : ''}`} />}>
+                    {connecting ? 'Connecting' : <>Live <span className="tabular-nums">{mmss(c.seconds)}</span></>}
+                  </Pill>
+                )}
               </motion.div>
             ) : (
               <motion.div key="ready" exit={{ opacity: 0 }}><Pill>Ready</Pill></motion.div>
@@ -212,7 +232,7 @@ export default function Live() {
         {/* stage */}
         <div className={`flex-1 min-h-0 overflow-y-auto no-scrollbar flex flex-col items-center px-5 ${started ? '' : 'justify-center pb-6'}`}>
           <div className={`${started ? '-my-6' : '-mt-6 -mb-2'} shrink-0`}>
-            <Orb size={started ? 132 : 168} image={companion.image} state={connecting ? 'thinking' : hold ? 'paused' : c.phase} onClick={orbTap} label={orbLabel}>
+            <Orb size={started ? 132 : 168} image={companion.image} state={connecting ? 'thinking' : hold || trouble ? 'paused' : c.phase} onClick={orbTap} label={orbLabel}>
               {companion.name[0]}
             </Orb>
           </div>
@@ -226,10 +246,11 @@ export default function Live() {
             <div className="shrink-0 min-h-[40px] flex flex-col items-center text-center" aria-live="polite">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div key={status} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}
-                  className={`text-[14px] font-medium ${c.phase === 'listening' && live ? 'text-mint' : 'text-muted'}`}>
+                  className={`text-[14px] font-medium ${trouble ? 'text-amber' : c.phase === 'listening' && live ? 'text-mint' : 'text-muted'}`}>
                   {status}
                 </motion.div>
               </AnimatePresence>
+              {trouble && <Chip className="mt-2" icon={<RotateCcw size={15} />} onClick={() => void c.retry()}>Try again</Chip>}
               <AnimatePresence>
                 {hesitant && (
                   <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mt-1 text-[12px] text-dim">Sensed hesitation — slowing down</motion.div>
@@ -264,7 +285,7 @@ export default function Live() {
               )}
               <div className="h-11 grid place-items-center">
                 <AnimatePresence>
-                  {c.phase === 'listening' && !hold && (
+                  {c.phase === 'listening' && !hold && !trouble && (
                     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}><Wave level={micLevel} color="rgb(var(--mint))" /></motion.div>
                   )}
                 </AnimatePresence>

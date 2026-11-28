@@ -42,7 +42,7 @@ export default function Welcome() {
     return () => ro.disconnect();
   }, []);
   // Sign-in comes first; a signed-in user skips it.
-  const begin = () => { const st = useStore.getState(); navigate(!st.token ? '/login' : st.onboarded ? '/home' : '/language'); };
+  const begin = () => { const st = useStore.getState(); navigate(!st.token ? '/login' : st.onboarded ? '/home' : st.onboardAt || '/language'); };
   // The photo card takes about 58% of the screen, never more than the free space.
   const cardH = Math.max(260, Math.min(boxH, Math.round((boxH + 240) * 0.58)));
 

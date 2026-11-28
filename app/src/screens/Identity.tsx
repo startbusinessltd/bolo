@@ -2,10 +2,10 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Check, EyeOff, Lock, PhoneCall, RefreshCw, ShieldCheck, WifiOff } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { Aurora, Button, Card, Chip, Dots, IconBadge, Pill, Screen, Skeleton, Title, Toggle, item, spring, stagger } from '@/components/ui';
+import { Aurora, Button, Card, Chip, Dots, IconBadge, Pill, Screen, Skeleton, Title, Toggle, goBack, item, spring, stagger } from '@/components/ui';
 import { ApiError, api } from '@/lib/api';
 import { AVATARS, GENDERS, INTERESTS } from '@/lib/data';
-import { haptic, useStore, type Gender } from '@/lib/store';
+import { haptic, measuredLevel, useStore, type Gender } from '@/lib/store';
 import { SectionLabel } from './parts/OnboardParts';
 import { Avatar, CorrectionList } from './parts/IdentityParts';
 
@@ -25,23 +25,34 @@ function localNames(realName: string, count = 6): string[] {
   return out;
 }
 
+/** Choices that are not saved yet survive leaving the screen (the phone's Back button, a look at another step) until they are saved or another account signs in. */
+let draft: { token: string; picked: string; avatar: string; gender: Gender; adult: boolean; interests: string[] } | null = null;
+
 export default function Identity() {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const from = params.get('from');
+  const kept = draft && draft.token === useStore.getState().token ? draft : null;
   const realName = useStore((s) => s.name);
   const correctionMode = useStore((s) => s.settings.correctionMode);
   const setSettings = useStore((s) => s.setSettings);
 
-  const [step, setStep] = useState(0);
   // a username the server no longer accepts (it now contains the real name) is not offered again
   const [mustRename] = useState(() => useStore.getState().needsUsername);
   const [current] = useState(() => (mustRename ? '' : useStore.getState().username));
-  const [picked, setPicked] = useState(current);
-  const [avatar, setAvatar] = useState(() => useStore.getState().avatar || 'a1');
-  const [gender, setGender] = useState<Gender>(() => useStore.getState().gender);
-  const [adult, setAdult] = useState(() => useStore.getState().adult);
-  const [interests, setInterests] = useState<string[]>(() => useStore.getState().interests.slice(0, MAX_INTERESTS));
+  const [picked, setPicked] = useState(kept?.picked ?? current);
+  const [avatar, setAvatar] = useState(() => kept?.avatar ?? (useStore.getState().avatar || 'a1'));
+  const [gender, setGender] = useState<Gender>(() => kept?.gender ?? useStore.getState().gender);
+  const [adult, setAdult] = useState(() => kept?.adult ?? useStore.getState().adult);
+  const [interests, setInterests] = useState<string[]>(() => kept?.interests ?? useStore.getState().interests.slice(0, MAX_INTERESTS));
+  useEffect(() => { draft = { token: useStore.getState().token, picked, avatar, gender, adult, interests }; }, [picked, avatar, gender, adult, interests]);
+
+  // Each of the three steps is its own history entry (`?step=1`, `?step=2`), so the phone's Back button goes one
+  // step back inside this screen, exactly like the arrow at the top, and never drops the choices.
+  const urlStep = Math.max(0, Math.min(2, Math.floor(Number(params.get('step')) || 0)));
+  const step = !picked ? 0 : urlStep === 2 && !gender ? 1 : urlStep;
+  const searchFor = (n: number) => { const p = new URLSearchParams(params); if (n > 0) p.set('step', String(n)); else p.delete('step'); const q = p.toString(); return q ? `?${q}` : ''; };
+  const setStep = (n: number, replace = false) => navigate({ search: searchFor(n) }, { replace });
   const [names, setNames] = useState<string[] | null>(null);   // null = loading
   const [local, setLocal] = useState(false);                    // names were made on the device
   const [notice, setNotice] = useState(mustRename ? 'Your username now contains your real name. Please pick a new one.' : '');
@@ -58,10 +69,15 @@ export default function Identity() {
   useEffect(() => { alive.current = true; void loadNames(); return () => { alive.current = false; }; }, [loadNames]);
 
   const finish = () => {
+    draft = null;
     const st = useStore.getState();
     if (!st.onboarded) { st.set({ onboarded: true }); navigate('/home', { replace: true }); }
     else if (from === 'community') navigate('/community', { replace: true });
-    else if (from === 'profile') navigate(-1);
+    else if (from === 'profile') {
+      // back to where the profile was left: past this screen's own step entries, but never out of the app
+      const n = 1 + urlStep; const idx = (window.history.state as { idx?: number } | null)?.idx ?? 0;
+      if (idx >= n) navigate(-n); else navigate('/profile', { replace: true });
+    }
     else navigate('/home', { replace: true });
   };
 
@@ -70,7 +86,9 @@ export default function Identity() {
     setSaving(true); setFailed(false);
     const st = useStore.getState();
     try {
-      await api.saveMe({ username: picked, avatar, adult, interests, learnLang: st.learnLang, level: st.dna?.level || 'B1', ...(gender ? { gender } : {}) });
+      // the level is sent only when it was really measured (the server keeps what it has otherwise)
+      const level = measuredLevel(st.dna);
+      await api.saveMe({ username: picked, avatar, adult, interests, learnLang: st.learnLang, ...(level ? { level } : {}), ...(gender ? { gender } : {}) });
       if (alive.current) finish();
     } catch (e) {
       if (!alive.current) return;
@@ -79,7 +97,7 @@ export default function Identity() {
         st.set({ avatar, gender, adult, interests });
         setPicked('');
         setNotice(code === 'USERNAME_TAKEN' ? 'Someone just took that name. Here are fresh ones.' : 'That name is not allowed. Please pick another.');
-        setStep(0);
+        setStep(0, true);
         void loadNames();
       } else {
         // offline or server trouble: keep the choices on this device so nothing is lost
@@ -90,8 +108,16 @@ export default function Identity() {
   };
 
   const toggleInterest = (name: string) => setInterests((all) => (all.includes(name) ? all.filter((x) => x !== name) : all.length >= MAX_INTERESTS ? all : [...all, name]));
-  const back = () => { if (saving) return; if (step > 0) { setFailed(false); setStep(step - 1); } else navigate(-1); };
-  const shown = names ? (current && !names.includes(current) ? [current, ...names] : names) : [];
+  const back = () => {
+    if (saving) return;
+    if (step === 0) return goBack(navigate);
+    setFailed(false);
+    // normally this step was reached with Continue, so one step back in the history is the step before
+    if (urlStep === step && (window.history.state as { idx?: number } | null)?.idx) navigate(-1); else setStep(step - 1, true);
+  };
+  // the name already chosen (saved, or picked before leaving this screen) is always among the choices
+  const mine = picked || current;
+  const shown = names ? (mine && !names.includes(mine) ? [mine, ...names] : names) : [];
 
   const footer = step === 0 ? <Button disabled={!picked} icon={<ArrowRight size={20} />} onClick={() => { setNotice(''); setStep(1); }}>Continue</Button>
     : step === 1 ? <Button disabled={!gender} icon={<ArrowRight size={20} />} onClick={() => setStep(2)}>Continue</Button>
@@ -133,7 +159,7 @@ export default function Identity() {
             )}
             <div className="flex items-center gap-3 mt-3">
               <Chip icon={<RefreshCw size={15} />} onClick={() => { if (names !== null) void loadNames(); }} className="!border-cyan/60 !text-cyan">More names</Chip>
-              {local && names !== null && <span className="text-[12px] text-muted flex-1 min-w-0">We could not reach the server, so the name is checked when you save.</span>}
+              {local && names !== null && <span className="text-[12px] text-muted flex-1 min-w-0">Free names could not be loaded just now, so the name is checked when you save.</span>}
             </div>
           </motion.div>
 

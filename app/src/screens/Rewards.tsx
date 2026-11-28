@@ -1,19 +1,23 @@
 // /rewards — level, streak, medal collection, badges, stats and milestones. Everything comes from the server's progress.
 import { motion } from 'framer-motion';
-import { Check, Flame, Lock, RefreshCw, Sparkles, WifiOff } from 'lucide-react';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Check, CloudOff, Flame, Lock, Sparkles, WifiOff } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Aurora, Bar, Button, Pill, Screen, Skeleton, Swoosh, Title, item, stagger } from '@/components/ui';
 import { BADGES, MEDALS } from '@/lib/data';
-import { api } from '@/lib/api';
-import { useStore, type Progress } from '@/lib/store';
+import { FailBlock, useOldServer } from '@/components/Safety';
+import { api, whyFailed, type FailKind } from '@/lib/api';
+import { soundProgress, useStore, type Progress } from '@/lib/store';
 import { MedalDisc, quizIcon } from './parts/QuizKit';
 
 const day = (at: number) => { try { return new Date(at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }); } catch { return ''; } };
 
+/** Minutes spoken: with the tutor and in community calls, the same sum the server uses for the Speaking badge and "Speak 30 minutes". */
+const spokenMinutes = (p: Progress) => Math.floor(((p.stats.speakSeconds || 0) + (p.stats.callSeconds || 0)) / 60);
+
 /** Learning milestones worked out from the server's stats (nothing here is stored or awarded by the app). */
 function milestones(p: Progress) {
-  const s = p.stats, minutes = Math.floor(s.speakSeconds / 60);
+  const s = p.stats, minutes = spokenMinutes(p);
   return [
     { title: 'First conversation', have: s.sessions, goal: 1 },
     { title: '10 minutes spoken', have: minutes, goal: 10 },
@@ -38,14 +42,17 @@ function Stat({ value, unit, label }: { value: string; unit?: string; label: str
 
 export default function Rewards() {
   const navigate = useNavigate();
-  const progress = useStore((s) => s.progress);
+  const saved = useStore((s) => s.progress);
+  const progress = useMemo(() => soundProgress(saved), [saved]);       // never drawn raw: an odd answer cannot blank this screen
   const [state, setState] = useState<'loading' | 'ok' | 'error'>('loading');
+  const [why, setWhy] = useState<FailKind>('unavailable');
+  const oldServer = useOldServer();
   const seq = useRef(0);
 
   const load = useCallback(() => {
     const my = ++seq.current;
     setState('loading');
-    api.progress().then(() => { if (my === seq.current) setState('ok'); }).catch(() => { if (my === seq.current) setState('error'); });
+    api.progress().then(() => { if (my === seq.current) setState('ok'); }).catch((e) => { if (my === seq.current) { setWhy(whyFailed(e)); setState('error'); } });
   }, []);
   useEffect(() => { load(); return () => { seq.current++; }; }, [load]);
 
@@ -69,17 +76,11 @@ export default function Rewards() {
           </div>
         )}
 
-        {!p && state === 'error' && (
-          <div className="flex flex-col items-center text-center gap-4 py-10" role="alert">
-            <div className="w-16 h-16 rounded-full grid place-items-center bg-amber/10 text-amber hairline"><WifiOff size={26} /></div>
-            <p className="text-muted max-w-[260px]">Your rewards could not be loaded. Check your connection and try again.</p>
-            <Button className="!w-auto !px-8" icon={<RefreshCw size={18} />} onClick={load}>Try again</Button>
-          </div>
-        )}
+        {!p && state === 'error' && <FailBlock kind={why} what="Your rewards" onRetry={load} />}
 
         {p && (
           <motion.div variants={stagger} initial="hidden" animate="show" className="space-y-3">
-            {state === 'error' && <motion.p variants={item} className="text-[13px] text-amber leading-snug flex items-start gap-2"><WifiOff size={15} className="shrink-0 mt-0.5" />Could not refresh. Showing the last progress saved on this phone.</motion.p>}
+            {state === 'error' && <motion.p variants={item} role="status" className="text-[13px] text-amber leading-snug flex items-start gap-2">{why === 'offline' ? <WifiOff size={15} className="shrink-0 mt-0.5" aria-hidden /> : <CloudOff size={15} className="shrink-0 mt-0.5" aria-hidden />}<span>{why === 'offline' ? 'Your phone is offline.' : why === 'unreachable' ? 'No answer from Bolo just now. Check your internet.' : oldServer ? 'Rewards are not available on this server yet. Your internet is fine.' : 'Your rewards could not be refreshed from our server just now. Your internet is fine.'} Showing the last progress saved on this phone.</span></motion.p>}
 
             {/* level + streak */}
             <motion.div variants={item} className="relative overflow-hidden glass rounded-xl3 p-4">
@@ -131,7 +132,7 @@ export default function Rewards() {
                         {got ? <Check size={18} className="text-mint" aria-label="Earned" /> : <Lock size={16} className="text-dim" aria-label="Locked" />}
                       </div>
                       <div className={`font-display font-bold text-[15px] mt-3 ${got ? '' : 'text-ink/70'}`}>{b.title}</div>
-                      <div className="text-[13px] text-muted leading-snug mt-0.5">{got ? `Earned ${day(at)}` : b.how}</div>
+                      <div className="text-[13px] text-muted leading-snug mt-0.5">{got ? (at > 0 ? `Earned ${day(at)}` : 'Earned') : b.how}</div>
                     </div>
                   );
                 })}
@@ -142,7 +143,7 @@ export default function Rewards() {
             <motion.div variants={item} className="pt-3">
               <h2 className="font-display font-bold text-[16px] mb-3">Your numbers</h2>
               <div className="grid grid-cols-2 gap-3">
-                <Stat value={String(Math.round(p.stats.speakSeconds / 60))} unit="min" label="Minutes spoken" />
+                <Stat value={String(spokenMinutes(p))} unit="min" label="Minutes spoken (tutor and calls)" />
                 <Stat value={String(p.stats.words)} label="Words learned" />
                 <Stat value={accuracy === null ? '–' : String(accuracy)} unit={accuracy === null ? undefined : '%'} label={accuracy === null ? 'Quiz accuracy (no quizzes yet)' : `Quiz accuracy over ${p.stats.quizzes} game${p.stats.quizzes === 1 ? '' : 's'}`} />
                 <Stat value={String(p.stats.calls)} label="Community calls" />

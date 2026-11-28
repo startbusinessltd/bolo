@@ -3,7 +3,7 @@ import { ArrowRight, Check, Flag, Target } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { Aurora, Bar, Button, Card, CountUp, IconBadge, Screen, Swoosh, item, stagger } from '@/components/ui';
-import { useStore } from '@/lib/store';
+import { measuredLevel, useStore } from '@/lib/store';
 import { Heading } from './parts/OnboardParts';
 
 const SKILLS = [['speaking', 'Speaking'], ['listening', 'Listening'], ['grammar', 'Grammar'], ['vocabulary', 'Vocabulary'], ['pronunciation', 'Pronunciation']] as const;
@@ -19,7 +19,7 @@ export default function LearningDna() {
     return () => { clearTimeout(start); clearInterval(id); };
   }, []);
 
-  if (!dna) return <Navigate to="/assessment" replace />;
+  if (!dna || !measuredLevel(dna)) return <Navigate to="/assessment" replace />;
   const weeks = Math.max(1, Math.round(dna.weeks || 6));
 
   return (
