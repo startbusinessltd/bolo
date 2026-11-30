@@ -229,7 +229,7 @@ export default function Login() {
                 placeholder="98765 43210" value={groupPhone(digits)} readOnly={busy}
                 onChange={(e) => onPhone(e.target.value)} onPaste={onPaste(onPhone)}
                 onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); void send(); } }}
-                className="flex-1 min-w-0 h-full bg-transparent outline-none font-display font-extrabold text-[26px] tabular-nums tracking-wide text-ink placeholder:text-ink/25" />
+                className="no-focus-ring flex-1 min-w-0 h-full bg-transparent outline-none font-display font-extrabold text-[26px] tabular-nums tracking-wide text-ink placeholder:text-ink/25" />
             </div>
             <p className="text-[13px] text-muted mt-3">We will text you a 6-digit code. You can also paste your number.</p>
             {native && <div className="mt-3"><Chip icon={<Smartphone size={15} />} className="min-h-[44px]" onClick={() => { if (!busy) void usePhoneNumber(false); }}>Use my phone number</Chip></div>}

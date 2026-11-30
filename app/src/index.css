@@ -38,6 +38,8 @@ html, body, #root { height: 100%; }
 body { margin: 0; background: rgb(var(--bg)); color: rgb(var(--ink)); font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overscroll-behavior: none; }
 button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 2px solid rgb(var(--cyan)); outline-offset: 2px; border-radius: 12px; }
+/* a field that sits inside a box which draws its own focus ring (the login number box) must not draw a second outline */
+.no-focus-ring:focus-visible { outline: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; } .no-scrollbar { scrollbar-width: none; }
 
 @layer components {
