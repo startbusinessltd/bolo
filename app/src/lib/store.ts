@@ -113,7 +113,7 @@ const initial = {
   companionId: 'kai',
   slots: [{ id: 'morning', on: true, time: '08:00' }, { id: 'lunch', on: true, time: '13:00' }, { id: 'night', on: false, time: '21:30' }] as Slot[],
   dailyGoal: 10,
-  settings: { correctionStyle: 'balanced', correctionMode: 'after', speed: 1, subtitles: true, emotionAdaptive: true, haptics: true, smartReminders: true, theme: 'dark' } as Settings,
+  settings: { correctionStyle: 'balanced', correctionMode: 'after', speed: 1, subtitles: true, emotionAdaptive: true, haptics: true, smartReminders: true, theme: 'light' } as Settings,
   plan: 'free' as 'free' | 'pro' | 'family',
   xp: 0, streak: 0, lastActiveDay: '', minutesToday: 0, todayKey: dayKey(),
   sessions: [] as Session[], vocab: [] as VocabCard[], memory: [] as string[], mastered: [] as string[],

@@ -1,16 +1,17 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Heart, MessageCircle, Sparkles, type LucideIcon } from 'lucide-react';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { ArrowRight, Check, ChevronLeft, PhoneCall } from 'lucide-react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Aurora, Button, Dots, PhotoCard, Pill, Screen, Title } from '@/components/ui';
+import { Button, Img, Screen } from '@/components/ui';
 import { HERO } from '@/lib/data';
 import { BrandLine } from '@/components/BrandLine';
 import { haptic, useStore } from '@/lib/store';
 
-const CARDS: { title: string; line: string; tag: string; image: string; Icon: LucideIcon }[] = [
-  { title: 'Talk your way to confidence', line: 'Real conversations, out loud, from day one.', tag: 'Speak out loud', image: HERO.welcome1, Icon: MessageCircle },
-  { title: 'Corrections that never interrupt', line: 'Finish your thought. The fix comes gently, after.', tag: 'Gentle fixes', image: HERO.welcome2, Icon: Sparkles },
-  { title: 'A companion that remembers you', line: 'Your stories, your goals, your pace.', tag: 'Knows you', image: HERO.welcome3, Icon: Heart },
+type Slide = { t1: string; t2: string; line: string; chip: string; alt: string; image: string; pos: string; tile: string; icon: ReactNode };
+const CARDS: Slide[] = [
+  { t1: 'Talk your way', t2: 'to any language', line: 'Real voice conversations with an AI friend — no typing, no judgement.', chip: '¡Hola! · नमस्ते · Bonjour', alt: 'Friends chatting at a café', image: HERO.welcome1, pos: '50% 50%', tile: 'bg-amber text-bg', icon: <span className="font-display font-extrabold text-[14px]">Hi</span> },
+  { t1: 'Mistakes are fine.', t2: 'Fixed gently, after', line: 'Finish your thought. Corrections come beside the chat — never interrupting you.', chip: 'goed → went · past of “go”', alt: 'A friendly AI companion', image: HERO.welcome2, pos: '50% 30%', tile: 'bg-mint text-bg', icon: <Check size={17} strokeWidth={3} /> },
+  { t1: 'A friend who calls', t2: 'you every day', line: 'Short calls at times you choose. Your stories, your goals, your pace.', chip: 'Kai is calling · lunch chat', alt: 'A person talking on earbuds', image: HERO.welcome3, pos: '50% 50%', tile: 'grad-btn', icon: <PhoneCall size={16} strokeWidth={2.4} /> },
 ];
 const slide = {
   enter: (d: number) => ({ opacity: 0, x: d * 60 }),
@@ -22,55 +23,76 @@ export default function Welcome() {
   const navigate = useNavigate();
   const [[index, dir], setPage] = useState<[number, number]>([0, 1]);
   const [touched, setTouched] = useState(false);
-  const [boxH, setBoxH] = useState(460);
-  const box = useRef<HTMLDivElement>(null);
   const card = CARDS[index];
+  const last = index === CARDS.length - 1;
 
   const go = (d: number, wrap = false) => setPage(([i]) => {
     const n = wrap ? (i + d + CARDS.length) % CARDS.length : Math.max(0, Math.min(CARDS.length - 1, i + d));
     return [n, d];
   });
+  const jump = (n: number) => { setTouched(true); setPage(([i]) => [n, n >= i ? 1 : -1]); };
   useEffect(() => {
     if (touched) return;
     const id = window.setInterval(() => go(1, true), 4000);
     return () => clearInterval(id);
   }, [touched]);
-  useLayoutEffect(() => {
-    const el = box.current; if (!el) return;
-    const ro = new ResizeObserver(() => setBoxH(el.clientHeight));
-    ro.observe(el); setBoxH(el.clientHeight);
-    return () => ro.disconnect();
-  }, []);
   // Sign-in comes first; a signed-in user skips it.
   const begin = () => { const st = useStore.getState(); navigate(!st.token ? '/login' : st.onboarded ? '/home' : st.onboardAt || '/language'); };
-  // The photo card takes about 58% of the screen, never more than the free space.
-  const cardH = Math.max(260, Math.min(boxH, Math.round((boxH + 240) * 0.58)));
 
   return (
-    <Screen scroll={false} back={index > 0 ? () => { setTouched(true); go(-1); } : false}
+    <Screen scroll={false}
       footer={
-        <div className="flex flex-col gap-5">
-          <Dots count={CARDS.length} active={index} />
-          <Button icon={<ArrowRight size={20} />} onClick={begin}>Begin</Button>
-          <BrandLine className="-mt-2" />
+        <div className="flex flex-col gap-2">
+          {last
+            ? <Button icon={<ArrowRight size={20} />} onClick={begin}>Begin</Button>
+            : <Button icon={<ArrowRight size={20} />} onClick={() => { setTouched(true); go(1); }}>Next</Button>}
+          <button onClick={() => { haptic(); begin(); }} className="min-h-[44px] text-[15px] font-display font-bold text-cyan">I already have an account</button>
+          <BrandLine />
         </div>
       }>
-      <Aurora />
       <div className="h-full flex flex-col" onPointerDown={() => setTouched(true)}>
-        <Title lead="Speak any language, every day" className="shrink-0 pt-2 mb-4">Welcome to <em>Bolo</em></Title>
-        <div ref={box} className="flex-1 min-h-0 flex items-center">
+        {/* Brand row */}
+        <div className="shrink-0 flex items-center justify-between gap-2 min-h-[44px]">
+          <div className="flex items-center gap-1">
+            {index > 0 && (
+              <button aria-label="Back" onClick={() => { haptic(); setTouched(true); go(-1); }} className="w-11 h-11 -ml-2 grid place-items-center rounded-2xl text-ink">
+                <ChevronLeft size={22} />
+              </button>
+            )}
+            <div className="font-display font-extrabold text-[26px] tracking-[-0.04em] text-ink leading-none">bolo<span className="text-amber">.</span></div>
+          </div>
+          <button onClick={() => { haptic(); begin(); }} className="min-h-[44px] px-2 -mr-2 text-[15px] font-semibold text-muted">Skip</button>
+        </div>
+
+        <div className="flex-1 min-h-0 flex flex-col justify-center gap-6 py-3">
           <AnimatePresence mode="wait" custom={dir} initial={false}>
             <motion.div key={index} custom={dir} variants={slide} initial="enter" animate="center" exit="exit" transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
               drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={0.5}
               onDragEnd={(_, i) => { const s = i.offset.x + i.velocity.x * 0.25; if (s < -70) { haptic(); go(1); } else if (s > 70) { haptic(); go(-1); } }}
-              className="w-full cursor-grab active:cursor-grabbing touch-pan-y select-none" aria-roledescription="slide" aria-label={`${index + 1} of ${CARDS.length}`}>
-              <PhotoCard image={card.image} side="cover" minH={cardH}>
-                <div className="absolute top-4 left-4"><Pill icon={<card.Icon size={14} />}>{card.tag}</Pill></div>
-                <h2 className="font-display font-extrabold text-[26px] leading-[1.12] tracking-tight text-ink max-w-[300px]">{card.title}</h2>
-                <p className="text-muted text-[15px] mt-2 max-w-[300px]">{card.line}</p>
-              </PhotoCard>
+              className="flex-1 min-h-0 max-h-[506px] flex flex-col gap-6 cursor-grab active:cursor-grabbing touch-pan-y select-none" aria-roledescription="slide" aria-label={`${index + 1} of ${CARDS.length}`}>
+              {/* Photo card */}
+              <div className="relative flex-1 min-h-[200px] max-h-[392px] rounded-[32px] overflow-hidden bg-surface2 shadow-[var(--card-shadow)]">
+                <Img src={card.image} alt={card.alt} className="absolute inset-0 w-full h-full object-cover pointer-events-none" />
+                <div aria-hidden className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgb(8 14 32 / 0) 50%, rgb(8 14 32 / 0.6) 100%)' }} />
+                <div className="absolute left-4 right-4 bottom-4 flex items-center gap-2.5 px-3 py-2.5 rounded-2xl bg-surface/95 text-ink shadow-[var(--card-shadow)]">
+                  <span className={`shrink-0 w-8 h-8 rounded-[10px] grid place-items-center ${card.tile}`} aria-hidden>{card.icon}</span>
+                  <span className="text-[14px] font-bold truncate">{card.chip}</span>
+                </div>
+              </div>
+              <div className="shrink-0 text-center">
+                <h1 className="font-display font-extrabold text-[30px] leading-[1.15] tracking-[-0.035em] text-ink">{card.t1}<br /><span className="text-amber">{card.t2}</span></h1>
+                <p className="text-[16px] leading-relaxed text-muted mt-2.5 max-w-[320px] mx-auto">{card.line}</p>
+              </div>
             </motion.div>
           </AnimatePresence>
+
+          <div className="shrink-0 flex justify-center" role="tablist" aria-label="Welcome slides">
+            {CARDS.map((_, k) => (
+              <button key={k} role="tab" aria-selected={k === index} aria-label={`Slide ${k + 1}`} onClick={() => { haptic(); jump(k); }} className="h-11 px-1 grid place-items-center">
+                <motion.span layout className={`block h-2 rounded-full ${k === index ? 'w-7 bg-amber' : 'w-2 bg-ink/15'}`} />
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </Screen>

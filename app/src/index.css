@@ -2,32 +2,49 @@
 @tailwind components;
 @tailwind utilities;
 
-:root, :root[data-theme='dark'] {
-  --bg: 10 10 13; --surface: 19 19 24; --surface2: 28 28 35; --line: 255 255 255;
-  --ink: 246 246 248; --muted: 162 162 176; --dim: 112 112 128;
-  /* single brand accent "Iris" (token names kept: cyan = accent, violet = accent light) */
-  --cyan: 139 116 255; --violet: 184 164 255; --mint: 52 211 153; --amber: 255 181 71; --rose: 255 92 122;
-  --line-a: 0.08; --card-a: 1; color-scheme: dark;
+/* Bolo "Sky" theme: airy blue, white glass cards, one confident blue accent.
+   token names kept for the code: cyan = accent, violet = accent light */
+:root, :root[data-theme='light'] {
+  --bg: 236 243 255; --surface: 255 255 255; --surface2: 228 237 255; --line: 30 60 140;
+  --ink: 14 26 60; --muted: 80 96 135; --dim: 122 137 172;
+  --cyan: 47 99 240; --violet: 92 135 255; --mint: 14 150 100; --amber: 200 112 0; --rose: 214 52 84;
+  --accent-solid: 52 104 245; --accent-lip: 30 76 205;
+  --line-a: 0.08; --card-a: 1; color-scheme: light;
+  --card-shadow: 0 10px 30px rgb(40 80 170 / 0.10);
+  --nav-on: 37 88 230;
+  --page-bg: linear-gradient(180deg, #DCE9FF 0%, #EEF4FF 38%, #F7FAFF 100%);
 }
-:root[data-theme='light'] {
-  --bg: 246 246 249; --surface: 255 255 255; --surface2: 237 237 243; --line: 17 17 26;
-  --ink: 17 17 24; --muted: 90 90 108; --dim: 128 128 146;
-  --cyan: 98 72 232; --violet: 132 104 245; --mint: 13 148 100; --amber: 180 110 8; --rose: 210 50 85;
-  --line-a: 0.09; --card-a: 1; color-scheme: light;
+:root[data-theme='dark'] {
+  --bg: 9 16 36; --surface: 18 29 58; --surface2: 27 41 78; --line: 255 255 255;
+  --ink: 236 242 255; --muted: 160 176 212; --dim: 122 138 178;
+  --cyan: 110 152 255; --violet: 160 190 255; --mint: 52 224 161; --amber: 255 184 77; --rose: 255 107 122;
+  --accent-solid: 52 104 245; --accent-lip: 28 66 180;
+  --line-a: 0.08; --card-a: 1; color-scheme: dark;
+  --card-shadow: 0 10px 30px rgb(0 0 0 / 0.35);
+  --nav-on: 170 198 255;
+  --page-bg: linear-gradient(180deg, #0F1D44 0%, #091024 45%, #070C1C 100%);
 }
 * { -webkit-tap-highlight-color: transparent; }
 html, body, #root { height: 100%; }
-body { margin: 0; background: rgb(var(--bg)); color: rgb(var(--ink)); font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overscroll-behavior: none; }
+body { margin: 0; background: rgb(var(--bg)); color: rgb(var(--ink)); font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overscroll-behavior: none; }
 button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 2px solid rgb(var(--cyan)); outline-offset: 2px; border-radius: 12px; }
 .no-scrollbar::-webkit-scrollbar { display: none; } .no-scrollbar { scrollbar-width: none; }
 
 @layer components {
-  .glass { background: rgb(var(--surface)); border: 1px solid rgb(var(--line) / var(--line-a)); }
+  .glass { background: rgb(var(--surface)); border: 1px solid rgb(var(--line) / var(--line-a)); box-shadow: var(--card-shadow); }
+  .page-bg { background: var(--page-bg); }
   .hairline { border: 1px solid rgb(var(--line) / var(--line-a)); }
   .grad-text { color: rgb(var(--cyan)); }
   .accent { color: rgb(var(--cyan)); }
-  .grad-btn { background: linear-gradient(135deg, #6a4df5, #8b74ff 55%, #a48dff); color: #fff; }
+  .grad-btn { background: rgb(var(--accent-solid)); color: #fff; }
+  .lip { box-shadow: 0 5px 0 rgb(var(--accent-lip)); }
+  .lip:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 rgb(var(--accent-lip)); }
+  /* playful 3D buttons for games: fixed brand colours that read in both themes */
+  .btn-mint { background: #34E0A1; color: #00261A; box-shadow: 0 5px 0 #1C9E70; }
+  .btn-mango { background: #FFB84D; color: #3A2200; box-shadow: 0 5px 0 #C98A2A; }
+  .btn-coral { background: #FF6B7A; color: #3D0610; box-shadow: 0 5px 0 #C23A4B; }
+  .btn-mint:active, .btn-mango:active, .btn-coral:active { transform: translateY(3px); box-shadow: 0 2px 0 rgb(0 0 0 / 0.25); }
   .eyebrow { font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(var(--muted)); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }

@@ -1,9 +1,9 @@
 // /games — the Games tab: level and streak, the daily challenge, every quiz, speaking challenge, voice game and duel.
 import { motion } from 'framer-motion';
-import { ArrowRight, Check, ChevronRight, CloudOff, Flame, Medal as MedalGlyph, Trophy } from 'lucide-react';
+import { ArrowRight, Check, ChevronRight, CloudOff, Flame, Medal as MedalGlyph, Trophy, Zap } from 'lucide-react';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Aurora, Bar, IconBadge, PhotoCard, Pill, Screen, Skeleton, Swoosh, Title, item, stagger } from '@/components/ui';
+import { Aurora, Bar, PhotoCard, Pill, Screen, Skeleton, Title, item, stagger } from '@/components/ui';
 import { GAMES, HERO, QUIZ_GAMES, type QuizGame } from '@/lib/data';
 import { useOldServer } from '@/components/Safety';
 import { api, whyFailed, type FailKind } from '@/lib/api';
@@ -28,13 +28,41 @@ const speaking = QUIZ_GAMES.filter((g) => g.id !== 'daily' && !QUIZ_ENGINES.incl
 const multiplayer = QUIZ_GAMES.filter((g) => g.engine === 'duel');
 const daily = QUIZ_GAMES.find((g) => g.id === 'daily');
 
-function Tile({ icon, title, blurb, tag, onClick }: { icon: ReactNode; title: string; blurb: string; tag?: string; onClick: () => void }) {
+type Tone = 'accent' | 'mango' | 'mint' | 'coral';
+const TONE: Record<Tone, string> = {
+  accent: 'bg-cyan/15 text-cyan',
+  mango: 'bg-amber/15 text-amber',
+  mint: 'bg-mint/15 text-mint',
+  coral: 'bg-rose/15 text-rose',
+};
+
+/** A game card: a tinted icon tile (colour = kind of game), the name, one line, and the skill it trains. */
+function Tile({ icon, title, blurb, tag, tone = 'accent', onClick }: { icon: ReactNode; title: string; blurb: string; tag?: string; tone?: Tone; onClick: () => void }) {
   return (
-    <motion.button variants={item} whileTap={{ scale: 0.97 }} onClick={() => { haptic(); onClick(); }} className="glass rounded-xl3 p-4 text-left flex flex-col items-start min-h-[168px]">
-      <IconBadge size={44}>{icon}</IconBadge>
+    <motion.button variants={item} whileTap={{ scale: 0.97 }} onClick={() => { haptic(); onClick(); }}
+      className="glass rounded-xl3 p-4 text-left flex flex-col items-start min-h-[160px] border-b-4 !border-b-ink/10">
+      <span className={`w-12 h-12 rounded-2xl grid place-items-center ${TONE[tone]}`}>{icon}</span>
       <div className="font-display font-bold text-[15px] leading-tight mt-3">{title}</div>
       <p className="text-[13px] text-muted leading-snug mt-1 line-clamp-2 flex-1">{blurb}</p>
-      {tag && <span className="mt-2.5 inline-flex items-center h-7 px-2.5 rounded-full text-[12px] font-semibold text-cyan border border-cyan/50">{tag}</span>}
+      {tag && <span className={`mt-2.5 inline-flex items-center h-7 px-2.5 rounded-full text-[12px] font-bold ${TONE[tone]}`}>{tag}</span>}
+    </motion.button>
+  );
+}
+
+/** A voice game with its photo on top. */
+function PhotoTile({ image, icon, title, blurb, onClick }: { image: string; icon: ReactNode; title: string; blurb: string; onClick: () => void }) {
+  const [broken, setBroken] = useState(false);
+  return (
+    <motion.button variants={item} whileTap={{ scale: 0.97 }} onClick={() => { haptic(); onClick(); }}
+      className="glass rounded-xl3 overflow-hidden text-left flex flex-col min-h-[196px] border-b-4 !border-b-ink/10">
+      <span className="relative block h-[96px] bg-mint/15">
+        {!broken && <img src={image} alt="" onError={() => setBroken(true)} className="absolute inset-0 w-full h-full object-cover" draggable={false} />}
+        <span className="absolute left-3 -bottom-[18px] w-10 h-10 rounded-xl grid place-items-center btn-mint !shadow-none ring-4 ring-surface">{icon}</span>
+      </span>
+      <span className="px-4 pt-6 pb-4 flex-1 flex flex-col">
+        <span className="font-display font-bold text-[15px] leading-tight">{title}</span>
+        <span className="text-[13px] text-muted leading-snug mt-1 line-clamp-2">{blurb}</span>
+      </span>
     </motion.button>
   );
 }
@@ -73,23 +101,38 @@ export default function Games() {
         <motion.div variants={item} className="pt-2 pb-1"><Title lead="Play a little, learn a lot">Your <em>games</em></Title></motion.div>
 
         {/* level, XP and streak */}
-        <motion.div variants={item} className="relative overflow-hidden glass rounded-xl3 p-4" aria-busy={waiting}>
+        <motion.div variants={item} className="glass rounded-xl3 p-4" aria-busy={waiting}>
           {waiting ? (
             <div className="space-y-3"><Skeleton className="h-9 w-1/2" /><Skeleton className="h-2 w-full" /><Skeleton className="h-4 w-1/3" /></div>
           ) : (
             <>
-              <Swoosh className="opacity-40" />
-              <div className="relative flex items-start justify-between gap-3">
-                <div>
-                  <div className="text-[13px] text-muted">Level</div>
-                  <div className="font-display font-extrabold text-[44px] leading-none tabular-nums mt-1">{lv.level}</div>
+              <div className="flex items-center gap-4">
+                <div className="shrink-0 w-[72px] h-[72px] rounded-[22px] grad-btn lip grid place-items-center">
+                  <div className="text-center leading-none">
+                    <div className="text-[10px] font-bold tracking-wider opacity-80">LEVEL</div>
+                    <div className="font-display font-extrabold text-[30px] tabular-nums mt-0.5">{lv.level}</div>
+                  </div>
                 </div>
-                <Pill tone={lv.streak > 0 ? 'amber' : 'neutral'} icon={<Flame size={14} />}>{lv.streak} day{lv.streak === 1 ? '' : 's'}</Pill>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="font-display font-bold text-[15px]">Next: level {lv.level + 1}</span>
+                    <span className="text-[12px] text-muted tabular-nums shrink-0">{lv.into} / {lv.need} XP</span>
+                  </div>
+                  <Bar value={lv.need ? (lv.into / lv.need) * 100 : 0} className="mt-2 !h-3" />
+                </div>
               </div>
-              <Bar value={lv.need ? (lv.into / lv.need) * 100 : 0} className="relative mt-4 !h-2.5" />
-              <div className="relative flex justify-between text-[13px] text-muted mt-2"><span className="tabular-nums">{lv.into} / {lv.need} XP</span><span className="tabular-nums">{lv.xp} XP in total</span></div>
-              {sync === 'error' && <p role="status" className="relative text-[13px] text-amber mt-2 leading-snug">{why === 'offline' ? 'Your phone is offline.' : why === 'unreachable' ? 'No answer from Bolo just now. Check your internet.' : oldServer ? 'XP sync, the leaderboard and rewards are not available on this server yet. Your internet is fine.' : 'Your XP could not be refreshed from our server just now. Your internet is fine.'} Showing what is saved on this phone.</p>}
-              {unsent > 0 && <p role="status" className="relative text-[13px] text-amber mt-2 leading-snug flex items-start gap-2"><CloudOff size={15} className="shrink-0 mt-0.5" aria-hidden /><span>{unsent} game result{unsent === 1 ? ' is' : 's are'} saved on this phone and {unsent === 1 ? 'is' : 'are'} sent as soon as Bolo can take {unsent === 1 ? 'it' : 'them'}. XP is added then.</span></p>}
+              <div className="grid grid-cols-2 gap-2.5 mt-4">
+                <div className="rounded-2xl bg-amber/10 px-3 py-2.5 flex items-center gap-2.5">
+                  <span className="w-9 h-9 rounded-xl bg-amber/20 text-amber grid place-items-center shrink-0"><Zap size={18} fill="currentColor" /></span>
+                  <span className="min-w-0"><span className="block font-display font-extrabold text-[17px] leading-none tabular-nums">{lv.xp}</span><span className="block text-[12px] text-muted mt-1">Total XP</span></span>
+                </div>
+                <div className="rounded-2xl bg-rose/10 px-3 py-2.5 flex items-center gap-2.5">
+                  <span className="w-9 h-9 rounded-xl bg-rose/20 text-rose grid place-items-center shrink-0"><Flame size={18} fill="currentColor" /></span>
+                  <span className="min-w-0"><span className="block font-display font-extrabold text-[17px] leading-none tabular-nums">{lv.streak}</span><span className="block text-[12px] text-muted mt-1">Day streak</span></span>
+                </div>
+              </div>
+              {sync === 'error' && <p role="status" className="text-[13px] text-amber mt-2 leading-snug">{why === 'offline' ? 'Your phone is offline.' : why === 'unreachable' ? 'No answer from Bolo just now. Check your internet.' : oldServer ? 'XP sync, the leaderboard and rewards are not available on this server yet. Your internet is fine.' : 'Your XP could not be refreshed from our server just now. Your internet is fine.'} Showing what is saved on this phone.</p>}
+              {unsent > 0 && <p role="status" className="text-[13px] text-amber mt-2 leading-snug flex items-start gap-2"><CloudOff size={15} className="shrink-0 mt-0.5" aria-hidden /><span>{unsent} game result{unsent === 1 ? ' is' : 's are'} saved on this phone and {unsent === 1 ? 'is' : 'are'} sent as soon as Bolo can take {unsent === 1 ? 'it' : 'them'}. XP is added then.</span></p>}
             </>
           )}
         </motion.div>
@@ -97,12 +140,12 @@ export default function Games() {
         {/* daily challenge */}
         {daily && (
           <motion.div variants={item}>
-            <PhotoCard image={HERO.mic} side="right" minH={164} onClick={() => navigate(routeFor(daily))} className={dailyDone ? '' : '!border-cyan/60'}>
-              <div className="max-w-[68%]">
-                {dailyDone ? <Pill tone="mint" icon={<Check size={14} />}>Done today</Pill> : <Pill tone="accent">Today</Pill>}
+            <PhotoCard image={HERO.mic} side="right" minH={164} onClick={() => navigate(routeFor(daily))} className={dailyDone ? '' : 'border-2 !border-amber/60'}>
+              <div className="max-w-[58%]">
+                {dailyDone ? <Pill tone="mint" icon={<Check size={14} />}>Done today</Pill> : <Pill tone="amber" icon={<Zap size={14} fill="currentColor" />}>Today</Pill>}
                 <div className="font-display font-extrabold text-[20px] leading-tight mt-2.5">{daily.title}</div>
                 <p className="text-[13px] text-muted leading-snug mt-1">{dailyDone ? 'Nicely done. Play again any time for practice.' : daily.blurb}</p>
-                <span className="mt-3 inline-flex items-center gap-1.5 h-9 px-4 rounded-full text-[13px] font-semibold text-cyan border border-cyan/60">{dailyDone ? 'Play again' : 'Start'}<ArrowRight size={14} /></span>
+                <span className={`mt-3 inline-flex items-center gap-1.5 h-10 px-4 rounded-2xl text-[14px] font-display font-extrabold ${dailyDone ? 'btn-mint' : 'btn-mango'}`}>{dailyDone ? 'Play again' : 'Start'}<ArrowRight size={14} /></span>
               </div>
             </PhotoCard>
           </motion.div>
@@ -110,13 +153,13 @@ export default function Games() {
 
         {/* leaderboard + rewards (an older server has neither, so they are not offered there) */}
         {!oldServer && <motion.div variants={item} className="grid grid-cols-2 gap-3">
-          <button onClick={() => { haptic(); navigate('/leaderboard'); }} className="glass rounded-xl3 p-4 text-left min-h-[96px]">
-            <div className="flex items-center justify-between"><IconBadge tone="soft"><Trophy size={18} /></IconBadge><ChevronRight size={18} className="text-dim" /></div>
+          <button onClick={() => { haptic(); navigate('/leaderboard'); }} className="glass rounded-xl3 p-4 text-left min-h-[96px] border-b-4 !border-b-ink/10">
+            <div className="flex items-center justify-between"><span className="w-11 h-11 rounded-2xl bg-amber/15 text-amber grid place-items-center"><Trophy size={20} /></span><ChevronRight size={18} className="text-dim" /></div>
             <div className="font-display font-bold text-[15px] mt-2.5">Leaderboard</div>
             <div className="text-[13px] text-muted">See where you stand</div>
           </button>
-          <button onClick={() => { haptic(); navigate('/rewards'); }} className="glass rounded-xl3 p-4 text-left min-h-[96px]">
-            <div className="flex items-center justify-between"><IconBadge tone="soft"><MedalGlyph size={18} /></IconBadge><ChevronRight size={18} className="text-dim" /></div>
+          <button onClick={() => { haptic(); navigate('/rewards'); }} className="glass rounded-xl3 p-4 text-left min-h-[96px] border-b-4 !border-b-ink/10">
+            <div className="flex items-center justify-between"><span className="w-11 h-11 rounded-2xl bg-mint/15 text-mint grid place-items-center"><MedalGlyph size={20} /></span><ChevronRight size={18} className="text-dim" /></div>
             <div className="font-display font-bold text-[15px] mt-2.5">Rewards</div>
             <div className="text-[13px] text-muted tabular-nums">{progress ? `${medals} medal${medals === 1 ? '' : 's'} · ${progress.badges.length} badge${progress.badges.length === 1 ? '' : 's'}` : 'Medals and badges'}</div>
           </button>
@@ -144,13 +187,13 @@ export default function Games() {
         )}
 
         <Section title="Quizzes" aside={`${quizzes.length} games`}>
-          {quizzes.map((g) => { const I = quizIcon(g.icon); return <Tile key={g.id} icon={<I size={20} strokeWidth={2.2} />} title={g.title} blurb={g.blurb} tag={SKILL_LABEL[g.skill]} onClick={() => navigate(routeFor(g))} />; })}
+          {quizzes.map((g) => { const I = quizIcon(g.icon); return <Tile key={g.id} icon={<I size={20} strokeWidth={2.2} />} title={g.title} blurb={g.blurb} tag={SKILL_LABEL[g.skill]} tone="accent" onClick={() => navigate(routeFor(g))} />; })}
         </Section>
         <Section title="Speaking challenges" aside="Use your voice">
-          {speaking.map((g) => { const I = quizIcon(g.icon); return <Tile key={g.id} icon={<I size={20} strokeWidth={2.2} />} title={g.title} blurb={g.blurb} tag={SKILL_LABEL[g.skill]} onClick={() => navigate(routeFor(g))} />; })}
+          {speaking.map((g) => { const I = quizIcon(g.icon); return <Tile key={g.id} icon={<I size={20} strokeWidth={2.2} />} title={g.title} blurb={g.blurb} tag={SKILL_LABEL[g.skill]} tone="mango" onClick={() => navigate(routeFor(g))} />; })}
         </Section>
         <Section title="Voice games" aside="Play with Bolo">
-          {GAMES.map((g) => { const I = iconFor(g.icon); return <Tile key={g.id} icon={<I size={20} strokeWidth={2.2} />} title={g.title} blurb={g.blurb} onClick={() => navigate(`/game/${g.id}`)} />; })}
+          {GAMES.map((g) => { const I = iconFor(g.icon); return <PhotoTile key={g.id} image={g.image} icon={<I size={18} strokeWidth={2.4} />} title={g.title} blurb={g.blurb} onClick={() => navigate(`/game/${g.id}`)} />; })}
         </Section>
 
         {multiplayer.length > 0 && !oldServer && (
@@ -159,8 +202,8 @@ export default function Games() {
             {multiplayer.map((g) => {
               const I = quizIcon(g.icon);
               return (
-                <button key={g.id} onClick={() => { haptic(); navigate(routeFor(g)); }} className="w-full glass rounded-xl3 p-4 text-left flex items-center gap-3 min-h-[76px]">
-                  <IconBadge size={44}><I size={20} strokeWidth={2.2} /></IconBadge>
+                <button key={g.id} onClick={() => { haptic(); navigate(routeFor(g)); }} className="w-full glass rounded-xl3 p-4 text-left flex items-center gap-3 min-h-[76px] border-b-4 !border-b-ink/10">
+                  <span className="w-12 h-12 rounded-2xl bg-rose/15 text-rose grid place-items-center shrink-0"><I size={22} strokeWidth={2.2} /></span>
                   <div className="flex-1 min-w-0"><div className="font-display font-bold text-[15px]">{g.title}</div><div className="text-[13px] text-muted leading-snug">{g.blurb}</div></div>
                   <ChevronRight size={18} className="text-dim shrink-0" />
                 </button>

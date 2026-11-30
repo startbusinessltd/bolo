@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-/** Thick rounded bars. `highlight` = index of the full-accent bar (today / this week); the rest sit at 45%. */
+/** Thick rounded bars. `highlight` = index of the mint bar (today / this week); the rest are a soft light-accent tint. */
 export function MinutesBars({ values, labels, highlight, unit = 'min' }: { values: number[]; labels: string[]; highlight: number; unit?: string }) {
   const max = Math.max(1, ...values);
   return (
@@ -13,16 +13,15 @@ export function MinutesBars({ values, labels, highlight, unit = 'min' }: { value
         const h = Math.max(0.06, v / max);
         return (
           <div key={i} className="flex-1 h-full flex flex-col items-center gap-1.5 min-w-0">
-            <motion.div className={`text-[12px] tabular-nums ${on ? 'text-ink font-bold' : 'text-dim'}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 + i * 0.05 }}>{v}</motion.div>
+            <motion.div className={`text-[12px] font-semibold tabular-nums ${on ? 'text-mint font-bold' : 'text-muted'}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 + i * 0.05 }}>{v}</motion.div>
             {/* The clip keeps the rounded top intact while the bar slides up. */}
-            <div className="relative flex-1 w-full max-w-[36px] rounded-xl overflow-hidden">
+            <div className="relative flex-1 w-full max-w-[30px] rounded-t-[10px] rounded-b-[5px] overflow-hidden">
               <motion.div
-                className="absolute inset-0 rounded-xl bg-cyan"
-                style={{ opacity: on ? 1 : 0.45 }}
+                className={`absolute inset-0 rounded-t-[10px] rounded-b-[5px] ${on ? 'bg-mint' : 'bg-violet/25'}`}
                 initial={{ y: '100%' }} animate={{ y: `${(1 - h) * 100}%` }} transition={{ duration: 0.8, delay: 0.1 + i * 0.06, ease: EASE }}
               />
             </div>
-            <div className={`text-[12px] whitespace-nowrap ${on ? 'text-cyan font-bold' : 'text-muted'}`}>{labels[i]}</div>
+            <div className={`text-[12px] whitespace-nowrap ${on ? 'text-mint font-bold' : 'text-muted font-semibold'}`}>{labels[i]}</div>
           </div>
         );
       })}

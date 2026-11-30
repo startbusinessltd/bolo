@@ -23,12 +23,12 @@ export function HoldButton({ children, icon, onConfirm, ms = 1200, done = false,
       onPointerDown={start} onPointerUp={cancel} onPointerLeave={cancel} onPointerCancel={cancel}
       onKeyDown={(e) => { if (isKey(e.key) && !e.repeat) { e.preventDefault(); start(); } }} onKeyUp={(e) => { if (isKey(e.key)) cancel(); }}
       onContextMenu={(e) => e.preventDefault()}
-      className={`relative w-full min-h-[56px] rounded-xl2 px-4 py-2 overflow-hidden flex items-center gap-3 text-left select-none touch-none border ${done ? 'border-mint/40 text-mint bg-mint/10' : 'border-rose/40 text-rose bg-transparent'}`}
+      className={`relative w-full min-h-[60px] rounded-[20px] px-4 py-2 overflow-hidden flex items-center gap-3 text-left select-none touch-none border-[1.5px] ${done ? 'border-mint/40 text-mint bg-mint/10' : 'border-rose/40 text-rose bg-rose/5'}`}
     >
       <motion.span aria-hidden className="absolute inset-0 origin-left bg-rose/20" initial={false} animate={{ scaleX: holding ? 1 : 0 }} transition={holding ? { duration: ms / 1000, ease: 'linear' } : { duration: 0.2 }} />
       <span className="relative shrink-0">{icon}</span>
       <span className="relative flex-1 min-w-0">
-        <span className="block text-[15px] font-semibold">{done ? doneLabel : children}</span>
+        <span className="block font-display text-[15px] font-extrabold">{done ? doneLabel : children}</span>
         {!done && <span className="block text-[12px] opacity-80">{holding ? 'Keep holding…' : 'Press and hold to confirm'}</span>}
       </span>
     </button>

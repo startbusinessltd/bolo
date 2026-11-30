@@ -3,10 +3,10 @@ import { motion } from 'framer-motion';
 import { Crown, EyeOff, Trophy, UserRound } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Aurora, Bar, Button, EmptyState, Screen, Segmented, Skeleton, Title, item, stagger } from '@/components/ui';
+import { Aurora, Bar, Button, EmptyState, Screen, Skeleton, Title, item, stagger } from '@/components/ui';
 import { FailBlock, useOldServer } from '@/components/Safety';
 import { api, whyFailed, type FailKind, type LeaderRow } from '@/lib/api';
-import { useStore } from '@/lib/store';
+import { haptic, useStore } from '@/lib/store';
 import { Avatar } from './parts/QuizKit';
 
 type Range = 'week' | 'all';
@@ -16,17 +16,20 @@ const xpText = (n: number) => n.toLocaleString();
 
 function Row({ row, mine, max, pinned = false }: { row: LeaderRow; mine: boolean; max: number; pinned?: boolean }) {
   return (
-    <div className={`glass rounded-xl2 px-3.5 pt-3 pb-2.5 ${mine ? '!border-cyan/60' : ''}`} aria-current={mine ? 'true' : undefined}>
+    <div className={`rounded-xl2 px-3.5 py-3 min-h-[64px] ${mine ? 'bg-cyan/10 border border-cyan/50 ring-2 ring-cyan/25' : 'glass'}`} aria-current={mine ? 'true' : undefined}>
       <div className="flex items-center gap-3">
-        <span className="w-7 text-center font-display font-bold text-[15px] tabular-nums text-muted shrink-0">{row.rank}</span>
-        <Avatar avatar={row.avatar} name={row.username} size={40} />
+        <span className={`w-9 text-center font-display font-extrabold text-[22px] leading-none tabular-nums shrink-0 ${mine ? 'text-cyan' : 'text-dim'}`}>{row.rank}</span>
+        <Avatar avatar={row.avatar} name={row.username} size={42} />
         <div className="flex-1 min-w-0">
-          <div className="font-display font-bold text-[15px] truncate">{row.username}{mine && <span className="text-cyan font-semibold text-[13px]"> · {pinned ? 'Your rank' : 'You'}</span>}</div>
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="font-display font-bold text-[15px] truncate">{row.username}</span>
+            {mine && <span className="shrink-0 rounded-full bg-cyan text-white px-2 py-0.5 text-[11px] font-bold leading-none">{pinned ? 'Your rank' : 'You'}</span>}
+          </div>
           <div className="text-[13px] text-muted">Level {row.level}</div>
         </div>
-        <div className="text-right shrink-0"><span className="font-display font-extrabold text-[17px] tabular-nums">{xpText(row.xp)}</span><span className="text-[12px] text-muted"> XP</span></div>
+        <div className="text-right shrink-0"><span className="font-display font-extrabold text-[17px] tabular-nums">{xpText(row.xp)}</span><span className="text-[12px] text-muted font-semibold"> XP</span></div>
       </div>
-      <Bar value={max > 0 ? (row.xp / max) * 100 : 0} className="mt-2.5 !h-1" />
+      <Bar value={max > 0 ? (row.xp / max) * 100 : 0} className="mt-2.5 ml-12 !h-1" />
     </div>
   );
 }
@@ -34,22 +37,28 @@ function Row({ row, mine, max, pinned = false }: { row: LeaderRow; mine: boolean
 function Podium({ rows, uid }: { rows: LeaderRow[]; uid: string }) {
   // shown as 2nd, 1st, 3rd so the leader stands in the middle
   const order = [rows[1], rows[0], rows[2]];
-  const lift = ['pt-7', 'pt-0', 'pt-10'];
-  const size = [60, 76, 56];
+  const step = ['h-[76px]', 'h-[104px]', 'h-[60px]'];
+  const size = [56, 68, 52];
   return (
-    <div className="glass rounded-xl3 px-3 pt-5 pb-4 grid grid-cols-3 gap-2 items-start" aria-label="Top three">
-      {order.map((row, i) => (
-        <div key={row.uid} className={`flex flex-col items-center text-center min-w-0 ${lift[i]}`}>
-          {row.rank === 1 ? <Crown size={20} className="text-cyan mb-1" aria-hidden /> : null}
-          <div className={`rounded-full p-[3px] ${row.uid === uid ? 'bg-cyan' : 'bg-ink/15'}`}><Avatar avatar={row.avatar} name={row.username} size={size[i]} /></div>
-          <div className="font-display font-extrabold text-[13px] text-cyan mt-2 tabular-nums">#{row.rank}</div>
-          <div className="font-display font-bold text-[14px] truncate w-full">{row.username}</div>
-          {/* said in words too: the ring colour alone does not tell a learner (or a screen reader) which of the three they are */}
-          {!!uid && row.uid === uid && <div className="text-[12px] font-semibold text-cyan leading-tight">You</div>}
-          <div className="text-[12px] text-muted">Level {row.level}</div>
-          <div className="font-display font-extrabold text-[15px] tabular-nums mt-0.5">{xpText(row.xp)}<span className="text-[12px] text-muted font-medium"> XP</span></div>
-        </div>
-      ))}
+    <div className="glass rounded-xl3 px-3 pt-5 pb-0 overflow-hidden grid grid-cols-3 gap-2 items-end" aria-label="Top three">
+      {order.map((row, i) => {
+        const first = row.rank === 1;
+        const mine = !!uid && row.uid === uid;
+        return (
+          <div key={row.uid} className="flex flex-col items-center text-center min-w-0">
+            {first ? <Crown size={22} className="text-amber mb-1" aria-hidden /> : null}
+            <div className={`rounded-full p-[3px] ${mine ? 'bg-cyan' : first ? 'bg-amber' : 'bg-ink/15'}`}><Avatar avatar={row.avatar} name={row.username} size={size[i]} /></div>
+            <div className="font-display font-bold text-[14px] truncate w-full mt-2">{row.username}</div>
+            {/* said in words too: the ring colour alone does not tell a learner (or a screen reader) which of the three they are */}
+            {mine && <div className="mt-0.5 rounded-full bg-cyan text-white px-2 py-0.5 text-[11px] font-bold leading-none">You</div>}
+            <div className="text-[12px] text-muted">Level {row.level}</div>
+            <div className="font-display font-extrabold text-[15px] tabular-nums mt-0.5 mb-2">{xpText(row.xp)}<span className="text-[12px] text-muted font-semibold"> XP</span></div>
+            <div className={`w-full ${step[i]} rounded-t-2xl grid place-items-start justify-center pt-2 ${first ? 'bg-amber/20 border-x border-t border-amber/50' : 'bg-ink/10 border-x border-t border-ink/10'}`}>
+              <span className={`font-display font-extrabold text-[26px] leading-none tabular-nums ${first ? 'text-amber' : 'text-muted'}`}>{row.rank}</span>
+            </div>
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -84,11 +93,19 @@ export default function Leaderboard() {
   const meOutside = !!me && !top.some((r) => r.uid === me.uid);
 
   return (
-    <Screen back title="Leaderboard">
+    <Screen back>
       <Aurora />
       <div className="space-y-3 pb-8">
         <Title lead="Only usernames are shown here" className="pt-1 pb-1">Top <em>learners</em></Title>
-        <Segmented id="leaderboard-range" options={RANGES} value={range} onChange={setRange} />
+        <div className="glass rounded-full p-1 flex gap-1" role="radiogroup" aria-label="Leaderboard period">
+          {RANGES.map((o) => {
+            const on = o.value === range;
+            return (
+              <button key={o.value} role="radio" aria-checked={on} onClick={() => { haptic(); setRange(o.value); }}
+                className={`flex-1 min-h-[44px] rounded-full px-3 font-display font-bold text-[14px] transition-colors ${on ? 'bg-ink text-bg' : 'text-muted'}`}>{o.label}</button>
+            );
+          })}
+        </div>
 
         {!username && !oldServer && (
           <div className="glass rounded-xl3 p-4 flex items-center gap-3">
@@ -107,7 +124,7 @@ export default function Leaderboard() {
 
         {state === 'loading' && (
           <div className="space-y-3" role="status" aria-label="Loading the leaderboard">
-            <Skeleton className="h-[190px] !rounded-[28px]" />
+            <Skeleton className="h-[236px] !rounded-[28px]" />
             {[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-[72px]" />)}
           </div>
         )}

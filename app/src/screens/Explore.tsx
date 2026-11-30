@@ -1,14 +1,14 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Lock, Mic, MicOff, Square, X } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { ChevronDown, Clock, Mic, MicOff, Square, Users, X } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Aurora, Bar, Chip, EmptyState, IconBadge, IconButton, PhotoCard, Pill, Screen, Title, Wave, item, spring, stagger } from '@/components/ui';
-import { MiniOrb } from '@/components/Orb';
+import { Aurora, Chip, EmptyState, Img, Screen, Wave, item, spring, stagger } from '@/components/ui';
+import { useOldServer } from '@/components/Safety';
 import { COMPANIONS, GAMES, GOALS, HERO, SCENARIOS, STORY, type Scenario } from '@/lib/data';
 import { haptic, useStore } from '@/lib/store';
 import { api } from '@/lib/api';
 import { ensureMic, listenOnce, stopListening } from '@/lib/voice';
-import { LockBadge, SectionTitle, iconFor } from './parts/ExploreParts';
+import { LessonCard, PhotoTile, ProBadge, SectionTitle, TagChip, iconFor } from './parts/ExploreParts';
 
 type Filter = 'foryou' | 'scenarios' | 'games' | 'stories' | 'companions';
 const FILTERS: { id: Filter; label: string }[] = [{ id: 'foryou', label: 'For you' }, { id: 'scenarios', label: 'Scenarios' }, { id: 'games', label: 'Games' }, { id: 'stories', label: 'Stories' }, { id: 'companions', label: 'Companions' }];
@@ -23,6 +23,8 @@ export default function Explore() {
   const [query, setQuery] = useState('');
   const [search, setSearch] = useState<'idle' | 'listening' | 'thinking'>('idle');
   const [note, setNote] = useState('');
+  const [level, setLevel] = useState('');
+  const oldServer = useOldServer();
   const mounted = useRef(true);
   useEffect(() => { mounted.current = true; return () => { mounted.current = false; stopListening(false); }; }, []);
 
@@ -53,124 +55,142 @@ export default function Explore() {
 
   const goalMatches = SCENARIOS.filter((s) => goals.includes(s.goal));
   const best = (goalMatches.length ? goalMatches : SCENARIOS)[0];
-  const goalLabel = GOALS.find((g) => g.id === goalMatches[0]?.goal)?.label;
-  const show = (f: Filter) => filter === 'foryou' || filter === f;
+  const goalLabel = GOALS.find((g) => g.id === goals[0])?.label;
+  // For you: the best match first (unless searching), then the other scenarios
   const searching = words.length > 0;
+  const ordered = searching ? scenarios : [best, ...scenarios.filter((s) => s.id !== best.id)];
   const nothing = searching && !scenarios.length && !games.length && !companions.length && !storyOn;
   const episode = Math.min(5, storyProgress + 1);
   const ep = STORY.episodes[Math.min(4, episode - 1)];
   const locked = (s: Scenario) => !!s.pro && plan === 'free';
+  const levels = [...new Set(scenarios.map((s) => s.level))].sort();
+  const levelOn = levels.includes(level) ? level : '';
+  const shown = levelOn ? scenarios.filter((s) => s.level === levelOn) : scenarios;
 
   return (
     <Screen nav>
       <Aurora />
-      <div className="flex items-start justify-between gap-3 pt-3 pb-5">
-        <Title lead="Tap what you want to practise">Explore <em>more</em></Title>
-        <IconButton label={search === 'listening' ? 'Stop listening' : 'Search by voice'} active={search !== 'idle'} onClick={voiceSearch} size={48}>{search === 'listening' ? <Square size={16} /> : <Mic size={20} />}</IconButton>
+      <div className="flex items-center justify-between gap-3 pt-2 pb-4">
+        <h1 className="font-display font-extrabold text-[30px] leading-none tracking-tight">Explore</h1>
+        {goalLabel && <span className="min-w-0 text-[13px] font-semibold text-muted truncate">For your goal: <b className="text-amber font-bold">{goalLabel}</b></span>}
       </div>
 
-      <AnimatePresence initial={false}>
-        {search !== 'idle' && (
-          <motion.div key="listen" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} className="glass rounded-xl2 !border-cyan/60 px-4 py-2 mb-3 flex items-center gap-3">
+      {/* search pill: the whole pill starts (or stops) voice search */}
+      <motion.button type="button" whileTap={{ scale: 0.98 }} transition={spring} onClick={() => { haptic(); void voiceSearch(); }}
+        aria-label={search === 'listening' ? 'Stop listening' : 'Search by voice'} title={search === 'listening' ? 'Stop listening' : 'Search by voice'}
+        className={`glass w-full h-[58px] rounded-full pl-5 pr-1.5 flex items-center gap-3 text-left ${search !== 'idle' ? '!border-cyan/60' : ''}`}>
+        {search === 'idle' ? (
+          <span className="flex-1 min-w-0 text-[15px] text-muted truncate">Say a topic… “airport”, “meeting”</span>
+        ) : (
+          <span className="flex-1 min-w-0 flex items-center gap-3">
             <span className="text-[14px] text-cyan font-semibold shrink-0">{search === 'listening' ? 'Listening…' : 'Finding…'}</span>
-            <div className="flex-1 overflow-hidden"><Wave bars={22} height={32} /></div>
-          </motion.div>
+            <span className="flex-1 overflow-hidden"><Wave bars={18} height={28} /></span>
+          </span>
         )}
+        <span aria-hidden className="w-[46px] h-[46px] rounded-full grad-btn grid place-items-center shrink-0">{search === 'listening' ? <Square size={16} /> : <Mic size={20} />}</span>
+      </motion.button>
+
+      <AnimatePresence initial={false}>
         {query && search === 'idle' && (
-          <motion.div key="query" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} className="mb-3">
+          <motion.div key="query" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} className="mt-3">
             <Chip active onClick={() => setQuery('')} icon={<Mic size={14} className="shrink-0" />} className="max-w-full"><span className="truncate">“{query}”</span><X size={16} className="shrink-0" aria-label="Clear search" /></Chip>
           </motion.div>
         )}
         {note && search === 'idle' && (
-          <motion.p key="note" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mb-3 text-[13px] text-amber flex items-center gap-2"><MicOff size={14} />{note}</motion.p>
+          <motion.p key="note" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mt-3 text-[13px] text-amber flex items-center gap-2"><MicOff size={14} />{note}</motion.p>
         )}
       </AnimatePresence>
 
-      <div className="-mx-5 px-5 flex gap-2 overflow-x-auto no-scrollbar pb-1">
+      <div className="-mx-5 px-5 mt-4 flex gap-2 overflow-x-auto no-scrollbar pb-1">
         {FILTERS.map((f) => <Chip key={f.id} active={filter === f.id} onClick={() => setFilter(f.id)} className="shrink-0">{f.label}</Chip>)}
       </div>
 
       {nothing ? (
         <EmptyState icon={<Mic size={26} />} title={`Nothing matches “${query}”. Try another word.`} action="Clear search" onAction={() => setQuery('')} />
       ) : (
-        <motion.div key={filter + '|' + query} variants={stagger} initial="hidden" animate="show" className="pt-6 pb-8 space-y-7">
-          {filter === 'foryou' && !searching && (
-            <motion.section variants={item}>
-              <SectionTitle aside={goalLabel}>{goalLabel ? 'For your goal' : 'Picked for you'}</SectionTitle>
-              <PhotoCard image={best.image} side="cover" minH={220} onClick={() => navigate(`/scenario/${best.id}`)} className="!border-cyan/60">
-                <div className="flex items-center gap-2">
-                  <Pill tone="solid">{best.level} · {best.minutes} min</Pill>
-                  {locked(best) && <LockBadge />}
-                </div>
-                <div className="flex items-end gap-3 mt-3">
-                  <div className="flex-1 min-w-0">
-                    <div className="font-display font-extrabold text-[24px] leading-tight">{best.title}</div>
-                    <div className="text-[14px] text-muted mt-1 truncate">{best.missions[0]}</div>
-                  </div>
-                  <span aria-hidden className="w-9 h-9 rounded-full grid place-items-center text-cyan border border-cyan/60 shrink-0"><ArrowRight size={18} /></span>
-                </div>
-              </PhotoCard>
+        <motion.div key={filter + '|' + query} variants={stagger} initial="hidden" animate="show" className="pt-5 pb-8 space-y-7">
+          {/* For you: one 2-column grid of photo tiles (Connect, the best match, the story, then everything else) */}
+          {filter === 'foryou' && (
+            <motion.section variants={item} className="grid grid-cols-2 gap-3">
+              {!searching && (
+                <GridTile image={SCENE_CONNECT} tag="Real people" tone="amber" icon={<Users size={11} strokeWidth={2.6} />} title="Bolo Connect"
+                  meta={oldServer ? 'Not available right now' : 'Talk to real people'} onClick={() => navigate('/community')} />
+              )}
+              {ordered.slice(0, searching ? 0 : 1).map((s) => (
+                <GridTile key={s.id} image={s.image} tag={goalMatches.length ? 'For your goal' : 'Picked for you'} tone="amber" highlight
+                  title={s.title} meta={`${s.level} · ${s.minutes} min`} pro={locked(s)} onClick={() => navigate(`/scenario/${s.id}`)} />
+              ))}
+              {storyOn && (
+                <GridTile image={ep?.image ?? HERO.story} tag="Story" tone="rose" title={STORY.title} meta={`Season 1 · Ep ${episode}`} onClick={() => navigate('/story')} />
+              )}
+              {ordered.slice(searching ? 0 : 1).map((s) => (
+                <GridTile key={s.id} image={s.image} tag="Roleplay" tone="cyan" title={s.title} meta={`${s.level} · ${s.minutes} min`} pro={locked(s)} onClick={() => navigate(`/scenario/${s.id}`)} />
+              ))}
+              {games.map((g) => {
+                const Icon = iconFor(g.icon);
+                return <GridTile key={g.id} image={g.image} tag="Game" tone="amber" icon={<Icon size={11} strokeWidth={2.6} />} title={g.title} meta={g.blurb} onClick={() => navigate(`/game/${g.id}`)} />;
+              })}
+              {companions.map((c) => (
+                <GridTile key={c.id} image={c.image} tag="Companion" tone="mint" title={c.name} meta={c.role.replace(/^The /, '')} pro={!!c.pro && plan === 'free'}
+                  imgClass="object-[50%_20%]" onClick={() => navigate(`/companion/${c.id}`)} />
+              ))}
             </motion.section>
           )}
 
-          {show('scenarios') && scenarios.length > 0 && (
+          {filter === 'scenarios' && scenarios.length > 0 && (
             <motion.section variants={item}>
-              <SectionTitle aside={`${scenarios.length} ${scenarios.length === 1 ? 'scene' : 'scenes'}`}>Scenarios</SectionTitle>
-              <motion.div variants={stagger} className="grid grid-cols-2 gap-3">
-                {scenarios.map((s) => (
-                  <motion.div key={s.id} variants={item}>
-                    <PhotoCard image={s.image} side="cover" minH={150} onClick={() => navigate(`/scenario/${s.id}`)}>
-                      {locked(s) && <span className="absolute top-3 right-3" role="img" aria-label="Pro"><Pill tone="amber" icon={<Lock size={13} />}>Pro</Pill></span>}
-                      <div className="font-display font-bold text-[15px] leading-tight">{s.title}</div>
-                      <div className="text-[12px] text-muted mt-1">{s.level} · {s.minutes} min</div>
-                    </PhotoCard>
-                  </motion.div>
+              <SectionTitle className="!items-center" aside={levels.length > 1 ? (
+                <span className="relative inline-flex">
+                  <select aria-label="Filter scenarios by level" value={levelOn} onChange={(e) => { haptic(); setLevel(e.target.value); }}
+                    className="appearance-none glass h-11 rounded-full pl-4 pr-9 text-[13px] font-semibold text-ink cursor-pointer">
+                    <option value="">All levels</option>
+                    {levels.map((l) => <option key={l} value={l}>Level {l}</option>)}
+                  </select>
+                  <ChevronDown size={16} aria-hidden className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-muted" />
+                </span>
+              ) : undefined}>
+                Scenarios <span className="text-muted font-semibold text-[14px]">· {shown.length}</span>
+              </SectionTitle>
+              <div className={filter === 'scenarios' ? 'grid grid-cols-2 gap-3' : '-mx-5 px-5 flex gap-3 overflow-x-auto no-scrollbar pb-2'}>
+                {shown.map((s) => (
+                  <LessonCard key={s.id} image={s.image} title={s.title} subtitle={s.place} pro={locked(s)} onClick={() => navigate(`/scenario/${s.id}`)}
+                    className={filter === 'scenarios' ? 'w-full' : 'w-[190px] shrink-0'}
+                    tags={<><TagChip tone="cyan">{s.level}</TagChip><TagChip tone="amber" icon={<Clock size={11} strokeWidth={2.6} />}>{s.minutes} min</TagChip></>} />
                 ))}
-              </motion.div>
+              </div>
             </motion.section>
           )}
 
-          {show('games') && games.length > 0 && (
+          {filter === 'games' && games.length > 0 && (
             <motion.section variants={item}>
               <SectionTitle>Voice games</SectionTitle>
-              <div className="grid grid-cols-4 gap-2">
+              <div className="grid grid-cols-2 gap-3">
                 {games.map((g) => {
                   const Icon = iconFor(g.icon);
-                  return (
-                    <motion.button key={g.id} type="button" whileTap={{ scale: 0.95 }} transition={spring} onClick={() => { haptic(); navigate(`/game/${g.id}`); }}
-                      className="glass rounded-xl2 min-h-[112px] px-1 py-3.5 flex flex-col items-center gap-2.5 text-center">
-                      <IconBadge size={44}><Icon size={20} strokeWidth={2.2} /></IconBadge>
-                      <span className="font-display font-bold text-[12px] leading-tight">{g.title}</span>
-                    </motion.button>
-                  );
+                  return <PhotoTile key={g.id} image={g.image} tag="Game" tone="amber" icon={<Icon size={11} strokeWidth={2.6} />} title={g.title} meta={<span className="block whitespace-normal line-clamp-2">{g.blurb}</span>} onClick={() => navigate(`/game/${g.id}`)} className="h-[176px]" />;
                 })}
               </div>
             </motion.section>
           )}
 
-          {show('stories') && storyOn && (
+          {filter === 'stories' && storyOn && (
             <motion.section variants={item}>
               <SectionTitle>Story</SectionTitle>
-              <PhotoCard image={ep?.image ?? HERO.story} side="right" minH={170} onClick={() => navigate('/story')}>
-                <div className="max-w-[68%]">
-                  <div className="text-[13px] text-muted">Episode {episode} of 5</div>
-                  <div className="font-display font-extrabold text-[22px] leading-tight mt-1">{STORY.title}</div>
-                  <Bar value={(Math.min(5, storyProgress) / 5) * 100} className="mt-4 !h-2.5" />
-                </div>
-              </PhotoCard>
+              <PhotoTile image={ep?.image ?? HERO.story} tag="Story" tone="rose" title={<span className="text-[20px]">{STORY.title}</span>} meta={`Season 1 · Episode ${episode} of 5`} onClick={() => navigate('/story')} className="w-full h-[180px]">
+                <span className="mt-3 block h-2 rounded-full bg-white/25 overflow-hidden" role="img" aria-label={`${Math.min(5, storyProgress)} of 5 episodes played`}>
+                  <span className="block h-full rounded-full bg-amber" style={{ width: `${(Math.min(5, storyProgress) / 5) * 100}%` }} />
+                </span>
+              </PhotoTile>
             </motion.section>
           )}
 
-          {show('companions') && companions.length > 0 && (
+          {filter === 'companions' && companions.length > 0 && (
             <motion.section variants={item}>
               <SectionTitle>Companions</SectionTitle>
-              <div className="-mx-5 px-5 flex gap-2 overflow-x-auto no-scrollbar">
+              <div className="-mx-5 px-5 flex gap-3 overflow-x-auto no-scrollbar pb-2">
                 {companions.map((c) => (
-                  <motion.button key={c.id} whileTap={{ scale: 0.94 }} transition={spring} onClick={() => navigate(`/companion/${c.id}`)} className="shrink-0 w-[80px] py-2 flex flex-col items-center gap-2 rounded-2xl">
-                    <MiniOrb size={56} image={c.image}>{c.name[0]}</MiniOrb>
-                    <span className="text-[13px] font-semibold">{c.name}</span>
-                    {c.pro && plan === 'free' ? <span className="text-[12px] text-amber flex items-center gap-1 -mt-1.5"><Lock size={11} />Pro</span> : <span className="text-[12px] text-dim -mt-1.5 truncate max-w-full">{c.tags[0]}</span>}
-                  </motion.button>
+                  <PhotoTile key={c.id} image={c.image} tag="Companion" tone="mint" title={c.name} meta={c.role.replace(/^The /, '')} pro={!!c.pro && plan === 'free'}
+                    onClick={() => navigate(`/companion/${c.id}`)} className="w-[140px] h-[180px] shrink-0" imgClass="object-[50%_20%]" />
                 ))}
               </div>
             </motion.section>
@@ -178,5 +198,28 @@ export default function Explore() {
         </motion.div>
       )}
     </Screen>
+  );
+}
+
+const SCENE_CONNECT = '/img/scenes/cafe.jpg';
+type Tone = 'cyan' | 'mint' | 'amber' | 'rose';
+const DOT: Record<Tone, string> = { cyan: 'bg-violet', mint: 'bg-mint', amber: 'bg-amber', rose: 'bg-rose' };
+
+/** For-you grid tile: ~190px photo, category tag top-left (white on a dark pill, or a solid amber pill when highlighted), title and meta bottom-left over a dark fade. */
+function GridTile({ image, tag, tone, icon, title, meta, pro, highlight, imgClass = '', onClick }: {
+  image?: string; tag: string; tone: Tone; icon?: ReactNode; title: string; meta?: string; pro?: boolean; highlight?: boolean; imgClass?: string; onClick: () => void;
+}) {
+  return (
+    <motion.button type="button" whileTap={{ scale: 0.97 }} transition={spring} onClick={() => { haptic(); onClick(); }}
+      className="relative isolate overflow-hidden h-[190px] min-w-0 rounded-[24px] grad-btn text-white text-left flex flex-col justify-end p-3.5 shadow-[var(--card-shadow)]">
+      <Img src={image} className={`absolute inset-0 -z-20 w-full h-full object-cover ${imgClass}`} />
+      <span aria-hidden className="absolute inset-0 -z-10" style={{ background: 'linear-gradient(180deg, rgb(0 0 0 / 0.22) 0%, rgb(0 0 0 / 0) 26%, rgb(0 0 0 / 0) 40%, rgb(0 0 0 / 0.82) 100%)' }} />
+      <span className={`absolute top-3 left-3 max-w-[calc(100%-24px)] inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full text-[10.5px] font-extrabold tracking-[0.06em] uppercase ${highlight ? 'bg-amber text-black/85' : 'bg-black/60 text-white backdrop-blur-sm'}`}>
+        {icon ?? <span aria-hidden className={`w-1.5 h-1.5 rounded-full shrink-0 ${highlight ? 'bg-black/70' : DOT[tone]}`} />}<span className="truncate">{tag}</span>
+      </span>
+      {pro && <span className="absolute top-3 right-3"><ProBadge /></span>}
+      <span className="block font-display font-extrabold text-[16px] leading-tight line-clamp-2">{title}</span>
+      {meta && <span className="block mt-1 text-[12px] font-semibold text-white/85 leading-snug line-clamp-2">{meta}</span>}
+    </motion.button>
   );
 }

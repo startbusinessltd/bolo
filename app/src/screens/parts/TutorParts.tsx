@@ -1,6 +1,6 @@
 // Shared pieces for the Tutor area: correction-mode sheet, in-call help cards, plan helpers, a small trend line.
 import { AnimatePresence, motion } from 'framer-motion';
-import { BookOpen, Check, ChevronDown, ClipboardCheck, Drama, GraduationCap, Layers, Mic, SpellCheck, Volume2, X, type LucideIcon } from 'lucide-react';
+import { BookOpen, Check, ChevronDown, ChevronRight, ClipboardCheck, Drama, GraduationCap, Layers, Mic, PencilLine, SpellCheck, Volume2, X, type LucideIcon } from 'lucide-react';
 import { useState } from 'react';
 import { Chip, IconButton, Sheet, spring } from '@/components/ui';
 import type { Plan, PlanDay, Teach } from '@/lib/api';
@@ -44,31 +44,27 @@ export function CorrectionModeSheet({ open, onClose, note }: { open: boolean; on
 
 // ------------------------------------------------------------------ in-call cards
 
-/** Supportive correction card: what was said, a natural version, why, plus optional "more natural" and pronunciation tips. */
+/** Supportive correction card: what was said → a natural version, why, plus optional "more natural" and pronunciation tips. Tap it to learn why. */
 export function CorrectionCard({ correction, onDismiss, onExplain }: { correction: Correction; onDismiss: () => void; onExplain: () => void }) {
   return (
-    <div className="bg-surface border border-cyan/60 rounded-[24px] p-4" role="status">
-      <div className="flex items-start gap-2">
-        <div className="flex-1 min-w-0">
-          <div className="text-[12px] font-semibold text-cyan">A more natural way</div>
-          <div className="mt-1.5 text-[15px] leading-snug">
-            <span className="text-muted">{correction.wrong}</span>
-            <span className="text-dim mx-1.5">→</span>
-            <span className="text-mint font-bold">{correction.right}</span>
-          </div>
-          {correction.note && <p className="mt-1.5 text-[13px] text-muted leading-snug" style={NATIVE_FONT}>{correction.note}</p>}
-          {correction.better && <p className="mt-1.5 text-[13px] leading-snug"><span className="font-semibold text-cyan">More natural: </span><span className="text-ink/90">{correction.better}</span></p>}
+    <div className="btn-mango rounded-[20px] pl-3 pr-1.5 py-2.5 flex items-start gap-2" role="status">
+      <button onClick={() => { haptic(); onExplain(); }} aria-label={`Explain: ${correction.wrong} to ${correction.right}`} className="flex-1 min-w-0 min-h-[44px] flex items-start gap-3 text-left">
+        <span className="w-9 h-9 rounded-[11px] bg-black/10 grid place-items-center shrink-0 mt-0.5"><PencilLine size={17} strokeWidth={2.6} /></span>
+        <span className="flex-1 min-w-0">
+          <span className="block font-display font-extrabold text-[15px] leading-snug">
+            <s className="opacity-70">{correction.wrong}</s><span className="mx-1.5">→</span>{correction.right}
+          </span>
+          {correction.note && <span className="block mt-0.5 text-[12px] font-semibold leading-snug" style={NATIVE_FONT}>{correction.note}</span>}
+          {correction.better && <span className="block mt-1 text-[12px] leading-snug"><span className="font-extrabold">More natural: </span>{correction.better}</span>}
           {correction.say && (
-            <p className="mt-1.5 text-[13px] text-ink/90 leading-snug flex items-start gap-1.5">
-              <Volume2 size={14} className="text-cyan shrink-0 mt-[2px]" /><span><span className="font-semibold text-cyan">Say it like: </span>{correction.say}</span>
-            </p>
+            <span className="mt-1 text-[12px] leading-snug flex items-start gap-1.5">
+              <Volume2 size={13} className="shrink-0 mt-[2px]" /><span><span className="font-extrabold">Say it like: </span>{correction.say}</span>
+            </span>
           )}
-        </div>
-        <IconButton label="Dismiss note" onClick={onDismiss} className="-mt-1 -mr-1"><X size={18} /></IconButton>
-      </div>
-      <div className="mt-2">
-        <Chip className="!text-cyan !border-cyan/60 font-semibold" icon={<BookOpen size={16} />} onClick={onExplain}>Explain</Chip>
-      </div>
+          <span className="mt-1 text-[12px] font-extrabold inline-flex items-center gap-0.5"><BookOpen size={13} className="mr-1" />Tap to learn why<ChevronRight size={14} strokeWidth={3} /></span>
+        </span>
+      </button>
+      <button onClick={() => { haptic(); onDismiss(); }} aria-label="Dismiss note" title="Dismiss note" className="w-11 h-11 -my-0.5 rounded-full grid place-items-center shrink-0 hover:bg-black/10"><X size={18} strokeWidth={2.6} /></button>
     </div>
   );
 }
@@ -78,7 +74,7 @@ export function TeachCard({ teach, onDismiss, onPractice }: { teach: Teach; onDi
   const [open, setOpen] = useState(false);
   const more = teach.points.length > 1 || teach.examples.length > 0;
   return (
-    <div className="bg-surface border border-cyan/60 rounded-[24px] p-4" role="status">
+    <div className="glass rounded-[24px] p-4" role="status">
       <div className="flex items-start gap-2">
         <span className="w-8 h-8 rounded-full grid place-items-center bg-cyan/15 text-cyan shrink-0"><GraduationCap size={17} /></span>
         <div className="flex-1 min-w-0">

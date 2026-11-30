@@ -1,16 +1,18 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { BookOpen, Check, CreditCard, Globe, GraduationCap, ScanLine, Users } from 'lucide-react';
+import { Check, CreditCard, X } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Aurora, Button, Card, IconBadge, PhotoCard, Pill, Screen, Sheet, Title, Toggle, item, spring, stagger } from '@/components/ui';
-import { HERO, PLANS } from '@/lib/data';
+import { MiniOrb } from '@/components/Orb';
+import { Button, Screen, Sheet, goBack, item, spring, stagger } from '@/components/ui';
+import { COMPANIONS, PLANS } from '@/lib/data';
 import { haptic, useStore } from '@/lib/store';
 
 type PlanId = (typeof PLANS)[number]['id'];
-const FEATURES = [
-  { Icon: Globe, label: 'All languages' }, { Icon: Users, label: 'All companions' }, { Icon: BookOpen, label: 'Stories' },
-  { Icon: ScanLine, label: 'Heatmaps' }, { Icon: GraduationCap, label: 'Exam practice' },
-];
+const FEATURES = ['All languages and companions', 'Stories and pronunciation heatmaps', 'Exam speaking practice'];
+const TAG: Record<string, { text: string; cls: string }> = {
+  pro: { text: 'Best', cls: 'text-amber' },
+  family: { text: '4 seats', cls: 'text-cyan' },
+};
 const inr = (n: number) => '₹' + n.toLocaleString('en-IN');
 
 export default function Membership() {
@@ -23,6 +25,7 @@ export default function Membership() {
   const [activated, setActivated] = useState(false);
   const plan = PLANS.find((p) => p.id === selected) ?? PLANS[1];
   const isCurrent = selected === current;
+  const faces = COMPANIONS.slice(0, 5);
 
   const start = () => {
     if (selected === 'free') { setStore({ plan: 'free' }); return; }
@@ -31,66 +34,68 @@ export default function Membership() {
   const activate = () => { setStore({ plan: selected }); setActivated(true); haptic([30, 40, 80]); };
 
   return (
-    <Screen back footer={
+    <Screen footer={
       <>
-        <Button disabled={isCurrent} onClick={start}>{isCurrent ? `You are on ${plan.name}` : selected === 'free' ? 'Switch to Free' : `Start ${plan.name}`}</Button>
-        <p className="text-[12px] text-muted text-center mt-2">Cancel anytime. No hidden charges.</p>
+        <button disabled={isCurrent} onClick={() => { haptic(); start(); }}
+          className={`w-full min-h-[58px] rounded-[18px] font-display font-extrabold text-[17px] ${selected === 'free' ? 'bg-surface2 text-ink' : 'btn-mango'} ${isCurrent ? 'opacity-40 cursor-not-allowed' : ''}`}>
+          {isCurrent ? `You are on ${plan.name}` : selected === 'free' ? 'Switch to Free' : `Start ${plan.name}`}
+        </button>
+        <p className="text-[12px] text-muted text-center mt-2.5">Cancel anytime. No hidden charges.</p>
       </>
     }>
-      <Aurora />
-      <motion.div variants={stagger} initial="hidden" animate="show" className="flex flex-col gap-3 pb-4">
-        <motion.div variants={item}>
-          <PhotoCard image={HERO.membership} side="cover" minH={200}>
-            <Title lead="Speak more, unlock everything">Choose your <em>plan</em></Title>
-          </PhotoCard>
+      <motion.div variants={stagger} initial="hidden" animate="show" className="flex flex-col gap-3.5 pt-1 pb-4">
+        <motion.div variants={item} className="flex items-center justify-between">
+          <motion.button whileTap={{ scale: 0.92 }} onClick={() => { haptic(); goBack(navigate); }} aria-label="Close" className="glass w-11 h-11 rounded-[14px] grid place-items-center"><X size={20} /></motion.button>
         </motion.div>
 
-        <motion.div variants={item}>
-          <Card className="flex items-center gap-3">
-            <div className="flex-1 min-w-0">
-              <div className="font-display font-bold text-[16px]">Yearly · save 40%</div>
-              <div className="text-[13px] text-muted">{yearly ? 'Billed once a year' : 'Billed every month'}</div>
-            </div>
-            <Toggle on={yearly} onChange={setYearly} label="Yearly billing, save 40%" />
-          </Card>
+        <motion.div variants={item} className="flex items-center gap-3.5">
+          <div className="flex shrink-0" aria-hidden>
+            {faces.map((c, i) => (
+              <span key={c.id} className={`rounded-full ring-[3px] ring-bg ${i ? '-ml-3' : ''}`}><MiniOrb image={c.image} size={40}>{c.name[0]}</MiniOrb></span>
+            ))}
+          </div>
+          <span className="text-[13px] font-bold text-muted">All {COMPANIONS.length} companions with Pro</span>
         </motion.div>
 
-        <div role="radiogroup" aria-label="Plans" className="flex flex-col gap-3">
+        <motion.h1 variants={item} className="font-display font-extrabold text-[30px] leading-[1.12] tracking-tight">Talk more. <span className="text-amber">Grow faster.</span></motion.h1>
+
+        <motion.div variants={item} role="radiogroup" aria-label="Billing" className="flex gap-1 p-1 rounded-[16px] bg-surface2">
+          {[{ v: false, label: 'Monthly' }, { v: true, label: 'Yearly · save 40%' }].map((o) => (
+            <button key={o.label} role="radio" aria-checked={yearly === o.v} onClick={() => { haptic(); setYearly(o.v); }}
+              className={`flex-1 min-h-[44px] rounded-[12px] font-display font-extrabold text-[14px] transition-colors ${yearly === o.v ? 'bg-ink text-bg' : 'text-muted'}`}>{o.label}</button>
+          ))}
+        </motion.div>
+
+        <div role="radiogroup" aria-label="Plans" className="flex flex-col gap-2.5">
           {PLANS.map((p) => {
             const on = p.id === selected;
-            const rec = 'recommended' in p && p.recommended;
             const price = yearly ? p.year : p.month;
+            const tag = p.id === current ? { text: 'Current', cls: 'text-mint' } : TAG[p.id];
             return (
               <motion.div key={p.id} variants={item}>
                 <motion.button role="radio" aria-checked={on} onClick={() => { haptic(); setSelected(p.id); }} whileTap={{ scale: 0.98 }} transition={spring}
-                  className={`w-full text-left glass rounded-xl3 p-4 transition-colors ${rec || on ? '!border-cyan/60' : ''} ${on ? '!bg-cyan/10' : ''}`}>
-                  <div className="flex items-center gap-3">
-                    <span className={`w-6 h-6 rounded-full grid place-items-center shrink-0 border-2 ${on ? 'bg-cyan border-cyan text-white' : 'border-ink/25'}`}>{on && <Check size={14} strokeWidth={3} />}</span>
-                    <div className="flex-1 min-w-0 flex items-center gap-2 flex-wrap">
-                      <span className="font-display font-bold text-[18px]">{p.name}</span>
-                      {rec && <Pill tone="solid">Recommended</Pill>}
-                      {p.id === current && <Pill tone="mint" icon={<Check size={13} aria-hidden />}>Current</Pill>}
-                    </div>
-                    <div className="text-right shrink-0 overflow-hidden">
-                      <AnimatePresence mode="popLayout" initial={false}>
-                        <motion.div key={price} initial={{ y: 14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -14, opacity: 0 }} transition={{ duration: 0.25 }} className="font-display font-extrabold text-[28px] leading-none tabular-nums">{price === 0 ? 'Free' : inr(price)}</motion.div>
-                      </AnimatePresence>
-                      {price > 0 && <div className="text-[12px] text-muted mt-1">{yearly ? 'per year' : 'per month'}</div>}
-                    </div>
-                  </div>
-                  <p className="text-[13px] text-muted mt-3 leading-snug">{p.line}{price > 0 && yearly ? ` · ${inr(Math.round(p.year / 12))}/mo` : ''}</p>
+                  className={`w-full text-left rounded-[22px] p-4 border-2 flex items-center gap-3 ${on ? 'border-amber bg-amber/10' : 'glass !border-2'}`}>
+                  <span className={`w-6 h-6 rounded-full grid place-items-center shrink-0 border-[2.5px] ${on ? 'border-amber' : 'border-ink/20'}`}>{on && <span className="w-3 h-3 rounded-full bg-amber" />}</span>
+                  <span className="flex-1 min-w-0">
+                    <span className="block font-display font-extrabold text-[17px]">{p.name}{tag && <span className={`ml-1.5 text-[11px] font-extrabold uppercase tracking-wide ${tag.cls}`}>{tag.text}</span>}</span>
+                    <span className="block text-[13px] text-muted leading-snug">{p.line}</span>
+                  </span>
+                  <span className="text-right shrink-0 overflow-hidden">
+                    <AnimatePresence mode="popLayout" initial={false}>
+                      <motion.span key={price} initial={{ y: 14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -14, opacity: 0 }} transition={{ duration: 0.25 }} className="block font-display font-extrabold text-[20px] leading-none tabular-nums">{inr(price)}</motion.span>
+                    </AnimatePresence>
+                    <span className="block text-[11px] text-muted mt-1">{price === 0 ? 'forever' : yearly ? `per year · ${inr(Math.round(p.year / 12))}/mo` : 'per month'}</span>
+                  </span>
                 </motion.button>
               </motion.div>
             );
           })}
         </div>
 
-        <motion.div variants={item} className="font-display font-bold text-[16px] mt-2">What you unlock</motion.div>
-        <motion.div variants={item} className="grid grid-cols-3 gap-3">
-          {FEATURES.map(({ Icon, label }) => (
-            <div key={label} className="glass rounded-xl2 px-2 py-4 flex flex-col items-center gap-2.5 text-center">
-              <IconBadge tone="soft" size={44}><Icon size={20} /></IconBadge>
-              <div className="text-[13px] font-semibold leading-tight">{label}</div>
+        <motion.div variants={item} className="glass rounded-[22px] px-4 py-3.5 flex flex-col gap-2.5">
+          {FEATURES.map((f) => (
+            <div key={f} className="flex items-center gap-3 text-[14px] font-bold">
+              <span className="w-6 h-6 rounded-full grid place-items-center bg-mint text-white shrink-0"><Check size={14} strokeWidth={3} aria-hidden /></span>{f}
             </div>
           ))}
         </motion.div>
@@ -108,7 +113,7 @@ export default function Membership() {
           ) : (
             <motion.div key="ask" exit={{ opacity: 0 }} className="flex flex-col gap-4 pb-1">
               <div className="flex items-start gap-3">
-                <IconBadge tone="soft" size={44}><CreditCard size={20} /></IconBadge>
+                <span className="w-11 h-11 rounded-full grid place-items-center bg-amber/15 text-amber shrink-0"><CreditCard size={20} /></span>
                 <div>
                   <h2 className="font-display font-bold text-xl leading-tight">Payments are not connected in this build</h2>
                   <p className="text-muted text-[14px] mt-1">Nothing will be charged. You can switch on demo access to try {plan.name} ({yearly ? `${inr(plan.year)} a year` : `${inr(plan.month)} a month`}).</p>

@@ -1,5 +1,5 @@
 import { motion, useAnimationControls } from 'framer-motion';
-import { ArrowRight, Delete, Loader2, Pencil, RotateCcw, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Delete, Loader2, Pencil, RotateCcw, ShieldCheck, Smartphone } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { BrandLine, maskMobile } from '@/components/BrandLine';
@@ -37,7 +37,7 @@ function Keypad({ onKey, disabled }: { onKey: (k: string) => void; disabled: boo
         <motion.button key={k} type="button" whileTap={disabled ? undefined : { scale: 0.93 }} transition={spring} disabled={disabled}
           aria-label={k === 'back' ? 'Delete last digit' : k}
           onClick={() => { haptic(); onKey(k); }}
-          className={`h-[58px] rounded-2xl grid place-items-center font-display font-bold text-[24px] tabular-nums text-ink select-none ${k === 'back' ? 'bg-transparent' : 'bg-ink/5 hairline'} ${disabled ? 'opacity-50' : ''}`}>
+          className={`h-[58px] rounded-[18px] grid place-items-center font-display font-extrabold text-[24px] tabular-nums text-ink select-none ${k === 'back' ? 'bg-transparent text-muted' : 'glass'} ${disabled ? 'opacity-50' : ''}`}>
           {k === 'back' ? <Delete size={24} aria-hidden /> : k}
         </motion.button>
       ))}
@@ -181,13 +181,21 @@ export default function Login() {
       }>
       <Aurora />
       <motion.div key={step} variants={stagger} initial="hidden" animate="show" className="min-h-full flex flex-col pt-2 pb-2">
+        <motion.div variants={item} className="flex items-center justify-between min-h-[44px] mb-4">
+          <div className="font-display font-extrabold text-[26px] tracking-[-0.04em] text-ink leading-none">bolo<span className="text-amber">.</span></div>
+          <span className="inline-flex items-center gap-1.5 px-3 h-8 rounded-full bg-mint/15 text-mint text-[12px] font-bold"><ShieldCheck size={14} aria-hidden />Secure sign-in</span>
+        </motion.div>
         {step === 'number'
           ? <Heading lead="Sign in with your mobile">Welcome to <em>Bolo</em></Heading>
           : <Heading lead={`Sent to ${maskMobile(digits)}`}>Enter the <em>code</em></Heading>}
 
         {step === 'number' ? (
-          <motion.div variants={item}>
-            <div className="flex items-baseline gap-3 font-display font-extrabold text-[30px] leading-none tabular-nums tracking-tight mt-3" role="status" aria-label={`Mobile number plus 91 ${digits.split('').join(' ')}`}>
+          <motion.div variants={item} className="glass rounded-xl3 p-5">
+            <div className="flex items-center gap-3 mb-4">
+              <span className="shrink-0 w-10 h-10 rounded-[13px] bg-cyan/10 text-cyan grid place-items-center"><Smartphone size={20} aria-hidden /></span>
+              <span className="font-display font-extrabold text-[15px] text-ink">Your mobile number</span>
+            </div>
+            <div className="flex items-baseline gap-3 font-display font-extrabold text-[28px] leading-none tabular-nums tracking-tight" role="status" aria-label={`Mobile number plus 91 ${digits.split('').join(' ')}`}>
               <span className="text-muted">+91</span>
               <span aria-hidden className="flex gap-3">
                 {[shown.slice(0, 5), shown.slice(5)].map((g, gi) => (
@@ -201,11 +209,11 @@ export default function Login() {
             <p className="text-[13px] text-muted mt-3">We will text you a 6-digit code.</p>
           </motion.div>
         ) : (
-          <motion.div variants={item}>
+          <motion.div variants={item} className="glass rounded-xl3 p-5">
             <Chip icon={<Pencil size={15} />} onClick={changeNumber}>Change number</Chip>
             <motion.div animate={shake} className="flex justify-between gap-2 mt-5" role="status" aria-label={`Code, ${code.length} of 6 digits entered`}>
               {Array.from({ length: 6 }, (_, i) => (
-                <div key={i} aria-hidden className={`flex-1 max-w-[52px] h-[58px] rounded-2xl grid place-items-center bg-surface font-display font-extrabold text-[24px] tabular-nums text-ink border transition-colors ${msg?.tone === 'rose' ? 'border-rose/60' : i === code.length ? 'border-cyan/60' : 'border-ink/10'}`}>
+                <div key={i} aria-hidden className={`flex-1 max-w-[52px] h-[58px] rounded-[16px] grid place-items-center font-display font-extrabold text-[24px] tabular-nums text-ink border-2 transition-colors ${msg?.tone === 'rose' ? 'border-rose/60 bg-rose/5' : i === code.length ? 'border-cyan bg-cyan/5' : code[i] ? 'border-transparent bg-cyan/10' : 'border-transparent bg-ink/5'}`}>
                   {code[i] ?? ''}
                 </div>
               ))}

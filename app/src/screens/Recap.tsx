@@ -1,14 +1,14 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, CloudOff, CloudUpload, Layers, Loader2, RotateCcw, SearchX, Volume2, X } from 'lucide-react';
+import { Check, CloudOff, CloudUpload, Flame, Layers, Loader2, Play, Plus, RotateCcw, SearchX, Volume2, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Orb } from '@/components/Orb';
 import { useOldServer, useOnline } from '@/components/Safety';
-import { Aurora, Button, Card, Chip, CountUp, EmptyState, IconButton, Ring, Screen, Swoosh, Title, item, stagger } from '@/components/ui';
+import { Aurora, Button, Card, Chip, CountUp, EmptyState, IconButton, Img, Ring, Screen, item, stagger } from '@/components/ui';
 import { api } from '@/lib/api';
 import { companionById } from '@/lib/data';
 import { onOwedSettled, owedEvents, settle } from '@/lib/owed';
-import { useStore, type Turn } from '@/lib/store';
+import { haptic, useStore, type Turn } from '@/lib/store';
 import { speak, stopSpeaking } from '@/lib/voice';
 import { NATIVE_FONT } from './parts/CoreExplainSheet';
 
@@ -32,6 +32,9 @@ export default function Recap() {
   const [failed, setFailed] = useState(false);
   const [short, setShort] = useState(false);   // the server said there was too little speech
   const [attempt, setAttempt] = useState(0);
+  const streak = useStore((s) => s.streak);
+  // fixes the learner marked as known on this screen (hidden here only)
+  const [known, setKnown] = useState<number[]>([]);
 
   // XP is only "earned" once the server has said so (`session.credited`, written by lib/sync.ts). Until then this
   // screen says what is really true: being sent, waiting on this phone for a connection, or not accepted.
@@ -97,6 +100,9 @@ export default function Recap() {
   const saved = credited !== undefined;
   const xpNote = saved ? ' Your XP is saved.' : xpState === 'later' ? (session && session.xp > 0 ? ' The talk is kept on this phone; its XP is added once it reaches Bolo.' : ' The talk is kept on this phone.') : '';
 
+  const shownFixes = fixes.filter((_, i) => !known.includes(i));
+  const shortSummary = session.summary && session.summary.length <= 72 ? session.summary : '';
+
   return (
     <Screen
       footer={done ? (
@@ -115,65 +121,63 @@ export default function Recap() {
       <Aurora />
       <AnimatePresence mode="wait">
         {!done ? (
-          <motion.div key="thinking" exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.25 }} className="h-full flex flex-col items-center justify-center text-center pb-10" aria-busy="true">
-            <Orb size={120} image={companion.image} state="thinking">{companion.name[0]}</Orb>
-            <p className="font-display font-bold text-[20px] -mt-2">Analysing {length} of speech…</p>
-            <p className="mt-2 text-[14px] text-muted">Fluency, grammar and pronunciation</p>
+          <motion.div key="thinking" exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.25 }} className="h-full flex flex-col items-center justify-center text-center gap-6 pb-10" aria-busy="true">
+            <Orb size={96} image={companion.image} state="thinking">{companion.name[0]}</Orb>
+            <div className="-mt-6">
+              <h1 className="font-display font-extrabold text-[26px] leading-tight tracking-tight">{companion.name} is reviewing your call</h1>
+              <p className="mt-2.5 text-[16px] text-muted">Analysing {length} of speech…</p>
+            </div>
+            <div className="w-full h-3 rounded-full bg-ink/10 overflow-hidden" role="progressbar" aria-label="Analysing">
+              <motion.div className="h-full w-2/5 rounded-full bg-amber" animate={{ x: ['-100%', '260%'] }} transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }} />
+            </div>
+            <div className="glass w-full rounded-[20px] p-4 text-left">
+              <div className="text-[12px] font-extrabold tracking-[0.08em] uppercase text-amber">Quick tip</div>
+              <p className="mt-1.5 text-[15px] font-semibold leading-snug">Look at your recap right after the call — fixes stick better while the chat is fresh.</p>
+            </div>
           </motion.div>
         ) : (
-          <motion.div key="reveal" variants={stagger} initial="hidden" animate="show" className="pt-3 pb-6 flex flex-col gap-3">
-            <motion.div variants={item} className="mb-2">
-              <Title lead="Session complete">Well <em>done</em></Title>
+          <motion.div key="reveal" variants={stagger} initial="hidden" animate="show" className="pt-1 pb-6 flex flex-col gap-3.5">
+            {/* top row */}
+            <motion.div variants={item} className="flex items-center justify-between">
+              <IconButton label="Close recap" onClick={goHome} className="!rounded-[14px] !bg-surface shadow-[var(--card-shadow)]"><X size={20} /></IconButton>
+              {streak > 0 && (
+                <span className="h-9 px-3 rounded-full inline-flex items-center gap-1.5 bg-amber/15 text-amber font-display font-extrabold text-[13px]">
+                  <Flame size={15} fill="currentColor" />{streak}-day streak!
+                </span>
+              )}
             </motion.div>
 
-            <motion.div variants={item}>
-              <Card glow className="relative overflow-hidden !p-5">
-                <Swoosh />
-                <div className="relative">
-                  {saved ? (
-                    <>
-                      <div className="font-display font-bold text-[16px]">You earned</div>
-                      <div className="mt-2 font-display font-extrabold text-[56px] leading-none text-cyan tabular-nums">
-                        +<CountUp to={credited} duration={1.2} /><span className="ml-2 text-[18px] font-semibold text-muted">XP</span>
-                      </div>
-                      <p className="mt-3 text-[13px] text-muted flex items-center gap-1.5"><Check size={14} strokeWidth={3} className="text-mint shrink-0" aria-hidden /><span>{credited > 0 ? (session.xpCapped ? 'Saved to your account. Today’s limit of 600 XP is reached, so only part of this talk’s XP was added.' : 'Saved to your account.')
-                        : session.xpCapped ? 'Talk saved. It added no new XP: today’s limit of 600 XP is reached. XP starts again tomorrow.'
-                          : session.seconds < 30 ? 'Talk saved. Talks under 30 seconds earn no XP.'
-                            : 'Talk saved. It added no new XP: it was already counted, or today’s XP limit is reached.'}</span></p>
-                    </>
-                  ) : xpState === 'sending' ? (
-                    <div role="status">
-                      <div className="font-display font-bold text-[16px]">Saving your XP</div>
-                      <div className="mt-3 flex items-center gap-2 text-[14px] text-muted"><Loader2 size={18} className="animate-spin text-cyan" aria-hidden />Sending this talk to your account…</div>
-                    </div>
-                  ) : xpState === 'later' ? (
-                    <div role="status">
-                      <div className="flex items-center gap-2 font-display font-bold text-[16px]"><CloudOff size={18} className="text-amber shrink-0" aria-hidden />XP not saved yet</div>
-                      <p className="mt-2 text-[14px] text-ink/90">{!online ? 'Your phone is offline, so this talk is not on your account yet.' : oldServer ? 'This server cannot save talks to your account yet (your internet is fine).' : 'This talk has not reached Bolo yet, so it is not on your account.'} The talk is kept on this phone and sent again automatically. {session.xp > 0 ? `The server adds the XP then (about ${session.xp}).` : 'Talks under 30 seconds earn no XP.'}</p>
-                      <Chip className="mt-3" icon={<CloudUpload size={16} />} onClick={() => setSendTry((n) => n + 1)}>Send now</Chip>
-                    </div>
-                  ) : (
-                    <div>
-                      <div className="font-display font-bold text-[16px]">Talk saved on this phone</div>
-                      <p className="mt-2 text-[14px] text-muted">No XP was confirmed by the server for this talk.</p>
-                    </div>
-                  )}
-                  <p className="mt-3 text-[13px] text-muted">
-                    {length} with {companion.name}{session.wpm ? ` · ${session.wpm} words/min` : ''}
-                  </p>
-                </div>
-              </Card>
+            {/* header */}
+            <motion.div variants={item} className="flex items-center gap-3.5">
+              <div className="relative shrink-0">
+                <span className="block relative w-[72px] h-[72px] rounded-full overflow-hidden bg-cyan ring-[3px] ring-amber">
+                  <Img src={companion.image} className="absolute inset-0 w-full h-full object-cover" />
+                </span>
+                {credited !== undefined && credited > 0 && (
+                  <span className="absolute -right-2 -bottom-1 px-2 py-0.5 rounded-full btn-mango !shadow-none text-[12px] font-extrabold tabular-nums">+{credited} XP</span>
+                )}
+              </div>
+              <div className="min-w-0">
+                <div className="text-[12px] font-extrabold tracking-[0.08em] uppercase text-dim">Call recap · {length}</div>
+                <h1 className="mt-0.5 font-display font-extrabold text-[23px] leading-[1.2] tracking-tight" style={shortSummary ? NATIVE_FONT : undefined}>
+                  {shortSummary ? `“${shortSummary}”` : 'Session complete — well done!'}
+                </h1>
+              </div>
             </motion.div>
 
+            {/* scores */}
             {session.scores ? (
               <motion.div variants={item}>
-                <Card>
-                  <div className="font-display font-bold text-[16px]">Your scores</div>
-                  <div className="mt-4 mb-1 flex justify-around">
-                    <Ring value={session.scores.fluency} size={84} stroke={9} label="Fluency" />
-                    <Ring value={session.scores.grammar} size={84} stroke={9} label="Grammar" />
-                    <Ring value={session.scores.pronunciation} size={84} stroke={9} label="Pronunciation" />
-                  </div>
+                <Card className="!px-2 !py-4 flex">
+                  <div className="flex-1 flex justify-center"><Ring value={session.scores.fluency} size={70} stroke={8} color="rgb(var(--violet))" label="Fluency" /></div>
+                  <div className="flex-1 flex justify-center"><Ring value={session.scores.grammar} size={70} stroke={8} color="rgb(var(--amber))" label="Grammar" /></div>
+                  <div className="flex-1 flex justify-center"><Ring value={session.scores.pronunciation} size={70} stroke={8} color="rgb(var(--mint))" label="Pronunciation" /></div>
+                  {session.wpm ? (
+                    <div className="flex-1 flex flex-col items-center gap-1.5">
+                      <div className="h-[70px] grid place-items-center font-display font-extrabold text-[26px] tabular-nums"><CountUp to={session.wpm} /></div>
+                      <div className="text-[12px] text-muted">words/min</div>
+                    </div>
+                  ) : null}
                 </Card>
               </motion.div>
             ) : tooShort ? (
@@ -193,43 +197,93 @@ export default function Recap() {
               </motion.div>
             )}
 
-            {session.summary && (
-              <motion.p variants={item} className="mt-1 text-[15px] leading-relaxed text-ink/90 px-1" style={NATIVE_FONT}>{session.summary}</motion.p>
+            {/* XP status: only what the server has really confirmed */}
+            <motion.div variants={item}>
+              <Card className="!p-3.5 flex items-start gap-3">
+                {saved ? (
+                  <>
+                    <span className="w-10 h-10 rounded-[14px] grid place-items-center bg-mint/15 text-mint shrink-0"><Check size={18} strokeWidth={3} aria-hidden /></span>
+                    <div className="flex-1 min-w-0">
+                      <div className="font-display font-extrabold text-[15px]">You earned <span className="text-cyan tabular-nums">+<CountUp to={credited} duration={1.2} /> XP</span></div>
+                      <p className="mt-0.5 text-[13px] text-muted leading-snug">{credited > 0 ? (session.xpCapped ? 'Saved to your account. Today’s limit of 600 XP is reached, so only part of this talk’s XP was added.' : 'Saved to your account.')
+                        : session.xpCapped ? 'Talk saved. It added no new XP: today’s limit of 600 XP is reached. XP starts again tomorrow.'
+                          : session.seconds < 30 ? 'Talk saved. Talks under 30 seconds earn no XP.'
+                            : 'Talk saved. It added no new XP: it was already counted, or today’s XP limit is reached.'}</p>
+                    </div>
+                  </>
+                ) : xpState === 'sending' ? (
+                  <div role="status" className="flex items-center gap-3">
+                    <span className="w-10 h-10 rounded-[14px] grid place-items-center bg-cyan/10 text-cyan shrink-0"><Loader2 size={18} className="animate-spin" aria-hidden /></span>
+                    <div>
+                      <div className="font-display font-extrabold text-[15px]">Saving your XP</div>
+                      <div className="text-[13px] text-muted">Sending this talk to your account…</div>
+                    </div>
+                  </div>
+                ) : xpState === 'later' ? (
+                  <div role="status" className="flex items-start gap-3">
+                    <span className="w-10 h-10 rounded-[14px] grid place-items-center bg-amber/15 text-amber shrink-0"><CloudOff size={18} aria-hidden /></span>
+                    <div className="flex-1 min-w-0">
+                      <div className="font-display font-extrabold text-[15px]">XP not saved yet</div>
+                      <p className="mt-0.5 text-[13px] text-ink/90 leading-snug">{!online ? 'Your phone is offline, so this talk is not on your account yet.' : oldServer ? 'This server cannot save talks to your account yet (your internet is fine).' : 'This talk has not reached Bolo yet, so it is not on your account.'} The talk is kept on this phone and sent again automatically. {session.xp > 0 ? `The server adds the XP then (about ${session.xp}).` : 'Talks under 30 seconds earn no XP.'}</p>
+                      <Chip className="mt-2" icon={<CloudUpload size={16} />} onClick={() => setSendTry((n) => n + 1)}>Send now</Chip>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="flex items-start gap-3">
+                    <span className="w-10 h-10 rounded-[14px] grid place-items-center bg-ink/5 text-muted shrink-0"><CloudOff size={18} aria-hidden /></span>
+                    <div>
+                      <div className="font-display font-extrabold text-[15px]">Talk saved on this phone</div>
+                      <p className="mt-0.5 text-[13px] text-muted">No XP was confirmed by the server for this talk.</p>
+                    </div>
+                  </div>
+                )}
+              </Card>
+              <p className="mt-2 px-1 text-[13px] text-muted">{length} with {companion.name}{session.wpm ? ` · ${session.wpm} words/min` : ''}</p>
+            </motion.div>
+
+            {session.summary && !shortSummary && (
+              <motion.p variants={item} className="text-[15px] leading-relaxed text-ink/90 px-1" style={NATIVE_FONT}>{session.summary}</motion.p>
             )}
 
             {fixes.length > 0 && (
-              <motion.div variants={item} className="mt-3">
-                <div className="font-display font-bold text-[16px] mb-3">What to work on</div>
-                <div className="space-y-3">
-                  {fixes.map((f, i) => (
-                    <Card key={i} className="flex items-center gap-3">
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-start gap-2 text-[14px] text-rose">
-                          <X size={15} strokeWidth={3} className="shrink-0 mt-[3px]" />
-                          <span className="line-through decoration-rose/70">{f.wrong}</span>
+              <motion.div variants={item} className="mt-1">
+                <div className="flex items-baseline justify-between mb-2.5">
+                  <span className="font-display font-extrabold text-[16px]">Fix these next time</span>
+                  <span className="text-[12px] text-dim">{shownFixes.length} left</span>
+                </div>
+                <div className="space-y-2.5">
+                  <AnimatePresence initial={false}>
+                    {fixes.map((f, i) => known.includes(i) ? null : (
+                      <motion.div key={i} layout exit={{ opacity: 0, height: 0 }} className="glass rounded-[20px] pl-2.5 pr-2.5 py-2.5 flex items-center gap-2.5 overflow-hidden">
+                        <IconButton label={`Listen: ${f.right}`} onClick={() => say(f.right)} className="!bg-cyan/10 !text-cyan !border-transparent"><Play size={15} fill="currentColor" /></IconButton>
+                        <div className="flex-1 min-w-0">
+                          <div className="text-[14px] font-bold leading-snug">
+                            <span className="text-rose line-through decoration-rose/70">{f.wrong}</span>
+                            <span className="text-dim mx-1">→</span>
+                            <span className="text-mint">{f.right}</span>
+                          </div>
+                          {f.note && <p className="text-[12px] text-muted mt-0.5 leading-snug" style={NATIVE_FONT}>{f.note}</p>}
                         </div>
-                        <div className="flex items-start gap-2 mt-1 text-[16px] text-mint font-bold">
-                          <Check size={15} strokeWidth={3} className="shrink-0 mt-[5px]" />
-                          <span>{f.right}</span>
-                        </div>
-                        {f.note && <p className="text-[13px] text-muted mt-1.5 leading-snug" style={NATIVE_FONT}>{f.note}</p>}
-                      </div>
-                      <IconButton label={`Listen: ${f.right}`} onClick={() => say(f.right)}><Volume2 size={18} /></IconButton>
-                    </Card>
-                  ))}
+                        <button onClick={() => { haptic(); setKnown((k) => [...k, i]); }} className="shrink-0 min-h-[40px] px-3 rounded-[12px] bg-mint/15 text-mint font-display font-extrabold text-[12px]">I know it</button>
+                      </motion.div>
+                    ))}
+                  </AnimatePresence>
+                  {shownFixes.length === 0 && (
+                    <div className="rounded-[16px] p-3.5 bg-mint/10 text-mint text-[14px] font-bold text-center">All clear — nice work!</div>
+                  )}
                 </div>
               </motion.div>
             )}
 
             {(notes.length > 0 || session.kind === 'chat' || session.kind === 'scenario') && (
-              <motion.div variants={item} className="mt-3">
-                <div className="font-display font-bold text-[16px]">Your notes from this talk</div>
+              <motion.div variants={item} className="mt-1">
+                <div className="font-display font-extrabold text-[16px]">Your notes from this talk</div>
                 {notes.length > 0 ? (
                   <>
-                    <p className="mt-1 mb-3 text-[13px] text-muted">{notes.length === 1 ? 'One small polish' : `${notes.length} small polishes`} — you were understood every time.</p>
-                    <div className="space-y-3">
+                    <p className="mt-0.5 mb-2.5 text-[13px] text-muted">{notes.length === 1 ? 'One small polish' : `${notes.length} small polishes`} — you were understood every time.</p>
+                    <div className="space-y-2.5">
                       {notes.map((n, i) => (
-                        <Card key={i} className="flex items-start gap-3">
+                        <div key={i} className="glass rounded-[20px] p-3.5 flex items-start gap-3">
                           <div className="flex-1 min-w-0">
                             <div className="text-[12px] font-medium text-muted">You said</div>
                             <p className="text-[14px] text-ink/80 leading-snug">{n.said}</p>
@@ -239,8 +293,8 @@ export default function Recap() {
                             {n.c.better && <p className="text-[13px] mt-1.5 leading-snug"><span className="font-semibold text-cyan">Even more natural: </span><span className="text-ink/90">{n.c.better}</span></p>}
                             {n.c.say && <p className="text-[13px] mt-1.5 leading-snug"><span className="font-semibold text-cyan">Say it like: </span><span className="text-ink/90">{n.c.say}</span></p>}
                           </div>
-                          <IconButton label={`Listen: ${n.c.better || n.c.right}`} onClick={() => say(n.c.better || n.c.right)}><Volume2 size={18} /></IconButton>
-                        </Card>
+                          <IconButton label={`Listen: ${n.c.better || n.c.right}`} onClick={() => say(n.c.better || n.c.right)} className="!bg-cyan/10 !text-cyan !border-transparent"><Volume2 size={18} /></IconButton>
+                        </div>
                       ))}
                     </div>
                   </>
@@ -251,11 +305,14 @@ export default function Recap() {
             )}
 
             {words.length > 0 && (
-              <motion.div variants={item} className="mt-3">
-                <div className="font-display font-bold text-[16px] mb-3">New words</div>
-                <div className="flex flex-wrap gap-2">
+              <motion.div variants={item} className="mt-1">
+                <div className="rounded-[18px] px-4 py-3 flex items-start gap-2.5 bg-violet/10 text-cyan text-[13px] font-bold">
+                  <Plus size={18} strokeWidth={2.6} className="shrink-0 mt-[1px]" />
+                  <span>{words.length} new {words.length === 1 ? 'word' : 'words'} saved: {words.slice(0, 3).map((w) => w.word).join(', ')}{words.length > 3 ? '…' : ''}</span>
+                </div>
+                <div className="mt-2.5 flex flex-wrap gap-2">
                   {words.map((w) => (
-                    <Chip key={w.word} icon={<Volume2 size={14} className="text-cyan" />} onClick={() => say(w.word)}>
+                    <Chip key={w.word} className="!bg-surface !border-transparent shadow-[var(--card-shadow)]" icon={<Volume2 size={14} className="text-cyan" />} onClick={() => say(w.word)}>
                       <span className="font-semibold">{w.word}</span>{w.meaning && <span className="text-muted font-normal" style={NATIVE_FONT}>{w.meaning}</span>}
                     </Chip>
                   ))}

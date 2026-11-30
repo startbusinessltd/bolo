@@ -1,15 +1,15 @@
 import { animate, motion, useMotionValue } from 'framer-motion';
-import { ArrowRight, Crown, Square, Star, Volume2 } from 'lucide-react';
+import { Crown, Play, Square, Star } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { MiniOrb } from '@/components/Orb';
-import { Aurora, Bar, Button, PhotoCard, Pill, Screen, Title, item, spring, stagger } from '@/components/ui';
+import { Aurora, Button, Img, Screen, item, spring, stagger } from '@/components/ui';
 import { COMPANIONS, type Companion } from '@/lib/data';
 import { haptic, useStore } from '@/lib/store';
 import { speak, stopSpeaking } from '@/lib/voice';
+import { StepBar } from './parts/OnboardParts';
 
 const GAP = 12;
-const METERS = [['patience', 'Patience'], ['strictness', 'Strictness'], ['humour', 'Humour']] as const;
 
 export default function CompanionSelect() {
   const navigate = useNavigate();
@@ -51,15 +51,16 @@ export default function CompanionSelect() {
   };
 
   return (
-    <Screen back pad={false} footer={<Button icon={<ArrowRight size={20} />} onClick={() => { stopSpeaking(); set({ companionId: current.id }); navigate('/rhythm'); }}>Talk with {current.name}</Button>}>
+    <Screen back pad={false} footer={<Button onClick={() => { stopSpeaking(); set({ companionId: current.id }); navigate('/rhythm'); }}>Talk with {current.name}</Button>}>
       <Aurora />
       <motion.div variants={stagger} initial="hidden" animate="show" className="pb-4">
-        <motion.div variants={item} className="px-5 mb-3">
-          <Title lead="Meet your tutor">Your <em>companion</em></Title>
-          <p className="text-muted text-[13px] mt-2">Swipe to meet them. You can switch any time.</p>
+        <div className="px-5"><StepBar step={7} /></div>
+        <motion.div variants={item} className="px-5 -mt-2 mb-4">
+          <h1 className="font-display font-extrabold text-[28px] leading-[1.15] tracking-tight text-ink">Pick your companion</h1>
+          <p className="text-muted text-[14px] mt-1">Swipe to meet them. You can switch any time.</p>
         </motion.div>
 
-        <motion.div variants={item} ref={wrap} className="overflow-hidden py-1">
+        <motion.div variants={item} ref={wrap} className="overflow-hidden pt-1 pb-3">
           <motion.div className="flex cursor-grab active:cursor-grabbing" style={{ x, gap: GAP, paddingLeft: (width - cardW) / 2, paddingRight: (width - cardW) / 2 }}
             drag="x" dragConstraints={{ left: -(COMPANIONS.length - 1) * step, right: 0 }} dragElastic={0.15}
             onDragEnd={(_, i) => { const moved = i.offset.x + i.velocity.x * 0.2; goTo(index + (moved < -50 ? 1 : moved > 50 ? -1 : 0)); }}>
@@ -68,32 +69,29 @@ export default function CompanionSelect() {
               const match = c.bestFor.some((g) => goals.includes(g));
               return (
                 <motion.div key={c.id} animate={{ scale: on ? 1 : 0.94, opacity: on ? 1 : 0.5 }} transition={spring} onClick={() => { if (!on) { haptic(); goTo(i); } }}
-                  className={`glass rounded-xl3 shrink-0 overflow-hidden flex flex-col select-none transition-colors ${on ? '!border-cyan/60' : ''}`} style={{ width: cardW }}
+                  className="relative shrink-0 h-[440px] rounded-[32px] overflow-hidden select-none bg-cyan/15 shadow-glow" style={{ width: cardW }}
                   role="group" aria-roledescription="slide" aria-label={`${c.name}, ${c.role}`}>
-                  <PhotoCard image={c.image} side="cover" minH={250} className="!rounded-none !border-0">
-                    <div className="absolute top-4 left-4 right-4 flex justify-between items-center gap-2">
-                      {match ? <Pill tone="mint" icon={<Star size={13} />}>Fits your goals</Pill> : <span />}
-                      {c.pro && <Pill tone="amber" icon={<Crown size={13} />}>Pro</Pill>}
+                  <Img src={c.image} alt="" className="absolute inset-0 w-full h-full object-cover object-[50%_20%]" />
+                  {/* dark fade where the text sits */}
+                  <div aria-hidden className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgb(0 0 0 / 0) 36%, rgb(0 0 0 / 0.55) 62%, rgb(0 0 0 / 0.85) 100%)' }} />
+                  <div className="absolute top-3.5 left-3.5 right-3.5 flex justify-between items-start gap-2">
+                    {match ? <span className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-white text-cyan text-[12px] font-display font-extrabold"><Star size={13} aria-hidden />Fits your goals</span> : <span />}
+                    {c.pro && <span className="btn-mango inline-flex items-center gap-1.5 h-8 px-3 rounded-full text-[12px] font-display font-extrabold"><Crown size={13} aria-hidden />Pro</span>}
+                  </div>
+                  <div className="absolute left-4 right-4 bottom-4 flex flex-col gap-2.5 text-white">
+                    <div>
+                      <div className="font-display font-extrabold text-[32px] leading-none tracking-tight">{c.name}</div>
+                      <div className="font-display text-[15px] font-bold text-white/85 mt-1">{c.role}</div>
                     </div>
-                    <div className="font-display font-extrabold text-[28px] leading-tight tracking-tight text-ink">{c.name}</div>
-                    <div className="text-muted text-[14px]">{c.role}</div>
-                  </PhotoCard>
-                  <div className="px-4 pb-4 flex flex-col">
                     <div className="flex flex-wrap gap-1.5">
-                      {c.tags.map((t) => <Pill key={t}>{t}</Pill>)}
+                      {c.tags.map((t) => <span key={t} className="inline-flex items-center h-[30px] px-3 rounded-full bg-white/15 text-[12px] font-display font-extrabold">{t}</span>)}
                     </div>
-                    <div className="flex flex-col gap-2.5 mt-4">
-                      {METERS.map(([k, label]) => (
-                        <div key={k} className="flex items-center gap-3">
-                          <span className="w-[72px] text-[12px] text-muted">{label}</span>
-                          <Bar value={on ? c.meters[k] : 0} className="flex-1 !h-1.5" />
-                          <span className="w-7 text-right font-display font-bold text-[13px] text-ink tabular-nums">{c.meters[k]}</span>
-                        </div>
-                      ))}
-                    </div>
-                    <Button variant="ghost" className="mt-4 self-start !w-auto !min-h-[44px] !px-5 !text-[14px] !border-cyan/60 !text-cyan" tabIndex={on ? 0 : -1} icon={speaking ? <Square size={15} /> : <Volume2 size={17} />} onClick={(e) => { e.stopPropagation(); if (on) void hear(c); else goTo(i); }}>
-                      {speaking ? 'Stop' : 'Hear voice'}
-                    </Button>
+                    <motion.button whileTap={{ scale: 0.97 }} transition={spring} tabIndex={on ? 0 : -1} aria-label={speaking ? `Stop ${c.name}'s voice` : `Hear ${c.name}'s voice`}
+                      onClick={(e) => { e.stopPropagation(); haptic(); if (on) void hear(c); else goTo(i); }}
+                      className="flex items-center gap-2.5 min-h-[50px] pl-1.5 pr-3.5 py-1.5 rounded-[16px] bg-white/15 text-left text-[14px] font-semibold leading-snug">
+                      <span className="shrink-0 w-[38px] h-[38px] rounded-[12px] bg-white text-cyan grid place-items-center">{speaking ? <Square size={14} fill="currentColor" /> : <Play size={14} fill="currentColor" />}</span>
+                      <span className="min-w-0 line-clamp-2">“{c.intro}”</span>
+                    </motion.button>
                   </div>
                 </motion.div>
               );
@@ -101,11 +99,12 @@ export default function CompanionSelect() {
           </motion.div>
         </motion.div>
 
-        <motion.div variants={item} ref={strip} className="relative flex gap-1 mt-2 px-5 overflow-x-auto no-scrollbar" role="tablist" aria-label="Companions">
+        <motion.div variants={item} ref={strip} className="relative flex gap-2 mt-1 px-5 py-1 overflow-x-auto no-scrollbar" role="tablist" aria-label="Companions">
           {COMPANIONS.map((c, i) => (
             <motion.button key={c.id} role="tab" aria-selected={i === index} aria-label={c.name} whileTap={{ scale: 0.9 }} animate={{ opacity: i === index ? 1 : 0.6 }} transition={spring}
-              onClick={() => { haptic(); goTo(i); }} className="w-[48px] h-[48px] shrink-0 grid place-items-center rounded-full">
-              <MiniOrb size={38} image={c.image} ring={i === index}>{c.name[0]}</MiniOrb>
+              onClick={() => { haptic(); goTo(i); }} className="w-[64px] shrink-0 flex flex-col items-center gap-1.5 pt-1">
+              <MiniOrb size={54} image={c.image} ring={i === index}>{c.name[0]}</MiniOrb>
+              <span className={`font-display text-[12px] font-bold ${i === index ? 'text-ink' : 'text-muted'}`}>{c.name}</span>
             </motion.button>
           ))}
         </motion.div>

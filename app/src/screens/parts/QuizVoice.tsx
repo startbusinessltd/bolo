@@ -1,14 +1,15 @@
 // Voice rounds for /quiz/:id: read-a-line pronunciation (scored against speech-to-text) and free speaking
 // (judged by the tutor model; when the judge cannot be reached the round is "not judged": no score, no win, no XP).
 import { motion } from 'framer-motion';
-import { Check, Mic, MicOff, Minus, RotateCcw, SkipForward, Square, Timer, Volume2, X } from 'lucide-react';
+import { Check, MicOff, Minus, RotateCcw, SkipForward, Timer, Volume2, X } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { Button, Chip, Dots, Img, Ring, Wave } from '@/components/ui';
 import { api, type Difficulty } from '@/lib/api';
 import { haptic } from '@/lib/store';
 import { ensureMic, listenOnce, speak, stopListening, stopSpeaking } from '@/lib/voice';
 import type { QuizItem } from '@/lib/quizbank';
-import { RoundShell, WhyBox, normWords, scoreSpeech, type RoundProps } from './QuizKit';
+import { FeedbackBar, MicButton, RoundShell, ToneButton, WhyBox, normWords, scoreSpeech, type RoundProps } from './QuizKit';
 
 type Of<K extends QuizItem['kind']> = Extract<QuizItem, { kind: K }>;
 export const SAY_PASS = 70;
@@ -23,7 +24,18 @@ function useVoiceGuard() {
 
 function MicNote({ kind }: { kind: 'denied' | 'silent' | 'stt' }) {
   const text = { denied: 'The microphone is blocked. Allow it in your phone settings, then try again.', silent: 'We did not hear anything. Move closer to the phone and try again.', stt: 'We could not turn your voice into text just now. This is not your microphone. Try again in a moment.' }[kind];
-  return <p role="alert" className="text-[14px] text-amber flex items-start gap-2 leading-snug"><MicOff size={16} className="shrink-0 mt-0.5" />{text}</p>;
+  return <p role="alert" className="rounded-2xl border-2 border-amber/40 bg-amber/10 px-4 py-3 text-[14px] text-amber flex items-start gap-2.5 leading-snug"><MicOff size={18} className="shrink-0 mt-px" />{text}</p>;
+}
+
+/** The round's big mic in the middle of the action area, a short caption under it and any extra action below. */
+function MicDock({ mic, caption, children }: { mic: ReactNode; caption: string; children?: ReactNode }) {
+  return (
+    <div className="flex flex-col items-center gap-1">
+      {mic}
+      <div aria-hidden className="text-[14px] font-display font-bold text-muted -mt-1">{caption}</div>
+      {children && <div className="w-full pt-2">{children}</div>}
+    </div>
+  );
 }
 
 // ------------------------------------------------------------------ pronunciation
@@ -64,32 +76,38 @@ export function SayRound({ item, lang, voice, last, onDone }: RoundProps & { ite
   const passed = !!best && best.score >= SAY_PASS;
   const canRetry = phase === 'done' && tries < 2;
   const action = phase === 'recording'
-    ? <Button icon={<Square size={16} />} onClick={() => stopListening(true)}>Done speaking</Button>
+    ? <MicDock caption="Tap when done" mic={<MicButton state="listening" label="Done speaking" onClick={() => stopListening(true)} />} />
     : phase === 'scoring'
-      ? <Button disabled>Checking…</Button>
-      : phase === 'done'
-        ? <>{canRetry && <Button variant="ghost" icon={<RotateCcw size={18} />} onClick={record}>Try once more</Button>}<Button onClick={finish}>{last ? 'See results' : 'Next'}</Button></>
-        : <><Button icon={<Mic size={18} />} onClick={record} disabled={phase === 'model'}>Record</Button>{problem && <Button variant="ghost" icon={<SkipForward size={18} />} onClick={skip}>Skip this line</Button>}</>;
+      ? <MicDock caption="Checking…" mic={<MicButton state="thinking" label="Checking…" />} />
+      : <MicDock caption={phase === 'model' ? 'Listen first' : 'Tap to record'} mic={<MicButton state="idle" label="Record" onClick={record} disabled={phase === 'model'} />}>
+        {problem && <Button variant="ghost" icon={<SkipForward size={18} />} onClick={skip}>Skip this line</Button>}
+      </MicDock>;
+  const bar = phase === 'done' && best
+    ? <FeedbackBar tone={passed ? 'mint' : 'rose'} title={passed ? 'Clear and correct!' : 'Almost there'}
+      action={<><ToneButton tone={passed ? 'mint' : 'coral'} onClick={finish}>{last ? 'See results' : 'Continue'}</ToneButton>{canRetry && <Button variant="ghost" icon={<RotateCcw size={18} />} onClick={record}>Try once more</Button>}</>}>
+      {best.score}% of the line matched. {SAY_PASS}% or more counts as correct.
+    </FeedbackBar>
+    : undefined;
 
   return (
-    <RoundShell action={action}>
+    <RoundShell action={action} bar={bar}>
       <div className="flex items-center justify-between gap-3">
-        <h2 className="font-display font-bold text-[20px] leading-snug">Read this line aloud</h2>
+        <h2 className="font-display font-extrabold text-[22px] leading-snug tracking-tight">Read this line aloud</h2>
         <Chip icon={<Volume2 size={15} />} active={phase === 'model'} onClick={phase === 'recording' || phase === 'scoring' ? undefined : model} className={phase === 'recording' || phase === 'scoring' ? 'opacity-40 pointer-events-none' : ''}>Listen</Chip>
       </div>
 
-      <div className="glass rounded-xl3 p-5">
+      <div className="glass rounded-2xl border-2 p-5">
         {best && phase === 'done'
           ? <div className="flex flex-wrap gap-1.5" aria-label="Word by word result">{best.words.map((w, i) => (
-            <span key={i} className={`inline-flex items-center gap-1 h-9 px-2.5 rounded-full border text-[15px] font-semibold ${w.hit ? 'border-mint/50 bg-mint/10 text-mint' : 'border-rose/50 bg-rose/10 text-rose'}`}>
+            <span key={i} className={`inline-flex items-center gap-1 h-9 px-2.5 rounded-xl border-2 text-[15px] font-bold ${w.hit ? 'border-mint/50 bg-mint/10 text-mint' : 'border-rose/50 bg-rose/10 text-rose'}`}>
               {w.hit ? <Check size={13} aria-label="heard" /> : <X size={13} aria-label="missed" />}{w.w}
             </span>))}</div>
           : <p className="font-display font-bold text-[22px] leading-snug">{item.text}</p>}
       </div>
 
-      {phase === 'recording' && <div className="py-2" role="status" aria-label="Recording"><Wave /><p className="text-center text-[13px] text-muted mt-2">Listening… speak now</p></div>}
-      {phase === 'scoring' && <p role="status" className="text-center text-[14px] text-muted py-3">Checking what we heard…</p>}
-      {phase === 'model' && <p role="status" className="text-center text-[14px] text-muted py-3">Playing the model line…</p>}
+      {phase === 'recording' && <div className="py-2" role="status" aria-label="Recording"><Wave color="rgb(var(--mint))" /><p className="text-center text-[14px] font-semibold text-mint mt-2">Listening… speak now</p></div>}
+      {phase === 'scoring' && <p role="status" className="text-center text-[14px] font-semibold text-cyan py-3">Checking what we heard…</p>}
+      {phase === 'model' && <p role="status" className="text-center text-[14px] font-semibold text-cyan py-3">Playing the model line…</p>}
 
       {best && phase === 'done' && (
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-3">
@@ -171,24 +189,30 @@ export function SpeakRound({ item, seconds, difficulty, langName, explainName, l
 
   const passed = !!result && result.judged && result.score >= SPEAK_PASS;
   const action = phase === 'recording'
-    ? <Button icon={<Square size={16} />} onClick={() => stopListening(true)}>I am done</Button>
+    ? <MicDock caption="Tap when done" mic={<MicButton state="listening" label="I am done" onClick={() => stopListening(true)} />} />
     : phase === 'working'
-      ? <Button disabled>One moment…</Button>
-      : phase === 'done'
-        ? <><Button onClick={finish}>{last ? 'See results' : 'Next'}</Button>{result && !result.judged && <Button variant="ghost" icon={<RotateCcw size={18} />} onClick={again}>Try again</Button>}</>
-        : <><Button icon={<Mic size={18} />} onClick={record}>Start speaking</Button>{problem && <Button variant="ghost" icon={<SkipForward size={18} />} onClick={skip}>Skip this one</Button>}</>;
+      ? <MicDock caption="One moment…" mic={<MicButton state="thinking" label="One moment…" />} />
+      : <MicDock caption="Tap to start speaking" mic={<MicButton state="idle" label="Start speaking" onClick={record} />}>
+        {problem && <Button variant="ghost" icon={<SkipForward size={18} />} onClick={skip}>Skip this one</Button>}
+      </MicDock>;
+  const bar = phase === 'done' && result
+    ? <FeedbackBar tone={!result.judged ? 'neutral' : passed ? 'mint' : 'rose'} title={!result.judged ? 'Not judged' : passed ? 'Well spoken!' : 'Good try'}
+      action={<><ToneButton tone={!result.judged ? 'accent' : passed ? 'mint' : 'coral'} onClick={finish}>{last ? 'See results' : 'Continue'}</ToneButton>{!result.judged && <Button variant="ghost" icon={<RotateCcw size={18} />} onClick={again}>Try again</Button>}</>}>
+      {!result.judged ? 'This round is not counted.' : `Score ${result.score}. ${SPEAK_PASS} or more counts as a win.`}
+    </FeedbackBar>
+    : undefined;
 
   return (
-    <RoundShell action={action}>
+    <RoundShell action={action} bar={bar}>
       {rounds > 1 && <Dots count={rounds} active={round} />}
       {item.image && (
-        <div className="relative overflow-hidden rounded-xl3 hairline bg-surface2 aspect-[16/10] grid place-items-center">
+        <div className="relative overflow-hidden rounded-2xl border-2 border-ink/10 bg-surface2 aspect-[16/10] grid place-items-center">
           <span className="text-[14px] text-muted px-6 text-center">{item.caption}</span>
           <Img src={item.image} alt={item.caption ?? 'Picture to describe'} className="absolute inset-0 w-full h-full object-cover" />
         </div>
       )}
-      <div className="glass rounded-xl3 p-5">
-        <p className="font-display font-bold text-[20px] leading-snug">{item.prompt}</p>
+      <div className="glass rounded-2xl border-2 p-5">
+        <p className="font-display font-extrabold text-[21px] leading-snug tracking-tight">{item.prompt}</p>
         {phase === 'idle' && <p className="text-[13px] text-muted mt-2">Speak in {langName} for up to {seconds} seconds. Take a breath first; there is no rush.</p>}
       </div>
 
@@ -196,13 +220,14 @@ export function SpeakRound({ item, seconds, difficulty, langName, explainName, l
         <div role="status" aria-label={`Recording, ${Math.ceil(left)} seconds left`} className="space-y-3">
           <div className="flex items-center gap-3">
             <Timer size={16} className={left <= 5 ? 'text-rose' : 'text-muted'} />
-            <div className="flex-1 h-2 rounded-full bg-ink/10 overflow-hidden"><div className={`h-full rounded-full origin-left ${left <= 5 ? 'bg-rose' : 'bg-cyan'}`} style={{ transform: `scaleX(${Math.max(0, Math.min(1, left / seconds))})`, transition: 'transform 200ms linear' }} /></div>
+            <div className="flex-1 h-2.5 rounded-full bg-ink/10 overflow-hidden"><div className={`h-full rounded-full origin-left ${left <= 5 ? 'bg-rose' : 'bg-mint'}`} style={{ transform: `scaleX(${Math.max(0, Math.min(1, left / seconds))})`, transition: 'transform 200ms linear' }} /></div>
             <span className="w-7 text-right text-[13px] font-semibold tabular-nums text-muted">{Math.ceil(left)}</span>
           </div>
-          <Wave />
+          <Wave color="rgb(var(--mint))" />
+          <p aria-hidden className="text-center text-[14px] font-semibold text-mint">Listening…</p>
         </div>
       )}
-      {phase === 'working' && <p role="status" className="text-center text-[14px] text-muted py-3">{work}</p>}
+      {phase === 'working' && <p role="status" className="text-center text-[14px] font-semibold text-cyan py-3">{work}</p>}
       {problem && phase === 'idle' && <MicNote kind={problem} />}
 
       {result && phase === 'done' && !result.judged && (

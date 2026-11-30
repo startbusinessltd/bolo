@@ -1,14 +1,14 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Mic, RotateCcw, Smartphone, Square } from 'lucide-react';
+import { Check, Mic, RotateCcw, Smartphone, Square } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { maskMobile } from '@/components/BrandLine';
 import { Aurora, Button, Card, Chip, Screen, Toggle, Wave, item, spring, stagger } from '@/components/ui';
 import { api } from '@/lib/api';
-import { haptic, useStore } from '@/lib/store';
+import { haptic, measuredLevel, useStore } from '@/lib/store';
 import { ensureMic, listenOnce, stopListening } from '@/lib/voice';
 import { MIC_BLOCKED_SHORT } from '@/native';
-import { Heading } from './parts/OnboardParts';
+import { StepBar } from './parts/OnboardParts';
 
 type MicState = 'idle' | 'listening' | 'thinking' | 'miss' | 'denied' | 'down';
 const WEEKLY_KEY = 'bolo-weekly-summary'; // no store field for this yet (see report)
@@ -29,6 +29,7 @@ export default function Account() {
   const set = useStore((s) => s.set);
   const phone = useStore((s) => s.phone);
   const saved = useStore((s) => (s.guest ? '' : s.name));
+  const dna = useStore((s) => s.dna);
   const [name, setName] = useState(saved);
   const [mic, setMic] = useState<MicState>('idle');
   const [weekly, setWeekly] = useState(() => { try { return localStorage.getItem(WEEKLY_KEY) !== '0'; } catch { return true; } });
@@ -62,44 +63,76 @@ export default function Account() {
     if (fromProfile) { if ((window.history.state as { idx?: number } | null)?.idx) navigate(-1); else navigate('/profile', { replace: true }); } else navigate('/companion');
   };
 
+  const earned = !fromProfile && dna && measuredLevel(dna) ? dna : null;
+  const masked = maskMobile(phone);
+
   return (
     <Screen back
       footer={
-        <Button disabled={!name} icon={<ArrowRight size={20} />} onClick={() => go(true)}>{fromProfile ? 'Save name' : 'Continue'}</Button>
+        <Button disabled={!name} onClick={() => go(true)}>{fromProfile ? 'Save name' : 'Save & continue'}</Button>
       }>
       <Aurora />
-      <motion.div variants={stagger} initial="hidden" animate="show" className="pb-6">
-        <Heading lead="No forms, no typing">Save your <em>progress</em></Heading>
+      <motion.div variants={stagger} initial="hidden" animate="show" className="pb-6 flex flex-col gap-4">
+        {!fromProfile && <StepBar step={6} />}
 
-        <Card variants={item} glow={!!name} className="flex flex-col items-center text-center !py-6">
-          <div className="self-start font-display font-bold text-[16px] text-ink">Say your name</div>
+        <motion.div variants={item} className={fromProfile ? '' : '-mt-2'}>
+          <h1 className="font-display font-extrabold text-[28px] leading-[1.15] tracking-tight text-ink">{fromProfile ? 'Your name' : 'Keep what you earned'}</h1>
+          <p className="text-[15px] text-muted mt-1.5">No forms, no typing. Just say your name.</p>
+        </motion.div>
+
+        {earned && (
+          <motion.section variants={item} className="grad-btn rounded-[24px] px-4 py-3.5 flex items-center gap-3.5 shadow-glow" aria-label="What you have so far">
+            <span className="btn-mango shrink-0 w-14 h-14 rounded-[18px] grid place-items-center font-display font-extrabold text-[22px]">{earned.level}</span>
+            <ul className="flex-1 min-w-0 grid grid-cols-2 gap-x-3 gap-y-1.5">
+              {['Learning DNA', '5 skill scores', 'First goal'].map((t) => (
+                <li key={t} className="flex items-center gap-1.5 text-[13px] font-bold font-display min-w-0"><Check size={15} strokeWidth={3} className="text-mint shrink-0" aria-hidden /><span className="truncate">{t}</span></li>
+              ))}
+            </ul>
+          </motion.section>
+        )}
+
+        <Card variants={item} glow={!!name} className="rounded-[24px] !p-5 flex flex-col items-center text-center">
+          <div className="self-stretch flex items-center gap-3 text-left">
+            <span className="w-11 h-11 rounded-[14px] grid place-items-center shrink-0 bg-cyan/10 text-cyan"><Mic size={20} /></span>
+            <div className="min-w-0">
+              <div className="font-display text-[11px] font-extrabold tracking-[0.08em] text-muted">SAY YOUR NAME</div>
+              <div className="font-display font-extrabold text-[17px] text-ink">So Bolo knows what to call you</div>
+            </div>
+          </div>
           <motion.button whileTap={{ scale: 0.94 }} transition={spring} onClick={() => { haptic(); void listen(); }} aria-label={mic === 'listening' ? 'Stop listening' : 'Say your name'}
-            className={`w-[76px] h-[76px] rounded-full grid place-items-center mt-5 transition-opacity border ${mic === 'listening' ? 'bg-mint/15 text-mint border-mint/60' : 'bg-cyan/15 text-cyan border-cyan/60'} ${mic === 'thinking' ? 'opacity-60' : ''}`}>
+            className={`w-[76px] h-[76px] rounded-full grid place-items-center mt-5 transition-opacity ${mic === 'listening' ? 'btn-mint' : 'grad-btn lip'} ${mic === 'thinking' ? 'opacity-60' : ''}`}>
             {mic === 'listening' ? <Square size={26} /> : <Mic size={30} />}
           </motion.button>
           <div className="min-h-[56px] grid place-items-center mt-4">
             <AnimatePresence mode="wait">
               {mic === 'listening' ? <motion.div key="wave" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}><Wave bars={22} height={36} /></motion.div>
-                : name ? <motion.div key={name} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={spring} className="font-display font-extrabold text-[40px] leading-tight tracking-tight text-ink">{name}</motion.div>
+                : name ? <motion.div key={name} initial={{ y: 8, scale: 0.96 }} animate={{ y: 0, scale: 1 }} exit={{ opacity: 0 }} transition={spring} className="font-display font-extrabold text-[40px] leading-tight tracking-tight text-ink">{name}</motion.div>
                   : null}
             </AnimatePresence>
           </div>
           <p className={`text-[14px] mt-1 max-w-[270px] ${stuck ? 'text-amber' : 'text-muted'}`} aria-live="polite">{hint}</p>
-          {(name || stuck) && mic !== 'listening' && mic !== 'thinking' && <Chip className="mt-4" icon={<RotateCcw size={15} />} onClick={() => void listen()}>Try again</Chip>}
+          {(name || stuck) && mic !== 'listening' && mic !== 'thinking' && <Chip className="mt-4 !bg-cyan/10 !border-cyan/30 !text-cyan font-display !font-extrabold" icon={<RotateCcw size={15} />} onClick={() => void listen()}>Try again</Chip>}
           {!name && !fromProfile && mic !== 'listening' && mic !== 'thinking' && (
             <button onClick={() => { haptic(); go(false); }} className={`min-h-[48px] mt-1 px-4 text-[14px] underline underline-offset-4 decoration-ink/20 ${stuck ? 'text-ink font-semibold' : 'text-muted'}`}>Continue without a name</button>
           )}
         </Card>
 
-        <Card variants={item} className="mt-3 flex items-center gap-3">
+        <motion.div variants={item} className="glass rounded-[24px] px-4 py-3.5 flex items-center gap-3">
+          <span className="w-11 h-11 rounded-[14px] grid place-items-center shrink-0 bg-cyan/10 text-cyan"><Smartphone size={20} /></span>
           <div className="flex-1 min-w-0">
-            <div className="font-display font-bold text-[16px] text-ink">Weekly progress summary</div>
-            <div className="text-[13px] text-muted">A short recap every Sunday.</div>
+            <div className="font-display text-[11px] font-extrabold tracking-[0.08em] text-muted">SIGNED IN WITH YOUR NUMBER</div>
+            <div className="font-display font-extrabold text-[17px] text-ink tabular-nums truncate">{masked || 'Your mobile number'}</div>
+          </div>
+          <span className="shrink-0 px-2.5 py-1.5 rounded-[10px] bg-mint/15 text-mint text-[12px] font-display font-extrabold">Saved</span>
+        </motion.div>
+
+        <motion.div variants={item} className="hairline rounded-[20px] pl-4 pr-2 py-2 flex items-center gap-3">
+          <div className="flex-1 min-w-0">
+            <div className="font-display font-extrabold text-[14px] text-ink">Weekly progress summary</div>
+            <div className="text-[12px] text-muted">Optional · a short recap every Sunday</div>
           </div>
           <Toggle on={weekly} onChange={saveWeekly} label="Weekly progress summary" />
-        </Card>
-
-        <motion.p variants={item} className="flex items-center justify-center gap-2 text-[13px] text-muted mt-5"><Smartphone size={14} />{maskMobile(phone) ? `Signed in as ${maskMobile(phone)}` : 'Signed in with your mobile number'}</motion.p>
+        </motion.div>
       </motion.div>
     </Screen>
   );

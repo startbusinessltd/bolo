@@ -2,13 +2,14 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Flag, ThumbsDown, ThumbsUp } from 'lucide-react';
 import { useCallback, useEffect, useReducer, useRef } from 'react';
-import { Chip, Pill, Ring, Skeleton, spring } from '@/components/ui';
+import { Pill, Ring, Skeleton, spring } from '@/components/ui';
 import type { OrbState } from '@/components/Orb';
 import type { LangCode } from '@/lib/data';
 import { useStore } from '@/lib/store';
 import { api } from '@/lib/api';
 import { stopListening } from '@/lib/voice';
 import { Caption, WhoTag } from './ExploreParts';
+import { ToneButton } from './QuizKit';
 
 export interface GameCtx {
   lang: LangCode; langName: string;
@@ -131,22 +132,22 @@ export function WordChain({ ctx, resumeTick }: GameProps) {
   const last = g.chain[g.chain.length - 1];
   return (
     <div className="h-full flex flex-col gap-3">
-      <div className="glass rounded-xl3 p-4 flex items-center gap-4">
-        <motion.div key={g.need || 'any'} initial={{ scale: 0.7, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={spring} className="grad-btn w-16 h-16 rounded-full grid place-items-center font-display font-extrabold text-[30px] shrink-0 uppercase">{g.need || '∗'}</motion.div>
+      <div className="glass rounded-2xl border-2 p-4 flex items-center gap-4">
+        <motion.div key={g.need || 'any'} initial={{ scale: 0.7, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={spring} className="grad-btn lip w-16 h-16 mb-1 rounded-2xl grid place-items-center font-display font-extrabold text-[32px] shrink-0 uppercase">{g.need || '∗'}</motion.div>
         <div className="flex-1 min-w-0">
           <Caption>{last?.by === 'ai' ? 'Your turn' : 'Bolo is thinking'}</Caption>
           <div className="font-display font-bold text-[16px] mt-0.5 leading-snug">{g.loading ? 'Picking the first word…' : g.need ? <>Say a word that starts with <b className="text-cyan uppercase">{g.need}</b></> : 'Say any new word'}</div>
         </div>
       </div>
       <AnimatePresence mode="wait">
-        {g.msg && <motion.p key={g.msg} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} role="status" className={`text-[14px] font-medium ${g.bad ? 'text-rose' : 'text-mint'}`}>{g.msg}</motion.p>}
+        {g.msg && <motion.p key={g.msg} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} role="status" className={`rounded-2xl border-2 px-4 py-2.5 text-[14px] font-semibold ${g.bad ? 'text-rose border-rose/40 bg-rose/10' : 'text-mint border-mint/40 bg-mint/10'}`}>{g.msg}</motion.p>}
       </AnimatePresence>
       <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar">
         {g.loading ? <div className="space-y-2"><Skeleton className="h-[52px] w-full" /><Skeleton className="h-[52px] w-full" /></div> : (
           <div className="space-y-2">
             {g.chain.slice().reverse().map((c, i) => (
               <motion.div key={c.w} layout initial={{ opacity: 0, y: -10 }} animate={{ opacity: i === 0 ? 1 : 0.65, y: 0 }} transition={spring}
-                className="glass rounded-xl2 min-h-[52px] px-4 flex items-center justify-between gap-3">
+                className={`rounded-2xl border-2 min-h-[56px] px-4 flex items-center justify-between gap-3 ${c.by === 'you' ? 'border-cyan/40 bg-cyan/10' : 'border-ink/10 bg-surface'}`}>
                 <span className="font-display font-bold text-[17px] truncate">{c.w}</span>
                 <WhoTag who={c.by === 'ai' ? 'ai' : 'you'} />
               </motion.div>
@@ -221,18 +222,18 @@ export function Twenty({ ctx, resumeTick }: GameProps) {
 
   return (
     <div className="h-full flex flex-col gap-3">
-      <div className="glass rounded-xl3 p-4 flex items-center justify-between gap-3">
+      <div className="glass rounded-2xl border-2 p-4 flex items-center justify-between gap-3">
         <div className="min-w-0"><Caption>Bolo is thinking of</Caption><div className="font-display font-extrabold text-[22px] leading-tight mt-0.5 truncate">{g.done ? g.answer : g.category ? `A secret ${g.category}` : 'Something secret…'}</div></div>
         <span className="shrink-0 tabular-nums"><Pill tone="accent">Q {Math.min(20, g.asked + (g.done ? 0 : 1))} / 20</Pill></span>
       </div>
-      {g.done && <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className={`text-[14px] font-medium ${g.won ? 'text-mint' : 'text-amber'}`}>{g.won ? `You got it in ${g.asked}!` : 'Out of questions. That was the answer.'}</motion.p>}
+      {g.done && <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className={`rounded-2xl border-2 px-4 py-2.5 text-[14px] font-semibold ${g.won ? 'text-mint border-mint/40 bg-mint/10' : 'text-amber border-amber/40 bg-amber/10'}`}>{g.won ? `You got it in ${g.asked}!` : 'Out of questions. That was the answer.'}</motion.p>}
       {g.msg && <p role="status" className="text-[14px] text-amber">{g.msg}</p>}
       <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar space-y-2">
-        {g.pending && <div className="glass rounded-xl2 px-4 py-3 flex items-start justify-between gap-3 opacity-70"><span className="font-display font-bold text-[15px] leading-snug">{g.pending}</span><WhoTag who="you" /></div>}
+        {g.pending && <div className="glass rounded-2xl border-2 px-4 py-3 flex items-start justify-between gap-3 opacity-70"><span className="font-display font-bold text-[15px] leading-snug">{g.pending}</span><WhoTag who="you" /></div>}
         {!g.qa.length && !g.pending && (g.category ? <p className="text-muted text-[14px]">Ask things like “Is it alive?” or “Can I eat it?”</p> : <div className="space-y-2"><Skeleton className="h-[52px] w-full" /><Skeleton className="h-[52px] w-full" /></div>)}
         <AnimatePresence initial={false}>
           {g.qa.map((x, i) => (
-            <motion.div key={g.qa.length - i} layout initial={{ opacity: 0, y: -10 }} animate={{ opacity: i === 0 ? 1 : 0.65, y: 0 }} className="glass rounded-xl2 px-4 divide-y divide-ink/10">
+            <motion.div key={g.qa.length - i} layout initial={{ opacity: 0, y: -10 }} animate={{ opacity: i === 0 ? 1 : 0.65, y: 0 }} className="glass rounded-2xl border-2 px-4 divide-y divide-ink/10">
               <div className="py-3 flex items-start justify-between gap-3"><span className="font-display font-bold text-[15px] leading-snug">{x.q}</span><WhoTag who="you" /></div>
               <div className="py-3 flex items-start justify-between gap-3"><span className="text-[14px] text-ink/85 leading-snug">{x.a}</span><WhoTag who="ai" /></div>
             </motion.div>
@@ -306,12 +307,12 @@ export function Twister({ ctx, resumeTick }: GameProps) {
 
   const next = () => { if (g.round + 1 >= ROUNDS) return ctx.end(); g.round += 1; showRound(); };
 
-  if (!g.list.length) return <div className="glass rounded-xl3 p-4 space-y-3"><Skeleton className="h-4 w-28" /><Skeleton className="h-10 w-full" /><Skeleton className="h-10 w-2/3" /></div>;
+  if (!g.list.length) return <div className="glass rounded-2xl border-2 p-4 space-y-3"><Skeleton className="h-4 w-28" /><Skeleton className="h-10 w-full" /><Skeleton className="h-10 w-2/3" /></div>;
   const words = current.split(/\s+/); const single = words.length === 1;
   const parts = single ? [...current] : words; let k = 0;
   return (
     <div className="h-full flex flex-col gap-3">
-      <div className="glass rounded-xl3 p-4">
+      <div className="glass rounded-2xl border-2 p-5">
         <Caption>Round {g.round + 1} of {ROUNDS}</Caption>
         <AnimatePresence mode="wait">
           <motion.p key={g.round} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="font-display font-extrabold text-[26px] leading-snug tracking-tight mt-2">
@@ -325,11 +326,11 @@ export function Twister({ ctx, resumeTick }: GameProps) {
       <div className="flex-1" />
       {g.msg && <p role="status" className="text-[14px] text-amber">{g.msg}</p>}
       {g.res ? (
-        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="glass rounded-xl3 p-4">
+        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className={`rounded-2xl border-2 p-4 ${g.res.pct >= 70 ? 'border-mint/40 bg-mint/10' : g.res.pct >= 40 ? 'border-amber/40 bg-amber/10' : 'border-rose/40 bg-rose/10'}`}>
           <div className="flex items-start justify-between gap-3"><p className="text-[14px] text-ink/85 leading-snug">“{g.res.heard}”</p><WhoTag who="you" /></div>
           <div className="flex items-end justify-between gap-3 mt-3">
             <div><span className="font-display font-extrabold text-[40px] leading-none tabular-nums">{g.res.pct}<span className="text-[18px] text-muted font-bold">%</span></span><span className={`text-[13px] font-medium ml-2 ${g.res.pct >= 70 ? 'text-mint' : g.res.pct >= 40 ? 'text-amber' : 'text-rose'}`}>{g.res.pct >= 70 ? 'Clean!' : g.res.pct >= 40 ? 'Close.' : 'Tricky one.'}</span></div>
-            <Chip active icon={g.round + 1 >= ROUNDS ? <Flag size={16} /> : <ArrowRight size={16} />} onClick={next}>{g.round + 1 >= ROUNDS ? 'Finish' : 'Next'}</Chip>
+            <ToneButton tone={g.res.pct >= 70 ? 'mint' : g.res.pct >= 40 ? 'mango' : 'coral'} className="!w-auto !min-h-[48px] !px-5 shrink-0" icon={g.round + 1 >= ROUNDS ? <Flag size={16} /> : <ArrowRight size={16} />} onClick={next}>{g.round + 1 >= ROUNDS ? 'Finish' : 'Next'}</ToneButton>
           </div>
         </motion.div>
       ) : <p className="text-[13px] text-muted">Tap the orb, then say it out loud.</p>}
@@ -391,11 +392,11 @@ export function Debate({ ctx, resumeTick }: GameProps) {
     await ctx.say(g.result.praise, { lang: local ? 'en' : ctx.lang });
   }
 
-  if (!g.topic) return <div className="glass rounded-xl3 p-4 space-y-3"><Skeleton className="h-4 w-20" /><Skeleton className="h-9 w-full" /><Skeleton className="h-9 w-3/5" /></div>;
+  if (!g.topic) return <div className="glass rounded-2xl border-2 p-4 space-y-3"><Skeleton className="h-4 w-20" /><Skeleton className="h-9 w-full" /><Skeleton className="h-9 w-3/5" /></div>;
   const For = g.side === 'for';
   return (
     <div className="h-full flex flex-col gap-3">
-      <div className="glass rounded-xl3 p-4">
+      <div className="glass rounded-2xl border-2 p-5">
         <div className="flex items-center justify-between gap-3">
           <Caption>Topic</Caption>
           <Pill tone={For ? 'mint' : 'rose'} icon={For ? <ThumbsUp size={14} /> : <ThumbsDown size={14} />}>You are {For ? 'for' : 'against'}</Pill>
@@ -405,14 +406,14 @@ export function Debate({ ctx, resumeTick }: GameProps) {
       <div className="flex-1 min-h-3" />
       {g.msg && <p role="status" className="text-[14px] text-amber">{g.msg}</p>}
       {g.result ? (
-        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="glass rounded-xl3 p-4 space-y-3">
+        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="glass rounded-2xl border-2 p-4 space-y-3">
           <div className="flex items-center gap-4">
             <Ring value={g.result.score} size={84} stroke={8} />
             <div className="min-w-0"><p className="text-[15px] font-medium leading-snug">{g.result.praise}</p><p className="text-[13px] text-muted mt-1.5 leading-snug">Tip: {g.result.tip}</p></div>
           </div>
-          <div className="flex justify-end"><Chip active icon={<Flag size={16} />} onClick={ctx.end}>Finish</Chip></div>
+          <div className="flex justify-end"><ToneButton tone="mint" className="!w-auto !min-h-[48px] !px-5" icon={<Flag size={16} />} onClick={ctx.end}>Finish</ToneButton></div>
         </motion.div>
-      ) : g.judging ? <p className="text-[14px] text-cyan font-medium">Judging your argument…</p> : <p className="text-[13px] text-muted">Tap the orb and argue your side. Up to 45 seconds.</p>}
+      ) : g.judging ? <p className="text-[14px] text-cyan font-display font-bold">Judging your argument…</p> : <p className="text-[13px] text-muted">Tap the orb and argue your side. Up to 45 seconds.</p>}
     </div>
   );
 }

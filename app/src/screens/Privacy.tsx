@@ -1,17 +1,17 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { BarChart3, ChevronRight, Eye, Loader2, PhoneCall, ShieldCheck, Trophy, UserRoundPen } from 'lucide-react';
+import { Ban, BarChart3, ChevronLeft, ChevronRight, Eye, Loader2, PhoneCall, RotateCcw, ShieldCheck, Trophy, UserRoundPen } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Aurora, Button, Card, EmptyState, IconBadge, Pill, Screen, Skeleton, Title, Toggle, item, stagger } from '@/components/ui';
+import { Button, Pill, Screen, Skeleton, Toggle, goBack, item, stagger } from '@/components/ui';
 import { api, type PublicUser } from '@/lib/api';
-import { measuredLevel, useStore, type Privacy as PrivacyPrefs } from '@/lib/store';
+import { haptic, measuredLevel, useStore, type Privacy as PrivacyPrefs } from '@/lib/store';
 import { Avatar } from './parts/IdentityParts';
 
-const ROWS: { key: keyof PrivacyPrefs; label: string; on: string; off: string; icon: ReactNode }[] = [
-  { key: 'showLevel', label: 'Show my level', on: 'Call partners see your level', off: 'Your level is hidden from others', icon: <BarChart3 size={18} /> },
-  { key: 'allowCalls', label: 'Allow community calls', on: 'You can be matched with learners', off: 'Nobody can be matched with you', icon: <PhoneCall size={18} /> },
-  { key: 'onLeaderboard', label: 'Appear on the leaderboard', on: 'Your name and XP are listed', off: 'You are not listed', icon: <Trophy size={18} /> },
+const ROWS: { key: keyof PrivacyPrefs; label: string; on: string; off: string; icon: ReactNode; tint: string }[] = [
+  { key: 'showLevel', label: 'Show my level', on: 'Call partners see your level', off: 'Your level is hidden from others', icon: <BarChart3 size={19} />, tint: 'bg-cyan/10 text-cyan' },
+  { key: 'allowCalls', label: 'Allow community calls', on: 'You can be matched with learners', off: 'Nobody can be matched with you', icon: <PhoneCall size={19} />, tint: 'bg-mint/15 text-mint' },
+  { key: 'onLeaderboard', label: 'Appear on the leaderboard', on: 'Your name and XP are listed', off: 'You are not listed', icon: <Trophy size={19} />, tint: 'bg-amber/15 text-amber' },
 ];
 
 /** The server keeps at most this many blocked learners per account; a block beyond it is refused with BLOCK_LIST_FULL. */
@@ -62,62 +62,65 @@ export default function Privacy() {
   };
 
   return (
-    <Screen back>
-      <Aurora />
-      <motion.div variants={stagger} initial="hidden" animate="show" className="flex flex-col gap-3 pb-8">
-        <motion.div variants={item} className="mb-2"><Title lead="You decide what is shared">Your <em>privacy</em></Title></motion.div>
+    <Screen>
+      <motion.div variants={stagger} initial="hidden" animate="show" className="flex flex-col gap-2.5 pt-1 pb-8">
+        <motion.div variants={item} className="mb-1.5">
+          <motion.button whileTap={{ scale: 0.92 }} onClick={() => { haptic(); goBack(navigate); }} aria-label="Back" className="glass w-11 h-11 rounded-[14px] grid place-items-center shrink-0"><ChevronLeft size={22} /></motion.button>
+          <p className="eyebrow mt-5">Settings</p>
+          <h1 className="font-display font-extrabold text-[30px] leading-[1.1] tracking-tight mt-1">Your privacy</h1>
+          <p className="text-[15px] text-muted mt-1.5">You decide what is shared</p>
+        </motion.div>
 
+        {/* what others see */}
         <motion.div variants={item}>
-          <Card glow>
-            <div className="flex items-center gap-2 text-[13px] font-semibold text-muted"><Eye size={15} aria-hidden />What others can see</div>
+          <div className="grad-btn rounded-[26px] p-4">
+            <div className="flex items-center gap-2 text-[12px] font-extrabold tracking-[0.08em] uppercase text-white/80"><Eye size={15} aria-hidden />What others can see</div>
             {username ? (
               <div className="flex items-center gap-3 mt-3">
                 <Avatar id={avatar} name={username} size={52} />
                 <div className="flex-1 min-w-0">
                   <div className="font-display font-extrabold text-[20px] leading-tight truncate">{username}</div>
-                  <div className="text-[13px] text-muted mt-0.5">{!privacy.showLevel ? 'Level hidden' : level ? `Level ${level}` : 'Level not measured yet'}</div>
+                  <div className="text-[13px] text-white/80 mt-0.5">{!privacy.showLevel ? 'Level hidden' : level ? `Level ${level}` : 'Level not measured yet'}</div>
                 </div>
               </div>
             ) : (
-              <p className="text-[14px] text-ink mt-3">You have no community name yet, so other learners cannot see you at all.</p>
+              <p className="text-[15px] font-semibold mt-3">You have no community name yet, so other learners cannot see you at all.</p>
             )}
-            <p className="text-[12px] text-muted mt-3 flex items-start gap-1.5"><ShieldCheck size={14} className="shrink-0 mt-px text-mint" aria-hidden /><span>That is all. Your real name and mobile number are never shown to anyone.</span></p>
-          </Card>
+            <p className="text-[12px] text-white/85 mt-3 rounded-[14px] bg-white/15 px-3 py-2.5 flex items-start gap-2"><ShieldCheck size={15} className="shrink-0 mt-px" aria-hidden /><span>That is all. Your real name and mobile number are never shown to anyone.</span></p>
+          </div>
         </motion.div>
 
-        <motion.div variants={item}>
-          <Card className="flex flex-col gap-3">
-            <h2 className="font-display font-bold text-[16px]">Sharing</h2>
-            {ROWS.map((r) => (
-              <div key={r.key} className="flex items-center gap-3 min-h-[48px]">
-                <IconBadge tone="soft" size={40}>{r.icon}</IconBadge>
-                <div className="flex-1 min-w-0">
-                  <div className="text-[15px] font-semibold">{r.label}</div>
-                  <div className="text-[12px] text-muted">{savingKey === r.key ? 'Saving' : privacy[r.key] ? r.on : r.off}</div>
-                </div>
-                <Toggle on={privacy[r.key]} onChange={(v) => void change(r.key, v)} label={r.label} />
+        <motion.h2 variants={item} className="eyebrow px-1 mt-3">Sharing</motion.h2>
+        {ROWS.map((r) => (
+          <motion.div key={r.key} variants={item}>
+            <div className="glass rounded-[22px] min-h-[72px] px-4 py-3 flex items-center gap-3.5">
+              <span className={`w-11 h-11 rounded-full grid place-items-center shrink-0 ${r.tint}`}>{r.icon}</span>
+              <div className="flex-1 min-w-0">
+                <div className="font-display font-extrabold text-[15px] leading-tight">{r.label}</div>
+                <div className="text-[13px] text-muted mt-0.5">{savingKey === r.key ? 'Saving' : privacy[r.key] ? r.on : r.off}</div>
               </div>
-            ))}
-            <AnimatePresence>
-              {message && <motion.p role="alert" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="text-[13px] text-rose">{message}</motion.p>}
-            </AnimatePresence>
-          </Card>
+              <Toggle on={privacy[r.key]} onChange={(v) => void change(r.key, v)} label={r.label} />
+            </div>
+          </motion.div>
+        ))}
+        <AnimatePresence>
+          {message && <motion.p role="alert" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="text-[13px] text-rose px-1">{message}</motion.p>}
+        </AnimatePresence>
+
+        <motion.h2 variants={item} className="eyebrow px-1 mt-3">Identity</motion.h2>
+        <motion.div variants={item}>
+          <motion.button whileTap={{ scale: 0.98 }} onClick={() => navigate('/identity?from=profile')} className="glass rounded-[22px] w-full min-h-[72px] px-4 py-3 flex items-center gap-3.5 text-left">
+            <span className="w-11 h-11 rounded-full grid place-items-center shrink-0 bg-violet/15 text-violet"><UserRoundPen size={19} /></span>
+            <span className="flex-1 min-w-0"><span className="block font-display font-extrabold text-[15px] leading-tight">{username ? 'Change name or avatar' : 'Choose a name and avatar'}</span><span className="block text-[13px] text-muted mt-0.5">Your community identity</span></span>
+            <ChevronRight size={20} className="text-dim shrink-0" />
+          </motion.button>
         </motion.div>
 
-        <motion.div variants={item}>
-          <Card>
-            <motion.button whileTap={{ scale: 0.98 }} onClick={() => navigate('/identity?from=profile')} className="w-full flex items-center gap-3 min-h-[48px] text-left">
-              <IconBadge tone="soft" size={40}><UserRoundPen size={18} /></IconBadge>
-              <span className="flex-1 min-w-0"><span className="block text-[15px] font-semibold">{username ? 'Change name or avatar' : 'Choose a name and avatar'}</span><span className="block text-[12px] text-muted">Your community identity</span></span>
-              <ChevronRight size={20} className="text-dim shrink-0" />
-            </motion.button>
-          </Card>
-        </motion.div>
-
-        <motion.div variants={item}>
-          <Card className="flex flex-col gap-3">
-            <div className="flex items-center justify-between gap-3">
-              <h2 className="font-display font-bold text-[16px]">Blocked users</h2>
+        <motion.div variants={item} className="mt-3">
+          <div className="glass rounded-[22px] p-4 flex flex-col gap-3">
+            <div className="flex items-center gap-3.5">
+              <span className="w-11 h-11 rounded-full grid place-items-center shrink-0 bg-rose/10 text-rose"><Ban size={19} /></span>
+              <h2 className="flex-1 font-display font-extrabold text-[15px]">Blocked users</h2>
               {blocked && blocked.length > 0 && <Pill>{blocked.length}</Pill>}
             </div>
             {blocked === null ? (
@@ -125,13 +128,20 @@ export default function Privacy() {
                 {[0, 1].map((i) => <div key={i} className="flex items-center gap-3"><Skeleton className="w-11 h-11 !rounded-full" /><Skeleton className="h-4 flex-1" /><Skeleton className="h-11 w-24 !rounded-full" /></div>)}
               </div>
             ) : blocked.length === 0 ? (
-              <EmptyState icon={<ShieldCheck size={26} />} title="You have not blocked anyone. Blocked learners can never be matched with you." action="Refresh" onAction={() => void loadBlocks()} />
+              <div className="flex items-center gap-3 rounded-[16px] bg-surface2 pl-3.5 pr-1.5 py-1.5 min-h-[56px]">
+                <ShieldCheck size={18} className="text-mint shrink-0" aria-hidden />
+                <div className="flex-1 min-w-0">
+                  <div className="text-[15px] font-bold leading-tight">No one blocked</div>
+                  <div className="text-[12px] text-muted leading-snug mt-0.5">Blocked learners can never be matched with you.</div>
+                </div>
+                <button onClick={() => { haptic(); void loadBlocks(); }} className="min-h-[44px] px-3.5 rounded-full inline-flex items-center gap-1.5 text-[14px] font-bold text-cyan shrink-0"><RotateCcw size={15} aria-hidden />Refresh</button>
+              </div>
             ) : (
               <ul className="flex flex-col gap-2">
                 {blocked.map((u) => (
-                  <li key={u.uid} className="flex items-center gap-3 min-h-[52px]">
+                  <li key={u.uid} className="flex items-center gap-3 min-h-[56px] rounded-[16px] bg-surface2 pl-2.5 pr-1.5 py-1.5">
                     <Avatar id={u.avatar} name={u.username} size={40} />
-                    <span className="flex-1 min-w-0 text-[15px] font-semibold truncate">{u.username}</span>
+                    <span className="flex-1 min-w-0 text-[15px] font-bold truncate">{u.username}</span>
                     <Button variant="ghost" className="!w-auto !min-h-[44px] !px-4 !text-[14px]" disabled={busy !== null} icon={busy === u.uid ? <Loader2 size={15} className="animate-spin" /> : undefined} onClick={() => void unblock(u)} aria-label={`Unblock ${u.username}`}>Unblock</Button>
                   </li>
                 ))}
@@ -139,7 +149,7 @@ export default function Privacy() {
             )}
             {blocked && blocked.length >= BLOCK_LIMIT && <p role="status" className="text-[13px] text-amber leading-snug">Your block list is full ({BLOCK_LIMIT} learners). To block someone new, unblock someone here first.</p>}
             {blockMsg && <p role="alert" className="text-[13px] text-rose">{blockMsg}</p>}
-          </Card>
+          </div>
         </motion.div>
       </motion.div>
     </Screen>

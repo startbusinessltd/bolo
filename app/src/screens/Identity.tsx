@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Check, EyeOff, Lock, PhoneCall, RefreshCw, ShieldCheck, WifiOff } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { Aurora, Button, Card, Chip, Dots, IconBadge, Pill, Screen, Skeleton, Title, Toggle, goBack, item, spring, stagger } from '@/components/ui';
+import { Aurora, Button, Card, Chip, Dots, Pill, Screen, Skeleton, Title, Toggle, goBack, item, spring, stagger } from '@/components/ui';
 import { ApiError, api } from '@/lib/api';
 import { AVATARS, GENDERS, INTERESTS } from '@/lib/data';
 import { haptic, measuredLevel, useStore, type Gender } from '@/lib/store';
@@ -136,10 +136,10 @@ export default function Identity() {
           <motion.div variants={item} className="mb-4"><Title lead="How other learners see you">Your <em>identity</em></Title></motion.div>
 
           <motion.div variants={item}>
-            <Card className="flex items-center gap-3">
-              <Avatar id={avatar} name={picked} size={56} ring />
+            <Card className="!p-5 flex items-center gap-4">
+              <Avatar id={avatar} name={picked} size={60} ring />
               <div className="flex-1 min-w-0">
-                <div className="font-display font-extrabold text-[20px] leading-tight truncate">{picked || 'Pick a name'}</div>
+                <div className="font-display font-extrabold text-[22px] leading-tight tracking-tight truncate">{picked || 'Pick a name'}</div>
                 <div className="text-[12px] text-muted mt-1 flex items-start gap-1.5"><EyeOff size={14} className="shrink-0 mt-px" aria-hidden /><span>Other learners only ever see this name and avatar, never your real name or number.</span></div>
               </div>
             </Card>
@@ -189,9 +189,9 @@ export default function Identity() {
           </motion.div>
 
           <motion.div variants={item} className="mt-6">
-            <Card glow={adult}>
+            <Card glow={adult} className="!p-5">
               <div className="flex items-center gap-3">
-                <IconBadge tone="soft" size={44}><ShieldCheck size={20} /></IconBadge>
+                <span className={`w-12 h-12 rounded-[14px] grid place-items-center shrink-0 ${adult ? 'bg-mint/15 text-mint' : 'bg-cyan/10 text-cyan'}`}><ShieldCheck size={22} aria-hidden /></span>
                 <div className="flex-1 min-w-0">
                   <div className="font-display font-bold text-[16px] text-ink">I am 18 or older</div>
                   <div className="text-[13px] text-muted">Live calls with other learners are for adults only.</div>
@@ -232,7 +232,7 @@ export default function Identity() {
           {failed && (
             <motion.div variants={item} initial="hidden" animate="show" className="mt-5" role="alert">
               <Card className="flex items-start gap-3 !border-amber/40">
-                <WifiOff size={20} className="text-amber shrink-0 mt-0.5" aria-hidden />
+                <span className="w-11 h-11 rounded-[14px] grid place-items-center shrink-0 bg-amber/15 text-amber"><WifiOff size={20} aria-hidden /></span>
                 <div className="min-w-0">
                   <div className="text-[15px] font-semibold">Could not save right now</div>
                   <div className="text-[13px] text-muted">Your choices are kept on this phone{realName ? `, ${realName.split(' ')[0]}` : ''}. Try again, or finish later. Community calls need this saved first.</div>

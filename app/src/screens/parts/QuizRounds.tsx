@@ -1,18 +1,24 @@
 // Tap-only rounds for /quiz/:id: four-option questions (also used after a listening clip), word ordering and spelling.
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Check, Headphones, RotateCcw, SkipForward, Timer, Volume2, VolumeX, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Button, Chip, IconBadge, Wave, spring } from '@/components/ui';
+import { Button, Chip, Wave, spring } from '@/components/ui';
 import { haptic } from '@/lib/store';
 import { outLevel, speak, stopSpeaking } from '@/lib/voice';
 import { orderRight, type QuizItem } from '@/lib/quizbank';
-import { RoundShell, WhyBox, type RoundProps } from './QuizKit';
+import { FeedbackBar, RoundShell, ToneButton, type RoundProps } from './QuizKit';
 
 type Of<K extends QuizItem['kind']> = Extract<QuizItem, { kind: K }>;
 const MAX_REPLAYS = 2;
 
 const CLIP_WAIT_MS = 10000;
 const NO_AUDIO = 'Audio is not available right now';
+const KEYS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+/** The Continue action inside a feedback bar: mint after a right answer, coral after a wrong one. */
+function Continue({ right, last, onClick }: { right: boolean; last: boolean; onClick: () => void }) {
+  return <ToneButton tone={right ? 'mint' : 'coral'} onClick={onClick}>{last ? 'See results' : 'Continue'}</ToneButton>;
+}
 
 /**
  * Plays a line once per call. `failed` is true when the last try produced no sound at all (speech server down and no
@@ -52,6 +58,7 @@ export function McqRound({ item, timed, lang, voice, last, onDone, paused = fals
   const [left, setLeft] = useState(timed ?? 0);
   const leftRef = useRef(timed ?? 0);
   const clip = useClip(lang, voice);
+  const reduce = useReducedMotion();
   const answered = picked !== null;
   const right = picked === item.answer;
 
@@ -83,20 +90,23 @@ export function McqRound({ item, timed, lang, voice, last, onDone, paused = fals
   });
 
   return (
-    <RoundShell action={answered ? <Button onClick={next}>{last ? 'See results' : 'Next'}</Button> : noAudio ? <SkipNoAudio onSkip={skip} /> : null}>
+    <RoundShell action={noAudio && !answered ? <SkipNoAudio onSkip={skip} /> : null}
+      bar={answered ? <FeedbackBar tone={right ? 'mint' : 'rose'} title={right ? 'Correct!' : picked === -1 ? 'Out of time' : 'Not quite'} action={<Continue right={right} last={last} onClick={next} />}>
+        {!right && <span className="block font-semibold text-ink mb-0.5">Answer: {item.options[item.answer]}</span>}{item.why}
+      </FeedbackBar> : undefined}>
       {timed ? (
         <div className="flex items-center gap-3" role="timer" aria-label={`${Math.ceil(left)} seconds left`}>
-          <Timer size={16} className={left <= 3 && !answered ? 'text-rose' : 'text-muted'} />
-          <div className="flex-1 h-2 rounded-full bg-ink/10 overflow-hidden">
-            <div className={`h-full rounded-full origin-left ${left <= 3 ? 'bg-rose' : 'bg-cyan'}`} style={{ transform: `scaleX(${Math.max(0, Math.min(1, left / timed))})`, transition: 'transform 100ms linear' }} />
+          <Timer size={18} className={left <= 3 && !answered ? 'text-rose' : 'text-muted'} />
+          <div className="flex-1 h-2.5 rounded-full bg-ink/10 overflow-hidden">
+            <div className={`h-full rounded-full origin-left ${left <= 3 ? 'bg-rose' : 'bg-amber'}`} style={{ transform: `scaleX(${Math.max(0, Math.min(1, left / timed))})`, transition: 'transform 100ms linear' }} />
           </div>
-          <span className="w-6 text-right text-[13px] font-semibold tabular-nums text-muted">{Math.ceil(left)}</span>
+          <span className={`w-7 text-right text-[14px] font-display font-bold tabular-nums ${left <= 3 && !answered ? 'text-rose' : 'text-muted'}`}>{Math.ceil(left)}</span>
         </div>
       ) : null}
 
       {say && noAudio && (
-        <div className="glass rounded-xl3 p-4 flex items-center gap-3 !border-amber/40" role="alert">
-          <IconBadge tone="soft" size={44}><VolumeX size={20} /></IconBadge>
+        <div className="rounded-2xl border-2 border-amber/40 bg-amber/10 p-4 flex items-center gap-3" role="alert">
+          <span className="w-12 h-12 rounded-full grid place-items-center bg-amber/15 text-amber shrink-0"><VolumeX size={22} /></span>
           <div className="flex-1 min-w-0">
             <div className="font-display font-bold text-[15px]">{NO_AUDIO}</div>
             <div className="text-[13px] text-muted leading-snug">The clip could not be played. Try again, or skip this question.</div>
@@ -105,8 +115,8 @@ export function McqRound({ item, timed, lang, voice, last, onDone, paused = fals
         </div>
       )}
       {say && !noAudio && (
-        <div className="glass rounded-xl3 p-4 flex items-center gap-3">
-          <IconBadge tone="soft" size={44}><Headphones size={20} /></IconBadge>
+        <div className="glass rounded-2xl p-4 flex items-center gap-3">
+          <span className={`w-12 h-12 rounded-full grid place-items-center shrink-0 transition-colors ${clip.playing ? 'grad-btn' : 'bg-cyan/15 text-cyan'}`}><Headphones size={22} /></span>
           <div className="flex-1 min-w-0">
             <div className="font-display font-bold text-[15px]">{clip.playing ? 'Listen carefully' : heard ? 'Now answer' : 'Getting the clip…'}</div>
             {clip.playing ? <div className="mt-1 flex justify-start"><Wave bars={18} height={22} level={outLevel} /></div> : <div className="text-[13px] text-muted">{answered ? say : `${MAX_REPLAYS - replays} replay${MAX_REPLAYS - replays === 1 ? '' : 's'} left`}</div>}
@@ -115,28 +125,27 @@ export function McqRound({ item, timed, lang, voice, last, onDone, paused = fals
         </div>
       )}
 
-      <h2 className="font-display font-bold text-[20px] leading-snug">{item.q}</h2>
+      <h2 className="font-display font-extrabold text-[22px] leading-snug tracking-tight pt-1">{item.q}</h2>
 
-      <div className={`space-y-2.5 transition-opacity ${heard ? '' : 'opacity-40 pointer-events-none'}`} role="group" aria-label="Answers">
+      <div className={`space-y-3 transition-opacity ${heard ? '' : 'opacity-40 pointer-events-none'}`} role="group" aria-label="Answers">
         {item.options.map((o, i) => {
           const isRight = answered && i === item.answer, isWrong = answered && i === picked && !right;
-          const tone = isRight ? 'border-mint/70 bg-mint/10' : isWrong ? 'border-rose/70 bg-rose/10' : answered ? 'border-ink/10 opacity-60' : 'border-ink/15 bg-surface';
+          const tone = isRight ? 'border-mint bg-mint/10' : isWrong ? 'border-rose bg-rose/10' : answered ? 'border-ink/10 bg-surface opacity-50' : 'border-ink/10 bg-surface hover:border-cyan/50 active:translate-y-[2px] active:border-b-2 active:border-cyan active:bg-cyan/10';
+          const key = isRight ? 'border-transparent bg-mint/20 text-mint' : isWrong ? 'border-transparent bg-rose/20 text-rose' : 'border-ink/15 text-muted';
           return (
-            <motion.button key={i} whileTap={answered ? undefined : { scale: 0.98 }} transition={spring} onClick={() => pick(i)} disabled={answered || !heard} aria-pressed={i === picked}
-              className={`w-full min-h-[56px] rounded-xl2 border px-4 py-3 flex items-center gap-3 text-left text-[15px] font-medium ${tone}`}>
+            <motion.button key={i} onClick={() => pick(i)} disabled={answered || !heard} aria-pressed={i === picked}
+              animate={reduce ? undefined : isRight ? { scale: [1, 1.03, 1] } : isWrong ? { x: [0, -7, 7, -4, 4, 0] } : { scale: 1, x: 0 }} transition={{ duration: 0.4 }}
+              className={`w-full min-h-[60px] rounded-2xl border-2 border-b-4 px-3.5 py-3 flex items-center gap-3 text-left text-[16px] font-semibold text-ink transition-colors duration-75 ${tone}`}>
+              <span aria-hidden className={`w-8 h-8 rounded-lg border-2 grid place-items-center shrink-0 font-display font-bold text-[13px] ${key}`}>
+                {isRight ? <Check size={16} strokeWidth={3} /> : isWrong ? <X size={16} strokeWidth={3} /> : KEYS[i] ?? i + 1}
+              </span>
               <span className="flex-1">{o}</span>
-              {isRight && <Check size={20} className="text-mint shrink-0" aria-label="Correct answer" />}
-              {isWrong && <X size={20} className="text-rose shrink-0" aria-label="Your answer" />}
+              {isRight && <Check size={22} strokeWidth={3} className="text-mint shrink-0" aria-label="Correct answer" />}
+              {isWrong && <X size={22} strokeWidth={3} className="text-rose shrink-0" aria-label="Your answer" />}
             </motion.button>
           );
         })}
       </div>
-
-      {answered && (
-        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-          <WhyBox tone={right ? 'mint' : 'rose'} title={right ? 'Correct' : picked === -1 ? 'Out of time' : 'Not quite'}>{item.why}</WhyBox>
-        </motion.div>
-      )}
     </RoundShell>
   );
 }
@@ -145,7 +154,7 @@ export function McqRound({ item, timed, lang, voice, last, onDone, paused = fals
 function Tile({ label, onClick, used = false, tone = '', wide = false }: { label: string; onClick?: () => void; used?: boolean; tone?: string; wide?: boolean }) {
   return (
     <motion.button whileTap={onClick ? { scale: 0.94 } : undefined} transition={spring} onClick={onClick ? () => { haptic(); onClick(); } : undefined} disabled={!onClick || used} aria-hidden={used || undefined}
-      className={`min-h-[48px] min-w-[48px] ${wide ? 'px-4' : 'px-2'} rounded-2xl border font-display font-semibold text-[17px] ${used ? 'border-dashed border-ink/15 text-transparent' : tone || 'border-ink/20 bg-surface2'}`}>
+      className={`min-h-[48px] min-w-[48px] ${wide ? 'px-4' : 'px-2'} rounded-xl border-2 font-display font-bold text-[17px] ${used ? 'border-ink/10 bg-ink/5 text-transparent' : `border-b-4 ${tone || 'border-ink/15 bg-surface'} ${onClick ? 'active:translate-y-[2px] active:border-b-2' : ''}`}`}>
       {label}
     </motion.button>
   );
@@ -159,25 +168,22 @@ export function OrderRound({ item, last, onDone }: RoundProps & { item: Of<'orde
   const other = right && built.join(' ') !== item.target.join(' ');   // another correct sentence from the same words
   const full = tray.length === item.tiles.length;
   const check = () => { haptic(right ? 12 : [20, 40, 20]); setChecked(true); };
-  const tone = checked ? (right ? 'border-mint/70 bg-mint/10' : 'border-rose/70 bg-rose/10') : 'border-cyan/50 bg-cyan/10';
+  const tone = checked ? (right ? 'border-mint bg-mint/10' : 'border-rose bg-rose/10') : 'border-cyan/50 bg-cyan/10';
 
   return (
-    <RoundShell action={checked
-      ? <Button onClick={() => onDone({ q: 'Put the words in order', answer: item.sentence, why: item.why, yours: built.join(' '), correct: right })}>{last ? 'See results' : 'Next'}</Button>
-      : <Button onClick={check} disabled={!full}>Check</Button>}>
-      <h2 className="font-display font-bold text-[20px] leading-snug">Tap the words in the right order</h2>
-      <div className={`min-h-[124px] rounded-xl3 border border-dashed p-3 flex flex-wrap content-start gap-2 ${checked ? (right ? 'border-mint/50' : 'border-rose/50') : 'border-ink/20'}`} aria-label="Your sentence">
+    <RoundShell action={<Button onClick={check} disabled={!full}>Check</Button>}
+      bar={checked ? <FeedbackBar tone={right ? 'mint' : 'rose'} title={right ? 'Correct!' : 'Not quite'}
+        action={<Continue right={right} last={last} onClick={() => onDone({ q: 'Put the words in order', answer: item.sentence, why: item.why, yours: built.join(' '), correct: right })} />}>
+        {other && <span className="block">Your sentence is correct too.</span>}<span className="block font-semibold text-ink">{item.sentence}</span>{item.why}
+      </FeedbackBar> : undefined}>
+      <h2 className="font-display font-extrabold text-[22px] leading-snug tracking-tight pt-1">Tap the words in the right order</h2>
+      <div className={`min-h-[124px] rounded-2xl border-2 p-3 flex flex-wrap content-start gap-2 ${checked ? (right ? 'border-mint/60 bg-mint/5' : 'border-rose/60 bg-rose/5') : 'border-dashed border-ink/20'}`} aria-label="Your sentence">
         {tray.length === 0 && <span className="text-[14px] text-dim self-center px-1">Your sentence appears here. Tap a word to take it back.</span>}
         {tray.map((i) => <Tile key={i} wide label={item.tiles[i]} tone={tone} onClick={checked ? undefined : () => setTray((t) => t.filter((x) => x !== i))} />)}
       </div>
       <div className="flex flex-wrap gap-2 justify-center" aria-label="Words to use">
         {item.tiles.map((w, i) => <Tile key={i} wide label={w} used={tray.includes(i)} onClick={checked ? undefined : () => setTray((t) => [...t, i])} />)}
       </div>
-      {checked && (
-        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-          <WhyBox tone={right ? 'mint' : 'rose'} title={right ? 'Correct' : 'Not quite'}>{other && <span className="block">Your sentence is correct too.</span>}<span className="block font-semibold text-ink">{item.sentence}</span>{item.why}</WhyBox>
-        </motion.div>
-      )}
     </RoundShell>
   );
 }
@@ -198,15 +204,16 @@ export function SpellRound({ item, lang, voice, last, onDone }: RoundProps & { i
   const noAudio = clip.failed && !heard;
   const skip = () => onDone({ q: `Spell the word: ${item.hint}`, answer: item.word, why: 'The word could not be played, so this round was not counted.', correct: false, skipped: true });
   const check = () => { stopSpeaking(); haptic(right ? 12 : [20, 40, 20]); setChecked(true); };
-  const slotTone = checked ? (right ? 'border-mint/70 bg-mint/10' : 'border-rose/70 bg-rose/10') : 'border-cyan/50 bg-cyan/10';
+  const slotTone = checked ? (right ? 'border-mint bg-mint/10' : 'border-rose bg-rose/10') : 'border-cyan/60 bg-cyan/10';
 
   return (
-    <RoundShell action={checked
-      ? <Button onClick={() => onDone({ q: `Spell the word: ${item.hint}`, answer: item.word, why: `The word is spelled ${item.letters.join(' - ')}.`, yours: built, correct: right })}>{last ? 'See results' : 'Next'}</Button>
-      : noAudio ? <SkipNoAudio onSkip={skip} />
-        : <Button onClick={check} disabled={tray.length !== need}>Check</Button>}>
-      <div className={`glass rounded-xl3 p-4 flex items-center gap-3 ${noAudio ? '!border-amber/40' : ''}`} role={noAudio ? 'alert' : undefined}>
-        <IconBadge tone="soft" size={44}>{noAudio ? <VolumeX size={20} /> : <Volume2 size={20} />}</IconBadge>
+    <RoundShell action={noAudio ? <SkipNoAudio onSkip={skip} /> : <Button onClick={check} disabled={tray.length !== need}>Check</Button>}
+      bar={checked ? <FeedbackBar tone={right ? 'mint' : 'rose'} title={right ? 'Correct!' : 'Not quite'}
+        action={<Continue right={right} last={last} onClick={() => onDone({ q: `Spell the word: ${item.hint}`, answer: item.word, why: `The word is spelled ${item.letters.join(' - ')}.`, yours: built, correct: right })} />}>
+        <span className="block font-semibold text-ink tracking-wide">{item.word}</span>{item.hint}.
+      </FeedbackBar> : undefined}>
+      <div className={`rounded-2xl p-4 flex items-center gap-3 ${noAudio ? 'border-2 border-amber/40 bg-amber/10' : 'glass'}`} role={noAudio ? 'alert' : undefined}>
+        <span className={`w-12 h-12 rounded-full grid place-items-center shrink-0 transition-colors ${noAudio ? 'bg-amber/15 text-amber' : clip.playing ? 'grad-btn' : 'bg-cyan/15 text-cyan'}`}>{noAudio ? <VolumeX size={22} /> : <Volume2 size={22} />}</span>
         <div className="flex-1 min-w-0">
           <div className="font-display font-bold text-[15px]">{noAudio ? NO_AUDIO : 'Spell the word you hear'}</div>
           <div className="text-[14px] text-muted leading-snug">{noAudio ? 'The word could not be played. Try again, or skip this round.' : `Hint: ${item.hint}`}</div>
@@ -217,19 +224,14 @@ export function SpellRound({ item, lang, voice, last, onDone }: RoundProps & { i
       </div>
       <div className="flex flex-wrap gap-1.5 justify-center py-2" aria-label={`Your spelling, ${need} letters`}>
         {slots.map((s) => tray[s] === undefined
-          ? <span key={s} className="w-[40px] h-[48px] rounded-2xl border border-dashed border-ink/25" />
+          ? <span key={s} className="w-[40px] h-[48px] rounded-xl border-2 border-dashed border-ink/20" />
           // 44 px wide touch target around the 40 px letter (the 2 px on each side come out of the gap, so words keep their width)
           : <motion.button key={s} initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={spring} disabled={checked} onClick={() => { haptic(); setTray((t) => t.filter((_, x) => x !== s)); }} aria-label={`Remove ${item.tiles[tray[s]]}`}
-            className="w-[44px] h-[48px] -mx-[2px] grid place-items-center"><span className={`w-[40px] h-[48px] rounded-2xl border grid place-items-center font-display font-bold text-[18px] ${slotTone}`}>{item.tiles[tray[s]]}</span></motion.button>)}
+            className="w-[44px] h-[48px] -mx-[2px] grid place-items-center"><span className={`w-[40px] h-[48px] rounded-xl border-2 border-b-4 grid place-items-center font-display font-bold text-[18px] ${slotTone}`}>{item.tiles[tray[s]]}</span></motion.button>)}
       </div>
       <div className={`flex flex-wrap gap-2 justify-center transition-opacity ${noAudio ? 'opacity-40 pointer-events-none' : ''}`} aria-label="Letters to use">
         {item.tiles.map((c, i) => <Tile key={i} label={c} used={tray.includes(i)} onClick={checked || noAudio || tray.length >= need ? undefined : () => setTray((t) => [...t, i])} />)}
       </div>
-      {checked && (
-        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-          <WhyBox tone={right ? 'mint' : 'rose'} title={right ? 'Correct' : 'Not quite'}><span className="block font-semibold text-ink tracking-wide">{item.word}</span>{item.hint}.</WhyBox>
-        </motion.div>
-      )}
     </RoundShell>
   );
 }

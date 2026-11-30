@@ -1,9 +1,9 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Award, BookOpen, ChevronRight, Flame, Gauge, History, Lightbulb, Map as MapIcon, MessageCircle, RotateCcw, Route, TrendingUp, WifiOff } from 'lucide-react';
+import { ArrowRight, Check, Lightbulb, List, Lock, MessageCircle, RotateCcw, Route, Star, TrendingUp, WifiOff } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Bar, Card, Chip, CountUp, EmptyState, IconBadge, Pill, Screen, Segmented, Skeleton, Swoosh, Title, item, stagger } from '@/components/ui';
+import { Bar, Card, Chip, CountUp, Pill, Screen, Skeleton, item, stagger } from '@/components/ui';
 import { api, whyFailed, type FailKind } from '@/lib/api';
 import { failCopy } from '@/components/Safety';
 import { CEFR } from '@/lib/data';
@@ -47,7 +47,7 @@ function Accuracy({ label, value, empty }: { label: string; value: number | null
   return (
     <div>
       <div className="flex items-baseline justify-between gap-2">
-        <span className="text-[14px] font-medium">{label}</span>
+        <span className="text-[14px] font-semibold">{label}</span>
         {value === null ? <span className="text-[12px] text-dim">{empty}</span> : <span className="font-display font-extrabold text-[18px] tabular-nums">{value}<span className="text-[12px] font-medium text-muted">%</span></span>}
       </div>
       <Bar value={value ?? 0} className="!h-2.5 mt-1.5" />
@@ -58,8 +58,8 @@ function Accuracy({ label, value, empty }: { label: string; value: number | null
 function Num({ value, unit, label }: { value: number; unit?: string; label: string }) {
   return (
     <div className="min-w-0">
-      <div className="font-display font-extrabold text-[30px] leading-none tabular-nums"><CountUp to={value} />{unit && <span className="ml-1 text-[12px] font-medium text-muted">{unit}</span>}</div>
-      <div className="mt-1.5 text-[12px] text-muted">{label}</div>
+      <div className="font-display font-extrabold text-[28px] leading-none tabular-nums"><CountUp to={value} />{unit && <span className="ml-1 text-[12px] font-semibold text-muted">{unit}</span>}</div>
+      <div className="mt-1.5 text-[12px] font-semibold text-muted">{label}</div>
     </div>
   );
 }
@@ -72,29 +72,46 @@ function monthMinutes(sessions: Session[]) {
   return out.map((m) => Math.round(m));
 }
 
-function Tile({ icon, value, label, caption, className = '' }: { icon: ReactNode; value: number; label: string; caption: string; className?: string }) {
+/** Small stat tile in the three-across row. */
+function Tile({ value, unit, label, tone = 'ink' }: { value: number; unit?: string; label: string; tone?: 'ink' | 'amber' | 'mint' }) {
+  const c = { ink: 'text-ink', amber: 'text-amber', mint: 'text-mint' }[tone];
   return (
-    <Card className={`min-w-0 flex flex-col ${className}`}>
-      <div className="flex items-center gap-2.5">
-        <IconBadge tone="soft" size={36}>{icon}</IconBadge>
-        <div className="font-display font-bold text-[15px] leading-tight min-w-0">{label}</div>
-      </div>
-      <div className="font-display font-extrabold text-[40px] leading-none tabular-nums mt-4"><CountUp to={value} /></div>
-      <div className="text-[12px] text-muted mt-1.5">{caption}</div>
-    </Card>
+    <div className="glass rounded-[22px] p-3.5 min-w-0 flex flex-col gap-0.5">
+      <div className={`font-display font-extrabold text-[22px] leading-tight tabular-nums truncate ${c}`}><CountUp to={value} />{unit && <span className="ml-1 text-[12px] font-bold">{unit}</span>}</div>
+      <div className="text-[11px] font-bold text-muted truncate">{label}</div>
+    </div>
   );
 }
 
-function LinkCard({ icon, title, sub, onClick }: { icon: ReactNode; title: string; sub: string; onClick: () => void }) {
+/** Compact link tile in the three-across row: tinted square icon + bold label. */
+function LinkTile({ icon, label, tint, onClick, sub }: { icon: ReactNode; label: string; tint: string; onClick: () => void; sub?: string }) {
   return (
-    <Card onClick={onClick} className="flex items-center gap-3">
-      <IconBadge tone="soft" size={44}>{icon}</IconBadge>
-      <div className="flex-1 min-w-0">
-        <div className="font-display font-bold text-[16px]">{title}</div>
-        <div className="text-[13px] text-muted truncate">{sub}</div>
-      </div>
-      <ChevronRight size={20} className="text-dim shrink-0" />
-    </Card>
+    <motion.button whileTap={{ scale: 0.96 }} onClick={onClick} aria-label={sub ? `${label}, ${sub}` : label}
+      className="glass rounded-[20px] min-h-[76px] px-2 py-3 flex flex-col items-center justify-center gap-1.5 text-center min-w-0">
+      <span className={`w-8 h-8 rounded-[10px] grid place-items-center shrink-0 ${tint}`}>{icon}</span>
+      <span className="font-display font-extrabold text-[13px] leading-tight whitespace-nowrap max-w-full truncate">{label}</span>
+    </motion.button>
+  );
+}
+
+type Stop = 'done' | 'now' | 'next' | 'locked';
+
+/** One stop on the level path (drawn on the blue hero, so white-based). */
+function PathNode({ code, state }: { code: string; state: Stop }) {
+  const look = {
+    done: 'bg-mint text-white',
+    now: 'bg-amber text-white ring-[5px] ring-amber/30',
+    next: 'border-[2.5px] border-dashed border-amber bg-white/10 text-white',
+    locked: 'bg-white/20 text-white/80',
+  }[state];
+  const cap = { done: code, now: 'Now', next: 'Next', locked: code }[state];
+  return (
+    <div className="relative flex flex-col items-center gap-1.5 w-[52px]">
+      <span className={`w-[46px] h-[46px] rounded-full grid place-items-center font-display font-extrabold text-[14px] ${look}`}>
+        {state === 'done' ? <Check size={20} strokeWidth={3} aria-hidden /> : state === 'locked' ? <Lock size={16} strokeWidth={2.5} aria-hidden /> : code}
+      </span>
+      <span className={`text-[12px] font-extrabold ${state === 'now' ? 'text-white' : 'text-white/75'}`}>{cap}</span>
+    </div>
   );
 }
 
@@ -155,56 +172,110 @@ export default function Progress() {
   ] : null;
   const empty = sessions.length === 0;
 
+  // four stops on the CEFR path around the measured level
+  const pathStart = idx >= 0 ? Math.max(0, Math.min(idx - 1, CEFR.length - 4)) : 0;
+  const path = idx >= 0 ? CEFR.slice(pathStart, pathStart + 4).map((code, i) => {
+    const at = pathStart + i;
+    return { code, state: (at < idx ? 'done' : at === idx ? 'now' : at === idx + 1 ? 'next' : 'locked') as Stop };
+  }) : [];
+  const nowAt = path.findIndex((p) => p.state === 'now');
+  const xpPct = Math.min(100, (lv.into / lv.need) * 100);
+
   return (
     <Screen back>
       <motion.div variants={stagger} initial="hidden" animate="show" className="flex flex-col gap-3 pt-1 pb-6">
-        <motion.div variants={item} className="mb-2">
-          <Title lead="Everything you say, in one place">Your <em>progress</em></Title>
+        <motion.div variants={item} className="flex items-center justify-between gap-3 mb-1">
+          <h1 className="font-display font-extrabold text-[30px] leading-none tracking-tight">Progress</h1>
+          <div role="group" aria-label="Time range" className="flex p-1 rounded-full bg-surface2 shrink-0">
+            {(['week', 'month'] as const).map((r) => (
+              <button key={r} onClick={() => setRange(r)} aria-pressed={range === r}
+                className={`min-h-[40px] px-4 rounded-full font-display font-extrabold text-[14px] transition-colors ${range === r ? 'bg-ink text-bg' : 'text-muted'}`}>
+                {r === 'week' ? 'Week' : 'Month'}
+              </button>
+            ))}
+          </div>
         </motion.div>
 
+        {/* level path hero */}
         <motion.div variants={item}>
-          <Segmented id="progress-range" value={range} onChange={setRange} options={[{ value: 'week', label: 'Week' }, { value: 'month', label: 'Month' }]} />
-        </motion.div>
-
-        <motion.div variants={item}>
-          <Card glow className="relative overflow-hidden">
-            <Swoosh className="opacity-50" />
-            <div className="relative">
-              <div className="flex items-center gap-2.5">
-                <IconBadge size={36}><Award size={18} /></IconBadge>
-                <div className="font-display font-bold text-[16px]">Your level</div>
-              </div>
-              {cefr ? (
-                <div className="flex items-baseline gap-2 mt-4">
-                  <span className="font-display font-extrabold text-[56px] leading-none text-cyan">{cefr}</span>
-                  <span className="text-[15px] font-semibold text-muted">{next ? `/ ${next} next` : 'Top level reached'}</span>
-                </div>
-              ) : (
-                <div className="mt-4">
-                  <div className="font-display font-extrabold text-[26px] leading-tight text-ink">Not measured yet</div>
-                  <p className="text-[13px] text-muted mt-1">Your speaking level (A1 to C2) appears after a 90-second level check.</p>
-                  <Chip className="mt-3 !text-cyan !border-cyan/60 font-semibold" icon={<ArrowRight size={15} />} onClick={() => navigate('/assessment')}>Take the level check</Chip>
-                </div>
-              )}
-              <p className="text-[13px] text-muted mt-2 tabular-nums">Level {lv.level} · {lv.into} / {lv.need} XP</p>
-              <Bar value={(lv.into / lv.need) * 100} className="!h-3 mt-3" />
-              <p className="text-[13px] font-semibold text-ink mt-2 tabular-nums">{lv.need - lv.into} XP to go</p>
+          <div className="grad-btn rounded-[26px] p-4 relative overflow-hidden">
+            <div className="flex items-baseline justify-between gap-2">
+              <span className="font-display font-extrabold text-[16px]">Your level path</span>
+              <span className="text-[12px] font-bold text-white/80 tabular-nums">Level {lv.level} · {lv.need - lv.into} XP to go</span>
             </div>
-          </Card>
+            {cefr ? (
+              <div className="relative mt-4 flex justify-between items-start" role="img" aria-label={`Speaking level ${cefr}${next ? `, ${next} next` : ', top level reached'}`}>
+                <span aria-hidden className="absolute left-[26px] right-[26px] top-[21px] h-1 rounded-full bg-white/25" />
+                {nowAt > 0 && <span aria-hidden className="absolute left-[26px] top-[21px] h-1 rounded-full bg-mint" style={{ width: `calc((100% - 52px) * ${nowAt / Math.max(1, path.length - 1)})` }} />}
+                {path.map((p) => <PathNode key={p.code} code={p.code} state={p.state} />)}
+              </div>
+            ) : (
+              <div className="mt-3">
+                <div className="font-display font-extrabold text-[24px] leading-tight">Not measured yet</div>
+                <p className="text-[13px] text-white/80 mt-1">Your speaking level (A1 to C2) appears after a 90-second level check.</p>
+                <button onClick={() => navigate('/assessment')} className="mt-3 min-h-[44px] px-4 rounded-full bg-white text-cyan font-display font-extrabold text-[14px] inline-flex items-center gap-2">
+                  Take the level check <ArrowRight size={15} />
+                </button>
+              </div>
+            )}
+            <div className="mt-4 h-2 rounded-full bg-white/25 overflow-hidden" role="progressbar" aria-label="XP to next level" aria-valuenow={Math.round(xpPct)} aria-valuemin={0} aria-valuemax={100}>
+              <motion.div className="h-full rounded-full bg-white" initial={{ width: 0 }} animate={{ width: `${xpPct}%` }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} />
+            </div>
+            <p className="text-[12px] font-semibold text-white/80 mt-1.5 tabular-nums">{lv.into} / {lv.need} XP</p>
+          </div>
+        </motion.div>
+
+        {empty ? (
+          <motion.div variants={item}>
+            {/* compact empty state (kept under ~180px): icon, one line of copy, one action */}
+            <Card className="!rounded-[24px] !p-4 max-h-[180px]">
+              <div className="flex items-center gap-3">
+                <span className="w-11 h-11 rounded-full grid place-items-center bg-cyan/10 text-cyan shrink-0"><TrendingUp size={20} aria-hidden /></span>
+                <div className="min-w-0">
+                  <div className="font-display font-extrabold text-[16px] leading-tight">Your trends appear after your first chat</div>
+                  <p className="text-[13px] text-muted mt-0.5">Minutes, streak and words show up here.</p>
+                </div>
+              </div>
+              <button onClick={() => navigate('/live')} className="grad-btn mt-3 w-full min-h-[44px] rounded-full font-display font-extrabold text-[14px] inline-flex items-center justify-center gap-2">
+                Start talking <ArrowRight size={15} aria-hidden />
+              </button>
+            </Card>
+          </motion.div>
+        ) : (
+          <>
+            <motion.div variants={item}>
+              <Card className="!rounded-[24px] !p-4">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="font-display font-extrabold text-[16px]">Minutes spoken</span>
+                  <span className="font-display font-extrabold text-[22px] text-mint tabular-nums">{total} <span className="text-[12px] font-bold text-muted">{range === 'week' ? 'this week' : 'this month'}</span></span>
+                </div>
+                <div className="mt-3"><MinutesBars key={range} {...chart} /></div>
+              </Card>
+            </motion.div>
+
+            <motion.div variants={item} className="grid grid-cols-3 gap-2">
+              <Tile value={streak} unit={streak === 1 ? 'day' : 'days'} label="Streak" tone="amber" />
+              <Tile value={avgWpm} label="words / min" />
+              <Tile value={words} label="Words learned" tone="mint" />
+            </motion.div>
+          </>
+        )}
+
+        <motion.div variants={item} className="grid grid-cols-3 gap-2">
+          <LinkTile icon={<Route size={17} />} label="My plan" tint="bg-amber/15 text-amber" onClick={() => navigate('/plan')} />
+          <LinkTile icon={<List size={17} />} label="All chats" tint="bg-cyan/10 text-cyan" sub={empty ? 'Every chat, replayable' : `${sessions.length} conversation${sessions.length === 1 ? '' : 's'}`} onClick={() => navigate('/timeline')} />
+          <LinkTile icon={<Star size={17} fill="currentColor" />} label="Skill map" tint="bg-violet/15 text-violet" sub={masteredCount ? `${masteredCount} skill${masteredCount === 1 ? '' : 's'} mastered` : 'Master your first skill'} onClick={() => navigate('/galaxy')} />
         </motion.div>
 
         {/* what to do next: a local rule on the learner's own numbers */}
         <motion.div variants={item}>
-          <Card>
-            <div className="flex items-center gap-2.5">
-              <IconBadge tone="soft" size={36}><Lightbulb size={18} /></IconBadge>
-              <div className="font-display font-bold text-[16px]">What to do next</div>
+          <Card className="!rounded-[24px] !p-4">
+            <div className="flex items-center gap-3">
+              <span className="w-10 h-10 rounded-full grid place-items-center bg-amber/15 text-amber shrink-0"><Lightbulb size={19} /></span>
+              <div className="font-display font-extrabold text-[16px]">What to do next</div>
             </div>
             <p className="mt-3 text-[14px] leading-snug text-ink/90">{tip ? tip.why : 'Play a few games or have a talk, and a suggestion based on your own results will appear here.'}</p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {tip && <Chip className="!text-cyan !border-cyan/60 font-semibold" icon={<ArrowRight size={15} />} onClick={() => navigate(tip.to)}>{tip.action}</Chip>}
-              <Chip icon={<Route size={15} />} onClick={() => navigate('/plan')}>Open my plan</Chip>
-            </div>
+            {tip && <div className="mt-3 flex flex-wrap gap-2"><Chip className="!text-cyan !border-cyan/60 font-semibold" icon={<ArrowRight size={15} />} onClick={() => navigate(tip.to)}>{tip.action}</Chip></div>}
             <p className="mt-3 text-[12px] text-dim">A suggestion from your lowest score so far, not a full report.</p>
           </Card>
         </motion.div>
@@ -212,17 +283,17 @@ export default function Progress() {
         {/* server-backed analytics */}
         {!server && sync === 'loading' && (
           <motion.div variants={item} className="flex flex-col gap-3" aria-busy="true" aria-label="Loading your numbers">
-            <Skeleton className="h-[150px] w-full !rounded-[28px]" />
-            <Skeleton className="h-[170px] w-full !rounded-[28px]" />
+            <Skeleton className="h-[150px] w-full !rounded-[24px]" />
+            <Skeleton className="h-[170px] w-full !rounded-[24px]" />
           </motion.div>
         )}
         {!server && sync === 'offline' && (
           <motion.div variants={item}>
-            <Card className="flex items-center gap-3">
-              <IconBadge tone="soft" size={40}><WifiOff size={18} /></IconBadge>
+            <Card className="!rounded-[24px] flex items-center gap-3">
+              <span className="w-10 h-10 rounded-full grid place-items-center bg-rose/10 text-rose shrink-0"><WifiOff size={18} /></span>
               <div className="flex-1 min-w-0">
                 <div className="font-display font-bold text-[15px]">{failCopy(why, 'Your full numbers').title}</div>
-                <div className="text-[13px] text-muted">{why === 'unavailable' ? 'Your full numbers cannot be loaded from our server at the moment.' : why === 'offline' ? 'Connect to the internet to load your full numbers.' : 'No answer from our server.'} What is saved on this phone is shown below.</div>
+                <div className="text-[13px] text-muted">{why === 'unavailable' ? 'Your full numbers cannot be loaded from our server at the moment.' : why === 'offline' ? 'Connect to the internet to load your full numbers.' : 'No answer from our server.'} What is saved on this phone is still shown.</div>
               </div>
               <Chip icon={<RotateCcw size={15} />} onClick={() => setTries((n) => n + 1)}>Retry</Chip>
             </Card>
@@ -231,9 +302,9 @@ export default function Progress() {
         {server && stats && (
           <>
             <motion.div variants={item}>
-              <Card>
+              <Card className="!rounded-[24px] !p-4">
                 <div className="flex items-center justify-between gap-2 min-h-[32px]">
-                  <div className="font-display font-bold text-[16px]">All time</div>
+                  <div className="font-display font-extrabold text-[16px]">All time</div>
                   {sync === 'offline' && <button onClick={() => setTries((n) => n + 1)} aria-label="Showing last saved numbers. Retry" className="min-h-[44px] -my-2 flex items-center"><Pill tone="amber" icon={<WifiOff size={14} />}>{why === 'offline' ? 'Offline · last saved' : 'Not updated · last saved'}</Pill></button>}
                   {sync === 'loading' && <span className="text-[12px] text-dim">Updating…</span>}
                 </div>
@@ -247,8 +318,8 @@ export default function Progress() {
             </motion.div>
 
             <motion.div variants={item}>
-              <Card>
-                <div className="font-display font-bold text-[16px]">Accuracy</div>
+              <Card className="!rounded-[24px] !p-4">
+                <div className="font-display font-extrabold text-[16px]">Accuracy</div>
                 <div className="mt-3 space-y-4">
                   <Accuracy label="Grammar" value={pct(stats.bySkill?.grammar?.correct ?? 0, stats.bySkill?.grammar?.total ?? 0)} empty="No grammar games yet" />
                   <Accuracy label="Pronunciation" value={pct(stats.bySkill?.pronunciation?.correct ?? 0, stats.bySkill?.pronunciation?.total ?? 0)} empty="No pronunciation rounds yet" />
@@ -258,13 +329,12 @@ export default function Progress() {
             </motion.div>
 
             <motion.div variants={item}>
-              <Card>
-                <div className="font-display font-bold text-[16px]">XP, last 7 days</div>
-                <div className="flex items-baseline gap-1.5 mt-2">
-                  <span className="font-display font-extrabold text-[44px] leading-none tabular-nums">{xpWeek.reduce((a, b) => a + b, 0)}</span>
-                  <span className="text-[13px] text-muted">XP · {server.todayXp || 0} today</span>
+              <Card className="!rounded-[24px] !p-4">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="font-display font-extrabold text-[16px]">XP, last 7 days</span>
+                  <span className="font-display font-extrabold text-[22px] text-mint tabular-nums">{xpWeek.reduce((a, b) => a + b, 0)} <span className="text-[12px] font-bold text-muted">XP · {server.todayXp || 0} today</span></span>
                 </div>
-                <div className="mt-4"><MinutesBars values={xpWeek} labels={dayLabels} highlight={6} unit="XP" /></div>
+                <div className="mt-3"><MinutesBars values={xpWeek} labels={dayLabels} highlight={6} unit="XP" /></div>
               </Card>
             </motion.div>
           </>
@@ -272,10 +342,10 @@ export default function Progress() {
 
         {fluency.length > 0 && (
           <motion.div variants={item}>
-            <Card>
-              <div className="font-display font-bold text-[16px]">Fluency trend</div>
+            <Card className="!rounded-[24px] !p-4">
+              <div className="font-display font-extrabold text-[16px]">Fluency trend</div>
               <div className="flex items-baseline gap-1.5 mt-2">
-                <span className="font-display font-extrabold text-[44px] leading-none tabular-nums">{Math.round(fluency[fluency.length - 1])}</span>
+                <span className="font-display font-extrabold text-[40px] leading-none tabular-nums">{Math.round(fluency[fluency.length - 1])}</span>
                 <span className="text-[13px] text-muted">
                   {fluency.length < 2 ? 'in your latest talk · the trend starts after one more' : fluencyDelta > 0 ? `up ${fluencyDelta} over your last ${fluency.length} talks` : fluencyDelta < 0 ? `${-fluencyDelta} lower than ${fluency.length} talks ago · keep going` : `steady over your last ${fluency.length} talks`}
                 </span>
@@ -285,47 +355,16 @@ export default function Progress() {
           </motion.div>
         )}
 
-        {empty ? (
+        {!empty && radar && (
           <motion.div variants={item}>
-            <Card><EmptyState icon={<TrendingUp size={26} />} title="Your trends appear after your first chat" action="Start talking" onAction={() => navigate('/live')} /></Card>
+            <Card className="!rounded-[24px] !p-4">
+              <div className="font-display font-extrabold text-[16px] mb-1">Skill shape</div>
+              <SkillRadar skills={radar} />
+              {dna?.focus && <p className="text-[13px] text-muted text-center mt-1">Focus next: <span className="text-ink font-semibold">{dna.focus}</span></p>}
+            </Card>
           </motion.div>
-        ) : (
-          <>
-            <motion.div variants={item}>
-              <Card>
-                <div className="font-display font-bold text-[16px]">{range === 'week' ? 'This week' : 'This month'}</div>
-                <div className="flex items-baseline gap-1.5 mt-2">
-                  <span className="font-display font-extrabold text-[44px] leading-none tabular-nums">{total}</span>
-                  <span className="text-[13px] text-muted">min spoken</span>
-                </div>
-                <div className="mt-4"><MinutesBars key={range} {...chart} /></div>
-              </Card>
-            </motion.div>
-
-            <motion.div variants={item} className="grid grid-cols-2 gap-3">
-              <Tile icon={<BookOpen size={18} />} value={words} label="Words learned" caption="In your word bank" />
-              <Tile icon={<Gauge size={18} />} value={avgWpm} label="Average pace" caption="words/min" />
-              <Tile icon={<Flame size={18} />} value={streak} label="Day streak" caption={streak === 1 ? 'day in a row' : 'days in a row'} className="col-span-2" />
-            </motion.div>
-
-            {radar && (
-              <motion.div variants={item}>
-                <Card>
-                  <div className="font-display font-bold text-[16px] mb-1">Skill shape</div>
-                  <SkillRadar skills={radar} />
-                  {dna?.focus && <p className="text-[13px] text-muted text-center mt-1">Focus next: <span className="text-ink font-semibold">{dna.focus}</span></p>}
-                </Card>
-              </motion.div>
-            )}
-          </>
         )}
 
-        <motion.div variants={item}>
-          <LinkCard icon={<History size={20} />} title="Conversation timeline" sub={empty ? 'Every chat, replayable' : `${sessions.length} conversation${sessions.length === 1 ? '' : 's'}`} onClick={() => navigate('/timeline')} />
-        </motion.div>
-        <motion.div variants={item}>
-          <LinkCard icon={<MapIcon size={20} />} title="Skill map" sub={masteredCount ? `${masteredCount} skill${masteredCount === 1 ? '' : 's'} mastered` : 'Master your first skill'} onClick={() => navigate('/galaxy')} />
-        </motion.div>
         {empty && <motion.p variants={item} className="text-[13px] text-dim text-center flex items-center justify-center gap-1.5 mt-1"><MessageCircle size={14} /> Two minutes of talking is enough to start.</motion.p>}
       </motion.div>
     </Screen>

@@ -2,13 +2,23 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Check, Flame, Share2, Target, Trophy } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
-import { Button, Card, CountUp, IconBadge, Swoosh } from '@/components/ui';
+import { Button, CountUp } from '@/components/ui';
+import { MiniOrb } from '@/components/Orb';
+import { companionById } from '@/lib/data';
 import { haptic, useStore } from '@/lib/store';
 
-const COLORS = ['var(--cyan)', 'var(--violet)', 'var(--ink)'];
+const COLORS = ['var(--cyan)', 'var(--violet)', 'var(--amber)', 'var(--mint)', 'var(--rose)'];
 const ICONS = { streak: Flame, level: Trophy, game: Trophy, mission: Target } as const;
+const INITIALS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+/** The companion's word of praise: generic on purpose, it never quotes a number the app did not measure. */
+const PRAISE = {
+  streak: 'Showing up day after day is how speaking gets easy. Proud of you!',
+  level: 'Look at you go! Every talk is making you sharper.',
+  game: 'Nice work! Bring that energy to our next chat.',
+  mission: 'Mission done. That is real practice, well done!',
+} as const;
 
-/** One burst of accent / light-accent / white pieces; it falls once and is gone. */
+/** One burst of colourful pieces; it falls once and is gone. */
 function Confetti() {
   const bits = useMemo(() => Array.from({ length: 28 }, (_, i) => ({
     left: Math.random() * 100, delay: Math.random() * 0.5, dur: 2.2 + Math.random() * 1.4, drift: (Math.random() - 0.5) * 120,
@@ -17,9 +27,27 @@ function Confetti() {
   return (
     <div aria-hidden className="absolute inset-0 overflow-hidden pointer-events-none">
       {bits.map((b, i) => (
-        <motion.span key={i} className="absolute top-0" style={{ left: `${b.left}%`, width: b.w, height: b.round ? b.w : b.h, borderRadius: b.round ? 999 : 2, background: `rgb(${b.color})` }}
+        <motion.span key={i} className="absolute top-0" style={{ left: `${b.left}%`, width: b.w, height: b.round ? b.w : b.h, borderRadius: b.round ? 999 : 3, background: `rgb(${b.color})` }}
           initial={{ y: -40, x: 0, rotate: 0, opacity: 0 }} animate={{ y: 940, x: b.drift, rotate: b.rot, opacity: [0, 1, 1, 0] }}
           transition={{ duration: b.dur, delay: b.delay, ease: 'linear', opacity: { duration: b.dur, delay: b.delay, times: [0, 0.08, 0.8, 1] } }} />
+      ))}
+    </div>
+  );
+}
+
+/** The last seven days ending today; a streak of N means the last N days were all practice days. */
+function WeekStrip({ streak }: { streak: number }) {
+  const today = new Date().getDay();
+  const days = Array.from({ length: 7 }, (_, i) => ({ label: i === 6 ? 'Today' : INITIALS[(today - 6 + i + 14) % 7], on: 6 - i < streak, today: i === 6 }));
+  return (
+    <div className="glass w-full rounded-[22px] px-2 py-3 flex" role="img" aria-label={`Practised ${Math.min(7, streak)} of the last 7 days`}>
+      {days.map((d, i) => (
+        <div key={i} className={`flex-1 flex flex-col items-center gap-1.5 text-[11px] font-extrabold ${d.today ? 'text-amber' : 'text-muted'}`}>
+          <span className={`w-[34px] h-[34px] rounded-full grid place-items-center ${d.today && d.on ? 'bg-amber text-white ring-[3px] ring-amber/30' : d.on ? 'bg-amber/20 text-amber' : 'bg-ink/5 text-dim'}`}>
+            {d.today && d.on ? <Flame size={16} fill="currentColor" aria-hidden /> : d.on ? <Check size={15} strokeWidth={3} aria-hidden /> : null}
+          </span>
+          {d.label}
+        </div>
       ))}
     </div>
   );
@@ -29,6 +57,8 @@ export default function Celebration() {
   const c = useStore((s) => s.pendingCelebration);
   const celebrate = useStore((s) => s.celebrate);
   const addXp = useStore((s) => s.addXp);
+  const streak = useStore((s) => s.streak);
+  const companion = companionById(useStore((s) => s.companionId));
   const reduce = useReducedMotion();
   const [copied, setCopied] = useState(false);
 
@@ -44,27 +74,59 @@ export default function Celebration() {
     } catch { /* share cancelled or clipboard blocked */ }
   };
   const Icon = c ? ICONS[c.kind] : Trophy;
+  const isStreak = c?.kind === 'streak' && streak > 0;
 
   return (
     <AnimatePresence>
       {c && (
-        <motion.div key="celebration" role="dialog" aria-modal="true" aria-label={c.title} className="absolute inset-0 z-[60] flex flex-col items-center justify-center px-5 text-center bg-bg/90"
+        <motion.div key="celebration" role="dialog" aria-modal="true" aria-label={c.title} className="absolute inset-0 z-[60] flex flex-col items-center px-5 pt-[max(48px,env(safe-area-inset-top))] pb-[max(24px,env(safe-area-inset-bottom))] text-center bg-bg/95 overflow-y-auto no-scrollbar"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
           {!reduce && <Confetti />}
 
-          <Card glow className="relative overflow-hidden w-full !px-5 !py-8 flex flex-col items-center" initial={{ opacity: 0, y: 20, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ type: 'spring', stiffness: 300, damping: 26, delay: 0.05 }}>
-            <Swoosh className="opacity-40" />
-            <motion.div className="relative" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 280, damping: 16, delay: 0.15 }}>
-              <IconBadge size={84}><Icon size={38} strokeWidth={2.2} /></IconBadge>
-            </motion.div>
-            <motion.h2 className="relative font-display font-extrabold text-[26px] leading-tight mt-6" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}>{c.title}</motion.h2>
-            <motion.div className="relative font-display font-extrabold text-[56px] leading-none text-cyan tabular-nums mt-4" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.4, type: 'spring', stiffness: 300, damping: 20 }}>
-              +<CountUp to={c.xp} duration={1.2} /><span className="text-[20px] font-bold text-muted ml-1.5">XP</span>
-            </motion.div>
-            <motion.p className="relative text-[15px] text-muted mt-3 max-w-[280px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.55 }}>{c.sub}</motion.p>
-          </Card>
+          <div className="flex-1 min-h-[16px]" />
 
-          <motion.div className="relative w-full mt-4 flex gap-3" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.65 }}>
+          {/* the badge: a big 3D mango squircle */}
+          <motion.div className="relative btn-mango w-[150px] h-[150px] rounded-[46px] flex flex-col items-center justify-center gap-1"
+            initial={reduce ? false : { scale: 0.6, rotate: -10 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 14, delay: 0.1 }}>
+            <Icon size={isStreak ? 40 : 56} strokeWidth={2.2} fill={isStreak ? 'currentColor' : 'none'} aria-hidden />
+            {isStreak && <span className="font-display font-extrabold text-[38px] leading-none tabular-nums">{streak}</span>}
+          </motion.div>
+
+          <motion.h2 className="relative font-display font-extrabold text-[28px] leading-tight tracking-tight mt-7" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}>{c.title}</motion.h2>
+          <motion.div className="relative mt-2 inline-flex items-center px-4 py-1.5 rounded-full bg-amber/15 text-amber font-display font-extrabold text-[15px] tabular-nums" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.4, type: 'spring', stiffness: 300, damping: 20 }}>
+            +<CountUp to={c.xp} duration={1.2} /> XP
+          </motion.div>
+          {c.sub && <motion.p className="relative text-[15px] text-muted mt-3 max-w-[300px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}>{c.sub}</motion.p>}
+
+          {isStreak && (
+            <motion.div className="relative w-full mt-5" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55 }}>
+              <WeekStrip streak={streak} />
+            </motion.div>
+          )}
+
+          {/* the companion's word of praise */}
+          <motion.figure className="relative w-full mt-3 glass rounded-[22px] p-3.5 flex items-center gap-3 text-left" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.58 }}>
+            <MiniOrb image={companion.image} size={48}>{companion.name[0]}</MiniOrb>
+            <div className="flex-1 min-w-0">
+              <blockquote className="font-display font-bold text-[15px] leading-snug">&ldquo;{PRAISE[c.kind]}&rdquo;</blockquote>
+              <figcaption className="text-[12px] text-muted mt-0.5">{companion.name}</figcaption>
+            </div>
+          </motion.figure>
+
+          {/* what Share sends, as a card: a photo with a dark fade under the text */}
+          <motion.div className="relative w-full mt-3 rounded-[22px] overflow-hidden text-left min-h-[124px] bg-cyan" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.62 }}>
+            <img src="/img/hero/welcome1.jpg" alt="" aria-hidden className="absolute inset-0 w-full h-full object-cover" />
+            <span aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/10" />
+            <div className="relative p-4 flex flex-col gap-1.5 text-white max-w-[75%]">
+              <span className="text-[11px] font-extrabold tracking-[0.08em] uppercase text-white/80">Your share card</span>
+              <span className="font-display font-extrabold text-[19px] leading-tight">{c.title}</span>
+              <span className="font-display font-extrabold text-[18px] tracking-tight">bolo<span className="text-amber">.</span></span>
+            </div>
+          </motion.div>
+
+          <div className="flex-1 min-h-[24px]" />
+
+          <motion.div className="relative w-full flex gap-3" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }}>
             <Button variant="ghost" className="flex-1 !px-3" icon={copied ? <Check size={18} className="text-mint" /> : <Share2 size={18} />} onClick={share}>{copied ? 'Copied' : 'Share'}</Button>
             <Button className="flex-1 !px-3" onClick={close}>Continue</Button>
           </motion.div>

@@ -1,6 +1,6 @@
 // Explain sheet: a grammar/usage explanation in the learner's native language, with audio and a one-line speaking check.
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, Mic, RotateCcw, Volume2 } from 'lucide-react';
+import { ArrowRight, Check, Mic, Play, RotateCcw, Volume2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Button, Chip, IconButton, Sheet, Skeleton, Wave, spring } from '@/components/ui';
 import { api, type Explain } from '@/lib/api';
@@ -87,13 +87,22 @@ export function ExplainSheet({ open, onClose, correction, lastTutor, lastUser }:
   };
 
   return (
-    <Sheet open={open} onClose={close} title={`Explained in ${langByCode(explainLang).native}`}>
+    <Sheet open={open} onClose={close} title={`Quick explain · ${langByCode(explainLang).native}`}>
+      {/* the fix being explained, big and clear */}
+      {correction && correction.right && (
+        <div className="grad-btn rounded-[22px] px-4 py-4 mb-4 flex items-center justify-center gap-3 flex-wrap text-center" style={NATIVE_FONT}>
+          {correction.wrong && <span className="font-display font-extrabold text-[26px] leading-tight line-through decoration-2 text-white/60">{correction.wrong}</span>}
+          {correction.wrong && <ArrowRight size={26} strokeWidth={2.4} className="text-white/70 shrink-0" aria-hidden />}
+          <span className="font-display font-extrabold text-[26px] leading-tight text-white">{correction.right}</span>
+        </div>
+      )}
+
       {loading && (
         <div className="space-y-3 pb-2" aria-busy="true" aria-label="Loading explanation">
           <Skeleton className="h-7 w-2/3" />
           <Skeleton className="h-20 w-full" />
-          <Skeleton className="h-12 w-full" />
-          <Skeleton className="h-12 w-full" />
+          <Skeleton className="h-14 w-full !rounded-[18px]" />
+          <Skeleton className="h-14 w-full !rounded-[18px]" />
         </div>
       )}
 
@@ -105,30 +114,34 @@ export function ExplainSheet({ open, onClose, correction, lastTutor, lastUser }:
       )}
 
       {!loading && data && (
-        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} className="space-y-4">
+        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} className="space-y-3.5">
           <div className="flex items-start gap-3">
             <h2 className="flex-1 font-display font-extrabold text-[22px] leading-tight tracking-tight" style={NATIVE_FONT}>{data.title}</h2>
-            <IconButton label="Listen to the explanation" onClick={playRule}><Volume2 size={20} /></IconButton>
+            <IconButton label="Listen to the explanation" onClick={playRule} className="!bg-cyan/10 !text-cyan !border-transparent"><Volume2 size={20} /></IconButton>
           </div>
-          <p className="text-[15px] leading-relaxed text-ink/90" style={NATIVE_FONT}>{data.rule}</p>
+          <p className="text-[16px] leading-[1.7] text-ink/90" style={NATIVE_FONT}>{data.rule}</p>
 
           {data.examples.length > 0 && (
             <div className="space-y-2">
-              <div className="text-[13px] font-semibold text-muted">Examples</div>
               {data.examples.slice(0, 4).map((ex, i) => (
-                <div key={i} className="hairline bg-surface2 rounded-[20px] pl-4 pr-2 py-2 flex items-center gap-3">
-                  <span className="flex-1 text-[15px] font-medium" style={NATIVE_FONT}>{ex}</span>
-                  <IconButton label={`Play example ${i + 1}`} onClick={() => playExample(ex)}><Volume2 size={18} /></IconButton>
+                <div key={i} className="bg-violet/10 rounded-[18px] pl-2.5 pr-3 py-2.5 flex items-center gap-3">
+                  <motion.button whileTap={{ scale: 0.9 }} transition={spring} onClick={() => { haptic(); playExample(ex); }} aria-label={`Play example ${i + 1}`} title={`Play example ${i + 1}`}
+                    className="btn-mango !shadow-none w-11 h-11 rounded-full grid place-items-center shrink-0"><Play size={15} fill="currentColor" /></motion.button>
+                  <span className="flex-1 text-[15px] font-bold leading-snug" style={NATIVE_FONT}>{ex}</span>
                 </div>
               ))}
             </div>
           )}
 
           {data.tryThis && (
-            <div className={`rounded-[24px] p-3 pl-4 flex items-center gap-3 border bg-surface2 transition-colors ${check === 'ok' ? 'border-mint/60' : 'border-cyan/60'}`}>
+            <div className={`rounded-[20px] p-3 flex items-center gap-3.5 border-[1.5px] border-dashed transition-colors ${check === 'ok' ? 'border-mint/60 bg-mint/10' : 'border-cyan/50 bg-cyan/5'}`}>
+              <motion.button aria-label={check === 'listening' ? 'Stop recording' : 'Say it now'} whileTap={{ scale: 0.9 }} transition={spring} onClick={() => { haptic(); void sayIt(); }}
+                className={`w-12 h-12 rounded-full grid place-items-center shrink-0 ${check === 'ok' || check === 'listening' ? 'bg-mint/15 text-mint border border-mint/60' : 'grad-btn'}`}>
+                {check === 'ok' ? <Check size={22} strokeWidth={2.6} /> : <Mic size={21} />}
+              </motion.button>
               <div className="flex-1 min-w-0">
-                <div className="text-[12px] font-semibold text-cyan">Say it once</div>
-                <div className="text-[16px] font-bold mt-0.5" style={NATIVE_FONT}>{data.tryThis}</div>
+                <div className="font-display font-extrabold text-[15px]">Say it once to lock it in</div>
+                <div className="text-[13px] text-muted mt-0.5" style={NATIVE_FONT}>“{data.tryThis}”</div>
                 <div className="min-h-[20px] mt-1 text-[13px]" aria-live="polite">
                   <AnimatePresence mode="wait">
                     {check === 'listening' && <motion.div key="l" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex justify-start"><Wave bars={16} height={20} color="rgb(var(--mint))" /></motion.div>}
@@ -139,16 +152,12 @@ export function ExplainSheet({ open, onClose, correction, lastTutor, lastUser }:
                   </AnimatePresence>
                 </div>
               </div>
-              <motion.button aria-label={check === 'listening' ? 'Stop recording' : 'Say it now'} whileTap={{ scale: 0.9 }} transition={spring} onClick={() => { haptic(); void sayIt(); }}
-                className={`w-14 h-14 rounded-full grid place-items-center shrink-0 ${check === 'ok' || check === 'listening' ? 'bg-mint/15 text-mint border border-mint/60' : 'grad-btn'}`}>
-                {check === 'ok' ? <Check size={24} strokeWidth={2.6} /> : <Mic size={22} />}
-              </motion.button>
             </div>
           )}
         </motion.div>
       )}
 
-      <Button className="mt-5" onClick={close}>Got it — continue</Button>
+      <Button className="mt-5" onClick={close}>Got it — back to the call</Button>
     </Sheet>
   );
 }

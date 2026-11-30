@@ -1,16 +1,16 @@
 // Community calls: gate, setup, matching and the proposed match. The live call itself is CallRoom (/community/call).
 // Everything here is driven by the real call engine (`useCall` in lib/rtc.ts); nothing is simulated.
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, Clock, CloudOff, Languages, Loader2, Lock, MessageCircle, PhoneCall, PhoneOff, RotateCcw, ShieldCheck, ShieldOff, SkipForward, Swords, TriangleAlert, Users, WifiOff, X } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AtSign, Check, Clock, CloudOff, Languages, Lightbulb, Loader2, Lock, MessageCircle, PhoneCall, PhoneOff, RotateCcw, ShieldCheck, ShieldOff, SkipForward, Swords, TriangleAlert, UserRound, Users, WifiOff } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { Button, Card, Chip, IconBadge, Pill, Screen, Segmented, Title, fadeUp, item, stagger } from '@/components/ui';
+import { Button, Card, Chip, Img, Pill, Screen, Segmented, Title, fadeUp, item, stagger } from '@/components/ui';
 import { useOldServer, useOnline } from '@/components/Safety';
 import { api, whyFailed, type FailKind } from '@/lib/api';
-import { CEFR, LANGUAGES, langByCode } from '@/lib/data';
+import { CEFR, LANGUAGES, companionById, langByCode } from '@/lib/data';
 import { lastFindOptions, useCall, type FindOptions, type MatchPref } from '@/lib/rtc';
-import { callReady, measuredLevel, useStore } from '@/lib/store';
-import { CountdownRing, ERROR_COPY, PeerAvatar, PrefPicker, Radar, RulesSheet, mmss } from './parts/CallParts';
+import { callReady, haptic, measuredLevel, useStore } from '@/lib/store';
+import { CountdownRing, ERROR_COPY, PeerAvatar, PrefPicker, Radar, RulesSheet, mmss, startersFor } from './parts/CallParts';
 
 type Level = (typeof CEFR)[number];
 const isLevel = (v: string | undefined): v is Level => !!v && (CEFR as readonly string[]).includes(v);
@@ -121,6 +121,7 @@ export default function CallLobby() {
   const heading = mode === 'challenge'
     ? <Title lead="Same topic, two speakers">Speaking <em>challenge</em></Title>
     : <Title lead="Real people, real practice">Talk to a <em>learner</em></Title>;
+  const setMode = (m: FindOptions['mode']) => navigate({ search: m === 'challenge' ? '?mode=challenge' : '' }, { replace: true });
 
   // ---------- an older server: no community calls there, so no search is offered ----------
   if (oldServer && !searching && status !== 'joining' && status !== 'live') {
@@ -128,9 +129,9 @@ export default function CallLobby() {
       <Screen nav footer={<Button icon={<MessageCircle size={18} aria-hidden />} onClick={() => navigate('/tutor')}>Talk to your tutor</Button>}>
         <motion.div {...fadeUp} className="pt-4">
           {heading}
-          <Card className="mt-5" role="status">
-            <div className="flex items-center gap-3 mb-2"><IconBadge tone="soft"><CloudOff size={18} aria-hidden /></IconBadge><div className="font-display font-bold text-[16px]">Calls are not available yet</div></div>
-            <p className="text-[14px] text-muted">Calls with other learners need a newer Bolo server than the one this app is connected to. Your internet is fine, and nothing is wrong with your phone or your profile. Your tutor still works.</p>
+          <Card className="mt-6 !p-5" role="status">
+            <div className="flex items-center gap-3 mb-3"><Tile tone="cyan"><CloudOff size={22} aria-hidden /></Tile><div className="font-display font-bold text-[17px]">Calls are not available yet</div></div>
+            <p className="text-[14px] text-muted leading-relaxed">Calls with other learners need a newer Bolo server than the one this app is connected to. Your internet is fine, and nothing is wrong with your phone or your profile. Your tutor still works.</p>
           </Card>
           <div className="mt-4 flex flex-wrap items-center gap-2">
             <Chip icon={me === 'loading' ? <Loader2 size={16} className="animate-spin" aria-hidden /> : <RotateCcw size={16} aria-hidden />} onClick={() => { if (me !== 'loading') { setRechecked(true); checkMe(); } }}>Check again</Chip>
@@ -141,28 +142,44 @@ export default function CallLobby() {
     );
   }
 
-  // ---------- locked: profile not ready ----------
+  // ---------- locked: profile not ready (the safety intro) ----------
   if (!ready) {
-    const needs = [{ ok: !!username && !needsUsername, t: needsUsername ? 'A new username (yours now contains your real name)' : 'A username (your real name is never shown)' }, { ok: adult, t: 'Confirm you are 18 or older' }, { ok: !!gender, t: 'Your gender, for matching preferences' }];
+    const needs = [
+      { ok: !!username && !needsUsername, t: needsUsername ? 'A new username (yours now contains your real name)' : 'A username (your real name is never shown)', icon: <AtSign size={22} aria-hidden />, tone: 'cyan' as const },
+      { ok: adult, t: 'Confirm you are 18 or older', icon: <ShieldCheck size={22} aria-hidden />, tone: 'violet' as const },
+      { ok: !!gender, t: 'Your gender, for matching preferences', icon: <Users size={22} aria-hidden />, tone: 'amber' as const },
+    ];
     return (
-      <Screen nav footer={<Button icon={<ShieldCheck size={18} aria-hidden />} onClick={toIdentity}>Set up my call profile</Button>}>
-        <motion.div variants={stagger} initial="hidden" animate="show" className="pb-4">
-          <motion.div variants={item} className="pt-4">{heading}</motion.div>
-          <motion.div variants={item} className="mt-5">
-            <Card>
-              <div className="flex items-center gap-3 mb-3"><IconBadge tone="soft"><Lock size={18} aria-hidden /></IconBadge><div className="font-display font-bold text-[16px]">Three quick things first</div></div>
-              <p className="text-[14px] text-muted mb-4">Voice calls connect you with other registered learners. To keep them safe we need:</p>
-              <ul className="space-y-3">
-                {needs.map((n) => (
-                  <li key={n.t} className="flex items-start gap-3 text-[14px]">
-                    <span className={`w-6 h-6 rounded-full grid place-items-center shrink-0 ${n.ok ? 'bg-mint/15 text-mint' : 'bg-ink/10 text-dim'}`}>{n.ok ? <Check size={14} aria-label="Done" /> : <X size={14} aria-label="Missing" />}</span>
-                    <span className={n.ok ? 'text-muted' : 'text-ink'}>{n.t}</span>
-                  </li>
-                ))}
-              </ul>
-            </Card>
+      <Screen nav footer={<div className="pb-3"><Button icon={<ShieldCheck size={18} aria-hidden />} onClick={toIdentity}>Set up my call profile</Button></div>}>
+        <motion.div variants={stagger} initial="hidden" animate="show" className="pt-2 pb-4">
+          <motion.div variants={item} className="relative h-[200px] rounded-xl3 overflow-hidden bg-cyan/10">
+            <Img src="/img/scenes/cafe.jpg" className="absolute inset-0 w-full h-full object-cover" />
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-black/0 via-black/10 to-black/70" />
+            {/* you, Kai (only helps you) and your partner */}
+            <div aria-hidden className="absolute inset-x-0 bottom-16 flex justify-center items-center -space-x-2">
+              <span className="w-[52px] h-[52px] rounded-full grid place-items-center bg-cyan text-white ring-[3px] ring-white"><UserRound size={24} /></span>
+              <span className="w-[46px] h-[46px] rounded-full overflow-hidden bg-amber/30 ring-[3px] ring-amber z-10"><Img src={companionById('kai').image} className="w-full h-full object-cover" /></span>
+              <span className="w-[52px] h-[52px] rounded-full grid place-items-center bg-violet text-white ring-[3px] ring-white"><Users size={22} /></span>
+            </div>
+            <div className="absolute left-4 right-4 bottom-4 flex items-center gap-2 text-white">
+              <span className="w-10 h-10 rounded-full bg-white/20 backdrop-blur grid place-items-center"><Lock size={18} aria-hidden /></span>
+              <span className="text-[14px] font-semibold">Voice only, usernames only</span>
+            </div>
           </motion.div>
-          <motion.p variants={item} className="text-[13px] text-muted mt-4">It takes a few taps. No typing.</motion.p>
+          <motion.div variants={item} className="mt-6 text-center">
+            <h1 className="font-display font-extrabold text-[28px] leading-tight tracking-tight">Three quick things first</h1>
+            <p className="text-[15px] text-muted mt-2 leading-relaxed">Voice calls connect you with other registered learners. To keep them safe we need:</p>
+          </motion.div>
+          <motion.ul variants={item} className="mt-6 space-y-4">
+            {needs.map((n) => (
+              <li key={n.t} className="flex items-center gap-3.5">
+                <Tile tone={n.ok ? 'mint' : n.tone}>{n.ok ? <Check size={22} aria-label="Done" /> : <span aria-label="Missing" role="img">{n.icon}</span>}</Tile>
+                <span className={`flex-1 text-[15px] font-semibold leading-snug ${n.ok ? 'text-muted' : 'text-ink'}`}>{n.t}</span>
+                {n.ok && <span className="text-[12px] font-semibold text-mint">Done</span>}
+              </li>
+            ))}
+          </motion.ul>
+          <motion.p variants={item} className="text-[13px] text-dim mt-6 text-center">It takes a few taps. No typing.</motion.p>
         </motion.div>
       </Screen>
     );
@@ -174,9 +191,9 @@ export default function CallLobby() {
       <Screen nav footer={<Button onClick={() => navigate('/privacy')}>Open Privacy</Button>}>
         <motion.div {...fadeUp} className="pt-4">
           {heading}
-          <Card className="mt-5">
-            <div className="flex items-center gap-3 mb-2"><IconBadge tone="soft"><ShieldOff size={18} aria-hidden /></IconBadge><div className="font-display font-bold text-[16px]">Calls are switched off</div></div>
-            <p className="text-[14px] text-muted">You turned community calls off. Switch them back on in Privacy to find a speaking partner.</p>
+          <Card className="mt-6 !p-5">
+            <div className="flex items-center gap-3 mb-3"><Tile tone="rose"><ShieldOff size={22} aria-hidden /></Tile><div className="font-display font-bold text-[17px]">Calls are switched off</div></div>
+            <p className="text-[14px] text-muted leading-relaxed">You turned community calls off. Switch them back on in Privacy to find a speaking partner.</p>
           </Card>
         </motion.div>
       </Screen>
@@ -194,9 +211,9 @@ export default function CallLobby() {
     return (
       <Screen nav footer={<div className="flex gap-3"><Button variant="ghost" onClick={() => useCall.getState().reset()}>Back</Button>{primary}</div>}>
         <motion.div {...fadeUp} className="h-full flex flex-col items-center justify-center text-center gap-4 pb-6" role="alert">
-          <div className="w-16 h-16 rounded-full grid place-items-center bg-rose/10 text-rose border border-rose/40"><TriangleAlert size={26} aria-hidden /></div>
-          <h1 className="font-display font-extrabold text-[24px] leading-tight">{copy.title}</h1>
-          <p className="text-[15px] text-muted max-w-[300px]">{copy.body}</p>
+          <div className="w-20 h-20 rounded-[26px] grid place-items-center bg-rose/10 text-rose"><TriangleAlert size={32} aria-hidden /></div>
+          <h1 className="font-display font-extrabold text-[26px] leading-tight tracking-tight">{copy.title}</h1>
+          <p className="text-[15px] text-muted max-w-[310px] leading-relaxed">{copy.body}</p>
         </motion.div>
       </Screen>
     );
@@ -204,24 +221,37 @@ export default function CallLobby() {
 
   // ---------- a partner is proposed ----------
   if (status === 'matched' && peer) {
+    const peerLang = peer.lang || lang;
+    const { topics, native } = startersFor(peerLang);
     return (
       <Screen nav footer={
         <div className="flex gap-3">
-          <Button variant="ghost" icon={<SkipForward size={18} aria-hidden />} onClick={() => { skipped.current = true; useCall.getState().reject(); }}>Skip</Button>
-          <Button disabled={accepted} icon={accepted ? <Loader2 size={18} className="animate-spin" aria-hidden /> : <PhoneCall size={18} aria-hidden />} onClick={() => useCall.getState().accept()}>{accepted ? 'Waiting' : 'Accept'}</Button>
+          <Button variant="ghost" className="flex-1" icon={<SkipForward size={18} aria-hidden />} onClick={() => { skipped.current = true; useCall.getState().reject(); }}>Skip</Button>
+          <motion.button disabled={accepted} onPointerDown={() => haptic()} onClick={() => useCall.getState().accept()}
+            className={`flex-[2] min-h-[56px] rounded-full px-6 flex items-center justify-center gap-2 font-display font-bold text-[16px] btn-mint ${accepted ? 'opacity-60 cursor-not-allowed' : ''}`}>
+            {accepted ? <Loader2 size={18} className="animate-spin" aria-hidden /> : <PhoneCall size={18} aria-hidden />}{accepted ? 'Waiting' : 'Accept'}
+          </motion.button>
         </div>}>
-        <motion.div {...fadeUp} key={callId} className="h-full flex flex-col items-center justify-center text-center gap-4 pb-4">
-          <p className="text-[15px] text-muted">Partner found</p>
-          <CountdownRing left={expires} total={total}><PeerAvatar avatar={peer.avatar} username={peer.username} size={104} /></CountdownRing>
-          <h1 className="font-display font-extrabold text-[26px] leading-tight break-all">{peer.username}</h1>
-          <div className="flex flex-wrap justify-center gap-2">
-            <Pill icon={<Languages size={14} className="text-cyan" aria-hidden />}>{langByCode(peer.lang || lang).name}</Pill>
-            {peer.level && <Pill>Level {peer.level}</Pill>}
-            {mode === 'challenge' && <Pill tone="accent" icon={<Swords size={14} aria-hidden />}>Challenge</Pill>}
+        <motion.div {...fadeUp} key={callId} className="min-h-full flex flex-col gap-5 pt-4 pb-4">
+          <div className="flex flex-col items-center text-center gap-3">
+            <span className="eyebrow">Partner found</span>
+            <CountdownRing left={expires} total={total}><PeerAvatar avatar={peer.avatar} username={peer.username} size={108} /></CountdownRing>
+            <h1 className="font-display font-extrabold text-[30px] leading-tight tracking-tight break-all">{peer.username}</h1>
+            <div className="flex flex-wrap justify-center gap-2">
+              <Pill icon={<Languages size={14} className="text-cyan" aria-hidden />}>{langByCode(peerLang).name}</Pill>
+              {peer.level && <Pill>Level {peer.level}</Pill>}
+              {mode === 'challenge' && <Pill tone="amber" icon={<Swords size={14} aria-hidden />}>Challenge</Pill>}
+            </div>
           </div>
-          <p className="text-[14px] text-muted min-h-[40px] max-w-[280px]" aria-live="polite">
-            {accepted ? 'Waiting for them…' : expires > 0 ? <>Answer in <span className="text-ink font-semibold tabular-nums">{expires} s</span>. Voice only, usernames only.</> : 'Time is up. Finding someone else…'}
-          </p>
+
+          <Card className="!p-5 flex items-center gap-3">
+            <Tile tone={accepted ? 'mint' : expires > 0 && expires <= 5 ? 'amber' : 'cyan'}>{accepted ? <Loader2 size={22} className="animate-spin" aria-hidden /> : <Clock size={22} aria-hidden />}</Tile>
+            <p className="flex-1 text-[14px] text-muted leading-snug" aria-live="polite">
+              {accepted ? 'Waiting for them…' : expires > 0 ? <>Answer in <span className="text-ink font-semibold tabular-nums">{expires} s</span>. Voice only, usernames only.</> : 'Time is up. Finding someone else…'}
+            </p>
+          </Card>
+
+          <TipCard label={native ? 'Tip · Say first' : `Tip · Say it in ${langByCode(peerLang).name}`} line={topics[0].lines[0]} lang={native ? peerLang : 'en'} />
         </motion.div>
       </Screen>
     );
@@ -231,93 +261,135 @@ export default function CallLobby() {
   if (searching || status === 'joining' || status === 'live') {
     const starting = status === 'joining' || status === 'live';
     const o = lastFindOptions() ?? options;
+    const { topics, native } = startersFor(o.lang);
     return (
-      <Screen nav footer={starting ? undefined : <Button variant="ghost" icon={<PhoneOff size={18} aria-hidden />} onClick={() => useCall.getState().cancel()}>Cancel</Button>}>
-        <div className="h-full flex flex-col items-center justify-center text-center gap-4 pb-4">
-          <Radar />
-          <h1 className="font-display font-extrabold text-[24px] leading-tight" aria-live="polite">{starting ? 'Starting your call…' : status === 'connecting' ? 'Getting ready…' : 'Looking for a partner…'}</h1>
-          <div className="flex flex-wrap justify-center gap-2">
-            <Pill icon={<Languages size={14} className="text-cyan" aria-hidden />}>{langByCode(o.lang).name} · {o.level || 'Any level'}</Pill>
-            {!starting && <Pill icon={<Clock size={14} className="text-cyan" aria-hidden />}><span className="tabular-nums">{mmss(elapsed)}</span></Pill>}
-            {!starting && waiting > 0 && <Pill icon={<Users size={14} className="text-cyan" aria-hidden />}>{waiting} waiting</Pill>}
+      <Screen nav>
+        <div className="min-h-full flex flex-col gap-4 pt-2 pb-4">
+          <div className="min-h-[44px]">
+            {!starting && (
+              <motion.button whileTap={{ scale: 0.95 }} onClick={() => { haptic(); useCall.getState().cancel(); }} className="min-h-[44px] px-4 rounded-full glass inline-flex items-center gap-2 font-display font-bold text-[15px] text-ink">
+                <PhoneOff size={16} className="text-rose" aria-hidden />Cancel
+              </motion.button>
+            )}
           </div>
-          <div className="min-h-[96px] flex flex-col items-center gap-3 max-w-[300px]" aria-live="polite">
-            {status === 'connecting' && <p className="text-[14px] text-muted">Allow the microphone if your phone asks.</p>}
-            {note && <p className="text-[14px] text-muted">{note}</p>}
-            <AnimatePresence>
-              {status === 'queued' && elapsed >= 20 && (
-                <motion.div {...fadeUp} exit={{ opacity: 0 }} className="flex flex-col items-center gap-3">
-                  <p className="text-[14px] text-muted">Few learners online right now. Keep waiting{o.pref !== 'any' ? ' or try Anyone' : ''}.</p>
-                  {o.pref !== 'any' && <Chip icon={<Users size={16} aria-hidden />} onClick={widen}>Search Anyone</Chip>}
-                </motion.div>
-              )}
-            </AnimatePresence>
+          <div className="flex-1 flex flex-col items-center justify-center text-center gap-4">
+            <Radar />
+            <h1 className="font-display font-extrabold text-[26px] leading-tight tracking-tight" aria-live="polite">{starting ? 'Starting your call…' : status === 'connecting' ? 'Getting ready…' : 'Looking for a partner…'}</h1>
+            <div className="flex flex-wrap justify-center gap-2">
+              <Pill icon={<Languages size={14} className="text-cyan" aria-hidden />}>{langByCode(o.lang).name} · {o.level || 'Any level'}</Pill>
+              {!starting && <Pill icon={<Clock size={14} className="text-cyan" aria-hidden />}><span className="tabular-nums">{mmss(elapsed)}</span></Pill>}
+              {!starting && waiting > 0 && <Pill tone="mint" icon={<Users size={14} aria-hidden />}>{waiting} waiting</Pill>}
+            </div>
+            <div className="min-h-[72px] flex flex-col items-center gap-3 max-w-[300px]" aria-live="polite">
+              {status === 'connecting' && <p className="text-[14px] text-muted">Allow the microphone if your phone asks.</p>}
+              {note && <p className="text-[14px] text-muted">{note}</p>}
+              <AnimatePresence>
+                {status === 'queued' && elapsed >= 20 && (
+                  <motion.div {...fadeUp} exit={{ opacity: 0 }} className="flex flex-col items-center gap-3">
+                    <p className="text-[14px] text-muted">Few learners online right now. Keep waiting{o.pref !== 'any' ? ' or try Anyone' : ''}.</p>
+                    {o.pref !== 'any' && <Chip icon={<Users size={16} aria-hidden />} onClick={widen}>Search Anyone</Chip>}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
           </div>
+          {!starting && <TipCard label={native ? 'Tip · Start with' : `Tip · Say it in ${langByCode(o.lang).name}`} line={topics[0].lines[0]} lang={native ? o.lang : 'en'} />}
         </div>
       </Screen>
     );
   }
 
   // ---------- setup (idle; also after a finished call) ----------
+  const modes = [
+    { id: 'talk' as const, title: 'Talk to a learner', desc: 'A free voice conversation with another learner.', icon: <Users size={24} aria-hidden />, tone: 'cyan' as const },
+    { id: 'challenge' as const, title: 'Speaking challenge', desc: 'You and a partner get the same topic and talk it through.', icon: <Swords size={24} aria-hidden />, tone: 'amber' as const },
+  ];
+  const steps = [
+    { n: 1, t: 'Pick a language and level', tone: 'cyan' as const },
+    { n: 2, t: 'Voice only, usernames only', tone: 'amber' as const },
+    { n: 3, t: 'Report or block in one tap', tone: 'mint' as const },
+  ];
   return (
     <Screen nav footer={<Button disabled={suspended || !online} icon={mode === 'challenge' ? <Swords size={18} aria-hidden /> : <PhoneCall size={18} aria-hidden />} onClick={() => start()}>Start matching</Button>}>
       <motion.div variants={stagger} initial="hidden" animate="show" className="pb-4">
-        <motion.div variants={item} className="pt-4">{heading}</motion.div>
+        <motion.div variants={item} className="pt-4">
+          <h1 className="font-display font-extrabold text-[30px] leading-[1.1] tracking-tight">How do you want to practise?</h1>
+          <p className="text-[15px] text-muted mt-2 flex items-center gap-2"><ShieldCheck size={16} className="text-mint shrink-0" aria-hidden />Real people, real practice</p>
+        </motion.div>
 
-        {mode === 'challenge' && (
-          <motion.div variants={item} className="mt-4">
-            <Card glow>
-              <div className="flex items-center gap-3"><IconBadge><Swords size={18} aria-hidden /></IconBadge>
-                <div><div className="font-display font-bold text-[16px]">Multiplayer speaking challenge</div><p className="text-[13px] text-muted">You and a partner get the same topic and talk it through.</p></div>
-              </div>
-            </Card>
-          </motion.div>
-        )}
+        <motion.div variants={item} className="mt-5 flex flex-col gap-3" role="radiogroup" aria-label="Kind of call">
+          {modes.map((m) => {
+            const on = mode === m.id;
+            return (
+              <motion.button key={m.id} role="radio" aria-checked={on} whileTap={{ scale: 0.98 }} onClick={() => { haptic(); setMode(m.id); }}
+                className={`w-full rounded-[24px] p-4 flex items-center gap-4 text-left border-2 transition-colors ${on ? `bg-surface shadow-sm ${m.tone === 'amber' ? 'border-amber' : 'border-cyan'}` : 'bg-ink/[0.03] border-ink/10'}`}>
+                <Tile tone={m.tone} size={52}>{m.icon}</Tile>
+                <span className="flex-1 min-w-0">
+                  <span className="block font-display font-extrabold text-[17px] leading-tight">{m.title}</span>
+                  <span className="block text-[13px] text-muted mt-1 leading-snug">{m.desc}</span>
+                </span>
+                <span aria-hidden className={`w-6 h-6 rounded-full border-[2.5px] grid place-items-center shrink-0 ${on ? (m.tone === 'amber' ? 'border-amber' : 'border-cyan') : 'border-ink/20'}`}>
+                  {on && <span className={`w-2.5 h-2.5 rounded-full ${m.tone === 'amber' ? 'bg-amber' : 'bg-cyan'}`} />}
+                </span>
+              </motion.button>
+            );
+          })}
+        </motion.div>
 
         {missed && (
           <motion.div variants={item} initial="hidden" animate="show" className="mt-4" role="alert">
-            <Card><div className="flex gap-3"><Clock size={20} className="text-amber shrink-0 mt-0.5" aria-hidden />
-              <div><div className="font-display font-bold text-[15px]">You did not answer in time</div><p className="text-[13px] text-muted">That match was passed on to someone else. Start matching to look again.</p></div>
-            </div></Card>
+            <Notice tone="amber" icon={<Clock size={20} aria-hidden />} title="You did not answer in time">That match was passed on to someone else. Start matching to look again.</Notice>
           </motion.div>
         )}
 
         {!online && (
           <motion.div variants={item} initial="hidden" animate="show" className="mt-4" role="alert">
-            <Card><div className="flex gap-3"><WifiOff size={20} className="text-amber shrink-0 mt-0.5" aria-hidden />
-              <div><div className="font-display font-bold text-[15px]">Your phone is offline</div><p className="text-[13px] text-muted">Calls need the internet. Start matching works again as soon as you are connected.</p></div>
-            </div></Card>
+            <Notice tone="amber" icon={<WifiOff size={20} aria-hidden />} title="Your phone is offline">Calls need the internet. Start matching works again as soon as you are connected.</Notice>
           </motion.div>
         )}
 
         {suspended && (
           <motion.div variants={item} className="mt-4" role="alert">
-            <Card><div className="flex gap-3"><TriangleAlert size={20} className="text-amber shrink-0 mt-0.5" aria-hidden />
-              <div><div className="font-display font-bold text-[15px]">Calls are paused</div><p className="text-[13px] text-muted">Calling is paused for 24 hours after several reports. It opens again around {new Date(suspendedUntil).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' })}.</p></div>
-            </div></Card>
+            <Notice tone="amber" icon={<TriangleAlert size={20} aria-hidden />} title="Calls are paused">Calling is paused for 24 hours after several reports. It opens again around {new Date(suspendedUntil).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' })}.</Notice>
           </motion.div>
         )}
 
-        <motion.section variants={item} className="mt-5" aria-label="Language to practise">
-          <h2 className="text-[13px] font-semibold text-muted mb-2">Language to practise</h2>
-          <div className="-mx-5 px-5 flex gap-2 overflow-x-auto no-scrollbar">
-            {languages.map((l) => <Chip key={l.code} active={l.code === lang} onClick={() => setLang(l.code)} className="shrink-0">{l.name}</Chip>)}
-          </div>
-        </motion.section>
+        <motion.div variants={item} className="mt-5">
+          <Card className="!p-5 space-y-5">
+            <section aria-label="Language to practise">
+              <h2 className="eyebrow mb-2.5">Language to practise</h2>
+              <div className="-mx-5 px-5 flex gap-2 overflow-x-auto no-scrollbar">
+                {languages.map((l) => <Chip key={l.code} active={l.code === lang} onClick={() => setLang(l.code)} className="shrink-0">{l.name}</Chip>)}
+              </div>
+            </section>
 
-        <motion.section variants={item} className="mt-5" aria-label="Your speaking level">
-          <h2 className="text-[13px] font-semibold text-muted mb-2">Your speaking level</h2>
-          <Segmented<Level | ''> id="call-level" value={level} onChange={setLevel} options={CEFR.map((c) => ({ value: c, label: c }))} />
-          <div className="mt-2 flex items-center gap-3">
-            <Chip active={level === ''} onClick={() => setLevel('')} className="shrink-0">Any level</Chip>
-            {level === '' && <p className="text-[12px] text-muted leading-snug">{dnaLevel ? 'You are matched with learners of every level, and no level is shown for you.' : 'Your level is not measured yet, so none is shown. You are matched with learners of every level.'}</p>}
-          </div>
-        </motion.section>
+            <section aria-label="Your speaking level">
+              <h2 className="eyebrow mb-2.5">Your speaking level</h2>
+              <Segmented<Level | ''> id="call-level" value={level} onChange={setLevel} options={CEFR.map((c) => ({ value: c, label: c }))} />
+              <div className="mt-2 flex items-center gap-3">
+                <Chip active={level === ''} onClick={() => setLevel('')} className="shrink-0">Any level</Chip>
+                {level === '' && <p className="text-[12px] text-muted leading-snug">{dnaLevel ? 'You are matched with learners of every level, and no level is shown for you.' : 'Your level is not measured yet, so none is shown. You are matched with learners of every level.'}</p>}
+              </div>
+            </section>
 
-        <motion.section variants={item} className="mt-5" aria-label="Who to match with">
-          <h2 className="text-[13px] font-semibold text-muted mb-2">Match me with</h2>
-          <PrefPicker value={pref} onChange={setPref} canOpposite={canOpposite} />
-          {!canOpposite && <p className="text-[12px] text-dim mt-2">Opposite gender needs Man or Woman set in your profile.</p>}
+            <section aria-label="Who to match with">
+              <h2 className="eyebrow mb-2.5">Match me with</h2>
+              <PrefPicker value={pref} onChange={setPref} canOpposite={canOpposite} />
+              {!canOpposite && <p className="text-[12px] text-dim mt-2">Opposite gender needs Man or Woman set in your profile.</p>}
+            </section>
+          </Card>
+        </motion.div>
+
+        <motion.section variants={item} className="mt-6" aria-label="How it works">
+          <h2 className="eyebrow mb-2.5">How it works</h2>
+          <div className="grid grid-cols-3 gap-2">
+            {steps.map((s) => (
+              <div key={s.n} className="glass rounded-[20px] px-2 py-4 flex flex-col items-center gap-2 text-center">
+                <Tile tone={s.tone} size={36}><span className="font-display font-extrabold text-[15px]">{s.n}</span></Tile>
+                <span className="text-[12px] font-bold leading-snug">{s.t}</span>
+              </div>
+            ))}
+          </div>
         </motion.section>
 
         <motion.div variants={item} className="mt-5 flex items-start gap-3">
@@ -332,5 +404,36 @@ export default function CallLobby() {
       </motion.div>
       <RulesSheet open={rules} onClose={() => setRules(false)} />
     </Screen>
+  );
+}
+
+type Tone = 'cyan' | 'violet' | 'mint' | 'amber' | 'rose';
+const TILE: Record<Tone, string> = { cyan: 'bg-cyan/10 text-cyan', violet: 'bg-violet/15 text-cyan', mint: 'bg-mint/15 text-mint', amber: 'bg-amber/15 text-amber', rose: 'bg-rose/10 text-rose' };
+
+/** Soft tinted squircle for an icon or a step number. */
+function Tile({ tone, size = 44, children }: { tone: Tone; size?: number; children: ReactNode }) {
+  return <span className={`grid place-items-center shrink-0 rounded-[14px] ${TILE[tone]}`} style={{ width: size, height: size }}>{children}</span>;
+}
+
+/** A status card (missed, offline, paused) with a tinted icon tile. */
+function Notice({ tone, icon, title, children }: { tone: Tone; icon: ReactNode; title: string; children: ReactNode }) {
+  return (
+    <Card className="flex gap-3 items-start">
+      <Tile tone={tone}>{icon}</Tile>
+      <div className="min-w-0"><div className="font-display font-bold text-[15px]">{title}</div><p className="text-[13px] text-muted leading-snug mt-0.5">{children}</p></div>
+    </Card>
+  );
+}
+
+/** A fixed conversation starter (no AI on calls), shown while waiting so the first line is ready. */
+function TipCard({ label, line, lang }: { label: string; line: string; lang: string }) {
+  return (
+    <div className="rounded-[24px] p-4 bg-amber/10 border border-amber/30 flex gap-3 items-start">
+      <Tile tone="amber" size={40}><Lightbulb size={20} aria-hidden /></Tile>
+      <div className="min-w-0">
+        <div className="text-[12px] font-extrabold tracking-wide uppercase text-amber">{label}</div>
+        <p className="text-[16px] font-bold leading-snug mt-1" lang={lang}>“{line}”</p>
+      </div>
+    </div>
   );
 }

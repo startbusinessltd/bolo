@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Check, CloudOff, Flame, Lock, Sparkles, WifiOff } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Aurora, Bar, Button, Pill, Screen, Skeleton, Swoosh, Title, item, stagger } from '@/components/ui';
+import { Aurora, Bar, Button, Pill, Screen, Skeleton, Title, item, stagger } from '@/components/ui';
 import { BADGES, MEDALS } from '@/lib/data';
 import { FailBlock, useOldServer } from '@/components/Safety';
 import { api, whyFailed, type FailKind } from '@/lib/api';
@@ -30,6 +30,16 @@ function milestones(p: Progress) {
     { title: '60 minutes spoken', have: minutes, goal: 60 },
   ];
 }
+
+/** Colour for each badge once earned (presentation only). */
+const BADGE_TONE: Record<string, string> = {
+  vocabulary: 'bg-mint/15 text-mint border-2 border-mint/50',
+  speaking: 'bg-cyan/15 text-cyan border-2 border-cyan/50',
+  confidence: 'bg-amber/15 text-amber border-2 border-amber/50',
+  pronunciation: 'bg-cyan/15 text-cyan border-2 border-cyan/50',
+  grammar: 'bg-mint/15 text-mint border-2 border-mint/50',
+  conversation: 'bg-amber/15 text-amber border-2 border-amber/50',
+};
 
 function Stat({ value, unit, label }: { value: string; unit?: string; label: string }) {
   return (
@@ -63,7 +73,7 @@ export default function Rewards() {
   const earned = new Map((p?.badges ?? []).map((b) => [b.id, b.at]));
 
   return (
-    <Screen back title="Rewards">
+    <Screen back>
       <Aurora />
       <div className="pb-8">
         <Title lead="Everything you have earned" className="pt-1 pb-4">Your <em>rewards</em></Title>
@@ -71,7 +81,7 @@ export default function Rewards() {
         {!p && state === 'loading' && (
           <div className="space-y-3" role="status" aria-label="Loading your rewards">
             <Skeleton className="h-[132px] !rounded-[28px]" />
-            <div className="grid grid-cols-4 gap-2">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-[104px]" />)}</div>
+            <Skeleton className="h-[132px] !rounded-[28px]" />
             <div className="grid grid-cols-2 gap-3">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-[120px] !rounded-[28px]" />)}</div>
           </div>
         )}
@@ -82,15 +92,23 @@ export default function Rewards() {
           <motion.div variants={stagger} initial="hidden" animate="show" className="space-y-3">
             {state === 'error' && <motion.p variants={item} role="status" className="text-[13px] text-amber leading-snug flex items-start gap-2">{why === 'offline' ? <WifiOff size={15} className="shrink-0 mt-0.5" aria-hidden /> : <CloudOff size={15} className="shrink-0 mt-0.5" aria-hidden />}<span>{why === 'offline' ? 'Your phone is offline.' : why === 'unreachable' ? 'No answer from Bolo just now. Check your internet.' : oldServer ? 'Rewards are not available on this server yet. Your internet is fine.' : 'Your rewards could not be refreshed from our server just now. Your internet is fine.'} Showing the last progress saved on this phone.</span></motion.p>}
 
-            {/* level + streak */}
-            <motion.div variants={item} className="relative overflow-hidden glass rounded-xl3 p-4">
-              <Swoosh className="opacity-40" />
-              <div className="relative flex items-start justify-between gap-3">
-                <div><div className="text-[13px] text-muted">Level</div><div className="font-display font-extrabold text-[48px] leading-none tabular-nums mt-1">{p.level}</div></div>
+            {/* level + streak + counts */}
+            <motion.div variants={item} className="glass rounded-xl3 p-4">
+              <div className="flex items-start justify-between gap-3">
+                <div className="shrink-0 w-[72px] h-[72px] rounded-[22px] grad-btn lip grid place-items-center" aria-label={`Level ${p.level}`}>
+                  <div className="text-center leading-none" aria-hidden>
+                    <div className="text-[10px] font-bold tracking-wider opacity-80">LEVEL</div>
+                    <div className="font-display font-extrabold text-[30px] tabular-nums mt-0.5">{p.level}</div>
+                  </div>
+                </div>
                 <Pill tone={p.streak > 0 ? 'amber' : 'neutral'} icon={<Flame size={14} />}>{p.streak}-day streak</Pill>
               </div>
-              <Bar value={p.need ? (p.into / p.need) * 100 : 0} className="relative mt-4 !h-2.5" />
-              <div className="relative flex justify-between text-[13px] text-muted mt-2 tabular-nums"><span>{p.into} / {p.need} XP to level {p.level + 1}</span><span>{p.xp.toLocaleString()} XP</span></div>
+              <Bar value={p.need ? (p.into / p.need) * 100 : 0} className="mt-4 !h-2.5" />
+              <div className="flex justify-between text-[13px] text-muted mt-2 tabular-nums"><span>{p.into} / {p.need} XP to level {p.level + 1}</span><span>{p.xp.toLocaleString()} XP</span></div>
+              <div className="grid grid-cols-2 gap-2 mt-4">
+                <div className="rounded-xl2 bg-amber/10 px-3 py-2.5"><div className="font-display font-extrabold text-[22px] leading-none tabular-nums text-amber">{medalTotal}</div><div className="text-[12px] text-muted mt-1">Medals earned</div></div>
+                <div className="rounded-xl2 bg-cyan/10 px-3 py-2.5"><div className="font-display font-extrabold text-[22px] leading-none tabular-nums text-cyan">{earned.size}<span className="text-[14px] text-muted font-semibold"> / {BADGES.length}</span></div><div className="text-[12px] text-muted mt-1">Badges earned</div></div>
+              </div>
             </motion.div>
 
             {untouched && (
@@ -104,14 +122,18 @@ export default function Rewards() {
             {/* medals */}
             <motion.div variants={item} className="pt-3">
               <div className="flex items-baseline justify-between mb-3"><h2 className="font-display font-bold text-[16px]">Medals</h2><span className="text-[13px] text-muted tabular-nums">{medalTotal} earned</span></div>
-              <div className="grid grid-cols-4 gap-2">
+              <div className="glass rounded-xl3 px-2 py-4 grid grid-cols-4 gap-2">
                 {MEDALS.map((m) => {
                   const n = p.medals[m.id] ?? 0;
                   return (
-                    <div key={m.id} className="glass rounded-xl2 px-1.5 py-3 flex flex-col items-center text-center" aria-label={`${m.title}: ${n}`}>
-                      <MedalDisc id={m.id} size={44} dim={n === 0} />
-                      <div className="font-display font-extrabold text-[20px] leading-none tabular-nums mt-2">{n}</div>
-                      <div className="text-[12px] font-semibold mt-1">{m.title}</div>
+                    <div key={m.id} className="flex flex-col items-center text-center" aria-label={`${m.title}: ${n}`}>
+                      <div className="relative">
+                        <MedalDisc id={m.id} size={60} dim={n === 0} />
+                        {n === 0
+                          ? <span className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full grid place-items-center bg-surface hairline text-dim"><Lock size={12} aria-hidden /></span>
+                          : <span className="absolute -bottom-1 -right-1 min-w-[24px] h-6 px-1.5 rounded-full grid place-items-center bg-ink text-bg font-display font-extrabold text-[12px] tabular-nums">{n}</span>}
+                      </div>
+                      <div className={`text-[13px] font-display font-bold mt-2 ${n === 0 ? 'text-muted' : ''}`}>{m.title}</div>
                       <div className="text-[12px] text-muted leading-tight mt-0.5">{m.how}</div>
                     </div>
                   );
@@ -122,17 +144,19 @@ export default function Rewards() {
             {/* badges */}
             <motion.div variants={item} className="pt-3">
               <div className="flex items-baseline justify-between mb-3"><h2 className="font-display font-bold text-[16px]">Badges</h2><span className="text-[13px] text-muted tabular-nums">{earned.size} of {BADGES.length}</span></div>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="glass rounded-xl3 px-2 py-4 grid grid-cols-3 gap-x-2 gap-y-5">
                 {BADGES.map((b) => {
                   const at = earned.get(b.id); const got = at !== undefined; const I = quizIcon(b.icon);
                   return (
-                    <div key={b.id} className={`glass rounded-xl3 p-4 ${got ? '!border-cyan/60' : ''}`}>
-                      <div className="flex items-center justify-between">
-                        <div className={`w-11 h-11 rounded-full grid place-items-center ${got ? 'grad-btn' : 'bg-ink/5 text-dim hairline'}`}><I size={20} strokeWidth={2.2} /></div>
-                        {got ? <Check size={18} className="text-mint" aria-label="Earned" /> : <Lock size={16} className="text-dim" aria-label="Locked" />}
+                    <div key={b.id} className="flex flex-col items-center text-center min-w-0">
+                      <div className="relative">
+                        <div className={`w-16 h-16 rounded-full grid place-items-center ${got ? BADGE_TONE[b.id] ?? 'bg-cyan/15 text-cyan border-2 border-cyan/50' : 'bg-ink/5 text-dim hairline'}`}><I size={26} strokeWidth={2.2} /></div>
+                        {got
+                          ? <span className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full grid place-items-center bg-mint text-bg"><Check size={14} strokeWidth={3} aria-label="Earned" /></span>
+                          : <span className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full grid place-items-center bg-surface hairline text-dim"><Lock size={12} aria-label="Locked" /></span>}
                       </div>
-                      <div className={`font-display font-bold text-[15px] mt-3 ${got ? '' : 'text-ink/70'}`}>{b.title}</div>
-                      <div className="text-[13px] text-muted leading-snug mt-0.5">{got ? (at > 0 ? `Earned ${day(at)}` : 'Earned') : b.how}</div>
+                      <div className={`font-display font-bold text-[13px] mt-2 ${got ? '' : 'text-muted'}`}>{b.title}</div>
+                      <div className="text-[12px] text-muted leading-tight mt-0.5">{got ? (at > 0 ? `Earned ${day(at)}` : 'Earned') : b.how}</div>
                     </div>
                   );
                 })}

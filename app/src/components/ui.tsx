@@ -1,6 +1,6 @@
 // Shared UI kit. Every screen composes these; do not restyle them per screen.
 import { AnimatePresence, motion, useIsPresent, useSpring, useTransform, type HTMLMotionProps } from 'framer-motion';
-import { ChevronLeft, Gamepad2, Home, Mic, Minus, PhoneCall, Plus, User } from 'lucide-react';
+import { ChevronLeft, Compass, Gamepad2, Home, Mic, Minus, PhoneCall, Plus, User } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate, type NavigateFunction } from 'react-router-dom';
@@ -58,17 +58,19 @@ export function Screen({ children, footer, nav = false, back = false, title, rig
           {right}
         </header>
       )}
-      <div className={`flex-1 min-h-0 ${scroll ? 'overflow-y-auto no-scrollbar' : 'overflow-hidden'} ${pad ? 'px-5' : ''} ${back || title || right ? '' : 'pt-[max(20px,env(safe-area-inset-top))]'}`}>{children}</div>
-      {footer && <div className="shrink-0 px-5 pt-3 pb-[max(18px,env(safe-area-inset-bottom))]">{footer}</div>}
+      {/* With the floating nav, the content keeps 86 px + the safe area free at the bottom so nothing sits behind it. */}
+      <div className={`flex-1 min-h-0 ${scroll ? 'overflow-y-auto no-scrollbar' : 'overflow-hidden'} ${pad ? 'px-5' : ''} ${back || title || right ? '' : 'pt-[max(20px,env(safe-area-inset-top))]'} ${nav && !footer ? 'pb-[calc(96px+env(safe-area-inset-bottom))]' : ''}`}>{children}</div>
+      {footer && <div className={`shrink-0 px-5 pt-3 ${nav ? 'pb-[calc(92px+env(safe-area-inset-bottom))]' : 'pb-[max(18px,env(safe-area-inset-bottom))]'}`}>{footer}</div>}
       {nav && <BottomNav />}
     </motion.main>
   );
 }
 
 export function Button({ children, variant = 'primary', icon, className = '', disabled, ...rest }: { variant?: 'primary' | 'ghost' | 'soft' | 'danger'; icon?: ReactNode } & HTMLMotionProps<'button'>) {
-  const styles = { primary: 'grad-btn shadow-glow font-bold', ghost: 'border border-ink/25 bg-transparent text-ink font-semibold', soft: 'bg-cyan/15 text-cyan font-semibold', danger: 'bg-rose/90 text-white font-semibold' }[variant];
+  const styles = { primary: 'grad-btn lip font-bold transition-[transform,box-shadow] duration-75', ghost: 'border border-ink/25 bg-transparent text-ink font-semibold', soft: 'bg-cyan/15 text-cyan font-semibold', danger: 'bg-rose/90 text-white font-semibold' }[variant];
+  // The primary button presses down onto its lip (CSS :active); a framer scale would overwrite that transform.
   return (
-    <motion.button whileTap={disabled ? undefined : { scale: 0.97 }} transition={spring} disabled={disabled} onPointerDown={() => haptic()} className={`w-full min-h-[56px] rounded-full px-6 flex items-center justify-center gap-2 font-display text-[16px] ${styles} ${disabled ? 'opacity-40 cursor-not-allowed' : ''} ${className}`} {...rest}>
+    <motion.button whileTap={disabled || variant === 'primary' ? undefined : { scale: 0.97 }} transition={spring} disabled={disabled} onPointerDown={() => haptic()} className={`w-full min-h-[56px] rounded-full px-6 flex items-center justify-center gap-2 font-display text-[16px] ${styles} ${disabled ? 'opacity-40 cursor-not-allowed' : ''} ${className}`} {...rest}>
       {icon}{children as ReactNode}
     </motion.button>
   );
@@ -126,7 +128,7 @@ export function CountUp({ to, duration = 1, suffix = '' }: { to: number; duratio
 export function Bar({ value, color, className = '' }: { value: number; color?: string; className?: string }) {
   return (
     <div className={`h-2 rounded-full bg-ink/10 overflow-hidden ${className}`} role="progressbar" aria-valuenow={Math.round(value)} aria-valuemin={0} aria-valuemax={100}>
-      <motion.div className="h-full rounded-full" style={{ background: color ?? 'linear-gradient(90deg, rgb(var(--cyan)), rgb(var(--violet)))' }} initial={{ width: 0 }} animate={{ width: `${Math.max(0, Math.min(100, value))}%` }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} />
+      <motion.div className="h-full rounded-full" style={{ background: color ?? 'rgb(var(--cyan))' }} initial={{ width: 0 }} animate={{ width: `${Math.max(0, Math.min(100, value))}%` }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} />
     </div>
   );
 }
@@ -135,7 +137,7 @@ export function Toggle({ on, onChange, label }: { on: boolean; onChange: (v: boo
   return (
     // the button is the 44 px touch target; the 52×32 track inside it is what is drawn
     <button role="switch" aria-checked={on} aria-label={label} onClick={() => { haptic(); onChange(!on); }} className="w-[52px] h-[44px] shrink-0 grid place-items-center">
-      <span className={`relative block w-[52px] h-[32px] rounded-full transition-colors ${on ? 'bg-gradient-to-r from-cyan to-violet' : 'bg-ink/15'}`}>
+      <span className={`relative block w-[52px] h-[32px] rounded-full transition-colors ${on ? 'bg-cyan' : 'bg-ink/15'}`}>
         <motion.span layout transition={spring} className="absolute top-[3px] w-[26px] h-[26px] rounded-full bg-white shadow" style={{ left: on ? 23 : 3 }} />
       </span>
     </button>
@@ -204,7 +206,7 @@ export function Wave({ bars = 28, height = 44, level = micLevel, color }: { bars
 function WaveBar({ i, n, s, h, color }: { i: number; n: number; s: ReturnType<typeof useSpring>; h: number; color?: string }) {
   const shape = 0.35 + 0.65 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.45 + 1)) * (1 - Math.abs(i - n / 2) / n);
   const height = useTransform(s, (v: number) => 4 + v * h * shape);
-  return <motion.span className="w-[3px] rounded-full" style={{ height, background: color ?? 'linear-gradient(rgb(var(--cyan)), rgb(var(--violet)))' }} />;
+  return <motion.span className="w-[3px] rounded-full" style={{ height, background: color ?? 'rgb(var(--cyan))' }} />;
 }
 
 export function Dots({ count, active }: { count: number; active: number }) {
@@ -225,29 +227,42 @@ export function EmptyState({ icon, title, action, onAction }: { icon: ReactNode;
   );
 }
 
-const TABS = [{ to: '/home', label: 'Home', Icon: Home }, { to: '/tutor', label: 'Tutor', Icon: Mic }, { to: '/community', label: 'Call', Icon: PhoneCall }, { to: '/games', label: 'Games', Icon: Gamepad2 }, { to: '/profile', label: 'Profile', Icon: User }];
+export const TABS = [{ to: '/home', label: 'Home', Icon: Home }, { to: '/explore', label: 'Explore', Icon: Compass }, { to: '/tutor', label: 'Tutor', Icon: Mic }, { to: '/community', label: 'Call', Icon: PhoneCall }, { to: '/games', label: 'Games', Icon: Gamepad2 }, { to: '/profile', label: 'Profile', Icon: User }];
 /** The tab each route belongs to (first path segment → tab), so a sub-screen keeps its parent tab lit. */
 const TAB_OF: Record<string, string> = {
-  home: '/home', explore: '/home', plan: '/home', progress: '/home', vocab: '/home', timeline: '/home', galaxy: '/home',
+  home: '/home', explore: '/explore', plan: '/home', progress: '/home', vocab: '/home', timeline: '/home', galaxy: '/home',
   tutor: '/tutor', live: '/tutor', recap: '/tutor', voices: '/tutor', companion: '/tutor', scenario: '/tutor', story: '/tutor',
   community: '/community',
   games: '/games', quiz: '/games', game: '/games', leaderboard: '/games', rewards: '/games',
   profile: '/profile', privacy: '/profile', identity: '/profile', membership: '/profile',
 };
+/** The tabs inside the floating pill; Tutor has its own round "Talk to Kai" button beside it. */
+const PILL_TABS = TABS.filter((t) => t.to !== '/tutor');
+const NAV_SHADOW = '0 12px 30px rgba(0,0,0,.45)';
+/** Floating bottom nav: a pill of tabs plus the round Kai button, over the bottom of the screen. */
 export function BottomNav() {
   const { pathname } = useLocation(); const navigate = useNavigate();
+  const current = TAB_OF[pathname.split('/')[1] || ''];
+  const onTutor = current === '/tutor';
   return (
-    <nav className="shrink-0 glass !border-x-0 !border-b-0 flex px-2 pt-1.5 pb-[max(8px,env(safe-area-inset-bottom))]" aria-label="Main">
-      {TABS.map(({ to, label, Icon }) => {
-        const on = TAB_OF[pathname.split('/')[1] || ''] === to;
-        return (
-          <button key={to} onClick={() => { haptic(); navigate(to); }} aria-current={on ? 'page' : undefined} className="relative flex-1 min-h-[52px] flex flex-col items-center justify-center gap-0.5">
-            {on && <span className="absolute top-0 w-8 h-[3px] rounded-full bg-cyan" />}
-            <Icon size={22} className={on ? 'text-cyan' : 'text-dim'} />
-            <span className={`text-[12px] leading-none ${on ? 'text-cyan font-medium' : 'text-dim'}`}>{label}</span>
-          </button>
-        );
-      })}
+    <nav className="absolute inset-x-0 bottom-0 z-30 flex items-center gap-[10px] px-[14px] pt-[6px] pb-[max(18px,env(safe-area-inset-bottom))] pointer-events-none" aria-label="Main">
+      <div className="pointer-events-auto flex-1 h-[62px] p-[5px] rounded-[31px] bg-surface border border-ink/10 flex" style={{ boxShadow: NAV_SHADOW }}>
+        {PILL_TABS.map(({ to, label, Icon }) => {
+          const on = current === to;
+          return (
+            <button key={to} onClick={() => { haptic(); navigate(to); }} aria-current={on ? 'page' : undefined}
+              className={`flex-1 h-full rounded-[26px] flex flex-col items-center justify-center gap-[3px] transition-colors duration-200 ${on ? 'bg-cyan/15 text-[rgb(var(--nav-on))]' : 'bg-transparent text-dim'}`}>
+              <Icon size={22} strokeWidth={on ? 2.4 : 2} fill={on ? 'currentColor' : 'none'} fillOpacity={on ? 0.25 : undefined} />
+              <span className="text-[11px] font-bold leading-none">{label}</span>
+            </button>
+          );
+        })}
+      </div>
+      <motion.button whileTap={{ scale: 0.94 }} transition={spring} onClick={() => { haptic(); navigate('/tutor'); }} aria-label="Talk to Kai" aria-current={onTutor ? 'page' : undefined}
+        className="pointer-events-auto shrink-0 w-[62px] h-[62px] rounded-full grid place-items-center text-white"
+        style={{ background: 'radial-gradient(circle at 32% 26%, #CFE6FF 0%, #6FA8FF 30%, #3468F5 65%, #1C3FB8 100%)', boxShadow: `0 0 0 4px rgb(var(--bg)), ${NAV_SHADOW}` }}>
+        <Mic size={26} />
+      </motion.button>
     </nav>
   );
 }
@@ -256,7 +271,7 @@ export function BottomNav() {
 export function Aurora(_props: { hue?: [string, string] } = {}) {
   return (
     <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
-      <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[620px] h-[420px] rounded-full" style={{ background: 'radial-gradient(closest-side, rgb(var(--cyan) / 0.22), transparent)' }} />
+      <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[620px] h-[420px] rounded-full" style={{ background: 'radial-gradient(closest-side, rgb(var(--cyan) / 0.12), transparent)' }} />
     </div>
   );
 }
@@ -286,7 +301,8 @@ export function PhotoCard({ image, side = 'cover', children, className = '', onC
   return (
     <motion.div onClick={onClick ? () => { haptic(); onClick(); } : undefined} whileTap={onClick ? { scale: 0.985 } : undefined} role={onClick ? 'button' : undefined} tabIndex={onClick ? 0 : undefined} onKeyDown={onClick ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick(); } } : undefined}
       className={`relative overflow-hidden rounded-xl3 hairline bg-surface ${onClick ? 'cursor-pointer' : ''} ${className}`} style={{ minHeight: minH }}>
-      <div aria-hidden className="absolute inset-0" style={{ background: 'radial-gradient(120% 90% at 100% 0%, rgb(var(--cyan) / 0.28), transparent 60%)' }} />
+      {/* flat accent tint so the card still reads as a hero when the photo is missing */}
+      <div aria-hidden className="absolute inset-0 bg-cyan/10" />
       <Img src={image} className={side === 'right' ? 'absolute top-0 right-0 h-full w-[62%] object-cover' : 'absolute inset-0 w-full h-full object-cover'} />
       <div aria-hidden className="absolute inset-0" style={{ background: side === 'right' ? 'linear-gradient(90deg, rgb(var(--surface)) 34%, rgb(var(--surface) / 0.55) 58%, transparent 90%)' : 'linear-gradient(180deg, rgb(var(--surface) / 0.05) 20%, rgb(var(--surface) / 0.7) 62%, rgb(var(--surface)) 100%)' }} />
       <div className="relative h-full p-4 flex flex-col justify-end" style={{ minHeight: minH }}>{children}</div>
@@ -298,15 +314,14 @@ export function PhotoCard({ image, side = 'cover', children, className = '', onC
 export function Swoosh({ className = '' }: { className?: string }) {
   return (
     <svg aria-hidden viewBox="0 0 200 120" className={`absolute right-0 bottom-0 w-[58%] pointer-events-none ${className}`} fill="none">
-      <path d="M40 130 C 90 80, 140 70, 210 10" stroke="rgb(var(--cyan))" strokeOpacity="0.55" strokeWidth="10" strokeLinecap="round" />
-      <path d="M70 130 C 120 90, 160 80, 215 40" stroke="rgb(var(--violet))" strokeOpacity="0.3" strokeWidth="4" strokeLinecap="round" />
+      <path d="M40 130 C 90 80, 140 70, 210 10" stroke="rgb(var(--cyan))" strokeOpacity="0.22" strokeWidth="8" strokeLinecap="round" />
     </svg>
   );
 }
 
 /** Round accent icon badge used at the top-left of metric cards. */
 export function IconBadge({ children, size = 40, tone = 'solid' }: { children: ReactNode; size?: number; tone?: 'solid' | 'soft' }) {
-  return <div className={`rounded-full grid place-items-center shrink-0 ${tone === 'solid' ? 'grad-btn shadow-glow' : 'bg-cyan/15 text-cyan'}`} style={{ width: size, height: size }}>{children}</div>;
+  return <div className={`rounded-full grid place-items-center shrink-0 ${tone === 'solid' ? 'grad-btn' : 'bg-cyan/15 text-cyan'}`} style={{ width: size, height: size }}>{children}</div>;
 }
 
 /** Small status pill: <Pill tone="accent" icon={<Flame size={14} />}>15 days left</Pill> */

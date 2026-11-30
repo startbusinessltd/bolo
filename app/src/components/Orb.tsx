@@ -39,7 +39,7 @@ export function Orb({ size = 160, state = 'idle', level, image, children, onClic
 
   return (
     <div className={`relative grid place-items-center ${className}`} style={{ width: size * 1.7, height: size * 1.7, maxWidth: '100%' }}>
-      <motion.div aria-hidden className="absolute rounded-full" style={{ width: size * 1.5, height: size * 1.5, background: 'radial-gradient(circle, rgb(var(--cyan) / 0.35), transparent 68%)', opacity: active ? halo : 0.3 }} />
+      <motion.div aria-hidden className="absolute rounded-full" style={{ width: size * 1.5, height: size * 1.5, background: 'radial-gradient(circle, rgb(var(--cyan) / 0.35), transparent 68%)', opacity: active ? halo : 0 }} />
       {[ring1, ring2].map((r, i) => (
         <motion.div key={i} aria-hidden className="absolute rounded-full" style={{ width: size, height: size, scale: active ? r : 1.08 + i * 0.1, border: `1.5px solid ${ringColor}`, opacity: active ? 0.45 - i * 0.2 : 0.18 - i * 0.08 }} />
       ))}
@@ -52,7 +52,7 @@ export function Orb({ size = 160, state = 'idle', level, image, children, onClic
         aria-label={label}
         whileTap={onClick ? { scale: 0.95 } : undefined}
         className="relative rounded-full grid place-items-center overflow-hidden"
-        style={{ width: size, height: size, background: showImage ? 'rgb(var(--surface2))' : 'linear-gradient(145deg, rgb(var(--violet)), rgb(var(--cyan)) 55%, #4a2fd0)', boxShadow: `0 0 0 3px rgb(var(--bg)), 0 0 0 4.5px ${ringColor}, 0 18px 50px rgb(var(--cyan) / 0.35)` }}
+        style={{ width: size, height: size, background: showImage ? 'rgb(var(--surface2))' : 'rgb(var(--accent-solid))', boxShadow: `0 0 0 3px rgb(var(--bg)), 0 0 0 4.5px ${ringColor}, 0 10px 30px rgb(0 0 0 / 0.35)` }}
         animate={!active && state !== 'paused' && !reduce ? { scale: [1, 1.02, 1] } : { scale: 1 }}
         transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
       >
@@ -70,7 +70,7 @@ export function Orb({ size = 160, state = 'idle', level, image, children, onClic
 export function MiniOrb({ size = 40, image, children, ring = false }: { size?: number; hue?: [string, string]; image?: string; children?: ReactNode; ring?: boolean }) {
   const [broken, setBroken] = useState(false);
   return (
-    <div className="relative rounded-full grid place-items-center shrink-0 overflow-hidden font-display font-bold text-white" style={{ width: size, height: size, fontSize: size * 0.4, background: 'linear-gradient(145deg, rgb(var(--violet)), rgb(var(--cyan)) 60%, #4a2fd0)', boxShadow: ring ? '0 0 0 2px rgb(var(--bg)), 0 0 0 3.5px rgb(var(--cyan))' : undefined }}>
+    <div className="relative rounded-full grid place-items-center shrink-0 overflow-hidden font-display font-bold text-white" style={{ width: size, height: size, fontSize: size * 0.4, background: 'rgb(var(--accent-solid))', boxShadow: ring ? '0 0 0 2px rgb(var(--bg)), 0 0 0 3.5px rgb(var(--cyan))' : undefined }}>
       {image && !broken ? <img src={image} alt="" onError={() => setBroken(true)} className="absolute inset-0 w-full h-full object-cover" draggable={false} /> : children}
     </div>
   );

@@ -1,14 +1,14 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { BookOpen, Captions, CaptionsOff, Check, Lightbulb, Mic, MicOff, NotebookPen, Pause, PhoneOff, Play, RotateCcw, SlidersHorizontal, Target, Turtle, WifiOff, X } from 'lucide-react';
+import { Captions, CaptionsOff, Check, Heart, Lightbulb, Mic, MicOff, NotebookPen, Pause, PhoneOff, Play, RotateCcw, SlidersHorizontal, Target, Turtle, WifiOff, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { Orb } from '@/components/Orb';
-import { Button, Chip, IconButton, Pill, Screen, Title, Wave, spring } from '@/components/ui';
+import { MiniOrb, Orb } from '@/components/Orb';
+import { Button, Chip, IconButton, Img, Pill, Screen, Title, Wave, spring } from '@/components/ui';
 import type { Teach } from '@/lib/api';
-import { SCENARIOS, companionById, scenarioById } from '@/lib/data';
-import { useStore, type Correction, type Session, type Turn } from '@/lib/store';
+import { SCENARIOS, companionById, langByCode, scenarioById } from '@/lib/data';
+import { haptic, useStore, type Correction, type Session, type Turn } from '@/lib/store';
 import { micLevel, releaseMic, useConversation } from '@/lib/voice';
-import { ExplainSheet } from './parts/CoreExplainSheet';
+import { ExplainSheet, NATIVE_FONT } from './parts/CoreExplainSheet';
 import { CorrectionCard, CorrectionModeSheet, TeachCard, cleanTeach } from './parts/TutorParts';
 
 const mmss = (s: number) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
@@ -21,6 +21,7 @@ export default function Live() {
   const [params] = useSearchParams();
   const storeCompanionId = useStore((s) => s.companionId);
   const learnLang = useStore((s) => s.learnLang);
+  const explainCode = useStore((s) => s.explainLang);
   const subtitles = useStore((s) => s.settings.subtitles);
   const emotionAdaptive = useStore((s) => s.settings.emotionAdaptive);
   const correctionMode = useStore((s) => s.settings.correctionMode);
@@ -168,47 +169,56 @@ export default function Live() {
   const missionNow = scenario ? Math.min(scenario.missions.length - 1, missionsDone.filter(Boolean).length) : 0;
   const allDone = missionsDone.length > 0 && missionsDone.every(Boolean);
 
+  const explainLang = langByCode(explainCode);
+  const explainGlyph = Array.from(explainLang.native)[0] ?? 'A';
+
   return (
     <Screen scroll={false} pad={false}>
+      {/* soft, blurred companion photo behind the top of the call */}
+      <div aria-hidden className="absolute inset-x-0 top-0 h-[60%] -z-10 overflow-hidden pointer-events-none" style={{ WebkitMaskImage: 'linear-gradient(180deg, #000 35%, transparent 100%)', maskImage: 'linear-gradient(180deg, #000 35%, transparent 100%)' }}>
+        <Img src={companion.image} className="absolute inset-0 w-full h-full object-cover scale-125 blur-2xl saturate-150 opacity-40" />
+      </div>
+
       <div className="h-full flex flex-col">
-        {/* top bar */}
-        <div className="shrink-0 px-5 flex items-center gap-3 min-h-[48px]">
+        {/* top bar: timer + topic */}
+        <div className="shrink-0 px-4 pt-[max(14px,env(safe-area-inset-top))] flex items-center gap-2 min-h-[56px]">
           <AnimatePresence mode="popLayout" initial={false}>
             {started ? (
-              <motion.div key="live" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={spring} role="timer" aria-label={`Live ${mmss(c.seconds)}`}>
-                {trouble ? <Pill tone="amber" icon={<span className="w-2 h-2 rounded-full bg-amber" />}>Not connected <span className="tabular-nums">{mmss(c.seconds)}</span></Pill> : (
-                  <Pill tone="mint" icon={<span className={`w-2 h-2 rounded-full bg-mint ${hold ? 'opacity-40' : ''}`} />}>
-                    {connecting ? 'Connecting' : <>Live <span className="tabular-nums">{mmss(c.seconds)}</span></>}
-                  </Pill>
-                )}
+              <motion.div key="live" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={spring} role="timer" aria-label={`Live ${mmss(c.seconds)}`}
+                className="glass h-10 px-3.5 rounded-full inline-flex items-center gap-2 font-display font-extrabold text-[14px] shrink-0">
+                <span className={`w-2 h-2 rounded-full ${trouble ? 'bg-amber' : 'bg-rose'} ${hold ? 'opacity-40' : ''}`} />
+                {trouble ? <>Not connected <span className="tabular-nums">{mmss(c.seconds)}</span></> : connecting ? 'Connecting' : <span className="tabular-nums">{mmss(c.seconds)}</span>}
               </motion.div>
             ) : (
-              <motion.div key="ready" exit={{ opacity: 0 }}><Pill>Ready</Pill></motion.div>
+              <motion.div key="ready" exit={{ opacity: 0 }} className="glass h-10 px-3.5 rounded-full inline-flex items-center gap-2 font-display font-extrabold text-[14px] shrink-0">
+                <span className="w-2 h-2 rounded-full bg-mint" />Ready
+              </motion.div>
             )}
           </AnimatePresence>
-          <div className="flex-1 min-w-0 text-right">
-            <div className="font-display font-bold text-[16px] leading-tight truncate">{companion.name}</div>
-            <div className="text-[12px] text-muted truncate">{topicLabel}</div>
+          <div className="flex-1 min-w-0 flex justify-end">
+            <span className="glass h-10 max-w-full px-3.5 rounded-full inline-flex items-center text-[13px] font-bold truncate">
+              <span className="truncate">{scenario ? 'Role-play' : 'Topic'} · {topicLabel}</span>
+            </span>
           </div>
-          {started && <IconButton label="Correction preference" onClick={() => setModeOpen(true)}><SlidersHorizontal size={19} /></IconButton>}
-          {!started && <IconButton label="Close" onClick={leave}><X size={20} /></IconButton>}
+          {started && <IconButton label="Correction preference" onClick={() => setModeOpen(true)} className="!bg-surface shadow-[var(--card-shadow)]"><SlidersHorizontal size={19} /></IconButton>}
+          {!started && <IconButton label="Close" onClick={leave} className="!bg-surface shadow-[var(--card-shadow)]"><X size={20} /></IconButton>}
         </div>
 
         {/* scenario missions */}
         {scenario && (
-          <div className="shrink-0 px-5 mt-3">
-            <div className="flex items-center gap-3" aria-label={`Missions: ${missionsDone.filter(Boolean).length} of ${scenario.missions.length} done`}>
-              <div className="flex gap-1.5 shrink-0">
+          <div className="shrink-0 px-4 mt-2">
+            <div className="glass rounded-full pl-1.5 pr-4 py-1.5 flex items-center gap-3" aria-label={`Missions: ${missionsDone.filter(Boolean).length} of ${scenario.missions.length} done`}>
+              <div className="flex gap-1 shrink-0">
                 {scenario.missions.map((m, i) => (
                   <motion.span key={m} title={m} animate={{ scale: missionsDone[i] ? [1, 1.2, 1] : 1 }} transition={{ duration: 0.35 }}
-                    className={`w-7 h-7 rounded-full grid place-items-center ${missionsDone[i] ? 'bg-mint/15 border border-mint/50 text-mint' : i === missionNow ? 'border border-cyan/60 text-cyan' : 'hairline text-dim'}`}>
+                    className={`w-7 h-7 rounded-full grid place-items-center ${missionsDone[i] ? 'bg-mint/15 text-mint' : i === missionNow ? 'bg-cyan/10 text-cyan' : 'bg-ink/5 text-dim'}`}>
                     {missionsDone[i] ? <Check size={14} strokeWidth={3} /> : <span className="text-[12px] font-bold tabular-nums">{i + 1}</span>}
                   </motion.span>
                 ))}
               </div>
               <div className="flex-1 min-w-0">
                 <AnimatePresence mode="wait" initial={false}>
-                  <motion.div key={allDone ? 'done' : missionNow} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.2 }} className={`text-[13px] font-medium truncate flex items-center gap-1.5 ${allDone ? 'text-mint' : 'text-ink/90'}`}>
+                  <motion.div key={allDone ? 'done' : missionNow} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.2 }} className={`text-[13px] font-semibold truncate flex items-center gap-1.5 ${allDone ? 'text-mint' : 'text-ink/90'}`}>
                     {!allDone && <Target size={14} className="text-cyan shrink-0" />}
                     <span className="truncate">{allDone ? 'All missions done — wrap up when ready' : scenario.missions[missionNow]}</span>
                   </motion.div>
@@ -218,21 +228,28 @@ export default function Live() {
           </div>
         )}
 
-        {/* edge-state banner */}
-        <div className="shrink-0 px-5 h-10 mt-1 flex items-center justify-center" aria-live="polite">
+        {/* edge-state banner (tap mode gets its own strip below) */}
+        <div className="shrink-0 px-4 min-h-[8px] flex items-center justify-center" aria-live="polite">
           <AnimatePresence mode="wait">
-            {banner && (
-              <motion.div key={banner.key} initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.22 }}>
+            {banner && banner.key !== 'mic' && banner.key !== 'net' && (
+              <motion.div key={banner.key} initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.22 }} className="mt-2">
                 <Pill tone={banner.tone === 'amber' ? 'amber' : 'neutral'} icon={banner.icon}>{banner.text}</Pill>
+              </motion.div>
+            )}
+            {banner && banner.key === 'mic' && (
+              <motion.div key="mic" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.22 }}
+                className="mt-2 w-full rounded-[16px] px-3 py-2.5 flex items-center gap-2.5 bg-amber/10 border border-amber/35">
+                <MicOff size={18} className="text-amber shrink-0" />
+                <span className="flex-1 text-[13px] font-semibold leading-snug"><span className="text-amber">Tap mode.</span> Microphone is off — you can still practise by tapping a reply.</span>
               </motion.div>
             )}
           </AnimatePresence>
         </div>
 
         {/* stage */}
-        <div className={`flex-1 min-h-0 overflow-y-auto no-scrollbar flex flex-col items-center px-5 ${started ? '' : 'justify-center pb-6'}`}>
-          <div className={`${started ? '-my-6' : '-mt-6 -mb-2'} shrink-0`}>
-            <Orb size={started ? 132 : 168} image={companion.image} state={connecting ? 'thinking' : hold || trouble ? 'paused' : c.phase} onClick={orbTap} label={orbLabel}>
+        <div className={`flex-1 min-h-0 overflow-y-auto no-scrollbar flex flex-col items-center px-4 ${started ? '' : 'justify-center pb-6'}`}>
+          <div className={`${started ? '-my-5' : '-mt-6 -mb-2'} shrink-0`}>
+            <Orb size={started ? (live && !trouble ? 124 : 140) : 168} image={companion.image} state={connecting ? 'thinking' : hold || trouble ? 'paused' : c.phase} onClick={orbTap} label={orbLabel}>
               {companion.name[0]}
             </Orb>
           </div>
@@ -241,52 +258,75 @@ export default function Live() {
             <div className="shrink-0 text-center">
               <Title lead={`Talk with ${companion.name}`}>Ready when <em>you are</em></Title>
               <p className="mt-3 mx-auto text-[14px] text-muted max-w-[270px]">{scenario ? `${scenario.place} · you are the ${scenario.you.toLowerCase()}` : `A real voice call with ${companion.name}. Just speak.`}</p>
+              {!scenario && (
+                <div className="glass mt-5 mx-auto max-w-[300px] rounded-[20px_20px_20px_6px] px-4 py-3 flex items-start gap-3 text-left">
+                  <MiniOrb size={32} image={companion.image}>{companion.name[0]}</MiniOrb>
+                  <p className="flex-1 min-w-0 text-[15px] font-semibold leading-snug">“{companion.intro}”</p>
+                </div>
+              )}
+            </div>
+          ) : trouble ? (
+            /* weak / no network: say so plainly and offer the retry; the talk so far is kept */
+            <div className="shrink-0 w-full flex flex-col items-center text-center gap-2" aria-live="polite">
+              <div className="font-display font-extrabold text-[24px] leading-tight tracking-tight">{trouble === 'offline' ? 'No connection…' : trouble === 'unreachable' ? 'Weak connection…' : `${companion.name} is not available`}</div>
+              <p className="text-[15px] text-muted max-w-[300px] leading-relaxed">{status}</p>
+              <div className="glass mt-3 w-full rounded-[20px] p-4 text-left">
+                <div className="text-[12px] font-extrabold tracking-[0.08em] uppercase text-cyan">While you wait</div>
+                <p className="mt-1.5 text-[14px] font-semibold leading-snug">What you said so far is kept on this phone. End the call any time and it is still saved.</p>
+              </div>
+              <button onClick={() => void c.retry()} className="btn-mint mt-3 w-full min-h-[54px] rounded-[18px] font-display font-extrabold text-[16px] inline-flex items-center justify-center gap-2">
+                <RotateCcw size={18} />Try again
+              </button>
             </div>
           ) : (
             <div className="shrink-0 min-h-[40px] flex flex-col items-center text-center" aria-live="polite">
+              <div className="font-display font-extrabold text-[20px] leading-tight">{companion.name}</div>
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div key={status} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}
-                  className={`text-[14px] font-medium ${trouble ? 'text-amber' : c.phase === 'listening' && live ? 'text-mint' : 'text-muted'}`}>
+                  className={`mt-0.5 text-[14px] font-medium ${c.phase === 'listening' && live ? 'text-mint' : 'text-muted'}`}>
                   {status}
                 </motion.div>
               </AnimatePresence>
-              {trouble && <Chip className="mt-2" icon={<RotateCcw size={15} />} onClick={() => void c.retry()}>Try again</Chip>}
               <AnimatePresence>
                 {hesitant && (
-                  <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mt-1 text-[12px] text-dim">Sensed hesitation — slowing down</motion.div>
+                  <motion.div initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
+                    className="mt-2 h-8 px-3 rounded-full inline-flex items-center gap-1.5 bg-cyan/10 text-cyan text-[12px] font-bold">
+                    <Heart size={14} />Sensed hesitation — slowing down
+                  </motion.div>
                 )}
               </AnimatePresence>
             </div>
           )}
 
-          {/* live subtitles */}
-          {live && (
-            <div className="w-full mt-3 flex flex-col gap-3 pb-3">
+          {/* live subtitles as chat bubbles */}
+          {live && !trouble && (
+            <div className="w-full mt-auto pt-4 flex flex-col gap-2 pb-2">
               {subtitles && (
                 <>
                   <AnimatePresence mode="popLayout" initial={false}>
                     {lastTutor && (
                       <motion.div key={`t-${c.turns.length}-${lastTutor.slice(0, 12)}`} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={spring}
-                        className="w-full glass rounded-[24px] px-4 py-3.5">
-                        <div className="text-[12px] font-medium text-muted mb-1">{companion.name}</div>
-                        <p className="font-display font-bold text-[17px] leading-snug line-clamp-5">{lastTutor}</p>
+                        className="self-start max-w-[88%] glass rounded-[20px_20px_20px_6px] px-4 py-3">
+                        <p className="text-[15px] leading-[1.45] line-clamp-5">{lastTutor}</p>
                       </motion.div>
                     )}
                   </AnimatePresence>
                   <AnimatePresence mode="popLayout" initial={false}>
                     {lastUser && (
                       <motion.p key={`u-${userTurns.length}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={spring}
-                        className="self-end max-w-[88%] px-1 text-[14px] text-muted leading-snug line-clamp-3 text-right">
+                        className="self-end max-w-[88%] grad-btn rounded-[20px_20px_6px_20px] px-4 py-3 text-[15px] leading-[1.45] line-clamp-3">
                         {lastUser}
                       </motion.p>
                     )}
                   </AnimatePresence>
                 </>
               )}
-              <div className="h-11 grid place-items-center">
+              <div className="h-9 grid place-items-center">
                 <AnimatePresence>
-                  {c.phase === 'listening' && !hold && !trouble && (
-                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}><Wave level={micLevel} color="rgb(var(--mint))" /></motion.div>
+                  {c.phase === 'listening' && !hold && (
+                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex items-center gap-2.5 text-mint text-[12px] font-bold">
+                      <Wave bars={7} height={20} level={micLevel} color="rgb(var(--mint))" />Listening — interrupt anytime
+                    </motion.div>
                   )}
                 </AnimatePresence>
               </div>
@@ -305,7 +345,7 @@ export default function Live() {
         {started && (
           <div className="relative shrink-0">
             {/* help cards float above the controls; they never stop the voice loop */}
-            <div className="absolute bottom-full left-5 right-5 mb-2 z-20 flex flex-col gap-2 pointer-events-none">
+            <div className="absolute bottom-full left-4 right-4 mb-2 z-20 flex flex-col gap-2 pointer-events-none">
               <AnimatePresence>
                 {teach && !explain && (
                   <motion.div key={`teach-${teach.title}`} initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 30 }} transition={spring} className="pointer-events-auto">
@@ -325,12 +365,24 @@ export default function Live() {
             <AnimatePresence initial={false}>
               {showHints && (
                 <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.25 }} className="overflow-hidden">
-                  <div className="px-5 pb-3">
-                    <div className="text-[12px] font-medium text-muted mb-2">{c.micOk ? 'Try saying' : 'Tap to reply'}</div>
+                  <div className="px-4 pb-3">
+                    <div className="text-[11px] font-extrabold tracking-[0.08em] uppercase text-dim mb-2">{c.micOk ? 'Try saying' : 'Tap a reply'}</div>
                     {hints.length ? (
-                      <div className="-mx-5 px-5 flex gap-2 overflow-x-auto no-scrollbar">
-                        {hints.map((h) => <Chip key={h} className="shrink-0 whitespace-nowrap" onClick={() => { setHintOn(false); void c.say(h); }}>{h}</Chip>)}
-                      </div>
+                      c.micOk ? (
+                        <div className="-mx-4 px-4 flex gap-2 overflow-x-auto no-scrollbar">
+                          {hints.map((h) => <Chip key={h} className="shrink-0 whitespace-nowrap !bg-surface !border-transparent shadow-[var(--card-shadow)]" onClick={() => { setHintOn(false); void c.say(h); }}>{h}</Chip>)}
+                        </div>
+                      ) : (
+                        <div className="flex flex-col gap-2">
+                          {hints.slice(0, 3).map((h, i) => (
+                            <motion.button key={h} whileTap={{ scale: 0.98 }} transition={spring} onClick={() => { haptic(); setHintOn(false); void c.say(h); }}
+                              className="glass w-full min-h-[48px] rounded-[16px] px-3 py-2.5 flex items-center gap-2.5 text-left font-bold text-[14px]">
+                              <span className="w-6 h-6 rounded-[8px] bg-cyan/10 text-cyan grid place-items-center text-[12px] font-extrabold shrink-0">{'ABC'[i]}</span>
+                              <span className="flex-1 min-w-0">{h}</span>
+                            </motion.button>
+                          ))}
+                        </div>
+                      )
                     ) : (
                       <p className="text-[13px] text-muted min-h-[44px] flex items-center">{c.phase === 'thinking' ? 'Getting ideas…' : 'Hints appear after the next line.'}</p>
                     )}
@@ -339,19 +391,42 @@ export default function Live() {
               )}
             </AnimatePresence>
 
-            <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ ...spring, delay: 0.1 }} className="border-t border-ink/10 px-5 pt-4 pb-[max(18px,env(safe-area-inset-bottom))]">
-              <div className="flex justify-between">
+            <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ ...spring, delay: 0.1 }} className="px-4 pb-[max(16px,env(safe-area-inset-bottom))]">
+              <div className="glass rounded-[28px] px-3 py-3 flex items-start justify-between">
                 <Control label="Slow" onClick={() => void c.replay()}><Turtle size={20} /></Control>
-                <Control label="Explain" onClick={() => openExplain(null)}><BookOpen size={20} /></Control>
+                <Control label={explainLang.name} aria={`Explain in ${explainLang.name}`} onClick={() => openExplain(null)}>
+                  <span className="font-display font-extrabold text-[19px] leading-none text-amber" style={NATIVE_FONT}>{explainGlyph}</span>
+                </Control>
                 <Control label="Hint" active={hintOn} onClick={() => setHintOn((v) => !v)}><Lightbulb size={20} /></Control>
                 <Control label="Subtitles" active={subtitles} onClick={() => setSettings({ subtitles: !subtitles })}>{subtitles ? <Captions size={20} /> : <CaptionsOff size={20} />}</Control>
                 <Control label={hold ? 'Resume' : 'Pause'} active={hold} onClick={() => (hold ? resumeCall() : pauseCall())}>{hold ? <Play size={20} /> : <Pause size={20} />}</Control>
+                <div className="flex flex-col items-center gap-1.5 w-[58px]">
+                  <motion.button whileTap={{ scale: 0.94 }} transition={spring} onClick={() => { haptic(); end(); }} aria-label="End call" title="End call"
+                    className="btn-coral w-[54px] h-[54px] -mt-0.5 rounded-full grid place-items-center">
+                    <PhoneOff size={22} />
+                  </motion.button>
+                  <span className="text-[11px] font-bold text-muted">End</span>
+                </div>
               </div>
-              <Button variant="danger" className="mt-4 !min-h-[52px]" icon={<PhoneOff size={18} />} onClick={end}>End call</Button>
             </motion.div>
           </div>
         )}
       </div>
+
+      {/* paused: full overlay, the call continues from the same moment */}
+      <AnimatePresence>
+        {started && hold && !explain && !trouble && (
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 z-30 bg-bg/90 backdrop-blur-md flex flex-col items-center justify-center gap-3 px-8 text-center" role="dialog" aria-label="Call paused">
+            <span className="relative w-24 h-24 rounded-full overflow-hidden bg-surface2 opacity-90 shadow-[var(--card-shadow)]"><Img src={companion.image} className="absolute inset-0 w-full h-full object-cover" /></span>
+            <div className="font-display font-extrabold text-[26px] tracking-tight">Paused</div>
+            <p className="text-[15px] text-muted leading-relaxed">Take your time. {companion.name} will continue from the same moment — no penalty.</p>
+            <button onClick={() => { haptic(); resumeCall(); }} className="btn-mint mt-2 min-h-[56px] px-9 rounded-[18px] font-display font-extrabold text-[16px] inline-flex items-center gap-2">
+              <Play size={18} fill="currentColor" />Resume call
+            </button>
+            <button onClick={() => { haptic(); end(); }} className="min-h-[44px] px-4 text-[14px] font-bold text-rose">End call</button>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <ExplainSheet open={!!explain} onClose={closeExplain} correction={explain?.correction ?? null} lastTutor={lastTutor} lastUser={lastUser} />
       <CorrectionModeSheet open={modeOpen} onClose={() => setModeOpen(false)} note="Your choice applies from your next line." />
@@ -359,11 +434,11 @@ export default function Live() {
   );
 }
 
-function Control({ label, onClick, active, children }: { label: string; onClick: () => void; active?: boolean; children: ReactNode }) {
+function Control({ label, aria, onClick, active, children }: { label: string; aria?: string; onClick: () => void; active?: boolean; children: ReactNode }) {
   return (
-    <div className="flex flex-col items-center gap-1.5 w-[60px]">
-      <IconButton label={label} onClick={onClick} active={active} size={48}>{children}</IconButton>
-      <span className={`text-[12px] ${active ? 'text-cyan font-medium' : 'text-muted'}`}>{label}</span>
+    <div className="flex flex-col items-center gap-1.5 w-[50px]">
+      <IconButton label={aria ?? label} onClick={onClick} active={active} size={46} className={active ? '' : '!bg-ink/[0.06]'}>{children}</IconButton>
+      <span className={`text-[11px] font-bold truncate max-w-full ${active ? 'text-cyan' : 'text-muted'}`}>{label}</span>
     </div>
   );
 }

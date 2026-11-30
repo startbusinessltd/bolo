@@ -28,10 +28,10 @@ export function Radar() {
   return (
     <div className="relative grid place-items-center" aria-hidden>
       {!reduce && [0, 1].map((i) => (
-        <motion.span key={i} className="absolute rounded-full border border-cyan/50" style={{ width: 120, height: 120 }}
+        <motion.span key={i} className="absolute rounded-full border-2 border-cyan/50" style={{ width: 150, height: 150 }}
           animate={{ scale: [1, 2], opacity: [0.5, 0] }} transition={{ duration: 2.8, delay: i * 1.4, repeat: Infinity, ease: 'easeOut' }} />
       ))}
-      <Orb size={120} state="thinking"><Search size={40} /></Orb>
+      <div className="w-[200px] h-[200px] grid place-items-center"><Orb size={130} state="thinking"><Search size={40} /></Orb></div>
     </div>
   );
 }
@@ -56,14 +56,14 @@ export function CountdownRing({ left, total, size = 132, children }: { left: num
 export function ControlButton({ icon, label, onClick, tone = 'neutral', active = false, disabled = false, busy = false }: {
   icon: ReactNode; label: string; onClick: () => void; tone?: 'neutral' | 'danger' | 'warn'; active?: boolean; disabled?: boolean; busy?: boolean;
 }) {
-  const look = tone === 'danger' ? 'bg-rose text-white' : tone === 'warn' ? 'border border-rose/40 bg-rose/10 text-rose' : active ? 'bg-cyan/20 text-cyan border border-cyan/50' : 'bg-ink/5 text-ink hairline';
+  const look = tone === 'danger' ? 'w-16 h-16 bg-rose text-white shadow-[0_4px_0_rgb(var(--rose)/0.55)]' : tone === 'warn' ? 'w-14 h-14 glass text-rose' : active ? 'w-14 h-14 bg-cyan/15 text-cyan border border-cyan/50' : 'w-14 h-14 glass text-ink';
   return (
     <div className="flex flex-col items-center gap-1.5 min-w-0">
       <motion.button aria-label={label} aria-pressed={tone === 'neutral' ? active : undefined} disabled={disabled} whileTap={disabled ? undefined : { scale: 0.9 }} transition={spring}
-        onClick={() => { haptic(); onClick(); }} className={`w-14 h-14 rounded-full grid place-items-center ${look} ${disabled ? 'opacity-40' : ''}`}>
+        onClick={() => { haptic(); onClick(); }} className={`rounded-full grid place-items-center ${look} ${disabled ? 'opacity-40' : ''}`}>
         {busy ? <Loader2 size={22} className="animate-spin" aria-hidden /> : icon}
       </motion.button>
-      <span className="text-[12px] text-muted text-center leading-tight">{label}</span>
+      <span className="text-[12px] font-semibold text-muted text-center leading-tight">{label}</span>
     </div>
   );
 }
@@ -72,14 +72,14 @@ export function ControlButton({ icon, label, onClick, tone = 'neutral', active =
 export function PrefPicker({ value, onChange, canOpposite }: { value: MatchPref; onChange: (v: MatchPref) => void; canOpposite: boolean }) {
   const options: { value: MatchPref; label: string }[] = [{ value: 'any', label: 'Anyone' }, { value: 'opposite', label: 'Opposite gender' }, { value: 'same', label: 'Same gender' }];
   return (
-    <div className="glass rounded-xl2 p-1 flex gap-1" role="radiogroup" aria-label="Who to match with">
+    <div className="bg-ink/5 hairline rounded-[20px] p-1 flex gap-1" role="radiogroup" aria-label="Who to match with">
       {options.map((o) => {
         const off = o.value === 'opposite' && !canOpposite; const on = o.value === value;
         return (
           <button key={o.value} role="radio" aria-checked={on} aria-disabled={off} disabled={off} onClick={() => { haptic(); onChange(o.value); }}
             className={`relative flex-1 min-h-[48px] rounded-2xl px-2 py-1.5 text-center ${off ? 'opacity-40 cursor-not-allowed' : ''}`}>
-            {on && <motion.span initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={spring} className="absolute inset-0 rounded-2xl bg-cyan/15 border border-cyan/50" />}
-            <span className={`relative block text-[13px] font-medium leading-tight ${on ? 'text-cyan' : 'text-ink/80'}`}>{o.label}</span>
+            {on && <motion.span initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={spring} className="absolute inset-0 rounded-2xl bg-surface border-2 border-cyan shadow-sm" />}
+            <span className={`relative block text-[13px] leading-tight ${on ? 'text-cyan font-bold' : 'text-ink/80 font-medium'}`}>{o.label}</span>
           </button>
         );
       })}
@@ -138,9 +138,9 @@ export function ReportSheet({ open, onClose, uid, username, callId, onDone }: { 
       {fail && <Failure>{fail}</Failure>}
       <div className="space-y-2 mb-4">
         {REPORT_REASONS.map((r) => (
-          <button key={r.id} disabled={!!busy} onClick={() => { haptic(); void submit(r.id); }} className={`w-full min-h-[52px] rounded-2xl hairline bg-ink/5 px-4 flex items-center justify-between gap-3 text-left text-[15px] text-ink ${busy && busy !== r.id ? 'opacity-40' : ''}`}>
+          <button key={r.id} disabled={!!busy} onClick={() => { haptic(); void submit(r.id); }} className={`w-full min-h-[54px] rounded-2xl border-2 px-4 flex items-center justify-between gap-3 text-left text-[15px] font-semibold text-ink ${busy === r.id ? 'border-rose bg-rose/10' : 'border-ink/10 bg-surface'} ${busy && busy !== r.id ? 'opacity-40' : ''}`}>
             <span>{r.label}</span>
-            {busy === r.id ? <Loader2 size={18} className="animate-spin text-cyan shrink-0" aria-label="Sending" /> : <Flag size={16} className="text-dim shrink-0" aria-hidden />}
+            {busy === r.id ? <Loader2 size={18} className="animate-spin text-cyan shrink-0" aria-label="Sending" /> : <Flag size={16} className="text-rose/70 shrink-0" aria-hidden />}
           </button>
         ))}
       </div>

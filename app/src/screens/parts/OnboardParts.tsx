@@ -1,37 +1,38 @@
 // Small pieces shared by the onboarding screens only.
 import { motion } from 'framer-motion';
 import type { ReactNode } from 'react';
-import { Bar, Title, item } from '@/components/ui';
+import { item } from '@/components/ui';
 import type { Dna } from '@/lib/store';
 
 /** Number of setup screens after sign-in (language … identity). */
 export const SETUP_STEPS = 9;
-/** Step progress shown at the top of the setup steps: `step` of the whole setup, so the bar is only full at the end. */
+/** Step progress shown at the top of the setup steps: one segment per step, done steps filled, plus "step/total". */
 export function StepBar({ step, total = SETUP_STEPS }: { step: number; total?: number }) {
-  const value = Math.round((step / total) * 100);
   return (
-    <motion.div variants={item} className="mb-6">
-      <div className="flex items-center justify-between mb-2">
-        <span className="text-[13px] font-semibold text-muted">Step {step} of {total}</span>
-        <span className="text-[13px] font-display font-bold text-ink tabular-nums">{value}%</span>
+    <motion.div variants={item} className="flex items-center gap-3 mb-5">
+      <div className="flex-1 flex gap-[5px]" role="img" aria-label={`Step ${step} of ${total}`}>
+        {Array.from({ length: total }, (_, i) => (
+          <span key={i} className={`flex-1 h-1.5 rounded-full transition-colors ${i < step ? 'bg-amber' : 'bg-cyan/15'}`} />
+        ))}
       </div>
-      <Bar value={value} className="!h-1.5" />
+      <span aria-hidden className="text-[13px] font-display font-extrabold text-dim tabular-nums">{step}/{total}</span>
     </motion.div>
   );
 }
 
-/** Screen heading for onboarding: grey lead line + two-tone title (wrap the accent word in <em>). */
+/** Screen heading for onboarding: bold title (wrap the accent word in <em>) with an optional muted line under it. */
 export function Heading({ children, lead, className = 'mb-5' }: { children: ReactNode; lead?: ReactNode; className?: string }) {
   return (
     <motion.div variants={item} className={className}>
-      <Title lead={lead}>{children}</Title>
+      <h1 className="font-display font-extrabold text-[27px] leading-[1.15] tracking-[-0.03em] text-ink [&_em]:not-italic [&_em]:text-cyan">{children}</h1>
+      {lead && <p className="text-[15px] text-muted mt-1.5">{lead}</p>}
     </motion.div>
   );
 }
 
-/** Sentence-case section label used above chip groups and controls. */
+/** Small caps section label used above chip groups and controls. */
 export function SectionLabel({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <div className={`font-display font-bold text-[16px] text-ink mb-3 ${className}`}>{children}</div>;
+  return <div className={`font-display font-extrabold text-[12px] tracking-[0.1em] uppercase text-dim mb-2.5 ${className}`}>{children}</div>;
 }
 
 /** Used when the level check is skipped or the assessment call fails. Low confidence on purpose. */

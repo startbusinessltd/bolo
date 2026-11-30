@@ -1,18 +1,38 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Check, Flag, Target } from 'lucide-react';
+import { Check, Flag, Target } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
-import { Aurora, Bar, Button, Card, CountUp, IconBadge, Screen, Swoosh, item, stagger } from '@/components/ui';
-import { measuredLevel, useStore } from '@/lib/store';
-import { Heading } from './parts/OnboardParts';
+import { Aurora, Button, CountUp, Ring, Screen, item, stagger } from '@/components/ui';
+import { haptic, measuredLevel, useStore } from '@/lib/store';
+import { StepBar } from './parts/OnboardParts';
 
-const SKILLS = [['speaking', 'Speaking'], ['listening', 'Listening'], ['grammar', 'Grammar'], ['vocabulary', 'Vocabulary'], ['pronunciation', 'Pronunciation']] as const;
+const SKILLS = [
+  ['speaking', 'Speaking', 'Speak', 'cyan'],
+  ['listening', 'Listening', 'Listen', 'violet'],
+  ['grammar', 'Grammar', 'Grammar', 'rose'],
+  ['vocabulary', 'Vocabulary', 'Words', 'amber'],
+  ['pronunciation', 'Pronunciation', 'Accent', 'mint'],
+] as const;
+const TEXT = { cyan: 'text-cyan', violet: 'text-violet', rose: 'text-rose', amber: 'text-amber', mint: 'text-mint' } as const;
+const TILE = { cyan: 'bg-cyan/10', violet: 'bg-violet/20', rose: 'bg-rose/10', amber: 'bg-amber/15', mint: 'bg-mint/15' } as const;
+
+const CEFR = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+/** Standard CEFR names for the measured level. */
+const LEVEL_NAME: Record<string, string> = { A1: 'Beginner', A2: 'Elementary', B1: 'Independent speaker', B2: 'Upper intermediate', C1: 'Advanced speaker', C2: 'Proficient speaker' };
+const base = (lv: string) => (lv.toUpperCase().match(/[ABC][12]/)?.[0] ?? '');
+/** Position of a level on the A1 … C2 scale, 0–100 ("B1+" sits half a step past B1). */
+function pos(lv: string): number {
+  const i = CEFR.indexOf(base(lv));
+  if (i < 0) return -1;
+  return Math.max(0, Math.min(100, ((i + (lv.includes('+') ? 0.5 : 0)) / (CEFR.length - 1)) * 100));
+}
 
 export default function LearningDna() {
   const navigate = useNavigate();
   const dna = useStore((s) => s.dna);
   const dailyGoal = useStore((s) => s.dailyGoal);
   const [shown, setShown] = useState(0);
+  const [pick, setPick] = useState(0);
   useEffect(() => {
     let id = 0;
     const start = window.setTimeout(() => { id = window.setInterval(() => setShown((n) => Math.min(SKILLS.length, n + 1)), 160); }, 500);
@@ -21,67 +41,96 @@ export default function LearningDna() {
 
   if (!dna || !measuredLevel(dna)) return <Navigate to="/assessment" replace />;
   const weeks = Math.max(1, Math.round(dna.weeks || 6));
+  const level = base(dna.level);
+  const lo = pos(dna.rangeLow), hi = pos(dna.rangeHigh), at = pos(dna.level);
+  const scores = SKILLS.map(([key]) => Math.max(0, Math.min(100, Math.round(dna.skills?.[key] ?? 0))));
+  const best = scores.indexOf(Math.max(...scores)), weakest = scores.indexOf(Math.min(...scores));
+  const [, pickLabel, , pickTone] = SKILLS[pick];
+  const pickNote = best !== weakest && pick === best ? 'Your strongest skill' : best !== weakest && pick === weakest ? 'Most room to grow' : 'Your score';
 
   return (
-    <Screen back footer={<Button icon={<ArrowRight size={20} />} onClick={() => navigate('/account')}>Save my progress</Button>}>
+    <Screen back footer={<Button onClick={() => navigate('/account')}>Save my progress</Button>}>
       <Aurora />
-      <motion.div variants={stagger} initial="hidden" animate="show" className="pb-6">
-        <Heading lead="Here is where you stand">Your <em>level</em></Heading>
+      <motion.div variants={stagger} initial="hidden" animate="show" className="pb-6 flex flex-col gap-4">
+        <StepBar step={5} />
 
-        <Card variants={item} glow className="relative overflow-hidden">
-          <Swoosh />
-          <div className="relative">
-            <div className="font-display font-bold text-[16px] text-ink">Learning DNA</div>
-            <div className="font-display font-extrabold text-[56px] leading-none tracking-tight text-cyan tabular-nums mt-3">{dna.level}</div>
-            <p className="text-muted text-[13px] mt-2">
-              Range {dna.rangeLow} – {dna.rangeHigh} · <CountUp to={Math.round(dna.confidence)} suffix="%" /> confidence
-            </p>
-            {dna.confidence < 50 && <p className="text-dim text-[12px] mt-1">An early estimate. It sharpens as you talk.</p>}
+        <motion.div variants={item} className="-mt-2">
+          <div className="font-display text-[12px] font-extrabold tracking-[0.1em] text-amber">YOUR LEARNING DNA</div>
+          <h1 className="font-display font-extrabold text-[28px] leading-[1.15] tracking-tight text-ink mt-1">Here is where you stand</h1>
+        </motion.div>
+
+        {/* Level hero */}
+        <motion.section variants={item} className="grad-btn rounded-xl3 p-5 flex flex-col gap-5 shadow-glow" aria-label="Your level">
+          <div className="flex items-center gap-4">
+            <div className="btn-mango shrink-0 w-[92px] h-[92px] rounded-[28px] flex flex-col items-center justify-center">
+              <span className="font-display font-extrabold text-[38px] leading-none tracking-tight">{dna.level}</span>
+              <span className="font-display text-[11px] font-extrabold tracking-[0.06em] mt-1">CEFR</span>
+            </div>
+            <div className="min-w-0 flex flex-col gap-1.5">
+              {LEVEL_NAME[level] && <span className="font-display font-extrabold text-[18px] leading-tight">{LEVEL_NAME[level]}</span>}
+              <span className="text-[13px] text-white/80">Likely range <b className="text-white">{dna.rangeLow} – {dna.rangeHigh}</b></span>
+              <span className="self-start px-2.5 py-1 rounded-full bg-white/20 text-white text-[12px] font-display font-extrabold">
+                <CountUp to={Math.round(dna.confidence)} suffix="%" /> confident
+              </span>
+            </div>
           </div>
-        </Card>
+          {lo >= 0 && hi >= 0 && (
+            <div className="flex flex-col gap-2">
+              <div className="relative h-3 rounded-full bg-black/20" role="img" aria-label={`Level range ${dna.rangeLow} to ${dna.rangeHigh}, on a scale from A1 to C2`}>
+                <motion.span className="absolute top-0 bottom-0 rounded-full bg-amber" style={{ left: `${Math.min(lo, hi)}%` }} initial={{ width: 0 }} animate={{ width: `${Math.max(4, Math.abs(hi - lo))}%` }} transition={{ duration: 0.9, delay: 0.3, ease: [0.22, 1, 0.36, 1] }} />
+                {at >= 0 && <motion.span className="absolute -top-[5px] w-[22px] h-[22px] -ml-[11px] rounded-full bg-white ring-4 ring-amber/40" style={{ left: `${at}%` }} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.8, type: 'spring', stiffness: 380, damping: 22 }} />}
+              </div>
+              <div className="flex justify-between font-display text-[11px] font-extrabold">
+                {CEFR.map((c) => <span key={c} className={c === level ? 'text-amber' : 'text-white/60'}>{c}</span>)}
+              </div>
+            </div>
+          )}
+          {dna.confidence < 50 && <p className="text-white/80 text-[12px] -mt-2">An early estimate. It sharpens as you talk.</p>}
+        </motion.section>
 
-        <Card variants={item} className="mt-3 flex flex-col gap-4">
-          <div className="font-display font-bold text-[16px] text-ink">Skills</div>
-          {SKILLS.map(([key, label], i) => {
+        {/* Skill rings */}
+        <motion.div variants={item} className="glass rounded-[24px] px-2 py-4 flex" role="group" aria-label="Skills">
+          {SKILLS.map(([key, label, short, tone], i) => {
             const on = i < shown;
-            const v = Math.max(0, Math.min(100, Math.round(dna.skills?.[key] ?? 0)));
             return (
-              <motion.div key={key} initial={{ opacity: 0, x: -10 }} animate={{ opacity: on ? 1 : 0, x: on ? 0 : -10 }}>
-                <div className="flex items-baseline justify-between mb-2">
-                  <span className="text-[14px] text-ink">{label}</span>
-                  <span className="font-display font-extrabold text-[16px] text-ink tabular-nums">{on ? <CountUp to={v} duration={0.8} /> : 0}</span>
-                </div>
-                <Bar value={on ? v : 0} className="!h-2.5" />
-              </motion.div>
+              <button key={key} onClick={() => { haptic(); setPick(i); }} aria-pressed={pick === i} aria-label={`${label} ${scores[i]} out of 100`}
+                className={`flex-1 min-w-0 min-h-[44px] flex flex-col items-center gap-1.5 transition-opacity ${pick === i ? 'opacity-100' : 'opacity-55'}`}>
+                <span className="font-display font-extrabold" aria-hidden>
+                  <Ring value={on ? scores[i] : 0} size={54} stroke={6} color={`rgb(var(--${tone}))`}><span className="text-ink text-[14px] font-extrabold">{on ? <CountUp to={scores[i]} duration={0.8} /> : 0}</span></Ring>
+                </span>
+                <span className={`font-display text-[11px] font-bold truncate max-w-full ${pick === i ? 'text-ink' : 'text-muted'}`}>{short}</span>
+              </button>
             );
           })}
-        </Card>
+        </motion.div>
 
-        <Card variants={item} className="mt-3 flex flex-col gap-4">
-          <div className="flex items-center gap-3">
-            <span className="w-9 h-9 rounded-full grid place-items-center shrink-0 bg-mint/15 text-mint"><Check size={18} strokeWidth={3} /></span>
-            <div className="min-w-0">
-              <div className="text-[12px] text-muted">What went well</div>
-              <div className="font-display font-bold text-[15px] text-ink leading-snug">{dna.strength}</div>
-            </div>
-          </div>
-          <div className="flex items-center gap-3">
-            <span className="w-9 h-9 rounded-full grid place-items-center shrink-0 bg-amber/15 text-amber"><Target size={18} /></span>
-            <div className="min-w-0">
-              <div className="text-[12px] text-muted">What to work on</div>
-              <div className="font-display font-bold text-[15px] text-ink leading-snug">{dna.focus}</div>
-            </div>
-          </div>
-        </Card>
-
-        <Card variants={item} className="mt-3 flex items-start gap-3">
-          <IconBadge tone="soft"><Flag size={18} /></IconBadge>
+        <motion.div variants={item} className="glass rounded-[20px] px-4 py-3 flex items-center gap-3 -mt-1" aria-live="polite">
+          <span className={`shrink-0 w-10 h-10 rounded-full grid place-items-center font-display font-extrabold text-[14px] tabular-nums ${TILE[pickTone]} ${TEXT[pickTone]}`}>{scores[pick]}</span>
           <div className="min-w-0">
-            <div className="text-[12px] text-muted">First milestone</div>
-            <p className="font-display font-bold text-[16px] text-ink leading-snug mt-0.5">{dna.milestone}</p>
-            <p className="text-muted text-[13px] mt-1">About {weeks} {weeks === 1 ? 'week' : 'weeks'} at {dailyGoal} min/day</p>
+            <div className={`font-display text-[11px] font-extrabold tracking-[0.08em] uppercase ${TEXT[pickTone]}`}>{pickLabel} · {pickNote}</div>
+            <div className="text-[13px] font-semibold text-ink leading-snug">{scores[pick]} out of 100</div>
           </div>
-        </Card>
+        </motion.div>
+
+        {/* Strengths / focus */}
+        <motion.div variants={item} className="grid grid-cols-2 gap-2">
+          <div className="flex flex-col gap-1.5 min-w-0">
+            <span className="font-display text-[11px] font-extrabold tracking-[0.08em] text-mint">STRENGTHS</span>
+            <span className="flex items-start gap-2 px-3 py-2.5 rounded-[14px] bg-mint/10 text-ink text-[13px] font-bold leading-snug"><Check size={16} strokeWidth={3} className="text-mint shrink-0 mt-px" aria-hidden />{dna.strength}</span>
+          </div>
+          <div className="flex flex-col gap-1.5 min-w-0">
+            <span className="font-display text-[11px] font-extrabold tracking-[0.08em] text-rose">FOCUS NEXT</span>
+            <span className="flex items-start gap-2 px-3 py-2.5 rounded-[14px] bg-rose/10 text-ink text-[13px] font-bold leading-snug"><Target size={16} className="text-rose shrink-0 mt-px" aria-hidden />{dna.focus}</span>
+          </div>
+        </motion.div>
+
+        {/* First milestone */}
+        <motion.div variants={item} className="flex items-center gap-3 px-4 py-3.5 rounded-[20px] border-[1.5px] border-dashed border-cyan/30">
+          <Flag size={22} className="text-amber shrink-0" aria-hidden />
+          <p className="text-[13px] leading-snug text-ink min-w-0">
+            <b className="font-display">First goal:</b> {dna.milestone} <span className="text-muted">· about {weeks} {weeks === 1 ? 'week' : 'weeks'} at {dailyGoal} min/day</span>
+          </p>
+        </motion.div>
       </motion.div>
     </Screen>
   );

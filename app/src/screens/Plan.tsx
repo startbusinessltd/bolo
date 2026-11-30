@@ -1,9 +1,9 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Check, ChevronRight, Sparkles } from 'lucide-react';
+import { ArrowRight, Check, ChevronRight, SlidersHorizontal, Sparkles } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FailCard } from '@/components/Safety';
-import { Aurora, Bar, Button, Card, Chip, IconBadge, Pill, Screen, Skeleton, Swoosh, Title, item, stagger } from '@/components/ui';
+import { Aurora, Button, Card, Chip, Screen, Skeleton, Title, item, stagger } from '@/components/ui';
 import { api, whyFailed, type FailKind, type Plan as PlanData, type PlanDay } from '@/lib/api';
 import { PLAN_KIND, isPlan, localPlan, nextPlanDay, planDayIndex, planRoute } from './parts/TutorParts';
 
@@ -85,22 +85,25 @@ export default function Plan() {
             )}
 
             <motion.div variants={item}>
-              <Card glow className="relative overflow-hidden !p-5">
-                <Swoosh className="opacity-50" />
+              <div className="relative overflow-hidden grad-btn rounded-xl3 p-5 shadow-glow">
+                <span aria-hidden className="absolute -right-10 -top-12 w-40 h-40 rounded-full bg-white/10" />
+                <span aria-hidden className="absolute right-8 -bottom-16 w-32 h-32 rounded-full bg-white/10" />
                 <div className="relative">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="text-[13px] font-medium text-muted">{offline ? 'Sample focus' : "This week's focus"}</div>
-                    {!offline && plan.week > 0 && <Pill>Week {plan.week}</Pill>}
+                    <div className="text-[12px] font-bold tracking-[0.08em] uppercase text-white/80">{offline ? 'Sample focus' : "This week's focus"}</div>
+                    {!offline && plan.week > 0 && <span className="h-8 px-3 rounded-full bg-white text-cyan text-[13px] font-bold inline-flex items-center">Week {plan.week}</span>}
                   </div>
-                  <div className="mt-1.5 font-display font-extrabold text-[22px] leading-snug">{plan.focus || 'Speaking a little every day'}</div>
+                  <div className="mt-2 font-display font-extrabold text-[24px] leading-snug">{plan.focus || 'Speaking a little every day'}</div>
                   {!offline && (
                     <>
-                      <Bar value={(doneCount / plan.days.length) * 100} className="!h-3 mt-4" />
-                      <p className="mt-2 text-[13px] text-muted tabular-nums">{doneCount} of {plan.days.length} days done{weekOver && next ? ' · this week has ended' : ''}</p>
+                      <div className="mt-4 h-3 rounded-full bg-white/25 overflow-hidden" role="img" aria-label={`${doneCount} of ${plan.days.length} days done`}>
+                        <div className="h-full rounded-full bg-white transition-[width] duration-500" style={{ width: `${(doneCount / plan.days.length) * 100}%` }} />
+                      </div>
+                      <p className="mt-2 text-[13px] font-medium text-white/85 tabular-nums">{doneCount} of {plan.days.length} days done{weekOver && next ? ' · this week has ended' : ''}</p>
                     </>
                   )}
                 </div>
-              </Card>
+              </div>
             </motion.div>
 
             {plan.days.map((d, i) => {
@@ -110,15 +113,19 @@ export default function Plan() {
               const open = openDay === d.day && !d.done;
               return (
                 <motion.div key={d.day} variants={item}>
-                  <Card onClick={() => setPicked(d.day)} className={isToday ? '!border-cyan/60' : ''} aria-expanded={open}>
+                  <Card onClick={() => setPicked(d.day)} className={`!rounded-[24px] ${isToday ? '!border-cyan/60' : ''}`} aria-expanded={open}>
                     <div className="flex items-center gap-3">
                       {d.done
-                        ? <span className="w-10 h-10 rounded-full grid place-items-center bg-mint/15 border border-mint/50 text-mint shrink-0"><Check size={18} strokeWidth={3} /></span>
-                        : <IconBadge tone={isNext ? 'solid' : 'soft'} size={40}><meta.Icon size={18} /></IconBadge>}
+                        ? <span className="w-12 h-12 rounded-[16px] grid place-items-center bg-mint/15 text-mint shrink-0"><Check size={20} strokeWidth={3} /></span>
+                        : <span className={`w-12 h-12 rounded-[16px] grid place-items-center shrink-0 ${isNext ? 'grad-btn' : 'bg-cyan/10 text-cyan'}`}><meta.Icon size={20} /></span>}
                       <div className="flex-1 min-w-0">
-                        <div className="text-[12px] font-medium text-muted">Day {i + 1}{isToday ? <span className="text-cyan font-semibold"> · Today</span> : ''}</div>
+                        <div className="text-[11px] font-bold tracking-[0.06em] uppercase text-muted">Day {i + 1}{isToday ? <span className="text-cyan"> · Today</span> : ''}</div>
                         <div className={`font-display font-bold text-[16px] leading-tight line-clamp-2 ${d.done ? 'text-muted' : ''}`}>{d.title}</div>
-                        <div className="mt-0.5 text-[12px] text-muted">{meta.label} · {d.minutes} min{d.done ? ' · Done' : ''}</div>
+                        <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                          <span className="h-6 px-2.5 rounded-full bg-cyan/10 text-cyan text-[12px] font-bold inline-flex items-center">{meta.label}</span>
+                          <span className="h-6 px-2.5 rounded-full bg-amber/15 text-amber text-[12px] font-bold inline-flex items-center">{d.minutes} min</span>
+                          {d.done && <span className="h-6 px-2.5 rounded-full bg-mint/15 text-mint text-[12px] font-bold inline-flex items-center">Done</span>}
+                        </div>
                       </div>
                       {!d.done && !open && <ChevronRight size={20} className="text-dim shrink-0" />}
                     </div>
@@ -138,12 +145,13 @@ export default function Plan() {
 
             {!offline && (
               <motion.div variants={item}>
-                <Card className="flex items-center gap-3">
+                <Card className="!rounded-[24px] flex items-center gap-3">
+                  <span className="w-11 h-11 rounded-full grid place-items-center bg-amber/15 text-amber shrink-0"><SlidersHorizontal size={19} /></span>
                   <div className="flex-1 min-w-0">
                     <div className="font-display font-bold text-[15px]">Too easy or too hard?</div>
                     <div className="text-[13px] text-muted">A fresh week is built from your recent talks and game results.</div>
                   </div>
-                  {!weekOver && <Chip icon={<Sparkles size={15} />} onClick={rebuild}>{busy === 'refresh' ? 'Adjusting…' : 'Adjust my plan'}</Chip>}
+                  {!weekOver && <Chip className="shrink-0" icon={<Sparkles size={15} />} onClick={rebuild}>{busy === 'refresh' ? 'Adjusting…' : 'Adjust my plan'}</Chip>}
                 </Card>
               </motion.div>
             )}

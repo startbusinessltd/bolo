@@ -1,54 +1,81 @@
 import { motion } from 'framer-motion';
-import { AudioLines, Award, Bell, Brain, Captions, ChevronRight, Crown, HeartPulse, Loader2, Lock, LogOut, MessageSquareText, Mic, PhoneIncoming, RotateCcw, ShieldCheck, Smartphone, Trash2, TrendingUp, UserRound, Vibrate, Volume2 } from 'lucide-react';
+import { AudioLines, Award, Bell, Brain, Captions, ChevronRight, Crown, HeartPulse, Languages, Loader2, Lock, LogOut, MessageSquareText, Mic, Minus, PhoneIncoming, Plus, RotateCcw, ShieldCheck, Smartphone, Sparkles, Target, Trash2, TrendingUp, UserRound, Vibrate, Volume2 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { BrandLine, maskMobile } from '@/components/BrandLine';
 import { MiniOrb } from '@/components/Orb';
 import { useOldServer } from '@/components/Safety';
-import { Bar, Button, Card, Chip, EmptyState, IconBadge, IconButton, Pill, Screen, Segmented, Sheet, Skeleton, Slider, Stepper, Title, Toggle, goToLogin, item, stagger } from '@/components/ui';
+import { Button, Chip, EmptyState, IconButton, Screen, Sheet, Skeleton, Slider, Stepper, Toggle, goToLogin, item, stagger } from '@/components/ui';
 import { api } from '@/lib/api';
 import { APP_VERSION, serverIsOld } from '@/lib/config';
 import { flushBeforeLeaving } from '@/lib/owed';
 import { EXPLAIN_LANGS, LANGUAGES, PLANS, companionById, langByCode } from '@/lib/data';
-import { callReady, levelFromXp, measuredLevel, useStore, type Settings } from '@/lib/store';
+import { callReady, haptic, levelFromXp, measuredLevel, useStore, type Settings } from '@/lib/store';
 import { clearAccount } from '@/lib/sync';
 import { speak } from '@/lib/voice';
 import { Avatar, CorrectionList, correctionLabel } from './parts/IdentityParts';
 import { HoldButton } from './parts/ProgressHold';
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <motion.section variants={item}>
-      <Card className="flex flex-col gap-3">
-        <h2 className="font-display font-bold text-[16px]">{title}</h2>
-        {children}
-      </Card>
-    </motion.section>
-  );
-}
-const IconDot = ({ children }: { children: ReactNode }) => <IconBadge tone="soft" size={40}>{children}</IconBadge>;
+/** Section label above a group of setting cards. */
+const Group = ({ children }: { children: string }) => <motion.h2 variants={item} className="eyebrow px-1 mt-3 -mb-0.5">{children}</motion.h2>;
 
-function SwitchRow({ icon, label, sub, on, onChange }: { icon: ReactNode; label: string; sub: string; on: boolean; onChange: (v: boolean) => void }) {
+/** Settings row: a tinted round icon, a bold title and a muted one-line description. On its own it is a white card;
+ *  inside a <RowCard> (`flat`) it is a plain row and the card draws the dividers. */
+function Row({ icon, tint = 'bg-cyan/10 text-cyan', title, sub, onClick, right, flat = false }: { icon: ReactNode; tint?: string; title: ReactNode; sub?: ReactNode; onClick?: () => void; right?: ReactNode; flat?: boolean }) {
+  const body = (
+    <>
+      <span className={`w-11 h-11 rounded-full grid place-items-center shrink-0 overflow-hidden ${tint}`}>{icon}</span>
+      <span className="flex-1 min-w-0">
+        <span className="block font-display font-extrabold text-[15px] leading-tight">{title}</span>
+        {sub && <span className="block text-[13px] text-muted leading-snug mt-0.5">{sub}</span>}
+      </span>
+      {right ?? (onClick ? <ChevronRight size={20} className="text-dim shrink-0" aria-hidden /> : null)}
+    </>
+  );
+  const cls = flat
+    ? 'w-full min-h-[68px] px-4 py-3 flex items-center gap-3.5 text-left'
+    : 'glass rounded-[22px] w-full min-h-[72px] px-4 py-3 flex items-center gap-3.5 text-left';
+  const el = onClick ? <motion.button whileTap={{ scale: 0.98 }} onClick={onClick} className={cls}>{body}</motion.button> : <div className={cls}>{body}</div>;
+  return flat ? el : <motion.div variants={item}>{el}</motion.div>;
+}
+
+/** One white card holding several flat rows, separated by hairline dividers (as in the design's settings list). */
+const RowCard = ({ children }: { children: ReactNode }) => (
+  <motion.div variants={item}>
+    <div className="glass rounded-[24px] overflow-hidden divide-y divide-line/10">{children}</div>
+  </motion.div>
+);
+
+function SwitchRow({ icon, tint, label, sub, on, onChange }: { icon: ReactNode; tint?: string; label: string; sub: string; on: boolean; onChange: (v: boolean) => void }) {
+  return <Row flat icon={icon} tint={tint} title={label} sub={sub} right={<Toggle on={on} onChange={onChange} label={label} />} />;
+}
+
+/** Pill segmented control in a tinted track; the chosen option is a solid block. */
+function Seg<T extends string>({ value, options, onChange, label, solid = 'grad-btn' }: { value: T; options: { value: T; label: string }[]; onChange: (v: T) => void; label: string; solid?: string }) {
   return (
-    <div className="flex items-center gap-3 min-h-[48px]">
-      <IconDot>{icon}</IconDot>
-      <div className="flex-1 min-w-0"><div className="text-[15px] font-semibold">{label}</div><div className="text-[12px] text-muted">{sub}</div></div>
-      <Toggle on={on} onChange={onChange} label={label} />
+    <div role="radiogroup" aria-label={label} className="flex gap-1 p-1 rounded-[16px] bg-surface2">
+      {options.map((o) => {
+        const on = o.value === value;
+        return (
+          <button key={o.value} role="radio" aria-checked={on} onClick={() => { haptic(); onChange(o.value); }}
+            className={`flex-1 min-h-[44px] rounded-[12px] font-display font-extrabold text-[14px] transition-colors ${on ? solid : 'text-muted'}`}>
+            {o.label}
+          </button>
+        );
+      })}
     </div>
   );
 }
-function LinkRow({ left, label, sub, onClick }: { left: ReactNode; label: string; sub?: string; onClick: () => void }) {
-  return (
-    <motion.button whileTap={{ scale: 0.98 }} onClick={onClick} className="w-full flex items-center gap-3 min-h-[48px] text-left">
-      {left}
-      <span className="flex-1 min-w-0"><span className="block text-[15px] font-semibold truncate">{label}</span>{sub && <span className="block text-[12px] text-muted leading-snug">{sub}</span>}</span>
-      <ChevronRight size={20} className="text-dim shrink-0" />
-    </motion.button>
-  );
-}
 
-type Health = { llm: boolean; stt: boolean; mithi: boolean };
+const STYLE_HINT: Record<Settings['correctionStyle'], string> = {
+  gentle: 'Only the big mistakes, kindly.',
+  balanced: 'The mistakes that matter most.',
+  strict: 'Every mistake, right away.',
+};
+
+/** `ok` = the API answered; the three flags say whether each service is configured / reachable from the server. */
+type Health = { ok: boolean; llm: boolean; stt: boolean; mithi: boolean };
 
 export default function Profile() {
   const navigate = useNavigate();
@@ -103,134 +130,160 @@ export default function Profile() {
     { label: 'Speech recognition', ok: health?.stt },
     { label: 'Mithi v2 Flash voice', ok: health?.mithi },
   ];
+  const setSpeed = (v: number) => setSettings({ speed: Math.round(Math.max(0.6, Math.min(1.2, v)) * 10) / 10 });
+  const level = measuredLevel(s.dna);
+  const meta = [langByCode(s.learnLang).name, level || null, `Level ${lv.level}`, s.streak > 0 ? `${s.streak}-day streak` : null, planName].filter(Boolean).join(' · ');
 
   return (
     <Screen nav>
-      <motion.div variants={stagger} initial="hidden" animate="show" className="flex flex-col gap-3 pt-3 pb-8">
-        <motion.div variants={item} className="mb-2">
-          <Title lead="Make Bolo yours">Your <em>settings</em></Title>
-        </motion.div>
-
+      <motion.div variants={stagger} initial="hidden" animate="show" className="flex flex-col gap-2.5 pt-3 pb-8">
+        {/* profile hero */}
         <motion.div variants={item}>
-          <Card glow>
-            <div className="flex items-center gap-3">
-              <Avatar id={s.avatar} name={s.username || s.name || 'You'} size={60} ring />
+          <div className="grad-btn rounded-[26px] p-4">
+            <div className="flex items-center gap-3.5">
+              <Avatar id={s.avatar} name={s.name || s.username || 'You'} size={56} ring />
               <div className="flex-1 min-w-0">
-                <div className="font-display font-extrabold text-[20px] leading-tight break-words">{s.username || 'No community name yet'}</div>
-                <div className="text-[13px] text-muted mt-0.5">{measuredLevel(s.dna) ? `${measuredLevel(s.dna)} · ` : ''}Level {lv.level} · {langByCode(s.learnLang).name}</div>
-                <div className="mt-2"><Pill tone={s.plan === 'free' ? 'neutral' : 'solid'} icon={<Crown size={14} aria-hidden />}>{planName}</Pill></div>
+                <div className="font-display font-extrabold text-[20px] leading-tight truncate">{s.name || 'You'}</div>
+                <div className="text-[12px] text-white/75 mt-0.5 truncate">{s.username ? `Community name: ${s.username}` : 'No community name'}</div>
               </div>
-            </div>
-            <div className="mt-3 rounded-2xl bg-surface2 hairline px-3 py-2.5 flex items-center gap-2.5">
-              <Lock size={16} className="text-dim shrink-0" aria-hidden />
-              <div className="flex-1 min-w-0">
-                <div className="text-[14px] font-semibold truncate">{s.name || 'Guest learner'}{mobile ? <span className="text-muted font-normal tabular-nums"> · {mobile}</span> : null}</div>
-                <div className="text-[12px] text-muted">Only you see this</div>
-              </div>
-            </div>
-            <Bar value={(lv.into / lv.need) * 100} className="!h-2.5 mt-4" />
-            <div className="text-[12px] text-muted mt-2 tabular-nums"><span className="text-ink font-semibold">{lv.into}</span> / {lv.need} XP</div>
-          </Card>
-        </motion.div>
-
-        <Section title="Community">
-          <LinkRow left={<IconDot><UserRound size={18} /></IconDot>} label="Community identity" sub={s.username ? (callReady(s) ? 'Name, avatar and interests' : 'Finish setup to unlock calls') : 'Choose a name and avatar'} onClick={() => navigate('/identity?from=profile')} />
-          <LinkRow left={<IconDot><ShieldCheck size={18} /></IconDot>} label="Privacy and blocked users" sub="What other learners can see" onClick={() => navigate('/privacy')} />
-        </Section>
-
-        <Section title="Tutor">
-          <LinkRow left={<IconDot><AudioLines size={18} /></IconDot>} label="Tutor voice" sub={voiceLabel} onClick={() => navigate('/voices')} />
-          <LinkRow left={<IconDot><MessageSquareText size={18} /></IconDot>} label="Correction preference" sub={correctionLabel(settings.correctionMode)} onClick={() => setCorrOpen(true)} />
-        </Section>
-
-        <Section title="Your journey">
-          <LinkRow left={<IconDot><Award size={18} /></IconDot>} label="Achievements" sub="Badges and medals" onClick={() => navigate('/rewards')} />
-          <LinkRow left={<IconDot><TrendingUp size={18} /></IconDot>} label="Progress" sub="Scores, streak and speaking time" onClick={() => navigate('/progress')} />
-        </Section>
-
-        <Section title="Correction style">
-          <Segmented<Settings['correctionStyle']> id="correction" value={settings.correctionStyle} onChange={(v) => setSettings({ correctionStyle: v })} options={[{ value: 'gentle', label: 'Gentle' }, { value: 'balanced', label: 'Balanced' }, { value: 'strict', label: 'Strict' }]} />
-        </Section>
-
-        <Section title="Voice speed">
-          <div className="flex items-center gap-3">
-            <div className="flex-1 min-w-0">
-              <div className="font-display font-extrabold text-[36px] leading-none tabular-nums">{settings.speed.toFixed(1)}<span className="text-[15px] font-semibold text-muted ml-0.5">x</span></div>
-              <div className="text-[12px] text-muted mt-1.5">{settings.speed < 0.85 ? 'Slow and clear' : settings.speed > 1.05 ? 'Native pace' : 'Natural'}</div>
-            </div>
-            <Chip onClick={test} active={testing} icon={<Volume2 size={16} />}>{testing ? 'Playing' : 'Test'}</Chip>
-          </div>
-          <Slider label="Voice speed" min={0.6} max={1.2} step={0.1} value={settings.speed} onChange={(v) => setSettings({ speed: Math.round(v * 10) / 10 })} />
-        </Section>
-
-        <Section title="Experience">
-          <SwitchRow icon={<Captions size={18} />} label="Live subtitles" sub="See words as they are spoken" on={settings.subtitles} onChange={(v) => setSettings({ subtitles: v })} />
-          <SwitchRow icon={<HeartPulse size={18} />} label="Emotion-adaptive tutor" sub="Slows down when you sound stuck" on={settings.emotionAdaptive} onChange={(v) => setSettings({ emotionAdaptive: v })} />
-          <SwitchRow icon={<Vibrate size={18} />} label="Haptics" sub="Tiny taps on actions" on={settings.haptics} onChange={(v) => setSettings({ haptics: v })} />
-          <SwitchRow icon={<Bell size={18} />} label="Smart reminders" sub="Nudges at your best time" on={settings.smartReminders} onChange={(v) => setSettings({ smartReminders: v })} />
-        </Section>
-
-        <Section title="Languages">
-          <div className="text-[13px] text-muted">I am learning</div>
-          <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4" role="group" aria-label="Learning language">
-            {LANGUAGES.map((l) => <Chip key={l.code} active={s.learnLang === l.code} onClick={() => s.set({ learnLang: l.code })} className="shrink-0">{l.name}</Chip>)}
-          </div>
-          <div className="text-[13px] text-muted mt-1">Explain in</div>
-          <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4" role="group" aria-label="Explanation language">
-            {EXPLAIN_LANGS.map((c) => <Chip key={c} active={s.explainLang === c} onClick={() => s.set({ explainLang: c })} className="shrink-0">{langByCode(c).native}</Chip>)}
-          </div>
-        </Section>
-
-        <Section title="Companion">
-          <LinkRow left={<MiniOrb image={companion.image} size={48}>{companion.name[0]}</MiniOrb>} label={companion.name} sub={companion.role} onClick={() => navigate('/explore')} />
-        </Section>
-
-        <Section title="Memory">
-          <LinkRow left={<IconDot><Brain size={18} /></IconDot>} label={`${companion.name} remembers ${s.memory.length} thing${s.memory.length === 1 ? '' : 's'}`} sub="You decide what stays" onClick={() => setMemOpen(true)} />
-        </Section>
-
-        <Section title="Daily goal">
-          <div className="flex items-center justify-between gap-3">
-            <div className="text-[13px] text-muted">Minutes of speaking</div>
-            <Stepper value={s.dailyGoal} min={5} max={60} step={5} suffix=" min" onChange={(v) => s.set({ dailyGoal: v })} />
-          </div>
-          <LinkRow left={<IconDot><PhoneIncoming size={18} /></IconDot>} label="Preview a call" sub={`See how ${companion.name} rings you`} onClick={() => navigate('/call')} />
-        </Section>
-
-        <Section title="Theme">
-          <Segmented<Settings['theme']> id="theme" value={settings.theme} onChange={(v) => setSettings({ theme: v })} options={[{ value: 'dark', label: 'Dark' }, { value: 'light', label: 'Light' }, { value: 'auto', label: 'Auto' }]} />
-        </Section>
-
-        <Section title="Membership">
-          <LinkRow left={<IconDot><Crown size={18} /></IconDot>} label={`${planName} plan`} sub={s.plan === 'free' ? 'Unlock every language and companion' : 'Manage your plan'} onClick={() => navigate('/membership')} />
-        </Section>
-
-        <Section title="Account">
-          <div className="flex items-center gap-3 min-h-[48px]">
-            <IconDot><Smartphone size={18} /></IconDot>
-            <div className="flex-1 min-w-0"><div className="text-[15px] font-semibold tabular-nums">{mobile || 'Mobile number'}</div><div className="text-[12px] text-muted">Your talks, words and settings stay on this device</div></div>
-          </div>
-          <LinkRow left={<IconDot><Mic size={18} /></IconDot>} label={s.name ? `Your name: ${s.name}` : 'Add your name'} sub={s.name ? 'Say it again to change it' : 'Say it once, no typing'} onClick={() => navigate('/account?from=profile')} />
-          <Button variant="ghost" className="!min-h-[48px] !text-[15px]" icon={<LogOut size={18} />} onClick={() => setOutOpen(true)}>Sign out</Button>
-        </Section>
-
-        <Section title="Your data">
-          <HoldButton icon={<Trash2 size={18} />} done={cleared} doneLabel="Conversation history deleted" onConfirm={() => { s.set({ sessions: [] }); setCleared(true); }}>Delete conversation history</HoldButton>
-          <HoldButton icon={<RotateCcw size={18} />} onConfirm={() => { s.reset(); navigate('/', { replace: true }); }}>Reset everything</HoldButton>
-        </Section>
-
-        <Section title="System status">
-          {status.map((r) => (
-            <div key={r.label} className="flex items-center gap-3 min-h-[32px]" role="status">
-              <span className="flex-1 text-[14px]">{r.label}</span>
-              {health === null ? <Skeleton className="w-16 h-4" /> : (
-                <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-ink">
-                  <span className={`w-2.5 h-2.5 rounded-full ${r.ok ? 'bg-mint' : 'bg-rose'}`} aria-hidden />{r.ok ? 'Online' : 'Offline'}
-                </span>
+              {s.plan === 'free' ? (
+                <button onClick={() => navigate('/membership')} className="btn-mango shrink-0 whitespace-nowrap min-h-[44px] px-3.5 rounded-[14px] font-display font-extrabold text-[14px] inline-flex items-center gap-1.5"><Crown size={15} aria-hidden />Go Pro</button>
+              ) : (
+                <span className="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-white/20 text-[13px] font-bold"><Crown size={14} aria-hidden />{planName}</span>
               )}
             </div>
-          ))}
-        </Section>
+            <div className="text-[12px] text-white/80 mt-2.5 leading-snug">{meta}</div>
+            <div className="mt-3.5 rounded-[16px] bg-white/15 px-3 py-2.5 flex items-center gap-2.5">
+              <Lock size={16} className="text-white/80 shrink-0" aria-hidden />
+              <div className="flex-1 min-w-0">
+                <div className="text-[14px] font-bold truncate">{s.name || 'Guest learner'}{mobile ? <span className="text-white/80 font-normal tabular-nums"> · {mobile}</span> : null}</div>
+                <div className="text-[12px] text-white/75">Only you see this</div>
+              </div>
+            </div>
+            <div className="mt-3.5 h-2 rounded-full bg-white/25 overflow-hidden" role="progressbar" aria-label="XP to next level" aria-valuenow={Math.round((lv.into / lv.need) * 100)} aria-valuemin={0} aria-valuemax={100}>
+              <motion.div className="h-full rounded-full bg-white" initial={{ width: 0 }} animate={{ width: `${Math.min(100, (lv.into / lv.need) * 100)}%` }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} />
+            </div>
+            <div className="text-[12px] text-white/80 mt-1.5 tabular-nums"><span className="text-white font-bold">{lv.into}</span> / {lv.need} XP</div>
+          </div>
+        </motion.div>
+
+        {/* correction style */}
+        <motion.div variants={item}>
+          <div className="glass rounded-[22px] p-4 flex flex-col gap-2.5">
+            <h2 className="eyebrow">How should {companion.name} correct you?</h2>
+            <Seg<Settings['correctionStyle']> label="Correction style" value={settings.correctionStyle} onChange={(v) => setSettings({ correctionStyle: v })} options={[{ value: 'gentle', label: 'Gentle' }, { value: 'balanced', label: 'Balanced' }, { value: 'strict', label: 'Strict' }]} />
+            <p className="text-[13px] text-muted">{STYLE_HINT[settings.correctionStyle]}</p>
+          </div>
+        </motion.div>
+
+        {/* voice speed */}
+        <motion.div variants={item}>
+          <div className="glass rounded-[22px] p-4 flex flex-col gap-2">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="eyebrow">Voice speed</h2>
+              <span className="font-display font-extrabold text-[16px] text-amber tabular-nums">{settings.speed.toFixed(1)}×</span>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <button onClick={() => { haptic(); setSpeed(settings.speed - 0.1); }} aria-label="Slower" className="w-11 h-11 rounded-[14px] bg-surface2 grid place-items-center shrink-0"><Minus size={18} /></button>
+              <div className="flex-1 min-w-0"><Slider label="Voice speed" min={0.6} max={1.2} step={0.1} value={settings.speed} onChange={(v) => setSpeed(v)} /></div>
+              <button onClick={() => { haptic(); setSpeed(settings.speed + 0.1); }} aria-label="Faster" className="w-11 h-11 rounded-[14px] bg-surface2 grid place-items-center shrink-0"><Plus size={18} /></button>
+            </div>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[13px] text-muted">{settings.speed < 0.85 ? 'Slow and clear' : settings.speed > 1.05 ? 'Native pace' : 'Natural'}</span>
+              <Chip onClick={test} active={testing} icon={<Volume2 size={16} />}>{testing ? 'Playing' : 'Test'}</Chip>
+            </div>
+          </div>
+        </motion.div>
+
+        <Group>Experience</Group>
+        <RowCard>
+          <SwitchRow icon={<Captions size={19} />} tint="bg-cyan/10 text-cyan" label="Live subtitles" sub="See words as they are spoken" on={settings.subtitles} onChange={(v) => setSettings({ subtitles: v })} />
+          <SwitchRow icon={<HeartPulse size={19} />} tint="bg-rose/10 text-rose" label="Emotion-adaptive tutor" sub="Slows down when you sound stuck" on={settings.emotionAdaptive} onChange={(v) => setSettings({ emotionAdaptive: v })} />
+          <SwitchRow icon={<Bell size={19} />} tint="bg-amber/15 text-amber" label="Smart reminders" sub="Nudges at your best time" on={settings.smartReminders} onChange={(v) => setSettings({ smartReminders: v })} />
+          <SwitchRow icon={<Vibrate size={19} />} tint="bg-mint/15 text-mint" label="Haptics" sub="Tiny taps on actions" on={settings.haptics} onChange={(v) => setSettings({ haptics: v })} />
+        </RowCard>
+
+        <Group>Tutor</Group>
+        <Row icon={<MiniOrb image={companion.image} size={44}>{companion.name[0]}</MiniOrb>} tint="" title={`${companion.name} remembers ${s.memory.length} thing${s.memory.length === 1 ? '' : 's'}`} sub="You decide what stays" onClick={() => setMemOpen(true)} right={<span className="text-[14px] font-display font-extrabold text-amber shrink-0">Manage</span>} />
+        <RowCard>
+          <Row flat icon={<Sparkles size={19} />} tint="bg-violet/15 text-violet" title={companion.name} sub={companion.role} onClick={() => navigate('/explore')} />
+          <Row flat icon={<AudioLines size={19} />} tint="bg-cyan/10 text-cyan" title="Tutor voice" sub={voiceLabel} onClick={() => navigate('/voices')} />
+          <Row flat icon={<MessageSquareText size={19} />} tint="bg-amber/15 text-amber" title="Correction preference" sub={correctionLabel(settings.correctionMode)} onClick={() => setCorrOpen(true)} />
+          <Row flat icon={<PhoneIncoming size={19} />} tint="bg-mint/15 text-mint" title="Preview a call" sub={`See how ${companion.name} rings you`} onClick={() => navigate('/call')} />
+        </RowCard>
+
+        <Group>Your learning</Group>
+        <RowCard>
+          <div className="px-4 py-3 flex flex-col gap-2">
+            <div className="flex items-center gap-3.5">
+              <span className="w-11 h-11 rounded-full grid place-items-center shrink-0 bg-rose/10 text-rose"><Target size={19} /></span>
+              <div className="min-w-0"><h2 className="font-display font-extrabold text-[15px] leading-tight">Daily goal</h2><p className="text-[13px] text-muted mt-0.5">Minutes of speaking each day</p></div>
+            </div>
+            <div className="flex justify-end"><Stepper value={s.dailyGoal} min={5} max={60} step={5} suffix=" min" onChange={(v) => s.set({ dailyGoal: v })} /></div>
+          </div>
+          <Row flat icon={<TrendingUp size={19} />} tint="bg-cyan/10 text-cyan" title="Progress" sub="Scores, streak and speaking time" onClick={() => navigate('/progress')} />
+          <Row flat icon={<Award size={19} />} tint="bg-amber/15 text-amber" title="Achievements" sub="Badges and medals" onClick={() => navigate('/rewards')} />
+        </RowCard>
+        <motion.div variants={item}>
+          <div className="glass rounded-[22px] p-4 flex flex-col gap-2.5">
+            <div className="flex items-center gap-3.5">
+              <span className="w-11 h-11 rounded-full grid place-items-center shrink-0 bg-violet/15 text-violet"><Languages size={19} /></span>
+              <div className="min-w-0"><h2 className="font-display font-extrabold text-[15px]">Languages</h2><p className="text-[13px] text-muted">What you learn, and how it is explained</p></div>
+            </div>
+            <div className="text-[12px] font-bold text-muted mt-1">I am learning</div>
+            <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4" role="group" aria-label="Learning language">
+              {LANGUAGES.map((l) => <Chip key={l.code} active={s.learnLang === l.code} onClick={() => s.set({ learnLang: l.code })} className="shrink-0">{l.name}</Chip>)}
+            </div>
+            <div className="text-[12px] font-bold text-muted mt-1">Explain in</div>
+            <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4" role="group" aria-label="Explanation language">
+              {EXPLAIN_LANGS.map((c) => <Chip key={c} active={s.explainLang === c} onClick={() => s.set({ explainLang: c })} className="shrink-0">{langByCode(c).native}</Chip>)}
+            </div>
+          </div>
+        </motion.div>
+
+        {/* theme */}
+        <motion.div variants={item} className="mt-3">
+          <div className="glass rounded-[22px] p-4 flex flex-col gap-2.5">
+            <h2 className="eyebrow">Theme</h2>
+            <Seg<Settings['theme']> label="Theme" solid="bg-ink text-bg" value={settings.theme} onChange={(v) => setSettings({ theme: v })} options={[{ value: 'dark', label: 'Dark' }, { value: 'light', label: 'Light' }, { value: 'auto', label: 'Auto' }]} />
+          </div>
+        </motion.div>
+
+        <Group>Community</Group>
+        <RowCard>
+          <Row flat icon={<UserRound size={19} />} tint="bg-cyan/10 text-cyan" title="Community identity" sub={s.username ? (callReady(s) ? 'Name, avatar and interests' : 'Finish setup to unlock calls') : 'Choose a name and avatar'} onClick={() => navigate('/identity?from=profile')} />
+          <Row flat icon={<ShieldCheck size={19} />} tint="bg-mint/15 text-mint" title="Privacy and blocked users" sub="What other learners can see" onClick={() => navigate('/privacy')} />
+        </RowCard>
+
+        <Group>Account</Group>
+        <RowCard>
+          <Row flat icon={<Crown size={19} />} tint="bg-amber/15 text-amber" title={`${planName} plan`} sub={s.plan === 'free' ? 'Unlock every language and companion' : 'Manage your plan'} onClick={() => navigate('/membership')} />
+          <Row flat icon={<Smartphone size={19} />} tint="bg-violet/15 text-violet" title={<span className="tabular-nums">{mobile || 'Mobile number'}</span>} sub="Your talks, words and settings stay on this device" />
+          <Row flat icon={<Mic size={19} />} tint="bg-cyan/10 text-cyan" title={s.name ? `Your name: ${s.name}` : 'Add your name'} sub={s.name ? 'Say it again to change it' : 'Say it once, no typing'} onClick={() => navigate('/account?from=profile')} />
+        </RowCard>
+        <Row icon={<LogOut size={19} />} tint="bg-rose/10 text-rose" title="Sign out" sub="Removes your data from this phone" onClick={() => setOutOpen(true)} />
+
+        <Group>Your data</Group>
+        <motion.div variants={item} className="flex flex-col gap-2.5">
+          <HoldButton icon={<Trash2 size={18} />} done={cleared} doneLabel="Conversation history deleted" onConfirm={() => { s.set({ sessions: [] }); setCleared(true); }}>Delete conversation history</HoldButton>
+          <HoldButton icon={<RotateCcw size={18} />} onConfirm={() => { s.reset(); navigate('/', { replace: true }); }}>Reset everything</HoldButton>
+        </motion.div>
+
+        <Group>System status</Group>
+        <motion.div variants={item}>
+          <div className="glass rounded-[22px] px-4 py-2">
+            {status.map((r, i) => (
+              <div key={r.label} className={`flex items-center gap-3 min-h-[44px] ${i < status.length - 1 ? 'border-b border-line/10' : ''}`} role="status">
+                <span className="flex-1 text-[14px] font-semibold">{r.label}</span>
+                {health === null ? <Skeleton className="w-16 h-4" /> : (
+                  <span className={`inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full text-[12px] font-bold ${r.ok ? 'bg-mint/15 text-mint' : health.ok ? 'bg-amber/15 text-amber' : 'bg-rose/10 text-rose'}`}>
+                    <span className={`w-2 h-2 rounded-full ${r.ok ? 'bg-mint' : health.ok ? 'bg-amber' : 'bg-rose'}`} aria-hidden />{r.ok ? 'Online' : health.ok ? 'Not available' : 'Offline'}
+                  </span>
+                )}
+              </div>
+            ))}
+          </div>
+        </motion.div>
 
         <motion.div variants={item} className="pt-3"><BrandLine /><p className="text-center text-[12px] leading-4 text-muted mt-1">Version {APP_VERSION}</p></motion.div>
       </motion.div>
@@ -273,7 +326,7 @@ export default function Profile() {
         ) : (
           <ul className="flex flex-col gap-2 pb-2">
             {s.memory.map((m, i) => (
-              <li key={m} className="flex items-center gap-3 rounded-2xl bg-surface2 hairline pl-4 pr-2 py-2">
+              <li key={m} className="flex items-center gap-3 rounded-[16px] bg-surface2 pl-4 pr-2 py-2">
                 <span className="flex-1 min-w-0 text-[14px]">{m}</span>
                 <IconButton label={`Forget: ${m}`} onClick={() => s.removeMemory(i)}><Trash2 size={18} /></IconButton>
               </li>

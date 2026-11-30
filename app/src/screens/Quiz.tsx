@@ -1,16 +1,16 @@
 // /quiz/:id — one screen for the six tap / voice engines: pick a difficulty, play the rounds, see the result.
 import { motion } from 'framer-motion';
-import { Gamepad2, Info, Play, RotateCcw } from 'lucide-react';
+import { Gamepad2, Info, Play, RotateCcw, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { Aurora, Bar, Button, EmptyState, IconBadge, Pill, Screen, Segmented, Sheet, Skeleton, Title, item as itemV, stagger } from '@/components/ui';
+import { Aurora, Bar, Button, EmptyState, IconBadge, IconButton, Pill, Screen, Segmented, Sheet, Skeleton, Title, item as itemV, stagger } from '@/components/ui';
 import { QUIZ_GAMES, companionById, langByCode, type QuizGame } from '@/lib/data';
 import { api, cappedBy, type Difficulty } from '@/lib/api';
 import { onOwedSettled, owe, settle, type Settled } from '@/lib/owed';
 import { useStore, voiceOf } from '@/lib/store';
 import { audioCtx, stopListening, stopSpeaking } from '@/lib/voice';
 import { familyOf, loadItems, type QuizItem } from '@/lib/quizbank';
-import { DAILY_XP_CAP, DIFFICULTIES, SKILL_LABEL, XP_PER, difficultyFor, markDailyDone, medalRule, medalTitle, quizIcon, type Outcome } from './parts/QuizKit';
+import { DAILY_XP_CAP, DIFFICULTIES, SKILL_LABEL, XP_PER, difficultyFor, markDailyDone, medalRule, medalTitle, quizIcon, ToneButton, type Outcome } from './parts/QuizKit';
 import { McqRound, OrderRound, SpellRound } from './parts/QuizRounds';
 import { SAY_PASS, SPEAK_PASS, SayRound, SpeakRound } from './parts/QuizVoice';
 import { QuizResult, type SaveState } from './parts/QuizResult';
@@ -152,13 +152,17 @@ export default function Quiz() {
   const footer = stage === 'setup'
     ? <Button icon={<Play size={18} />} onClick={start}>Start</Button>
     : stage === 'result'
-      ? <div className="flex gap-3"><Button variant="ghost" className="flex-1 !px-3" onClick={() => navigate('/games', { replace: true })}>Back to games</Button><Button className="flex-1 !px-3" icon={<RotateCcw size={18} />} onClick={start} disabled={save.state === 'saving'}>Play again</Button></div>
+      ? <div className="space-y-3"><ToneButton tone="mint" onClick={() => navigate('/games', { replace: true })}>Continue</ToneButton><Button variant="ghost" icon={<RotateCcw size={18} />} onClick={start} disabled={save.state === 'saving'}>Play again</Button></div>
       : undefined;
   const words = game.title.split(' '); const tail = words.length > 1 ? words.pop() : undefined;
 
   return (
-    <Screen back={back} title={stage === 'setup' ? undefined : game.title} footer={footer}
-      right={stage === 'playing' ? <span className="text-[14px] font-semibold tabular-nums text-muted pr-1" aria-label={`Round ${index + 1} of ${items.length}`}>{index + 1} / {items.length}</span> : undefined}>
+    <Screen back={stage === 'playing' ? undefined : back} footer={footer}
+      title={stage === 'setup' ? undefined : stage === 'playing'
+        // quiz header: close, a thick progress bar and the round count (the close button opens "Quit this game?")
+        ? <div className="flex items-center gap-3 p-1 -ml-1"><IconButton label="Back" onClick={back}><X size={22} strokeWidth={2.6} /></IconButton><Bar value={(index / items.length) * 100} color="rgb(var(--mint))" className="flex-1 !h-3" /></div>
+        : game.title}
+      right={stage === 'playing' ? <span className="min-w-[44px] text-right text-[15px] font-display font-extrabold tabular-nums text-muted pr-1" aria-label={`Round ${index + 1} of ${items.length}`}>{index + 1}<span className="text-dim font-bold">/{items.length}</span></span> : undefined}>
       {stage === 'setup' && (
         <motion.div variants={stagger} initial="hidden" animate="show" className="space-y-4 pb-4">
           <Aurora />
@@ -193,8 +197,7 @@ export default function Quiz() {
       )}
 
       {stage === 'playing' && current && (
-        <div className="min-h-full flex flex-col">
-          <Bar value={(index / items.length) * 100} className="shrink-0 mb-4" />
+        <div className="min-h-full flex flex-col pt-2">
           {fellBack && index === 0 && fam !== 'speak' && <p className="text-[13px] text-amber leading-snug mb-3 flex items-start gap-2"><Info size={15} className="shrink-0 mt-0.5" />Fresh {language.name} rounds are not available right now, so this game is in English.</p>}
           {fellBack && index === 0 && fam === 'speak' && <p className="text-[13px] text-muted leading-snug mb-3 flex items-start gap-2"><Info size={15} className="shrink-0 mt-0.5" />The task is shown in English. Answer in {language.name}.</p>}
           {/* one round at a time: the keyed wrapper remounts the round, so its audio, mic and timers always stop first */}

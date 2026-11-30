@@ -1,5 +1,5 @@
 import { AnimatePresence, MotionConfig, PresenceContext, useIsPresent, usePresence } from 'framer-motion';
-import { useContext, useEffect, useMemo, useRef, type ReactNode } from 'react';
+import { useContext, useEffect, useLayoutEffect, useMemo, useRef, type ReactNode } from 'react';
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { onSessionExpired } from '@/lib/config';
 import { useStore } from '@/lib/store';
@@ -48,7 +48,7 @@ import { ONBOARD_ROUTES, goToLogin } from '@/components/ui';
 
 function useTheme() {
   const theme = useStore((s) => s.settings.theme);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const mq = window.matchMedia('(prefers-color-scheme: light)');
     const apply = () => document.documentElement.setAttribute('data-theme', theme === 'auto' ? (mq.matches ? 'light' : 'dark') : theme);
     apply(); mq.addEventListener('change', apply); return () => mq.removeEventListener('change', apply);
@@ -124,7 +124,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <div className="h-full w-full grid place-items-center bg-[radial-gradient(circle_at_50%_0%,rgb(var(--surface2)/0.6),transparent_60%)]">
         {/* Phone-sized stage on desktop, full screen on mobile */}
-        <div id="stage" className="relative w-full h-full sm:w-[412px] sm:h-[min(880px,96vh)] sm:rounded-[44px] sm:border sm:border-ink/10 sm:shadow-[0_40px_120px_rgb(0_0_0/0.55)] overflow-hidden bg-bg isolate">
+        <div id="stage" className="relative w-full h-full sm:w-[412px] sm:h-[min(880px,96vh)] sm:rounded-[44px] sm:border sm:border-ink/10 sm:shadow-[0_40px_120px_rgb(0_0_0/0.55)] overflow-hidden bg-bg page-bg isolate">
           <AnimatePresence initial={false}>
             <RouteLayer key={visitKey}>
             <ErrorBoundary key={visitKey} onHome={() => navigate(useStore.getState().token && useStore.getState().onboarded && location.pathname !== '/home' ? '/home' : '/', { replace: true })}>

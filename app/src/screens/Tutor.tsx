@@ -2,8 +2,9 @@ import { motion } from 'framer-motion';
 import { ArrowLeftRight, AudioLines, Check, ChevronRight, History, Languages, Mic, SlidersHorizontal } from 'lucide-react';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Flag } from '@/components/Flag';
 import { MiniOrb } from '@/components/Orb';
-import { Aurora, Button, Card, Chip, EmptyState, IconBadge, PhotoCard, Pill, Screen, Sheet, Title, item, spring, stagger } from '@/components/ui';
+import { Aurora, Card, Chip, EmptyState, Img, Pill, Screen, Sheet, item, spring, stagger } from '@/components/ui';
 import { api } from '@/lib/api';
 import { COMPANIONS, LANGUAGES, companionById, langByCode, type LangCode } from '@/lib/data';
 import { haptic, useStore } from '@/lib/store';
@@ -20,10 +21,10 @@ function ago(t: number) {
   return d <= 0 ? 'Today' : d === 1 ? 'Yesterday' : d < 7 ? `${d} days ago` : new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
 }
 
-function Row({ icon, label, value, onClick }: { icon: ReactNode; label: string; value: string; onClick: () => void }) {
+function Row({ icon, label, value, onClick, tone }: { icon: ReactNode; label: string; value: string; onClick: () => void; tone: string }) {
   return (
-    <motion.button whileTap={{ scale: 0.98 }} transition={spring} onClick={() => { haptic(); onClick(); }} className="w-full min-h-[56px] flex items-center gap-3 text-left">
-      <IconBadge tone="soft" size={40}>{icon}</IconBadge>
+    <motion.button whileTap={{ scale: 0.98 }} transition={spring} onClick={() => { haptic(); onClick(); }} className="w-full min-h-[60px] flex items-center gap-3 text-left">
+      <span className={`w-10 h-10 rounded-[14px] grid place-items-center shrink-0 ${tone}`}>{icon}</span>
       <div className="flex-1 min-w-0">
         <div className="text-[12px] font-medium text-muted">{label}</div>
         <div className="font-display font-bold text-[15px] truncate">{value}</div>
@@ -94,51 +95,51 @@ export default function Tutor() {
     <Screen nav>
       <Aurora />
       <motion.div variants={stagger} initial="hidden" animate="show" className="flex flex-col gap-3 pt-3 pb-6">
-        <motion.div variants={item} className="mb-2">
-          <Title lead="Your AI tutor, always free to talk">Let's <em>talk</em></Title>
+        <motion.div variants={item} className="mb-1">
+          <p className="text-[14px] font-semibold text-muted">Your AI tutor, always free to talk</p>
+          <h1 className="font-display font-extrabold text-[26px] leading-[1.15] tracking-tight">Let's <span className="text-cyan">talk</span></h1>
         </motion.div>
 
-        {/* hero: current tutor + the one primary action */}
-        <motion.div variants={item}>
-          <PhotoCard image={companion.image} side="right" minH={176}>
-            <div className="max-w-[64%]">
-              <p className="text-[13px] font-medium text-muted">Your tutor</p>
+        {/* hero: current tutor, change chip and the one primary action (same look as Home) */}
+        <motion.div variants={item} className="relative isolate overflow-hidden rounded-xl3 bg-cyan h-[220px] shadow-[0_6px_0_rgb(var(--accent-lip)/0.55)]">
+          <Img src={companion.image} className="absolute inset-0 -z-20 w-full h-full object-cover object-[50%_18%]" />
+          <span aria-hidden className="absolute inset-0 -z-10" style={{ background: 'linear-gradient(180deg, rgba(8,14,34,0) 25%, rgba(8,14,34,.9) 100%)' }} />
+          <motion.button whileTap={{ scale: 0.95 }} transition={spring} onClick={() => { haptic(); setSheet('companion'); }} aria-label="Change tutor"
+            className="absolute top-3 left-3 min-h-[44px] px-3 rounded-full inline-flex items-center gap-1.5 bg-black/55 text-white font-display font-extrabold text-[13px] backdrop-blur-sm">
+            <ArrowLeftRight size={14} />Change tutor
+          </motion.button>
+          <div className="absolute left-4 right-4 bottom-4 flex items-end gap-3 text-white">
+            <div className="flex-1 min-w-0">
+              <div className="text-[11px] font-extrabold tracking-[0.08em] uppercase text-white/75 truncate">Your tutor · {companion.role}</div>
               <p className="mt-0.5 font-display font-extrabold text-[24px] leading-tight">{companion.name}</p>
-              <p className="text-[13px] text-muted truncate">{companion.role}</p>
+              <p className="text-[13px] text-white/80 line-clamp-2">“{companion.intro}”</p>
             </div>
-            <div className="mt-3">
-              <motion.button whileTap={{ scale: 0.96 }} transition={spring} onClick={() => { haptic(); setSheet('companion'); }} aria-label="Change tutor"
-                className="min-h-[44px] px-4 rounded-full inline-flex items-center gap-1.5 border border-ink/25 bg-surface text-ink font-semibold text-[13px] whitespace-nowrap">
-                <ArrowLeftRight size={15} />Change tutor
-              </motion.button>
-            </div>
-          </PhotoCard>
-        </motion.div>
-        <motion.div variants={item}>
-          <Button icon={<Mic size={18} />} onClick={() => navigate('/live')}>Start talking</Button>
+            <motion.button whileTap={{ scale: 0.94 }} transition={spring} onClick={() => { haptic(); navigate('/live'); }} aria-label="Start talking"
+              className="btn-mint shrink-0 w-[56px] h-[56px] rounded-full grid place-items-center"><Mic size={24} strokeWidth={2.4} /></motion.button>
+          </div>
         </motion.div>
 
         {/* topic picker */}
         <motion.div variants={item} className="mt-2">
-          <div className="font-display font-bold text-[16px] mb-3">What would you like to do?</div>
-          <div className="flex flex-wrap gap-2">
-            {starters.map((s) => <Chip key={s.label} onClick={() => navigate(s.to)}>{s.label}</Chip>)}
+          <div className="font-display font-extrabold text-[16px] mb-3">What would you like to do?</div>
+          <div className="grid grid-cols-2 gap-2">
+            {starters.map((s) => <Chip key={s.label} className="w-full min-w-0 justify-center text-center !px-3 !rounded-[18px] leading-tight !bg-surface !border-transparent shadow-[var(--card-shadow)] font-semibold" onClick={() => navigate(s.to)}>{s.label}</Chip>)}
           </div>
         </motion.div>
 
         {/* setup */}
         <motion.div variants={item} className="mt-2">
-          <Card className="!py-2 divide-y divide-ink/10">
-            <Row icon={<AudioLines size={18} />} label="Voice" value={voiceLabel} onClick={() => navigate('/voices')} />
-            <Row icon={<Languages size={18} />} label="Language you are practising" value={`${lang.name} · ${lang.native}`} onClick={() => setSheet('language')} />
-            <Row icon={<SlidersHorizontal size={18} />} label="When I help you" value={correctionModeLabel(correctionMode)} onClick={() => setSheet('correction')} />
+          <Card className="!py-1.5 !px-3.5 divide-y divide-ink/[0.06]">
+            <Row tone="bg-cyan/10 text-cyan" icon={<AudioLines size={18} />} label="Voice" value={voiceLabel} onClick={() => navigate('/voices')} />
+            <Row tone="bg-mint/15 text-mint" icon={<Languages size={18} />} label="Language you are practising" value={`${lang.name} · ${lang.native}`} onClick={() => setSheet('language')} />
+            <Row tone="bg-amber/15 text-amber" icon={<SlidersHorizontal size={18} />} label="When I help you" value={correctionModeLabel(correctionMode)} onClick={() => setSheet('correction')} />
           </Card>
         </motion.div>
 
         {/* history */}
         <motion.div variants={item} className="mt-2">
           <div className="flex items-center justify-between mb-3">
-            <div className="font-display font-bold text-[16px]">Recent talks</div>
+            <div className="font-display font-extrabold text-[16px]">Recent talks</div>
             {sessions.length > recent.length && <button onClick={() => { haptic(); navigate('/timeline'); }} className="min-h-[44px] px-2 text-[13px] font-semibold text-cyan">See all</button>}
           </div>
           {recent.length === 0 ? (
@@ -149,7 +150,7 @@ export default function Tutor() {
                 const who = companionById(s.companionId);
                 const mins = Math.max(1, Math.round(s.seconds / 60));
                 return (
-                  <Card key={s.id} onClick={() => navigate(`/recap/${s.id}`)} className="flex items-center gap-3">
+                  <Card key={s.id} onClick={() => navigate(`/recap/${s.id}`)} className="!rounded-[24px] !p-3 flex items-center gap-3">
                     <MiniOrb size={44} image={who.image}>{who.name[0]}</MiniOrb>
                     <div className="flex-1 min-w-0">
                       <div className="font-display font-bold text-[15px] truncate">{s.topic || 'Free talk'}</div>
@@ -172,7 +173,7 @@ export default function Tutor() {
             return (
               <motion.button key={c.id} whileTap={{ scale: 0.98 }} aria-pressed={on}
                 onClick={() => { haptic(); setSheet(null); if (locked) navigate('/membership'); else setStore({ companionId: c.id }); }}
-                className={`w-full min-h-[68px] rounded-[22px] px-3 py-2.5 flex items-center gap-3 text-left bg-surface2 ${on ? 'border border-cyan/60' : 'hairline'}`}>
+                className={`w-full min-h-[68px] rounded-[22px] px-3 py-2.5 flex items-center gap-3 text-left ${on ? 'bg-cyan/10 border border-cyan/60' : 'bg-surface2 hairline'}`}>
                 <MiniOrb size={46} image={c.image} ring={on}>{c.name[0]}</MiniOrb>
                 <div className="flex-1 min-w-0">
                   <div className="font-display font-bold text-[16px]">{c.name}</div>
@@ -192,7 +193,7 @@ export default function Tutor() {
             return (
               <motion.button key={l.code} whileTap={{ scale: 0.97 }} aria-pressed={on} onClick={() => { haptic(); pickLanguage(l.code); }}
                 className={`min-h-[60px] rounded-[20px] px-3 py-2 flex items-center gap-2.5 text-left bg-surface2 ${on ? 'border border-cyan/60' : 'hairline'}`}>
-                <span className={`w-9 h-9 rounded-full grid place-items-center font-display font-bold text-[12px] shrink-0 ${on ? 'grad-btn' : 'bg-cyan/15 text-cyan'}`}>{l.tag}</span>
+                <Flag code={l.code} tag={l.tag} size={36} className={on ? '!ring-2 !ring-cyan' : ''} />
                 <span className="min-w-0">
                   <span className="block font-display font-bold text-[15px] leading-tight truncate">{l.native}</span>
                   <span className="block text-[12px] text-muted truncate">{l.name}</span>
