@@ -5,6 +5,7 @@ import crypto from 'node:crypto';
 import { limit, requireAuth } from './auth.js';
 import { avatarOf, callFor, peekProfile } from './community.js';
 import { jsonStore } from './store.js';
+import { daily } from './usage.js';
 
 const DAY = 86400000;
 const IST = 5.5 * 3600000;                                   // days are Indian calendar days (Asia/Kolkata, no DST)
@@ -270,6 +271,21 @@ Return ONLY JSON: {"focus": "max 4 words", "days": [7 of {"title": string, "kind
   return r.plan;
 }
 
+// ---------------------------------------------------------------- account deletion / export
+/** Deletes the account's progress (XP, streak, badges, medals, plan, tickets). Memory now; the promise resolves when it is on disk. */
+export async function eraseProgress(mobile) {
+  delete db.data[mobile];
+  db.scrubBak((v) => { delete v[mobile]; });
+  await db.flush();
+}
+/** The account's own progress record for the export (open game tickets are server-internal and left out). null when it never had one. */
+export function exportProgress(mobile) {
+  const r = Object.hasOwn(db.data, mobile) ? db.data[mobile] : null;
+  if (!r) return null;
+  const { tickets, ...rest } = r;
+  return rest;
+}
+
 // ---------------------------------------------------------------- routes
 export function mountProgress(app, deps = {}) {
   const auth = requireAuth(true);
@@ -346,7 +362,7 @@ export function mountProgress(app, deps = {}) {
     const r = rec(req.user.mobile);
     res.json({ plan: r.plan || await plan(req.user.mobile, null) });
   });
-  app.post('/api/plan/refresh', auth, limit('planmake', 6), async (req, res) => res.json({ plan: await plan(req.user.mobile, req.body.profile) }));
+  app.post('/api/plan/refresh', auth, limit('planmake', 6), daily('other'), async (req, res) => res.json({ plan: await plan(req.user.mobile, req.body.profile) }));
   app.post('/api/plan/done', auth, limit('plan', 30), async (req, res) => {
     const day = req.body.day;
     if (!Number.isInteger(day) || day < 1 || day > 7) return bad(res);

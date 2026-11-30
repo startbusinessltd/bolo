@@ -1,5 +1,45 @@
 apply plugin: 'com.android.application'
 
+import groovy.json.JsonSlurper
+
+// ONE VERSION NUMBER: versionName is read from ../../package.json ("version"). versionCode is derived from it:
+//   versionCode = major*10000 + minor*100 + patch      e.g. 1.0.4 -> 10004, 1.2.0 -> 10200
+// (Play Store needs a code higher than every earlier upload; the old hand-set code was 5, so this is always higher.)
+// Keep src/lib/config.ts APP_VERSION equal to package.json "version" by hand.
+def boloPkg = new JsonSlurper().parse(file('../../package.json'))
+def boloVersionName = boloPkg.version.toString()
+def boloVerParts = boloVersionName.tokenize('.-+').take(3).collect { it.isInteger() ? it.toInteger() : 0 }
+while (boloVerParts.size() < 3) boloVerParts << 0
+def boloVersionCode = boloVerParts[0] * 10000 + boloVerParts[1] * 100 + boloVerParts[2]
+
+// Release key lives outside the code, in a .properties file with: storeFile, storePassword, keyAlias, keyPassword.
+// The file is looked for in this order (first one that exists wins):
+//   1. gradle property  -PboloSign=<path>
+//   2. env var          BOLO_KEYSTORE_PROPS=<path>
+//   3. <android folder>/keystore.local.properties            (git-ignored)
+//   4. <your home folder>/.bolo/keystore.local.properties
+//   5. D:/deploy/bolo/keystore.local.properties               (the original location)
+// A release/bundle build with no complete key FAILS with a clear message (it never makes an unsigned app).
+def keyCandidates = []
+if (project.hasProperty('boloSign')) keyCandidates << file(project.property('boloSign'))
+if (System.getenv('BOLO_KEYSTORE_PROPS')) keyCandidates << file(System.getenv('BOLO_KEYSTORE_PROPS'))
+keyCandidates << new File(rootProject.projectDir, 'keystore.local.properties')
+keyCandidates << new File(System.getProperty('user.home'), '.bolo/keystore.local.properties')
+keyCandidates << new File('D:/deploy/bolo/keystore.local.properties')
+def keyFile = keyCandidates.find { it.exists() }
+def keyProps = new Properties()
+if (keyFile) keyFile.withInputStream { keyProps.load(it) }
+// storeFile may be absolute, or relative to the properties file
+def keyStoreFile = keyProps['storeFile'] ? (new File(keyProps['storeFile']).isAbsolute() ? new File(keyProps['storeFile']) : new File(keyFile.parentFile, keyProps['storeFile'])) : null
+def keyMissing = ['storeFile', 'storePassword', 'keyAlias', 'keyPassword'].findAll { !keyProps[it]?.toString()?.trim() }
+def keyReady = keyFile && keyMissing.isEmpty() && keyStoreFile.exists()
+// Test build: gradlew assembleRelease -PboloTest=<path to a test keystore .properties>. Signed with that test key and
+// installed as ltd.bsoft.bolo.test, so it sits next to the store app instead of replacing it.
+def testProps = new Properties()
+def useTest = project.hasProperty('boloTest') && file(project.property('boloTest')).exists()
+def testFile = useTest ? file(project.property('boloTest')) : null
+if (useTest) testFile.withInputStream { testProps.load(it) }
+
 android {
     namespace = "ltd.bsoft.bolo"
     compileSdk = rootProject.ext.compileSdkVersion
@@ -7,8 +47,8 @@ android {
         applicationId "ltd.bsoft.bolo"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 5
-        versionName "1.0.4"
+        versionCode boloVersionCode
+        versionName boloVersionName
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -16,22 +56,10 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
-    // Release key lives outside the code (D:/deploy/bolo/keystore.local.properties: storeFile, storePassword,
-    // keyAlias, keyPassword). Without that file the release build is left unsigned.
-    // -PboloSign=<path to a .properties> signs the normal ltd.bsoft.bolo build with that key instead.
-    def keyProps = new Properties()
-    def keyFile = file(project.hasProperty('boloSign') ? project.property('boloSign') : 'D:/deploy/bolo/keystore.local.properties')
-    if (keyFile.exists()) keyFile.withInputStream { keyProps.load(it) }
-    // Test build: gradlew assembleRelease -PboloTest=<path to a test keystore .properties>. Signed with that test key and
-    // installed as ltd.bsoft.bolo.test, so it sits next to the store app instead of replacing it.
-    def testProps = new Properties()
-    def useTest = project.hasProperty('boloTest') && file(project.property('boloTest')).exists()
-    def testFile = useTest ? file(project.property('boloTest')) : null
-    if (useTest) testFile.withInputStream { testProps.load(it) }
     signingConfigs {
         release {
-            if (keyFile.exists()) {
-                storeFile file(keyProps['storeFile'])
+            if (keyReady) {
+                storeFile keyStoreFile
                 storePassword keyProps['storePassword']
                 keyAlias keyProps['keyAlias']
                 keyPassword keyProps['keyPassword']
@@ -52,7 +80,7 @@ android {
                 signingConfig signingConfigs.test
                 applicationIdSuffix '.test'
                 versionNameSuffix '-test'
-            } else if (keyFile.exists()) signingConfig signingConfigs.release
+            } else if (keyReady) signingConfig signingConfigs.release
             debuggable false
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
@@ -72,6 +100,9 @@ dependencies {
     implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
     implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
     implementation project(':capacitor-android')
+    // Zero-permission login helpers (Phone Number Hint + SMS User Consent)
+    implementation 'com.google.android.gms:play-services-auth:21.4.0'
+    implementation 'com.google.android.gms:play-services-auth-api-phone:18.2.0'
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
@@ -87,4 +118,35 @@ try {
     }
 } catch(Exception e) {
     logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}
+
+// Stop BEFORE building when a release/bundle build has no usable key (debug builds are not affected).
+gradle.taskGraph.whenReady { graph ->
+    def wantsRelease = graph.allTasks.any { it.project == project && it.name =~ /(?i)^(assemble|bundle|package)Release/ }
+    if (wantsRelease && !useTest && !keyReady) {
+        def why
+        if (!keyFile) {
+            why = "No signing file was found. Looked in:\n" + keyCandidates.collect { "      - ${it}" }.join('\n')
+        } else if (!keyMissing.isEmpty()) {
+            why = "The signing file ${keyFile} is incomplete. Missing: ${keyMissing.join(', ')}."
+        } else {
+            why = "The signing file ${keyFile} points to a key file that does not exist: ${keyStoreFile}"
+        }
+        throw new GradleException("""
+RELEASE BUILD STOPPED: the app would have been UNSIGNED, and the Play Store rejects unsigned apps.
+
+  What is wrong : ${why}
+
+  What to do    : Put the release key details in a file named keystore.local.properties with 4 lines:
+                      storeFile=C:/path/to/bolo-release.jks
+                      storePassword=...
+                      keyAlias=...
+                      keyPassword=...
+                  Save it at D:/deploy/bolo/keystore.local.properties, or anywhere you like and then set the
+                  environment variable BOLO_KEYSTORE_PROPS to its full path (or pass -PboloSign=<path>).
+                  Never put this file or the .jks key in git. Back the key up safely: if it is lost, the app
+                  cannot be updated (unless Play App Signing is on, see README.md).
+                  To only try a build with a throw-away key: add -PboloTest=<path to a test .properties>.
+""")
+    }
 }

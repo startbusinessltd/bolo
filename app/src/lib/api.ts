@@ -48,6 +48,8 @@ export class ApiError extends Error {
   status: number; code: string; retryIn: number;
   constructor(url: string, status: number, body: { error?: string; retryIn?: number } | null) { super(`${url} ${status}`); this.status = status; this.code = body?.error || 'ERROR'; this.retryIn = body?.retryIn || 0; }
 }
+/** True when the server refused because today's free AI allowance for this account is used up (HTTP 429, code DAILY_LIMIT). It resets the next day. */
+export const isDailyLimit = (e: unknown): boolean => e instanceof ApiError && e.status === 429 && e.code === 'DAILY_LIMIT';
 /**
  * Why a call failed, for honest wording: 'offline' = this phone has no connection · 'unreachable' = no answer came
  * (the phone's internet or the server, we cannot tell) · 'unavailable' = the server answered but cannot do this.
@@ -180,6 +182,13 @@ export const api = {
   /** Save the display name on the account. */
   saveProfile: (p: { name?: string }) => post<{ ok: true }>('/api/auth/profile', p).catch(() => null),
   signOut: () => post<{ ok: true }>('/api/auth/signout', {}).catch(() => null),
+  /** Delete this account and everything the server keeps for it (HTTP 200 = done; the token is dead afterwards). Throws ApiError on any failure (status 0 = no answer). */
+  deleteAccount: async (): Promise<void> => {
+    const auth = authHeaders();
+    const r = await timedFetch('/api/account/delete', { method: 'POST', headers: auth });
+    if (r.status === 401) expiredIf(auth);
+    if (r.status !== 200) throw new ApiError('/api/account/delete', r.status, null);
+  },
 
   health: () => timedFetch('/api/health', {}).then((r) => r.json() as Promise<{ ok: boolean; llm: boolean; stt: boolean; mithi: boolean }>).catch(() => ({ ok: false, llm: false, stt: false, mithi: false })),
 

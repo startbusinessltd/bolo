@@ -65,7 +65,12 @@ export function jsonStore(name, initial) {
   };
   const flush = async () => { if (!(await save())) throw new Error(`${name} was not saved`); };
   const flushSync = () => { const tmp = `${file}.tmp-exit`; fs.writeFileSync(tmp, JSON.stringify(data), { mode: 0o600 }); fs.renameSync(tmp, file); };
-  const store = { name, data, save, flush, flushSync };
+  /** The copy of this file made at the last start (`<name>.bak`) holds the same people: account deletion rewrites it too. Best effort, never throws. */
+  const scrubBak = (fn) => {
+    const bak = `${file}.bak`;
+    try { const v = JSON.parse(fs.readFileSync(bak, 'utf8')); fn(v); fs.writeFileSync(bak, JSON.stringify(v), { mode: 0o600 }); } catch (e) { if (e.code !== 'ENOENT') console.error(`${name} backup copy not cleaned`, e.message); }
+  };
+  const store = { name, data, save, flush, flushSync, scrubBak };
   stores.push(store);
   return store;
 }

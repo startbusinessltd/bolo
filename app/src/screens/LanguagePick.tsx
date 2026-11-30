@@ -25,6 +25,16 @@ function matchLanguage(text: string): Language | null {
   return LANGUAGES.find((l) => [l.name, l.native, ...(ALIASES[l.code] ?? [])].some((n) => t.includes(n.normalize('NFC').toLowerCase()))) ?? null;
 }
 
+/** True when the phone can speak but reports no voice at all for this language. (Unknown / not loaded yet = false.) */
+function noPhoneVoice(code: string): boolean {
+  try {
+    const synth = typeof window !== 'undefined' ? window.speechSynthesis : undefined;
+    if (!synth) return false;
+    const vs = synth.getVoices();
+    return vs.length > 0 && !vs.some((v) => v.lang.toLowerCase().replace('_', '-').split('-')[0] === code);
+  } catch { return false; }
+}
+
 export default function LanguagePick() {
   const navigate = useNavigate();
   const set = useStore((s) => s.set);
@@ -141,7 +151,9 @@ export default function LanguagePick() {
                   <span className="text-[13px] font-semibold text-muted">{l.name}</span>
                 </span>
                 {on ? <span className="shrink-0 w-7 h-7 rounded-full bg-mint text-bg grid place-items-center"><Check size={15} strokeWidth={3.2} /></span>
-                  : l.mithi ? <span className="shrink-0 px-2.5 py-1 rounded-full bg-cyan/10 text-cyan text-[11px] font-extrabold">Mithi voice</span> : null}
+                  : l.mithi ? <span className="shrink-0 px-2.5 py-1 rounded-full bg-cyan/10 text-cyan text-[11px] font-extrabold">Mithi voice</span>
+                  : noPhoneVoice(l.code) ? <span title="No voice for this language was found on your phone" aria-label="No voice for this language was found on your phone" className="shrink-0 px-2.5 py-1 rounded-full bg-amber/10 text-amber text-[11px] font-extrabold">Voice may be missing</span>
+                  : <span title="Uses your phone's own voice. Quality depends on your phone." aria-label="Uses your phone's own voice. Quality depends on your phone." className="shrink-0 px-2.5 py-1 rounded-full bg-ink/5 text-muted text-[11px] font-extrabold">Phone voice</span>}
               </motion.button>
             );
           })}

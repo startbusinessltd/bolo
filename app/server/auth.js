@@ -72,6 +72,8 @@ export function verifyToken(token) {
     const p = JSON.parse(Buffer.from(body, 'base64url').toString());
     const u = users[p.m];
     if (!u || p.exp < Date.now() / 1000 || (u.v || 0) !== p.v) return null;
+    // a token from before the account was (re)created is dead: a deleted account's old tokens must not wake up when the same number signs up again
+    if (u.createdAt && p.iat < Math.floor(Date.parse(u.createdAt) / 1000)) return null;
     return { mobile: p.m, name: u.name || '' };
   } catch { return null; }
 }
@@ -199,6 +201,20 @@ export function mountAuth(app) {
   });
 
   app.get('/api/auth/me', requireAuth(true), limit('authme', 120), (req, res) => res.json({ user: req.user }));
+}
+
+// ---------------------------------------------------------------- account deletion / export
+export const hasUser = (mobile) => Object.hasOwn(users, mobile);
+/** Removes the account record at once (memory): every token of it stops working. Write it with `await flushUsers()`. */
+export function removeUser(mobile) {
+  delete users[mobile];
+  userDb.scrubBak((v) => { delete v[mobile]; });
+}
+export const flushUsers = () => userDb.flush();
+/** What the account record holds, without anything that signs a session. */
+export function exportUser(mobile) {
+  const u = users[mobile];
+  return u ? { mobile, name: u.name || '', createdAt: u.createdAt || null, lastLoginAt: u.lastLoginAt || null } : null;
 }
 
 export const authInfo = () => ({ required: AUTH_REQUIRED, sms: !!SMS.key, users: Object.keys(users).length });

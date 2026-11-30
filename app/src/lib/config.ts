@@ -29,3 +29,12 @@ export const onServerChange = (fn: Listener) => { serverListeners.add(fn); retur
 export const BRAND_LINE ='Bolo, powered by BSoft Digital Private Limited';
 /** Shown on Profile. Keep in step with `versionName` in android/app/build.gradle and `version` in package.json. */
 export const APP_VERSION = '1.0.4';
+
+/** Public pages the app links to (Play Store needs a privacy-policy link and a way to ask for account deletion on the web).
+ *  These addresses are placeholders: the pages must be published at these URLs, or the values changed, before the store release. */
+export const LEGAL = {
+  privacy: 'https://bolo.bsoft.ltd/privacy',
+  terms: 'https://bolo.bsoft.ltd/terms',
+  deleteAccount: 'https://bolo.bsoft.ltd/delete-account',
+  support: 'https://bolo.bsoft.ltd/support',
+};

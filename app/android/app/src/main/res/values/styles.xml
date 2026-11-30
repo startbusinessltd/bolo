@@ -1,12 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- Bolo is a dark app: every window starts near-black so there is no white flash. -->
+    <!-- Bolo uses the light Sky theme: every window starts in the page colour (#ECF3FF) so there is no flash; status-bar icons are dark. -->
     <style name="AppTheme" parent="Theme.AppCompat.NoActionBar">
         <item name="colorPrimary">@color/bolo_bg</item>
         <item name="colorPrimaryDark">@color/bolo_bg</item>
         <item name="colorAccent">@color/bolo_violet</item>
         <item name="android:windowBackground">@color/bolo_bg</item>
+        <item name="android:statusBarColor">@color/bolo_bg</item>
+        <item name="android:navigationBarColor">@color/bolo_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
     </style>
 
     <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.NoActionBar">
@@ -15,6 +19,10 @@
         <item name="android:background">@null</item>
         <item name="android:windowBackground">@color/bolo_bg</item>
         <item name="colorAccent">@color/bolo_violet</item>
+        <item name="android:statusBarColor">@color/bolo_bg</item>
+        <item name="android:navigationBarColor">@color/bolo_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
     </style>
 
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">

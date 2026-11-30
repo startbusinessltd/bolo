@@ -1,5 +1,5 @@
 import { AnimatePresence, MotionConfig, PresenceContext, useIsPresent, usePresence } from 'framer-motion';
-import { useContext, useEffect, useLayoutEffect, useMemo, useRef, type ReactNode } from 'react';
+import { Suspense, lazy, useContext, useEffect, useLayoutEffect, useMemo, useRef, type ReactNode } from 'react';
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { onSessionExpired } from '@/lib/config';
 import { useStore } from '@/lib/store';
@@ -7,41 +7,43 @@ import { useStore } from '@/lib/store';
 import Splash from '@/screens/Splash';
 import Welcome from '@/screens/Welcome';
 import Login from '@/screens/Login';
-import LanguagePick from '@/screens/LanguagePick';
-import Goal from '@/screens/Goal';
-import Permission from '@/screens/Permission';
-import Assessment from '@/screens/Assessment';
-import LearningDna from '@/screens/LearningDna';
-import Account from '@/screens/Account';
-import CompanionSelect from '@/screens/CompanionSelect';
-import Rhythm from '@/screens/Rhythm';
-import Home from '@/screens/Home';
-import Live from '@/screens/Live';
-import Recap from '@/screens/Recap';
-import Vocab from '@/screens/Vocab';
-import Explore from '@/screens/Explore';
-import CompanionProfile from '@/screens/CompanionProfile';
-import ScenarioBrief from '@/screens/ScenarioBrief';
-import GameArena from '@/screens/GameArena';
-import Story from '@/screens/Story';
-import Progress from '@/screens/Progress';
-import Timeline from '@/screens/Timeline';
-import Galaxy from '@/screens/Galaxy';
-import Profile from '@/screens/Profile';
-import Membership from '@/screens/Membership';
-import IncomingCall from '@/screens/IncomingCall';
-import Celebration from '@/screens/Celebration';
-import Identity from '@/screens/Identity';
-import VoiceSelect from '@/screens/VoiceSelect';
-import Privacy from '@/screens/Privacy';
-import Tutor from '@/screens/Tutor';
-import Plan from '@/screens/Plan';
-import CallLobby from '@/screens/CallLobby';
-import CallRoom from '@/screens/CallRoom';
-import Games from '@/screens/Games';
-import Quiz from '@/screens/Quiz';
-import Leaderboard from '@/screens/Leaderboard';
-import Rewards from '@/screens/Rewards';
+/* Route screens load on demand; Splash, Welcome and Login stay in the first bundle so the first screen is instant. */
+const LanguagePick = lazy(() => import('@/screens/LanguagePick'));
+const Goal = lazy(() => import('@/screens/Goal'));
+const Permission = lazy(() => import('@/screens/Permission'));
+const Assessment = lazy(() => import('@/screens/Assessment'));
+const LearningDna = lazy(() => import('@/screens/LearningDna'));
+const Account = lazy(() => import('@/screens/Account'));
+const CompanionSelect = lazy(() => import('@/screens/CompanionSelect'));
+const Rhythm = lazy(() => import('@/screens/Rhythm'));
+const Home = lazy(() => import('@/screens/Home'));
+const Live = lazy(() => import('@/screens/Live'));
+const Recap = lazy(() => import('@/screens/Recap'));
+const Vocab = lazy(() => import('@/screens/Vocab'));
+const Explore = lazy(() => import('@/screens/Explore'));
+const CompanionProfile = lazy(() => import('@/screens/CompanionProfile'));
+const ScenarioBrief = lazy(() => import('@/screens/ScenarioBrief'));
+const GameArena = lazy(() => import('@/screens/GameArena'));
+const Story = lazy(() => import('@/screens/Story'));
+const Progress = lazy(() => import('@/screens/Progress'));
+const Timeline = lazy(() => import('@/screens/Timeline'));
+const Galaxy = lazy(() => import('@/screens/Galaxy'));
+const Profile = lazy(() => import('@/screens/Profile'));
+const Membership = lazy(() => import('@/screens/Membership'));
+const IncomingCall = lazy(() => import('@/screens/IncomingCall'));
+const Celebration = lazy(() => import('@/screens/Celebration'));
+const Identity = lazy(() => import('@/screens/Identity'));
+const VoiceSelect = lazy(() => import('@/screens/VoiceSelect'));
+const Privacy = lazy(() => import('@/screens/Privacy'));
+const Tutor = lazy(() => import('@/screens/Tutor'));
+const Plan = lazy(() => import('@/screens/Plan'));
+const CallLobby = lazy(() => import('@/screens/CallLobby'));
+const CallRoom = lazy(() => import('@/screens/CallRoom'));
+const Games = lazy(() => import('@/screens/Games'));
+const Quiz = lazy(() => import('@/screens/Quiz'));
+const Leaderboard = lazy(() => import('@/screens/Leaderboard'));
+const Rewards = lazy(() => import('@/screens/Rewards'));
+
 import { clearAccount, useServerSync } from '@/lib/sync';
 import { ErrorBoundary } from '@/components/Safety';
 import { ONBOARD_ROUTES, goToLogin } from '@/components/ui';
@@ -50,7 +52,11 @@ function useTheme() {
   const theme = useStore((s) => s.settings.theme);
   useLayoutEffect(() => {
     const mq = window.matchMedia('(prefers-color-scheme: light)');
-    const apply = () => document.documentElement.setAttribute('data-theme', theme === 'auto' ? (mq.matches ? 'light' : 'dark') : theme);
+    const apply = () => {
+      const t = theme === 'auto' ? (mq.matches ? 'light' : 'dark') : theme;
+      document.documentElement.setAttribute('data-theme', t);
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t === 'light' ? '#ECF3FF' : '#091024');
+    };
     apply(); mq.addEventListener('change', apply); return () => mq.removeEventListener('change', apply);
   }, [theme]);
 }
@@ -128,6 +134,7 @@ export default function App() {
           <AnimatePresence initial={false}>
             <RouteLayer key={visitKey}>
             <ErrorBoundary key={visitKey} onHome={() => navigate(useStore.getState().token && useStore.getState().onboarded && location.pathname !== '/home' ? '/home' : '/', { replace: true })}>
+            <Suspense fallback={<div className="absolute inset-0 bg-bg" />}>
             <Routes location={location}>
               <Route path="/" element={<Splash />} />
               <Route path="/welcome" element={<Welcome />} />
@@ -168,6 +175,7 @@ export default function App() {
               <Route path="/rewards" element={<Gate><Rewards /></Gate>} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
+            </Suspense>
             </ErrorBoundary>
             </RouteLayer>
           </AnimatePresence>

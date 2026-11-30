@@ -3,6 +3,7 @@ import { CloudOff, RotateCcw, TriangleAlert, WifiOff } from 'lucide-react';
 import { Component, useSyncExternalStore, type ErrorInfo, type ReactNode } from 'react';
 import type { FailKind } from '@/lib/api';
 import { onServerChange, serverIsOld } from '@/lib/config';
+import { reportError } from '@/lib/report';
 import { Button, Card, Chip, IconBadge } from './ui';
 
 /**
@@ -12,7 +13,7 @@ import { Button, Card, Chip, IconBadge } from './ui';
 export class ErrorBoundary extends Component<{ children: ReactNode; onHome: () => void }, { failed: boolean }> {
   state = { failed: false };
   static getDerivedStateFromError() { return { failed: true }; }
-  componentDidCatch(error: Error, info: ErrorInfo) { console.error('Bolo screen error', error, info.componentStack); }
+  componentDidCatch(error: Error, info: ErrorInfo) { console.error('Bolo screen error', error, info.componentStack); reportError('boundary', error); }
   render() {
     if (!this.state.failed) return this.props.children;
     return (

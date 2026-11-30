@@ -11,6 +11,7 @@ import com.getcapacitor.BridgeActivity;
 public class MainActivity extends BridgeActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        registerPlugin(BoloAutofillPlugin.class);
         super.onCreate(savedInstanceState);
 
         // Dark app: dark window behind the system bars, light (white) bar icons.

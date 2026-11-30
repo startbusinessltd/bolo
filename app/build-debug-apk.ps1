@@ -9,7 +9,9 @@
 #>
 param(
   [string]$ApiBase = 'https://bolo.bsoft.ltd',
-  [string]$Out = 'C:\Users\ankit\Documents\AI-Language Learning app\Bolo-20261130-v4.2.apk',
+  [string]$Out = '',     # default: <folder above the app>\Bolo-<yyyyMMdd>-v<versionName>.apk
+  [string]$Jdk = 'C:\Program Files\Java\jdk-21',
+  [string]$Sdk = 'C:\Users\ankit\Android\Sdk',
   [switch]$SkipTypecheck
 )
 
@@ -35,8 +37,8 @@ function Step([string]$name, [scriptblock]$cmd) {
 }
 
 # Toolchain on this PC
-$env:JAVA_HOME = 'C:\Program Files\Java\jdk-21'
-$env:ANDROID_HOME = 'C:\Users\ankit\Android\Sdk'
+$env:JAVA_HOME = $Jdk
+$env:ANDROID_HOME = $Sdk
 $env:ANDROID_SDK_ROOT = $env:ANDROID_HOME
 $env:Path = "$env:JAVA_HOME\bin;$env:Path"
 if (-not (Test-Path "$env:JAVA_HOME\bin\java.exe")) { Fail "JDK not found at $env:JAVA_HOME" }
@@ -48,6 +50,11 @@ $localProps = Join-Path $android 'local.properties'
 if (-not (Test-Path $localProps)) {
   'sdk.dir=' + ($env:ANDROID_HOME -replace '\\', '\\' -replace ':', '\:') | Set-Content -Path $localProps -Encoding ascii
 }
+
+# Output name from the real version (package.json) and today's date.
+$version = [string](Get-Content (Join-Path $app 'package.json') -Raw | ConvertFrom-Json).version
+if (-not $version) { Fail 'package.json has no "version".' }
+if (-not $Out) { $Out = Join-Path (Split-Path -Parent $app) ("Bolo-{0}-v{1}.apk" -f (Get-Date -Format 'yyyyMMdd'), $version) }
 
 $env:VITE_API_BASE = $ApiBase.TrimEnd('/')
 Write-Host "Bolo DEBUG APK build  |  API base: $env:VITE_API_BASE  |  out: $Out"

@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { AudioLines, Award, Bell, Brain, Captions, ChevronRight, Crown, HeartPulse, Languages, Loader2, Lock, LogOut, MessageSquareText, Mic, Minus, PhoneIncoming, Plus, RotateCcw, ShieldCheck, Smartphone, Sparkles, Target, Trash2, TrendingUp, UserRound, Vibrate, Volume2 } from 'lucide-react';
+import { AudioLines, Award, Bell, Brain, Captions, ChevronRight, Crown, ExternalLink, FileText, HeartPulse, LifeBuoy, Languages, UserX, Loader2, Lock, LogOut, MessageSquareText, Mic, Minus, PhoneIncoming, Plus, RotateCcw, ShieldCheck, Smartphone, Sparkles, Target, Trash2, TrendingUp, UserRound, Vibrate, Volume2 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -7,8 +7,8 @@ import { BrandLine, maskMobile } from '@/components/BrandLine';
 import { MiniOrb } from '@/components/Orb';
 import { useOldServer } from '@/components/Safety';
 import { Button, Chip, EmptyState, IconButton, Screen, Sheet, Skeleton, Slider, Stepper, Toggle, goToLogin, item, stagger } from '@/components/ui';
-import { api } from '@/lib/api';
-import { APP_VERSION, serverIsOld } from '@/lib/config';
+import { api, whyFailed } from '@/lib/api';
+import { APP_VERSION, LEGAL, serverIsOld } from '@/lib/config';
 import { flushBeforeLeaving } from '@/lib/owed';
 import { EXPLAIN_LANGS, LANGUAGES, PLANS, companionById, langByCode } from '@/lib/data';
 import { callReady, haptic, levelFromXp, measuredLevel, useStore, type Settings } from '@/lib/store';
@@ -46,6 +46,20 @@ const RowCard = ({ children }: { children: ReactNode }) => (
     <div className="glass rounded-[24px] overflow-hidden divide-y divide-line/10">{children}</div>
   </motion.div>
 );
+
+/** A flat row that opens a web page in the system browser. */
+function LinkRow({ icon, tint, title, sub, href }: { icon: ReactNode; tint: string; title: string; sub: string; href: string }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className="w-full min-h-[68px] px-4 py-3 flex items-center gap-3.5 text-left">
+      <span className={`w-11 h-11 rounded-full grid place-items-center shrink-0 ${tint}`}>{icon}</span>
+      <span className="flex-1 min-w-0">
+        <span className="block font-display font-extrabold text-[15px] leading-tight">{title}</span>
+        <span className="block text-[13px] text-muted leading-snug mt-0.5">{sub}</span>
+      </span>
+      <ExternalLink size={18} className="text-dim shrink-0" aria-hidden />
+    </a>
+  );
+}
 
 function SwitchRow({ icon, tint, label, sub, on, onChange }: { icon: ReactNode; tint?: string; label: string; sub: string; on: boolean; onChange: (v: boolean) => void }) {
   return <Row flat icon={icon} tint={tint} title={label} sub={sub} right={<Toggle on={on} onChange={onChange} label={label} />} />;
@@ -100,6 +114,21 @@ export default function Profile() {
   const oldServer = useOldServer();
   const waiting = s.outbox.length;                                   // results the server has not confirmed yet
   const xpOnPhoneOnly = !s.xpImported && s.xp > 0;                   // XP that was never taken over by the server
+  // Delete my account: the server forgets this person first; only when it says yes is the phone wiped too.
+  const [delOpen, setDelOpen] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [delError, setDelError] = useState('');
+  const deleteAccount = async () => {
+    if (deleting) return;
+    setDeleting(true); setDelError('');
+    try {
+      await api.deleteAccount();
+      useStore.getState().reset(); clearAccount(); goToLogin(navigate);
+    } catch (e) {
+      setDelError(whyFailed(e) === 'offline' ? 'Your phone is offline. Connect and try again.' : 'Could not delete the account right now. Please try again.');
+      setDeleting(false);
+    }
+  };
   const [memOpen, setMemOpen] = useState(false);
   const [cleared, setCleared] = useState(false);
   const [testing, setTesting] = useState(false);
@@ -268,6 +297,16 @@ export default function Profile() {
           <HoldButton icon={<Trash2 size={18} />} done={cleared} doneLabel="Conversation history deleted" onConfirm={() => { s.set({ sessions: [] }); setCleared(true); }}>Delete conversation history</HoldButton>
           <HoldButton icon={<RotateCcw size={18} />} onConfirm={() => { s.reset(); navigate('/', { replace: true }); }}>Reset everything</HoldButton>
         </motion.div>
+        <motion.div variants={item} className="mt-2">
+          <button type="button" onClick={() => { haptic(); setDelError(''); setDelOpen(true); }} className="w-full min-h-[72px] rounded-[22px] px-4 py-3 flex items-center gap-3.5 text-left border-[1.5px] border-rose/40 bg-rose/5">
+            <span className="w-11 h-11 rounded-full grid place-items-center shrink-0 bg-rose/10 text-rose"><UserX size={19} aria-hidden /></span>
+            <span className="flex-1 min-w-0">
+              <span className="block font-display font-extrabold text-[15px] leading-tight text-rose">Delete my account</span>
+              <span className="block text-[13px] text-muted leading-snug mt-0.5">Removes your account and everything saved on our server. This cannot be undone.</span>
+            </span>
+            <ChevronRight size={20} className="text-rose shrink-0" aria-hidden />
+          </button>
+        </motion.div>
 
         <Group>System status</Group>
         <motion.div variants={item}>
@@ -284,6 +323,14 @@ export default function Profile() {
             ))}
           </div>
         </motion.div>
+
+        <Group>About Bolo</Group>
+        <RowCard>
+          <LinkRow icon={<ShieldCheck size={19} />} tint="bg-mint/15 text-mint" title="Privacy policy" sub="How we treat your information" href={LEGAL.privacy} />
+          <LinkRow icon={<FileText size={19} />} tint="bg-cyan/10 text-cyan" title="Terms of use" sub="The rules for using Bolo" href={LEGAL.terms} />
+          <LinkRow icon={<LifeBuoy size={19} />} tint="bg-amber/15 text-amber" title="Help and support" sub="Ask us anything" href={LEGAL.support} />
+          <LinkRow icon={<UserX size={19} />} tint="bg-rose/10 text-rose" title="Delete account on the web" sub="Ask for deletion without this app" href={LEGAL.deleteAccount} />
+        </RowCard>
 
         <motion.div variants={item} className="pt-3"><BrandLine /><p className="text-center text-[12px] leading-4 text-muted mt-1">Version {APP_VERSION}</p></motion.div>
       </motion.div>
@@ -309,6 +356,26 @@ export default function Profile() {
             <Button variant="ghost" className="flex-1 !px-3" disabled={leaving} onClick={() => setOutOpen(false)}>Stay</Button>
             <Button variant="danger" className="flex-1 !px-3" disabled={leaving} icon={leaving ? <Loader2 size={18} className="animate-spin" aria-hidden /> : <LogOut size={18} />} onClick={() => void signOut()}>{leaving ? 'Signing out' : 'Sign out'}</Button>
           </div>
+        </div>
+      </Sheet>
+
+      <Sheet open={delOpen} onClose={() => { if (!deleting) setDelOpen(false); }} title="Delete my account">
+        <div className="flex flex-col gap-3 pb-1">
+          <h2 className="font-display font-extrabold text-[22px] leading-tight">Delete your Bolo account?</h2>
+          <div>
+            <div className="text-[13px] font-semibold text-muted mb-1.5">Deleted for good</div>
+            <ul className="flex flex-col gap-1.5 text-[14px] text-ink">
+              {['Your account and mobile number', 'Your XP, streak and badges', 'Your place on the leaderboard', 'Your blocked list and call profile', 'Everything saved on this phone'].map((t) => (
+                <li key={t} className="flex items-start gap-2"><Trash2 size={15} className="text-rose shrink-0 mt-[3px]" aria-hidden /><span>{t}</span></li>
+              ))}
+            </ul>
+          </div>
+          <p className="text-[13px] text-muted leading-snug">Nothing else is kept. Payments are not connected yet, so there is nothing to refund or cancel. This cannot be undone.</p>
+          {delError && <p role="alert" className="text-[13px] text-rose leading-snug">{delError}</p>}
+          <div className={deleting ? 'pointer-events-none opacity-60' : ''}>
+            <HoldButton icon={deleting ? <Loader2 size={18} className="animate-spin" aria-hidden /> : <UserX size={18} />} onConfirm={() => void deleteAccount()}>{deleting ? 'Deleting your account' : 'Hold to delete my account'}</HoldButton>
+          </div>
+          <Button variant="ghost" className="!min-h-[48px]" disabled={deleting} onClick={() => setDelOpen(false)}>Cancel</Button>
         </div>
       </Sheet>
 

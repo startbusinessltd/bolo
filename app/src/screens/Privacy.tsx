@@ -1,10 +1,11 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Ban, BarChart3, ChevronLeft, ChevronRight, Eye, Loader2, PhoneCall, RotateCcw, ShieldCheck, Trophy, UserRoundPen } from 'lucide-react';
+import { Ban, BarChart3, ChevronLeft, ChevronRight, ExternalLink, Eye, Loader2, Mic, PhoneCall, RotateCcw, ShieldCheck, Trophy, UserRoundPen } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button, Pill, Screen, Skeleton, Toggle, goBack, item, stagger } from '@/components/ui';
 import { api, type PublicUser } from '@/lib/api';
+import { LEGAL } from '@/lib/config';
 import { haptic, measuredLevel, useStore, type Privacy as PrivacyPrefs } from '@/lib/store';
 import { Avatar } from './parts/IdentityParts';
 
@@ -87,6 +88,22 @@ export default function Privacy() {
               <p className="text-[15px] font-semibold mt-3">You have no community name yet, so other learners cannot see you at all.</p>
             )}
             <p className="text-[12px] text-white/85 mt-3 rounded-[14px] bg-white/15 px-3 py-2.5 flex items-start gap-2"><ShieldCheck size={15} className="shrink-0 mt-px" aria-hidden /><span>That is all. Your real name and mobile number are never shown to anyone.</span></p>
+          </div>
+        </motion.div>
+
+        <motion.div variants={item}>
+          <div className="glass rounded-[22px] p-4 flex flex-col gap-2.5">
+            <div className="flex items-center gap-3.5">
+              <span className="w-11 h-11 rounded-full grid place-items-center shrink-0 bg-cyan/10 text-cyan"><Mic size={19} aria-hidden /></span>
+              <h2 className="flex-1 font-display font-extrabold text-[15px]">How Bolo uses your voice</h2>
+            </div>
+            <ul className="flex flex-col gap-1.5 text-[14px] leading-snug list-disc pl-5 marker:text-dim">
+              <li>Your voice is sent securely to our servers and AI partners, only to understand what you say and to answer you.</li>
+              <li>It is not saved after the answer.</li>
+              <li>Calls with other learners are person to person and are never recorded.</li>
+              <li>You can delete your account any time.</li>
+            </ul>
+            <a href={LEGAL.privacy} target="_blank" rel="noopener noreferrer" className="min-h-[44px] inline-flex items-center gap-1.5 text-[14px] font-bold text-cyan self-start">Privacy policy<ExternalLink size={15} aria-hidden /></a>
           </div>
         </motion.div>
 

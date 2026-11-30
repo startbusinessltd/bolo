@@ -66,6 +66,8 @@ export default function Membership() {
           ))}
         </motion.div>
 
+        <motion.p variants={item} role="note" className="text-[13px] text-muted leading-snug rounded-[16px] bg-surface2 px-3.5 py-2.5">Payments are not live yet. Choosing a plan now only turns on a free preview on this phone.</motion.p>
+
         <div role="radiogroup" aria-label="Plans" className="flex flex-col gap-2.5">
           {PLANS.map((p) => {
             const on = p.id === selected;
@@ -121,7 +123,7 @@ export default function Membership() {
               </div>
               <div className="flex gap-3">
                 <Button variant="ghost" className="flex-1 !px-3" onClick={() => setSheet(false)}>Not now</Button>
-                <Button className="flex-1 !px-3" onClick={activate}>Activate demo</Button>
+                <Button className="flex-1 !px-3" onClick={activate} aria-label="Try Pro preview">Try Pro preview</Button>
               </div>
             </motion.div>
           )}

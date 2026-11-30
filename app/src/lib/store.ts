@@ -106,7 +106,7 @@ const BOX_DAYS = [0, 1, 3, 7, 16, 35];
 const initial = {
   onboarded: false, guest: true, name: '', phone: '', token: '',
   uid: '', username: '', avatar: 'a1', gender: '' as Gender, adult: false, interests: [] as string[],
-  privacy: { showLevel: true, allowCalls: true, onLeaderboard: true } as Privacy, pendingIdentity: false, needsUsername: false,
+  privacy: { showLevel: true, allowCalls: true, onLeaderboard: false } as Privacy, pendingIdentity: false, needsUsername: false,
   tutorVoice: '', progress: null as Progress | null, xpImported: false, xpCredited: 0, onboardAt: '', outbox: [] as OutboxItem[],
   learnLang: 'en' as LangCode, explainLang: 'hi' as LangCode,
   goals: [] as string[], intensity: 10 as 5 | 10 | 20, micGranted: false, dna: null as Dna | null,

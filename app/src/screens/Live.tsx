@@ -3,11 +3,11 @@ import { Captions, CaptionsOff, Check, Heart, Lightbulb, Mic, MicOff, NotebookPe
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { MiniOrb, Orb } from '@/components/Orb';
-import { Button, Chip, IconButton, Img, Pill, Screen, Title, Wave, spring } from '@/components/ui';
+import { Button, Chip, IconButton, Img, Pill, Screen, Sheet, Title, Wave, spring } from '@/components/ui';
 import type { Teach } from '@/lib/api';
 import { SCENARIOS, companionById, langByCode, scenarioById } from '@/lib/data';
 import { haptic, useStore, type Correction, type Session, type Turn } from '@/lib/store';
-import { micLevel, releaseMic, useConversation } from '@/lib/voice';
+import { DAILY_LIMIT_TEXT, micLevel, micProblem, releaseMic, useConversation } from '@/lib/voice';
 import { ExplainSheet, NATIVE_FONT } from './parts/CoreExplainSheet';
 import { CorrectionCard, CorrectionModeSheet, TeachCard, cleanTeach } from './parts/TutorParts';
 
@@ -127,13 +127,44 @@ export default function Live() {
 
   const leave = () => { if ((window.history.state as { idx?: number } | null)?.idx) navigate(-1); else navigate('/home', { replace: true }); };
 
+  // Back during a live talk asks first. Once the learner has said something we put one extra history entry
+  // in front of the screen, so Back (phone button or browser) lands on it and we show the question instead of leaving.
+  const [confirmLeave, setConfirmLeave] = useState(false);
+  const armed = started && !ended.current && userTurns.length > 0;
+  const sentinel = useRef(false);   // the extra history entry is in place
+  const leaving = useRef(false);    // we are deliberately going back: do not ask again
+  useEffect(() => {
+    if (!armed || sentinel.current) return;
+    sentinel.current = true;
+    try { window.history.pushState(window.history.state, ''); } catch { sentinel.current = false; }
+  }, [armed]);
+  useEffect(() => {
+    const onPop = () => {
+      if (!sentinel.current || leaving.current || ended.current) return;
+      try { window.history.pushState(window.history.state, ''); } catch { return; }
+      setConfirmLeave(true);
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+  /** Run `go` after the extra history entry (if any) has been stepped over. */
+  const afterSentinel = (go: () => void) => {
+    if (!sentinel.current) { go(); return; }
+    sentinel.current = false; leaving.current = true;
+    let done = false; const once = () => { if (done) return; done = true; window.removeEventListener('popstate', once); go(); };
+    window.addEventListener('popstate', once);
+    window.setTimeout(once, 400);
+    window.history.back();
+  };
+
   const end = () => {
     if (ended.current) return; ended.current = true;
+    setConfirmLeave(false);
     const seconds = c.seconds;
     const turns = c.stop();
     releaseMic();
-    if (wasTalk(turns)) navigate(`/recap/${keep(turns, seconds)}`, { replace: true });
-    else leave();
+    if (wasTalk(turns)) { const id = keep(turns, seconds); afterSentinel(() => navigate(`/recap/${id}`, { replace: true })); }
+    else afterSentinel(leave);
   };
 
   const openExplain = (correction: Correction | null) => {
@@ -145,10 +176,17 @@ export default function Live() {
     if (pausedByExplain.current) { pausedByExplain.current = false; resumeCall(); }
   };
 
-  const orbTap = () => { if (!started) begin(); else if (trouble) void c.retry(); else if (hold || c.phase === 'paused') resumeCall(); else c.interrupt(); };
-  const orbLabel = !started ? 'Start talking' : trouble ? 'Try again' : hold ? 'Resume' : c.phase === 'listening' ? 'Tap when you are done' : 'Tap to interrupt';
+  const orbTap = () => { if (!started) begin(); else if (trouble === 'limit') return; else if (trouble) void c.retry(); else if (hold || c.phase === 'paused') resumeCall(); else c.interrupt(); };
+  const orbLabel = !started ? 'Start talking' : trouble === 'limit' ? 'Talk time used up' : trouble ? 'Try again' : hold ? 'Resume' : c.phase === 'listening' ? 'Tap when you are done' : 'Tap to interrupt';
+
+  const mp = micProblem();
+  const micMsg = mp === 'busy' ? 'Another app is using the microphone. Close it and try again.'
+    : mp === 'missing' ? 'No microphone found on this phone.'
+    : mp === 'denied' ? 'Microphone is off for Bolo. Turn it on in Settings, or tap the answer buttons.'
+    : 'The microphone is not working. You can still tap the answer buttons.';
 
   const status = !started ? 'Tap to start talking'
+    : trouble === 'limit' ? DAILY_LIMIT_TEXT
     : trouble === 'offline' ? `Your phone is offline. ${companion.name} cannot hear you.`
     : trouble === 'unreachable' ? `Cannot reach ${companion.name}. Check your internet.`
     : trouble ? `${companion.name} is not available right now.`
@@ -160,7 +198,7 @@ export default function Live() {
     : c.phase === 'paused' ? 'Paused — tap the photo to resume'
     : c.micOk ? 'One moment…' : 'Tap a reply below';
 
-  const banner = trouble ? { key: 'net', tone: 'amber', icon: <WifiOff size={16} />, text: trouble === 'offline' ? 'No internet connection' : trouble === 'unreachable' ? 'No answer from Bolo' : 'Tutor not available' }
+  const banner = trouble ? { key: 'net', tone: 'amber', icon: <WifiOff size={16} />, text: trouble === 'limit' ? 'Talk time used up for today' : trouble === 'offline' ? 'No internet connection' : trouble === 'unreachable' ? 'No answer from Bolo' : 'Tutor not available' }
     : !live ? null : !c.micOk ? { key: 'mic', tone: 'amber', icon: <MicOff size={16} />, text: 'Mic is off — tap mode' }
     : c.misses === 1 ? { key: 'miss', tone: 'ink', icon: <Mic size={16} />, text: "Didn't catch that — try again" }
     : correctionMode === 'summary' && notesSaved > 0 ? { key: 'notes', tone: 'ink', icon: <NotebookPen size={15} />, text: `${notesSaved} ${notesSaved === 1 ? 'note' : 'notes'} saved for the end` } : null;
@@ -240,7 +278,7 @@ export default function Live() {
               <motion.div key="mic" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.22 }}
                 className="mt-2 w-full rounded-[16px] px-3 py-2.5 flex items-center gap-2.5 bg-amber/10 border border-amber/35">
                 <MicOff size={18} className="text-amber shrink-0" />
-                <span className="flex-1 text-[13px] font-semibold leading-snug"><span className="text-amber">Tap mode.</span> Microphone is off — you can still practise by tapping a reply.</span>
+                <span className="flex-1 text-[13px] font-semibold leading-snug"><span className="text-amber">Tap mode.</span> {micMsg}</span>
               </motion.div>
             )}
           </AnimatePresence>
@@ -268,15 +306,21 @@ export default function Live() {
           ) : trouble ? (
             /* weak / no network: say so plainly and offer the retry; the talk so far is kept */
             <div className="shrink-0 w-full flex flex-col items-center text-center gap-2" aria-live="polite">
-              <div className="font-display font-extrabold text-[24px] leading-tight tracking-tight">{trouble === 'offline' ? 'No connection…' : trouble === 'unreachable' ? 'Weak connection…' : `${companion.name} is not available`}</div>
+              <div className="font-display font-extrabold text-[24px] leading-tight tracking-tight">{trouble === 'limit' ? 'That is all for today' : trouble === 'offline' ? 'No connection…' : trouble === 'unreachable' ? 'Weak connection…' : `${companion.name} is not available`}</div>
               <p className="text-[15px] text-muted max-w-[300px] leading-relaxed">{status}</p>
               <div className="glass mt-3 w-full rounded-[20px] p-4 text-left">
                 <div className="text-[12px] font-extrabold tracking-[0.08em] uppercase text-cyan">While you wait</div>
                 <p className="mt-1.5 text-[14px] font-semibold leading-snug">What you said so far is kept on this phone. End the call any time and it is still saved.</p>
               </div>
-              <button onClick={() => void c.retry()} className="btn-mint mt-3 w-full min-h-[54px] rounded-[18px] font-display font-extrabold text-[16px] inline-flex items-center justify-center gap-2">
-                <RotateCcw size={18} />Try again
-              </button>
+              {trouble === 'limit' ? (
+                <button onClick={() => { haptic(); end(); }} className="btn-mint mt-3 w-full min-h-[54px] rounded-[18px] font-display font-extrabold text-[16px] inline-flex items-center justify-center gap-2">
+                  <X size={18} />Close
+                </button>
+              ) : (
+                <button onClick={() => void c.retry()} className="btn-mint mt-3 w-full min-h-[54px] rounded-[18px] font-display font-extrabold text-[16px] inline-flex items-center justify-center gap-2">
+                  <RotateCcw size={18} />Try again
+                </button>
+              )}
             </div>
           ) : (
             <div className="shrink-0 min-h-[40px] flex flex-col items-center text-center" aria-live="polite">
@@ -428,6 +472,14 @@ export default function Live() {
         )}
       </AnimatePresence>
 
+      <Sheet open={confirmLeave} onClose={() => setConfirmLeave(false)} title="Leave this talk?">
+        <div className="flex flex-col gap-3 pt-2">
+          <div className="font-display font-extrabold text-[22px] leading-tight">Leave this talk?</div>
+          <p className="text-[14px] text-muted leading-relaxed">If you end it now, what you said so far is saved and you get your recap.</p>
+          <button onClick={() => { haptic(); setConfirmLeave(false); }} className="btn-mint w-full min-h-[56px] rounded-[18px] font-display font-extrabold text-[16px]">Keep talking</button>
+          <button onClick={() => { haptic(); end(); }} className="w-full min-h-[52px] rounded-[18px] bg-ink/[0.06] font-display font-extrabold text-[16px] text-rose">End and save</button>
+        </div>
+      </Sheet>
       <ExplainSheet open={!!explain} onClose={closeExplain} correction={explain?.correction ?? null} lastTutor={lastTutor} lastUser={lastUser} />
       <CorrectionModeSheet open={modeOpen} onClose={() => setModeOpen(false)} note="Your choice applies from your next line." />
     </Screen>

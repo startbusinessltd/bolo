@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="bolo_bg">#0B0B10</color>
-    <color name="bolo_violet">#8B74FF</color>
+    <color name="bolo_bg">#ECF3FF</color>
+    <color name="bolo_violet">#2F6BFF</color>
 </resources>

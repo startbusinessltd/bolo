@@ -6,7 +6,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { WebSocketServer } from 'ws';
 import { limit, onAuth, requireAuth, verifyToken } from './auth.js';
+import { wsOriginOk } from './security.js';
 import { DATA, jsonStore } from './store.js';
+import { usageOf } from './usage.js';
 
 const num = (name, def) => { const v = Number(process.env[name]); return Number.isFinite(v) && v > 0 ? v : def; };
 
@@ -32,7 +34,7 @@ export function profileOf(mobile) {
   if (!p) {
     let uid;
     do { uid = `u${crypto.randomBytes(9).toString('base64url')}`; } while (byUid.has(uid));
-    p = profiles[mobile] = { uid, username: '', gender: '', adult: false, avatar: '', level: '', learnLang: 'en', interests: [], privacy: { showLevel: true, allowCalls: true, onLeaderboard: true }, blocked: [], reports: [], suspendedUntil: 0, createdAt: Date.now() };
+    p = profiles[mobile] = { uid, username: '', gender: '', adult: false, avatar: '', level: '', learnLang: 'en', interests: [], privacy: { showLevel: true, allowCalls: true, onLeaderboard: false }, blocked: [], reports: [], suspendedUntil: 0, createdAt: Date.now() };
     byUid.set(uid, mobile);
     db.save();
   }
@@ -463,6 +465,70 @@ onAuth('name', (mobile, name) => {
   if (review) dropFromQueue(mobile, 'PROFILE_INCOMPLETE');
 });
 
+// ---------------------------------------------------------------- account deletion / export
+const REPORTS = path.join(DATA, 'reports.jsonl');
+let reportsBusy = Promise.resolve();
+/** Everything that touches reports.jsonl runs one after the other (an append never meets a rewrite). */
+const onReports = (fn) => { const run = reportsBusy.then(fn, fn); reportsBusy = run.catch(() => {}); return run; };
+const GONE = 'deleted';
+
+/** In reports.jsonl the account's mobile, uid and username become "deleted"; the report text and the other person stay. */
+async function anonymiseReports(mobile) {
+  await onReports(async () => {
+    let raw;
+    try { raw = await fs.promises.readFile(REPORTS, 'utf8'); } catch (e) { if (e.code === 'ENOENT') return; throw e; }
+    let changed = false;
+    const out = raw.split('\n').map((l) => {
+      if (!l.trim()) return l;
+      let r;
+      try { r = JSON.parse(l); } catch { return l; }
+      for (const side of ['reporter', 'reported']) if (r?.[side]?.mobile === mobile) { r[side] = { mobile: GONE, uid: GONE, username: GONE }; changed = true; }
+      return JSON.stringify(r);
+    });
+    if (!changed) return;
+    const tmp = `${REPORTS}.tmp`;
+    await fs.promises.writeFile(tmp, out.join('\n'), { mode: 0o600 });
+    await fs.promises.rename(tmp, REPORTS);
+  });
+}
+
+/**
+ * Deletes everything of this account that community.js keeps. The in-memory part runs at once (so nothing can bring the
+ * account back before the disk write), the promise resolves when it is on disk. Idempotent.
+ */
+export async function eraseCommunity(mobile) {
+  for (const c of [...(socks.get(mobile) || [])]) { fail(c, 'AUTH'); kick(c, 4001, 'account deleted'); }       // queue entry, pending match and running call end here
+  const p = profiles[mobile];
+  const uid = p?.uid;
+  if (p) {
+    delete profiles[mobile]; byUid.delete(uid);
+    const k = p.username ? nameKey(p.username) : '';
+    if (k && byName.get(k) === mobile) byName.delete(k);
+    for (const [name, h] of held) if (h.mobile === mobile) held.delete(name);
+    for (const o of Object.values(profiles)) if (Array.isArray(o.blocked)) o.blocked = o.blocked.filter((u) => u !== uid);       // nobody keeps a block on a person who no longer exists
+  }
+  recent.delete(mobile); finds.delete(mobile); live.delete(mobile); socks.delete(mobile);
+  for (const [m, a] of recent) recent.set(m, a.filter((r) => r.peer !== mobile));
+  for (const r of rows) { if (r.a === mobile) r.a = GONE; if (r.b === mobile) r.b = GONE; }                        // the call log keeps lengths and ratings, not who
+  db.scrubBak((v) => { delete v[mobile]; if (uid) for (const o of Object.values(v)) if (Array.isArray(o?.blocked)) o.blocked = o.blocked.filter((u) => u !== uid); });
+  callDb.scrubBak((v) => { if (Array.isArray(v)) for (const r of v) { if (r.a === mobile) r.a = GONE; if (r.b === mobile) r.b = GONE; } });
+  await db.flush();
+  await callDb.flush();
+  await anonymiseReports(mobile);
+}
+
+/** The community data of one account for the export: its own profile, block list (as public names), and its call history without the other person. */
+export function exportCommunity(mobile) {
+  const p = profiles[mobile];
+  if (!p) return null;
+  const { reports, oldNames, blocked, ...profile } = p;
+  return {
+    profile,
+    blocked: (blocked || []).map((uid) => profiles[byUid.get(uid)]).filter(Boolean).map(publicUser),
+    calls: rows.filter((c) => c.a === mobile || c.b === mobile).map((c) => ({ id: c.id, at: c.at, start: c.start, seconds: c.seconds || 0, lang: c.lang, mode: c.mode, end: c.end || null, yourRating: c.fb?.[c.a === mobile ? 'a' : 'b'] ?? null })),
+  };
+}
+
 export const communityInfo = () => ({ queue: queue.length, calls: [...matches.values()].filter((m) => m.startAt).length });
 
 // ---------------------------------------------------------------- mount: HTTP routes + the /api/ws upgrade
@@ -470,7 +536,8 @@ export function mountCommunity(app, server) {
   const auth = requireAuth(true);                           // a community profile always belongs to a signed-in account
   const bad = (res, code = 'BAD_REQUEST', status = 400) => res.status(status).json({ error: code });
 
-  app.get('/api/me', auth, limit('meget', 120), (req, res) => res.json(meOf(req.user.mobile)));
+  // GET /api/me?usage=1 adds today's AI use ({ chat, stt, tts, other, limitChat, ... }); without it the answer is unchanged
+  app.get('/api/me', auth, limit('meget', 120), (req, res) => res.json(req.query.usage === '1' ? { ...meOf(req.user.mobile), usage: usageOf(req.user.mobile) } : meOf(req.user.mobile)));
 
   app.post('/api/me', auth, limit('me', 30), async (req, res) => {
     const b = req.body;
@@ -560,7 +627,7 @@ export function mountCommunity(app, server) {
     if (willSuspend) them.suspendedUntil = now + SUSPEND_MS;
     // the review file is server-side only; it is the one place the two mobile numbers are written together
     const line = { at: new Date(now).toISOString(), callId, reason, callSeconds: call.seconds || 0, reporter: { mobile: req.user.mobile, uid: me.uid, username: me.username }, reported: { mobile: m, uid: them.uid, username: them.username }, counted, suspended: willSuspend };
-    try { await fs.promises.appendFile(path.join(DATA, 'reports.jsonl'), `${JSON.stringify(line)}\n`, { mode: 0o600 }); } catch (e) { console.error('report append failed', e.message); }
+    try { await onReports(() => fs.promises.appendFile(REPORTS, `${JSON.stringify(line)}\n`, { mode: 0o600 })); } catch (e) { console.error('report append failed', e.message); }
     if (willSuspend) dropFromQueue(m, 'SUSPENDED');
     await db.flush();
     res.json({ ok: true });
@@ -601,6 +668,7 @@ export function mountCommunity(app, server) {
       const fwd = app.get('trust proxy') ? String(req.headers['x-forwarded-for'] || '').split(',').pop().trim() : '';
       ip = fwd || socket.remoteAddress || 'x';
     } catch { /* not ours */ }
+    if (pathname === '/api/ws' && !wsOriginOk(req)) { try { socket.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n'); } catch { /* gone */ } return socket.destroy(); }
     if (pathname !== '/api/ws' || wss.clients.size >= 5000 || (waitingAuth.get(ip) || 0) >= 20) return socket.destroy();
     wss.handleUpgrade(req, socket, head, (ws) => {
       waitingAuth.set(ip, (waitingAuth.get(ip) || 0) + 1);

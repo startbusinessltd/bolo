@@ -2,7 +2,7 @@
 // (browser speech synthesis as fallback), and a ready-made conversation loop hook.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { motionValue } from 'framer-motion';
-import { api, timedFetch, whyFailed, type ChatReply, type FailKind } from './api';
+import { api, isDailyLimit, timedFetch, whyFailed, type ChatReply, type FailKind } from './api';
 import { authHeaders } from './config';
 import { useStore, voiceOf, type Correction, type Turn } from './store';
 import type { Companion } from './data';
@@ -151,16 +151,29 @@ function speakDevice(text: string, lang: string, rate: number, onStart: () => vo
 let stream: MediaStream | null = null;
 let analyser: AnalyserNode | null = null;
 
-/** Ask for the microphone (call from a tap). Returns false if denied/unavailable. */
+export type MicProblem = 'denied' | 'busy' | 'missing' | 'other';
+let lastMicProblem: MicProblem | null = null;
+/** Why the last microphone request failed (null = it did not fail). denied = switched off for the app, busy = another app holds it, missing = no microphone. */
+export const micProblem = (): MicProblem | null => lastMicProblem;
+const micProblemOf = (e: unknown): MicProblem => {
+  const n = (e as { name?: string } | null)?.name;
+  return n === 'NotAllowedError' || n === 'SecurityError' || n === 'PermissionDeniedError' ? 'denied'
+    : n === 'NotReadableError' || n === 'TrackStartError' || n === 'AbortError' ? 'busy'
+    : n === 'NotFoundError' || n === 'DevicesNotFoundError' || n === 'OverconstrainedError' ? 'missing' : 'other';
+};
+
+/** Ask for the microphone (call from a tap). Returns false if denied/unavailable; `micProblem()` then says why. */
 export async function ensureMic(): Promise<boolean> {
   if (stream && stream.active) return true;
   try {
+    if (!navigator.mediaDevices?.getUserMedia) { lastMicProblem = 'other'; useStore.getState().set({ micGranted: false }); return false; }
     stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
     const ac = audioCtx(); const src = ac.createMediaStreamSource(stream);
     analyser = ac.createAnalyser(); analyser.fftSize = 1024; src.connect(analyser);
     useStore.getState().set({ micGranted: true });
+    lastMicProblem = null;
     return true;
-  } catch { useStore.getState().set({ micGranted: false }); return false; }
+  } catch (e) { lastMicProblem = micProblemOf(e); useStore.getState().set({ micGranted: false }); return false; }
 }
 export function releaseMic() { stream?.getTracks().forEach((t) => t.stop()); stream = null; analyser = null; micLevel.set(0); }
 
@@ -209,7 +222,12 @@ export function listenOnce(opts: { noSpeechMs?: number; endSilenceMs?: number; m
 }
 
 // --------------------------------------------------------- conversation hook
-export type Phase = 'idle' | 'speaking' | 'listening' | 'thinking' | 'paused';
+export type Trouble = FailKind | 'limit';
+export const DAILY_LIMIT_TEXT = 'You have used today’s free talk time. It comes back tomorrow.';
+const troubleOf = (e: unknown): Trouble => (isDailyLimit(e) ? 'limit' : whyFailed(e));
+/** The tutor answered, but only with its "I cannot think right now" stand-in line: that is a failure, not a turn. */
+const unusable = (r: ChatReply | null | undefined) => !r || typeof r.reply !== 'string' || !r.reply.trim() || r.degraded === true;
+export type Phase ='idle' | 'speaking' | 'listening' | 'thinking' | 'paused';
 
 export interface ConversationOptions {
   companion: Companion;
@@ -241,7 +259,8 @@ export function useConversation(opts: ConversationOptions) {
   const [micOk, setMicOk] = useState(true);
   // The tutor or the speech service could not be reached. The loop stops and says so: it never pretends to listen
   // and never makes up a reply. `retry()` picks up exactly where it stopped.
-  const [trouble, setTrouble] = useState<FailKind | null>(null);
+  // 'limit' = today's free AI allowance is used up: retrying cannot work, so the screen offers Close instead.
+  const [trouble, setTrouble] = useState<Trouble | null>(null);
   const stuckAt = useRef<'greet' | 'reply' | 'listen' | null>(null);
   const micRef = useRef(true);
   const turnsRef = useRef<Turn[]>([]); const alive = useRef(false); const paused = useRef(false); const busy = useRef(false);
@@ -261,7 +280,7 @@ export function useConversation(opts: ConversationOptions) {
 
   const halt = useCallback((at: 'greet' | 'reply' | 'listen', why: unknown) => {
     stuckAt.current = at; paused.current = true; stopListening(false); stopSpeaking();
-    setTrouble(whyFailed(why)); setPhase('paused');
+    setTrouble(troubleOf(why)); setPhase('paused');
   }, []);
 
   /** Ask the tutor for its reply to the conversation so far (the last turn is the learner's). */
@@ -271,7 +290,7 @@ export function useConversation(opts: ConversationOptions) {
     let reply: ChatReply;
     try {
       reply = await api.chat(turnsRef.current, o.current.companion, { mode: o.current.mode, context: o.current.context });
-      if (!reply || typeof reply.reply !== 'string' || !reply.reply.trim()) throw new Error('empty reply');
+      if (unusable(reply)) throw new Error('empty or degraded reply');
     } catch (e) { if (alive.current) halt('reply', e); return; }
     if (!alive.current) return;
     if (reply.correction) { const last = turnsRef.current[turnsRef.current.length - 1]; if (last?.role === 'user') last.correction = reply.correction; setCorrection(reply.correction); }
@@ -314,7 +333,7 @@ export function useConversation(opts: ConversationOptions) {
       setPhase('thinking');
       try {
         const r = await api.chat([{ role: 'user', content: '(The session just started. Greet me and ask your first question.)' }], o.current.companion, { mode: o.current.mode, context: o.current.context });
-        if (!r || typeof r.reply !== 'string' || !r.reply.trim()) throw new Error('empty reply');
+        if (unusable(r)) throw new Error('empty or degraded reply');
         opener = r.reply; setSuggestions(Array.isArray(r.suggestions) ? r.suggestions : []);
       } catch (e) { if (alive.current) halt('greet', e); return false; }
     }
