@@ -10,7 +10,7 @@ import { api, whyFailed, type FailKind } from '@/lib/api';
 import { CEFR, LANGUAGES, companionById, langByCode } from '@/lib/data';
 import { lastFindOptions, useCall, type FindOptions, type MatchPref } from '@/lib/rtc';
 import { callReady, haptic, measuredLevel, useStore } from '@/lib/store';
-import { CountdownRing, ERROR_COPY, PeerAvatar, PrefPicker, Radar, RulesSheet, mmss, startersFor } from './parts/CallParts';
+import { CallBlocked, CountdownRing, ERROR_COPY, PeerAvatar, PrefPicker, Radar, RulesSheet, mmss, startersFor } from './parts/CallParts';
 
 type Level = (typeof CEFR)[number];
 const isLevel = (v: string | undefined): v is Level => !!v && (CEFR as readonly string[]).includes(v);
@@ -57,10 +57,11 @@ export default function CallLobby() {
   const [me, setMe] = useState<'loading' | 'ok' | 'fail'>('loading');
   const [meWhy, setMeWhy] = useState<FailKind>('unavailable');
   const [suspendedUntil, setSuspendedUntil] = useState(0);
+  const [banned, setBanned] = useState(false);
   const alive = useRef(true);
   const checkMe = useCallback(() => {
     setMe('loading');
-    api.me().then((m) => { if (alive.current) { setSuspendedUntil(typeof m.suspendedUntil === 'number' ? m.suspendedUntil : 0); setMe('ok'); } }).catch((e) => { if (alive.current) { setMeWhy(whyFailed(e)); setMe('fail'); } });
+    api.me().then((m) => { if (alive.current) { setSuspendedUntil(typeof m.suspendedUntil === 'number' ? m.suspendedUntil : 0); setBanned((m as { banned?: unknown }).banned === true); setMe('ok'); } }).catch((e) => { if (alive.current) { setMeWhy(whyFailed(e)); setMe('fail'); } });
   }, []);
   useEffect(() => { alive.current = true; checkMe(); return () => { alive.current = false; }; }, [checkMe]);
   // Three different reasons a search cannot work, never mixed up: this phone is offline, or the server this app talks to
@@ -69,6 +70,9 @@ export default function CallLobby() {
   const oldServer = useOldServer();
   const [rechecked, setRechecked] = useState(false);                  // "Check again" was tapped on the old-server screen
   const suspended = suspendedUntil > Date.now();
+  // the server just refused a search as paused / banned: refresh the end date (the refusal itself is final, never retried)
+  useEffect(() => { if (status === 'error' && (error === 'SUSPENDED' || error === 'BANNED')) checkMe(); }, [status, error, checkMe]);
+  const leaveBlocked = () => { useCall.getState().reset(); navigate('/home', { replace: true }); };
 
   // The call is starting: hand over to the call screen. The search must not be cancelled by this navigation.
   // A finished call whose summary was not closed yet (the app was closed or reloaded mid-call) is shown there too.
@@ -137,6 +141,19 @@ export default function CallLobby() {
             <Chip icon={me === 'loading' ? <Loader2 size={16} className="animate-spin" aria-hidden /> : <RotateCcw size={16} aria-hidden />} onClick={() => { if (me !== 'loading') { setRechecked(true); checkMe(); } }}>Check again</Chip>
             {rechecked && me === 'fail' && <span className="text-[12px] text-dim" aria-live="polite">Still not available.</span>}
           </div>
+        </motion.div>
+      </Screen>
+    );
+  }
+
+  // ---------- calls paused or turned off by moderation: nothing to start, nothing to retry ----------
+  const refusedAs = status === 'error' ? error : '';
+  const blocked: 'banned' | 'paused' | '' = banned || refusedAs === 'BANNED' ? 'banned' : suspended || refusedAs === 'SUSPENDED' ? 'paused' : '';
+  if (blocked && !searching && status !== 'joining' && status !== 'live') {
+    return (
+      <Screen nav>
+        <motion.div {...fadeUp} className="min-h-full flex flex-col justify-center pb-6">
+          <CallBlocked kind={blocked} until={suspendedUntil} onOk={leaveBlocked} />
         </motion.div>
       </Screen>
     );
@@ -345,12 +362,6 @@ export default function CallLobby() {
         {!online && (
           <motion.div variants={item} initial="hidden" animate="show" className="mt-4" role="alert">
             <Notice tone="amber" icon={<WifiOff size={20} aria-hidden />} title="Your phone is offline">Calls need the internet. Start matching works again as soon as you are connected.</Notice>
-          </motion.div>
-        )}
-
-        {suspended && (
-          <motion.div variants={item} className="mt-4" role="alert">
-            <Notice tone="amber" icon={<TriangleAlert size={20} aria-hidden />} title="Calls are paused">Calling is paused for 24 hours after several reports. It opens again around {new Date(suspendedUntil).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' })}.</Notice>
           </motion.div>
         )}
 

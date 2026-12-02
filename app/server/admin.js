@@ -1,9 +1,12 @@
-// Bolo admin: who signed in and who used the app, per India day (like the Saath / FitRight "Logins" pages).
-// Page: GET /api/admin  (asks for the admin key, kept in the browser). Data: GET /api/admin/stats?days=N with header X-Admin-Key.
+// Bolo admin: the one admin page (adminui.js) and its data routes. Who signed in and who used the app, per India day.
+// Page: GET /api/admin (asks for the admin key, kept in the browser). Every data route needs the header X-Admin-Key.
+// Safety: a wrong key is counted per IP (10 in 15 minutes, then 429); in production a key under 16 characters switches the admin off;
+// every sign-in to the admin and every wrong key is written (hashed IP prefix only, never the key) to admin-access.jsonl.
 // Events live in data/activity.json: { logins: [{m, at, isNew}], days: {'YYYY-MM-DD': [mobiles that used the app]} }, 90 days kept.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { PAGE } from './adminui.js';
 
 const DATA = process.env.DATA_DIR || path.resolve('data');
 const FILE = path.join(DATA, 'activity.json');
@@ -47,13 +50,77 @@ export function recordUse(mobile) {
   if (!list.includes(mobile)) { list.push(mobile); dirty = true; }
 }
 
-const keyOk = (k) => {
-  if (!ADMIN_KEY || !k) return false;
+const PROD = process.env.NODE_ENV === 'production';
+export const KEY_MIN = 16;
+const WEAK = PROD && ADMIN_KEY.length > 0 && ADMIN_KEY.length < KEY_MIN;
+if (WEAK) console.warn(`ADMIN_KEY is shorter than ${KEY_MIN} characters: the admin panel is switched off in production until a longer key is set.`);
+const FAIL_MAX = Number(process.env.ADMIN_FAIL_MAX) > 0 ? Number(process.env.ADMIN_FAIL_MAX) : 10;
+const FAIL_WINDOW_MS = 15 * 60 * 1000;
+const CACHE_MS = 10000;
+
+export const keyOk = (k) => {
+  if (!ADMIN_KEY || WEAK || !k) return false;
   const a = Buffer.from(String(k)); const b = Buffer.from(ADMIN_KEY);
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 };
 
-export function mountAdmin(app, getUsers) {
+// ---------------------------------------------------------------- files: newest part only, access log
+/** The last complete lines of a file, reading at most `kb` KB from its end (a big log is never read whole). */
+export async function tailLines(file, kb = 512) {
+  let fh;
+  try { fh = await fs.promises.open(file, 'r'); } catch (e) { if (e.code === 'ENOENT') return []; throw e; }
+  try {
+    const { size } = await fh.stat();
+    const len = Math.min(size, kb * 1024);
+    const buf = Buffer.alloc(len);
+    await fh.read(buf, 0, len, size - len);
+    const lines = buf.toString('utf8').split('\n');
+    if (size > len) lines.shift();                       // the first line is probably cut
+    return lines.filter((l) => l.trim());
+  } finally { await fh.close(); }
+}
+/** JSON objects from lines; a bad line is skipped. */
+export const parseLines = (lines) => lines.map((l) => { try { const v = JSON.parse(l); return v && typeof v === 'object' ? v : null; } catch { return null; } }).filter(Boolean);
+
+const ACCESS = path.join(DATA, 'admin-access.jsonl');
+const ACCESS_MAX = 512 * 1024;
+let accessBusy = Promise.resolve();
+const ipTag = (ip) => crypto.createHash('sha256').update(`bolo-admin-ip:${ip}`).digest('hex').slice(0, 8);
+/** One line per admin sign-in or wrong key: time, result and a short hash of the IP. Never the key, never the IP itself. */
+function accessLog(req, ok, kind) {
+  const line = `${JSON.stringify({ at: new Date().toISOString(), ok, kind, who: ipTag(req.ip || '') })}\n`;
+  accessBusy = accessBusy.then(async () => {
+    try { if ((await fs.promises.stat(ACCESS)).size >= ACCESS_MAX) await fs.promises.rename(ACCESS, `${ACCESS}.1`); } catch { /* no file yet */ }
+    await fs.promises.appendFile(ACCESS, line, { mode: 0o600 });
+  }).catch((e) => console.error('admin access log failed', e.message));
+}
+
+// wrong keys per IP; a right key never clears them
+const fails = new Map();
+setInterval(() => { const now = Date.now(); for (const [k, a] of fails) if (a.every((t) => now - t > FAIL_WINDOW_MS)) fails.delete(k); }, 60000).unref();
+
+/** Express guard for every admin data route: key set and strong enough, not locked out, key right. */
+export function adminGate(req, res, next) {
+  if (!ADMIN_KEY) return res.status(401).json({ error: 'BAD_KEY' });
+  if (WEAK) return res.status(503).json({ error: 'KEY_WEAK' });
+  const ip = req.ip || '';
+  const now = Date.now();
+  const recent = (fails.get(ip) || []).filter((t) => now - t < FAIL_WINDOW_MS);
+  if (recent.length >= FAIL_MAX) return res.status(429).json({ error: 'TOO_MANY', retryIn: Math.ceil((FAIL_WINDOW_MS - (now - recent[0])) / 1000) });
+  const sent = req.headers['x-admin-key'];
+  if (keyOk(sent)) return next();
+  if (sent) { recent.push(now); fails.set(ip, recent); accessLog(req, false, 'wrong_key'); }
+  res.status(401).json({ error: 'BAD_KEY' });
+}
+
+export const maskMobile = (m) => (typeof m === 'string' && m.length >= 7 ? `${m.slice(0, 2)}xxxx${m.slice(-4)}` : 'xxxx');
+export const intIn = (v, def, min, max) => { const n = Number.parseInt(v, 10); return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : def; };
+
+/**
+ * getUsers: the accounts. sysInfo(): { ai, stt, voice, sms, community } for the System page.
+ * statusOf(mobile): { banned, pausedUntil } or null, for the status badge in the People list.
+ */
+export function mountAdmin(app, getUsers, sysInfo = async () => ({}), statusOf = () => null) {
   // First start with this module: seed each existing account's last sign-in, so the page is not empty on day one.
   if (!act.logins.length && !act.seeded) {
     for (const [m, u] of Object.entries(getUsers())) {
@@ -62,86 +129,183 @@ export function mountAdmin(app, getUsers) {
     act.logins.sort((a, b) => a.at.localeCompare(b.at));
     act.seeded = true; dirty = true;
   }
+  app.use('/api/admin', (_req, res, next) => { res.setHeader('Cache-Control', 'no-store'); res.setHeader('X-Robots-Tag', 'noindex'); next(); });
+
   app.get('/api/admin', (_req, res) => {
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    res.setHeader('Cache-Control', 'no-store');
-    res.setHeader('X-Robots-Tag', 'noindex');
+    res.setHeader('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'");
     res.end(PAGE);
   });
+  // The sign-in screen asks this first: is there a key at all, and is it long enough. Nothing else is revealed.
+  app.get('/api/admin/ping', (_req, res) => res.json(WEAK ? { configured: true, weak: true } : { configured: !!ADMIN_KEY }));
+  // The sign-in itself: checks the key (through the guard) and writes the "signed in" line of the access log.
+  app.post('/api/admin/login', adminGate, (req, res) => { accessLog(req, true, 'signin'); res.json({ ok: true }); });
 
-  app.get('/api/admin/stats', (req, res) => {
-    if (!keyOk(req.headers['x-admin-key'])) return res.status(401).json({ error: 'BAD_KEY' });
-    const days = Math.min(KEEP_DAYS, Math.max(1, Number(req.query.days) || 7));
+  app.get('/api/admin/access', adminGate, async (req, res) => {
+    const n = intIn(req.query.limit, 100, 1, 200);
+    const rows = parseLines(await tailLines(ACCESS, 64)).reverse().slice(0, n)
+      .map((r) => ({ at: String(r.at || ''), ok: r.ok === true, kind: String(r.kind || ''), who: String(r.who || '').slice(0, 8) }));
+    res.json({ rows });
+  });
+
+  // The per-day numbers and the people list are built at most once every 10 s per range, however many admins refresh.
+  const cache = new Map();
+  function build(days) {
+    const hit = cache.get(days);
+    if (hit && Date.now() - hit.at < CACHE_MS) return hit;
     const users = getUsers();
-    const today = istDay();
     const list = [];
     for (let i = 0; i < days; i++) list.push(istDay(Date.now() - i * 86400000));
-    const from = list[list.length - 1];
-    const daily = list.map((d) => {
-      const ls = act.logins.filter((e) => istDay(Date.parse(e.at)) === d);
-      return { day: d, signIns: ls.length, newUsers: ls.filter((e) => e.isNew).length, people: new Set(ls.map((e) => e.m)).size, used: (act.days[d] || []).length };
-    });
-    const inRange = act.logins.filter((e) => istDay(Date.parse(e.at)) >= from);
+    const row = new Map(list.map((d) => [d, { signIns: 0, newUsers: 0, set: new Set(), used: (act.days[d] || []).length }]));
+    const perUser = new Map();
+    let inRangeN = 0; let newN = 0;
+    const recent = [];
+    for (const e of act.logins) {
+      const r = row.get(istDay(Date.parse(e.at)));
+      if (!r) continue;
+      r.signIns++; r.set.add(e.m); if (e.isNew) { r.newUsers++; newN++; }
+      inRangeN++; perUser.set(e.m, (perUser.get(e.m) || 0) + 1); recent.push(e);
+    }
     const seen = {};
     for (const d of Object.keys(act.days)) for (const m of act.days[d]) if (!seen[m] || seen[m] < d) seen[m] = d;
     const people = Object.entries(users).map(([m, u]) => ({
-      mobile: m, name: u.name || '', createdAt: u.createdAt || null, lastLoginAt: u.lastLoginAt || null, lastUsedDay: seen[m] || null,
-      signIns: inRange.filter((e) => e.m === m).length,
-    })).sort((a, b) => String(b.lastLoginAt || '').localeCompare(String(a.lastLoginAt || '')));
+      mobile: m, name: u.name || '', createdAt: u.createdAt || null, lastLoginAt: u.lastLoginAt || null, lastUsedDay: seen[m] || null, signIns: perUser.get(m) || 0,
+    }));
     const usedInRange = new Set(); for (const d of list) for (const m of act.days[d] || []) usedInRange.add(m);
+    const daily = list.map((d) => { const r = row.get(d); return { day: d, signIns: r.signIns, newUsers: r.newUsers, people: r.set.size, used: r.used }; });
+    const out = { at: Date.now(), today: list[0], daily, people, users, inRangeN, newN, usedPeople: usedInRange.size, recent: recent.slice(-200).reverse() };
+    cache.set(days, out);
+    if (cache.size > 8) cache.delete(cache.keys().next().value);
+    return out;
+  }
+  const SORTS = {
+    login: (p) => String(p.lastLoginAt || ''), name: (p) => p.name.toLowerCase(), joined: (p) => String(p.createdAt || ''),
+    used: (p) => String(p.lastUsedDay || ''), signins: (p) => p.signIns,
+  };
+
+  // GET /api/admin/stats?days=7&limit=50&offset=0&search=&sort=login&dir=desc
+  // days 1-90; the people list is paged (limit 1-200, default 50) and searchable (name or number); totals and daily are for everybody.
+  app.get('/api/admin/stats', adminGate, (req, res) => {
+    const days = intIn(req.query.days, 7, 1, KEEP_DAYS);
+    const lim = intIn(req.query.limit, 50, 1, 200);
+    const off = intIn(req.query.offset, 0, 0, 1e7);
+    const search = typeof req.query.search === 'string' ? req.query.search.trim().toLowerCase().slice(0, 40) : '';
+    const sort = typeof req.query.sort === 'string' && Object.hasOwn(SORTS, req.query.sort) ? req.query.sort : 'login';
+    const dir = req.query.dir === 'asc' ? 1 : -1;
+    const b = build(days);
+    let people = b.people;
+    if (search) people = people.filter((p) => p.name.toLowerCase().includes(search) || p.mobile.includes(search));
+    const key = SORTS[sort];
+    people = [...people].sort((x, y) => { const a = key(x); const c = key(y); return (a < c ? -1 : a > c ? 1 : 0) * dir; });
+    const page = people.slice(off, off + lim).map((p) => {
+      const st = statusOf(p.mobile) || {};
+      return { mobile: maskMobile(p.mobile), name: p.name, createdAt: p.createdAt, lastLoginAt: p.lastLoginAt, lastUsedDay: p.lastUsedDay, signIns: p.signIns, banned: st.banned === true, pausedUntil: st.pausedUntil || 0 };
+    });
     res.json({
-      today, days,
+      today: b.today, days,
       totals: {
-        accounts: people.length,
-        signInsToday: daily[0].signIns, newToday: daily[0].newUsers, usedToday: daily[0].used,
-        signIns: inRange.length, newUsers: inRange.filter((e) => e.isNew).length, usedPeople: usedInRange.size,
+        accounts: b.people.length,
+        signInsToday: b.daily[0].signIns, newToday: b.daily[0].newUsers, usedToday: b.daily[0].used,
+        signIns: b.inRangeN, newUsers: b.newN, usedPeople: b.usedPeople,
       },
-      daily, people,
-      recent: inRange.slice(-200).reverse().map((e) => ({ mobile: e.m, name: users[e.m]?.name || '', at: e.at, isNew: e.isNew })),
+      daily: b.daily, people: page, peopleTotal: people.length, offset: off, limit: lim,
+      recent: b.recent.map((e) => ({ mobile: maskMobile(e.m), name: b.users[e.m]?.name || '', at: e.at, isNew: e.isNew })),
+    });
+  });
+
+  // GET /api/admin/growth?days=14|30|90[&compare=1]: counts only, per India day, oldest first, for the growth chart. Built in one pass with sets by day.
+  //   accounts = accounts that still exist and were created by the end of that day (deleted accounts are not in the user list); newAccounts = created that day;
+  //   signIns / firstSignIns (isNew) / returningSignIns / people (different people who signed in); dau = people who used the app (the "used" list plus anyone who signed in);
+  //   mau30 = different people active in the 30 days ending that day. activityFrom = the first day we have any activity for (earlier days are unknown, not zero).
+  //   retention: of the accounts created in the range, D1 = active the next day, D7 = active on any of the next 7 days; only complete, tracked windows are measured.
+  //   compare=1 adds prev = the same length of days just before (only when the 90 kept days cover both, otherwise prev is null).
+  const gcache = new Map();
+  const nextDay = (d, n) => new Date(Date.parse(`${d}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
+  function growth(days, compare) {
+    const ck = `${days}${compare ? 'c' : ''}`;
+    const hit = gcache.get(ck);
+    if (hit && Date.now() - hit.at < CACHE_MS) return hit.out;
+    const users = getUsers();
+    const today = istDay();
+    const span = compare && days * 2 <= KEEP_DAYS ? days * 2 : days;
+    const W = []; for (let i = -(span - 1) - 29; i <= 0; i++) W.push(nextDay(today, i));
+    const wFrom = W[0]; const spanFrom = W[29]; const last = W.length - 1; const mainFrom = W[last - days + 1];
+    const idx = new Map(W.map((d, i) => [d, i]));
+    const sets = W.map(() => new Set());
+    for (const d of Object.keys(act.days)) { const i = idx.get(d); if (i !== undefined && Array.isArray(act.days[d])) for (const m of act.days[d]) sets[i].add(m); }
+    const row = W.map(() => ({ signIns: 0, first: 0, people: new Set(), created: 0 }));
+    let minAt = ''; let minMs = Infinity;
+    for (const e of act.logins) {
+      const ms = Date.parse(e.at); if (Number.isNaN(ms)) continue;
+      if (ms < minMs) { minMs = ms; minAt = e.at; }
+      const i = idx.get(istDay(ms)); if (i === undefined) continue;
+      const r = row[i]; r.signIns++; if (e.isNew) r.first++; r.people.add(e.m); sets[i].add(e.m);
+    }
+    let activityFrom = Number.isFinite(minMs) ? istDay(minMs) : null;
+    for (const d of Object.keys(act.days)) if (act.days[d]?.length && (!activityFrom || d < activityFrom)) activityFrom = d;
+    let base = 0; const cohort = new Map();
+    for (const [m, u] of Object.entries(users)) {
+      const ms = Date.parse(u.createdAt);
+      if (Number.isNaN(ms)) { base++; continue; }
+      let d = istDay(ms); if (d > today) d = today;
+      if (d < spanFrom) { base++; continue; }
+      row[idx.get(d)].created++;
+      if (d >= mainFrom) { const l = cohort.get(d); if (l) l.push(m); else cohort.set(d, [m]); }
+    }
+    const cnt = new Map(); const mau = new Array(W.length).fill(0);
+    for (let j = 0; j < W.length; j++) {
+      for (const m of sets[j]) cnt.set(m, (cnt.get(m) || 0) + 1);
+      if (j >= 30) for (const m of sets[j - 30]) { const c = cnt.get(m) - 1; if (c) cnt.set(m, c); else cnt.delete(m); }
+      mau[j] = cnt.size;
+    }
+    let acc = base; for (let j = 0; j < 29; j++) acc += row[j].created;
+    const all = [];
+    for (let j = 29; j < W.length; j++) {
+      const r = row[j]; acc += r.created;
+      all.push({ day: W[j], accounts: acc, newAccounts: r.created, signIns: r.signIns, firstSignIns: r.first, returningSignIns: r.signIns - r.first, people: r.people.size, dau: sets[j].size, mau30: mau[j] });
+    }
+    const cur = all.slice(all.length - days);
+    const ret = { d1: { measured: 0, returned: 0 }, d7: { measured: 0, returned: 0 }, cohorts: [] };
+    for (const d of cur.map((x) => x.day)) {
+      const list = cohort.get(d) || []; const j = idx.get(d);
+      const tracked = !!activityFrom && j + 1 <= last && W[j + 1] >= activityFrom;
+      const d1Measurable = tracked && j + 1 <= last - 1; const d7Measurable = tracked && j + 7 <= last - 1;
+      let d1Returned = 0; let d7Returned = 0;
+      if (d1Measurable) for (const m of list) { if (sets[j + 1].has(m)) d1Returned++; }
+      if (d7Measurable) for (const m of list) { for (let k = 1; k <= 7; k++) if (sets[j + k].has(m)) { d7Returned++; break; } }
+      if (d1Measurable) { ret.d1.measured += list.length; ret.d1.returned += d1Returned; }
+      if (d7Measurable) { ret.d7.measured += list.length; ret.d7.returned += d7Returned; }
+      ret.cohorts.push({ day: d, size: list.length, d1Returned, d7Returned, d1Measurable, d7Measurable });
+    }
+    const out = { from: cur[0].day, to: cur[cur.length - 1].day, days: cur, activityFrom, retention: ret, generatedAt: new Date().toISOString() };
+    if (compare) { const pv = all.slice(0, all.length - days); out.prev = pv.length === days ? { from: pv[0].day, to: pv[pv.length - 1].day, days: pv } : null; }
+    gcache.set(ck, { at: Date.now(), out });
+    if (gcache.size > 8) gcache.delete(gcache.keys().next().value);
+    return out;
+  }
+  app.get('/api/admin/growth', adminGate, (req, res) => {
+    const q = req.query.days;
+    if (q !== undefined && !(typeof q === 'string' && /^\d{1,4}$/.test(q) && Number(q) >= 1)) return res.status(400).json({ error: 'BAD_DAYS' });
+    const days = q === undefined ? 14 : Math.min(KEEP_DAYS, Number(q));
+    res.json(growth(days, req.query.compare === '1'));
+  });
+
+  // GET /api/admin/system: on / off flags and counts only. Never a key, a number or a name.
+  app.get('/api/admin/system', adminGate, async (_req, res) => {
+    const s = await sysInfo();
+    const files = [];
+    try {
+      for (const f of await fs.promises.readdir(DATA, { withFileTypes: true })) {
+        if (!f.isFile() || !/^[\w-]+\.jsonl?$/.test(f.name)) continue;
+        try { files.push({ name: f.name, kb: Math.round((await fs.promises.stat(path.join(DATA, f.name))).size / 102.4) / 10 }); } catch { /* gone */ }
+      }
+    } catch { /* no folder */ }
+    files.sort((a, b) => b.kb - a.kb);
+    res.json({
+      ai: s.ai === true, stt: s.stt === true, voice: s.voice === true, sms: s.sms === true,
+      alerts: /^https?:\/\//i.test((process.env.MOD_WEBHOOK_URL || '').trim()),
+      uptimeSeconds: Math.round(process.uptime()), queue: s.community?.queue || 0, calls: s.community?.calls || 0,
+      accounts: Object.keys(getUsers()).length, files: files.slice(0, 16), serverTime: new Date().toISOString(), env: process.env.NODE_ENV || 'development',
     });
   });
 }
-
-const PAGE = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bolo admin · Logins</title><meta name="robots" content="noindex">
-<style>
-:root{--bg:#f6f7fb;--card:#fff;--ink:#14161f;--mut:#667085;--line:#e6e8ef;--brand:#6d28d9}
-@media(prefers-color-scheme:dark){:root{--bg:#0d0f15;--card:#161924;--ink:#eef0f6;--mut:#98a2b3;--line:#262a38;--brand:#a78bfa}}
-*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-header{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0}
-h1{font-size:18px;margin:0}h2{font-size:15px;margin:22px 0 10px}.mut{color:var(--mut)}main{max-width:1100px;margin:0 auto;padding:16px 20px 40px}
-.chips{display:flex;gap:6px;margin-left:auto}.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;font:inherit}
-.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.k{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.k b{display:block;font-size:26px}.k span{color:var(--mut);font-size:13px}
-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);font-size:14px}th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.03em}
-tr:last-child td{border-bottom:0}.new{background:#dcfce7;color:#166534;border-radius:6px;padding:1px 6px;font-size:12px}
-#gate{max-width:360px;margin:12vh auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
-#gate input{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--bg);color:var(--ink);margin:10px 0}
-#gate button{width:100%;padding:11px;border:0;border-radius:10px;background:var(--brand);color:#fff;font:inherit;font-weight:600;cursor:pointer}
-.scroll{overflow-x:auto}
-</style></head><body>
-<div id="gate" hidden><h1>Bolo admin</h1><p class="mut">Enter the admin key.</p><input id="key" type="password" autocomplete="current-password"><button id="go">Open</button><p id="err" class="mut"></p></div>
-<div id="app" hidden><header><h1>Bolo · Logins</h1><span class="mut" id="asof"></span>
-<div class="chips"><button class="chip" data-d="1">Today</button><button class="chip on" data-d="7">7 days</button><button class="chip" data-d="30">30 days</button><button class="chip" data-d="90">90 days</button></div></header>
-<main><div class="grid" id="kpi"></div>
-<h2>Per day (India time)</h2><div class="scroll"><table id="daily"></table></div>
-<h2>Recent sign-ins</h2><div class="scroll"><table id="recent"></table></div>
-<h2>All accounts</h2><div class="scroll"><table id="people"></table></div></main></div>
-<script>
-const $=s=>document.querySelector(s);let days=7;
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const t=s=>s?new Date(s).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'-';
-async function load(){const k=localStorage.boloAdminKey;if(!k){$('#gate').hidden=false;$('#app').hidden=true;return}
-const r=await fetch('/api/admin/stats?days='+days,{headers:{'X-Admin-Key':k}});
-if(r.status===401){localStorage.removeItem('boloAdminKey');$('#err').textContent='Wrong key.';$('#gate').hidden=false;$('#app').hidden=true;return}
-const j=await r.json();$('#gate').hidden=true;$('#app').hidden=false;$('#asof').textContent='updated '+new Date().toLocaleTimeString('en-IN');
-const T=j.totals;$('#kpi').innerHTML=[['Accounts',T.accounts],['Sign-ins today',T.signInsToday],['New today',T.newToday],['Used app today',T.usedToday],['Sign-ins ('+j.days+'d)',T.signIns],['New ('+j.days+'d)',T.newUsers],['Used app ('+j.days+'d)',T.usedPeople]].map(([a,b])=>'<div class="k"><b>'+b+'</b><span>'+a+'</span></div>').join('');
-$('#daily').innerHTML='<tr><th>Day</th><th>Sign-ins</th><th>People signed in</th><th>New accounts</th><th>Used the app</th></tr>'+j.daily.map(d=>'<tr><td>'+d.day+'</td><td>'+d.signIns+'</td><td>'+d.people+'</td><td>'+d.newUsers+'</td><td>'+d.used+'</td></tr>').join('');
-$('#recent').innerHTML='<tr><th>When</th><th>Mobile</th><th>Name</th><th></th></tr>'+(j.recent.map(e=>'<tr><td>'+t(e.at)+'</td><td>'+esc(e.mobile)+'</td><td>'+esc(e.name)+'</td><td>'+(e.isNew?'<span class="new">new</span>':'')+'</td></tr>').join('')||'<tr><td colspan=4 class="mut">No sign-ins in this period.</td></tr>');
-$('#people').innerHTML='<tr><th>Mobile</th><th>Name</th><th>Joined</th><th>Last sign-in</th><th>Last used</th><th>Sign-ins ('+j.days+'d)</th></tr>'+j.people.map(p=>'<tr><td>'+esc(p.mobile)+'</td><td>'+esc(p.name)+'</td><td>'+t(p.createdAt)+'</td><td>'+t(p.lastLoginAt)+'</td><td>'+(p.lastUsedDay||'-')+'</td><td>'+p.signIns+'</td></tr>').join('');}
-$('#go').onclick=()=>{localStorage.boloAdminKey=$('#key').value.trim();load()};$('#key').onkeydown=e=>{if(e.key==='Enter')$('#go').click()};
-document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{days=+b.dataset.d;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));load()});
-load();setInterval(load,60000);
-</script></body></html>`;

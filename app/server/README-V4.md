@@ -175,3 +175,12 @@ travels in the first frame, never in the URL, so it does not reach the access lo
 - The JSON files are rewritten whole on change; fine for thousands of users, not for hundreds of thousands.
 - The voice catalog's names, genders and personalities are labels written for the app; they were not checked by
   listening to each voice.
+
+## Moderation (v6)
+
+Reports are no longer only appended to `reports.jsonl`: `GET /api/admin/moderation` (admin key) is a review page with
+Dismiss / Pause 24 h / Pause 7 days / Ban / Lift. Suspensions escalate by strike (24 h, then 7 days, 3rd strike also
+flags "needs review"); only an admin can ban; one `underage` report puts a 24 h hold at once for a human to decide.
+Optional Slack-style alert through `MOD_WEBHOOK_URL`. The data export has `moderation: { suspendedUntil, banned, strikes }`.
+A banned person who deletes the account stays banned when the number registers again (a hashed record, no number).
+Details, the escalation table and backup notes: `DEPLOY.md` section 9. Tests: `qa/v6-moderation.mjs`.

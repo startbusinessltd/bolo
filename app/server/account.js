@@ -36,6 +36,7 @@ export function mountAccount(app) {
       account: exportUser(mobile),
       profile: community?.profile ?? null,
       leaderboard: community ? { appearsOnLeaderboard: community.profile.privacy?.onLeaderboard === true } : null,
+      moderation: community?.moderation ?? null,
       blocked: community?.blocked ?? [],
       calls: community?.calls ?? [],
       progress: exportProgress(mobile),

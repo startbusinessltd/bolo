@@ -7,7 +7,8 @@ import { CLONE_BASE, MITHI_LANGS, REACTIONS, chunkSpeech, mithiUp, prewarm, spee
 import { mountAccount } from './account.js';
 import { authInfo, limit, mountAuth, requireAuth, allUsers } from './auth.js';
 import { mountAdmin } from './admin.js';
-import { communityInfo, mountCommunity } from './community.js';
+import { mountModeration } from './moderation.js';
+import { communityInfo, mountCommunity, modSuspended, peekProfile } from './community.js';
 import { mountProgress } from './progress.js';
 import { mountUserData } from './userdata.js';
 import { guardRoutes, keepServing, list, obj, text } from './safe.js';
@@ -23,10 +24,12 @@ app.use(securityHeaders);
 // The Android app runs from its own local origin, so the API answers cross-origin calls from the origins listed in security.js
 // (in production: https://localhost, capacitor://localhost and whatever CORS_ORIGINS adds).
 app.use((req, res, next) => {
+  // the admin routes are never callable from another origin: no CORS headers, and a browser preflight for them is refused
+  if (req.path.startsWith('/api/admin')) return req.method === 'OPTIONS' ? res.status(403).json({ error: 'CORS' }) : next();
   const o = req.headers.origin;
   if (o && ORIGINS.has(o)) {
     res.setHeader('Access-Control-Allow-Origin', o); res.setHeader('Vary', 'Origin');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Admin-Key');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
     res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
     res.setHeader('Access-Control-Expose-Headers', 'X-Tts');
     res.setHeader('Access-Control-Max-Age', '86400');
@@ -43,7 +46,11 @@ app.use((req, res, next) => {
   next();
 });
 mountAuth(app);
-mountAdmin(app, allUsers);
+mountAdmin(app, allUsers, async () => ({ ai: !!(GROQ || OPENROUTER), stt: !!GROQ, voice: await mithiState().catch(() => false), sms: authInfo().sms === true, community: communityInfo() }), (mobile) => {
+  const p = peekProfile(mobile);
+  return p ? { banned: p.banned === true, pausedUntil: modSuspended(p) ? p.suspendedUntil : 0 } : null;
+});
+mountModeration(app);
 const guard = requireAuth();
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 20 * 1024 * 1024 } });
 

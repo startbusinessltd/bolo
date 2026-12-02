@@ -29,7 +29,7 @@ export type CallStatus = 'idle' | 'connecting' | 'queued' | 'matched' | 'joining
  * OFFLINE (this phone has no connection), UNREACHABLE (no answer from Bolo: the phone's internet or the server, we
  * cannot tell), UNAVAILABLE (the server answers, so the internet is fine, but it has no call service right now).
  */
-export type CallError = '' | 'AUTH' | 'PROFILE_INCOMPLETE' | 'SUSPENDED' | 'RATE_LIMIT' | 'BUSY' | 'PREF_NEEDS_GENDER' | 'CALLS_OFF' | 'BAD_STATE' | 'MIC' | 'NO_MIC' | 'MIC_BUSY' | 'OFFLINE' | 'UNREACHABLE' | 'UNAVAILABLE' | 'CONNECT_FAILED' | 'NO_START';
+export type CallError = '' | 'AUTH' | 'PROFILE_INCOMPLETE' | 'SUSPENDED' | 'BANNED' | 'RATE_LIMIT' | 'BUSY' | 'PREF_NEEDS_GENDER' | 'CALLS_OFF' | 'BAD_STATE' | 'MIC' | 'NO_MIC' | 'MIC_BUSY' | 'OFFLINE' | 'UNREACHABLE' | 'UNAVAILABLE' | 'CONNECT_FAILED' | 'NO_START';
 /** `failed`: the connection was lost on this side. `closed`: the app was closed or reloaded during the call. */
 export interface EndedCall { callId: string; peer: Peer; seconds: number; reason: 'you' | 'peer' | 'drop' | 'timeout' | 'failed' | 'closed'; }
 /**
@@ -340,7 +340,7 @@ function onMessage(m: ServerMsg) {
       else if (searching) { clearInterval(expireTimer); closePeer(); freeMic(); useCall.setState({ status: 'error', error: code, peer: null, callId: '', accepted: false }); }
       else break;
       // also pushed unasked while searching / matched (calls switched off, profile no longer complete, suspended)
-      if (code === 'CALLS_OFF' || code === 'PROFILE_INCOMPLETE' || code === 'SUSPENDED') void api.me().catch(() => null);   // the profile changed on the server: refresh the local copy
+      if (code === 'CALLS_OFF' || code === 'PROFILE_INCOMPLETE' || code === 'SUSPENDED' || code === 'BANNED') void api.me().catch(() => null);   // the profile changed on the server: refresh the local copy
       break;
     }
     default: break;

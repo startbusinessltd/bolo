@@ -1,11 +1,12 @@
 // Shared pieces of the community-call screens (CallLobby + CallRoom).
 // Only the public identity of the other person is ever rendered here: avatar, username, language, level.
 import { motion, useReducedMotion } from 'framer-motion';
-import { Ban, Check, Flag, Loader2, Search, TriangleAlert } from 'lucide-react';
+import { Ban, Check, Flag, Loader2, PauseCircle, Search, ShieldOff, TriangleAlert } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Orb } from '@/components/Orb';
 import { Button, Sheet, spring } from '@/components/ui';
 import { ApiError, api, whyFailed, type ReportReason } from '@/lib/api';
+import { LEGAL } from '@/lib/config';
 import { REPORT_REASONS, avatarById } from '@/lib/data';
 import type { CallError, MatchPref } from '@/lib/rtc';
 import { haptic } from '@/lib/store';
@@ -183,7 +184,8 @@ export const ERROR_COPY: Record<Exclude<CallError, ''>, { title: string; body: s
   UNREACHABLE: { title: 'Cannot reach Bolo', body: 'No answer from our server. Check your internet; if it works, try again in a little while.' },
   UNAVAILABLE: { title: 'Calls are not available right now', body: 'Our server cannot set up calls at the moment. Your internet is fine, and your tutor still works. Try again in a little while.' },
   PROFILE_INCOMPLETE: { title: 'Finish your call profile', body: 'Calls need a username, your gender and an 18+ confirmation.' },
-  SUSPENDED: { title: 'Calls are paused', body: 'Calling is paused for 24 hours after several reports about this account. You can keep practising with your tutor meanwhile.' },
+  SUSPENDED: { title: 'Calls are paused for now', body: 'Your calls are paused because other learners reported a problem. You can use everything else in Bolo. Calls will be available again later.' },
+  BANNED: { title: 'Calls are turned off for this account', body: 'This account can no longer use calls because it broke the community rules. Learning with your tutor still works.' },
   RATE_LIMIT: { title: 'Too many searches', body: 'You have searched many times in a few minutes. Take a short break and try again.' },
   BUSY: { title: 'Already in a call', body: 'This account is already searching or in a call on another device. End it there, then try again.' },
   PREF_NEEDS_GENDER: { title: 'Opposite gender is not available', body: 'That preference needs Man or Woman set in your profile. You can search with Anyone instead.' },
@@ -241,3 +243,33 @@ const STARTERS: Record<string, StarterTopic[]> = {
 };
 /** Starters for a language; `native` is false when only the English ideas are available for it. */
 export const startersFor = (lang: string): { topics: StarterTopic[]; native: boolean } => (STARTERS[lang] ? { topics: STARTERS[lang], native: true } : { topics: STARTERS.en, native: false });
+
+/** "in about 5 hours" / "in about 3 days"; "later" when the end is not known. */
+export function whenText(until: number): string {
+  const ms = until - Date.now();
+  if (!(until > 0) || !Number.isFinite(ms) || ms <= 0) return 'later';
+  const h = Math.ceil(ms / 3600000);
+  if (h < 1) return 'in less than an hour';
+  if (h < 48) return `in about ${h} ${h === 1 ? 'hour' : 'hours'}`;
+  const d = Math.round(ms / 86400000);
+  return `in about ${d} ${d === 1 ? 'day' : 'days'}`;
+}
+
+/** Shown instead of the call screens when calls are paused (SUSPENDED) or turned off for good (BANNED). No search can start from here. */
+export function CallBlocked({ kind, until = 0, onOk }: { kind: 'paused' | 'banned'; until?: number; onOk: () => void }) {
+  const paused = kind === 'paused';
+  const title = paused ? 'Calls are paused for now' : 'Calls are turned off for this account';
+  const body = paused
+    ? `Your calls are paused because other learners reported a problem. You can use everything else in Bolo. Calls will be available again ${whenText(until)}.`
+    : 'This account can no longer use calls because it broke the community rules. Learning with your tutor still works.';
+  return (
+    <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="glass rounded-[28px] p-6 flex flex-col items-center text-center gap-3" role="alert">
+      <span className={`w-16 h-16 rounded-[22px] grid place-items-center ${paused ? 'bg-amber/15 text-amber' : 'bg-rose/10 text-rose'}`}>{paused ? <PauseCircle size={30} aria-hidden /> : <ShieldOff size={30} aria-hidden />}</span>
+      <h1 className="font-display font-extrabold text-[24px] leading-tight tracking-tight">{title}</h1>
+      <p className="text-[15px] text-muted leading-relaxed max-w-[320px]">{body}</p>
+      {!paused && <p className="text-[13px] text-dim">If you think this is a mistake, tell us.</p>}
+      <a href={LEGAL.support} target="_blank" rel="noopener noreferrer" aria-label="Need help? Opens the support page in a new tab" className="min-h-[44px] px-4 inline-flex items-center font-display font-bold text-[15px] text-cyan underline underline-offset-2">Need help?</a>
+      <Button onClick={onOk} aria-label="OK, go back">OK</Button>
+    </motion.div>
+  );
+}

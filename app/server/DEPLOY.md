@@ -191,3 +191,103 @@ the others: include it in the nightly backup (section 5; `userdata.json.bak` is 
 Account deletion erases the document (file and `.bak`) and the data export contains it under `savedData`.
 Limits: 600 KB per account, 120 saves and 600 reads per account per hour. Because it is one JSON file that is
 rewritten as a whole on every save, a real database (for example PostgreSQL) is needed before many thousands of users.
+
+## 9a. Admin panel (one page for everything)
+
+**Open it:** `https://api.example.com/api/admin`. (The old address `/api/admin/moderation` still works: it sends you to the Reports tab.)
+The pages are Overview, Reports, People, Activity and System. The same page works on a phone.
+
+**The key**
+- The key is the `ADMIN_KEY` environment variable (a long random value: `openssl rand -hex 24`). With no key set, the page says "Admin is not set up" and every admin route refuses.
+- **In production (`NODE_ENV=production`) a key shorter than 16 characters switches the whole admin off** (answers 503 `KEY_WEAK`, the sign-in page says the key is too short, and one warning line is written when the server starts). The rest of the API keeps working. Outside production a short key is accepted (for tests).
+- The key is typed on the sign-in page and sent only in the `X-Admin-Key` header, never in a web address. It is kept in the browser tab only (sessionStorage). "Keep me signed in on this device" keeps it in that browser (localStorage). Sign out removes both.
+- Wrong keys are counted per IP address: after 10 in 15 minutes the server answers 429 `TOO_MANY` (even for the right key) until the 15 minutes are over, and the page says "Too many tries. Try again in N minutes." A correct sign-in does not reset anyone's count. `ADMIN_FAIL_MAX` changes the 10 (for tests).
+- The admin routes send no CORS headers and refuse a browser preflight, so another website cannot call them from a visitor's browser. All admin answers are `Cache-Control: no-store`; the page has a strict Content-Security-Policy.
+
+**What each page shows**
+- Overview: numbers for today, the **App growth** card (below), the cases that need a person (under-age reports, "needs review"), and the newest sign-ins.
+- Reports: the cases (people who were reported). Filters Open, Needs review, Paused, Banned, All with counts; search by username. Click a case for the timeline of reports and the buttons Dismiss, Pause 24 h, Pause 7 days, Ban, Lift (described in section 9). Ban and Lift ask "are you sure". After an action a message appears and the list updates.
+- People: every account (name, masked number, joined, last sign-in, last used, sign-ins in the chosen 7/30/90 days, a badge if paused or banned). Read-only. Searchable (name or number) and sortable.
+- Activity: tab "Moderation actions" (the audit log, newest first) and tab "Sign-ins to admin" (admin sign-ins and wrong keys).
+- System: green or amber tiles for AI chat, speech to text, the studio voice server, SMS, the alert webhook, plus uptime, people waiting, live calls, accounts and the size of the data files. An amber tile says which setting to change (`GROQ_API_KEY`, `OPENROUTER_API_KEY`, `MITHI_URL`, `FAST2SMS_API_KEY`, `MOD_WEBHOOK_URL`). It never shows a key, number or name.
+
+**The App growth card (Overview)**
+Six tabs, a range (14, 30 or 90 days) and a chart type (Bars, Line, Area, Table). Everything is in India time and made only from numbers the server already keeps; nothing is estimated. Days before activity was first recorded are left empty (never drawn as zero).
+- **Growth** = how many accounts you have at the end of each day. It counts the accounts that still exist (an account that was deleted is not in the list, so the past line does not include it). Tiles: total now, new in the range, growth % (only when there were accounts before the range started; otherwise just "+N").
+- **New accounts** = accounts created each day (the account's `createdAt`).
+- **Sign-ins** = how many sign-ins happened each day, plus a thin line for how many *different* people that was. A person who signs in three times counts three sign-ins and one person.
+- **Daily active** (DAU) = different people who used the app that day (anyone in that day's "used the app" list, plus anyone who signed in). The line is the average of the last 7 days and only starts once 7 days of data exist.
+- **Stickiness** = DAU divided by the different people active in the 30 days up to that day (DAU/MAU), as a percentage: "how many of your monthly users come back on a typical day". With less than 30 days of history the monthly number is smaller than the real one, so stickiness looks higher than it is (the card says so).
+- **Retention** = of the accounts created in the range, the share who came back on a *later* India day. **D1** = used the app the next day. **D7** = used the app on any of the next 7 days. An account counts as "came back" only if it appears in the activity of a later day. Only complete days are used: an account must be at least 2 days old for D1 and 8 days old for D7, and activity must have been recorded for that day; younger accounts are left out of that number (the card says so). With nothing measurable the card says "Not enough data yet. Check back in a week."
+- Limits: activity (sign-ins, used-the-app days) is kept 90 days, so every activity view and every comparison stops there; deleted accounts are not counted anywhere; "today" is not over yet, so it is drawn lighter and left out of averages and comparisons.
+
+**View options** (the **View** button on the card, plus the chart type, Full screen and Download CSV buttons). The choices are remembered per device in the browser (`localStorage` key `boloAdminChart`).
+- **Bars / Line / Area / Table**: four ways to look at the same numbers. The table is sortable (click a column), newest first, with a total or average row; on a phone it becomes cards with a sort menu.
+- **Group by Day / Week / Month**: adds days up into Monday-start weeks (offered from the 30-day range) or months (90-day range). Averages stay averages. A week or month that is not finished, or only partly inside the range, is drawn lighter and marked "so far" so it is not mistaken for a drop.
+- **Compare with the previous period**: draws the same number of days just before the range as a dashed, lighter series and shows "+25% vs the previous 14 days" (or "new" when the earlier period was zero). Today is left out on both sides. Only possible when the 90 kept days cover both periods (14 and 30 days) and, for activity views, when activity was recorded back then; otherwise the switch is off and says why. Not for Retention.
+- **Running total** (New accounts, Sign-ins): adds up day by day.
+- **Split: new vs returning** (Sign-ins): stacked bars of first sign-ins of new accounts (`isNew`) and sign-ins of returning people.
+- **Full screen**: the chart or table large in a dialog (Esc closes, focus stays inside).
+- **Download CSV**: saves the numbers of the current view (counts and dates only, no names or numbers) as `bolo-growth-<tab>-<range>d.csv`; made in the browser. A cell that starts with = + - or @ gets a leading apostrophe so a spreadsheet cannot run it as a formula.
+
+**The endpoint:** `GET /api/admin/growth?days=14|30|90[&compare=1]` (same key, brute-force limit, weak-key rule, `no-store` and no-CORS rules as every admin route). `days` is a whole number from 1 (more than 90 is cut to the 90 kept; default 14; anything else answers 400 `BAD_DAYS`). It returns counts only: `{ from, to, days:[{ day, accounts, newAccounts, signIns, firstSignIns, returningSignIns, people, dau, mau30 }], activityFrom, retention:{ d1:{measured,returned}, d7:{...}, cohorts:[{ day, size, d1Returned, d7Returned, d1Measurable, d7Measurable }] }, generatedAt }`, plus `prev` (the same days shape for the period before) only with `compare=1`, and `null` when 90 kept days cannot cover two periods. It is built in one pass (sets per day, a sliding 30-day window), cached for about 10 seconds per `days`/`compare`, and measured at well under 300 ms for 5,000 accounts and 60 days of activity (a few ms when cached).
+
+**Paging and speed:** lists are paged on the server (`limit` 1 to 200, default 50, plus `offset` and `search`; the page asks for 24 cases or 50 people at a time), so a very large database never sends thousands of rows. Totals and counts are always for everybody. The per-day numbers and the case list are cached for about 10 seconds, so several admins with auto refresh (every 60 s while the tab is visible) do not load the server. The reports and audit files are read from their end only (last 1 MB and 256 KB). An action sent twice with the same `requestId` is done once.
+
+**What is logged:** `moderation-actions.jsonl` (every admin action, no numbers) and `admin-access.jsonl` (each admin sign-in and each wrong key: time, result and the first 8 characters of a hash of the IP; never the key or the IP; 512 KB, then rotated to `.1`). Include both in the nightly backup.
+
+**Runbook: "a person was reported as under-age"**
+1. You get a chat alert (if `MOD_WEBHOOK_URL` is set), or open the admin: the Reports badge and the "Needs attention" card on Overview show it. The person is already on a 24 hour hold.
+2. Open Reports and click the red "Under-age" case. Read the timeline: who reported, how long the call was, whether it was counted.
+3. Decide. Believe the reports: type a short note and press **Ban** (confirm). Not sure: press **Pause 7 days** to keep them out while you check. Wrong report: press **Dismiss**, and **Lift** if the hold should end now.
+4. The action appears in Activity with your note. Nothing else is needed.
+
+## 9. Moderation (reports, pauses, bans)
+
+**Open the page:** `https://api.example.com/api/admin#/reports` (section 9a has the key rules, which apply to every admin page). The key is the `ADMIN_KEY` environment variable: set it to a long random value (`openssl rand -hex 24`) in
+`.env` or the service file. **With no `ADMIN_KEY` set, every admin route (Logins and Reports) refuses everything.**
+The page lists people who were reported, newest first; people who need a decision (under-age reports, third strike)
+come first. "Open" = at least one report nobody has decided on; "All" also shows banned people and old decisions.
+Mobile numbers are shown masked (`98xxxx3210`); the `uid` is the handle.
+
+**Buttons**
+
+| Button | What it does |
+| --- | --- |
+| Dismiss | The report is not a problem. It is marked dismissed, no longer counts toward the automatic 3-reporter pause, and the "needs review" flag goes. An existing pause is not ended (use Lift for that). |
+| Pause 24 h / Pause 7 days | Pauses the person for that time, adds one strike, clears "needs review", marks the reports as acted on, and ends any call or search they have. |
+| Ban | Permanent. They cannot search or start calls (they can still sign in and read). Asks "are you sure". Ends their call or search. |
+| Lift | Ends a pause or a ban and clears "needs review". Strikes stay on the record. |
+
+An optional note (up to 300 characters) is kept with the decision.
+
+**Escalation (automatic, when 3 different people report the same person within 7 days)**
+
+| Strike | Pause | Extra |
+| --- | --- | --- |
+| 1st | 24 hours | |
+| 2nd | 7 days | |
+| 3rd and later | 7 days | marked "needs review" and an alert is sent |
+
+**Only an admin can ban.** The system never bans by itself, so a crowd of false reports cannot ban anybody.
+**Under-age reports:** one report with the reason `underage` (first report by that person in 7 days, about a call from the
+last 7 days) puts the person on a 24 hour hold at once, marks "needs review" and sends an alert. The hold ends by itself
+after 24 hours unless an admin acts (Ban, a longer pause, Dismiss or Lift).
+
+**Alerts (optional):** set `MOD_WEBHOOK_URL` to a Slack incoming-webhook URL (Discord: add `/slack` to its webhook URL;
+Microsoft Teams: through a Workflows/Power Automate webhook that accepts `{ "text": "..." }`). The server posts a short
+message for an under-age report, an automatic pause, a case that reaches "needs review" and an admin ban. No mobile
+numbers in it. Set `PUBLIC_URL` (for example `https://api.example.com`) to add a link to the page. At most one alert per
+person per hour; a failed or slow webhook (5 s limit) is only logged and never affects users.
+
+**Deleted accounts:** when a banned person (or one with 2 or more strikes) deletes the account, a small record
+(a keyed hash of the number, the ban flag, the strikes and the date; no number, no name) is kept in `moderation.json`
+so the same number cannot start clean. It is applied again when that number registers. **Lift removes it**, but Lift needs
+the person's `uid`, which only exists for a live profile: for a record whose account was deleted, first let them register
+again (they sign in and the new account shows up), then Lift that new account. The record is keyed with the server secret
+(`AUTH_SECRET`): changing the secret makes old records unreadable.
+
+**Files and backup:** `moderation.json` (decisions and the records above, plus `.bak` made at each start),
+`reports.jsonl` (every report; newest 5000 lines are shown) and `moderation-actions.jsonl` (an audit log of every admin
+action: time, action, uid, username, note, report ids, never a number; about 2 MB then rotated to `.1`). Include all of
+them in the nightly backup (section 5).

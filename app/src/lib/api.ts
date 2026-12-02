@@ -69,7 +69,7 @@ const text = (v: unknown) => (typeof v === 'string' ? v : '');
 const tidyMe = (me: Me): Me => ({
   ...me, username: text(me.username), gender: (['male', 'female', 'other', 'na'] as string[]).includes(me.gender) ? me.gender : '', adult: me.adult === true, avatar: text(me.avatar),
   level: text(me.level), learnLang: text(me.learnLang), interests: Array.isArray(me.interests) ? me.interests.filter((x) => typeof x === 'string') : [],
-  callReady: me.callReady === true, needsUsername: me.needsUsername === true, suspendedUntil: fin(me.suspendedUntil),
+  callReady: me.callReady === true, needsUsername: me.needsUsername === true, suspendedUntil: fin(me.suspendedUntil), ...(me.banned === true ? { banned: true } : {}),
 });
 /** The same for the answer to a progress event. */
 const tidyResult = (r: EventResult): EventResult => ({
@@ -92,7 +92,7 @@ export interface Analysis { degraded?: boolean; tooShort?: boolean; fluency?: nu
 export interface Explain { title: string; rule: string; examples: string[]; tryThis: string; }
 
 // ---- v4: community identity, rewards, voices (shapes are fixed by CONTRACT-V4.md) ----
-export interface Me { uid: string; username: string; gender: Gender; adult: boolean; avatar: string; level: string; learnLang: string; interests: string[]; privacy: Privacy; callReady: boolean; /** the username now gives the real name away: a new one must be chosen before calls work */ needsUsername?: boolean; suspendedUntil: number; }
+export interface Me { /** present (true) only on an account that moderation has turned calls off for */ banned?: boolean; uid: string; username: string; gender: Gender; adult: boolean; avatar: string; level: string; learnLang: string; interests: string[]; privacy: Privacy; callReady: boolean; /** the username now gives the real name away: a new one must be chosen before calls work */ needsUsername?: boolean; suspendedUntil: number; }
 export interface PublicUser { uid: string; username: string; avatar: string; }
 export type ReportReason = 'harassment' | 'inappropriate' | 'spam' | 'underage' | 'personal_info' | 'other';
 export type Skill = 'vocabulary' | 'grammar' | 'pronunciation' | 'listening' | 'speaking' | 'conversation';

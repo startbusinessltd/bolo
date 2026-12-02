@@ -8,6 +8,7 @@ import { WebSocketServer } from 'ws';
 import { limit, onAuth, requireAuth, verifyToken } from './auth.js';
 import { wsOriginOk } from './security.js';
 import { DATA, jsonStore } from './store.js';
+import { alertMod, alertName, modDb, safetyFlags, safetyKey } from './modcore.js';
 import { usageOf } from './usage.js';
 
 const num = (name, def) => { const v = Number(process.env[name]); return Number.isFinite(v) && v > 0 ? v : def; };
@@ -19,6 +20,7 @@ export const AVATARS = ['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a8'];       /
 const REASONS = ['harassment', 'inappropriate', 'spam', 'underage', 'personal_info', 'other'];
 const WEEK_MS = 7 * 86400000;
 const SUSPEND_MS = 24 * 3600000;
+const SUSPEND_LONG_MS = 7 * 86400000;           // 2nd strike and later
 const BLOCKS_MAX = 500;
 const NAME_HOLD_MS = 14 * 86400000;               // a username its owner left cannot be taken by someone else for this long
 
@@ -34,7 +36,10 @@ export function profileOf(mobile) {
   if (!p) {
     let uid;
     do { uid = `u${crypto.randomBytes(9).toString('base64url')}`; } while (byUid.has(uid));
-    p = profiles[mobile] = { uid, username: '', gender: '', adult: false, avatar: '', level: '', learnLang: 'en', interests: [], privacy: { showLevel: true, allowCalls: true, onLeaderboard: false }, blocked: [], reports: [], suspendedUntil: 0, createdAt: Date.now() };
+    p = profiles[mobile] = { uid, username: '', gender: '', adult: false, avatar: '', level: '', learnLang: 'en', interests: [], privacy: { showLevel: true, allowCalls: true, onLeaderboard: false }, blocked: [], reports: [], suspendedUntil: 0, strikes: 0, createdAt: Date.now() };
+    // the same number comes back after an account with a ban or 2+ strikes was deleted: the record kept for that (no number, no name) applies again
+    const flag = safetyFlags[safetyKey(mobile)];
+    if (flag) { if (flag.banned === true) p.banned = true; if (Number.isInteger(flag.strikes) && flag.strikes > 0) p.strikes = flag.strikes; }
     byUid.set(uid, mobile);
     db.save();
   }
@@ -43,10 +48,10 @@ export function profileOf(mobile) {
 const callReady = (p) => !!p.username && !p.usernameReview && p.adult === true && GENDERS.includes(p.gender);
 const suspended = (p, now = Date.now()) => (p.suspendedUntil || 0) > now;
 /** Why this account may not search or be matched right now (an error code), or null. */
-const gate = (p, now = Date.now()) => (!callReady(p) ? 'PROFILE_INCOMPLETE' : suspended(p, now) ? 'SUSPENDED' : !p.privacy.allowCalls ? 'CALLS_OFF' : null);
+const gate = (p, now = Date.now()) => (!callReady(p) ? 'PROFILE_INCOMPLETE' : p.banned === true ? 'BANNED' : suspended(p, now) ? 'SUSPENDED' : !p.privacy.allowCalls ? 'CALLS_OFF' : null);
 export function meOf(mobile) {
   const p = profileOf(mobile);
-  return { uid: p.uid, username: p.username, gender: p.gender, adult: p.adult === true, avatar: avatarOf(p), level: levelOf(p), learnLang: p.learnLang, interests: p.interests, privacy: { ...p.privacy }, callReady: callReady(p), needsUsername: p.usernameReview === true, suspendedUntil: suspended(p) ? p.suspendedUntil : 0 };
+  return { uid: p.uid, username: p.username, gender: p.gender, adult: p.adult === true, avatar: avatarOf(p), level: levelOf(p), learnLang: p.learnLang, interests: p.interests, privacy: { ...p.privacy }, callReady: callReady(p), needsUsername: p.usernameReview === true, suspendedUntil: suspended(p) ? p.suspendedUntil : 0, ...(p.banned === true ? { banned: true } : {}) };
 }
 /** The CEFR level saved on the profile, or '' when it was never measured (a new profile has none; nothing is guessed). */
 const levelOf = (p) => (LEVELS.includes(p.level) ? p.level : '');
@@ -441,6 +446,14 @@ function dropFromQueue(mobile, code) {
   fail(c, code);
 }
 
+/** A person who may no longer take part (paused or banned): out of the queue, a pending match cancelled, a running call ended; the socket is told why. */
+function stopActivity(mobile, code) {
+  const c = live.get(mobile);
+  if (!c) return;
+  if (c.state === 'call') { endCall(c.match, c, 'end'); fail(c, code); }
+  else dropFromQueue(mobile, code);
+}
+
 /**
  * `mobile` blocked or reported `peer`: whatever the two have going right now stops. A pending match is cancelled
  * (`ended` reason `you` here, `declined` there and the other side keeps searching); a running call ends for both.
@@ -501,6 +514,8 @@ export async function eraseCommunity(mobile) {
   const p = profiles[mobile];
   const uid = p?.uid;
   if (p) {
+    // a banned person, or one with 2+ strikes, must not get a clean start by deleting the account: a tiny record keyed by a hash of the number (no number, no name) is kept
+    if (p.banned === true || (p.strikes || 0) >= 2) safetyFlags[safetyKey(mobile)] = { banned: p.banned === true, strikes: p.strikes || 0, at: new Date().toISOString() };
     delete profiles[mobile]; byUid.delete(uid);
     const k = p.username ? nameKey(p.username) : '';
     if (k && byName.get(k) === mobile) byName.delete(k);
@@ -514,6 +529,7 @@ export async function eraseCommunity(mobile) {
   callDb.scrubBak((v) => { if (Array.isArray(v)) for (const r of v) { if (r.a === mobile) r.a = GONE; if (r.b === mobile) r.b = GONE; } });
   await db.flush();
   await callDb.flush();
+  await modDb.flush();
   await anonymiseReports(mobile);
 }
 
@@ -521,12 +537,38 @@ export async function eraseCommunity(mobile) {
 export function exportCommunity(mobile) {
   const p = profiles[mobile];
   if (!p) return null;
-  const { reports, oldNames, blocked, ...profile } = p;
+  const { reports, oldNames, blocked, needsReview, suspendedAt, ...profile } = p;
   return {
     profile,
+    moderation: { suspendedUntil: suspended(p) ? p.suspendedUntil : 0, banned: p.banned === true, strikes: p.strikes || 0 },
     blocked: (blocked || []).map((uid) => profiles[byUid.get(uid)]).filter(Boolean).map(publicUser),
     calls: rows.filter((c) => c.a === mobile || c.b === mobile).map((c) => ({ id: c.id, at: c.at, start: c.start, seconds: c.seconds || 0, lang: c.lang, mode: c.mode, end: c.end || null, yourRating: c.fb?.[c.a === mobile ? 'a' : 'b'] ?? null })),
   };
+}
+
+// ---------------------------------------------------------------- what moderation.js (the admin tools) may do
+export const modFind = (uid) => { const mobile = typeof uid === 'string' ? byUid.get(uid) : null; return mobile && profiles[mobile] ? { mobile, p: profiles[mobile] } : null; };
+export const modProfiles = () => Object.entries(profiles);
+export const modSuspended = suspended;
+export const modFlush = () => db.flush();
+/** Take back the report entries that count toward an automatic suspension (a dismissed report no longer counts). `entries` = [{ by: reporter uid, at: ms }]. */
+export function modUncount(p, entries) {
+  if (!Array.isArray(p.reports) || !entries.length) return;
+  p.reports = p.reports.filter((r) => !entries.some((e) => e.by === r.by && e.at === r.at));
+}
+/** An admin pause, ban or lift. Ends whatever the person has going now. `kind`: 'suspend_24h' | 'suspend_7d' | 'ban' | 'lift' | 'clear_review'. */
+export function modApply(mobile, p, kind, now = Date.now()) {
+  if (kind === 'suspend_24h' || kind === 'suspend_7d') {
+    p.strikes = (p.strikes || 0) + 1; p.suspendedAt = now; p.suspendedUntil = now + (kind === 'suspend_24h' ? SUSPEND_MS : SUSPEND_LONG_MS); delete p.needsReview;
+    stopActivity(mobile, 'SUSPENDED');
+  } else if (kind === 'ban') {
+    p.banned = true; delete p.needsReview;
+    stopActivity(mobile, 'BANNED');
+  } else if (kind === 'lift') {
+    p.suspendedUntil = 0; delete p.banned; delete p.needsReview;
+    delete safetyFlags[safetyKey(mobile)];                        // the kept record of an earlier deletion goes too
+    modDb.save();
+  } else if (kind === 'clear_review') delete p.needsReview;
 }
 
 export const communityInfo = () => ({ queue: queue.length, calls: [...matches.values()].filter((m) => m.startAt).length });
@@ -622,13 +664,29 @@ export function mountCommunity(app, server) {
     const counted = !reports.some((r) => r.by === me.uid) && now - (call.at || call.start || 0) < WEEK_MS;
     if (counted) reports.push({ by: me.uid, at: now, reason });
     them.reports = reports;
-    const lastSuspension = (them.suspendedUntil || 0) - SUSPEND_MS;      // when the last suspension began
-    const willSuspend = counted && !suspended(them, now) && reports.filter((r) => r.at > lastSuspension).length >= 3;       // 3 distinct reporters in 7 days
-    if (willSuspend) them.suspendedUntil = now + SUSPEND_MS;
+    // an under-age report is never left to the 3-reporter rule: the person is put on a 24 h hold at once and a human decides
+    let alertText = '';
+    if (counted && reason === 'underage' && them.banned !== true) {
+      if (!suspended(them, now)) { them.strikes = (them.strikes || 0) + 1; them.suspendedAt = now; }
+      them.suspendedUntil = Math.max(them.suspendedUntil || 0, now + SUSPEND_MS);       // never shortens a longer pause
+      them.needsReview = true;
+      alertText = `Under-age report: ${alertName(them.username)} is on a 24 hour hold until a person reviews it (${reports.length} report(s) in 7 days).`;
+      stopActivity(m, 'SUSPENDED');
+    }
+    const lastSuspension = them.suspendedAt || (them.suspendedUntil ? them.suspendedUntil - SUSPEND_MS : 0);       // when the last suspension began
+    const willSuspend = counted && them.banned !== true && !suspended(them, now) && reports.filter((r) => r.at > lastSuspension).length >= 3;       // 3 distinct reporters in 7 days
+    if (willSuspend) {
+      them.strikes = (them.strikes || 0) + 1;                          // 1st = 24 h, 2nd and later = 7 days; an automatic step is never a permanent ban
+      them.suspendedAt = now;
+      them.suspendedUntil = now + (them.strikes === 1 ? SUSPEND_MS : SUSPEND_LONG_MS);
+      alertText = `Automatic pause: ${alertName(them.username)} was reported by 3 different people in 7 days (strike ${them.strikes}, ${them.strikes === 1 ? '24 hours' : '7 days'}).`;
+      if (them.strikes >= 3) { them.needsReview = true; alertText += ' This is the 3rd strike or more: it needs a person to review it.'; }
+      stopActivity(m, 'SUSPENDED');
+    }
+    if (alertText) alertMod(them.uid, alertText);
     // the review file is server-side only; it is the one place the two mobile numbers are written together
-    const line = { at: new Date(now).toISOString(), callId, reason, callSeconds: call.seconds || 0, reporter: { mobile: req.user.mobile, uid: me.uid, username: me.username }, reported: { mobile: m, uid: them.uid, username: them.username }, counted, suspended: willSuspend };
+    const line = { id: crypto.randomBytes(6).toString('hex'), at: new Date(now).toISOString(), callId, reason, callSeconds: call.seconds || 0, reporter: { mobile: req.user.mobile, uid: me.uid, username: me.username }, reported: { mobile: m, uid: them.uid, username: them.username }, counted, suspended: willSuspend };
     try { await onReports(() => fs.promises.appendFile(REPORTS, `${JSON.stringify(line)}\n`, { mode: 0o600 })); } catch (e) { console.error('report append failed', e.message); }
-    if (willSuspend) dropFromQueue(m, 'SUSPENDED');
     await db.flush();
     res.json({ ok: true });
   });

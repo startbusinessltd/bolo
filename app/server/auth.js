@@ -59,6 +59,8 @@ export function national(input) {
   return /^[6-9]\d{9}$/.test(d) ? d : null;
 }
 const hmac = (s) => crypto.createHmac('sha256', SECRET).update(s).digest('base64url');
+/** A one-way fingerprint of `s` keyed with the server secret (hex). The same input gives the same answer; without the secret it cannot be reversed or guessed. */
+export const fingerprint = (s) => crypto.createHmac('sha256', SECRET).update(`fp:${s}`).digest('hex');
 const safeEq = (a, b) => { const x = Buffer.from(a); const y = Buffer.from(b); return x.length === y.length && crypto.timingSafeEqual(x, y); };
 
 function sign(mobile) {
