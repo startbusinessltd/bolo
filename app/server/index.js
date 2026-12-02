@@ -5,7 +5,8 @@ import express from 'express';
 import multer from 'multer';
 import { CLONE_BASE, MITHI_LANGS, REACTIONS, chunkSpeech, mithiUp, prewarm, speech, stats as ttsStats, warmCommon } from './tts.js';
 import { mountAccount } from './account.js';
-import { authInfo, limit, mountAuth, requireAuth } from './auth.js';
+import { authInfo, limit, mountAuth, requireAuth, allUsers } from './auth.js';
+import { mountAdmin } from './admin.js';
 import { communityInfo, mountCommunity } from './community.js';
 import { mountProgress } from './progress.js';
 import { guardRoutes, keepServing, list, obj, text } from './safe.js';
@@ -24,7 +25,7 @@ app.use((req, res, next) => {
   const o = req.headers.origin;
   if (o && ORIGINS.has(o)) {
     res.setHeader('Access-Control-Allow-Origin', o); res.setHeader('Vary', 'Origin');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Admin-Key');
     res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
     res.setHeader('Access-Control-Expose-Headers', 'X-Tts');
     res.setHeader('Access-Control-Max-Age', '86400');
@@ -41,6 +42,7 @@ app.use((req, res, next) => {
   next();
 });
 mountAuth(app);
+mountAdmin(app, allUsers);
 const guard = requireAuth();
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 20 * 1024 * 1024 } });
 

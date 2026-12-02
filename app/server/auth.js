@@ -4,6 +4,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { DATA, jsonStore } from './store.js';
+import { recordLogin, recordUse } from './admin.js';
 
 const PROD = process.env.NODE_ENV === 'production';
 const SECRET_FILE = path.join(DATA, '.secret');
@@ -115,7 +116,7 @@ export function requireAuth(always = false) {
   return (req, res, next) => {
     const h = req.headers.authorization || '';
     const user = h.startsWith('Bearer ') ? verifyToken(h.slice(7)) : null;
-    if (user) { req.user = user; return next(); }
+    if (user) { req.user = user; recordUse(user.mobile); return next(); }
     if (!always && !AUTH_REQUIRED) return next();
     res.status(401).json({ error: 'SIGN_IN' });
   };
@@ -182,6 +183,7 @@ export function mountAuth(app) {
     const now = new Date().toISOString();
     users[mobile] = { name: '', v: 0, createdAt: now, ...users[mobile], lastLoginAt: now };
     await saveUsers();
+    recordLogin(mobile, isNew);
     console.log(`sign-in ${mask(mobile)}${isNew ? ' (new)' : ''}`);
     res.json({ token: sign(mobile), user: { mobile, name: users[mobile].name || '', isNew } });
   });
@@ -217,4 +219,5 @@ export function exportUser(mobile) {
   return u ? { mobile, name: u.name || '', createdAt: u.createdAt || null, lastLoginAt: u.lastLoginAt || null } : null;
 }
 
+export const allUsers = () => users;
 export const authInfo = () => ({ required: AUTH_REQUIRED, sms: !!SMS.key, users: Object.keys(users).length });

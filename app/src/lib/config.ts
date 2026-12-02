@@ -2,6 +2,8 @@
 // the Android app is built with VITE_API_BASE=https://<host> because it runs from its own local origin.
 export const API_BASE: string = ((import.meta as unknown as { env: Record<string, string | undefined> }).env.VITE_API_BASE || '').replace(/\/$/, '');
 export const apiUrl = (path: string) => `${API_BASE}${path}`;
+/** Google Play build (VITE_PLAY_BUILD=true): no paid plans or prices anywhere (Play Billing policy); everyone gets the full app. */
+export const PLAY_BUILD = ((import.meta as unknown as { env: Record<string, string | undefined> }).env.VITE_PLAY_BUILD || '') === 'true';
 
 /** Session token of the signed-in user (kept in the persisted store, mirrored here so non-React code can read it). */
 let token = '';

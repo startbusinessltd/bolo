@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { setAuthToken } from './config';
+import { PLAY_BUILD, setAuthToken } from './config';
 import type { LangCode } from './data';
 import type { ProgressEvent } from './api';
 
@@ -114,7 +114,7 @@ const initial = {
   slots: [{ id: 'morning', on: true, time: '08:00' }, { id: 'lunch', on: true, time: '13:00' }, { id: 'night', on: false, time: '21:30' }] as Slot[],
   dailyGoal: 10,
   settings: { correctionStyle: 'balanced', correctionMode: 'after', speed: 1, subtitles: true, emotionAdaptive: true, haptics: true, smartReminders: true, theme: 'light' } as Settings,
-  plan: 'free' as 'free' | 'pro' | 'family',
+  plan: (PLAY_BUILD ? 'pro' : 'free') as 'free' | 'pro' | 'family',
   xp: 0, streak: 0, lastActiveDay: '', minutesToday: 0, todayKey: dayKey(),
   sessions: [] as Session[], vocab: [] as VocabCard[], memory: [] as string[], mastered: [] as string[],
   storyProgress: 0, pendingCelebration: null as State['pendingCelebration'],
@@ -176,7 +176,7 @@ export const useStore = create<State>()(
         set({ ...initial, todayKey: dayKey(), ...(keepDevice ? { micGranted: s.micGranted, settings: { ...initial.settings, theme: s.settings.theme, haptics: s.settings.haptics } } : {}) });
       },
     }),
-    { name: 'bolo-v1', merge: (saved, cur) => { const p = sane((saved || {}) as Partial<State>); return { ...cur, ...p, settings: { ...cur.settings, ...(p.settings || {}) }, privacy: { ...cur.privacy, ...(p.privacy || {}) } }; } },
+    { name: 'bolo-v1', merge: (saved, cur) => { const p = sane((saved || {}) as Partial<State>); return { ...cur, ...p, settings: { ...cur.settings, ...(p.settings || {}) }, privacy: { ...cur.privacy, ...(p.privacy || {}) }, ...(PLAY_BUILD ? { plan: 'pro' as const } : {}) }; } },
   ),
 );
 

@@ -1,7 +1,7 @@
 import { AnimatePresence, MotionConfig, PresenceContext, useIsPresent, usePresence } from 'framer-motion';
 import { Suspense, lazy, useContext, useEffect, useLayoutEffect, useMemo, useRef, type ReactNode } from 'react';
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
-import { onSessionExpired } from '@/lib/config';
+import { PLAY_BUILD, onSessionExpired } from '@/lib/config';
 import { useStore } from '@/lib/store';
 
 import Splash from '@/screens/Splash';
@@ -160,7 +160,7 @@ export default function App() {
               <Route path="/timeline" element={<Gate><Timeline /></Gate>} />
               <Route path="/galaxy" element={<Gate><Galaxy /></Gate>} />
               <Route path="/profile" element={<Gate><Profile /></Gate>} />
-              <Route path="/membership" element={<Gate><Membership /></Gate>} />
+              <Route path="/membership" element={PLAY_BUILD ? <Navigate to="/home" replace /> : <Gate><Membership /></Gate>} />
               <Route path="/call" element={<Gate><IncomingCall /></Gate>} />
               <Route path="/identity" element={<Authed><Identity /></Authed>} />
               <Route path="/voices" element={<Authed><VoiceSelect /></Authed>} />

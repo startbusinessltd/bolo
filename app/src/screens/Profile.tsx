@@ -8,7 +8,7 @@ import { MiniOrb } from '@/components/Orb';
 import { useOldServer } from '@/components/Safety';
 import { Button, Chip, EmptyState, IconButton, Screen, Sheet, Skeleton, Slider, Stepper, Toggle, goToLogin, item, stagger } from '@/components/ui';
 import { api, whyFailed } from '@/lib/api';
-import { APP_VERSION, LEGAL, serverIsOld } from '@/lib/config';
+import { APP_VERSION, LEGAL, PLAY_BUILD, serverIsOld } from '@/lib/config';
 import { flushBeforeLeaving } from '@/lib/owed';
 import { EXPLAIN_LANGS, LANGUAGES, PLANS, companionById, langByCode } from '@/lib/data';
 import { callReady, haptic, levelFromXp, measuredLevel, useStore, type Settings } from '@/lib/store';
@@ -161,7 +161,7 @@ export default function Profile() {
   ];
   const setSpeed = (v: number) => setSettings({ speed: Math.round(Math.max(0.6, Math.min(1.2, v)) * 10) / 10 });
   const level = measuredLevel(s.dna);
-  const meta = [langByCode(s.learnLang).name, level || null, `Level ${lv.level}`, s.streak > 0 ? `${s.streak}-day streak` : null, planName].filter(Boolean).join(' · ');
+  const meta = [langByCode(s.learnLang).name, level || null, `Level ${lv.level}`, s.streak > 0 ? `${s.streak}-day streak` : null, PLAY_BUILD ? null : planName].filter(Boolean).join(' · ');
 
   return (
     <Screen nav>
@@ -175,7 +175,7 @@ export default function Profile() {
                 <div className="font-display font-extrabold text-[20px] leading-tight truncate">{s.name || 'You'}</div>
                 <div className="text-[12px] text-white/75 mt-0.5 truncate">{s.username ? `Community name: ${s.username}` : 'No community name'}</div>
               </div>
-              {s.plan === 'free' ? (
+              {PLAY_BUILD ? null : s.plan === 'free' ? (
                 <button onClick={() => navigate('/membership')} className="btn-mango shrink-0 whitespace-nowrap min-h-[44px] px-3.5 rounded-[14px] font-display font-extrabold text-[14px] inline-flex items-center gap-1.5"><Crown size={15} aria-hidden />Go Pro</button>
               ) : (
                 <span className="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-white/20 text-[13px] font-bold"><Crown size={14} aria-hidden />{planName}</span>
@@ -286,7 +286,7 @@ export default function Profile() {
 
         <Group>Account</Group>
         <RowCard>
-          <Row flat icon={<Crown size={19} />} tint="bg-amber/15 text-amber" title={`${planName} plan`} sub={s.plan === 'free' ? 'Unlock every language and companion' : 'Manage your plan'} onClick={() => navigate('/membership')} />
+          {!PLAY_BUILD && <Row flat icon={<Crown size={19} />} tint="bg-amber/15 text-amber" title={`${planName} plan`} sub={s.plan === 'free' ? 'Unlock every language and companion' : 'Manage your plan'} onClick={() => navigate('/membership')} />}
           <Row flat icon={<Smartphone size={19} />} tint="bg-violet/15 text-violet" title={<span className="tabular-nums">{mobile || 'Mobile number'}</span>} sub="Your talks, words and settings stay on this device" />
           <Row flat icon={<Mic size={19} />} tint="bg-cyan/10 text-cyan" title={s.name ? `Your name: ${s.name}` : 'Add your name'} sub={s.name ? 'Say it again to change it' : 'Say it once, no typing'} onClick={() => navigate('/account?from=profile')} />
         </RowCard>
