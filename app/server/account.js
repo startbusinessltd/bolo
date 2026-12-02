@@ -5,6 +5,7 @@ import { exportUser, flushUsers, hasUser, limit, removeUser, requireAuth } from 
 import { eraseCommunity, exportCommunity } from './community.js';
 import { eraseProgress, exportProgress } from './progress.js';
 import { DATA } from './store.js';
+import { eraseUserData, exportUserData } from './userdata.js';
 import { eraseUsage, usageOf } from './usage.js';
 
 export function mountAccount(app) {
@@ -17,7 +18,7 @@ export function mountAccount(app) {
     removeUser(mobile);                                                              // from this line every token of the account is dead
     // all of these change memory immediately (no await before it), then write their file; the users file goes last so a
     // crash in between leaves the account in place and the call can simply be repeated
-    const jobs = [eraseCommunity(mobile), eraseProgress(mobile), eraseUsage(mobile)];
+    const jobs = [eraseCommunity(mobile), eraseProgress(mobile), eraseUsage(mobile), eraseUserData(mobile)];
     const done = await Promise.allSettled(jobs);
     const failed = done.find((d) => d.status === 'rejected');
     if (failed) { console.error('account delete: a file was not written:', failed.reason?.message); return res.status(500).json({ error: 'SERVER' }); }
@@ -38,6 +39,7 @@ export function mountAccount(app) {
       blocked: community?.blocked ?? [],
       calls: community?.calls ?? [],
       progress: exportProgress(mobile),
+      savedData: exportUserData(mobile),
       aiUsageToday: usageOf(mobile),
     };
     res.setHeader('Content-Type', 'application/json; charset=utf-8');

@@ -33,6 +33,7 @@ account, also when `AUTH_REQUIRED=false`.
 | `calls.json` | The last 5000 matches/calls: `{ id, a, b (mobiles), at, start, seconds, lang, mode, end, fb }`. Used to prove two users shared a call (reports, feedback, call XP). Over 5000, matches nobody accepted are dropped first. While a call runs, `seconds` is its length so far (written every 10 s) and `end` is missing; `end: 'restart'` = it was running when the server stopped. No audio, no signaling data |
 | `reports.jsonl` | One line per report for human review: time, callId, reason, call length, reporter and reported (mobile, uid, username), `counted` (did it count toward a suspension), whether it caused a suspension |
 | `progress.json` | mobile → XP, streak, per-day counters (20 days), medals, badges, stats, open game tickets (5), `playedUntil` (where the account's paid game time ends), `longCalls` (calls of 60 s or more), credited event ids (30 days, 5000) and the last 200 other ids, current plan |
+| `userdata.json` | mobile → `{ rev, updatedAt, data }`: the learner's saved document (lessons, vocabulary, memory, level check, settings), at most 600 KB each. A plain JSON file: a database is needed for many thousands of users |
 | `<name>.json.bak` | For each of `users.json`, `community.json`, `calls.json`, `progress.json`: a copy of the file as it was read at the last successful start |
 | `<name>.json.corrupt-<time>` | Appears only when a file could not be parsed at start: the damaged file, untouched (see below) |
 
@@ -131,6 +132,17 @@ travels in the first frame, never in the URL, so it does not reach the access lo
 - Weekly challenges count from Monday (IST); the leaderboard week is the last 7 IST days.
 - Plan `ref`: topic text for `talk`/`vocab`, a skill name for `quiz`, a slug such as `job-interview` for `scenario`,
   `weekly` for `assessment`.
+
+### Saved learner data (`server/userdata.js`)
+
+- `GET /api/me/data` → `{ rev, updatedAt, data }` (`rev 0, updatedAt 0, data null` when nothing is saved), `Cache-Control: no-store`. 600 reads per hour.
+- `PUT /api/me/data` body `{ baseRev, data }`. `baseRev` must equal the stored `rev`, else **409** `{ error:CONFLICT, rev, updatedAt, data }`
+  (the current document, nothing written; the app merges and retries). Success: **200** `{ rev, updatedAt }` after the file is on disk.
+  **400** `BAD_REQUEST` (not an object with numeric `baseRev` >= 0 and object `data`), **413** `TOO_BIG` (cleaned document over 600 KB).
+  120 saves per hour. The revision check and the in-memory write happen with no `await` in between, so two requests cannot both win.
+- Only a fixed list of keys is stored, cut to type and size; unknown keys (and `settings.theme` / `settings.haptics`) are dropped;
+  at most 60 sessions, and only the 20 newest (by `date`) keep their transcript.
+- Account deletion erases it (file and `.bak`); `GET /api/account/export` includes it as `savedData`.
 
 ## Honest limits
 

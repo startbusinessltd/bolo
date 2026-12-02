@@ -1,0 +1,167 @@
+// One private document per account: the learner's lessons, vocabulary, memory, level check and settings, so a new
+// phone or a reinstall does not lose them. The phone sends the whole document; the server keeps it under a revision
+// number (a save must name the revision it was based on, so a stale phone can never overwrite newer data) and cleans
+// every field itself: nothing the client sends is stored as it came.
+import { limit, requireAuth } from './auth.js';
+import { list, obj, text } from './safe.js';
+import { jsonStore } from './store.js';
+
+export const MAX_BYTES = 600 * 1024;
+const TRANSCRIPT_SESSIONS = 20;                              // only the newest sessions keep their conversation text
+const SESSIONS_MAX = 60;
+
+const db = jsonStore('userdata.json', {});                   // mobile -> { rev, updatedAt, data }
+
+// ---------------------------------------------------------------- cleaning
+const has = (o, k) => Object.hasOwn(o, k);
+const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+const BIG = 1e15;
+/** A finite number cut into lo..hi, or undefined when it is not a number. */
+const num = (v, lo = -BIG, hi = BIG) => (isNum(v) ? clamp(v, lo, hi) : undefined);
+const oneOf = (v, set) => (set.includes(v) ? v : undefined);
+/** Sets out[k] only when the cleaned value is not undefined. */
+const put = (out, k, v) => { if (v !== undefined) out[k] = v; return out; };
+const strs = (v, max, len) => list(v).filter((s) => typeof s === 'string').slice(0, max).map((s) => s.slice(0, len));
+/** A flat object whose string values are cut to `len` (other values dropped); null stays null; anything else is undefined. */
+function flat(v, len = 300) {
+  if (v === null) return null;
+  if (v === undefined || typeof v !== 'object' || Array.isArray(v)) return undefined;
+  const out = {};
+  for (const [k, x] of Object.entries(v).slice(0, 20)) if (typeof x === 'string' && k.length <= 40 && k !== '__proto__') out[k] = x.slice(0, len);
+  return out;
+}
+
+const cleanSettings = (s) => {
+  const o = obj(s); const out = {};
+  put(out, 'correctionStyle', oneOf(o.correctionStyle, ['gentle', 'balanced', 'strict']));
+  if (typeof o.correctionMode === 'string') out.correctionMode = text(o.correctionMode, 20);
+  put(out, 'speed', num(o.speed, 0.5, 1.5));
+  for (const k of ['subtitles', 'emotionAdaptive', 'smartReminders']) if (typeof o[k] === 'boolean') out[k] = o[k];
+  return out;                                                // no theme, no haptics: those belong to the phone
+};
+
+const cleanDna = (d) => {
+  if (d === null) return null;
+  if (d === undefined || typeof d !== 'object' || Array.isArray(d)) return undefined;
+  const out = {};
+  for (const k of ['level', 'rangeLow', 'rangeHigh']) if (typeof d[k] === 'string') out[k] = text(d[k], 4);
+  put(out, 'confidence', num(d.confidence, 0, 1));
+  const sk = obj(d.skills); const skills = {};
+  for (const k of ['speaking', 'listening', 'grammar', 'vocabulary', 'pronunciation']) put(skills, k, num(sk[k], 0, 100));
+  out.skills = skills;
+  for (const [k, n] of [['strength', 200], ['focus', 200], ['milestone', 300]]) if (typeof d[k] === 'string') out[k] = text(d[k], n);
+  put(out, 'weeks', num(d.weeks, 0, 104));
+  return out;
+};
+
+const cleanVocab = (v) => list(v).slice(0, 300).flatMap((x) => {
+  const o = obj(x);
+  if (typeof o.id !== 'string' || !o.id || typeof o.word !== 'string' || !o.word) return [];
+  return [{ id: text(o.id, 80), word: text(o.word, 80), meaning: text(o.meaning, 200), example: text(o.example, 300), lang: text(o.lang, 8),
+    box: Math.floor(num(o.box, 0, 5) ?? 0), due: num(o.due, 0) ?? 0, added: num(o.added, 0) ?? 0 }];
+});
+
+const KINDS = ['chat', 'scenario', 'story', 'game', 'assessment'];
+function cleanSession(x, keepTranscript) {
+  const o = obj(x);
+  if (typeof o.id !== 'string' || !o.id) return null;
+  const s = { id: text(o.id, 80), date: num(o.date, 0) ?? 0, seconds: num(o.seconds, 0, 1e6) ?? 0, companionId: text(o.companionId, 40),
+    topic: text(o.topic, 200), kind: oneOf(o.kind, KINDS) ?? 'chat', xp: num(o.xp, 0, 1e5) ?? 0 };
+  put(s, 'credited', num(o.credited, 0, 1e5));
+  if (typeof o.xpCapped === 'boolean') s.xpCapped = o.xpCapped;
+  if (typeof o.summary === 'string') s.summary = text(o.summary, 800);
+  put(s, 'wpm', num(o.wpm, 0, 1000));
+  if (o.scores !== undefined) { const sc = obj(o.scores); const out = {}; for (const k of ['fluency', 'grammar', 'pronunciation']) put(out, k, num(sc[k])); s.scores = out; }
+  if (o.words !== undefined) {
+    s.words = list(o.words).slice(0, 20).flatMap((w) => {
+      const p = obj(w); if (typeof p.word !== 'string' || !p.word) return [];
+      const out = { word: text(p.word, 80), meaning: text(p.meaning, 200) };
+      if (typeof p.example === 'string') out.example = text(p.example, 300);
+      return [out];
+    });
+  }
+  if (o.fixes !== undefined) s.fixes = list(o.fixes).slice(0, 20).map((f) => flat(f)).filter((f) => f);
+  if (o.heat !== undefined) s.heat = list(o.heat).slice(0, 80).flatMap((h) => { const p = obj(h); return typeof p.w === 'string' && [0, 1, 2].includes(p.s) ? [{ w: text(p.w, 40), s: p.s }] : []; });
+  s.transcript = keepTranscript ? list(o.transcript).slice(0, 40).flatMap((t) => {
+    const p = obj(t); const role = oneOf(p.role, ['user', 'assistant']);
+    if (!role) return [];
+    const turn = { role, content: text(p.content, 1500) };
+    if (p.correction !== undefined) { const c = flat(p.correction); if (c !== undefined) turn.correction = c; }
+    return [turn];
+  }) : [];
+  return s;
+}
+
+/** Everything the app may store, cut to type and size. Unknown keys are gone; a missing key stays missing. */
+export function cleanUserData(d) {
+  const o = obj(d); const out = { v: 1 };
+  if (typeof o.onboarded === 'boolean') out.onboarded = o.onboarded;
+  for (const [k, n] of [['name', 60], ['learnLang', 8], ['explainLang', 8], ['companionId', 40], ['tutorVoice', 60]]) if (typeof o[k] === 'string') out[k] = text(o[k], n);
+  if (o.goals !== undefined) out.goals = strs(o.goals, 12, 40);
+  put(out, 'intensity', oneOf(o.intensity, [5, 10, 20]));
+  put(out, 'dailyGoal', num(o.dailyGoal, 1, 180));
+  put(out, 'storyProgress', num(o.storyProgress, 0, 50));
+  if (o.mastered !== undefined) out.mastered = strs(o.mastered, 100, 60);
+  if (o.memory !== undefined) out.memory = strs(o.memory, 50, 300);
+  if (o.slots !== undefined) {
+    out.slots = list(o.slots).slice(0, 3).flatMap((s) => { const p = obj(s); const id = oneOf(p.id, ['morning', 'lunch', 'night']); return id ? [{ id, on: p.on === true, time: text(p.time, 8) }] : []; });
+  }
+  if (o.settings !== undefined) out.settings = cleanSettings(o.settings);
+  if (o.dna !== undefined) put(out, 'dna', cleanDna(o.dna));
+  if (o.vocab !== undefined) out.vocab = cleanVocab(o.vocab);
+  if (o.sessions !== undefined) {
+    const raw = list(o.sessions).slice(0, SESSIONS_MAX);
+    const newest = new Set(raw.map((s, i) => [i, num(obj(s).date, 0) ?? 0]).sort((a, b) => b[1] - a[1] || a[0] - b[0]).slice(0, TRANSCRIPT_SESSIONS).map((p) => p[0]));
+    out.sessions = raw.flatMap((s, i) => { const c = cleanSession(s, newest.has(i)); return c ? [c] : []; });
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------- account integration
+const current = (mobile) => (has(db.data, mobile) ? db.data[mobile] : { rev: 0, updatedAt: 0, data: null });
+
+/** Account deletion: the document is gone from memory at once, from the file and from the .bak copy before the call ends. */
+export async function eraseUserData(mobile) {
+  delete db.data[mobile];
+  db.scrubBak((v) => { delete v[mobile]; });
+  await db.flush();
+}
+/** The saved document for the data export (null when there is none). */
+export function exportUserData(mobile) {
+  return has(db.data, mobile) ? structuredClone(db.data[mobile]) : null;
+}
+
+// ---------------------------------------------------------------- routes
+export function mountUserData(app) {
+  const auth = requireAuth(true);
+
+  app.get('/api/me/data', auth, limit('userdataread', 600, 3600000), (req, res) => {
+    const { rev, updatedAt, data } = current(req.user.mobile);
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({ rev, updatedAt, data });
+  });
+
+  app.put('/api/me/data', auth, limit('userdatawrite', 120, 3600000), async (req, res) => {
+    const mobile = req.user.mobile;
+    const b = req.body;
+    res.setHeader('Cache-Control', 'no-store');
+    if (b === null || typeof b !== 'object' || Array.isArray(b) || !isNum(b.baseRev) || b.baseRev < 0 || b.data === null || typeof b.data !== 'object' || Array.isArray(b.data)) {
+      return res.status(400).json({ error: 'BAD_REQUEST' });
+    }
+    const data = cleanUserData(b.data);
+    if (Buffer.byteLength(JSON.stringify(data)) > MAX_BYTES) return res.status(413).json({ error: 'TOO_BIG' });
+    // from here to the assignment there is no await: a second request for the same account sees either the old or the new revision
+    const cur = current(mobile);
+    if (b.baseRev !== cur.rev) return res.status(409).json({ error: 'CONFLICT', rev: cur.rev, updatedAt: cur.updatedAt, data: cur.data });
+    const doc = { rev: cur.rev + 1, updatedAt: Date.now(), data };
+    const had = has(db.data, mobile) ? db.data[mobile] : undefined;
+    db.data[mobile] = doc;
+    try { await db.flush(); } catch (e) {
+      if (db.data[mobile] === doc) { if (had) db.data[mobile] = had; else delete db.data[mobile]; }   // not on disk: do not pretend it was saved
+      console.error('userdata: not saved', e.message);
+      return res.status(500).json({ error: 'SERVER' });
+    }
+    res.json({ rev: doc.rev, updatedAt: doc.updatedAt });
+  });
+}

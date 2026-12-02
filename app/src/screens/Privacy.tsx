@@ -98,10 +98,10 @@ export default function Privacy() {
               <h2 className="flex-1 font-display font-extrabold text-[15px]">How Bolo uses your voice</h2>
             </div>
             <ul className="flex flex-col gap-1.5 text-[14px] leading-snug list-disc pl-5 marker:text-dim">
-              <li>Your voice is sent securely to our servers and AI partners, only to understand what you say and to answer you.</li>
-              <li>It is not saved after the answer.</li>
+              <li>Your voice is processed only to understand you and to answer. It is not saved.</li>
+              <li>The text of your lessons, your words, memory, level and settings are saved to your account, so they come back on a new phone.</li>
               <li>Calls with other learners are person to person and are never recorded.</li>
-              <li>You can delete your account any time.</li>
+              <li>You can delete your account and everything saved, any time.</li>
             </ul>
             <a href={LEGAL.privacy} target="_blank" rel="noopener noreferrer" className="min-h-[44px] inline-flex items-center gap-1.5 text-[14px] font-bold text-cyan self-start">Privacy policy<ExternalLink size={15} aria-hidden /></a>
           </div>

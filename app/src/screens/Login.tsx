@@ -9,6 +9,7 @@ import { LANGUAGES, type LangCode } from '@/lib/data';
 import { haptic, useStore } from '@/lib/store';
 import { LEGAL } from '@/lib/config';
 import { clearAccount } from '@/lib/sync';
+import { restoreForLogin } from '@/lib/cloud';
 import { autofillAvailable, lastPhoneIssue, pickPhoneNumber, stopSmsWatch, waitForSmsCode } from '@/lib/autofill';
 import { Heading } from './parts/OnboardParts';
 
@@ -40,6 +41,7 @@ export default function Login() {
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<Msg>(null);
+  const [restoring, setRestoring] = useState(false);
   const [resendLeft, setResendLeft] = useState(0);
   const [devCode, setDevCode] = useState('');
   const busyRef = useRef(false);
@@ -104,6 +106,10 @@ export default function Login() {
       const held = useStore.getState().phone;
       if (held && held !== user.mobile) clearAccount();
       useStore.getState().set({ token, phone: user.mobile, guest: false, ...(user.name ? { name: user.name } : {}) });
+      // Bring back what this account saved (lessons, words, level, settings), waiting a few seconds at most; a failure changes nothing.
+      if (alive.current) setRestoring(true);
+      await restoreForLogin(4000);
+      if (alive.current) setRestoring(false);
       // Signing out clears the phone, so "already set up" comes from the account: one that has its community name
       // finished the setup steps before and goes straight in.
       // An account that was here before does not repeat the setup: it has its community name, or its saved first
@@ -122,7 +128,7 @@ export default function Login() {
       const kind = e instanceof ApiError ? e.code : '';
       if (kind === 'WRONG_CODE' || kind === 'EXPIRED') setCode('');
       if (kind === 'WRONG_CODE') { haptic([30, 40, 30]); void shake.start({ x: [0, -10, 10, -6, 6, 0], transition: { duration: 0.4 } }); }
-    } finally { setWorking(false); }
+    } finally { if (alive.current) setRestoring(false); setWorking(false); }
   };
 
   // Ask Android for the phone's number and send the code straight away. `auto` = not a tap: skip if the user already typed.
@@ -260,7 +266,7 @@ export default function Login() {
           </motion.div>
         )}
 
-        <p aria-live="polite" className={`min-h-[20px] text-[14px] font-medium mt-3 ${msg?.tone === 'rose' ? 'text-rose' : 'text-amber'}`}>{msg?.text ?? ''}</p>
+        <p aria-live="polite" className={`min-h-[20px] text-[14px] font-medium mt-3 ${restoring ? 'text-muted' : msg?.tone === 'rose' ? 'text-rose' : 'text-amber'}`}>{restoring ? 'Getting your saved progress…' : msg?.text ?? ''}</p>
 
         <div className="flex-1 min-h-[12px]" />
       </motion.div>

@@ -4,6 +4,9 @@
 
 Improvements made after 1.0.4:
 
+- Learner data is saved to the account on the server (lessons, word cards, memory, level check, goals, settings) and restored on a new phone, after a reinstall or after signing out. It is merged, never overwritten, and uploaded only after the server copy was read. Audio is never saved. Included in "Delete my account" and the data export.
+- Fix: double blue outline on the login phone-number field.
+- Fix: the "Use my phone number" button (Google phone-number sheet) now opens.
 - Login uses the phone's own keyboard (the page moves up instead of being covered).
 - Self-hosted fonts and a faster start (no waiting on outside font servers).
 - Account deletion inside the app.

@@ -9,6 +9,7 @@ import { authInfo, limit, mountAuth, requireAuth, allUsers } from './auth.js';
 import { mountAdmin } from './admin.js';
 import { communityInfo, mountCommunity } from './community.js';
 import { mountProgress } from './progress.js';
+import { mountUserData } from './userdata.js';
 import { guardRoutes, keepServing, list, obj, text } from './safe.js';
 import { unsafeAnswer } from './moderate.js';
 import { flushAllSync } from './store.js';
@@ -346,6 +347,7 @@ app.post('/api/generate', guard, limit('generate', 40), daily('other'), async (r
 
 const port = Number(process.env.PORT || 8787);
 mountProgress(app, { llm, parseJson });
+mountUserData(app);
 mountAccount(app);
 // the http.Server is kept so the community signaling socket (/api/ws) can share the port
 // Start-up fails fast (a damaged data file, a port that is taken: exit 1, as before). Once the server listens, nothing

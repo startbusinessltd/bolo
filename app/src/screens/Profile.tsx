@@ -13,6 +13,7 @@ import { flushBeforeLeaving } from '@/lib/owed';
 import { EXPLAIN_LANGS, LANGUAGES, PLANS, companionById, langByCode } from '@/lib/data';
 import { callReady, haptic, levelFromXp, measuredLevel, useStore, type Settings } from '@/lib/store';
 import { clearAccount } from '@/lib/sync';
+import { flushCloud, isCloudSaved } from '@/lib/cloud';
 import { speak } from '@/lib/voice';
 import { Avatar, CorrectionList, correctionLabel } from './parts/IdentityParts';
 import { HoldButton } from './parts/ProgressHold';
@@ -107,11 +108,21 @@ export default function Profile() {
     if (leaving) return;
     setLeaving(true);
     if (!serverIsOld()) await flushBeforeLeaving(3000);
+    if (!serverIsOld()) await flushCloud(3000);                      // save lessons, words and settings to the account first
     void api.signOut(); clearAccount(); goToLogin(navigate);
   };
   // Signing out removes this person's data from the phone, so it is asked first and says exactly what goes.
   const [outOpen, setOutOpen] = useState(false);
   const oldServer = useOldServer();
+  // Is everything saved to the account? null = still checking. Checked (and saved, if needed) when the sheet opens.
+  const [cloudOk, setCloudOk] = useState<boolean | null>(null);
+  useEffect(() => {
+    if (!outOpen) { setCloudOk(null); return; }
+    let live = true;
+    setCloudOk(isCloudSaved() ? true : null);
+    void flushCloud(3000).then((ok) => { if (live) setCloudOk(ok); });
+    return () => { live = false; };
+  }, [outOpen]);
   const waiting = s.outbox.length;                                   // results the server has not confirmed yet
   const xpOnPhoneOnly = !s.xpImported && s.xp > 0;                   // XP that was never taken over by the server
   // Delete my account: the server forgets this person first; only when it says yes is the phone wiped too.
@@ -287,7 +298,7 @@ export default function Profile() {
         <Group>Account</Group>
         <RowCard>
           {!PLAY_BUILD && <Row flat icon={<Crown size={19} />} tint="bg-amber/15 text-amber" title={`${planName} plan`} sub={s.plan === 'free' ? 'Unlock every language and companion' : 'Manage your plan'} onClick={() => navigate('/membership')} />}
-          <Row flat icon={<Smartphone size={19} />} tint="bg-violet/15 text-violet" title={<span className="tabular-nums">{mobile || 'Mobile number'}</span>} sub="Your talks, words and settings stay on this device" />
+          <Row flat icon={<Smartphone size={19} />} tint="bg-violet/15 text-violet" title={<span className="tabular-nums">{mobile || 'Mobile number'}</span>} sub={oldServer ? "Your talks, words and settings stay on this device" : "Your talks, words and settings are saved to your account"} />
           <Row flat icon={<Mic size={19} />} tint="bg-cyan/10 text-cyan" title={s.name ? `Your name: ${s.name}` : 'Add your name'} sub={s.name ? 'Say it again to change it' : 'Say it once, no typing'} onClick={() => navigate('/account?from=profile')} />
         </RowCard>
         <Row icon={<LogOut size={19} />} tint="bg-rose/10 text-rose" title="Sign out" sub="Removes your data from this phone" onClick={() => setOutOpen(true)} />
@@ -339,7 +350,7 @@ export default function Profile() {
         <div className="flex flex-col gap-3 pb-1">
           <h2 className="font-display font-extrabold text-[22px] leading-tight">Sign out of this phone?</h2>
           <div>
-            <div className="text-[13px] font-semibold text-muted mb-1.5">Removed from this phone for good</div>
+            <div className="text-[13px] font-semibold text-muted mb-1.5">{cloudOk === true ? "Removed from this phone" : "Removed from this phone for good"}</div>
             <ul className="flex flex-col gap-1.5 text-[14px] text-ink">
               <li className="flex items-start gap-2"><Trash2 size={15} className="text-rose shrink-0 mt-[3px]" aria-hidden /><span>Your {s.sessions.length} {s.sessions.length === 1 ? 'talk' : 'talks'} and their recaps</span></li>
               <li className="flex items-start gap-2"><Trash2 size={15} className="text-rose shrink-0 mt-[3px]" aria-hidden /><span>Your {s.vocab.length} word {s.vocab.length === 1 ? 'card' : 'cards'} and what {companion.name} remembers</span></li>
@@ -349,8 +360,12 @@ export default function Profile() {
           {oldServer || xpOnPhoneOnly ? (
             <p role="alert" className="text-[13px] text-amber leading-snug">Your {s.xp} XP and {s.streak}-day streak are only on this phone right now ({oldServer ? 'our server cannot store them yet' : 'they are not synced yet'}). Signing out deletes them too.</p>
           ) : (
-            <p className="text-[13px] text-muted leading-snug">Kept on your account: your XP, streak, badges and community name. They come back when you sign in with the same number.</p>
+            <p className="text-[13px] text-muted leading-snug">{cloudOk === true ? "Kept on your account: your XP, streak, badges, community name, talks, word cards, memory and settings. They all come back when you sign in with the same number." : "Kept on your account: your XP, streak, badges and community name. They come back when you sign in with the same number."}</p>
           )}
+          {!oldServer && (cloudOk === false
+            ? <p role="alert" className="text-[13px] text-amber leading-snug">Some changes could not be saved yet and will be lost on this phone.</p>
+            : cloudOk === true ? <p className="text-[13px] text-muted leading-snug">Your progress is saved to your account. You can sign in again on any phone to get it back.</p>
+            : <p className="text-[13px] text-muted leading-snug">Checking that your progress is saved…</p>)}
           {waiting > 0 && !oldServer && !xpOnPhoneOnly && <p role="alert" className="text-[13px] text-amber leading-snug">{waiting} {waiting === 1 ? 'result has' : 'results have'} not reached the server yet. We try to send {waiting === 1 ? 'it' : 'them'} once more as you sign out; what cannot be sent then is lost with its XP.</p>}
           <div className="flex gap-3 mt-1">
             <Button variant="ghost" className="flex-1 !px-3" disabled={leaving} onClick={() => setOutOpen(false)}>Stay</Button>

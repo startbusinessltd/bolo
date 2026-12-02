@@ -182,3 +182,12 @@ journalctl -u bolo -n 50 --no-pager      # look for "DATA FILE" or "NOT STARTING
 
 Crash reports from the app are collected in `<DATA_DIR>/client-errors.jsonl` (about 2 MB, then rotated to `.1`).
 Reports about users are in `<DATA_DIR>/reports.jsonl`.
+
+## 8. The learner's saved data (`userdata.json`)
+
+The server keeps one private document per account (lessons, vocabulary, memory, level check, settings) in
+`<DATA_DIR>/userdata.json`, so a reinstall, a new phone or a sign-out does not lose it. It is a plain JSON file like
+the others: include it in the nightly backup (section 5; `userdata.json.bak` is the copy made at the last start).
+Account deletion erases the document (file and `.bak`) and the data export contains it under `savedData`.
+Limits: 600 KB per account, 120 saves and 600 reads per account per hour. Because it is one JSON file that is
+rewritten as a whole on every save, a real database (for example PostgreSQL) is needed before many thousands of users.

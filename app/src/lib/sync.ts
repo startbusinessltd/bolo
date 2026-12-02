@@ -1,6 +1,7 @@
 // Keeps the local store and the server in step: identity, progress, and reporting finished activity for XP.
 import { useEffect } from 'react';
 import { ApiError, api, cappedBy } from './api';
+import { cloudPull, isRestoring, resetCloud, startCloud } from './cloud';
 import { flushOwed, onOwedSettled, owedEvents, queueProgress } from './owed';
 import { useCall } from './rtc';
 import { measuredLevel, useStore } from './store';
@@ -18,6 +19,7 @@ export { queueProgress } from './owed';
  */
 export function clearAccount() {
   useCall.getState().reset();
+  resetCloud();
   stopSpeaking(); stopListening(false); releaseMic();
   useStore.getState().reset(true);
   try { for (const k of Object.keys(localStorage)) if (k.startsWith('bolo-') && k !== 'bolo-v1') localStorage.removeItem(k); } catch { /* storage unavailable */ }
@@ -102,9 +104,11 @@ export function useServerSync() {
   const token = useStore((s) => s.token);
   useEffect(() => {
     if (!token) { started = ''; complete = false; window.clearTimeout(again); return; }
+    startCloud();
+    void cloudPull();                                          // cloud saving: read the saved copy first (one read at a time, shared with sign-in)
     if (started !== token) { started = token; complete = false; wait = 60000; void pull(); }
     return useStore.subscribe((now, before) => {
-      if (!now.token) return;
+      if (!now.token || isRestoring()) return;                 // a saved copy being brought back is not new activity
       const sess = now.sessions[0];
       if (sess && sess.id !== before.sessions[0]?.id && sess.kind !== 'assessment') {
         void queueProgress({ id: `s-${sess.id}`, kind: 'session', seconds: Math.round(sess.seconds), skill: sess.kind === 'game' ? 'speaking' : 'conversation' });

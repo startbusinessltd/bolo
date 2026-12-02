@@ -179,6 +179,26 @@ export const api = {
   sendOtp: (mobile: string) => post<{ ok: true; resendIn: number; devCode?: string; sid?: string }>('/api/auth/otp/send', { mobile, bind: true }),
   /** Check the code. Returns the session token (store it with `set({ token })`) and the user. Throws ApiError (code WRONG_CODE / EXPIRED / TOO_MANY). */
   verifyOtp: (mobile: string, code: string, sid?: string) => post<{ token: string; user: AuthUser }>('/api/auth/otp/verify', { mobile, code, ...(sid ? { sid } : {}) }).then(must('/api/auth/otp/verify', (j) => isObj(j) && typeof j.token === 'string' && !!j.token && isObj(j.user) && typeof j.user.mobile === 'string')),
+  /** The learner's saved document (cloud saving). `rev` 0 and `data` null = nothing saved yet. An older server answers 404 (ApiError). */
+  getUserData: () => get<{ rev: number; updatedAt: number; data: Record<string, unknown> | null }>('/api/me/data')
+    .then(must('/api/me/data', (j) => isObj(j) && typeof j.rev === 'number' && Number.isFinite(j.rev) && (j.data === null || j.data === undefined || isObj(j.data))))
+    .then((j) => ({ rev: j.rev, updatedAt: fin(j.updatedAt), data: isObj(j.data) ? j.data : null })),
+  /** Save the document. Resolves `{ ok: true, rev }`, or `{ conflict: true, ... }` with the server's current copy when `baseRev` was out of date (HTTP 409). Other failures (413 TOO_BIG, 429, no connection, an older server) reject with ApiError. */
+  putUserData: async (baseRev: number, data: Record<string, unknown>): Promise<{ ok: true; rev: number; updatedAt: number } | { conflict: true; rev: number; updatedAt: number; data: Record<string, unknown> | null }> => {
+    const url = '/api/me/data';
+    const auth = authHeaders();
+    const r = await timedFetch(url, { method: 'PUT', headers: { 'Content-Type': 'application/json', ...auth }, body: JSON.stringify({ baseRev, data }) });
+    if (r.status === 401) expiredIf(auth);
+    if (r.status === 409) {
+      const b = await r.json().catch(() => undefined) as unknown;
+      noteServer(false);
+      if (!isObj(b) || typeof b.rev !== 'number') throw new ApiError(url, 409, { error: 'BAD_ANSWER' });
+      return { conflict: true, rev: b.rev, updatedAt: fin(b.updatedAt), data: isObj(b.data) ? b.data : null };
+    }
+    const j = await answer<{ rev?: unknown; updatedAt?: unknown }>(url, r);
+    if (!isObj(j) || typeof j.rev !== 'number') throw new ApiError(url, 200, { error: 'BAD_ANSWER' });
+    return { ok: true, rev: j.rev, updatedAt: fin(j.updatedAt) };
+  },
   /** Save the display name on the account. */
   saveProfile: (p: { name?: string }) => post<{ ok: true }>('/api/auth/profile', p).catch(() => null),
   signOut: () => post<{ ok: true }>('/api/auth/signout', {}).catch(() => null),
