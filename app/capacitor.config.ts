@@ -1,12 +1,13 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
+// Default is the light Sky theme (#ECF3FF). The native window/bars follow the live theme via the BoloTheme plugin.
 const config: CapacitorConfig = {
   appId: 'ltd.bsoft.bolo',
   appName: 'Bolo',
   webDir: 'dist',
-  backgroundColor: '#0b0b10',
+  backgroundColor: '#ECF3FF',
   server: { androidScheme: 'https' },
-  android: { backgroundColor: '#0b0b10', allowMixedContent: false },
+  android: { backgroundColor: '#ECF3FF', allowMixedContent: false },
 };
 
 export default config;

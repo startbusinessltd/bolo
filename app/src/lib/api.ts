@@ -84,7 +84,7 @@ const rowOf = (v: unknown): LeaderRow | null => (isObj(v) && typeof v.uid === 's
   ? { rank: Math.max(1, Math.round(fin(v.rank))), uid: v.uid, username: v.username, avatar: typeof v.avatar === 'string' ? v.avatar : '', xp: Math.max(0, fin(v.xp)), level: Math.max(1, Math.round(fin(v.level))) } : null);
 export interface AuthUser { mobile: string; name: string; isNew: boolean; }
 
-export interface ChatReply { reply: string; /** the reply split into speakable pieces (the server is already synthesising the first ones) */ chunks?: string[]; correction: Correction | null; suggestions: string[]; newWords: { word: string; meaning: string }[]; memory: string | null; degraded?: boolean; /** filled when the learner asked a language question */ teach?: Teach | null; }
+export interface ChatReply { reply: string; /** the reply split into speakable pieces (the server is already synthesising the first ones) */ chunks?: string[]; correction: Correction | null; suggestions: string[]; newWords: { word: string; meaning: string }[]; memory: string | null; degraded?: boolean; /** filled when the learner asked a language question */ teach?: Teach | null; /** scenario talks: which missions the tutor judged done (absent when it could not judge: then nothing advances) */ missionsDone?: boolean[]; }
 export interface Teach { title: string; points: string[]; examples: string[]; practice: string; }
 /** `degraded: true` = the analysis could not be done; the three scores are then absent. */
 /** `tooShort: true` = under 20 s or fewer than 8 learner words: not analysed, no scores either. */
@@ -213,8 +213,8 @@ export const api = {
   health: () => timedFetch('/api/health', {}).then((r) => r.json() as Promise<{ ok: boolean; llm: boolean; stt: boolean; mithi: boolean }>).catch(() => ({ ok: false, llm: false, stt: false, mithi: false })),
 
   /** Tutor turn. `mode` e.g. 'chat' | 'scenario' | 'story' | 'assessment' | 'game'; `context` = extra instructions for this mode. */
-  chat: (messages: Turn[], companion: Companion, opts: { mode?: string; context?: string } = {}) =>
-    post<ChatReply>('/api/chat', { messages: messages.map((m) => ({ role: m.role, content: m.content })), companion: { name: companion.name, role: companion.role, personality: companion.personality }, voice: voiceOf(companion), profile: tutorProfile(), mode: opts.mode || 'chat', context: opts.context || '' }),
+  chat: (messages: Turn[], companion: Companion, opts: { mode?: string; context?: string; missions?: string[]; missionsDone?: boolean[] } = {}) =>
+    post<ChatReply>('/api/chat', { messages: messages.map((m) => ({ role: m.role, content: m.content })), companion: { name: companion.name, role: companion.role, personality: companion.personality }, voice: voiceOf(companion), profile: tutorProfile(), mode: opts.mode || 'chat', context: opts.context || '', ...(opts.missions?.length ? { missions: opts.missions, missionsDone: opts.missionsDone } : {}) }),
 
   /** Speech → text. `lang` is an ISO code or 'auto'. Returns '' on failure. */
   stt: async (audio: Blob, lang: string, prompt?: string): Promise<string> => api.sttStrict(audio, lang, prompt).catch(() => ''),

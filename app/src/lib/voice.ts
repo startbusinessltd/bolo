@@ -238,6 +238,10 @@ export interface ConversationOptions {
   context?: string;
   /** first line the companion says. If omitted the tutor generates one. */
   opener?: string;
+  /** scenario missions, sent with each tutor turn so the tutor can judge them */
+  missions?: string[];
+  /** the missions already done (read fresh on every turn) */
+  getMissionsDone?: () => boolean[];
   /** called after every tutor reply */
   onReply?: (reply: ChatReply, turns: Turn[]) => void;
   /** called with each transcribed learner utterance */
@@ -289,7 +293,7 @@ export function useConversation(opts: ConversationOptions) {
     setPhase('thinking'); setSuggestions([]);
     let reply: ChatReply;
     try {
-      reply = await api.chat(turnsRef.current, o.current.companion, { mode: o.current.mode, context: o.current.context });
+      reply = await api.chat(turnsRef.current, o.current.companion, { mode: o.current.mode, context: o.current.context, missions: o.current.missions, missionsDone: o.current.getMissionsDone?.() });
       if (unusable(reply)) throw new Error('empty or degraded reply');
     } catch (e) { if (alive.current) halt('reply', e); return; }
     if (!alive.current) return;

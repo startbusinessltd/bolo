@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { MiniOrb } from '@/components/Orb';
 import { Aurora, Button, Img, Screen, item, spring, stagger } from '@/components/ui';
 import { COMPANIONS, type Companion } from '@/lib/data';
+import { PLAY_BUILD } from '@/lib/config';
 import { haptic, useStore } from '@/lib/store';
 import { speak, stopSpeaking } from '@/lib/voice';
 import { StepBar } from './parts/OnboardParts';
@@ -76,7 +77,7 @@ export default function CompanionSelect() {
                   <div aria-hidden className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgb(0 0 0 / 0) 36%, rgb(0 0 0 / 0.55) 62%, rgb(0 0 0 / 0.85) 100%)' }} />
                   <div className="absolute top-3.5 left-3.5 right-3.5 flex justify-between items-start gap-2">
                     {match ? <span className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-white text-cyan text-[12px] font-display font-extrabold"><Star size={13} aria-hidden />Fits your goals</span> : <span />}
-                    {c.pro && <span className="btn-mango inline-flex items-center gap-1.5 h-8 px-3 rounded-full text-[12px] font-display font-extrabold"><Crown size={13} aria-hidden />Pro</span>}
+                    {c.pro && !PLAY_BUILD && <span title="Pro preview, free for now" className="btn-mango inline-flex items-center gap-1.5 h-8 px-3 rounded-full text-[12px] font-display font-extrabold"><Crown size={13} aria-hidden />Pro preview</span>}
                   </div>
                   <div className="absolute left-4 right-4 bottom-4 flex flex-col gap-2.5 text-white">
                     <div>

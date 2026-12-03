@@ -917,7 +917,7 @@ function tableCols(vm) {
   var cols = [{ name: 'Period', get: function (i) { return i; }, show: function (i) { var b = vm.B[i]; return b.long + (b.tag ? ' (' + b.tag + ')' : ''); } }];
   vm.S.forEach(function (s) {
     cols.push({ name: s.name + (s.f === 'p' ? ' (%)' : ''), s: s, vals: s.vals, f: s.f, get: function (i) { return s.vals[i]; }, show: function (i) { return fval(s.vals[i], s.f); } });
-    if (s.prev) cols.push({ name: 'Previous period', vals: s.prev, f: s.f, get: function (i) { return s.prev[i]; }, show: function (i) { return fval(s.prev[i], s.f); } });
+    if (s.prev) cols.push({ name: 'Previous period', vals: s.prev, f: s.f, how: s.agg, get: function (i) { return s.prev[i]; }, show: function (i) { return fval(s.prev[i], s.f); } });
   });
   (vm.extra || []).forEach(function (x) { cols.push({ name: x.name, vals: x.vals, how: x.how, get: function (i) { return x.vals[i]; }, show: function (i) { return fnum(x.vals[i]); } }); });
   return cols;

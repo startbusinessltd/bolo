@@ -15,6 +15,7 @@ import { guardRoutes, keepServing, list, obj, text } from './safe.js';
 import { unsafeAnswer } from './moderate.js';
 import { flushAllSync } from './store.js';
 import { daily } from './usage.js';
+import { cleanMissions, cleanPrior, missionPrompt, normaliseDone } from './missions.js';
 
 const app = guardRoutes(express());                             // every handler below, sync or async, fails through next(err)
 app.set('trust proxy', Number(process.env.TRUST_PROXY || 0));   // 1 behind nginx so req.ip is the real client
@@ -63,7 +64,26 @@ const LANG_NAMES = {
 };
 const langName = (c) => (Object.hasOwn(LANG_NAMES, c) ? LANG_NAMES[c] : c);      // c is always a short string here (langsOf)
 
+/**
+ * TEST HOOK, never active in production: with BOLO_TEST_LLM=stub and NODE_ENV not "production" the model is replaced by a
+ * canned JSON reply so routes can be tested without an AI key. Markers in the newest user text steer `missionsDone`:
+ * [[done:1,0]] = that array, [[bad]] = a malformed value, [[short]] = wrong length, [[none]] = field absent.
+ * Without a marker the stub answers with no `missionsDone` at all. Its three suggestion chips carry markers, so the Live screen can be driven by tapping them.
+ */
+const STUB_LLM = process.env.BOLO_TEST_LLM === 'stub' && process.env.NODE_ENV !== 'production';
+function stubLlm(messages) {
+  const last = [...messages].reverse().find((m) => m.role === 'user')?.content || '';
+  const out = { reply: 'Okay. What would you like to say next?', correction: null, teach: null, suggestions: ['[[done:1,0,0]] One coffee, please.', '[[done:1,1,0]] How much is it?', '[[done:1,1,1]] The bill, please.'], newWords: [], memory: null };
+  const d = last.match(/\[\[done:([01,]*)\]\]/);
+  if (d) out.missionsDone = d[1].split(',').filter(Boolean).map((x) => x === '1');
+  else if (last.includes('[[bad]]')) out.missionsDone = 'yes';
+  else if (last.includes('[[short]]')) out.missionsDone = [true];
+  else if (last.includes('[[mixed]]')) out.missionsDone = [true, 'x', false];
+  return JSON.stringify(out);
+}
+
 async function llm(messages, { json = true, temperature = 0.7, maxTokens = 700 } = {}) {
+  if (STUB_LLM) return stubLlm(messages);
   const providers = [];
   if (GROQ) providers.push({ url: 'https://api.groq.com/openai/v1/chat/completions', key: GROQ, model: 'openai/gpt-oss-120b', extra: { reasoning_effort: 'low' } });
   if (OPENROUTER) providers.push({ url: 'https://openrouter.ai/api/v1/chat/completions', key: OPENROUTER, model: 'google/gemma-4-31b-it:free', extra: {} });
@@ -266,15 +286,22 @@ app.post('/api/chat', guard, limit('chat', 60), daily('chat'), async (req, res) 
   const profile = obj(b.profile);
   // only turns with a text survive; a turn that is not { role, content: string } is dropped
   const history = list(b.messages).filter((m) => m && typeof m === 'object' && typeof m.content === 'string').slice(-16).map((m) => ({ role: m.role === 'assistant' ? 'assistant' : 'user', content: m.content.slice(0, 800) }));
+  // optional scenario missions: the model judges them, the server only validates the answer (server/missions.js)
+  const missions = cleanMissions(b.missions);
+  const prior = missions ? cleanPrior(b.missionsDone, missions.length) : null;
   try {
-    const out = await llm([{ role: 'system', content: tutorSystem({ companion: b.companion, profile, mode: b.mode, context: b.context }) }, ...history], { maxTokens: 900 });
+    const system = tutorSystem({ companion: b.companion, profile, mode: b.mode, context: b.context }) + (missions ? `\n${missionPrompt(missions, prior)}\nThe JSON then also carries "missionsDone": [boolean x ${missions.length}].` : '');
+    const out = await llm([{ role: 'system', content: system }, ...history], { maxTokens: 900 });
     const j = obj(parseJson(out) || { reply: out.replace(/[{}"]/g, '').slice(0, 300) });
     const reply = text(j.reply, 1200).trim() || "Sorry, could you say that again?";
     if (unsafeAnswer(j)) { console.error('chat: model answer blocked by the safety check'); return res.json(degradedChat()); }
     const chunks = chunkSpeech(reply);
     prewarm(chunks, str(profile.learnLang, 8) || 'en', text(b.voice, 40));          // start the voice while the answer travels to the phone
     const newWords = list(j.newWords).map((w) => ({ word: str(w?.word, 60), meaning: str(w?.meaning, 160) })).filter((w) => w.word).slice(0, 2);
-    res.json({ reply, chunks, correction: cleanCorrection(j.correction), teach: cleanTeach(j.teach), suggestions: words(j.suggestions, 3, 160), newWords, memory: str(j.memory, 200) || null });
+    const body = { reply, chunks, correction: cleanCorrection(j.correction), teach: cleanTeach(j.teach), suggestions: words(j.suggestions, 3, 160), newWords, memory: str(j.memory, 200) || null };
+    const md = missions ? normaliseDone(j.missionsDone, missions.length, prior) : null;   // malformed or missing: the field is left out
+    if (md) body.missionsDone = md;
+    res.json(body);
   } catch {
     // why it failed is in the server log (llm failed: ...), never in the answer
     res.json(degradedChat());

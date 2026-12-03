@@ -1,17 +1,19 @@
 // Shared bits for the Explore / Play screens: icon lookup and small token-based building blocks.
 import { motion } from 'framer-motion';
-import { BedDouble, Briefcase, ChevronLeft, CircleHelp, Coffee, Handshake, Heart, Link2, Lock, Plane, Presentation, Sparkles, Stethoscope, Swords, Wind, type LucideIcon } from 'lucide-react';
+import { BedDouble, Briefcase, ChevronLeft, CircleHelp, Coffee, Crown, Handshake, Heart, Link2, Plane, Presentation, Sparkles, Stethoscope, Swords, Wind, type LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Img, Pill, spring } from '@/components/ui';
+import { PLAY_BUILD } from '@/lib/config';
 import { haptic } from '@/lib/store';
 
 const ICONS: Record<string, LucideIcon> = { Briefcase, Plane, Stethoscope, Handshake, Coffee, BedDouble, Presentation, Heart, Link2, HelpCircle: CircleHelp, Wind, Swords };
 /** lucide icon for a catalogue `icon` string (falls back to Sparkles). */
 export const iconFor = (name: string): LucideIcon => ICONS[name] ?? Sparkles;
 
-/** Small "Pro" lock pill shown on locked items for free-plan users. */
+/** Small "Pro preview" pill on Pro items. Nothing is locked (payments are not live), so there is no lock; hidden entirely in the Play build. */
 export function LockBadge() {
-  return <Pill tone="amber" icon={<Lock size={13} />}>Pro</Pill>;
+  if (PLAY_BUILD) return null;
+  return <span title="Pro preview, free for now" className="rounded-full bg-surface shadow-sm"><Pill tone="amber" icon={<Crown size={13} aria-hidden />}>Pro preview</Pill></span>;
 }
 
 /** Sentence-case section heading used above a group of cards. */
@@ -51,9 +53,10 @@ export function TagChip({ children, tone = 'cyan', icon }: { children: ReactNode
   return <span className={`inline-flex items-center gap-1 h-6 px-2.5 rounded-full text-[12px] font-bold whitespace-nowrap ${SOFT[tone]}`}>{icon}{children}</span>;
 }
 
-/** Small "Pro" badge that sits on top of a photo. */
+/** Small "Pro" badge that sits on top of a photo. Honest wording: it is open for free for now. Hidden in the Play build. */
 export function ProBadge() {
-  return <span role="img" aria-label="Pro" className="inline-flex items-center gap-1 h-6 px-2.5 rounded-full bg-surface text-amber text-[11px] font-extrabold tracking-wide shadow-sm"><Lock size={11} strokeWidth={2.6} />PRO</span>;
+  if (PLAY_BUILD) return null;
+  return <span role="img" aria-label="Pro preview, free for now" title="Pro preview, free for now" className="inline-flex items-center gap-1 h-6 px-2 rounded-full bg-surface text-amber text-[10.5px] font-extrabold tracking-wide shadow-sm"><Crown size={11} strokeWidth={2.6} aria-hidden />PRO</span>;
 }
 
 /** Lesson card: photo on top, then title, subtitle and small tinted tag chips. Used in horizontal scrollers and grids. */

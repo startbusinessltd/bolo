@@ -12,7 +12,7 @@ export type SaveState =
   | { state: 'saving' }
   /** `refused`: the server kept the answers for the stats but gave no reward (the game was not registered when it started) */
   | {
-      state: 'saved'; gained: number; medal: Medal | null; badges: string[]; refused?: boolean;
+      state: 'saved'; gained: number; medal: Medal | null; badges: string[]; refused?: boolean; noTicket?: boolean;
       /** XP this score is worth by the rules, before the daily limit */
       due?: number;
       /** less than `due` was added because today's XP limit is reached */
@@ -123,7 +123,9 @@ export function QuizResult({ game, difficulty, outcomes, correct, total, save, o
             )}
             {save.again && save.gained === 0 && correct > 0 && !save.xpCapped && <p role="status" className="text-[13px] text-muted leading-snug">This result had already reached the server, so nothing new was added now. Your XP total is up to date.</p>}
             {save.medalCapped && <p role="status" className="text-[13px] text-amber leading-snug">No medal this time: up to {MEDALS_A_DAY} medals can be won in a day, and you have won them. This score would have been {medalTitle(save.medalCapped)}.</p>}
-            {save.refused && <p role="alert" className="text-[13px] text-amber leading-snug">No XP was earned: this game could not be registered with the server when it started, so it does not count for XP or medals. Your answers are still in your stats.</p>}
+            {save.refused && <p role="alert" className="text-[13px] text-amber leading-snug">{save.noTicket
+              ? 'No XP this time: this game could not be started on the server, so it does not count for XP or medals. Your answers are still in your stats.'
+              : 'No XP this time: the answers came in too fast to be real answers (under about 2 seconds each). Take your time and answer at a natural pace to earn XP. Your answers are still in your stats.'}</p>}
             {save.medal && (
               <div className="flex items-center gap-3 rounded-2xl border-2 bg-ink/5 p-3" style={{ borderColor: medalColor(save.medal) }}>
                 <motion.div initial={reduce ? { opacity: 0 } : { scale: 0, rotate: -40, opacity: 0 }} animate={reduce ? { opacity: 1 } : { scale: 1, rotate: 0, opacity: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 14, delay: 0.35 }}>

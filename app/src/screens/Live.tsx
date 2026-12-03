@@ -50,7 +50,23 @@ export default function Live() {
   const [teach, setTeach] = useState<Teach | null>(null);
   const [modeOpen, setModeOpen] = useState(false);
 
-  const c = useConversation({ companion, mode, context, onReply: (r) => { const t = cleanTeach(r.teach); if (t) setTeach(t); } });
+  // Missions tick only when the tutor (server) says so. Without an answer (AI off, old server) nothing advances.
+  const missionList = scenario?.missions;
+  const [missionsDone, setMissionsDone] = useState<boolean[]>([]);
+  const missionsRef = useRef<boolean[]>([]);
+  const [missionsOff, setMissionsOff] = useState(false);
+  const c = useConversation({
+    companion, mode, context, missions: missionList, getMissionsDone: () => missionsRef.current,
+    onReply: (r) => {
+      const t = cleanTeach(r.teach); if (t) setTeach(t);
+      if (!missionList) return;
+      const d = r.missionsDone;
+      if (Array.isArray(d) && d.length === missionList.length && d.every((x) => typeof x === 'boolean')) {
+        const next = d.map((x, i) => x || missionsRef.current[i] === true);   // never un-done
+        missionsRef.current = next; setMissionsDone(next); setMissionsOff(false);
+      } else setMissionsOff(true);
+    },
+  });
 
   const [started, setStarted] = useState(false);
   const [hintOn, setHintOn] = useState(false);
@@ -203,9 +219,10 @@ export default function Live() {
     : c.misses === 1 ? { key: 'miss', tone: 'ink', icon: <Mic size={16} />, text: "Didn't catch that — try again" }
     : correctionMode === 'summary' && notesSaved > 0 ? { key: 'notes', tone: 'ink', icon: <NotebookPen size={15} />, text: `${notesSaved} ${notesSaved === 1 ? 'note' : 'notes'} saved for the end` } : null;
 
-  const missionsDone = scenario ? scenario.missions.map((_, i) => userTurns.length >= i + 1) : [];
-  const missionNow = scenario ? Math.min(scenario.missions.length - 1, missionsDone.filter(Boolean).length) : 0;
-  const allDone = missionsDone.length > 0 && missionsDone.every(Boolean);
+  const doneCount = missionsDone.filter(Boolean).length;
+  const firstOpen = scenario ? scenario.missions.findIndex((_, i) => missionsDone[i] !== true) : 0;
+  const missionNow = scenario ? (firstOpen === -1 ? scenario.missions.length - 1 : firstOpen) : 0;
+  const allDone = !!scenario && missionsDone.length === scenario.missions.length && missionsDone.every(Boolean);
 
   const explainLang = langByCode(explainCode);
   const explainGlyph = Array.from(explainLang.native)[0] ?? 'A';
@@ -245,7 +262,7 @@ export default function Live() {
         {/* scenario missions */}
         {scenario && (
           <div className="shrink-0 px-4 mt-2">
-            <div className="glass rounded-full pl-1.5 pr-4 py-1.5 flex items-center gap-3" aria-label={`Missions: ${missionsDone.filter(Boolean).length} of ${scenario.missions.length} done`}>
+            <div className="glass rounded-full pl-1.5 pr-4 py-1.5 flex items-center gap-3" aria-label={`Missions: ${doneCount} of ${scenario.missions.length} done`}>
               <div className="flex gap-1 shrink-0">
                 {scenario.missions.map((m, i) => (
                   <motion.span key={m} title={m} animate={{ scale: missionsDone[i] ? [1, 1.2, 1] : 1 }} transition={{ duration: 0.35 }}
@@ -256,9 +273,9 @@ export default function Live() {
               </div>
               <div className="flex-1 min-w-0">
                 <AnimatePresence mode="wait" initial={false}>
-                  <motion.div key={allDone ? 'done' : missionNow} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.2 }} className={`text-[13px] font-semibold truncate flex items-center gap-1.5 ${allDone ? 'text-mint' : 'text-ink/90'}`}>
+                  <motion.div key={allDone ? 'done' : missionsOff && doneCount === 0 ? 'off' : missionNow} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.2 }} className={`text-[13px] font-semibold truncate flex items-center gap-1.5 ${allDone ? 'text-mint' : 'text-ink/90'}`}>
                     {!allDone && <Target size={14} className="text-cyan shrink-0" />}
-                    <span className="truncate">{allDone ? 'All missions done — wrap up when ready' : scenario.missions[missionNow]}</span>
+                    <span className="truncate">{allDone ? 'All missions done — wrap up when ready' : missionsOff ? 'Missions need the tutor online' : scenario.missions[missionNow]}</span>
                   </motion.div>
                 </AnimatePresence>
               </div>

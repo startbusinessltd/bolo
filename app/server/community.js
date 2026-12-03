@@ -51,7 +51,7 @@ const suspended = (p, now = Date.now()) => (p.suspendedUntil || 0) > now;
 const gate = (p, now = Date.now()) => (!callReady(p) ? 'PROFILE_INCOMPLETE' : p.banned === true ? 'BANNED' : suspended(p, now) ? 'SUSPENDED' : !p.privacy.allowCalls ? 'CALLS_OFF' : null);
 export function meOf(mobile) {
   const p = profileOf(mobile);
-  return { uid: p.uid, username: p.username, gender: p.gender, adult: p.adult === true, avatar: avatarOf(p), level: levelOf(p), learnLang: p.learnLang, interests: p.interests, privacy: { ...p.privacy }, callReady: callReady(p), needsUsername: p.usernameReview === true, suspendedUntil: suspended(p) ? p.suspendedUntil : 0, ...(p.banned === true ? { banned: true } : {}) };
+  return { uid: p.uid, username: p.username, gender: p.gender, adult: p.adult === true, avatar: avatarOf(p), level: levelOf(p), learnLang: p.learnLang, interests: p.interests, privacy: { ...p.privacy }, callReady: callReady(p) && p.banned !== true && !suspended(p), needsUsername: p.usernameReview === true, suspendedUntil: suspended(p) ? p.suspendedUntil : 0, ...(p.banned === true ? { banned: true } : {}) };
 }
 /** The CEFR level saved on the profile, or '' when it was never measured (a new profile has none; nothing is guessed). */
 const levelOf = (p) => (LEVELS.includes(p.level) ? p.level : '');

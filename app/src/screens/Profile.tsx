@@ -184,10 +184,10 @@ export default function Profile() {
               <Avatar id={s.avatar} name={s.name || s.username || 'You'} size={56} ring />
               <div className="flex-1 min-w-0">
                 <div className="font-display font-extrabold text-[20px] leading-tight truncate">{s.name || 'You'}</div>
-                <div className="text-[12px] text-white/75 mt-0.5 truncate">{s.username ? `Community name: ${s.username}` : 'No community name'}</div>
+                <div className="text-[12px] text-white/75 mt-0.5 leading-snug break-words">{s.username ? `Community name: ${s.username}` : 'No community name'}</div>
               </div>
               {PLAY_BUILD ? null : s.plan === 'free' ? (
-                <button onClick={() => navigate('/membership')} className="btn-mango shrink-0 whitespace-nowrap min-h-[44px] px-3.5 rounded-[14px] font-display font-extrabold text-[14px] inline-flex items-center gap-1.5"><Crown size={15} aria-hidden />Go Pro</button>
+                <button onClick={() => navigate('/membership')} className="btn-mango shrink-0 whitespace-nowrap min-h-[44px] px-3.5 rounded-[14px] font-display font-extrabold text-[14px] inline-flex items-center gap-1.5"><Crown size={15} aria-hidden />Try Pro</button>
               ) : (
                 <span className="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-white/20 text-[13px] font-bold"><Crown size={14} aria-hidden />{planName}</span>
               )}
@@ -297,7 +297,7 @@ export default function Profile() {
 
         <Group>Account</Group>
         <RowCard>
-          {!PLAY_BUILD && <Row flat icon={<Crown size={19} />} tint="bg-amber/15 text-amber" title={`${planName} plan`} sub={s.plan === 'free' ? 'Unlock every language and companion' : 'Manage your plan'} onClick={() => navigate('/membership')} />}
+          {!PLAY_BUILD && <Row flat icon={<Crown size={19} />} tint="bg-amber/15 text-amber" title={`${planName} plan`} sub={s.plan === 'free' ? 'Pro preview, free for now' : 'Manage your plan'} onClick={() => navigate('/membership')} />}
           <Row flat icon={<Smartphone size={19} />} tint="bg-violet/15 text-violet" title={<span className="tabular-nums">{mobile || 'Mobile number'}</span>} sub={oldServer ? "Your talks, words and settings stay on this device" : "Your talks, words and settings are saved to your account"} />
           <Row flat icon={<Mic size={19} />} tint="bg-cyan/10 text-cyan" title={s.name ? `Your name: ${s.name}` : 'Add your name'} sub={s.name ? 'Say it again to change it' : 'Say it once, no typing'} onClick={() => navigate('/account?from=profile')} />
         </RowCard>

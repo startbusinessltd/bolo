@@ -7,6 +7,7 @@ import { MiniOrb } from '@/components/Orb';
 import { Aurora, Card, Chip, EmptyState, Img, Pill, Screen, Sheet, item, spring, stagger } from '@/components/ui';
 import { api } from '@/lib/api';
 import { COMPANIONS, LANGUAGES, companionById, langByCode, type LangCode } from '@/lib/data';
+import { PLAY_BUILD } from '@/lib/config';
 import { haptic, useStore } from '@/lib/store';
 import { CorrectionModeSheet, correctionModeLabel } from './parts/TutorParts';
 
@@ -172,14 +173,14 @@ export default function Tutor() {
             const locked = !!c.pro && membership === 'free';
             return (
               <motion.button key={c.id} whileTap={{ scale: 0.98 }} aria-pressed={on}
-                onClick={() => { haptic(); setSheet(null); if (locked) navigate('/membership'); else setStore({ companionId: c.id }); }}
+                onClick={() => { haptic(); setSheet(null); setStore({ companionId: c.id }); }}
                 className={`w-full min-h-[68px] rounded-[22px] px-3 py-2.5 flex items-center gap-3 text-left ${on ? 'bg-cyan/10 border border-cyan/60' : 'bg-surface2 hairline'}`}>
                 <MiniOrb size={46} image={c.image} ring={on}>{c.name[0]}</MiniOrb>
                 <div className="flex-1 min-w-0">
                   <div className="font-display font-bold text-[16px]">{c.name}</div>
                   <div className="text-[13px] text-muted truncate">{c.role}</div>
                 </div>
-                {on ? <Check size={20} className="text-cyan" /> : locked ? <Pill tone="amber">Pro</Pill> : null}
+                {on ? <Check size={20} className="text-cyan" /> : locked && !PLAY_BUILD ? <Pill tone="amber">Pro preview</Pill> : null}
               </motion.button>
             );
           })}

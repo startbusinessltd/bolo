@@ -24,7 +24,6 @@ export default function Privacy() {
   const username = useStore((s) => s.username);
   const avatar = useStore((s) => s.avatar);
   const level = useStore((s) => measuredLevel(s.dna));   // '' = never measured: nothing is shown as a level then
-  const [savingKey, setSavingKey] = useState<keyof PrivacyPrefs | null>(null);
   const [message, setMessage] = useState('');
   const [blocked, setBlocked] = useState<PublicUser[] | null>(null);   // null = loading
   const [busy, setBusy] = useState<string | null>(null);
@@ -43,15 +42,29 @@ export default function Privacy() {
     return () => { alive.current = false; };
   }, [loadBlocks]);
 
-  const change = async (key: keyof PrivacyPrefs, value: boolean) => {
-    if (savingKey) return;
-    const before = useStore.getState().privacy;
-    const next = { ...before, [key]: value };
-    useStore.getState().set({ privacy: next });   // optimistic
-    setSavingKey(key); setMessage('');
-    try { await api.saveMe({ privacy: next }); }
-    catch { useStore.getState().set({ privacy: before }); if (alive.current) setMessage('Could not save that change, so it was undone. Please try again.'); }
-    finally { if (alive.current) setSavingKey(null); }
+  // Quick taps are saved one after the other (a queue): every tap shows at once, each is sent in order with the
+  // newest values, and a save that fails undoes only its own switch.
+  const queue = useRef<Promise<void>>(Promise.resolve());
+  const pending = useRef<Record<string, number>>({});
+  const [saving, setSaving] = useState<string[]>([]);
+  const change = (key: keyof PrivacyPrefs, value: boolean) => {
+    const was = useStore.getState().privacy[key];
+    if (was === value) return;
+    useStore.getState().set({ privacy: { ...useStore.getState().privacy, [key]: value } });   // optimistic
+    setMessage('');
+    pending.current[key] = (pending.current[key] || 0) + 1;
+    setSaving(Object.keys(pending.current).filter((k) => pending.current[k] > 0));
+    queue.current = queue.current.then(async () => {
+      try { await api.saveMe({ privacy: useStore.getState().privacy }); }
+      catch {
+        const now = useStore.getState().privacy;
+        useStore.getState().set({ privacy: { ...now, [key]: was } });
+        if (alive.current) setMessage('Could not save that change, so it was undone. Please try again.');
+      } finally {
+        pending.current[key] -= 1;
+        if (alive.current) setSaving(Object.keys(pending.current).filter((k) => pending.current[k] > 0));
+      }
+    });
   };
 
   const unblock = async (u: PublicUser) => {
@@ -114,9 +127,9 @@ export default function Privacy() {
               <span className={`w-11 h-11 rounded-full grid place-items-center shrink-0 ${r.tint}`}>{r.icon}</span>
               <div className="flex-1 min-w-0">
                 <div className="font-display font-extrabold text-[15px] leading-tight">{r.label}</div>
-                <div className="text-[13px] text-muted mt-0.5">{savingKey === r.key ? 'Saving' : privacy[r.key] ? r.on : r.off}</div>
+                <div className="text-[13px] text-muted mt-0.5">{saving.includes(r.key) ? 'Saving' : privacy[r.key] ? r.on : r.off}</div>
               </div>
-              <Toggle on={privacy[r.key]} onChange={(v) => void change(r.key, v)} label={r.label} />
+              <Toggle on={privacy[r.key]} onChange={(v) => change(r.key, v)} label={r.label} />
             </div>
           </motion.div>
         ))}

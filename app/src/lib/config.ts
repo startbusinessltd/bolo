@@ -29,8 +29,8 @@ export const serverIsOld = () => oldServer;
 export const onServerChange = (fn: Listener) => { serverListeners.add(fn); return () => { serverListeners.delete(fn); }; };
 
 export const BRAND_LINE ='Bolo, powered by BSoft Digital Private Limited';
-/** Shown on Profile. Keep in step with `versionName` in android/app/build.gradle and `version` in package.json. */
-export const APP_VERSION = '1.0.4';
+/** Shown on Profile. Injected at build time from `version` in package.json (vite.config.ts `define`), so it always matches the Android versionName. The string is only a fallback when nothing injects it. */
+export const APP_VERSION: string = typeof __APP_VERSION__ === 'string' ? __APP_VERSION__ : '0.0.0';
 
 /** Public pages the app links to (Play Store needs a privacy-policy link and a way to ask for account deletion on the web).
  *  These addresses are placeholders: the pages must be published at these URLs, or the values changed, before the store release. */

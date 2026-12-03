@@ -54,7 +54,7 @@ export default function Quiz() {
   const [confirm, setConfirm] = useState(false);
 
   // runId doubles as the server idempotency key; `sent` makes sure one finished game is reported exactly once.
-  const r = useRef({ alive: true, load: 0, runId: '', sent: '', outcomes: [] as Outcome[], plays: 0, ticket: Promise.resolve(''), result: { correct: 0, total: 0, difficulty: 'medium' as Difficulty }, cheered: '', onSettled: null as null | ((s: Settled) => void) }).current;
+  const r = useRef({ alive: true, load: 0, runId: '', sent: '', outcomes: [] as Outcome[], plays: 0, ticket: Promise.resolve(''), hadTicket: true, result: { correct: 0, total: 0, difficulty: 'medium' as Difficulty }, cheered: '', onSettled: null as null | ((s: Settled) => void) }).current;
   useEffect(() => { r.alive = true; return () => { r.alive = false; r.load++; stopListening(false); stopSpeaking(); }; }, [r]);
   // The server's answer for this game: the first one, or a later one when the result had to wait for a connection.
   useEffect(() => onOwedSettled((id, s) => { if (r.alive && id === r.runId && r.sent === id) r.onSettled?.(s); }), [r]);
@@ -103,7 +103,7 @@ export default function Quiz() {
     // The result is written to this phone first and sent from there (lib/owed.ts): if the server cannot be reached now it
     // is sent again when the connection is back or the app starts next, with the same id and ticket, so it counts once.
     const ticketSoon = Promise.race([r.ticket, new Promise<string>((done) => { window.setTimeout(() => done(''), 8000); })]);
-    void ticketSoon.then((ticket) => { owe({ id: my, kind: 'quiz', gameId: game.id, skill: game.skill, difficulty, correct, total, ...(ticket ? { ticket } : {}) }); void settle(my); });
+    void ticketSoon.then((ticket) => { r.hadTicket = !!ticket; owe({ id: my, kind: 'quiz', gameId: game.id, skill: game.skill, difficulty, correct, total, ...(ticket ? { ticket } : {}) }); void settle(my); });
   };
 
   r.onSettled = (s) => {
@@ -122,7 +122,7 @@ export default function Quiz() {
       const xpCapped = !refused && (said ? said.includes('xp') : res.gained < due && (res.progress?.todayXp ?? 0) >= DAILY_XP_CAP);
       const dueMedal = medalRule(correct, total, r.result.difficulty);
       const medalCapped = refused ? null : said ? (said.includes('medals') ? res.medalDue ?? dueMedal : null) : !s.again && !res.medal && dueMedal ? dueMedal : null;
-      setSave({ state: 'saved', gained: res.gained, medal: refused ? null : res.medal, badges: refused ? [] : res.newBadges, refused, due, xpCapped, medalCapped, again: s.again });
+      setSave({ state: 'saved', gained: res.gained, medal: refused ? null : res.medal, badges: refused ? [] : res.newBadges, refused, noTicket: refused && !r.hadTicket, due, xpCapped, medalCapped, again: s.again });
       if (refused || (!res.medal && !res.newBadges.length) || r.cheered === my) return;
       r.cheered = my;
       window.setTimeout(() => {

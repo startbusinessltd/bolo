@@ -8,11 +8,12 @@ import { COMPANIONS, PLANS } from '@/lib/data';
 import { haptic, useStore } from '@/lib/store';
 
 type PlanId = (typeof PLANS)[number]['id'];
-const FEATURES = ['All languages and companions', 'Stories and pronunciation heatmaps', 'Exam speaking practice'];
+// Only things that exist in the app today (checked in the code): every language and companion, scenarios, stories, pronunciation heatmaps.
+const FEATURES = ['All languages and companions', 'Role-play scenarios', 'Stories and pronunciation heatmaps'];
+const LINES: Record<string, string> = { free: 'Voice practice with Bolo', pro: 'All languages · all companions · scenarios · stories · heatmaps', family: 'Same as Pro (shared seats are not built yet)' };
 const TAG: Record<string, { text: string; cls: string }> = {
   pro: { text: 'Best', cls: 'text-amber' },
-  family: { text: '4 seats', cls: 'text-cyan' },
-};
+  };
 const inr = (n: number) => '₹' + n.toLocaleString('en-IN');
 
 export default function Membership() {
@@ -40,7 +41,7 @@ export default function Membership() {
           className={`w-full min-h-[58px] rounded-[18px] font-display font-extrabold text-[17px] ${selected === 'free' ? 'bg-surface2 text-ink' : 'btn-mango'} ${isCurrent ? 'opacity-40 cursor-not-allowed' : ''}`}>
           {isCurrent ? `You are on ${plan.name}` : selected === 'free' ? 'Switch to Free' : `Start ${plan.name}`}
         </button>
-        <p className="text-[12px] text-muted text-center mt-2.5">Cancel anytime. No hidden charges.</p>
+        <p className="text-[12px] text-muted text-center mt-2.5">Free preview. Nothing is charged.</p>
       </>
     }>
       <motion.div variants={stagger} initial="hidden" animate="show" className="flex flex-col gap-3.5 pt-1 pb-4">
@@ -54,13 +55,13 @@ export default function Membership() {
               <span key={c.id} className={`rounded-full ring-[3px] ring-bg ${i ? '-ml-3' : ''}`}><MiniOrb image={c.image} size={40}>{c.name[0]}</MiniOrb></span>
             ))}
           </div>
-          <span className="text-[13px] font-bold text-muted">All {COMPANIONS.length} companions with Pro</span>
+          <span className="text-[13px] font-bold text-muted">All {COMPANIONS.length} companions in the Pro preview</span>
         </motion.div>
 
         <motion.h1 variants={item} className="font-display font-extrabold text-[30px] leading-[1.12] tracking-tight">Talk more. <span className="text-amber">Grow faster.</span></motion.h1>
 
         <motion.div variants={item} role="radiogroup" aria-label="Billing" className="flex gap-1 p-1 rounded-[16px] bg-surface2">
-          {[{ v: false, label: 'Monthly' }, { v: true, label: 'Yearly · save 40%' }].map((o) => (
+          {[{ v: false, label: 'Monthly' }, { v: true, label: 'Yearly' }].map((o) => (
             <button key={o.label} role="radio" aria-checked={yearly === o.v} onClick={() => { haptic(); setYearly(o.v); }}
               className={`flex-1 min-h-[44px] rounded-[12px] font-display font-extrabold text-[14px] transition-colors ${yearly === o.v ? 'bg-ink text-bg' : 'text-muted'}`}>{o.label}</button>
           ))}
@@ -69,7 +70,7 @@ export default function Membership() {
         <motion.p variants={item} role="note" className="text-[13px] text-muted leading-snug rounded-[16px] bg-surface2 px-3.5 py-2.5">Payments are not live yet. Choosing a plan now only turns on a free preview on this phone.</motion.p>
 
         <div role="radiogroup" aria-label="Plans" className="flex flex-col gap-2.5">
-          {PLANS.map((p) => {
+          {PLANS.filter((p) => p.id !== 'family' || current === 'family').map((p) => {
             const on = p.id === selected;
             const price = yearly ? p.year : p.month;
             const tag = p.id === current ? { text: 'Current', cls: 'text-mint' } : TAG[p.id];
@@ -80,7 +81,7 @@ export default function Membership() {
                   <span className={`w-6 h-6 rounded-full grid place-items-center shrink-0 border-[2.5px] ${on ? 'border-amber' : 'border-ink/20'}`}>{on && <span className="w-3 h-3 rounded-full bg-amber" />}</span>
                   <span className="flex-1 min-w-0">
                     <span className="block font-display font-extrabold text-[17px]">{p.name}{tag && <span className={`ml-1.5 text-[11px] font-extrabold uppercase tracking-wide ${tag.cls}`}>{tag.text}</span>}</span>
-                    <span className="block text-[13px] text-muted leading-snug">{p.line}</span>
+                    <span className="block text-[13px] text-muted leading-snug">{LINES[p.id] ?? p.line}</span>
                   </span>
                   <span className="text-right shrink-0 overflow-hidden">
                     <AnimatePresence mode="popLayout" initial={false}>

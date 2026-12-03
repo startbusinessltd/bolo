@@ -1,10 +1,6 @@
 package ltd.bsoft.bolo;
 
-import android.graphics.Color;
 import android.os.Bundle;
-
-import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsControllerCompat;
 
 import com.getcapacitor.BridgeActivity;
 
@@ -12,13 +8,12 @@ public class MainActivity extends BridgeActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         registerPlugin(BoloAutofillPlugin.class);
+        registerPlugin(BoloThemePlugin.class);
         super.onCreate(savedInstanceState);
 
-        // Dark app: dark window behind the system bars, light (white) bar icons.
-        getWindow().getDecorView().setBackgroundColor(Color.parseColor("#0B0B10"));
-        WindowInsetsControllerCompat bars = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
-        bars.setAppearanceLightStatusBars(false);
-        bars.setAppearanceLightNavigationBars(false);
+        // Default is the light Sky theme: light window, dark bar icons. The web app calls BoloTheme.setTheme
+        // as soon as it knows the real theme (light or dark), so the window and icons always follow it.
+        BoloThemePlugin.apply(this, false);
 
         // The tutor's voice (Web Audio / <audio>) must be able to start without a tap.
         getBridge().getWebView().getSettings().setMediaPlaybackRequiresUserGesture(false);

@@ -7,6 +7,7 @@ import { Aurora, Bar, Img, Pill, Ring, Screen, Sheet, Skeleton, item, spring, st
 import { useOldServer } from '@/components/Safety';
 import { api, whyFailed, type FailKind, type Plan } from '@/lib/api';
 import { COMPANIONS, SCENARIOS, STORY, companionById } from '@/lib/data';
+import { PLAY_BUILD } from '@/lib/config';
 import { dueVocab, haptic, levelFromXp, minutesTodayOf, useStore, weekMinutes } from '@/lib/store';
 import { PLAN_KIND, isPlan, nextPlanDay } from './parts/TutorParts';
 
@@ -95,7 +96,7 @@ export default function Home() {
           </button>
           <div className="flex-1 min-w-0">
             <p className="text-[13px] font-semibold text-muted truncate">{firstDay ? 'Day 1 · welcome!' : greeting()}</p>
-            <h1 className="font-display font-extrabold text-[22px] leading-[1.15] tracking-tight truncate">{firstDay ? "Let's start small" : (name || 'Friend')}</h1>
+            <h1 className="font-display font-extrabold text-[22px] leading-[1.15] tracking-tight break-words">{firstDay ? "Let's start small" : (name || 'Friend')}</h1>
           </div>
           <div className="flex gap-1.5 shrink-0">
             <span role="img" aria-label={`${streak} day streak`} className="glass h-10 px-3 rounded-full inline-flex items-center gap-1.5 text-amber font-display font-extrabold text-[15px] tabular-nums">
@@ -329,14 +330,14 @@ export default function Home() {
             const locked = !!c.pro && plan === 'free';
             return (
               <motion.button key={c.id} whileTap={{ scale: 0.98 }} aria-pressed={on}
-                onClick={() => { haptic(); setSwitchOpen(false); if (locked) navigate('/membership'); else setStore({ companionId: c.id }); }}
+                onClick={() => { haptic(); setSwitchOpen(false); setStore({ companionId: c.id }); }}
                 className={`w-full min-h-[68px] rounded-[22px] px-3 py-2.5 flex items-center gap-3 text-left ${on ? 'bg-cyan/10 border border-cyan/60' : 'bg-surface2 hairline'}`}>
                 <MiniOrb size={46} image={c.image} ring={on}>{c.name[0]}</MiniOrb>
                 <div className="flex-1 min-w-0">
                   <div className="font-display font-bold text-[16px]">{c.name}</div>
                   <div className="text-[13px] text-muted truncate">{c.role}</div>
                 </div>
-                {on ? <Check size={20} className="text-cyan" /> : locked ? <Pill tone="amber">Pro</Pill> : null}
+                {on ? <Check size={20} className="text-cyan" /> : locked && !PLAY_BUILD ? <Pill tone="amber">Pro preview</Pill> : null}
               </motion.button>
             );
           })}

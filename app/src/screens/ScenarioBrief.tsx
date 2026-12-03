@@ -5,21 +5,22 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { Button, Screen, goBack, item, stagger } from '@/components/ui';
 import { MiniOrb } from '@/components/Orb';
 import { companionById, scenarioById } from '@/lib/data';
+import { PLAY_BUILD } from '@/lib/config';
 import { haptic, useStore } from '@/lib/store';
 import { HeroPhoto, LockBadge } from './parts/ExploreParts';
 
 type Difficulty = 'easy' | 'normal' | 'hard';
 type Mood = 'friendly' | 'formal' | 'tough';
 
-/** Vertical three-way picker (radio group) from the design: compact 32px pills, each with a hit-slop that stretches its tap area. */
+/** Vertical three-way picker (radio group) from the design: pills with a real 44px tap height (the group looks the same: the padding is tighter around them). */
 function Stack<T extends string>({ label, options, value, onChange, on }: { label: string; options: { value: T; label: string }[]; value: T; onChange: (v: T) => void; on: string }) {
   return (
     <div className="min-w-0">
       <div className="eyebrow mb-2">{label}</div>
-      <div role="radiogroup" aria-label={label} className="rounded-[18px] bg-ink/5 p-1 flex flex-col gap-0.5">
+      <div role="radiogroup" aria-label={label} className="rounded-[22px] bg-ink/5 p-1 flex flex-col">
         {options.map((o) => (
           <button key={o.value} type="button" role="radio" aria-checked={o.value === value} onClick={() => { haptic(); onChange(o.value); }}
-            className={`relative h-8 rounded-full text-[14px] font-bold transition-colors after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-[''] ${o.value === value ? on : 'text-ink/75'}`}>{o.label}</button>
+            className={`min-h-[44px] rounded-full text-[14px] font-bold transition-colors ${o.value === value ? on : 'text-ink/75'}`}>{o.label}</button>
         ))}
       </div>
     </div>
@@ -32,6 +33,7 @@ export default function ScenarioBrief() {
   const s = scenarioById(id);
   const companion = companionById(s.companionId);
   const plan = useStore((st) => st.plan);
+  const showPro = !PLAY_BUILD && !!s.pro && plan === 'free';
   const [difficulty, setDifficulty] = useState<Difficulty>('normal');
   const [mood, setMood] = useState<Mood>('friendly');
 
@@ -48,8 +50,8 @@ export default function ScenarioBrief() {
         <div className="relative">
         <HeroPhoto image={s.image} alt={s.title} height={290} onBack={() => goBack(navigate)}
           right={<span className="flex items-center gap-2">
-            {s.pro && plan === 'free' && <LockBadge />}
-            <span className="h-8 px-3 rounded-full bg-black/55 text-violet text-[11px] font-extrabold tracking-[0.06em] uppercase inline-flex items-center">Roleplay · {s.level} · {s.minutes} min</span>
+            {showPro && <LockBadge />}
+            <span className="h-8 px-3 rounded-full bg-black/55 text-violet text-[11px] font-extrabold tracking-[0.06em] uppercase inline-flex items-center whitespace-nowrap">{showPro ? '' : 'Roleplay · '}{s.level} · {s.minutes} min</span>
           </span>}>
           <h1 className="font-display font-extrabold text-[32px] leading-[1.05] tracking-tight">{s.title}</h1>
           <span className="text-[15px] font-semibold text-ink/75 mt-1 flex items-center gap-1.5"><MapPin size={14} className="text-cyan" />{s.place}</span>

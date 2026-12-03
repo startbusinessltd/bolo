@@ -46,6 +46,7 @@ const Rewards = lazy(() => import('@/screens/Rewards'));
 
 import { clearAccount, useServerSync } from '@/lib/sync';
 import { ErrorBoundary } from '@/components/Safety';
+import { applyNativeTheme } from '@/lib/nativeTheme';
 import { ONBOARD_ROUTES, goToLogin } from '@/components/ui';
 
 function useTheme() {
@@ -56,6 +57,7 @@ function useTheme() {
       const t = theme === 'auto' ? (mq.matches ? 'light' : 'dark') : theme;
       document.documentElement.setAttribute('data-theme', t);
       document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t === 'light' ? '#ECF3FF' : '#091024');
+      applyNativeTheme(t === 'dark');                      // Android status/navigation bars follow the theme
     };
     apply(); mq.addEventListener('change', apply); return () => mq.removeEventListener('change', apply);
   }, [theme]);
