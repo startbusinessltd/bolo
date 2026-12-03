@@ -40,7 +40,7 @@ League: Silver   Week ends in 2 days
 
 **Technical shape**
 - Streak freeze: a counter `freezes` in the progress record; when a new day is credited and `lastDay` is exactly two days ago (one missed day), spend one freeze and keep the streak. Server only; the phone shows it (extend `Progress` in `src/lib/store.ts`). Earned by rule (streak multiples) and by referral.
-- Leagues: a weekly job (at Monday 00:00 India time) makes groups of up to 30 from users who opted in and earned XP in the last 2 weeks; same level band; store `leagueId`, `tier` in the progress record or a table (`leagues`, `league_members`). Weekly XP comes from the existing `daily` record (`last7`). Promote and relegate at week end.
+- Leagues: a weekly job (at Monday 00:00 India time) makes groups of up to 30 from users who opted in and earned XP in the last 2 weeks; same level band; store `leagueId`, `tier` in the progress record or in MySQL tables (`leagues`, `league_members`; unique key on `(week, user_id)` so nobody sits in two leagues). Weekly XP comes from the existing `daily` record (`last7`). Promote and relegate at week end.
 - Friends: friend code or link `bolo.bsoft.ltd/i/<code>`; `POST /api/friends/request`, `/accept`, `/remove`, `GET /api/friends` (returns uid, username, avatar, streak, week XP). Both sides must opt in; blocks always win; minors excluded by default (FEAT-007).
 - Referral: each user gets a code; the new user enters it after sign-up (`POST /api/referral/claim { code }`); the reward is granted only when the new account completes the qualifying action (a talk of at least 5 minutes with credited XP), to fight fake accounts. One reward per phone number; max 10 referrals per person (suggestion).
 
@@ -49,7 +49,7 @@ League: Silver   Week ends in 2 days
 | New routes | `GET /api/league`, `GET/POST /api/friends...`, `POST /api/referral/claim`, `GET /api/referral` |
 | Fields | `freezes` (0-2), `leagueId`, `tier`, `friends[]` (uids), `refCode`, `referredBy` |
 | Limits | friend requests 20 per day; claims 3 attempts per hour; list sizes capped (friends 100) |
-| Storage | needs a real database for league queries (FEAT-002) |
+| Storage | needs the MySQL database for league queries (FEAT-002): weekly XP from `xp_events` grouped by `user_id` for the India week, `league_members` with an index on `(league_id, week_xp)` for ranking, one transaction for the weekly promote/relegate job |
 
 ## 5. Decisions the OWNER must make
 1. **Which of the four first?** Recommended: streak freeze (small, popular) then referral; leagues and friends after you have enough users to fill groups of 30 (below a few hundred active users leagues feel empty).

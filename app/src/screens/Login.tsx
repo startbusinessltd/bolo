@@ -11,10 +11,12 @@ import { LEGAL } from '@/lib/config';
 import { clearAccount } from '@/lib/sync';
 import { restoreForLogin } from '@/lib/cloud';
 import { autofillAvailable, lastPhoneIssue, pickPhoneNumber, stopSmsWatch, waitForSmsCode } from '@/lib/autofill';
+import { useT, type Key, type Params } from '@/lib/i18n';
 import { Heading } from './parts/OnboardParts';
 
 type Step = 'number' | 'code';
-type Msg = { text: string; tone: 'amber' | 'rose' } | null;
+/** A message shown under the form: a phrase-book key (translated when drawn, so a language switch updates it). */
+type Msg = { key: Key; params?: Params; tone: 'amber' | 'rose' } | null;
 const VALID = /^[6-9]\d{9}$/;
 /** Keep digits only; a pasted "+91 98765 43210" (or 0091...) becomes its last 10 digits. */
 const cleanPhone = (v: string) => { const d = v.replace(/\D/g, ''); return d.length > 10 ? d.slice(-10) : d; };
@@ -23,19 +25,20 @@ const groupPhone = (d: string) => (d.length > 5 ? `${d.slice(0, 5)} ${d.slice(5)
 function messageFor(e: unknown): NonNullable<Msg> {
   const err = e instanceof ApiError ? e : null;
   switch (err?.code) {
-    case 'BAD_NUMBER': return { text: 'That number does not look right.', tone: 'amber' };
-    case 'TOO_MANY': return { text: err.retryIn > 0 ? `Too many tries. Wait ${err.retryIn} seconds.` : 'Too many tries. Please wait a little.', tone: 'amber' };
-    case 'SMS_FAILED': return { text: 'Could not send the text. Try again.', tone: 'amber' };
-    case 'WRONG_CODE': return { text: 'Wrong code. Try again.', tone: 'rose' };
-    case 'EXPIRED': return { text: 'That code expired. Tap resend.', tone: 'amber' };
-    case 'TIMEOUT': return { text: 'No answer from Bolo. Check your internet and try again.', tone: 'amber' };
-    case 'NETWORK': return { text: typeof navigator !== 'undefined' && navigator.onLine === false ? 'Your phone is offline. Connect and try again.' : 'Could not reach Bolo. Check your internet and try again.', tone: 'amber' };
-    default: return { text: 'Something went wrong on our side. Please try again.', tone: 'amber' };
+    case 'BAD_NUMBER': return { key: 'login.err.badNumber', tone: 'amber' };
+    case 'TOO_MANY': return err.retryIn > 0 ? { key: 'login.err.tooManyWait', params: { n: err.retryIn }, tone: 'amber' } : { key: 'login.err.tooMany', tone: 'amber' };
+    case 'SMS_FAILED': return { key: 'login.err.smsFailed', tone: 'amber' };
+    case 'WRONG_CODE': return { key: 'login.err.wrongCode', tone: 'rose' };
+    case 'EXPIRED': return { key: 'login.err.expired', tone: 'amber' };
+    case 'TIMEOUT': return { key: 'login.err.timeout', tone: 'amber' };
+    case 'NETWORK': return { key: typeof navigator !== 'undefined' && navigator.onLine === false ? 'login.err.offline' : 'login.err.network', tone: 'amber' };
+    default: return { key: 'login.err.generic', tone: 'amber' };
   }
 }
 
 export default function Login() {
   const navigate = useNavigate();
+  const t = useT();
   const [step, setStep] = useState<Step>('number');
   const [digits, setDigits] = useState('');
   const [code, setCode] = useState('');
@@ -139,8 +142,8 @@ export default function Login() {
     if (!n) {
       // A tap on the button must never fail silently: say what to do instead (closing the sheet needs no message).
       const why = lastPhoneIssue();
-      if (!auto && why === 'unavailable') setMsg({ text: 'Could not open your phone numbers. Please type your number.', tone: 'amber' });
-      else if (!auto && why === 'invalid') setMsg({ text: 'That is not an Indian mobile number. Please type your number.', tone: 'amber' });
+      if (!auto && why === 'unavailable') setMsg({ key: 'login.err.phoneUnavailable', tone: 'amber' });
+      else if (!auto && why === 'invalid') setMsg({ key: 'login.err.phoneInvalid', tone: 'amber' });
       return;
     }
     if (auto && digitsRef.current !== '') return;
@@ -204,11 +207,12 @@ export default function Login() {
       footer={
         <div className="flex flex-col gap-3">
           {step === 'number'
-            ? <Button disabled={!valid || busy} aria-busy={busy} icon={busy ? spinner : <ArrowRight size={20} />} onClick={() => void send()}>{busy ? 'Sending' : 'Send code'}</Button>
-            : <Button disabled={code.length !== 6 || busy} aria-busy={busy} icon={busy ? spinner : <ShieldCheck size={20} />} onClick={() => void verify(code)}>{busy ? 'Checking' : 'Verify'}</Button>}
-          <p className="text-center text-[12px] text-muted leading-snug">By continuing you agree to our{' '}
-            <a href={LEGAL.terms} target="_blank" rel="noopener noreferrer" onClick={(e) => { e.preventDefault(); window.open(LEGAL.terms, '_blank', 'noopener'); }} className="underline text-ink font-semibold inline-block py-3">Terms</a> and{' '}
-            <a href={LEGAL.privacy} target="_blank" rel="noopener noreferrer" onClick={(e) => { e.preventDefault(); window.open(LEGAL.privacy, '_blank', 'noopener'); }} className="underline text-ink font-semibold inline-block py-3">Privacy Policy</a>.</p>
+            ? <Button disabled={!valid || busy} aria-busy={busy} icon={busy ? spinner : <ArrowRight size={20} />} onClick={() => void send()}>{busy ? t('login.sending') : t('login.sendCode')}</Button>
+            : <Button disabled={code.length !== 6 || busy} aria-busy={busy} icon={busy ? spinner : <ShieldCheck size={20} />} onClick={() => void verify(code)}>{busy ? t('login.checking') : t('login.verify')}</Button>}
+          <p className="text-center text-[12px] text-muted leading-snug [html[lang=hi]_&]:text-[13px] [html[lang=hi]_&]:leading-relaxed">{t.rich('login.legal', {
+            terms: <a href={LEGAL.terms} target="_blank" rel="noopener noreferrer" onClick={(e) => { e.preventDefault(); window.open(LEGAL.terms, '_blank', 'noopener'); }} className="underline text-ink font-semibold inline-block py-3">{t('login.terms')}</a>,
+            privacy: <a href={LEGAL.privacy} target="_blank" rel="noopener noreferrer" onClick={(e) => { e.preventDefault(); window.open(LEGAL.privacy, '_blank', 'noopener'); }} className="underline text-ink font-semibold inline-block py-3">{t('login.privacy')}</a>,
+          })}</p>
           <BrandLine />
         </div>
       }>
@@ -216,19 +220,19 @@ export default function Login() {
       <motion.div key={step} variants={stagger} initial="hidden" animate="show" className="min-h-full flex flex-col pt-2 pb-6">
         <motion.div variants={item} className="flex items-center justify-between min-h-[44px] mb-4">
           <div className="font-display font-extrabold text-[26px] tracking-[-0.04em] text-ink leading-none">bolo<span className="text-amber">.</span></div>
-          <span className="inline-flex items-center gap-1.5 px-3 h-8 rounded-full bg-mint/15 text-mint text-[12px] font-bold"><ShieldCheck size={14} aria-hidden />Secure sign-in</span>
+          <span className="inline-flex items-center gap-1.5 px-3 h-8 rounded-full bg-mint/15 text-mint text-[12px] font-bold [html[lang=hi]_&]:text-[13px]"><ShieldCheck size={14} aria-hidden />{t('login.secure')}</span>
         </motion.div>
         {step === 'number'
-          ? <Heading lead="Sign in with your mobile">Welcome to <em>Bolo</em></Heading>
-          : <Heading lead={`Sent to ${maskMobile(digits)}`}>Enter the <em>code</em></Heading>}
+          ? <Heading lead={t('login.welcomeLead')}>{t.rich('login.welcomeTitle')}</Heading>
+          : <Heading lead={t('login.codeLead', { to: maskMobile(digits) })}>{t.rich('login.codeTitle')}</Heading>}
 
         {step === 'number' ? (
           <motion.div variants={item} className="glass rounded-xl3 p-5">
             <div className="flex items-center gap-3 mb-4">
               <span className="shrink-0 w-10 h-10 rounded-[13px] bg-cyan/10 text-cyan grid place-items-center"><Smartphone size={20} aria-hidden /></span>
-              <span className="font-display font-extrabold text-[15px] text-ink">Your mobile number</span>
+              <span className="font-display font-extrabold text-[15px] text-ink">{t('login.yourNumber')}</span>
             </div>
-            <label htmlFor="bolo-phone" className="sr-only">Mobile number, 10 digits</label>
+            <label htmlFor="bolo-phone" className="sr-only">{t('login.numberLabel')}</label>
             <div className={`flex items-center gap-3 h-14 px-4 rounded-[18px] bg-ink/5 border-2 transition-colors focus-within:ring-2 ring-cyan focus-within:bg-cyan/5 ${valid ? 'border-cyan/60' : 'border-transparent'}`}>
               <span className="font-display font-extrabold text-[22px] text-muted tabular-nums" aria-hidden>+91</span>
               <input ref={phoneRef} id="bolo-phone" name="phone" type="tel" inputMode="numeric" autoComplete="tel-national" enterKeyHint="go" maxLength={11} autoFocus
@@ -237,16 +241,16 @@ export default function Login() {
                 onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); void send(); } }}
                 className="no-focus-ring flex-1 min-w-0 h-full bg-transparent outline-none font-display font-extrabold text-[26px] tabular-nums tracking-wide text-ink placeholder:text-ink/25" />
             </div>
-            <p className="text-[13px] text-muted mt-3">We will text you a 6-digit code. You can also paste your number.</p>
-            {native && <div className="mt-3"><Chip icon={<Smartphone size={15} />} className="min-h-[44px]" onClick={() => { if (!busy) void usePhoneNumber(false); }}>Use my phone number</Chip></div>}
+            <p className="text-[13px] text-muted mt-3">{t('login.numberHint')}</p>
+            {native && <div className="mt-3"><Chip icon={<Smartphone size={15} />} className="min-h-[44px]" onClick={() => { if (!busy) void usePhoneNumber(false); }}>{t('login.usePhone')}</Chip></div>}
           </motion.div>
         ) : (
           <motion.div variants={item} className="glass rounded-xl3 p-5">
-            <Chip icon={<Pencil size={15} />} onClick={changeNumber}>Change number</Chip>
+            <Chip icon={<Pencil size={15} />} onClick={changeNumber}>{t('login.changeNumber')}</Chip>
             <motion.div animate={shake} className="relative flex justify-between gap-2 mt-5">
-              <label htmlFor="bolo-otp" className="sr-only">6-digit code from SMS</label>
+              <label htmlFor="bolo-otp" className="sr-only">{t('login.codeLabel')}</label>
               <input ref={codeRef} id="bolo-otp" name="otp" type="text" inputMode="numeric" autoComplete="one-time-code" enterKeyHint="go" maxLength={6} autoFocus
-                aria-label={`Code, ${code.length} of 6 digits entered`} value={code} readOnly={busy}
+                aria-label={t('login.codeAria', { n: code.length })} value={code} readOnly={busy}
                 onChange={(e) => onCode(e.target.value)} onPaste={onPaste(onCode)}
                 onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); void verify(code); } }}
                 className="absolute inset-0 w-full h-full opacity-0 text-[16px] caret-transparent z-10" />
@@ -256,17 +260,17 @@ export default function Login() {
                 </div>
               ))}
             </motion.div>
-            <p className="text-[13px] text-muted mt-4">{native ? 'Tap Allow when your phone asks to read the code message. ' : 'We send the code by SMS. '}It may fill in by itself.</p>
+            <p className="text-[13px] text-muted mt-4">{native ? t('login.hintNative') : t('login.hintSms')}</p>
             <div className="flex flex-wrap items-center gap-2 mt-3">
               <Chip icon={<RotateCcw size={15} />} className={resendLeft > 0 || busy ? 'opacity-50' : ''} onClick={() => { if (resendLeft <= 0) void send(); }}>
-                <span className="tabular-nums">{resendLeft > 0 ? `Resend in ${resendLeft}s` : 'Resend code'}</span>
+                <span className="tabular-nums">{resendLeft > 0 ? t('login.resendIn', { n: resendLeft }) : t('login.resend')}</span>
               </Chip>
               {devCode && <Pill tone="amber">Dev code {devCode}</Pill>}
             </div>
           </motion.div>
         )}
 
-        <p aria-live="polite" className={`min-h-[20px] text-[14px] font-medium mt-3 ${restoring ? 'text-muted' : msg?.tone === 'rose' ? 'text-rose' : 'text-amber'}`}>{restoring ? 'Getting your saved progress…' : msg?.text ?? ''}</p>
+        <p aria-live="polite" className={`min-h-[20px] text-[14px] font-medium mt-3 ${restoring ? 'text-muted' : msg?.tone === 'rose' ? 'text-rose' : 'text-amber'}`}>{restoring ? t('login.restoring') : msg ? t(msg.key, msg.params) : ''}</p>
 
         <div className="flex-1 min-h-[12px]" />
       </motion.div>

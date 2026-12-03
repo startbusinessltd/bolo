@@ -24,4 +24,6 @@
 ## Review date
 <When do we check this was right?>
 
+Finished records go in `docs/decisions/` (index: `docs/decisions/README.md`); a real one is `ADR-001-database-mysql.md`.
+
 Example (Bolo): "Where to keep the learner's saved document? A: JSON file (`userdata.json`) like the other data. B: a database. Pick A: few users now. Limit: 600 KB per account. Undo: export the file and import it elsewhere. Review: before many thousands of users (see `server/DEPLOY.md` section 8)."

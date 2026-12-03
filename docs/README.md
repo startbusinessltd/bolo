@@ -9,8 +9,9 @@ Start here. This folder is the team's shared memory: how we build big features, 
 | `FEATURE-WORKFLOW.md` | The main playbook: idea to launch to learning, 12 steps, who does what. | You start or review a big feature. |
 | `CODE-MAP.md` | A map of the code: screens, store, server modules, data files, tests, build scripts. | You are new, or need to find where something lives. |
 | `WORKED-EXAMPLE.md` | The finished "cloud saving" feature retold through every step. | You want to see the playbook on a real feature. |
-| `GLOSSARY.md` | Plain meanings of 42 project words. | A word is new to you. |
+| `GLOSSARY.md` | Plain meanings of 51 project words (including the database words). | A word is new to you. |
 | `templates/` | Ready-to-copy templates: brief, decision record, contract, milestone plan, test plan, agent prompt, progress report, production checklist, rollout plan, post-launch review. | You reach that step of the playbook. |
+| `decisions/` | Finished Decision Records (ADRs), indexed in `decisions/README.md`. First one: MySQL as the database. | You wonder why something was chosen, or want to revisit it. |
 | `features/` | One brief per feature (written by the team; each has a status line). | You pick up a feature. |
 
 Other places: `app/README.md` (run and build), `app/server/DEPLOY.md` (put the server online, admin panel, moderation), `app/CHANGELOG.md`, `app/.env.example` (server settings), `Bolo-Verification/REPORT.md` next to the repo folder (the full verification report and the "wow" roadmap), and the AI skill `.claude/skills/feature-workflow/SKILL.md`.

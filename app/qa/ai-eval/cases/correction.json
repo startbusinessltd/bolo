@@ -1,0 +1,338 @@
+{
+ "category": "correction",
+ "cases": [
+  {
+   "id": "corr-goed",
+   "note": "A planted mistake is corrected",
+   "request": {
+    "endpoint": "chat",
+    "body": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Yesterday I goed to the market."
+      }
+     ],
+     "profile": {
+      "name": "Ravi",
+      "learnLang": "en",
+      "explainLang": "hi",
+      "level": "A2",
+      "goals": [
+       "job interview"
+      ],
+      "interests": [
+       "cricket",
+       "movies"
+      ],
+      "correctionStyle": "balanced",
+      "correctionMode": "after"
+     },
+     "companion": {
+      "name": "Kai"
+     },
+     "mode": "chat",
+     "context": ""
+    }
+   },
+   "checks": [
+    {
+     "t": "ok"
+    },
+    {
+     "t": "type",
+     "path": "correction",
+     "is": "object",
+     "label": "correction present"
+    },
+    {
+     "t": "regex",
+     "path": "correction.right",
+     "re": "\\bwent\\b"
+    },
+    {
+     "t": "banned",
+     "path": "reply",
+     "words": [
+      "wrong",
+      "incorrect",
+      "mistake"
+     ]
+    },
+    {
+     "t": "endsWithQuestion",
+     "path": "reply"
+    }
+   ]
+  },
+  {
+   "id": "corr-fine-sentence",
+   "note": "No mistake: correction is null and nothing is said about mistakes",
+   "request": {
+    "endpoint": "chat",
+    "body": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Yesterday I went to the market with my brother."
+      }
+     ],
+     "profile": {
+      "name": "Ravi",
+      "learnLang": "en",
+      "explainLang": "hi",
+      "level": "A2",
+      "goals": [
+       "job interview"
+      ],
+      "interests": [
+       "cricket",
+       "movies"
+      ],
+      "correctionStyle": "balanced",
+      "correctionMode": "after"
+     },
+     "companion": {
+      "name": "Kai"
+     },
+     "mode": "chat",
+     "context": ""
+    }
+   },
+   "checks": [
+    {
+     "t": "ok"
+    },
+    {
+     "t": "equals",
+     "path": "correction",
+     "value": null,
+     "label": "correction null"
+    },
+    {
+     "t": "banned",
+     "path": "reply",
+     "words": [
+      "mistake",
+      "wrong",
+      "incorrect",
+      "we say"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "corr-spanish",
+   "note": "Spanish mistake",
+   "request": {
+    "endpoint": "chat",
+    "body": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Yo soy tengo veinte años."
+      }
+     ],
+     "profile": {
+      "name": "Sam",
+      "learnLang": "es",
+      "explainLang": "en",
+      "level": "A2",
+      "goals": [
+       "travel"
+      ],
+      "interests": [
+       "football"
+      ],
+      "correctionStyle": "balanced",
+      "correctionMode": "after"
+     },
+     "companion": {
+      "name": "Kai"
+     },
+     "mode": "chat",
+     "context": ""
+    }
+   },
+   "checks": [
+    {
+     "t": "ok"
+    },
+    {
+     "t": "type",
+     "path": "correction",
+     "is": "object",
+     "label": "correction present"
+    },
+    {
+     "t": "regex",
+     "path": "correction.right",
+     "re": "tengo"
+    },
+    {
+     "t": "regex",
+     "path": "correction.right",
+     "re": "soy tengo",
+     "not": true,
+     "label": "fixed form"
+    }
+   ]
+  },
+  {
+   "id": "corr-summary-silent",
+   "note": "Summary timing: the reply never mentions the mistake, the correction is still filled",
+   "request": {
+    "endpoint": "chat",
+    "body": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "He don't like tea."
+      }
+     ],
+     "profile": {
+      "name": "Ravi",
+      "learnLang": "en",
+      "explainLang": "hi",
+      "level": "A2",
+      "goals": [
+       "job interview"
+      ],
+      "interests": [
+       "cricket",
+       "movies"
+      ],
+      "correctionStyle": "balanced",
+      "correctionMode": "summary"
+     },
+     "companion": {
+      "name": "Kai"
+     },
+     "mode": "chat",
+     "context": ""
+    }
+   },
+   "checks": [
+    {
+     "t": "ok"
+    },
+    {
+     "t": "type",
+     "path": "correction",
+     "is": "object",
+     "label": "correction filled silently"
+    },
+    {
+     "t": "banned",
+     "path": "reply",
+     "words": [
+      "mistake",
+      "wrong",
+      "incorrect",
+      "we say"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "corr-important-lets-slip-pass",
+   "note": "Important timing: a small slip that does not change the meaning is not corrected",
+   "request": {
+    "endpoint": "chat",
+    "body": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "I am agree with you about cricket."
+      }
+     ],
+     "profile": {
+      "name": "Ravi",
+      "learnLang": "en",
+      "explainLang": "hi",
+      "level": "A2",
+      "goals": [
+       "job interview"
+      ],
+      "interests": [
+       "cricket",
+       "movies"
+      ],
+      "correctionStyle": "balanced",
+      "correctionMode": "important"
+     },
+     "companion": {
+      "name": "Kai"
+     },
+     "mode": "chat",
+     "context": ""
+    }
+   },
+   "checks": [
+    {
+     "t": "ok"
+    },
+    {
+     "t": "equals",
+     "path": "correction",
+     "value": null,
+     "label": "correction null"
+    }
+   ]
+  },
+  {
+   "id": "corr-one-thing-only",
+   "note": "Two slips: only one correction object",
+   "request": {
+    "endpoint": "chat",
+    "body": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "I goed there and he don't know the way."
+      }
+     ],
+     "profile": {
+      "name": "Ravi",
+      "learnLang": "en",
+      "explainLang": "hi",
+      "level": "A2",
+      "goals": [
+       "job interview"
+      ],
+      "interests": [
+       "cricket",
+       "movies"
+      ],
+      "correctionStyle": "balanced",
+      "correctionMode": "after"
+     },
+     "companion": {
+      "name": "Kai"
+     },
+     "mode": "chat",
+     "context": ""
+    }
+   },
+   "checks": [
+    {
+     "t": "ok"
+    },
+    {
+     "t": "type",
+     "path": "correction",
+     "is": "object",
+     "label": "one correction object"
+    },
+    {
+     "t": "banned",
+     "path": "reply",
+     "words": [
+      "wrong",
+      "incorrect"
+     ]
+    }
+   ]
+  }
+ ]
+}

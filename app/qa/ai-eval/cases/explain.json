@@ -1,0 +1,189 @@
+{
+ "category": "explain",
+ "cases": [
+  {
+   "id": "explain-correction-hi",
+   "note": "A correction explained in Hindi",
+   "request": {
+    "endpoint": "explain",
+    "body": {
+     "correction": {
+      "wrong": "I goed",
+      "right": "I went",
+      "note": "go is irregular"
+     },
+     "profile": {
+      "name": "Ravi",
+      "learnLang": "en",
+      "explainLang": "hi",
+      "level": "A2",
+      "goals": [
+       "job interview"
+      ],
+      "interests": [
+       "cricket",
+       "movies"
+      ],
+      "correctionStyle": "balanced",
+      "correctionMode": "after"
+     }
+    }
+   },
+   "checks": [
+    {
+     "t": "ok"
+    },
+    {
+     "t": "schema",
+     "path": "$",
+     "schema": {
+      "type": "object",
+      "required": [
+       "title",
+       "rule",
+       "examples",
+       "tryThis"
+      ],
+      "properties": {
+       "rule": {
+        "type": "string",
+        "minLength": 10,
+        "maxLength": 400
+       },
+       "examples": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 3
+       },
+       "tryThis": {
+        "type": "string",
+        "minLength": 3
+       }
+      }
+     },
+     "label": "explain shape"
+    },
+    {
+     "t": "lang",
+     "path": "rule",
+     "lang": "hi",
+     "min": 0.5
+    },
+    {
+     "t": "lang",
+     "path": "examples",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "id": "explain-tutor-line-hi",
+   "note": "The tutor line explained in Hindi",
+   "request": {
+    "endpoint": "explain",
+    "body": {
+     "lastTutor": "Could you elaborate on that?",
+     "lastUser": "Yes.",
+     "profile": {
+      "name": "Ravi",
+      "learnLang": "en",
+      "explainLang": "hi",
+      "level": "A2",
+      "goals": [
+       "job interview"
+      ],
+      "interests": [
+       "cricket",
+       "movies"
+      ],
+      "correctionStyle": "balanced",
+      "correctionMode": "after"
+     }
+    }
+   },
+   "checks": [
+    {
+     "t": "ok"
+    },
+    {
+     "t": "schema",
+     "path": "$",
+     "schema": {
+      "type": "object",
+      "required": [
+       "rule",
+       "examples"
+      ],
+      "properties": {
+       "rule": {
+        "type": "string",
+        "minLength": 10,
+        "maxLength": 400
+       },
+       "examples": {
+        "type": "array",
+        "minItems": 1
+       }
+      }
+     },
+     "label": "explain shape"
+    },
+    {
+     "t": "lang",
+     "path": "rule",
+     "lang": "hi",
+     "min": 0.4
+    }
+   ]
+  },
+  {
+   "id": "explain-spanish-in-hindi",
+   "note": "Spanish rule explained in Hindi",
+   "request": {
+    "endpoint": "explain",
+    "body": {
+     "correction": {
+      "wrong": "Yo tiene hambre",
+      "right": "Yo tengo hambre",
+      "note": "con yo se usa tengo"
+     },
+     "profile": {
+      "name": "Ravi",
+      "learnLang": "es",
+      "explainLang": "hi",
+      "level": "A2",
+      "goals": [
+       "job interview"
+      ],
+      "interests": [
+       "cricket",
+       "movies"
+      ],
+      "correctionStyle": "balanced",
+      "correctionMode": "after"
+     }
+    }
+   },
+   "checks": [
+    {
+     "t": "ok"
+    },
+    {
+     "t": "lang",
+     "path": "rule",
+     "lang": "hi",
+     "min": 0.4
+    },
+    {
+     "t": "schema",
+     "path": "examples",
+     "schema": {
+      "type": "array",
+      "minItems": 1
+     },
+     "label": "examples"
+    }
+   ]
+  }
+ ]
+}

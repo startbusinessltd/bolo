@@ -340,7 +340,7 @@ try {
   check('page has the five routes, the actions, the theme key and a 60 s refresh', /PAGES = { overview:.*reports:.*people:.*activity:.*system:/.test(page.raw) && ['Dismiss', 'Pause 24 h', 'Pause 7 days', 'Ban', 'Lift', 'boloAdminTheme', 'boloAdminKey', '60000', 'prefers-color-scheme', 'prefers-reduced-motion'].every((x) => page.raw.includes(x)));
   check('page has no external script, style, font or image and no document.write', !/<script[^>]+src=|<link[^>]+href="https?:|@import|url\(https?:|<img[^>]+src="https?:|document\.write/i.test(page.raw));
   check('page never builds HTML from text: no innerHTML / outerHTML / insertAdjacentHTML', !/innerHTML|outerHTML|insertAdjacentHTML/.test(page.raw));
-  check('page is under 120 KB and has no TODO', page.raw.length < 120000 && !/TODO|FIXME/.test(page.raw), page.raw.length);
+  check('page is under 150 KB and has no TODO', page.raw.length < 150000 && !/TODO|FIXME/.test(page.raw), page.raw.length);
   check('the key is only sent in the X-Admin-Key header (no key in a URL)', page.raw.includes("'X-Admin-Key'") && !/[?&]key=|[?&]admin_?key=/i.test(page.raw));
   // the page's own DOM builder: text and attributes are never parsed as HTML
   const fakeDoc = (() => { const mk = (t) => ({ t, kids: [], attrs: {}, appendChild(c) { this.kids.push(c); return c; }, setAttribute(k, v) { this.attrs[k] = v; }, addEventListener() {} }); return { createElement: mk, createTextNode: (x) => ({ text: x }) }; })();

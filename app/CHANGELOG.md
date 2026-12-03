@@ -4,6 +4,12 @@
 
 Improvements made after 1.0.4:
 
+- FEAT-020 production operations: `deploy/` tools (read-only live check, nightly backup, restore into a new folder, a local restore drill that passed 25/25, safe deploy with health check and automatic rollback, staging/production envs, pluggable process manager), GitHub Actions CI, TURN kit (hardened coturn config generator, phone test page, runbook; server credentials verified against coturn's scheme), ops alerts to a chat webhook (start/stop, disk, error and AI spikes, daily AI budget) and admin System cards for AI use and cost, disk, backup age and TURN.
+- FEAT-019 AI provider layer (`server/ai/`): providers, models and fallback order set by environment, per-task routing, circuit breaker, call events without any text; 39-case rule-based evaluation set with `--compare`.
+- FEAT-003 analytics: privacy-first events (no names, numbers, text or audio; keyed hash only), 90-day raw retention, erased with the account; admin Product page (funnel, activation, minutes spoken, calls, quizzes, AI cost estimate).
+- FEAT-004 Hindi UI (first release): string table and the five onboarding screens in Hindi (AI draft, needs native review); English unchanged.
+- FEAT-005 reminders (first release): real local "Kai is ready to talk" notifications at the chosen daily slots; permission asked only after a tap; snooze works; no exact-alarm or SMS permission.
+- Database decision: MySQL (docs/decisions/ADR-001), FEAT-002 brief rewritten for MySQL.
 - Fix: Android window, status bar and navigation bar now follow the light/dark theme (new BoloTheme plugin); the app shows its real version (read from package.json).
 - Fix: scenario missions tick only when the tutor judges the learner really did them (no more turn counting); with no AI nothing advances.
 - Honesty: no Pro badges or locks in the Play build, honest "Pro preview" wording otherwise, Membership lists only features that exist; clearer "answered too fast" quiz message; quick consecutive privacy toggles all save; 44 px scenario options; cut-off text fixed; paused and banned accounts are no longer reported as ready to call.

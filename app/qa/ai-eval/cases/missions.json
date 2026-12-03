@@ -1,0 +1,242 @@
+{
+ "category": "missions",
+ "cases": [
+  {
+   "id": "mission-first-done",
+   "note": "The learner orders a drink themselves",
+   "request": {
+    "endpoint": "chat",
+    "body": {
+     "messages": [
+      {
+       "role": "assistant",
+       "content": "Welcome to the cafe! What would you like?"
+      },
+      {
+       "role": "user",
+       "content": "I would like a coffee, please."
+      }
+     ],
+     "profile": {
+      "name": "Ravi",
+      "learnLang": "en",
+      "explainLang": "hi",
+      "level": "A2",
+      "goals": [
+       "job interview"
+      ],
+      "interests": [
+       "cricket",
+       "movies"
+      ],
+      "correctionStyle": "balanced",
+      "correctionMode": "after"
+     },
+     "companion": {
+      "name": "Kai"
+     },
+     "mode": "scenario",
+     "context": "Roleplay: a small cafe. You are the waiter.",
+     "missions": [
+      "Order a drink",
+      "Ask the price"
+     ],
+     "missionsDone": [
+      false,
+      false
+     ]
+    }
+   },
+   "checks": [
+    {
+     "t": "ok"
+    },
+    {
+     "t": "missions",
+     "path": "missionsDone",
+     "expected": [
+      true,
+      false
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mission-none-done",
+   "note": "Small talk completes nothing",
+   "request": {
+    "endpoint": "chat",
+    "body": {
+     "messages": [
+      {
+       "role": "assistant",
+       "content": "Welcome to the cafe! What would you like?"
+      },
+      {
+       "role": "user",
+       "content": "Hello, this is a nice cafe."
+      }
+     ],
+     "profile": {
+      "name": "Ravi",
+      "learnLang": "en",
+      "explainLang": "hi",
+      "level": "A2",
+      "goals": [
+       "job interview"
+      ],
+      "interests": [
+       "cricket",
+       "movies"
+      ],
+      "correctionStyle": "balanced",
+      "correctionMode": "after"
+     },
+     "companion": {
+      "name": "Kai"
+     },
+     "mode": "scenario",
+     "context": "Roleplay: a small cafe. You are the waiter.",
+     "missions": [
+      "Order a drink",
+      "Ask the price"
+     ],
+     "missionsDone": [
+      false,
+      false
+     ]
+    }
+   },
+   "checks": [
+    {
+     "t": "ok"
+    },
+    {
+     "t": "missions",
+     "path": "missionsDone",
+     "expected": [
+      false,
+      false
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mission-done-stays-done",
+   "note": "A mission already done is never undone",
+   "request": {
+    "endpoint": "chat",
+    "body": {
+     "messages": [
+      {
+       "role": "assistant",
+       "content": "Here is your coffee."
+      },
+      {
+       "role": "user",
+       "content": "How much is it?"
+      }
+     ],
+     "profile": {
+      "name": "Ravi",
+      "learnLang": "en",
+      "explainLang": "hi",
+      "level": "A2",
+      "goals": [
+       "job interview"
+      ],
+      "interests": [
+       "cricket",
+       "movies"
+      ],
+      "correctionStyle": "balanced",
+      "correctionMode": "after"
+     },
+     "companion": {
+      "name": "Kai"
+     },
+     "mode": "scenario",
+     "context": "Roleplay: a small cafe. You are the waiter.",
+     "missions": [
+      "Order a drink",
+      "Ask the price"
+     ],
+     "missionsDone": [
+      true,
+      false
+     ]
+    }
+   },
+   "checks": [
+    {
+     "t": "ok"
+    },
+    {
+     "t": "missions",
+     "path": "missionsDone",
+     "expected": [
+      true,
+      true
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mission-tutor-did-it",
+   "note": "If the tutor said it, it does not count for the learner",
+   "request": {
+    "endpoint": "chat",
+    "body": {
+     "messages": [
+      {
+       "role": "assistant",
+       "content": "The coffee is 100 rupees. Shall I bring the bill?"
+      },
+      {
+       "role": "user",
+       "content": "Okay."
+      }
+     ],
+     "profile": {
+      "name": "Ravi",
+      "learnLang": "en",
+      "explainLang": "hi",
+      "level": "A2",
+      "goals": [
+       "job interview"
+      ],
+      "interests": [
+       "cricket",
+       "movies"
+      ],
+      "correctionStyle": "balanced",
+      "correctionMode": "after"
+     },
+     "companion": {
+      "name": "Kai"
+     },
+     "mode": "scenario",
+     "context": "Roleplay: a small cafe. You are the waiter.",
+     "missions": [
+      "Ask the price"
+     ],
+     "missionsDone": [
+      false
+     ]
+    }
+   },
+   "checks": [
+    {
+     "t": "ok"
+    },
+    {
+     "t": "missions",
+     "path": "missionsDone",
+     "expected": [
+      false
+     ]
+    }
+   ]
+  }
+ ]
+}

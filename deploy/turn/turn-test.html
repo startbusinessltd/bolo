@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bolo TURN test</title>
+<style>
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; padding: 16px; background: #f6f6f8; color: #1b1b1f; max-width: 640px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p, li { font-size: 16px; line-height: 1.4; }
+  .card { background: #fff; border-radius: 12px; padding: 14px; margin: 12px 0; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  label { display: block; font-weight: 600; margin: 8px 0 4px; }
+  input, textarea { width: 100%; box-sizing: border-box; font-size: 16px; padding: 10px; border: 1px solid #999; border-radius: 8px; font-family: ui-monospace, Consolas, monospace; }
+  textarea { min-height: 120px; }
+  button { font-size: 18px; padding: 14px 18px; border: 0; border-radius: 10px; background: #4338ca; color: #fff; margin: 8px 8px 0 0; min-height: 48px; }
+  button.alt { background: #555; }
+  button:disabled { opacity: .5; }
+  #verdict { font-size: 26px; font-weight: 700; line-height: 1.25; padding: 16px; border-radius: 12px; margin: 12px 0; background: #e5e7eb; }
+  #verdict.ok { background: #bbf7d0; color: #064e1c; }
+  #verdict.bad { background: #fecaca; color: #6b0a0a; }
+  #verdict.wait { background: #fde68a; color: #5a3b00; }
+  #detail { font-size: 16px; white-space: pre-wrap; }
+  details { margin-top: 8px; }
+  pre { white-space: pre-wrap; word-break: break-all; font-size: 13px; background: #f0f0f3; padding: 8px; border-radius: 8px; }
+  .note { font-size: 14px; color: #444; }
+</style>
+</head>
+<body>
+<h1>Bolo TURN relay test</h1>
+<p class="note">Checks that your TURN server answers and hands out a relay address. Nothing is sent to Bolo servers by this page except the optional sign-in lookup below.</p>
+
+<div class="card">
+  <label for="cfg">Option A (works everywhere): paste the JSON answer of /api/rtc/config</label>
+  <textarea id="cfg" spellcheck="false" autocomplete="off" placeholder='{"iceServers":[{"urls":["stun:..."]},{"urls":["turn:..."],"username":"...","credential":"..."}]}'></textarea>
+  <label for="base">Option B: API address and signed-in session token</label>
+  <input id="base" type="text" inputmode="url" autocomplete="off" placeholder="https://api.your-domain.com">
+  <input id="tok" type="password" autocomplete="off" placeholder="session token" style="margin-top:8px">
+  <p class="note">Option B asks the API for the settings itself. It only works if the API allows this page to call it; if you see "could not fetch", use Option A (open the same address with the token in a computer, copy the answer, paste it above).</p>
+  <button id="go" type="button">Run the test</button>
+  <button id="clear" type="button" class="alt">Clear</button>
+</div>
+
+<div id="verdict" role="status" aria-live="polite">Not run yet.</div>
+<div id="detail"></div>
+
+<details>
+  <summary>Technical details: every candidate found</summary>
+  <pre id="raw">(nothing yet)</pre>
+</details>
+
+<div class="card note">
+  <b>What this proves:</b> that this phone or computer can reach your TURN server and that the server accepted the time-limited username and password (so the shared secret matches). It does <b>not</b> prove that two phones can talk through it.
+  <b>The final proof is a real call between two phones on mobile data with Wi-Fi switched off on both.</b>
+  The test uses the settings of the signed-in session, which are valid for about one hour, so run it soon after you copy them.
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var verdict = $('verdict'), detail = $('detail'), raw = $('raw'), goBtn = $('go');
+  var running = false;
+
+  function setVerdict(cls, text) { verdict.className = cls; verdict.textContent = text; document.body.setAttribute('data-verdict', cls); }
+  function setDetail(text) { detail.textContent = text; }
+
+  function normalise(parsed) {
+    var list = Array.isArray(parsed) ? parsed : (parsed && parsed.iceServers);
+    if (!Array.isArray(list) || !list.length) throw new Error('No "iceServers" list found in that text.');
+    return list.map(function (s) {
+      var urls = [].concat(s && s.urls || []).filter(function (u) { return typeof u === 'string' && /^(stun|turn|turns):/.test(u); });
+      if (!urls.length) throw new Error('One entry has no stun:/turn:/turns: address.');
+      var o = { urls: urls };
+      if (s.username) o.username = String(s.username);
+      if (s.credential) o.credential = String(s.credential);
+      return o;
+    });
+  }
+
+  function turnEntries(servers) { return servers.filter(function (s) { return s.urls.some(function (u) { return /^turns?:/.test(u); }); }); }
+
+  function gather(servers, ms) {
+    return new Promise(function (resolve) {
+      var pc, cands = [], errors = [], done = false, timer;
+      try { pc = new RTCPeerConnection({ iceServers: servers, iceTransportPolicy: 'relay' }); }
+      catch (e) { resolve({ cands: [], errors: ['Browser refused the settings: ' + e.message], timedOut: false, fatal: true }); return; }
+      function finish(timedOut) {
+        if (done) return; done = true; clearTimeout(timer);
+        try { pc.close(); } catch (e) { /* closed */ }
+        resolve({ cands: cands, errors: errors, timedOut: timedOut });
+      }
+      pc.onicecandidate = function (e) {
+        if (!e.candidate) { finish(false); return; }
+        cands.push({ text: e.candidate.candidate, type: e.candidate.type || (/ typ (\w+)/.exec(e.candidate.candidate) || [])[1] || '?', address: e.candidate.address || '', url: e.url || '' });
+      };
+      pc.onicegatheringstatechange = function () { if (pc.iceGatheringState === 'complete') setTimeout(function () { finish(false); }, 50); };
+      pc.onicecandidateerror = function (e) { errors.push((e.url || 'server') + ' -> ' + (e.errorCode || '') + ' ' + (e.errorText || '')); };
+      timer = setTimeout(function () { finish(true); }, ms);
+      try {
+        pc.createDataChannel('turn-test');
+        pc.createOffer().then(function (o) { return pc.setLocalDescription(o); }).catch(function (e) { errors.push('createOffer failed: ' + e.message); finish(false); });
+      } catch (e) { errors.push(e.message); finish(false); }
+    });
+  }
+
+  function explain(res, servers) {
+    var relays = res.cands.filter(function (c) { return c.type === 'relay'; });
+    raw.textContent = (res.cands.length ? res.cands.map(function (c) { return '[' + c.type + '] ' + c.text + (c.url ? '   (via ' + c.url + ')' : ''); }).join('\n') : '(no candidates at all)')
+      + (res.errors.length ? '\n\nErrors reported by the browser:\n' + res.errors.join('\n') : '')
+      + (res.timedOut ? '\n\n(gave up after the time limit)' : '');
+    if (relays.length) {
+      var via = relays[0].url || (turnEntries(servers)[0] || { urls: [''] }).urls.filter(function (u) { return /^turns?:/.test(u); })[0] || 'your TURN server';
+      setVerdict('ok', 'TURN works: relay candidate found from ' + via);
+      setDetail('Relay address handed out: ' + (relays[0].address || '(hidden by the browser)') + '\nRelay candidates found: ' + relays.length + '. Now do the real proof: a call between two phones on mobile data with Wi-Fi off on both.');
+      return;
+    }
+    setVerdict('bad', 'No relay candidate: TURN is not reachable or credentials are wrong');
+    var hints = [];
+    if (!turnEntries(servers).length) hints.push('The settings contain no turn: or turns: address at all. Check TURN_URLS and TURN_SECRET on the Bolo API and restart it.');
+    if (res.errors.some(function (x) { return /\b401\b|\b403\b|\b438\b/.test(x); })) hints.push('The server answered "not allowed" (401/403/438): the secret differs between coturn and Bolo, or the clocks of the two servers differ by more than a few minutes, or the settings are older than one hour.');
+    if (res.errors.some(function (x) { return /\b701\b/.test(x); })) hints.push('Error 701: no answer from the server (port blocked by a firewall, wrong name, or coturn is not running).');
+    if (!res.errors.length && turnEntries(servers).length) hints.push('No answer at all: check the firewall (UDP+TCP 3478, TCP 5349, UDP 49152-65535), the DNS name, and that coturn is running.');
+    hints.push('See the troubleshooting table in deploy/turn/README.md.');
+    setDetail(hints.join('\n'));
+  }
+
+  function fetchConfig() {
+    var base = $('base').value.trim().replace(/\/+$/, ''), tok = $('tok').value.trim();
+    if (!/^https?:\/\//.test(base) || !tok) return Promise.reject(new Error('Fill in both the API address (starting with https://) and the token, or use Option A.'));
+    return fetch(base + '/api/rtc/config', { headers: { Authorization: 'Bearer ' + tok }, cache: 'no-store' }).then(function (r) {
+      if (r.status === 401) throw new Error('The API says you are not signed in (401): the token is wrong or expired.');
+      if (!r.ok) throw new Error('The API answered with status ' + r.status + '.');
+      return r.json();
+    }, function () { throw new Error('Could not fetch from the API (network problem, wrong address, or the API does not allow this page). Use Option A instead.'); });
+  }
+
+  function run() {
+    if (running) return; running = true; goBtn.disabled = true; raw.textContent = '(working)'; setDetail('');
+    setVerdict('wait', 'Testing... this can take up to 15 seconds.');
+    var text = $('cfg').value.trim();
+    var src = text ? Promise.resolve().then(function () { try { return JSON.parse(text); } catch (e) { throw new Error('That text is not valid JSON. Paste the whole answer, starting with { and ending with }.'); } }) : fetchConfig();
+    return src.then(function (parsed) {
+      var servers = normalise(parsed);
+      return gather(servers, 15000).then(function (res) { explain(res, servers); return res; });
+    }).catch(function (e) { setVerdict('bad', 'Cannot run the test'); setDetail(e.message); raw.textContent = '(nothing)'; })
+      .then(function (x) { running = false; goBtn.disabled = false; document.body.setAttribute('data-done', '1'); return x; });
+  }
+
+  goBtn.addEventListener('click', run);
+  $('clear').addEventListener('click', function () { $('cfg').value = ''; $('tok').value = ''; setVerdict('', 'Not run yet.'); setDetail(''); raw.textContent = '(nothing yet)'; });
+  // Test helper: #cfg=<url-encoded JSON> fills the box and runs once (used for automated checks; do not put real secrets in links).
+  var m = /^#cfg=(.+)$/.exec(location.hash);
+  if (m) { try { $('cfg').value = decodeURIComponent(m[1]); run(); } catch (e) { /* ignore a bad link */ } }
+  window.__boloTurnTest = { run: run, normalise: normalise };
+}());
+</script>
+</body>
+</html>

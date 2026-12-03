@@ -1,5 +1,7 @@
 # Bolo feature briefs: index
 
+> Note: the verification report (`Bolo-Verification/REPORT.md`, 3 Dec 2026) predates the owner's MySQL decision and still says Postgres in a few places; read those as MySQL (`../decisions/ADR-001-database-mysql.md`).
+
 One easy-to-read brief per big roadmap item. Each brief answers: what is it, what is wrong today (with real file names), what will the user see, how it works, what the owner must decide, how to build it in one-day steps, how to test and undo it, and how we know it worked.
 
 Sources: the verification report (`Bolo-Verification/REPORT.md`, `DEFECTS.md`, 3 Dec 2026) and the real code in `app/`. Anything that could not be verified is marked "unverified" or "guess" inside the brief. Competitor and legal statements are from general knowledge, not checked. Nothing here is legal advice.
@@ -11,7 +13,7 @@ Effort: S = about 1-3 days, M = about 4-10 days, L = more than 10 days (one deve
 | ID | Feature | Why it matters (one line) | Effort | Depends on | Status | Owner decisions needed |
 |---|---|---|---|---|---|---|
 | [FEAT-001](FEAT-001-streaming-voice.md) | Streaming, interruptible voice conversation | Replies take about 3.5-5.5 s (estimate) and cannot be interrupted by talking; it does not feel like a call | L | none to start; safer after 003 M1 and 019 | Not started | STT provider; own gateway vs framework; latency target; server region |
-| [FEAT-002](FEAT-002-postgres-database.md) | Real database (Postgres) with safe migration | JSON files rewritten whole are a data-loss and scale risk | L | none (do 020 backup drill first) | Not started | Where Postgres runs; when; phone-number storage |
+| [FEAT-002](FEAT-002-mysql-database.md) | Real database (MySQL 8) with safe migration | JSON files rewritten whole are a data-loss and scale risk | L | none (do 020 backup drill first) | Not started | Managed vs own MySQL; when; phone-number storage; backup retention; who administers it |
 | [FEAT-003](FEAT-003-events-analytics.md) | Event and analytics pipeline, admin pages | We cannot see activation, minutes spoken, funnel or AI cost per user | M | none (better with 002 later) | Not started | Own vs vendor; retention; "activated" definition; AI prices |
 | [FEAT-004](FEAT-004-multilingual-ui.md) | Multilingual UI (Hindi first) | The tutor is bilingual but every button is English only | M | none | Not started | Languages after Hindi; translation source; terms to keep |
 | [FEAT-005](FEAT-005-notifications.md) | Notifications: "Kai is calling", streak reminders | No reminders exist; the main retention loop is missing (D4) | M | none (push is better after 002, 020) | Not started | Local only vs push; how pushy; tone |
@@ -40,7 +42,7 @@ Do the "keep the shop open" and "see what is happening" work first, then the cor
 3. **FEAT-007** M1-M2 (decide the age policy and remove unbuilt promises) and **FEAT-006** M1 (free launch cleanup or the decision to charge).
 4. **FEAT-005** local notifications and **FEAT-004** Hindi UI in parallel: retention and reach, both start on today's code.
 5. **FEAT-001** (M1 measure, M2 cheap wins, then the gateway): the biggest product gap; start M1 as early as step 2.
-6. **FEAT-002** Postgres before public launch or a few thousand users; then **FEAT-011**, **FEAT-010**, **FEAT-015**, **FEAT-017** (freeze first).
+6. **FEAT-002** MySQL (decided, see `../decisions/ADR-001-database-mysql.md`) before public launch or a few thousand users; then **FEAT-011**, **FEAT-010**, **FEAT-015**, **FEAT-017** (freeze first).
 7. Later bets: **FEAT-008**, **FEAT-009**, **FEAT-014**, **FEAT-016**, **FEAT-012**, **FEAT-018**, **FEAT-013**.
 
 ## Rules for every brief

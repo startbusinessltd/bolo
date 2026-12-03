@@ -6,6 +6,7 @@ import { MiniOrb } from '@/components/Orb';
 import { Aurora, Button, IconButton, Screen, Sheet, Toggle, item, stagger } from '@/components/ui';
 import { companionById } from '@/lib/data';
 import { haptic, useStore, type Slot } from '@/lib/store';
+import { NOTIFY_TEXT, syncReminders, useReminderPermission } from '@/lib/notify';
 import { StepBar } from './parts/OnboardParts';
 
 type Tone = 'amber' | 'cyan' | 'violet';
@@ -39,6 +40,7 @@ export default function Rhythm() {
   const setSettings = useStore((s) => s.setSettings);
   const smart = useStore((s) => s.settings.smartReminders);
   const companion = companionById(useStore((s) => s.companionId));
+  const [perm, askPermission] = useReminderPermission();   // web: 'unsupported' (no notes, no claims)
   const [slots, setSlots] = useState<Slot[]>(() => {
     const saved = useStore.getState().slots;
     return SLOTS.map((d) => saved.find((s) => s.id === d.id) ?? { id: d.id, on: false, time: d.times[1] });
@@ -50,12 +52,21 @@ export default function Rhythm() {
   const patch = (id: Slot['id'], p: Partial<Slot>) => setSlots((all) => all.map((s) => (s.id === id ? { ...s, ...p } : s)));
 
   // The community-identity step comes next; it sets `onboarded` when it finishes.
-  const enter = () => { set({ slots, dailyGoal }); navigate('/identity'); };
   const onSlots = SLOTS.filter((d) => slots.find((s) => s.id === d.id)?.on);
+  const wantsReminders = onSlots.length > 0 && smart;
+  // Reminders are real: Continue saves the times, asks the phone once (if it has not been asked) and sets the alarms. A "no" never blocks the step.
+  const enter = async () => {
+    set({ slots, dailyGoal });
+    if (wantsReminders && perm === 'prompt') await askPermission();
+    void syncReminders(true);
+    navigate('/identity');
+  };
+  // Turning a call on, or the switch on, is a tap: the phone's box appears once, under the one-line reason shown below.
+  const turnedOn = () => { if (perm === 'prompt') void askPermission(); };
   const quietAt = ((QUIET - DAY_START) / (DAY_END - DAY_START)) * 100;
 
   return (
-    <Screen back footer={<Button onClick={enter}>Continue</Button>}>
+    <Screen back footer={<Button onClick={() => void enter()}>Continue</Button>}>
       <Aurora />
       <motion.div variants={stagger} initial="hidden" animate="show" className="pb-6 flex flex-col gap-4">
         <StepBar step={8} />
@@ -100,12 +111,15 @@ export default function Rhythm() {
                     ? <motion.button whileTap={{ scale: 0.94 }} onClick={() => { haptic(); setPicking(d.id); }} aria-label={`${d.title} call at ${clock(s.time)}. Change time`} aria-haspopup="dialog"
                         className="shrink-0 min-h-[44px] px-3 rounded-[13px] bg-cyan/10 text-cyan font-display font-extrabold text-[14px] tabular-nums">{clock(s.time)}</motion.button>
                     : <span className="shrink-0 px-2.5 py-1.5 rounded-[11px] bg-ink/5 font-display font-extrabold text-[13px] text-muted">Off</span>}
-                  <Toggle on={s.on} onChange={(v) => patch(d.id, { on: v })} label={`${d.title} call`} />
+                  <Toggle on={s.on} onChange={(v) => { patch(d.id, { on: v }); if (v) turnedOn(); }} label={`${d.title} call`} />
                 </div>
               </motion.div>
             );
           })}
         </div>
+
+        {perm === 'prompt' && wantsReminders && <p className="text-[12.5px] text-muted px-2 -mt-1">{NOTIFY_TEXT.why.replace('{name}', companion.name)}</p>}
+        {perm === 'denied' && wantsReminders && <p role="status" className="text-[12.5px] text-muted px-2 -mt-1">{NOTIFY_TEXT.denied}</p>}
 
         <motion.div variants={item} className="glass rounded-[24px] px-4 py-3 flex items-center justify-between gap-3">
           <div className="min-w-0">
@@ -121,10 +135,10 @@ export default function Rhythm() {
 
         <motion.div variants={item} className="glass rounded-[24px] pl-4 pr-2 py-2 flex items-center gap-3">
           <div className="flex-1 min-w-0">
-            <div className="font-display font-extrabold text-[15px] text-ink">Smart timing</div>
-            <div className="text-[12px] text-muted">Learns when you are free</div>
+            <div className="font-display font-extrabold text-[15px] text-ink">Reminders</div>
+            <div className="text-[12px] text-muted">{NOTIFY_TEXT.smartSubRhythm}</div>
           </div>
-          <Toggle on={smart} onChange={(v) => setSettings({ smartReminders: v })} label="Smart timing — learn when I'm free" />
+          <Toggle on={smart} onChange={(v) => { setSettings({ smartReminders: v }); if (v) turnedOn(); }} label="Reminders: notify me at these times" />
         </motion.div>
       </motion.div>
 
@@ -134,7 +148,7 @@ export default function Rhythm() {
             {pickDef.times.map((t) => {
               const on = pickSlot.time === t;
               return (
-                <button key={t} role="radio" aria-checked={on} onClick={() => { haptic(); patch(pickDef.id, { time: t }); setPicking(null); }}
+                <button key={t} role="radio" aria-checked={on} onClick={() => { haptic(); patch(pickDef.id, { time: t }); setPicking(null); turnedOn(); }}
                   className={`min-h-[52px] px-4 rounded-[18px] flex items-center justify-between border-2 font-display font-extrabold text-[16px] tabular-nums transition-colors ${on ? 'bg-cyan/10 border-cyan text-ink' : 'glass !border-transparent text-ink'}`}>
                   {clock(t)}
                   {on && <span className="w-7 h-7 rounded-full bg-mint text-bg grid place-items-center"><Check size={15} strokeWidth={3.2} /></span>}

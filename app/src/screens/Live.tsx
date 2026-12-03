@@ -6,6 +6,7 @@ import { MiniOrb, Orb } from '@/components/Orb';
 import { Button, Chip, IconButton, Img, Pill, Screen, Sheet, Title, Wave, spring } from '@/components/ui';
 import type { Teach } from '@/lib/api';
 import { SCENARIOS, companionById, langByCode, scenarioById } from '@/lib/data';
+import { logEvent } from '@/lib/events';
 import { haptic, useStore, type Correction, type Session, type Turn } from '@/lib/store';
 import { DAILY_LIMIT_TEXT, micLevel, micProblem, releaseMic, useConversation } from '@/lib/voice';
 import { ExplainSheet, NATIVE_FONT } from './parts/CoreExplainSheet';
@@ -139,7 +140,7 @@ export default function Live() {
   const pauseCall = () => { setHold(true); c.pause(); };
   const resumeCall = () => { setHold(false); c.resume(); };
 
-  const begin = () => { if (started) return; setStarted(true); void c.start(); };
+  const begin = () => { if (started) return; setStarted(true); if (!useStore.getState().sessions.length) logEvent('first_talk_started'); void c.start(); };
 
   const leave = () => { if ((window.history.state as { idx?: number } | null)?.idx) navigate(-1); else navigate('/home', { replace: true }); };
 

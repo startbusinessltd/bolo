@@ -2,7 +2,7 @@
 
 A guide for newcomers. Every path below is relative to the app folder `bolo-app/app/` unless it starts with `docs/`. It was built by listing the real folders and reading the top comment of each file. If a file has changed since, trust the file and fix this map.
 
-Bolo = a React web app (also wrapped as an Android app with Capacitor) that talks to one small Node server. Data is kept in JSON files, not a database.
+Bolo = a React web app (also wrapped as an Android app with Capacitor) that talks to one small Node server. Data is kept in JSON files, not a database. A MySQL database is decided and planned (`docs/features/FEAT-002-mysql-database.md`, `docs/decisions/ADR-001-database-mysql.md`); until it ships, read the JSON-file rows below as the truth. Future new files: `server/db.js` (pool and migrations), `server/repo/`, `server/migrations/`, `server/tools/`.
 
 ## 1. Top-level folders
 

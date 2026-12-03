@@ -93,7 +93,7 @@ When there is more than one way to do it, write a Decision Record. Template: `do
 
 It has: the question, 2 or 3 options, the pick, why, the cost, and **how to undo it**. Keep it to half a page.
 
-Example from Bolo: "Keep learner data in the existing JSON file store, or move to a database now?" Pick: JSON file (`userdata.json`) now, database later, because the number of users is small. Undo: export the file and import into a database.
+Example from Bolo: "Keep learner data in the existing JSON file store, or move to a database now?" Pick: JSON file (`userdata.json`) now, database later, because the number of users is small. Undo: export the file and import into a database. (The "database later" is now decided: MySQL, see `docs/decisions/ADR-001-database-mysql.md`. Finished Decision Records are kept in `docs/decisions/`.)
 
 | Who | What |
 |---|---|

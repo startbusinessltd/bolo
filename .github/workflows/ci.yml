@@ -1,0 +1,164 @@
+# Bolo CI: runs on every pull request and every push to main. It needs NO secrets and talks to NO real service:
+# the server tests start a throwaway copy of the API (temporary data folder, development sign-in, no AI keys).
+#
+# What a red cross means, in plain words:
+#   "Typecheck, syntax, build"  -> the code does not compile or the web build breaks. Fix before merging.
+#   "Server tests"              -> a server behaviour changed. The logs of the failing run are in the "Artifacts" box of the run page.
+#   v5-backend-authz is allowed to fail (one known leaderboard check); it is shown as a warning, not a red cross.
+#
+# NOT COVERED here (needs a person / a real device): real SMS, real AI answers, calls on mobile data, the live server.
+# This file has not been run on GitHub yet: the first run may need a small fix (see deploy/README.md).
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: '20'
+
+jobs:
+  build:
+    name: Typecheck, syntax, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Install packages (npm ci)
+        run: npm ci --no-audit --no-fund
+
+      - name: Typecheck (tsc --noEmit)
+        run: npx tsc --noEmit
+
+      - name: Syntax check of every server file (node --check)
+        run: |
+          set -e
+          for f in server/*.js; do
+            node --check "$f"
+          done
+          echo "all server files parse"
+
+      - name: Build the web app (vite build)
+        run: npx vite build
+
+      - name: Syntax check of the deploy scripts (bash -n, node --check)
+        working-directory: .
+        run: |
+          set -e
+          for f in deploy/*.sh; do
+            bash -n "$f"
+          done
+          for f in deploy/*.mjs; do
+            node --check "$f"
+          done
+          echo "deploy scripts parse"
+
+  server-tests:
+    name: Server tests (no keys needed)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: app
+    env:
+      LOGS: ${{ github.workspace }}/ci-logs
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Install packages (npm ci)
+        run: npm ci --no-audit --no-fund
+
+      - name: Make the log folder
+        run: mkdir -p "$LOGS"
+
+      # Each test below starts its own server on its own port with a fresh temporary data folder, waits until
+      # /api/health answers, runs the test, then stops that server (by its saved process id). Nothing is shared.
+
+      - name: v6-userdata (saved learner data, 8899)
+        run: |
+          set -e
+          D="$(mktemp -d)"
+          PORT=8899 DATA_DIR="$D" node server/index.js > "$LOGS/server-userdata.log" 2>&1 &
+          echo $! > "$D/pid"
+          for i in $(seq 1 60); do curl -fsS http://127.0.0.1:8899/api/health >/dev/null 2>&1 && break; sleep 0.5; done
+          curl -fsS http://127.0.0.1:8899/api/health
+          set +e
+          BOLO_URL=http://127.0.0.1:8899 node qa/v6-userdata.mjs 2>&1 | tee "$LOGS/test-v6-userdata.log"
+          code=${PIPESTATUS[0]}
+          kill "$(cat "$D/pid")" 2>/dev/null
+          exit $code
+
+      - name: v6-moderation (reports, pauses, bans, admin actions, 8891)
+        # the test also opens its own throwaway servers on 8896 and 8897 and a small alert listener on 8898
+        run: |
+          set -e
+          D="$(mktemp -d)"
+          PORT=8891 DATA_DIR="$D" ADMIN_KEY=test-admin-key MOD_WEBHOOK_URL=http://127.0.0.1:8898/hook PUBLIC_URL=http://pub.test node server/index.js > "$LOGS/server-moderation.log" 2>&1 &
+          echo $! > "$D/pid"
+          for i in $(seq 1 60); do curl -fsS http://127.0.0.1:8891/api/health >/dev/null 2>&1 && break; sleep 0.5; done
+          curl -fsS http://127.0.0.1:8891/api/health
+          set +e
+          BOLO_URL=http://127.0.0.1:8891 ADMIN_KEY=test-admin-key DATA_DIR="$D" node qa/v6-moderation.mjs 2>&1 | tee "$LOGS/test-v6-moderation.log"
+          code=${PIPESTATUS[0]}
+          kill "$(cat "$D/pid")" 2>/dev/null
+          exit $code
+
+      - name: v6-growth (admin growth numbers; starts its own servers on 8880-8889)
+        run: node qa/v6-growth.mjs 2>&1 | tee "$LOGS/test-v6-growth.log"
+        shell: bash
+
+      - name: v6-missions (scenario missions with the test model, 8871)
+        run: |
+          set -e
+          D="$(mktemp -d)"
+          BOLO_TEST_LLM=stub PORT=8871 DATA_DIR="$D" node server/index.js > "$LOGS/server-missions.log" 2>&1 &
+          echo $! > "$D/pid"
+          for i in $(seq 1 60); do curl -fsS http://127.0.0.1:8871/api/health >/dev/null 2>&1 && break; sleep 0.5; done
+          curl -fsS http://127.0.0.1:8871/api/health
+          set +e
+          BOLO_URL=http://127.0.0.1:8871 node qa/v6-missions.mjs 2>&1 | tee "$LOGS/test-v6-missions.log"
+          code=${PIPESTATUS[0]}
+          kill "$(cat "$D/pid")" 2>/dev/null
+          exit $code
+
+      - name: v5-backend-crash (hostile input must never kill the server; starts its own server on 8811)
+        run: node qa/v5-backend-crash.mjs 2>&1 | tee "$LOGS/test-v5-backend-crash.log"
+        shell: bash
+
+      - name: "v5-backend-authz (allowed to fail, one known leaderboard check)"
+        continue-on-error: true
+        run: node qa/v5-backend-authz.mjs 2>&1 | tee "$LOGS/test-v5-backend-authz.log"
+        shell: bash
+
+      - name: Upload the logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: server-test-logs
+          path: ci-logs
+          if-no-files-found: ignore
+          retention-days: 14

@@ -5,8 +5,10 @@ import express from 'express';
 import multer from 'multer';
 import { CLONE_BASE, MITHI_LANGS, REACTIONS, chunkSpeech, mithiUp, prewarm, speech, stats as ttsStats, warmCommon } from './tts.js';
 import { mountAccount } from './account.js';
+import { mountEvents, startEvents } from './events.js';
 import { authInfo, limit, mountAuth, requireAuth, allUsers } from './auth.js';
-import { mountAdmin } from './admin.js';
+import { adminGate, mountAdmin } from './admin.js';
+import { countServerErrors, healthExtra, mountOps, noteAiTrouble, startOps, stopOps } from './ops.js';
 import { mountModeration } from './moderation.js';
 import { communityInfo, mountCommunity, modSuspended, peekProfile } from './community.js';
 import { mountProgress } from './progress.js';
@@ -14,14 +16,16 @@ import { mountUserData } from './userdata.js';
 import { guardRoutes, keepServing, list, obj, text } from './safe.js';
 import { unsafeAnswer } from './moderate.js';
 import { flushAllSync } from './store.js';
-import { daily } from './usage.js';
+import { budgetInr, daily, pricesSet } from './usage.js';
 import { cleanMissions, cleanPrior, missionPrompt, normaliseDone } from './missions.js';
+import { ai } from './ai/index.js';                              // the AI provider layer: which model answers which job (server/AI.md)
 
 const app = guardRoutes(express());                             // every handler below, sync or async, fails through next(err)
 app.set('trust proxy', Number(process.env.TRUST_PROXY || 0));   // 1 behind nginx so req.ip is the real client
 app.disable('x-powered-by');
 
 app.use(securityHeaders);
+app.use(countServerErrors);                                      // counts HTTP 5xx answers for the error-spike alert (server/ops.js)
 // The Android app runs from its own local origin, so the API answers cross-origin calls from the origins listed in security.js
 // (in production: https://localhost, capacitor://localhost and whatever CORS_ORIGINS adds).
 app.use((req, res, next) => {
@@ -47,16 +51,14 @@ app.use((req, res, next) => {
   next();
 });
 mountAuth(app);
-mountAdmin(app, allUsers, async () => ({ ai: !!(GROQ || OPENROUTER), stt: !!GROQ, voice: await mithiState().catch(() => false), sms: authInfo().sms === true, community: communityInfo() }), (mobile) => {
+mountAdmin(app, allUsers, async () => ({ ai: ai.chatAvailable(), stt: ai.sttAvailable(), voice: await mithiState().catch(() => false), sms: authInfo().sms === true, community: communityInfo() }), (mobile) => {
   const p = peekProfile(mobile);
   return p ? { banned: p.banned === true, pausedUntil: modSuspended(p) ? p.suspendedUntil : 0 } : null;
 });
 mountModeration(app);
+mountOps(app, adminGate, { budgetOn: () => budgetInr() > 0 && pricesSet() });
 const guard = requireAuth();
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 20 * 1024 * 1024 } });
-
-const GROQ = process.env.GROQ_API_KEY || '';
-const OPENROUTER = process.env.OPENROUTER_API_KEY || '';
 
 const LANG_NAMES = {
   en: 'English', hi: 'Hindi', es: 'Spanish', fr: 'French', de: 'German', ja: 'Japanese', ko: 'Korean', ar: 'Arabic',
@@ -82,27 +84,15 @@ function stubLlm(messages) {
   return JSON.stringify(out);
 }
 
-async function llm(messages, { json = true, temperature = 0.7, maxTokens = 700 } = {}) {
+// The providers, models, order, timeouts and fallback live in server/ai/ (settings in .env, see server/AI.md). `task` picks the routing
+// (chat | missions | assess | analyze | explain | plan | generate). Provider errors stay in the server log (llm failed: ...); the app only
+// ever gets `degraded: true`.
+async function llm(messages, { json = true, temperature = 0.7, maxTokens = 700, task = 'chat' } = {}) {
   if (STUB_LLM) return stubLlm(messages);
-  const providers = [];
-  if (GROQ) providers.push({ url: 'https://api.groq.com/openai/v1/chat/completions', key: GROQ, model: 'openai/gpt-oss-120b', extra: { reasoning_effort: 'low' } });
-  if (OPENROUTER) providers.push({ url: 'https://openrouter.ai/api/v1/chat/completions', key: OPENROUTER, model: 'google/gemma-4-31b-it:free', extra: {} });
-  let lastErr = 'no provider configured';
-  // provider errors stay in the server log; the app only ever gets `degraded: true`
-  const note = (msg) => { lastErr = msg; console.error('llm failed:', msg); };
-  for (const p of providers) {
-    try {
-      const body = { model: p.model, messages, temperature, max_tokens: maxTokens, ...p.extra };
-      if (json && p.url.includes('groq')) body.response_format = { type: 'json_object' };
-      const r = await fetch(p.url, { method: 'POST', headers: { Authorization: `Bearer ${p.key}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(30000) });
-      if (!r.ok) { note(`${p.model} ${r.status} ${(await r.text()).slice(0, 200)}`); continue; }
-      const j = await r.json();
-      const answer = j.choices?.[0]?.message?.content;
-      if (typeof answer !== 'string' || !answer.trim()) { note(`${p.model} empty`); continue; }
-      return answer;
-    } catch (e) { note(`${p.model} ${e.message}`); }
-  }
-  throw new Error(lastErr);
+  const r = await ai.chat({ messages, json, temperature, maxTokens, task });
+  if (r.ok) return r.text;
+  noteAiTrouble();                                          // every provider failed: counts toward the AI-trouble alert (server/ops.js)
+  throw new Error(r.detail || r.error);
 }
 
 function parseJson(raw) {
@@ -124,15 +114,15 @@ const mithiState = () => {
 };
 app.get('/api/health', limit('health', 600), async (req, res) => {
   const a = authInfo();
-  const out = { ok: true, llm: !!(GROQ || OPENROUTER), stt: !!GROQ, mithi: await mithiState(), auth: a.required, sms: a.sms };
-  if (HEALTH_KEY && req.headers['x-health-key'] === HEALTH_KEY) Object.assign(out, { tts: ttsStats, community: communityInfo() });
+  const out = { ok: true, llm: ai.chatAvailable(), stt: ai.sttAvailable(), mithi: await mithiState(), auth: a.required, sms: a.sms };
+  if (HEALTH_KEY && req.headers['x-health-key'] === HEALTH_KEY) Object.assign(out, { tts: ttsStats, community: communityInfo(), ...(await healthExtra()) });
   res.json(out);
 });
 
 // ---- Speech to text -------------------------------------------------------
 // An upload is read only when speech-to-text is configured; a broken or unexpected multipart body is the client's
 // mistake (400), a file over 20 MB is 413.
-const sttReady = (_req, res, next) => (GROQ ? next() : res.status(503).json({ error: 'STT_OFF' }));
+const sttReady = (_req, res, next) => (ai.sttAvailable() ? next() : res.status(503).json({ error: 'STT_OFF' }));
 const audioUpload = (req, res, next) => upload.single('audio')(req, res, (err) => {
   if (!err) return next();
   if (err.code === 'LIMIT_FILE_SIZE') return res.status(413).json({ error: 'TOO_LARGE' });
@@ -142,19 +132,10 @@ app.post('/api/stt', guard, limit('stt', 60), sttReady, daily('stt'), audioUploa
   if (!req.file) return res.status(400).json({ error: 'NO_AUDIO' });
   const body = obj(req.body);                                 // multipart fields: strings, but a client can also send lang[x]=1
   const lang = text(body.lang, 8); const prompt = text(body.prompt, 200);
-  try {
-    const fd = new FormData();
-    fd.append('file', new Blob([req.file.buffer], { type: req.file.mimetype || 'audio/webm' }), 'speech.webm');
-    fd.append('model', 'whisper-large-v3-turbo');
-    fd.append('response_format', 'json');
-    fd.append('temperature', '0');
-    if (/^[a-z]{2,3}$/.test(lang)) fd.append('language', lang);
-    if (prompt) fd.append('prompt', prompt);
-    const r = await fetch('https://api.groq.com/openai/v1/audio/transcriptions', { method: 'POST', headers: { Authorization: `Bearer ${GROQ}` }, body: fd, signal: AbortSignal.timeout(30000) });
-    if (!r.ok) { console.error('stt failed:', r.status, (await r.text()).slice(0, 300)); return res.status(502).json({ error: 'STT_FAILED' }); }
-    const j = await r.json();
-    res.json({ text: text(j?.text, 20000).trim() });
-  } catch (e) { console.error('stt failed:', e.message); res.status(502).json({ error: 'STT_FAILED' }); }
+  // providers, order and fallback: server/ai/ (AI_STT_PROVIDERS); the reason for a failure is in the server log (stt failed: ...)
+  const r = await ai.transcribe({ audioBuffer: req.file.buffer, mime: req.file.mimetype || 'audio/webm', language: lang, prompt, task: 'stt' });
+  if (!r.ok) { noteAiTrouble(); return res.status(502).json({ error: 'STT_FAILED' }); }
+  res.json({ text: text(r.text, 20000).trim() });
 });
 
 // ---- Text to speech (Mithi v2 Flash, cached) --------------------------------
@@ -173,6 +154,7 @@ app.post('/api/tts', guard, limit('tts', 240), daily('tts'), async (req, res) =>
   } catch (e) {
     // the reason (speech server down, its own error text) is for the server log, not for the app
     const down = /abort|timeout|fetch failed|ECONN/i.test(`${e?.name} ${e?.message}`);
+    noteAiTrouble();
     if (!down) console.error('tts failed:', String(e?.message).slice(0, 200));
     res.status(down ? 503 : 502).json({ error: down ? 'TTS_DOWN' : 'TTS_FAILED', fallback: true });
   }
@@ -291,7 +273,7 @@ app.post('/api/chat', guard, limit('chat', 60), daily('chat'), async (req, res) 
   const prior = missions ? cleanPrior(b.missionsDone, missions.length) : null;
   try {
     const system = tutorSystem({ companion: b.companion, profile, mode: b.mode, context: b.context }) + (missions ? `\n${missionPrompt(missions, prior)}\nThe JSON then also carries "missionsDone": [boolean x ${missions.length}].` : '');
-    const out = await llm([{ role: 'system', content: system }, ...history], { maxTokens: 900 });
+    const out = await llm([{ role: 'system', content: system }, ...history], { maxTokens: 900, task: missions ? 'missions' : 'chat' });
     const j = obj(parseJson(out) || { reply: out.replace(/[{}"]/g, '').slice(0, 300) });
     const reply = text(j.reply, 1200).trim() || "Sorry, could you say that again?";
     if (unsafeAnswer(j)) { console.error('chat: model answer blocked by the safety check'); return res.json(degradedChat()); }
@@ -319,7 +301,7 @@ app.post('/api/assess', guard, limit('assess', 40), daily('other'), async (req, 
   const transcript = turns(req.body.transcript);
   const { target } = langsOf(profile);
   try {
-    const out = await llm([{ role: 'system', content: `You are a CEFR examiner for spoken ${target}. From the learner's transcribed answers, estimate their level honestly. Return ONLY JSON: {"level": "A1|A2|B1|B2|C1|C2", "rangeLow": string, "rangeHigh": string, "confidence": 40-95, "skills": {"speaking": 0-100, "listening": 0-100, "grammar": 0-100, "vocabulary": 0-100, "pronunciation": 0-100}, "strength": "max 3 words", "focus": "max 3 words", "milestone": "one realistic next milestone linked to goals: ${words(profile.goals, 8, 40).join(', ')}", "weeks": number}` }, { role: 'user', content: transcript.map((t) => `${t.role === 'assistant' ? 'Examiner' : 'Learner'}: ${t.content}`).join('\n') || 'Learner: (said very little)' }], { temperature: 0.2 });
+    const out = await llm([{ role: 'system', content: `You are a CEFR examiner for spoken ${target}. From the learner's transcribed answers, estimate their level honestly. Return ONLY JSON: {"level": "A1|A2|B1|B2|C1|C2", "rangeLow": string, "rangeHigh": string, "confidence": 40-95, "skills": {"speaking": 0-100, "listening": 0-100, "grammar": 0-100, "vocabulary": 0-100, "pronunciation": 0-100}, "strength": "max 3 words", "focus": "max 3 words", "milestone": "one realistic next milestone linked to goals: ${words(profile.goals, 8, 40).join(', ')}", "weeks": number}` }, { role: 'user', content: transcript.map((t) => `${t.role === 'assistant' ? 'Examiner' : 'Learner'}: ${t.content}`).join('\n') || 'Learner: (said very little)' }], { temperature: 0.2, task: 'assess' });
     const j = parseJson(out);
     if (!j || !CEFR.includes(j.level) || !j.skills || typeof j.skills !== 'object') throw new Error('bad answer');
     res.json(j);
@@ -335,7 +317,7 @@ app.post('/api/analyze', guard, limit('analyze', 40), daily('other'), async (req
   const wpm = seconds > 20 ? Math.min(180, Math.round(userWords / (seconds / 60) * 1.9)) : 0;
   if (userWords < 8 || seconds < 20) return res.json({ tooShort: true, wpm, userWords });       // too little to judge: the model is not asked
   try {
-    const out = await llm([{ role: 'system', content: `You are a spoken-${target} coach. Analyse the learner's side of this conversation (speech transcribed, ignore punctuation). Return ONLY JSON: {"fluency": 0-100, "grammar": 0-100, "pronunciation": 0-100, "fixes": [up to 3 of {"wrong": string, "right": string, "note": "short reason in ${native}"}], "words": [up to 4 of {"word": "${target} word worth practising", "meaning": "in ${native}", "example": "short ${target} sentence"}], "summary": "one encouraging sentence in ${target}", "heat": [up to 14 of {"w": "word from one learner sentence in order", "s": 0|1|2}] }  (s: 0 = good, 1 = slightly off, 2 = likely mispronounced or misused).` }, { role: 'user', content: transcript.map((t) => `${t.role === 'assistant' ? 'Tutor' : 'Learner'}: ${t.content}`).join('\n') || 'Learner: hello' }], { temperature: 0.3, maxTokens: 900 });
+    const out = await llm([{ role: 'system', content: `You are a spoken-${target} coach. Analyse the learner's side of this conversation (speech transcribed, ignore punctuation). Return ONLY JSON: {"fluency": 0-100, "grammar": 0-100, "pronunciation": 0-100, "fixes": [up to 3 of {"wrong": string, "right": string, "note": "short reason in ${native}"}], "words": [up to 4 of {"word": "${target} word worth practising", "meaning": "in ${native}", "example": "short ${target} sentence"}], "summary": "one encouraging sentence in ${target}", "heat": [up to 14 of {"w": "word from one learner sentence in order", "s": 0|1|2}] }  (s: 0 = good, 1 = slightly off, 2 = likely mispronounced or misused).` }, { role: 'user', content: transcript.map((t) => `${t.role === 'assistant' ? 'Tutor' : 'Learner'}: ${t.content}`).join('\n') || 'Learner: hello' }], { temperature: 0.3, maxTokens: 900, task: 'analyze' });
     const j = parseJson(out);
     if (!j || !score(j.fluency) || !score(j.grammar) || !score(j.pronunciation)) throw new Error('bad answer');
     res.json({ fixes: [], words: [], summary: '', heat: [], ...j, wpm, userWords });
@@ -348,7 +330,7 @@ app.post('/api/explain', guard, limit('explain', 40), daily('other'), async (req
   const lastUser = str(req.body.lastUser, 600); const lastTutor = str(req.body.lastTutor, 600);
   const { target, native } = langsOf(obj(req.body.profile));
   try {
-    const out = await llm([{ role: 'system', content: `Explain to a ${native} speaker learning ${target}. Write the explanation in ${native} (native script), very simple, 2 short sentences. Return ONLY JSON: {"title": "short, e.g. go → went", "rule": "explanation in ${native}", "examples": ["${target} example 1", "${target} example 2"], "tryThis": "one short ${target} sentence for the learner to say"}` }, { role: 'user', content: correction ? `Mistake: "${correction.wrong}" should be "${correction.right}". ${correction.note || ''}` : `Explain the tutor's last sentence so I understand it. Tutor said: "${lastTutor}". I said: "${lastUser}".` }], { temperature: 0.3 });
+    const out = await llm([{ role: 'system', content: `Explain to a ${native} speaker learning ${target}. Write the explanation in ${native} (native script), very simple, 2 short sentences. Return ONLY JSON: {"title": "short, e.g. go → went", "rule": "explanation in ${native}", "examples": ["${target} example 1", "${target} example 2"], "tryThis": "one short ${target} sentence for the learner to say"}` }, { role: 'user', content: correction ? `Mistake: "${correction.wrong}" should be "${correction.right}". ${correction.note || ''}` : `Explain the tutor's last sentence so I understand it. Tutor said: "${lastTutor}". I said: "${lastUser}".` }], { temperature: 0.3, task: 'explain' });
     const j = parseJson(out);
     if (!j || typeof j !== 'object' || Array.isArray(j)) throw new Error('bad json');
     res.json(j);
@@ -372,7 +354,7 @@ app.post('/api/generate', guard, limit('generate', 40), daily('other'), async (r
   const system = text(b.system, GEN_SYSTEM_MAX); const user = text(b.user, GEN_USER_MAX);
   if (!looksLikeAppUse(system, user)) return res.json({ ok: false, data: null, refused: true });
   try {
-    const out = await llm([{ role: 'system', content: `${GEN_SCOPE}\n\n${system}\nReturn ONLY valid JSON.` }, { role: 'user', content: user }], { temperature });
+    const out = await llm([{ role: 'system', content: `${GEN_SCOPE}\n\n${system}\nReturn ONLY valid JSON.` }, { role: 'user', content: user }], { temperature, task: 'generate' });
     const data = parseJson(out);
     if (data && (data.refused === true || unsafeAnswer(data))) return res.json({ ok: false, data: null, refused: true });
     res.json({ ok: true, data });
@@ -380,13 +362,14 @@ app.post('/api/generate', guard, limit('generate', 40), daily('other'), async (r
 });
 
 const port = Number(process.env.PORT || 8787);
-mountProgress(app, { llm, parseJson });
+mountProgress(app, { llm: (messages, opts) => llm(messages, { ...opts, task: 'plan' }), parseJson });
 mountUserData(app);
 mountAccount(app);
+mountEvents(app); startEvents();                                  // product events: POST /api/events and the daily totals (server/events.js)
 // the http.Server is kept so the community signaling socket (/api/ws) can share the port
 // Start-up fails fast (a damaged data file, a port that is taken: exit 1, as before). Once the server listens, nothing
 // that escapes a handler, a timer or a socket callback may end the process: it is logged and the server keeps serving.
-const server = app.listen(port, '127.0.0.1', () => { keepServing(); console.log(`Bolo API on http://127.0.0.1:${port} (sign-in required: ${authInfo().required}, sms: ${authInfo().sms})`); });
+const server = app.listen(port, '127.0.0.1', () => { keepServing(); startOps(); console.log(`Bolo API on http://127.0.0.1:${port} (sign-in required: ${authInfo().required}, sms: ${authInfo().sms})`); });
 server.on('error', (e) => { if (!server.listening) { console.error(`cannot listen on port ${port}: ${e.message}`); process.exit(1); } console.error('http server error', e.message); });
 const community = mountCommunity(app, server);
 // Last: a path or method no route answers is JSON too, and every error becomes { error: CODE }. Never a stack trace
@@ -413,7 +396,8 @@ for (const sig of ['SIGTERM', 'SIGINT']) {
     console.log(`${sig}: closing calls and saving data`);
     try { community?.shutdown(); } catch (e) { console.error('shutdown: calls not closed', e.message); }
     flushAllSync();
-    setTimeout(() => process.exit(0), 250);                    // the `ended` frames get a moment to leave; the data is already on disk
+    // the `ended` frames get a moment to leave (the data is already on disk); the "stopping" alert gets up to 1.5 s to leave
+    void Promise.all([new Promise((r) => setTimeout(r, 250)), stopOps(sig)]).then(() => process.exit(0), () => process.exit(0));
   });
 }
 setTimeout(() => void warmCommon(), 20000).unref();

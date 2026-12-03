@@ -47,6 +47,8 @@ const Rewards = lazy(() => import('@/screens/Rewards'));
 import { clearAccount, useServerSync } from '@/lib/sync';
 import { ErrorBoundary } from '@/components/Safety';
 import { applyNativeTheme } from '@/lib/nativeTheme';
+import { startReminders } from '@/lib/notify';
+import { useRouteEvents } from '@/lib/events';
 import { ONBOARD_ROUTES, goToLogin } from '@/components/ui';
 
 function useTheme() {
@@ -119,7 +121,9 @@ function Authed({ children }: { children: JSX.Element }) {
 
 export default function App() {
   useTheme();
+  useRouteEvents();                                          // onboarding funnel events (FEAT-003, privacy-safe)
   useServerSync();
+  useEffect(() => { startReminders(); }, []);                 // daily "Kai is ready to talk" reminders (local, FEAT-005)
   const location = useLocation();
   const navigate = useNavigate();
   // The server rejected the session (401): sign out locally and ask for the number again.

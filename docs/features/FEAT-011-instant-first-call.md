@@ -86,7 +86,7 @@ Great first talk! You learned 3 words.   [ Save my progress ]
 
 ## 10. Production checklist
 - Security: guest tokens cannot be used on any route that writes personal data; no CORS widening.
-- Privacy/DPDP: a guest has no identity stored except the IP hash in `usage.json`; keep that short-lived (today only today's counters are kept).
+- Privacy/DPDP: a guest has no identity stored except the IP hash in `usage.json`; keep that short-lived (today only today's counters are kept; in MySQL, delete guest rows of `usage_daily` older than 2 days).
 - Cost: set caps from real prices; a daily alert.
 - Performance: no change.
 - Accessibility: one large button; works with screen readers; tap mode available.
@@ -97,7 +97,7 @@ Great first talk! You learned 3 words.   [ Save my progress ]
 - Admin panel: **not available yet** (needs FEAT-003 events and the Product tab).
 
 ## 12. Dependencies
-- Needs first: FEAT-003 (cost and funnel), FEAT-007 (age policy). Helps from FEAT-002 (non-phone user ids). FEAT-001 makes the first call feel better.
+- Needs first: FEAT-003 (cost and funnel), FEAT-007 (age policy). Helps from FEAT-002 (MySQL: a `users` row with an auto-number id and no phone number lets a guest become an account later without a key clash; `usage_daily.user_key` already allows an IP hash for guests). FEAT-001 makes the first call feel better.
 
 ## 13. Open questions
 - Should Google one-tap sign-in replace SMS later (report notes it is missing)?

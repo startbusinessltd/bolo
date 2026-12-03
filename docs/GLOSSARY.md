@@ -1,6 +1,6 @@
 # Glossary
 
-Plain-language meanings of the words used in Bolo's docs and code (42 entries, roughly alphabetical, error codes last).
+Plain-language meanings of the words used in Bolo's docs and code (51 entries: 42 general ones, roughly alphabetical with error codes last, then 9 database words).
 
 | # | Word | Meaning | Bolo example |
 |---|---|---|---|
@@ -48,3 +48,17 @@ Plain-language meanings of the words used in Bolo's docs and code (42 entries, r
 | 42 | **401 / 429 / 413** | 401 = not signed in. 429 = too many requests. 413 = body too big. | Cloud save over 600 KB gets 413 `TOO_BIG`. |
 
 Also useful: **DPDP Act** is India's data-protection law; **Play Billing policy** is Google's rule for paid features in Play apps (see `README.md`); **Health check** is `GET /api/health`, a page that says the server is up.
+
+## Database words (added with the MySQL decision, 3 Dec 2026)
+
+| # | Word | Meaning | Bolo example |
+|---|---|---|---|
+| 43 | **MySQL** | The database program Bolo will use to keep user data in tables instead of JSON files (version 8.x; MariaDB 10.6+ is a close cousin that mostly works too). | `docs/decisions/ADR-001-database-mysql.md` |
+| 44 | **InnoDB** | MySQL's storage engine that makes changes safe: all-or-nothing transactions, row locks, recovery after a crash. Every Bolo table uses it. | `ENGINE=InnoDB` in the schema sketch of FEAT-002 |
+| 45 | **utf8mb4** | The MySQL character set that is real UTF-8 (up to 4 bytes per character). Needed for Hindi and all Indian scripts and for emoji. Plain MySQL `utf8` is not enough. | Every table is `DEFAULT CHARSET=utf8mb4` |
+| 46 | **Migration** | A numbered file of changes to the database structure (add a table or column), run once, in order, and remembered. | `server/migrations/001_users.sql` (planned) |
+| 47 | **Connection pool** | A small set of ready database connections that the server reuses instead of opening a new one per request. | `MYSQL_POOL_MAX=10` |
+| 48 | **mysqldump** | The tool that writes the whole database out as a text file of SQL commands: the basic backup. | `mysqldump --single-transaction --routines --triggers` in FEAT-020 |
+| 49 | **Binary log** | MySQL's running diary of every change. With a dump plus the diary you can restore to an exact minute ("point-in-time recovery"). | `binlog_expire_logs_seconds=604800` (7 days) |
+| 50 | **Replica** | A second MySQL that copies the first one live. Good for reports and as a spare; not a backup, because a mistaken delete is copied too. | FEAT-002 section 10, capacity notes |
+| 51 | **Transaction** | A group of database changes that all happen or none happen, and that other users never see half-done. | Crediting XP and the streak together; the `rev` check of cloud saving |

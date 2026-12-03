@@ -5,14 +5,15 @@ import { useNavigate } from 'react-router-dom';
 import { Aurora, Button, Img, Screen, item, stagger } from '@/components/ui';
 import { HERO } from '@/lib/data';
 import { haptic } from '@/lib/store';
+import { useT, type Key } from '@/lib/i18n';
 import { ensureMic } from '@/lib/voice';
-import { MIC_BLOCKED_HELP } from '@/native';
+import { IS_APP } from '@/native';
 import { Heading, StepBar } from './parts/OnboardParts';
 
-const PROMISES = [
-  { Icon: AudioLines, title: 'Noise filtered on your phone', sub: 'Background sound is cleaned up before anything is sent', tile: 'bg-cyan/10 text-cyan' },
-  { Icon: Lock, title: 'Audio is not stored', sub: 'Processed live, then discarded', tile: 'bg-mint/15 text-mint' },
-  { Icon: Brain, title: 'You control the memory', sub: 'See, edit or delete what Bolo remembers', tile: 'bg-amber/15 text-amber' },
+const PROMISES: { Icon: typeof AudioLines; title: Key; sub: Key; tile: string }[] = [
+  { Icon: AudioLines, title: 'permission.p1.title', sub: 'permission.p1.sub', tile: 'bg-cyan/10 text-cyan' },
+  { Icon: Lock, title: 'permission.p2.title', sub: 'permission.p2.sub', tile: 'bg-mint/15 text-mint' },
+  { Icon: Brain, title: 'permission.p3.title', sub: 'permission.p3.sub', tile: 'bg-amber/15 text-amber' },
 ];
 
 /** Three small bars that bob like a voice level (still when reduced motion is on). */
@@ -30,6 +31,7 @@ function TalkBars() {
 
 export default function Permission() {
   const navigate = useNavigate();
+  const t = useT();
   const [state, setState] = useState<'idle' | 'asking' | 'denied'>('idle');
   const alive = useRef(true);
   useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
@@ -46,9 +48,9 @@ export default function Permission() {
     <Screen back
       footer={
         <div className="flex flex-col gap-1">
-          <Button disabled={state === 'asking'} icon={state === 'denied' ? <MicOff size={20} /> : <Mic size={20} />} onClick={() => void enable()}>{state === 'asking' ? 'Waiting for permission…' : state === 'denied' ? 'Try again' : 'Turn on microphone'}</Button>
+          <Button disabled={state === 'asking'} icon={state === 'denied' ? <MicOff size={20} /> : <Mic size={20} />} onClick={() => void enable()}>{state === 'asking' ? t('permission.waiting') : state === 'denied' ? t('permission.retry') : t('permission.turnOn')}</Button>
           <button onClick={() => { haptic(); navigate('/assessment'); }} className="min-h-[48px] text-[15px] font-display font-bold text-cyan">
-            {state === 'denied' ? 'Continue in tap mode' : 'Not now — use tap mode'}
+            {state === 'denied' ? t('permission.tapModeDenied') : t('permission.tapMode')}
           </button>
         </div>
       }>
@@ -57,7 +59,7 @@ export default function Permission() {
         <StepBar step={3} />
 
         <motion.div variants={item} className="relative h-[250px] rounded-xl3 overflow-hidden bg-surface2 shadow-[var(--card-shadow)]">
-          <Img src={HERO.mic} alt="A person with earbuds speaking on a call" className="absolute inset-0 w-full h-full object-cover" />
+          <Img src={HERO.mic} alt={t('permission.alt')} className="absolute inset-0 w-full h-full object-cover" />
           <div aria-hidden className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgb(8 14 32 / 0) 45%, rgb(8 14 32 / 0.8) 100%)' }} />
           <div className="absolute left-3.5 right-3.5 bottom-3.5 flex items-center gap-3 px-3 py-2.5 rounded-[18px] bg-black/55 backdrop-blur-sm text-white">
             <span className={`shrink-0 w-10 h-10 rounded-full grid place-items-center ${state === 'denied' ? 'bg-rose' : 'grad-btn'}`}>{state === 'denied' ? <MicOff size={20} /> : <Mic size={20} strokeWidth={2.4} />}</span>
@@ -66,15 +68,15 @@ export default function Permission() {
           </div>
         </motion.div>
 
-        <Heading lead="Before we ask for the mic, our promise:" className="mt-5 mb-4">Your <em>voice</em> is how you learn</Heading>
+        <Heading lead={t('permission.lead')} className="mt-5 mb-4">{t.rich('permission.title')}</Heading>
 
         <motion.div variants={item} className="flex flex-col gap-2">
           {PROMISES.map(({ Icon, title, sub, tile }) => (
             <div key={title} className="glass rounded-[20px] flex items-center gap-3.5 px-3.5 py-3">
               <span className={`shrink-0 w-10 h-10 rounded-[13px] grid place-items-center ${tile}`}><Icon size={20} strokeWidth={2.3} /></span>
               <div className="min-w-0">
-                <div className="font-display font-extrabold text-[15px] text-ink">{title}</div>
-                <div className="text-[13px] leading-snug text-muted">{sub}</div>
+                <div className="font-display font-extrabold text-[15px] text-ink [html[lang=hi]_&]:leading-snug">{t(title)}</div>
+                <div className="text-[13px] leading-snug text-muted [html[lang=hi]_&]:leading-normal">{t(sub)}</div>
               </div>
             </div>
           ))}
@@ -83,8 +85,8 @@ export default function Permission() {
         <AnimatePresence>
           {state === 'denied' && (
             <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} role="alert" className="mt-3 rounded-[20px] p-4 bg-rose/10 border border-rose/40">
-              <div className="flex items-center gap-2 font-display font-bold text-rose"><MicOff size={18} />Microphone is blocked</div>
-              <p className="text-[14px] text-ink/85 mt-2">{MIC_BLOCKED_HELP} You can also continue in tap mode.</p>
+              <div className="flex items-center gap-2 font-display font-bold text-rose"><MicOff size={18} />{t('permission.blocked')}</div>
+              <p className="text-[14px] text-ink/85 mt-2">{t(IS_APP ? 'permission.helpApp' : 'permission.helpWeb')} {t('permission.alsoTap')}</p>
             </motion.div>
           )}
         </AnimatePresence>

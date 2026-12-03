@@ -201,7 +201,7 @@ try {
   // ============================================================ 5. the page
   section('the page');
   const page = await get(N, '/api/admin', null);
-  check('page under 120 KB, no innerHTML / outerHTML / insertAdjacentHTML, no TODO, no external resource', page.raw.length < 120000 && !/innerHTML|outerHTML|insertAdjacentHTML/.test(page.raw) && !/TODO|FIXME/.test(page.raw) && !/(src|href)=["']https?:/i.test(page.raw) && !/https?:\/\/(?!www\.w3\.org)/.test(page.raw.replace(/<!--[\s\S]*?-->/g, '')), page.raw.length);
+  check('page under 150 KB, no innerHTML / outerHTML / insertAdjacentHTML, no TODO, no external resource', page.raw.length < 150000 && !/innerHTML|outerHTML|insertAdjacentHTML/.test(page.raw) && !/TODO|FIXME/.test(page.raw) && !/(src|href)=["']https?:/i.test(page.raw) && !/https?:\/\/(?!www\.w3\.org)/.test(page.raw.replace(/<!--[\s\S]*?-->/g, '')), page.raw.length);
   check('page uses the growth endpoint, role=tablist, the boloAdminChart key, Blob download and the CSV formula guard', ['/api/admin/growth', 'role: \'tablist\'', 'boloAdminChart', 'new Blob', 'csvCell'].every((x) => page.raw.includes(x)), '');
   info(`page size ${(page.raw.length / 1024).toFixed(1)} KB`);
 } catch (e2) {

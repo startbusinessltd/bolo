@@ -97,7 +97,7 @@ After:
 - Admin panel: **not available yet** (needs FEAT-003 events and a Rooms card). Reports already show in the Reports tab.
 
 ## 12. Dependencies
-- Needs first: FEAT-001 (streaming voice), FEAT-019 (provider layer), FEAT-020 (TURN, monitoring), FEAT-007 (age policy), FEAT-003 (events). FEAT-002 helps.
+- Needs first: FEAT-001 (streaming voice), FEAT-019 (provider layer), FEAT-020 (TURN, monitoring), FEAT-007 (age policy), FEAT-003 (events). FEAT-002 (MySQL) helps: room history, `reports.room_id` and room-level safety flags fit as tables; live room state stays in memory.
 
 ## 13. Open questions
 - Does the Mithi box have capacity for many simultaneous host voices?

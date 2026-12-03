@@ -14,7 +14,7 @@ Big, on all three tests: it touches several areas (store, login, profile, server
 - **Who is helped.** Every signed-in learner who changes or resets a phone. Also the Owner: "restore on a new phone" is a trust feature.
 - **Success number.** Not recorded. A good one would be "share of new-phone sign-ins that land on Home with their data restored". The Verification report tested it by hand: a new browser profile signing in with the same number got name, companion, goals and daily goal back (Part A1).
 - **In scope** (from `CHANGELOG.md`): lessons, word cards, memory, level check, goals, settings; restore on a new phone, after reinstall, after sign-out; merge, never overwrite; included in "Delete my account" and the data export.
-- **OUT of scope** (visible in the code): audio is never saved; theme and haptics stay on the phone; XP, streak, progress and the outbox are not in this document (the progress module owns XP); a real database (see Decision 1).
+- **OUT of scope** (visible in the code): audio is never saved; theme and haptics stay on the phone; XP, streak, progress and the outbox are not in this document (the progress module owns XP); a real database (see Decision 1; the owner has since chosen MySQL for the future, `docs/decisions/ADR-001-database-mysql.md`).
 
 ## Step 2. Understand first
 
@@ -36,7 +36,7 @@ What could break, and how the design answers it:
 
 | # | Question | Pick | Why | Undo |
 |---|---|---|---|---|
-| 1 | Database or JSON file? | JSON file `userdata.json` through `jsonStore` | Same as every other data file; few users now. `DEPLOY.md` section 8 says a real database is needed before many thousands of users. | Export the file, import to a database. |
+| 1 | Database or JSON file? | JSON file `userdata.json` through `jsonStore` | Same as every other data file; few users now. `DEPLOY.md` section 8 says a real database is needed before many thousands of users. (Later, MySQL: the document becomes one row in `user_data` with a `rev` column; see FEAT-002.) | Export the file, import to a database. |
 | 2 | Last save wins, or merge? | Merge. Lists are joined, single values come from the copy that changed last, an empty value never replaces a real one. | Nothing the learner did is lost on either phone. | Switch `mergeDocs` to last-write-wins (loses data; not advised). |
 | 3 | Whole document or per-field saves? | Whole document, one revision number | Simple to reason about and to protect. | Add per-field routes later. |
 | 4 | What is never saved? | Audio, theme, haptics, token, phone, XP, streak, progress, outbox | Privacy, and some belong to the phone. | n/a |

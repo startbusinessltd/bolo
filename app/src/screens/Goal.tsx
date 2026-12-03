@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { Aurora, Button, Screen, item, spring, stagger } from '@/components/ui';
 import { EXPLAIN_LANGS, GOALS, langByCode, type LangCode } from '@/lib/data';
 import { haptic, useStore } from '@/lib/store';
+import { useT, type Key } from '@/lib/i18n';
 import { Heading, SectionLabel, StepBar } from './parts/OnboardParts';
 
 const ICONS: Record<string, LucideIcon> = { Briefcase, Plane, GraduationCap, MessageCircle, Clapperboard, Heart };
@@ -18,11 +19,13 @@ const TONE: Record<string, { text: string; tile: string; border: string }> = {
   relationships: { text: 'text-rose', tile: 'bg-rose/10 text-rose', border: 'border-rose' },
 };
 // Shorter tile names where the full label does not fit a third of the row (the full label stays the accessible name).
-const SHORT: Record<string, string> = { relationships: 'People' };
-const INTENSITY: { value: 5 | 10 | 20; label: string }[] = [{ value: 5, label: 'Casual' }, { value: 10, label: 'Regular' }, { value: 20, label: 'Serious' }];
+const SHORT: Record<string, Key> = { relationships: 'goal.relationships.short' };
+const GOAL_LABEL: Record<string, Key> = { career: 'goal.career', travel: 'goal.travel', exams: 'goal.exams', confidence: 'goal.confidence', culture: 'goal.culture', relationships: 'goal.relationships' };
+const INTENSITY: { value: 5 | 10 | 20; label: Key }[] = [{ value: 5, label: 'goal.casual' }, { value: 10, label: 'goal.regular' }, { value: 20, label: 'goal.serious' }];
 
 export default function Goal() {
   const navigate = useNavigate();
+  const t = useT();
   const goals = useStore((s) => s.goals);
   const toggleGoal = useStore((s) => s.toggleGoal);
   const learnLang = useStore((s) => s.learnLang);
@@ -31,7 +34,8 @@ export default function Goal() {
   const dailyGoal = useStore((s) => s.dailyGoal);
   const set = useStore((s) => s.set);
 
-  const learnName = langByCode(learnLang).name;
+  // A language's name is not translated: English UI shows the English name, other UIs the language's own name.
+  const learnName = t.lang === 'en' ? langByCode(learnLang).name : langByCode(learnLang).native;
   const explainOptions = EXPLAIN_LANGS.filter((c) => c !== learnLang);
   // Show what is already saved: the explain language (or the same fallback the language step uses when it clashes) and the saved minutes.
   const explainShown: LangCode = explainLang !== learnLang ? explainLang : (learnLang === 'hi' ? 'en' : 'hi');
@@ -39,30 +43,31 @@ export default function Goal() {
   const minutes = INTENSITY.some((o) => o.value === dailyGoal) ? dailyGoal : intensity;
 
   return (
-    <Screen back footer={<Button disabled={goals.length === 0} icon={goals.length ? <ArrowRight size={20} /> : undefined} onClick={() => navigate('/permission')}>{goals.length ? 'Continue' : 'Pick at least one goal'}</Button>}>
+    <Screen back footer={<Button disabled={goals.length === 0} icon={goals.length ? <ArrowRight size={20} /> : undefined} onClick={() => navigate('/permission')}>{goals.length ? t('goal.continue') : t('goal.pickOne')}</Button>}>
       <Aurora />
       <motion.div variants={stagger} initial="hidden" animate="show" className="pb-6">
         <StepBar step={2} />
-        <Heading lead="Pick one or more — every chat is shaped around them.">Why <em>{learnName}</em>?</Heading>
+        <Heading lead={t('goal.lead')}>{t.rich('goal.title', { name: learnName })}</Heading>
 
         <motion.div variants={item} className="grid grid-cols-3 gap-2">
           {GOALS.map((g) => {
             const Icon = ICONS[g.icon] ?? Target;
             const on = goals.includes(g.id);
-            const t = TONE[g.id] ?? TONE.career;
+            const tone = TONE[g.id] ?? TONE.career;
+            const label = GOAL_LABEL[g.id] ? t(GOAL_LABEL[g.id]) : g.label;
             return (
-              <motion.button key={g.id} whileTap={{ scale: 0.95 }} transition={spring} onClick={() => { haptic(); toggleGoal(g.id); }} aria-pressed={on} aria-label={g.label}
-                className={`relative min-h-[96px] p-3 rounded-[20px] border-2 flex flex-col items-start justify-between gap-2 text-left transition-colors ${on ? `bg-surface ${t.border} shadow-[var(--card-shadow)]` : 'glass !border-transparent'}`}>
+              <motion.button key={g.id} whileTap={{ scale: 0.95 }} transition={spring} onClick={() => { haptic(); toggleGoal(g.id); }} aria-pressed={on} aria-label={label}
+                className={`relative min-h-[96px] p-3 rounded-[20px] border-2 flex flex-col items-start justify-between gap-2 text-left transition-colors ${on ? `bg-surface ${tone.border} shadow-[var(--card-shadow)]` : 'glass !border-transparent'}`}>
                 {on && <span className="absolute top-2 right-2 w-5 h-5 rounded-full bg-mint text-bg grid place-items-center"><Check size={12} strokeWidth={3.5} /></span>}
-                <span className={`w-[38px] h-[38px] rounded-xl grid place-items-center ${on ? t.tile : 'bg-ink/5 ' + t.text}`}><Icon size={20} strokeWidth={2.3} /></span>
-                <span className="font-display font-extrabold text-[14px] text-ink leading-tight" aria-hidden>{SHORT[g.id] ?? g.label}</span>
+                <span className={`w-[38px] h-[38px] rounded-xl grid place-items-center ${on ? tone.tile : 'bg-ink/5 ' + tone.text}`}><Icon size={20} strokeWidth={2.3} /></span>
+                <span className="font-display font-extrabold text-[14px] text-ink leading-tight [html[lang=hi]_&]:leading-snug" aria-hidden>{SHORT[g.id] ? t(SHORT[g.id]) : label}</span>
               </motion.button>
             );
           })}
         </motion.div>
 
         <motion.div variants={item} className="mt-6">
-          <SectionLabel>Explain things to me in</SectionLabel>
+          <SectionLabel>{t('goal.explainLabel')}</SectionLabel>
           <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-5 px-5">
             {explainOptions.map((c) => {
               const on = explainShown === c;
@@ -74,19 +79,19 @@ export default function Goal() {
               );
             })}
           </div>
-          <p className="text-[12px] text-dim mt-2">You can change this anytime.</p>
+          <p className="text-[12px] text-dim mt-2 [html[lang=hi]_&]:text-[13px]">{t('goal.changeAnytime')}</p>
         </motion.div>
 
         <motion.div variants={item} className="mt-6">
-          <SectionLabel>Daily practice</SectionLabel>
-          <div className="flex gap-2" role="radiogroup" aria-label="Daily practice">
+          <SectionLabel>{t('goal.daily')}</SectionLabel>
+          <div className="flex gap-2" role="radiogroup" aria-label={t('goal.daily')}>
             {INTENSITY.map((o) => {
               const on = minutes === o.value;
               return (
                 <button key={o.value} role="radio" aria-checked={on} onClick={() => { haptic(); set({ intensity: o.value, dailyGoal: o.value }); }}
                   className={`flex-1 min-h-[68px] rounded-[18px] flex flex-col items-center justify-center gap-0.5 px-1.5 py-3 transition-colors ${on ? 'grad-btn lip' : 'glass'}`}>
-                  <span className={`font-display font-extrabold text-[20px] leading-none ${on ? 'text-white' : 'text-ink'}`}>{o.value} min</span>
-                  <span className={`text-[12px] font-bold ${on ? 'text-white/85' : 'text-muted'}`}>{o.label}</span>
+                  <span className={`font-display font-extrabold text-[20px] leading-none ${on ? 'text-white' : 'text-ink'}`}>{t('goal.minutes', { n: o.value })}</span>
+                  <span className={`text-[12px] font-bold [html[lang=hi]_&]:text-[13px] ${on ? 'text-white/85' : 'text-muted'}`}>{t(o.label)}</span>
                 </button>
               );
             })}

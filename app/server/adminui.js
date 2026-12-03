@@ -214,6 +214,15 @@ a.row:hover{background:var(--acc-soft)}
 .fbar i{display:block;height:100%;background:var(--acc);border-radius:99px}
 .frow{padding:8px 0}
 .frow div:first-child{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.fbar.near i{background:#F0A020}.fbar.over i{background:var(--bad)}
+.astats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.astats div{background:var(--field);border-radius:14px;padding:12px 14px}
+.astats b{display:block;font-size:20px;letter-spacing:-.02em}.astats span{font-size:13px;color:var(--mut)}
+.bars{width:100%;height:auto;display:block}.bars rect{fill:var(--acc);opacity:.5}.bars rect.now{opacity:1}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.alog{list-style:none;margin:0;padding:0}.alog li{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;padding:9px 0;border-top:1px solid var(--line);font-size:14px;overflow-wrap:anywhere}
+.alog .when{color:var(--mut);font-size:13px;min-width:78px}
 /* layers: drawer, dialog, sheet */
 #layers{position:relative;z-index:50}
 .layer{position:fixed;inset:0;display:flex;opacity:0;transition:opacity .18s}
@@ -398,7 +407,7 @@ var ICONS = {
   home: ['M3 11l9-8 9 8', 'M5 9.5V20h14V9.5'], flag: ['M5 21V4', 'M5 4h12l-2 4 2 4H5'],
   users: ['M16 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1', 'M9.5 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7', 'M21 20v-1a4 4 0 0 0-3-3.9', 'M16 4.1a3.5 3.5 0 0 1 0 6.8'],
   clock: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18', 'M12 7v5l3 2'], server: ['M4 4h16v6H4z', 'M4 14h16v6H4z', 'M8 7h.01', 'M8 17h.01'],
-  refresh: ['M20 11a8 8 0 1 0-2.3 6', 'M20 4v7h-7'], menu: ['M4 6h16', 'M4 12h16', 'M4 18h16'],
+  chart: ['M4 20V11', 'M10 20V4', 'M16 20v-6', 'M22 20H2'], refresh: ['M20 11a8 8 0 1 0-2.3 6', 'M20 4v7h-7'], menu: ['M4 6h16', 'M4 12h16', 'M4 18h16'],
   sun: ['M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8', 'M12 2v2', 'M12 20v2', 'M4.9 4.9l1.4 1.4', 'M17.7 17.7l1.4 1.4', 'M2 12h2', 'M20 12h2', 'M4.9 19.1l1.4-1.4', 'M17.7 6.3l1.4-1.4'],
   moon: ['M21 13.5A8.5 8.5 0 1 1 10.5 3a6.5 6.5 0 0 0 10.5 10.5z'], auto: ['M3 4h18v12H3z', 'M8 20h8', 'M12 16v4'],
   out: ['M9 21H5V3h4', 'M16 17l5-5-5-5', 'M21 12H9'], eye: ['M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z', 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6'],
@@ -641,7 +650,7 @@ function boot() {
 }
 
 /* ---------- shell ---------- */
-var NAV = [['overview', 'Overview', 'home'], ['reports', 'Reports', 'flag'], ['people', 'People', 'users'], ['activity', 'Activity', 'clock'], ['system', 'System', 'server']];
+var NAV = [['overview', 'Overview', 'home'], ['reports', 'Reports', 'flag'], ['people', 'People', 'users'], ['activity', 'Activity', 'clock'], ['product', 'Product', 'chart'], ['system', 'System', 'server']];
 var current = null, curName = '', lastOk = 0;
 function buildShell() {
   var nav = $('#nav');
@@ -1387,22 +1396,68 @@ function pageActivity(root) {
 
 /* ---------- System ---------- */
 function pageSystem(root) {
-  var tiles = h('div', { class: 'tiles' }), files = h('section', { class: 'card', style: 'margin-top:18px' });
-  root.appendChild(tiles); root.appendChild(files);
+  var tiles = h('div', { class: 'tiles' }), ai = h('section', { class: 'card', style: 'margin-top:18px' }), al = h('section', { class: 'card', style: 'margin-top:18px' }), files = h('section', { class: 'card', style: 'margin-top:18px' });
+  root.appendChild(tiles); root.appendChild(ai); root.appendChild(al); root.appendChild(files);
   function tile(title, ok, value, fix, optional) {
     return h('div', { class: 'card tile' }, [h('div', { class: 'hd' }, [h('span', { class: 'sdot ' + (ok ? 'ok' : 'warn'), role: 'img', 'aria-label': ok ? 'Working' : 'Needs attention' }), title]), h('div', { class: 'st' }, value),
       !ok && fix ? h('div', { class: 'fix' }, [optional ? 'Optional. ' : 'How to fix: ', fix]) : null]);
   }
   function info(title, value, sub) { return h('div', { class: 'card tile' }, [h('div', { class: 'hd mut' }, title), h('div', { class: 'st num' }, value), sub ? h('div', { class: 'mut', style: 'font-size:13px' }, sub) : null]); }
+  var code = function (t) { return h('code', null, t); };
+  var rs = function (n) { return '\u20B9' + Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 }); };
+  var mb = function (n) { return n >= 1024 ? (Math.round(n / 102.4) / 10) + ' GB' : num(n) + ' MB'; };
+  function stat(label, value, sub) { return h('div', null, [h('span', null, label), h('b', { class: 'num' }, value), h('span', null, sub)]); }
+  function drawAi(u) {
+    clear(ai); ai.appendChild(h('h2', null, 'AI use and cost'));
+    ai.appendChild(h('p', { class: 'sub' }, 'Estimates only: uses counted by the server, times the prices you set. Not a bill.'));
+    if (!u) { ai.appendChild(h('p', { class: 'mut', style: 'margin-top:10px' }, 'The AI numbers could not be loaded.')); return; }
+    var D = u.days, k = u.pricesSet, t = D[D.length - 1];
+    function sum(n, f) { var a = 0; D.slice(-n).forEach(function (r) { a += f(r) || 0; }); return a; }
+    var tot = function (r) { return r.total; }, cost = function (r) { return r.costInr; };
+    function two(n) { return num(sum(n, tot)) + ' uses'; }
+    function cst(n) { return k ? '\u2248 ' + rs(sum(n, cost)) : 'cost unknown'; }
+    ai.appendChild(h('div', { class: 'astats' }, [stat('Today', two(1), cst(1)), stat('Last 7 days', two(7), cst(7)), stat('Last 30 days', two(30), cst(30)),
+      stat('Per active person today', t.people ? (k ? rs(t.costPerPersonInr) : t.callsPerPerson + ' uses') : '\u2013', t.people ? 'of ' + num(t.people) + ' people who used AI' : 'nobody yet')]));
+    var v = function (r) { return k ? r.costInr : r.total; }, mx = Math.max(1, Math.max.apply(null, D.map(v))), n = D.length, bw = 600 / n;
+    ai.appendChild(S('svg', { class: 'bars', viewBox: '0 0 600 110', role: 'img', 'aria-label': 'Bar chart: daily AI ' + (k ? 'cost estimate' : 'uses') + ' for the last ' + n + ' days. Today ' + (k ? rs(v(t)) : num(v(t))) + ', busiest day ' + (k ? rs(mx) : num(mx)) + '.' },
+      D.map(function (r, i) { var hh = v(r) ? Math.max(2, Math.round(v(r) / mx * 104)) : 0; return S('rect', { class: i === n - 1 ? 'now' : '', x: i * bw + 1, y: 108 - hh, width: Math.max(1, bw - 2), height: hh, rx: 2 }, S('title', null, dShort(r.day) + ': ' + num(r.total) + ' uses' + (k ? ', \u2248 ' + rs(r.costInr) : ''))); })));
+    ai.appendChild(h('div', { class: 'axis', 'aria-hidden': 'true' }, [h('span', null, dShort(D[0].day)), h('span', null, 'Today')]));
+    var b = u.budget;
+    if (b.on) ai.appendChild(h('div', { class: 'frow' }, [h('div', null, [h('span', null, 'Today against the daily budget'), h('span', { class: 'mut num' }, rs(b.spentTodayInr) + ' of ' + rs(b.inr) + (b.over ? ' (over)' : ''))]), h('div', { class: 'fbar' + (b.over ? ' over' : b.pct >= 80 ? ' near' : ''), role: 'img', 'aria-label': b.pct + ' percent of the daily budget' }, h('i', { style: 'width:' + Math.min(100, b.pct) + '%' }))]));
+    ai.appendChild(h('p', { class: 'mut', style: 'font-size:13px;margin-top:10px' }, !k ? ['Set prices to see cost: put ', code('AI_COST_CHAT_INR'), ', ', code('AI_COST_STT_INR'), ', ', code('AI_COST_TTS_INR'), ' and ', code('AI_COST_OTHER_INR'), ' (rupees per use) in .env.'] : !b.on ? ['No daily budget set. Set ', code('AI_DAILY_BUDGET_INR'), ' to get one alert on the day it is passed.'] : null));
+  }
+  var KINDS = [['started', 'Server started'], ['stopping', 'Server shutting down'], ['disk', 'Disk almost full'], ['errorSpike', 'Error spike'], ['aiTrouble', 'AI trouble'], ['uncaught', 'Unexpected error'], ['budget', 'Daily AI budget']];
+  function drawAl(o) {
+    clear(al);
+    if (!o) { al.appendChild(h('h2', null, 'Alerts')); al.appendChild(h('p', { class: 'mut', style: 'margin-top:10px' }, 'The alert settings could not be loaded.')); return; }
+    var btn = h('button', { class: 'btn', type: 'button', disabled: !o.configured, onclick: function () {
+      confirmBox('Send a test alert?', 'One short test message will be sent to your alert channel now. Use it to check that the right people receive it.', 'Send test alert').then(function (yes) {
+        if (!yes) return;
+        btn.disabled = true; btn.classList.add('busy');
+        call('/api/admin/ops/test', {}).then(function (r) { var d = r.json.delivered === true; toast(d ? 'Test alert delivered' + (r.json.repeated ? ' (sent a moment ago)' : '') : r.json.configured === false ? 'No alert channel is set' : 'The channel did not accept the test alert', !d); return refresh(); }, failed()).then(function () { btn.classList.remove('busy'); btn.disabled = !o.configured; });
+      });
+    } }, ibtn('alert', 'Send test alert'));
+    al.appendChild(h('div', { class: 'chead' }, [h('div', null, [h('h2', null, 'Alerts'), h('p', { class: 'sub' }, o.configured ? 'Alert channel: configured' + (o.viaFallback ? ' (using the moderator channel)' : '') : 'Alert channel: not set')]), btn]));
+    if (!o.configured) al.appendChild(h('div', { class: 'fix callout warn' }, ['How to fix: set ', code('OPS_WEBHOOK_URL'), ' in .env to a Slack-style webhook address and restart. See OPS.md.']));
+    al.appendChild(h('div', { class: 'chips' }, KINDS.map(function (a) { var on = o.alerts[a[0]] === true; return h('span', { class: 'badge ' + (on ? 'ok' : 'mute') }, a[1] + (on ? ': on' : ': off')); })));
+    al.appendChild(h('h3', { class: 'sec' }, 'Last alerts'));
+    al.appendChild(o.recent.length ? h('ul', { class: 'alog' }, o.recent.map(function (r) { return h('li', null, [h('span', { class: 'when' }, rel(r.at)), h('span', { class: 'badge ' + (r.delivered === true ? 'ok' : r.delivered === false ? 'bad' : 'mute') }, r.delivered === true ? 'sent' : r.delivered === false ? 'not delivered' : 'sending'), h('span', null, r.text)]); }))
+      : h('p', { class: 'mut' }, 'No alerts sent since the server started.'));
+  }
+  function opt(path) { return call(path).then(function (r) { return r.status === 200 ? r.json : null; }, function (e) { if (e && e.handled) throw e; return null; }); }
   function refresh() {
-    return call('/api/admin/system').then(function (r) {
-      var s = r.json; clear(tiles);
-      [tile('AI chat', s.ai, s.ai ? 'On' : 'Off', ['Set ', h('code', null, 'GROQ_API_KEY'), ' or ', h('code', null, 'OPENROUTER_API_KEY'), ' in .env.']),
-        tile('Speech to text', s.stt, s.stt ? 'On' : 'Off', ['Set ', h('code', null, 'GROQ_API_KEY'), ' in .env.']),
-        tile('Studio voice server', s.voice, s.voice ? 'Running' : 'Not reachable', ['Start the voice server and check ', h('code', null, 'MITHI_URL'), ' in .env.']),
-        tile('SMS sign-in codes', s.sms, s.sms ? 'Configured' : 'Not set', ['Set ', h('code', null, 'FAST2SMS_API_KEY'), ' in .env.']),
-        tile('Moderator alerts', s.alerts, s.alerts ? 'Configured' : 'Not set', ['Set ', h('code', null, 'MOD_WEBHOOK_URL'), ' to get chat alerts.'], true),
-        info('Server uptime', dur(s.uptimeSeconds), 'Mode: ' + s.env),
+    return Promise.all([call('/api/admin/system'), opt('/api/admin/ai-usage?days=30'), opt('/api/admin/ops')]).then(function (all) {
+      var s = all[0].json; clear(tiles); drawAi(all[1]); drawAl(all[2]);
+      var D = s.disk, bk = s.lastBackupAt ? Date.parse(s.lastBackupAt) : NaN, bkOk = !isNaN(bk) && Date.now() - bk <= 36 * 3600000;
+      [tile('AI chat', s.ai, s.ai ? 'On' : 'Off', ['Set ', code('GROQ_API_KEY'), ' or ', code('OPENROUTER_API_KEY'), ' in .env.']),
+        tile('Speech to text', s.stt, s.stt ? 'On' : 'Off', ['Set ', code('GROQ_API_KEY'), ' in .env.']),
+        tile('Studio voice server', s.voice, s.voice ? 'Running' : 'Not reachable', ['Start the voice server and check ', code('MITHI_URL'), ' in .env.']),
+        tile('SMS sign-in codes', s.sms, s.sms ? 'Configured' : 'Not set', ['Set ', code('FAST2SMS_API_KEY'), ' in .env.']),
+        tile('Moderator alerts', s.alerts, s.alerts ? 'Configured' : 'Not set', ['Set ', code('MOD_WEBHOOK_URL'), ' to get chat alerts.'], true),
+        tile('Disk space', !!(D && D.ok), D ? mb(D.freeMB) + ' free' : 'Unknown', D ? 'Free some space or make the disk bigger (see OPS.md, Disk full).' : 'This server cannot report free space.'),
+        tile('Last backup', bkOk, isNaN(bk) ? 'Unknown' : rel(bk), ['Run ', code('deploy/backup.sh'), ' and schedule it every night. Amber when older than 36 hours or never recorded.']),
+        tile('Call relay (TURN)', s.turn, s.turn ? 'On' : 'Off', ['Set ', code('TURN_URLS'), ' and ', code('TURN_SECRET'), ' (see ', code('deploy/turn/README.md'), '). Without it calls can fail on mobile data.']),
+        info('Server uptime', dur(s.uptimeSeconds), 'Mode: ' + s.env + (s.version ? ' \u00B7 v' + s.version : '')),
         info('Waiting to match', num(s.queue), 'People in the matchmaking queue'), info('Live calls', num(s.calls), 'Calls running now'),
         info('Accounts', num(s.accounts), 'Server time ' + dt(s.serverTime))].forEach(function (t) { tiles.appendChild(t); });
       clear(files); files.appendChild(h('h2', null, 'Data files')); files.appendChild(h('p', { class: 'sub', style: 'margin-bottom:8px' }, 'Size on disk'));
@@ -1412,7 +1467,107 @@ function pageSystem(root) {
   }
   return { refresh: refresh };
 }
-var PAGES = { overview: pageOverview, reports: pageReports, people: pagePeople, activity: pageActivity, system: pageSystem };
+/* ---------- Product (FEAT-003): funnel, activation, minutes spoken, calls, quizzes, AI cost. Counts from /api/admin/product ---------- */
+var PKEY = 'boloAdminProduct';
+var STEPN = { welcome: 'Welcome screen', login: 'Login', language: 'Language', goal: 'Goal', mic: 'Microphone', assessment: 'Level check', account: 'Your name', companion: 'Companion', rhythm: 'Daily rhythm', identity: 'Public name', home: 'Home' };
+var PMET = [
+  { id: 'min', label: 'Minutes spoken', sub: 'Minutes people spent speaking each day: talks with the tutor plus calls (both people in a call count).' },
+  { id: 'talks', label: 'Talks', sub: 'Tutor talks saved each day (30 seconds or more), and how many different people had one.' },
+  { id: 'calls', label: 'Calls', sub: 'Calls between people each day: started, and completed (30 seconds or more).' },
+  { id: 'quiz', label: 'Quiz plays', sub: 'Quizzes and games finished each day.' },
+  { id: 'cost', label: 'AI cost', sub: 'Estimated AI cost each day: AI uses counted by the server times your own prices. An estimate, not a bill.' }];
+function pageProduct(root) {
+  var P = (function () { var p = {}; try { p = JSON.parse(sget('localStorage', PKEY) || '{}') || {}; } catch (e) { p = {}; } return { range: [14, 30, 90].indexOf(p.range) >= 0 ? p.range : 14, metric: PMET.some(function (x) { return x.id === p.metric; }) ? p.metric : 'min', table: p.table === true }; })();
+  var D = null, seq = 0, loading = true, loadErr = false, cur = null, ts = { c: 0, d: -1 };
+  function save() { sset('localStorage', PKEY, JSON.stringify(P)); }
+  var rs = function (n) { return '\u20B9' + Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 }); };
+  var mmss = function (s) { return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  var rangeSeg = h('div', { class: 'seg', role: 'group', 'aria-label': 'Range' }, [14, 30, 90].map(function (R) { return h('button', { type: 'button', 'data-r': R, 'aria-pressed': 'false', onclick: function () { P.range = R; save(); load(); } }, R + ' days'); }));
+  var tabs = h('div', { class: 'gtabs', role: 'tablist', 'aria-label': 'What to show' }, PMET.map(function (x) { return h('button', { type: 'button', role: 'tab', id: 'pt-' + x.id, 'data-m': x.id, 'aria-controls': 'pp', 'aria-selected': 'false', tabindex: '-1', onclick: function () { pick(x.id); } }, x.label); }));
+  tabs.addEventListener('keydown', function (e) {
+    var i = PMET.map(function (x) { return x.id; }).indexOf(P.metric), to = e.key === 'ArrowRight' ? (i + 1) % PMET.length : e.key === 'ArrowLeft' ? (i + PMET.length - 1) % PMET.length : -1;
+    if (to < 0) return; e.preventDefault(); pick(PMET[to].id); $('#pt-' + PMET[to].id).focus();
+  });
+  var viewSeg = h('div', { class: 'seg', role: 'group', 'aria-label': 'View' }, [['bars', 'Chart'], ['table', 'Table']].map(function (t) { return h('button', { type: 'button', 'data-t': t[0], 'aria-pressed': 'false', onclick: function () { P.table = t[0] === 'table'; save(); render(true); } }, t[1]); }));
+  var head = h('section', { class: 'card gr', 'aria-labelledby': 'h-pr' }, [h('div', { class: 'chead' }, [h('div', { style: 'flex:1;min-width:0' }, [h('h2', { id: 'h-pr' }, 'Product'), h('p', { class: 'sub' }, 'How people use Bolo. Counts only, no names or numbers.')]), rangeSeg])]);
+  var statsEl = h('div', { class: 'gst', role: 'group', 'aria-label': 'Summary' }), notesEl = h('div'), msgEl = h('div');
+  head.appendChild(statsEl); head.appendChild(msgEl);
+  var legendEl = h('div', { class: 'glegend' }), chartBox = h('div', { class: 'chartwrap' }), tableBox = h('div'), emptyEl = h('div'), srTab = h('div'), srEl = h('p', { class: 'sr', role: 'status' });
+  var chartCard = h('section', { class: 'card gr', style: 'margin-top:18px', 'aria-labelledby': 'h-pc' }, [h('div', { class: 'chead' }, [h('div', { style: 'flex:1;min-width:0' }, [h('h2', { id: 'h-pc' }, 'Day by day'), h('p', { class: 'sub', id: 'psub' })]), viewSeg]), tabs,
+    h('div', { id: 'pp', role: 'tabpanel', 'aria-labelledby': 'pt-min' }, [legendEl, emptyEl, chartBox, tableBox, notesEl, srEl, srTab])]);
+  var fun = h('section', { class: 'card', style: 'margin-top:18px', 'aria-labelledby': 'h-pf' });
+  root.appendChild(head); root.appendChild(chartCard); root.appendChild(fun);
+  var inst = chartInst(chartBox, function () { return cur.vm; }, function () { return window.innerWidth < 560 ? 230 : 270; }, function () { return 'bars'; });
+  function pick(id) { P.metric = id; save(); render(true); }
+  function load() {
+    var my = ++seq; loading = true; if (D && D.days !== P.range) D = null; if (!D) render(false);
+    return call('/api/admin/product?days=' + P.range).then(function (r) {
+      if (my !== seq) return;
+      if (r.status === 200 && r.json && Array.isArray(r.json.rows) && r.json.rows.length) { D = r.json; loadErr = false; } else loadErr = true;
+    }).catch(function (e) { if (my === seq && !(e && e.handled)) loadErr = true; }).then(function () { if (my !== seq) return; loading = false; render(true); });
+  }
+  function vmFor(d) {
+    var rows = d.rows, m = P.metric, k = d.ai.pricesSet;
+    function col(f) { return rows.map(function (r) { return r.tracked ? f(r) : null; }); }
+    var S;
+    if (m === 'min') S = [{ name: 'Minutes spoken', vals: col(function (r) { return Math.round((r.talkSeconds + r.callSeconds) / 6) / 10; }), agg: 'sum' }];
+    else if (m === 'talks') S = [{ name: 'Talks', vals: col(function (r) { return r.talks; }), agg: 'sum' }, { name: 'People who talked', vals: col(function (r) { return r.talkPeople; }), agg: 'avg', c: 2, two: true }];
+    else if (m === 'calls') S = [{ name: 'Calls started', vals: col(function (r) { return r.callsStarted; }), agg: 'sum' }, { name: 'Calls completed', vals: col(function (r) { return r.callsCompleted; }), agg: 'sum', c: 2, two: true }];
+    else if (m === 'quiz') S = [{ name: 'Quiz plays', vals: col(function (r) { return r.quizzes; }), agg: 'sum' }];
+    else S = [k ? { name: 'Estimated AI cost (rupees)', vals: rows.map(function (r) { return r.aiCostInr; }), agg: 'sum' } : { name: 'AI uses (no prices set)', vals: rows.map(function (r) { return r.aiUses; }), agg: 'sum' }];
+    S.forEach(function (s) { s.f = 'n'; s.c = s.c || 1; });
+    return { metric: m, B: buckets(rows, 'day', rows[rows.length - 1].day), S: S, extra: [] };
+  }
+  function tile(l, v, s) { statsEl.appendChild(h('div', { class: 'gt' }, [h('div', { class: 'l' }, l), h('div', { class: 'v num' }, v), h('div', { class: 's' }, s)])); }
+  function render(anim) {
+    [].forEach.call(rangeSeg.children, function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-r') === P.range)); });
+    [].forEach.call(tabs.children, function (b) { var on = b.getAttribute('data-m') === P.metric; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
+    [].forEach.call(viewSeg.children, function (b) { b.setAttribute('aria-pressed', String((b.getAttribute('data-t') === 'table') === P.table)); });
+    $('#pp').setAttribute('aria-labelledby', 'pt-' + P.metric);
+    clear(statsEl); clear(notesEl); clear(msgEl); clear(legendEl); clear(emptyEl); clear(chartBox); clear(tableBox); clear(srTab); clear(fun); srEl.textContent = '';
+    chartBox.hidden = true; tableBox.hidden = true; cur = null;
+    var mt = PMET.filter(function (x) { return x.id === P.metric; })[0];
+    $('#psub').textContent = mt.sub;
+    if (!D) { msgEl.appendChild(loadErr ? h('div', { class: 'empty', style: 'padding:24px 8px' }, [h('p', null, 'The product numbers could not be loaded.'), h('button', { type: 'button', class: 'btn sm', onclick: function () { loadErr = false; load(); } }, 'Try again')]) : h('p', { class: 'mut', style: 'padding:24px 8px' }, loading ? 'Loading the product numbers\u2026' : '')); return; }
+    var t = D.totals, a = D.ai, k = a.pricesSet, first = D.funnel[0].people;
+    tile('Activated', t.activationPct == null ? '\u2013' : fnum(t.activationPct) + '%', t.matured ? t.activated + ' of ' + t.matured + ' new accounts' : 'No new account is 24 hours old yet');
+    tile('Minutes spoken', fnum(t.minutesSpoken), fnum(Math.round(t.talkSeconds / 6) / 10) + ' in talks, ' + fnum(Math.round(t.callSeconds / 6) / 10) + ' in calls');
+    tile('Talks per person', t.talksPerPerson == null ? '\u2013' : fnum(t.talksPerPerson), t.talks + ' talks, ' + t.talkPersonDays + ' person-days');
+    tile('Calls started / completed', t.callsStarted + ' / ' + t.callsCompleted, t.avgCallSeconds == null ? 'No finished call yet' : 'Average length ' + mmss(t.avgCallSeconds));
+    tile('Quiz plays', fnum(t.quizzes), 'Finished quizzes and games');
+    tile('AI cost (estimate)', k ? rs(a.costInr) : '\u2013', k ? (a.costPerPersonInr == null ? 'Nobody used AI yet' : rs(a.costPerPersonInr) + ' per person per day of AI use') : a.uses + ' AI uses. Set prices to see cost');
+    if (!D.enabled) msgEl.appendChild(h('p', { class: 'fix callout warn', style: 'margin-top:10px' }, ['Product events are switched off on this server (EVENTS_ENABLED=0). Nothing new is being counted.']));
+    if (!D.firstDay) { emptyEl.appendChild(chartEmpty('No product numbers yet', 'They appear once people sign in and use the app. Nothing has been recorded so far.')); }
+    var vm = vmFor(D), label = mt.label + ', last ' + D.days + ' days';
+    vm.aria = 'Chart: ' + label + '. Use the left and right arrow keys to read each day.';
+    if (D.firstDay) {
+      cur = { vm: vm };
+      vm.S.forEach(function (s, i) { if (vm.S.length > 1) legendEl.appendChild(h('span', null, [h('i', { class: 'sw c' + s.c + (i ? ' ln' : '') }), s.name])); });
+      srEl.textContent = label + '. ' + vm.S.map(function (s) { var sum = 0; s.vals.forEach(function (v) { sum += v || 0; }); return s.name + ': ' + fnum(Math.round(sum * 10) / 10) + ' in total'; }).join('. ') + '.';
+      if (P.table) { tableBox.hidden = false; tableInto(tableBox, vm, ts); } else { chartBox.hidden = false; inst.draw(anim); srTab.appendChild(srTable(vm, label)); }
+    }
+    notesEl.appendChild(h('p', { class: 'fnote' }, 'Activated means: a new account that had a talk of at least 60 seconds within 24 hours of signing up. Only accounts older than 24 hours are counted.'));
+    if (D.firstDay && D.firstDay > D.from) notesEl.appendChild(h('p', { class: 'fnote' }, 'Numbers have been recorded since ' + dShort(D.firstDay) + '. Earlier days are empty, not zero.'));
+    if (P.metric === 'cost') notesEl.appendChild(h('p', { class: 'fnote' }, 'AI cost is an estimate: ' + (k ? 'AI uses counted by the server times the prices you set (the same numbers as the System page).' : 'no prices are set, so the chart shows AI uses. Set the AI_COST_*_INR prices to see rupees.')));
+    if (D.firstDay && first < 20) notesEl.appendChild(h('p', { class: 'fnote' }, 'Fewer than 20 people so far. Treat percentages as rough.'));
+    drawFunnel(D);
+  }
+  function drawFunnel(d) {
+    fun.appendChild(h('h2', { id: 'h-pf' }, 'Onboarding funnel'));
+    fun.appendChild(h('p', { class: 'sub' }, 'Different people who reached each screen in the last ' + d.days + ' days, and how many of the people on the step before did not get here.'));
+    var top = d.funnel[0].people;
+    if (!d.funnel.some(function (f) { return f.people > 0; })) { fun.appendChild(h('p', { class: 'mut', style: 'margin-top:10px' }, 'No one has been counted on these screens yet.')); return; }
+    d.funnel.forEach(function (f, i) {
+      var w = top ? Math.max(f.people ? 1 : 0, Math.round(f.people / top * 100)) : 0, txt = num(f.people) + ' people' + (f.dropPct == null ? '' : ' \u00B7 ' + fnum(f.dropPct) + '% dropped off');
+      fun.appendChild(h('div', { class: 'frow' }, [h('div', null, [h('span', null, (i + 1) + '. ' + STEPN[f.step]), h('span', { class: 'mut num' }, txt)]), h('div', { class: 'fbar', role: 'img', 'aria-label': STEPN[f.step] + ': ' + txt }, h('i', { style: 'width:' + w + '%' }))]));
+    });
+  }
+  var onResize = debounce(function () { if (cur && !P.table && chartBox.clientWidth && Math.abs(chartBox.clientWidth - (chartBox.firstChild ? +chartBox.firstChild.getAttribute('width') : 0)) > 4) inst.draw(false); }, 150);
+  window.addEventListener('resize', onResize);
+  render(false);
+  return { refresh: load, destroy: function () { window.removeEventListener('resize', onResize); } };
+}
+var PAGES = { overview: pageOverview, reports: pageReports, people: pagePeople, activity: pageActivity, product: pageProduct, system: pageSystem };
 boot();
 })();
 </script>

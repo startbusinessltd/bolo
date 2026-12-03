@@ -1,0 +1,18 @@
+# Nightly Bolo backup. Install with:
+#   sudo cp deploy/backup.cron /etc/cron.d/bolo-backup && sudo chmod 644 /etc/cron.d/bolo-backup
+# (cron ignores file names in /etc/cron.d that contain a dot, so keep the name "bolo-backup" without an extension)
+# Paths below assume the layout of app/server/DEPLOY.md: the code is in /opt/bolo/current (see deploy/deploy.sh).
+# Change /opt/bolo/current/deploy/backup.sh if you keep the scripts somewhere else.
+#
+# TIME: most servers run on UTC. 02:30 India time (IST = UTC+5:30) is 21:00 UTC of the day before, so the line says "0 21".
+# If your server clock is already India time (check with: date), use  "30 2" instead.
+# Some cron versions accept a CRON_TZ line; this is optional and not needed with the UTC line below:
+#   CRON_TZ=Asia/Kolkata
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+# minute hour day month weekday  user  command
+0 21 * * *  root  bash /opt/bolo/current/deploy/backup.sh >> /var/log/bolo-backup.log 2>&1
+
+# Keep the log small: this rotates it weekly (put in /etc/logrotate.d/bolo-backup):
+#   /var/log/bolo-backup.log { weekly rotate 8 compress missingok notifempty }

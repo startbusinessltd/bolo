@@ -7,6 +7,9 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PAGE } from './adminui.js';
+import { healthExtra, opsConfigured } from './ops.js';
+import { usageHistory } from './usage.js';
+import { productSummary } from './events.js';
 
 const DATA = process.env.DATA_DIR || path.resolve('data');
 const FILE = path.join(DATA, 'activity.json');
@@ -290,6 +293,35 @@ export function mountAdmin(app, getUsers, sysInfo = async () => ({}), statusOf =
     res.json(growth(days, req.query.compare === '1'));
   });
 
+  // GET /api/admin/ai-usage?days=7|30|90: AI uses per India day (chat, stt, tts, other), totals, today against the daily budget.
+  // Counts, plus an ESTIMATED cost when the price table (AI_COST_*_INR) is set; no account ids. Built at most once every 10 s per range.
+  const ucache = new Map();
+  app.get('/api/admin/ai-usage', adminGate, (req, res) => {
+    const q = req.query.days;
+    if (q !== undefined && !(typeof q === 'string' && ['7', '30', '90'].includes(q))) return res.status(400).json({ error: 'BAD_DAYS' });
+    const days = q === undefined ? 7 : Number(q);
+    const hit = ucache.get(days);
+    if (hit && Date.now() - hit.at < CACHE_MS) return res.json(hit.out);
+    const out = usageHistory(days);
+    ucache.set(days, { at: Date.now(), out });
+    res.json(out);
+  });
+
+  // GET /api/admin/product?days=14|30|90: the Product page numbers (onboarding funnel, activation, minutes spoken, talks, calls, quizzes, AI cost estimate).
+  // Counts only, per India day and in total, from the event totals (server/events.js). Built at most once every 10 s per range.
+  const pcache = new Map();
+  app.get('/api/admin/product', adminGate, async (req, res) => {
+    const q = req.query.days;
+    if (q !== undefined && !(typeof q === 'string' && /^\d{1,4}$/.test(q) && Number(q) >= 1)) return res.status(400).json({ error: 'BAD_DAYS' });
+    const days = q === undefined ? 14 : Math.min(KEEP_DAYS, Number(q));
+    const hit = pcache.get(days);
+    if (hit && Date.now() - hit.at < CACHE_MS) return res.json(await hit.p);
+    const p = productSummary(days);
+    pcache.set(days, { at: Date.now(), p });
+    if (pcache.size > 8) pcache.delete(pcache.keys().next().value);
+    try { res.json(await p); } catch (e) { pcache.delete(days); throw e; }
+  });
+
   // GET /api/admin/system: on / off flags and counts only. Never a key, a number or a name.
   app.get('/api/admin/system', adminGate, async (_req, res) => {
     const s = await sysInfo();
@@ -301,7 +333,9 @@ export function mountAdmin(app, getUsers, sysInfo = async () => ({}), statusOf =
       }
     } catch { /* no folder */ }
     files.sort((a, b) => b.kb - a.kb);
+    const x = await healthExtra();
     res.json({
+      disk: x.disk, lastBackupAt: x.lastBackupAt, turn: x.turn, version: x.version, opsAlerts: opsConfigured(),
       ai: s.ai === true, stt: s.stt === true, voice: s.voice === true, sms: s.sms === true,
       alerts: /^https?:\/\//i.test((process.env.MOD_WEBHOOK_URL || '').trim()),
       uptimeSeconds: Math.round(process.uptime()), queue: s.community?.queue || 0, calls: s.community?.calls || 0,

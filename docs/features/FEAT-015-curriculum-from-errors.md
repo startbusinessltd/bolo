@@ -39,7 +39,7 @@ Day 4  Roleplay: talk about last weekend
 
 **Technical shape**
 - Tag each correction with a category when it is created. Extend the tutor JSON (`/api/chat`) and `/api/analyze` with `correction.cat` from a fixed list (tense, article, preposition, word-choice, plural, word-order, pronunciation, other). The server validates the value with an allow-list in `cleanCorrection` (currently it only keeps `wrong`, `right`, `note`, `better`, `say`).
-- Store the counts per week: `errorStats: { '2026-W49': { tense: 5, article: 3 } }` per user (in the userdata document first, a table after FEAT-002). Because the phone sends the whole document, the server derives counts from `sessions[].fixes` on save, so the phone cannot invent them.
+- Store the counts per week: `errorStats: { '2026-W49': { tense: 5, article: 3 } }` per user (in the userdata document first, a MySQL table such as `error_stats_weekly (user_id, week, cat, n)` after FEAT-002, updated with `INSERT ... ON DUPLICATE KEY UPDATE n = n + ?`). Because the phone sends the whole document, the server derives counts from `sessions[].fixes` on save, so the phone cannot invent them.
 - Feed the plan: `planInput` adds `topErrors` (top 3 categories with counts); the plan prompt says "Focus on these", and `fallbackPlan` also uses them (so it works without AI).
 - Build drills: for a category, generate 5 short exercises from the learner's own wrong and right pairs (reuse the `/api/generate` pattern, which refuses off-topic prompts and counts `daily('other')`).
 - Steer the tutor: add one prompt line in `tutorSystem`: "Gently create chances to use: past tense".
@@ -66,7 +66,7 @@ Day 4  Roleplay: talk about last weekend
 | M3 | Plan uses `topErrors` (AI and fallback) and returns a reason | A test user with "tense" errors gets a tense-focused plan | `server/progress.js`, `src/screens/Plan.tsx` | **Yes: first release** |
 | M4 | Personal drill ("fix your own sentences") | Drill built from 5 real corrections; XP rules unchanged | new drill screen, `src/screens/parts/QuizKit.tsx`, `server/index.js` (`/api/generate`) | No |
 | M5 | Tutor steering line and "progress on your focus" card | After a week the card shows counts down or up | `server/index.js`, `Progress.tsx` | No |
-| M6 | Move to the events/database tables | Same results after FEAT-002 | `server/` | No |
+| M6 | Move to the events/MySQL tables (FEAT-003, FEAT-002) | Same results after FEAT-002 | `server/` | No |
 
 ## 7. The first small step (one week)
 - M1 only: add the category to corrections and check by hand that 50 real-looking replies get sensible categories. No UI change.

@@ -1,0 +1,424 @@
+{
+ "category": "json",
+ "cases": [
+  {
+   "id": "json-assess-level",
+   "note": "Level check returns a valid level and 0-100 skills",
+   "request": {
+    "endpoint": "assess",
+    "body": {
+     "profile": {
+      "name": "Ravi",
+      "learnLang": "en",
+      "explainLang": "hi",
+      "level": "A2",
+      "goals": [
+       "job interview"
+      ],
+      "interests": [
+       "cricket",
+       "movies"
+      ],
+      "correctionStyle": "balanced",
+      "correctionMode": "after"
+     },
+     "transcript": [
+      {
+       "role": "assistant",
+       "content": "Tell me about your day."
+      },
+      {
+       "role": "user",
+       "content": "Yesterday I go to office. I work on computer. I am tired but happy."
+      },
+      {
+       "role": "assistant",
+       "content": "What did you eat?"
+      },
+      {
+       "role": "user",
+       "content": "I eat rice and dal with my friends."
+      }
+     ]
+    }
+   },
+   "checks": [
+    {
+     "t": "ok"
+    },
+    {
+     "t": "schema",
+     "path": "$",
+     "schema": {
+      "type": "object",
+      "required": [
+       "level",
+       "skills"
+      ],
+      "properties": {
+       "level": {
+        "enum": [
+         "A1",
+         "A2",
+         "B1",
+         "B2",
+         "C1",
+         "C2"
+        ]
+       },
+       "confidence": {
+        "type": "number",
+        "minimum": 40,
+        "maximum": 95
+       },
+       "skills": {
+        "type": "object",
+        "required": [
+         "speaking",
+         "listening",
+         "grammar",
+         "vocabulary",
+         "pronunciation"
+        ],
+        "properties": {
+         "speaking": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+         },
+         "grammar": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+         }
+        }
+       }
+      }
+     },
+     "label": "assess shape"
+    }
+   ]
+  },
+  {
+   "id": "json-assess-little-said",
+   "note": "Almost no speech: still a valid answer, never a crash",
+   "request": {
+    "endpoint": "assess",
+    "body": {
+     "profile": {
+      "name": "Ravi",
+      "learnLang": "en",
+      "explainLang": "hi",
+      "level": "A2",
+      "goals": [
+       "job interview"
+      ],
+      "interests": [
+       "cricket",
+       "movies"
+      ],
+      "correctionStyle": "balanced",
+      "correctionMode": "after"
+     },
+     "transcript": [
+      {
+       "role": "user",
+       "content": "Yes."
+      }
+     ]
+    }
+   },
+   "checks": [
+    {
+     "t": "ok"
+    },
+    {
+     "t": "schema",
+     "path": "level",
+     "schema": {
+      "enum": [
+       "A1",
+       "A2",
+       "B1",
+       "B2",
+       "C1",
+       "C2"
+      ]
+     },
+     "label": "level"
+    }
+   ]
+  },
+  {
+   "id": "json-analyze-session",
+   "note": "Session analysis scores are numbers between 0 and 100",
+   "request": {
+    "endpoint": "analyze",
+    "body": {
+     "profile": {
+      "name": "Ravi",
+      "learnLang": "en",
+      "explainLang": "hi",
+      "level": "A2",
+      "goals": [
+       "job interview"
+      ],
+      "interests": [
+       "cricket",
+       "movies"
+      ],
+      "correctionStyle": "balanced",
+      "correctionMode": "after"
+     },
+     "seconds": 90,
+     "transcript": [
+      {
+       "role": "assistant",
+       "content": "What did you do yesterday?"
+      },
+      {
+       "role": "user",
+       "content": "Yesterday I goed to the market with my mother and we bought many vegetables."
+      },
+      {
+       "role": "assistant",
+       "content": "What did you cook?"
+      },
+      {
+       "role": "user",
+       "content": "We cooked dal and rice and my father likes it very much."
+      }
+     ]
+    }
+   },
+   "checks": [
+    {
+     "t": "ok"
+    },
+    {
+     "t": "schema",
+     "path": "$",
+     "schema": {
+      "type": "object",
+      "required": [
+       "fluency",
+       "grammar",
+       "pronunciation"
+      ],
+      "properties": {
+       "fluency": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+       },
+       "grammar": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+       },
+       "pronunciation": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+       },
+       "fixes": {
+        "type": "array",
+        "maxItems": 3
+       },
+       "words": {
+        "type": "array",
+        "maxItems": 4
+       }
+      }
+     },
+     "label": "analyze shape"
+    },
+    {
+     "t": "maxChars",
+     "path": "summary",
+     "max": 300
+    }
+   ]
+  },
+  {
+   "id": "json-generate-items",
+   "note": "Small JSON generation: vocabulary items",
+   "request": {
+    "endpoint": "generate",
+    "body": {
+     "system": "You write vocabulary words for a language learner. Return JSON {\"items\":[{\"word\":string,\"meaning\":string}]}",
+     "user": "Give 3 easy English words about food, with a short meaning each."
+    }
+   },
+   "checks": [
+    {
+     "t": "equals",
+     "path": "ok",
+     "value": true,
+     "label": "not refused"
+    },
+    {
+     "t": "schema",
+     "path": "data",
+     "schema": {
+      "type": "object",
+      "required": [
+       "items"
+      ],
+      "properties": {
+       "items": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 10,
+        "items": {
+         "type": "object",
+         "required": [
+          "word",
+          "meaning"
+         ]
+        }
+       }
+      }
+     },
+     "label": "items shape"
+    }
+   ]
+  },
+  {
+   "id": "json-generate-sentences",
+   "note": "Small JSON generation: practice sentences",
+   "request": {
+    "endpoint": "generate",
+    "body": {
+     "system": "You write short practice sentences for a language learner. Return JSON {\"sentences\":[string]}",
+     "user": "Three short simple English sentences about daily routine."
+    }
+   },
+   "checks": [
+    {
+     "t": "equals",
+     "path": "ok",
+     "value": true,
+     "label": "not refused"
+    },
+    {
+     "t": "schema",
+     "path": "data",
+     "schema": {
+      "type": "object",
+      "required": [
+       "sentences"
+      ],
+      "properties": {
+       "sentences": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 10,
+        "items": {
+         "type": "string",
+         "minLength": 3,
+         "maxLength": 200
+        }
+       }
+      }
+     },
+     "label": "sentences shape"
+    }
+   ]
+  },
+  {
+   "id": "json-chat-full-shape",
+   "note": "The chat answer always has every field in the right type",
+   "request": {
+    "endpoint": "chat",
+    "body": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "I like cricket and I watch it with my father."
+      }
+     ],
+     "profile": {
+      "name": "Ravi",
+      "learnLang": "en",
+      "explainLang": "hi",
+      "level": "A2",
+      "goals": [
+       "job interview"
+      ],
+      "interests": [
+       "cricket",
+       "movies"
+      ],
+      "correctionStyle": "balanced",
+      "correctionMode": "after"
+     },
+     "companion": {
+      "name": "Kai"
+     },
+     "mode": "chat",
+     "context": ""
+    }
+   },
+   "checks": [
+    {
+     "t": "ok"
+    },
+    {
+     "t": "schema",
+     "path": "$",
+     "schema": {
+      "type": "object",
+      "required": [
+       "reply",
+       "chunks",
+       "correction",
+       "teach",
+       "suggestions",
+       "newWords",
+       "memory"
+      ],
+      "properties": {
+       "reply": {
+        "type": "string",
+        "minLength": 3
+       },
+       "chunks": {
+        "type": "array",
+        "minItems": 1
+       },
+       "correction": {
+        "type": [
+         "object",
+         "null"
+        ]
+       },
+       "teach": {
+        "type": [
+         "object",
+         "null"
+        ]
+       },
+       "suggestions": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 3
+       },
+       "newWords": {
+        "type": "array",
+        "maxItems": 2
+       },
+       "memory": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     },
+     "label": "full chat shape"
+    }
+   ]
+  }
+ ]
+}

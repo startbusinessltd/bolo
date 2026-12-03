@@ -3,17 +3,38 @@
 A short, practical guide for one Linux server (Ubuntu/Debian). The API listens on `127.0.0.1:8787` only; nginx puts
 HTTPS in front of it. Every setting is described in `app/.env.example`.
 
+## Operations at a glance
+
+The scripts live in the `deploy/` folder at the root of the repository (paths below start there). Index: `deploy/README.md`.
+
+| I want to... | Go to |
+|---|---|
+| Check what the live server runs (read-only) | `node deploy/check-live.mjs https://bolo.bsoft.ltd --label=staging`; the full list: `deploy/CHECKLIST.md` |
+| Deploy a new version safely (rolls back by itself) | `bash deploy/deploy.sh <git tag> --env staging` (section 7) |
+| Move a tested version to production | `deploy/PROMOTE.md` |
+| Back up / restore / prove the restore works | `deploy/backup.sh`, `deploy/RESTORE.md`, `node deploy/restore-drill.mjs` (section 5) |
+| Set up the call relay (TURN) | `deploy/turn/README.md` (section 4 below is the short version) |
+| Alerts, uptime, disk, AI cost card | `app/server/OPS.md` |
+| Automatic checks on every change | `.github/workflows/ci.yml` |
+
+**Two environments (recommended):** the current dev server is **staging** (try every version there first); a separate **production** server
+comes before the public launch. Same scripts, `--env staging` or `--env production`; production refuses untagged builds and weak secrets.
+Never copy staging accounts into production without a decision about the people's consent.
+
 ## 1. Install and configure
 
 ```bash
 sudo apt install -y nginx certbot python3-certbot-nginx coturn
 # Node 20+ from nodesource or nvm, then:
 sudo useradd -r -m -d /opt/bolo bolo
-sudo -u bolo git clone <your repo> /opt/bolo/app      # or copy the app folder
-cd /opt/bolo/app/app && sudo -u bolo npm ci --omit=dev
+# the simplest way: deploy/deploy.sh makes the first release (it needs REPO_URL once; see deploy/README.md and section 7).
+# By hand: git clone <your repo> /opt/bolo/repo, then a folder /opt/bolo/releases/<time> and a link /opt/bolo/current to it.
+sudo mkdir -p /opt/bolo/releases && sudo chown -R bolo: /opt/bolo
+export REPO_URL=<your repo address> BOLO_ROOT=/opt/bolo
 sudo mkdir -p /var/lib/bolo/data && sudo chown bolo: /var/lib/bolo/data && sudo chmod 700 /var/lib/bolo/data
-sudo cp .env.example /etc/bolo.env && sudo chmod 600 /etc/bolo.env && sudo chown root: /etc/bolo.env
-sudo nano /etc/bolo.env        # fill in AUTH_SECRET, FAST2SMS_API_KEY, GROQ_API_KEY, TRUST_PROXY=1, DATA_DIR, TURN_*
+sudo cp app/.env.example /etc/bolo.staging.env && sudo chmod 600 /etc/bolo.staging.env && sudo chown root: /etc/bolo.staging.env
+#   (production server: /etc/bolo.production.env. A single /etc/bolo.env also works: deploy.sh falls back to it.)
+sudo nano /etc/bolo.staging.env   # fill in AUTH_SECRET, FAST2SMS_API_KEY, ADMIN_KEY, GROQ_API_KEY, TRUST_PROXY=1, DATA_DIR, TURN_*
 ```
 
 In production (`NODE_ENV=production`) the server **refuses to start** (exit code 1, with a plain message) if
@@ -30,8 +51,8 @@ After=network.target
 
 [Service]
 User=bolo
-WorkingDirectory=/opt/bolo/app/app
-EnvironmentFile=/etc/bolo.env
+WorkingDirectory=/opt/bolo/current/app
+EnvironmentFile=/etc/bolo.staging.env
 ExecStart=/usr/bin/node server/index.js
 Restart=on-failure
 RestartSec=3
@@ -57,7 +78,9 @@ journalctl -u bolo -f          # live log
 Stopping with `systemctl stop` (SIGTERM) closes running calls cleanly and writes every data file.
 
 **pm2 instead:** `npm i -g pm2 && pm2 start server/index.js --name bolo --update-env && pm2 save && pm2 startup`
-(export the variables of `/etc/bolo.env` first, or use an `ecosystem.config.cjs` with an `env` block).
+(export the variables of the settings file first, or use an `ecosystem.config.cjs` with an `env` block; start it from `/opt/bolo/current/app`). Deploy with `PROCESS_MANAGER=pm2`. Not sure which manager you have? `deploy/README.md` has a 1-minute test.
+
+In the unit file, `/opt/bolo/current` is the link that `deploy/deploy.sh` switches; `EnvironmentFile` is `/etc/bolo.production.env` on the production server (or a single `/etc/bolo.env`).
 
 ## 3. nginx (HTTPS, WebSocket, real client IP)
 
@@ -102,7 +125,7 @@ server {
 }
 ```
 
-`TRUST_PROXY=1` in `/etc/bolo.env` makes the API read the client address from `X-Forwarded-For`. Because nginx
+`TRUST_PROXY=1` in the settings file makes the API read the client address from `X-Forwarded-For`. Because nginx
 overwrites that header, a client cannot fake it. Port 8787 is not reachable from outside (it listens on 127.0.0.1).
 
 ## 4. TURN server (voice calls fail on many mobile networks without it)
@@ -138,7 +161,7 @@ denied-peer-ip=127.0.0.0-127.255.255.255
 Set `TURNSERVER_ENABLED=1` in `/etc/default/coturn`, then `sudo systemctl enable --now coturn`.
 Open in the firewall: UDP+TCP 3478, TCP 5349, UDP 49152-65535.
 
-Matching variables in `/etc/bolo.env`:
+Matching variables in the settings file (`/etc/bolo.<env>.env`):
 
 ```
 TURN_URLS=turn:turn.example.com:3478,turns:turn.example.com:5349
@@ -149,22 +172,26 @@ The API then hands every signed-in app one-hour TURN credentials through `/api/r
 
 ## 5. Nightly off-site backup of the data folder
 
-The data folder holds phone numbers: send it only to a place you control, encrypted. Example with `restic`
-(any encrypted off-site tool works; `rclone` or `rsync` to another server is fine too):
+The data folder holds phone numbers: send it only to a place you control, encrypted. The scripts in `deploy/` do it:
 
 ```bash
-# once:  restic -r s3:s3.amazonaws.com/your-bucket init     (put RESTIC_PASSWORD and the bucket keys in /etc/bolo-backup.env, chmod 600)
-# /etc/cron.d/bolo-backup
-30 2 * * * root . /etc/bolo-backup.env && restic -r "$RESTIC_REPOSITORY" backup /var/lib/bolo/data --exclude '*.tmp' --exclude 'tts-cache' && restic -r "$RESTIC_REPOSITORY" forget --keep-daily 14 --keep-weekly 4 --prune
+sudo cp deploy/backup.env.example /etc/bolo-backup.env && sudo chmod 600 /etc/bolo-backup.env   # then fill it in (storage address, password)
+. /etc/bolo-backup.env && restic init                 # restic mode, once. (tar mode needs no init)
+sudo bash deploy/backup.sh                            # run once by hand and read the last line: "BACKUP OK"
+sudo cp deploy/backup.cron /etc/cron.d/bolo-backup    # every night at 02:30 India time (21:00 UTC)
 ```
 
-Notes:
+- `BACKUP_MODE=restic` (default): encrypted repository, 14 daily + 4 weekly copies kept (`KEEP_DAILY`, `KEEP_WEEKLY`). `BACKUP_MODE=tar`:
+  one file per night in `BACKUP_DIR`, encrypted with `age` or `openssl`; without either the script warns loudly and the file is plain.
+- It copies all the data files in one pass into a private temporary folder, checks every `.json` file parses, leaves out `*.tmp` and `tts-cache`,
+  sends the copy off, then writes `$DATA_DIR/.last-backup` (mode 600, `{"lastBackupAt": ...}`) so the server and monitors can show the backup age.
+  `HEALTHCHECK_PING_URL` is called on success and `<address>/fail` on failure. Exit codes are in the script header.
 - Copying while the server runs is safe: files are written atomically (a copy is either the old or the new file).
-- Keep the backup history short (above: 14 days + 4 weeks). A user who deletes their account is removed from the live
-  files at once, and from backups when they age out; say so in the privacy policy.
-- Test a restore once: `restic restore latest --target /tmp/restore` and start a copy of the API on another port with
-  `DATA_DIR=/tmp/restore/var/lib/bolo/data`.
-- Back up `.secret` (inside the data folder) too if you do not set `AUTH_SECRET`; in production `AUTH_SECRET` is required, so keep it in your password manager.
+- `.secret` (inside the data folder) is included if you do not set `AUTH_SECRET`; in production `AUTH_SECRET` is required, so keep it in your password manager too: a restored folder needs the same one.
+- Retention is short on purpose (14 days + 4 weeks). A user who deletes their account is removed from the live files at once, and from
+  backups when those expire; **say so in the privacy policy**.
+- **Restore** (into a new folder, never over live data): `bash deploy/restore.sh --to /var/lib/bolo/restore-test`; the full page for a non-developer is
+  `deploy/RESTORE.md`. **Drill:** `node deploy/restore-drill.mjs` (automatic, local, about a minute) and a real restore by a second person every month.
 
 ## 6. Uptime check
 
@@ -173,10 +200,20 @@ Notes:
 healthchecks.io), every 1 to 5 minutes, alert by SMS/email on a non-200 answer or when the text `"ok":true` is missing.
 Local self-check: `curl -fsS http://127.0.0.1:8787/api/health`.
 
-## 7. After a deploy
+## 7. Deploying a new version
 
 ```bash
-sudo systemctl restart bolo && sleep 2 && curl -fsS https://api.example.com/api/health
+bash deploy/deploy.sh v1.3.0 --env staging --dry-run   # look at the plan first (changes nothing)
+bash deploy/deploy.sh v1.3.0 --env staging             # deploy; production: --env production (needs a git tag and strong secrets)
+```
+
+It makes `/opt/bolo/releases/<time>`, runs `npm ci --omit=dev`, builds the web assets only if `dist/` is missing, starts the new code once on a spare
+port with an empty temporary data folder (the server's own production start check), switches `/opt/bolo/current`, restarts the service
+(`PROCESS_MANAGER=systemd|pm2|docker|custom`, or `RESTART_CMD`), waits for `/api/health` to say `"ok":true`, and **switches back to the previous release by itself**
+if it does not. The last 5 releases are kept; the data folder is never touched. Details and exit codes: `deploy/README.md`.
+Afterwards: `node deploy/check-live.mjs https://api.example.com --label=staging`, and the log:
+
+```bash
 journalctl -u bolo -n 50 --no-pager      # look for "DATA FILE" or "NOT STARTING" lines
 ```
 

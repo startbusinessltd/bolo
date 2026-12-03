@@ -1,12 +1,15 @@
 import { motion, useMotionValue, useReducedMotion, useTransform } from 'framer-motion';
 import { AlarmClock, ChevronUp, Phone, PhoneOff, Sparkles } from 'lucide-react';
 import { useEffect, useMemo, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Img, Screen, item, spring, stagger } from '@/components/ui';
 import { companionById, langByCode } from '@/lib/data';
 import { haptic, useStore } from '@/lib/store';
+import { snoozeReminder } from '@/lib/notify';
 
 function slotLabel(h: number) { return h < 12 ? 'Morning warm-up' : h < 17 ? 'Lunch break' : 'Night reflection'; }
+/** Opened from a reminder (`/call?slot=morning`): name that slot, even if the learner taps it a little later. */
+const SLOT_LABEL: Record<string, string> = { morning: 'Morning warm-up', lunch: 'Lunch break', night: 'Night reflection' };
 
 // The call screen is always dark (a photo with a deep scrim), like a phone's own call screen, in both themes.
 const DEEP = '8 14 34';
@@ -19,11 +22,13 @@ export default function IncomingCall() {
   const minutes = useStore((s) => s.intensity);
   const name = useStore((s) => s.name);
   const done = useRef(false);
+  const [params] = useSearchParams();
+  const fromSlot = params.get('slot') ?? '';
 
   const { slot, topic } = useMemo(() => {
     const now = new Date();
-    return { slot: slotLabel(now.getHours()), topic: companion.topics[(now.getDate() + now.getHours()) % companion.topics.length] };
-  }, [companion]);
+    return { slot: SLOT_LABEL[fromSlot] ?? slotLabel(now.getHours()), topic: companion.topics[(now.getDate() + now.getHours()) % companion.topics.length] };
+  }, [companion, fromSlot]);
 
   useEffect(() => { haptic([200, 100, 200]); }, []);
 
@@ -67,7 +72,7 @@ export default function IncomingCall() {
           </div>
 
           <div className="flex flex-col items-center gap-2 w-[84px]">
-            <motion.button aria-label="Snooze, call me in 15 minutes" whileTap={{ scale: 0.9 }} transition={spring} onClick={() => { haptic(); navigate('/home', { replace: true }); }} className="w-[58px] h-[58px] rounded-full grid place-items-center bg-white/15"><AlarmClock size={24} /></motion.button>
+            <motion.button aria-label="Snooze, call me in 15 minutes" whileTap={{ scale: 0.9 }} transition={spring} onClick={() => { haptic(); void snoozeReminder(companion.name, 15); navigate('/home', { replace: true }); }} className="w-[58px] h-[58px] rounded-full grid place-items-center bg-white/15"><AlarmClock size={24} /></motion.button>
             <span className="text-[13px] font-bold">15 min</span>
           </div>
 

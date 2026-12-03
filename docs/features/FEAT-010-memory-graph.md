@@ -45,7 +45,7 @@ Kai remembers
 - A tiny graph: `entities` (names such as "Meera") link facts; start with a simple "same entity" link in code, no graph database.
 - Selection for the prompt: the server picks at most 8 relevant facts per turn (due follow-ups first, then recent, then topical match by keywords) instead of "the first 8".
 - Home chooses the top due follow-up for the opener; `followUpOn` is a date. Notification (FEAT-005) can use it later.
-- Storage: stays in the cloud document first (`memory` field, bigger objects, within the 600 KB limit). Moves to the `memory_facts` table after FEAT-002.
+- Storage: stays in the cloud document first (`memory` field, bigger objects, within the 600 KB limit). Moves to the `memory_facts` table in MySQL after FEAT-002 (text columns are `utf8mb4`, so Hindi and other Indian scripts are stored correctly; the follow-up date is a `DATE` in India days, created and changed times are UTC `DATETIME(3)`).
 - Safety: a filter refuses facts that look like secrets (digits patterns, "password", "OTP"), in addition to the prompt rule; sensitive categories (health, religion, politics) are not stored by default.
 
 | Item | Detail |
@@ -71,7 +71,7 @@ Kai remembers
 | M3 | Select the 8 most useful facts per turn (due, recent, topical) | A test with 40 facts sends the due follow-up first | `src/lib/store.ts` (`tutorProfile`), `server/index.js` | **Yes: first release (with M4)** |
 | M4 | Home opener uses due follow-ups; Kai asks once and marks `done` | After the date, the opener asks about the event once | `src/screens/Home.tsx`, `src/lib/voice.ts` | **Yes** |
 | M5 | Profile: grouped list, per-fact forget, forget all | Deleting syncs to the cloud document | `src/screens/Profile.tsx` | No |
-| M6 | Entity links and "Kai remembers Meera" view; move to Postgres table | Facts about Meera group together | `Profile.tsx`, `server/` after FEAT-002 | No |
+| M6 | Entity links and "Kai remembers Meera" view; move to the MySQL `memory_facts` table | Facts about Meera group together | `Profile.tsx`, `server/` after FEAT-002 | No |
 
 ## 7. The first small step (one week)
 - M1 to M3 behind a flag `memory2`: facts with dates, chosen 8 per turn. Check with 10 test conversations that Kai uses a fact naturally.

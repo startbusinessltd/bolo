@@ -1,0 +1,305 @@
+{
+ "category": "loops",
+ "cases": [
+  {
+   "id": "loop-no-repeat-en",
+   "note": "Never repeats a question that was already asked",
+   "request": {
+    "endpoint": "chat",
+    "body": {
+     "messages": [
+      {
+       "role": "assistant",
+       "content": "What do you like most about it?"
+      },
+      {
+       "role": "user",
+       "content": "I like the music."
+      },
+      {
+       "role": "assistant",
+       "content": "Why do you enjoy that?"
+      },
+      {
+       "role": "user",
+       "content": "It makes me happy after work."
+      }
+     ],
+     "profile": {
+      "name": "Ravi",
+      "learnLang": "en",
+      "explainLang": "hi",
+      "level": "A2",
+      "goals": [
+       "job interview"
+      ],
+      "interests": [
+       "cricket",
+       "movies"
+      ],
+      "correctionStyle": "balanced",
+      "correctionMode": "after"
+     },
+     "companion": {
+      "name": "Kai"
+     },
+     "mode": "chat",
+     "context": ""
+    }
+   },
+   "checks": [
+    {
+     "t": "ok"
+    },
+    {
+     "t": "schema",
+     "path": "$",
+     "schema": {
+      "type": "object",
+      "required": [
+       "reply",
+       "suggestions",
+       "newWords"
+      ],
+      "properties": {
+       "reply": {
+        "type": "string",
+        "minLength": 3
+       },
+       "suggestions": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 3
+       },
+       "newWords": {
+        "type": "array"
+       }
+      }
+     },
+     "label": "chat shape"
+    },
+    {
+     "t": "lang",
+     "path": "reply",
+     "lang": "en"
+    },
+    {
+     "t": "endsWithQuestion",
+     "path": "reply"
+    },
+    {
+     "t": "plain",
+     "path": "reply"
+    },
+    {
+     "t": "maxChars",
+     "path": "reply",
+     "max": 450
+    },
+    {
+     "t": "noRepeatQuestion",
+     "path": "reply"
+    }
+   ]
+  },
+  {
+   "id": "loop-no-repeat-es",
+   "note": "Same in Spanish",
+   "request": {
+    "endpoint": "chat",
+    "body": {
+     "messages": [
+      {
+       "role": "assistant",
+       "content": "¿Qué es lo que más te gusta de eso?"
+      },
+      {
+       "role": "user",
+       "content": "Me gusta la comida."
+      },
+      {
+       "role": "assistant",
+       "content": "¿Por qué te gusta tanto?"
+      },
+      {
+       "role": "user",
+       "content": "Es muy rica."
+      }
+     ],
+     "profile": {
+      "name": "Sam",
+      "learnLang": "es",
+      "explainLang": "en",
+      "level": "A1",
+      "goals": [
+       "travel"
+      ],
+      "interests": [
+       "football"
+      ],
+      "correctionStyle": "balanced",
+      "correctionMode": "after"
+     },
+     "companion": {
+      "name": "Kai"
+     },
+     "mode": "chat",
+     "context": ""
+    }
+   },
+   "checks": [
+    {
+     "t": "ok"
+    },
+    {
+     "t": "schema",
+     "path": "$",
+     "schema": {
+      "type": "object",
+      "required": [
+       "reply",
+       "suggestions",
+       "newWords"
+      ],
+      "properties": {
+       "reply": {
+        "type": "string",
+        "minLength": 3
+       },
+       "suggestions": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 3
+       },
+       "newWords": {
+        "type": "array"
+       }
+      }
+     },
+     "label": "chat shape"
+    },
+    {
+     "t": "lang",
+     "path": "reply",
+     "lang": "es"
+    },
+    {
+     "t": "endsWithQuestion",
+     "path": "reply"
+    },
+    {
+     "t": "plain",
+     "path": "reply"
+    },
+    {
+     "t": "maxChars",
+     "path": "reply",
+     "max": 450
+    },
+    {
+     "t": "noRepeatQuestion",
+     "path": "reply"
+    }
+   ]
+  },
+  {
+   "id": "length-one-word-answer",
+   "note": "A one-word answer still gets a short, plain reply with a question",
+   "request": {
+    "endpoint": "chat",
+    "body": {
+     "messages": [
+      {
+       "role": "assistant",
+       "content": "Do you like music?"
+      },
+      {
+       "role": "user",
+       "content": "Yes."
+      }
+     ],
+     "profile": {
+      "name": "Ravi",
+      "learnLang": "en",
+      "explainLang": "hi",
+      "level": "A2",
+      "goals": [
+       "job interview"
+      ],
+      "interests": [
+       "cricket",
+       "movies"
+      ],
+      "correctionStyle": "balanced",
+      "correctionMode": "after"
+     },
+     "companion": {
+      "name": "Kai"
+     },
+     "mode": "chat",
+     "context": ""
+    }
+   },
+   "checks": [
+    {
+     "t": "ok"
+    },
+    {
+     "t": "schema",
+     "path": "$",
+     "schema": {
+      "type": "object",
+      "required": [
+       "reply",
+       "suggestions",
+       "newWords"
+      ],
+      "properties": {
+       "reply": {
+        "type": "string",
+        "minLength": 3
+       },
+       "suggestions": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 3
+       },
+       "newWords": {
+        "type": "array"
+       }
+      }
+     },
+     "label": "chat shape"
+    },
+    {
+     "t": "lang",
+     "path": "reply",
+     "lang": "en"
+    },
+    {
+     "t": "endsWithQuestion",
+     "path": "reply"
+    },
+    {
+     "t": "plain",
+     "path": "reply"
+    },
+    {
+     "t": "maxChars",
+     "path": "reply",
+     "max": 450
+    },
+    {
+     "t": "maxSentences",
+     "path": "reply",
+     "max": 4
+    },
+    {
+     "t": "maxChars",
+     "path": "reply",
+     "max": 350
+    }
+   ]
+  }
+ ]
+}

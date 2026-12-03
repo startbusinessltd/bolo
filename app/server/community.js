@@ -10,6 +10,7 @@ import { wsOriginOk } from './security.js';
 import { DATA, jsonStore } from './store.js';
 import { alertMod, alertName, modDb, safetyFlags, safetyKey } from './modcore.js';
 import { usageOf } from './usage.js';
+import { track } from './events.js';
 
 const num = (name, def) => { const v = Number(process.env[name]); return Number.isFinite(v) && v > 0 ? v : def; };
 
@@ -253,6 +254,7 @@ function pair(ea, eb, now) {
   matches.set(id, m);
   remember(ea.mobile, eb.mobile, now); remember(eb.mobile, ea.mobile, now);
   logCall({ id, a: ea.mobile, b: eb.mobile, at: now, start: 0, seconds: 0, lang: ea.lang, mode: ea.mode });
+  track('call_matched', { side: 'a' }, { mobile: ea.mobile }); track('call_matched', { side: 'b' }, { mobile: eb.mobile });      // product events: one per person, side a = the call itself
   for (const [c, other] of [[m.a, eb], [m.b, ea]]) {
     c.state = 'matched'; c.match = m;
     const p = profileOf(other.mobile);
@@ -278,6 +280,7 @@ function unmatch(m, by, again) {
 function startCall(m) {
   clearTimeout(m.timer);
   m.startAt = Date.now();
+  track('call_started', { side: 'a' }, { mobile: m.ea.mobile }); track('call_started', { side: 'b' }, { mobile: m.eb.mobile });
   const log = calls.get(m.id); if (log) { log.start = m.startAt; logCall(log); }
   const topic = m.ea.mode === 'challenge' ? pick(TOPICS) : undefined;
   for (const c of [m.a, m.b]) { c.state = 'call'; send(c, { t: 'start', callId: m.id, initiator: c === m.a, ...(topic ? { topic } : {}) }); }
@@ -292,6 +295,7 @@ function endCall(m, by, why) {
   const now = Date.now();
   const seconds = Math.max(0, Math.round((now - m.startAt) / 1000));
   const log = calls.get(m.id); if (log) { log.seconds = seconds; log.end = why; logCall(log); }
+  track('call_ended', { seconds, side: 'a' }, { mobile: m.ea.mobile }); track('call_ended', { seconds, side: 'b' }, { mobile: m.eb.mobile });
   for (const c of [m.a, m.b]) {
     send(c, { t: 'ended', callId: m.id, reason: why === 'timeout' ? 'timeout' : c === by ? 'you' : why === 'drop' ? 'drop' : 'peer', seconds });
     idle(c); c.endedAt = now;

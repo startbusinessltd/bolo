@@ -7,6 +7,7 @@ import { Aurora, Button, Screen, Wave, item, stagger } from '@/components/ui';
 import { api } from '@/lib/api';
 import { LANGUAGES, langByCode, type LangCode, type Language } from '@/lib/data';
 import { haptic, useStore } from '@/lib/store';
+import { useT } from '@/lib/i18n';
 import { ensureMic, listenOnce, speak, stopListening, stopSpeaking } from '@/lib/voice';
 import { Heading, StepBar } from './parts/OnboardParts';
 
@@ -37,6 +38,9 @@ function noPhoneVoice(code: string): boolean {
 
 export default function LanguagePick() {
   const navigate = useNavigate();
+  const t = useT();
+  // A language's name is not translated: English UI shows the English name, other UIs the language's own name.
+  const nm = (l: Language) => (t.lang === 'en' ? l.name : l.native);
   const set = useStore((s) => s.set);
   const explainLang = useStore((s) => s.explainLang);
   // Start on the language already saved in the store, so the hero and the checked row show straight away.
@@ -78,20 +82,20 @@ export default function LanguagePick() {
     navigate('/goal');
   };
 
-  const micLabel = { idle: 'Say it', listening: 'Listening… tap to stop', thinking: 'Finding it…', miss: 'Didn’t catch it — say it again', denied: 'Mic is off — tap a tile' }[mic];
+  const micLabel = { idle: '', listening: t('language.mic.listening'), thinking: t('language.mic.thinking'), miss: t('language.mic.miss'), denied: t('language.mic.denied') }[mic];
 
-  const tabs: { value: Tab; label: string }[] = [{ value: 'popular', label: 'Popular' }, { value: 'indian', label: 'Indian' }, { value: 'all', label: 'All' }];
+  const tabs: { value: Tab; label: string }[] = [{ value: 'popular', label: t('language.tab.popular') }, { value: 'indian', label: t('language.tab.indian') }, { value: 'all', label: t('language.tab.all') }];
 
   return (
-    <Screen back footer={<Button disabled={!chosen} icon={chosen ? <ArrowRight size={20} /> : undefined} onClick={next}>{chosen ? `Start with ${chosen.name}` : 'Pick a language'}</Button>}>
+    <Screen back footer={<Button disabled={!chosen} icon={chosen ? <ArrowRight size={20} /> : undefined} onClick={next}>{chosen ? t('language.start', { name: nm(chosen) }) : t('language.pick')}</Button>}>
       <Aurora />
       <motion.div variants={stagger} initial="hidden" animate="show" className="pb-6">
         <StepBar step={1} />
 
         {/* Title + say-it mic */}
         <motion.div variants={item} className="flex items-end justify-between gap-3 mb-2">
-          <Heading className="">What do you want<br />to <em>speak</em>?</Heading>
-          <motion.button whileTap={{ scale: 0.94 }} onClick={() => { haptic(); void sayIt(); }} aria-label={mic === 'listening' ? 'Stop listening' : 'Say the language you want'} aria-pressed={mic === 'listening'}
+          <Heading className="">{t.rich('language.title')}</Heading>
+          <motion.button whileTap={{ scale: 0.94 }} onClick={() => { haptic(); void sayIt(); }} aria-label={mic === 'listening' ? t('language.micStop') : t('language.micSay')} aria-pressed={mic === 'listening'}
             className={`shrink-0 w-[52px] h-[52px] rounded-[18px] grid place-items-center ${mic === 'listening' ? 'btn-coral' : 'grad-btn lip'}`}>
             {mic === 'listening' ? <Square size={18} fill="currentColor" /> : <Mic size={24} strokeWidth={2.3} />}
           </motion.button>
@@ -109,9 +113,9 @@ export default function LanguagePick() {
               <>
                 <span className="shrink-0 rounded-full ring-[5px] ring-white/25 shadow-[0_10px_24px_rgb(0_0_0/0.25)]"><Flag code={chosen.code} tag={chosen.tag} size={76} className="!ring-0" /></span>
                 <div className="min-w-0 flex-1 flex flex-col items-start gap-1.5">
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/20 text-white text-[11px] font-extrabold tracking-[0.06em] uppercase"><Users size={12} />{chosen.learners} learners</span>
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/20 text-white text-[11px] font-extrabold tracking-[0.06em] uppercase [html[lang=hi]_&]:text-[13px] [html[lang=hi]_&]:tracking-normal"><Users size={12} />{t('language.learners', { n: chosen.learners })}</span>
                   <div className="font-display font-extrabold text-[24px] leading-tight text-white truncate max-w-full">{chosen.native}</div>
-                  <button onClick={() => { haptic(); void speak(chosen.hello, { lang: chosen.code }); }} aria-label={`Hear: ${chosen.hello}`}
+                  <button onClick={() => { haptic(); void speak(chosen.hello, { lang: chosen.code }); }} aria-label={t('language.hear', { hello: chosen.hello })}
                     className="max-w-full inline-flex items-center gap-2 min-h-[40px] pl-1 pr-3 rounded-full bg-black/25 text-white">
                     <span className="shrink-0 w-8 h-8 rounded-full bg-white text-cyan grid place-items-center"><Play size={12} fill="currentColor" /></span>
                     <span className="text-[14px] font-bold truncate">{chosen.hello}</span>
@@ -122,8 +126,8 @@ export default function LanguagePick() {
               <>
                 <span className="shrink-0 w-[76px] h-[76px] rounded-full bg-white/15 ring-[5px] ring-white/10 grid place-items-center text-white"><Volume2 size={30} /></span>
                 <div className="min-w-0">
-                  <div className="font-display font-extrabold text-[22px] leading-tight text-white">Pick one to hear it</div>
-                  <p className="text-[14px] text-white/80 mt-1">Tap a language below, or tap the mic and say it.</p>
+                  <div className="font-display font-extrabold text-[22px] leading-tight text-white">{t('language.pickToHear')}</div>
+                  <p className="text-[14px] text-white/80 mt-1">{t('language.pickToHearSub')}</p>
                 </div>
               </>
             )}
@@ -131,7 +135,7 @@ export default function LanguagePick() {
         </motion.div>
 
         {/* Group tabs */}
-        <motion.div variants={item} className="flex gap-1 p-1 rounded-2xl bg-ink/5 mb-3" role="radiogroup" aria-label="Language group">
+        <motion.div variants={item} className="flex gap-1 p-1 rounded-2xl bg-ink/5 mb-3" role="radiogroup" aria-label={t('language.groupLabel')}>
           {tabs.map((t) => (
             <button key={t.value} role="radio" aria-checked={tab === t.value} onClick={() => { haptic(); setTab(t.value); }}
               className={`flex-1 min-h-[44px] rounded-[13px] font-display font-extrabold text-[14px] transition-colors ${tab === t.value ? 'bg-ink text-bg' : 'text-muted'}`}>{t.label}</button>
@@ -143,7 +147,7 @@ export default function LanguagePick() {
           {list.map((l) => {
             const on = l.code === sel;
             return (
-              <motion.button key={l.code} variants={item} whileTap={{ scale: 0.98 }} onClick={() => { haptic(); pick(l); }} aria-pressed={on} aria-label={`${l.name}, ${l.learners} learners`}
+              <motion.button key={l.code} variants={item} whileTap={{ scale: 0.98 }} onClick={() => { haptic(); pick(l); }} aria-pressed={on} aria-label={t('language.rowAria', { name: nm(l), n: l.learners })}
                 className={`w-full min-h-[64px] flex items-center gap-3.5 pl-2.5 pr-3.5 py-2.5 rounded-[20px] text-left border-2 transition-colors ${on ? 'bg-cyan/10 border-cyan' : 'glass !border-transparent'}`}>
                 <Flag code={l.code} tag={l.tag} size={40} />
                 <span className="flex-1 min-w-0 flex flex-col">
@@ -151,9 +155,9 @@ export default function LanguagePick() {
                   <span className="text-[13px] font-semibold text-muted">{l.name}</span>
                 </span>
                 {on ? <span className="shrink-0 w-7 h-7 rounded-full bg-mint text-bg grid place-items-center"><Check size={15} strokeWidth={3.2} /></span>
-                  : l.mithi ? <span className="shrink-0 px-2.5 py-1 rounded-full bg-cyan/10 text-cyan text-[11px] font-extrabold">Mithi voice</span>
-                  : noPhoneVoice(l.code) ? <span title="No voice for this language was found on your phone" aria-label="No voice for this language was found on your phone" className="shrink-0 px-2.5 py-1 rounded-full bg-amber/10 text-amber text-[11px] font-extrabold">Voice may be missing</span>
-                  : <span title="Uses your phone's own voice. Quality depends on your phone." aria-label="Uses your phone's own voice. Quality depends on your phone." className="shrink-0 px-2.5 py-1 rounded-full bg-ink/5 text-muted text-[11px] font-extrabold">Phone voice</span>}
+                  : l.mithi ? <span className="shrink-0 px-2.5 py-1 rounded-full bg-cyan/10 text-cyan text-[11px] font-extrabold [html[lang=hi]_&]:text-[13px]">{t('language.tag.mithi')}</span>
+                  : noPhoneVoice(l.code) ? <span title={t('language.tag.missingTip')} aria-label={t('language.tag.missingTip')} className="shrink-0 px-2.5 py-1 rounded-full bg-amber/10 text-amber text-[11px] font-extrabold [html[lang=hi]_&]:text-[13px]">{t('language.tag.missing')}</span>
+                  : <span title={t('language.tag.phoneTip')} aria-label={t('language.tag.phoneTip')} className="shrink-0 px-2.5 py-1 rounded-full bg-ink/5 text-muted text-[11px] font-extrabold [html[lang=hi]_&]:text-[13px]">{t('language.tag.phone')}</span>}
               </motion.button>
             );
           })}

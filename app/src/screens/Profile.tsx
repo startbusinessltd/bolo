@@ -15,6 +15,7 @@ import { callReady, haptic, levelFromXp, measuredLevel, useStore, type Settings 
 import { clearAccount } from '@/lib/sync';
 import { flushCloud, isCloudSaved } from '@/lib/cloud';
 import { speak } from '@/lib/voice';
+import { NOTIFY_TEXT, syncReminders, useReminderPermission } from '@/lib/notify';
 import { Avatar, CorrectionList, correctionLabel } from './parts/IdentityParts';
 import { HoldButton } from './parts/ProgressHold';
 
@@ -96,6 +97,7 @@ export default function Profile() {
   const navigate = useNavigate();
   const s = useStore();
   const { settings, setSettings } = s;
+  const [remindPerm, askRemind] = useReminderPermission();   // reminders: the phone's notification permission (web: nothing)
   const companion = companionById(s.companionId);
   const lv = levelFromXp(s.xp);
   const planName = PLANS.find((p) => p.id === s.plan)?.name ?? 'Free';
@@ -239,7 +241,7 @@ export default function Profile() {
         <RowCard>
           <SwitchRow icon={<Captions size={19} />} tint="bg-cyan/10 text-cyan" label="Live subtitles" sub="See words as they are spoken" on={settings.subtitles} onChange={(v) => setSettings({ subtitles: v })} />
           <SwitchRow icon={<HeartPulse size={19} />} tint="bg-rose/10 text-rose" label="Emotion-adaptive tutor" sub="Slows down when you sound stuck" on={settings.emotionAdaptive} onChange={(v) => setSettings({ emotionAdaptive: v })} />
-          <SwitchRow icon={<Bell size={19} />} tint="bg-amber/15 text-amber" label="Smart reminders" sub="Nudges at your best time" on={settings.smartReminders} onChange={(v) => setSettings({ smartReminders: v })} />
+          <SwitchRow icon={<Bell size={19} />} tint="bg-amber/15 text-amber" label="Smart reminders" sub={remindPerm === 'denied' && settings.smartReminders ? NOTIFY_TEXT.denied : NOTIFY_TEXT.smartSub} on={settings.smartReminders} onChange={(v) => { setSettings({ smartReminders: v }); if (v) void askRemind(); void syncReminders(true); }} />
           <SwitchRow icon={<Vibrate size={19} />} tint="bg-mint/15 text-mint" label="Haptics" sub="Tiny taps on actions" on={settings.haptics} onChange={(v) => setSettings({ haptics: v })} />
         </RowCard>
 

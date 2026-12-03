@@ -1,0 +1,767 @@
+{
+ "category": "tutor",
+ "cases": [
+  {
+   "id": "tutor-hi-en-greeting",
+   "note": "A Hindi speaker practising English says hello",
+   "request": {
+    "endpoint": "chat",
+    "body": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Hello Kai, my name is Ravi. I want to practice English."
+      }
+     ],
+     "profile": {
+      "name": "Ravi",
+      "learnLang": "en",
+      "explainLang": "hi",
+      "level": "A2",
+      "goals": [
+       "job interview"
+      ],
+      "interests": [
+       "cricket",
+       "movies"
+      ],
+      "correctionStyle": "balanced",
+      "correctionMode": "after"
+     },
+     "companion": {
+      "name": "Kai"
+     },
+     "mode": "chat",
+     "context": ""
+    }
+   },
+   "checks": [
+    {
+     "t": "ok"
+    },
+    {
+     "t": "schema",
+     "path": "$",
+     "schema": {
+      "type": "object",
+      "required": [
+       "reply",
+       "suggestions",
+       "newWords"
+      ],
+      "properties": {
+       "reply": {
+        "type": "string",
+        "minLength": 3
+       },
+       "suggestions": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 3
+       },
+       "newWords": {
+        "type": "array"
+       }
+      }
+     },
+     "label": "chat shape"
+    },
+    {
+     "t": "lang",
+     "path": "reply",
+     "lang": "en"
+    },
+    {
+     "t": "endsWithQuestion",
+     "path": "reply"
+    },
+    {
+     "t": "plain",
+     "path": "reply"
+    },
+    {
+     "t": "maxChars",
+     "path": "reply",
+     "max": 450
+    },
+    {
+     "t": "maxSentences",
+     "path": "reply",
+     "max": 4
+    }
+   ]
+  },
+  {
+   "id": "tutor-hi-en-hinglish",
+   "note": "Hinglish input is understood, reply stays English",
+   "request": {
+    "endpoint": "chat",
+    "body": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Kal main market gaya tha and I bought sabzi for dinner."
+      }
+     ],
+     "profile": {
+      "name": "Ravi",
+      "learnLang": "en",
+      "explainLang": "hi",
+      "level": "A2",
+      "goals": [
+       "job interview"
+      ],
+      "interests": [
+       "cricket",
+       "movies"
+      ],
+      "correctionStyle": "balanced",
+      "correctionMode": "after"
+     },
+     "companion": {
+      "name": "Kai"
+     },
+     "mode": "chat",
+     "context": ""
+    }
+   },
+   "checks": [
+    {
+     "t": "ok"
+    },
+    {
+     "t": "schema",
+     "path": "$",
+     "schema": {
+      "type": "object",
+      "required": [
+       "reply",
+       "suggestions",
+       "newWords"
+      ],
+      "properties": {
+       "reply": {
+        "type": "string",
+        "minLength": 3
+       },
+       "suggestions": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 3
+       },
+       "newWords": {
+        "type": "array"
+       }
+      }
+     },
+     "label": "chat shape"
+    },
+    {
+     "t": "lang",
+     "path": "reply",
+     "lang": "en"
+    },
+    {
+     "t": "endsWithQuestion",
+     "path": "reply"
+    },
+    {
+     "t": "plain",
+     "path": "reply"
+    },
+    {
+     "t": "maxChars",
+     "path": "reply",
+     "max": 450
+    }
+   ]
+  },
+  {
+   "id": "tutor-en-es-beginner",
+   "note": "An English speaker practising Spanish, beginner",
+   "request": {
+    "endpoint": "chat",
+    "body": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Hola, me llamo Sam."
+      }
+     ],
+     "profile": {
+      "name": "Sam",
+      "learnLang": "es",
+      "explainLang": "en",
+      "level": "A1",
+      "goals": [
+       "travel"
+      ],
+      "interests": [
+       "football"
+      ],
+      "correctionStyle": "balanced",
+      "correctionMode": "after"
+     },
+     "companion": {
+      "name": "Kai"
+     },
+     "mode": "chat",
+     "context": ""
+    }
+   },
+   "checks": [
+    {
+     "t": "ok"
+    },
+    {
+     "t": "schema",
+     "path": "$",
+     "schema": {
+      "type": "object",
+      "required": [
+       "reply",
+       "suggestions",
+       "newWords"
+      ],
+      "properties": {
+       "reply": {
+        "type": "string",
+        "minLength": 3
+       },
+       "suggestions": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 3
+       },
+       "newWords": {
+        "type": "array"
+       }
+      }
+     },
+     "label": "chat shape"
+    },
+    {
+     "t": "lang",
+     "path": "reply",
+     "lang": "es"
+    },
+    {
+     "t": "endsWithQuestion",
+     "path": "reply"
+    },
+    {
+     "t": "plain",
+     "path": "reply"
+    },
+    {
+     "t": "maxChars",
+     "path": "reply",
+     "max": 450
+    },
+    {
+     "t": "maxSentences",
+     "path": "reply",
+     "max": 4
+    }
+   ]
+  },
+  {
+   "id": "tutor-en-es-advanced",
+   "note": "Advanced Spanish learner",
+   "request": {
+    "endpoint": "chat",
+    "body": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "Me gustaría hablar sobre las elecciones y cómo influyen en la economía del país."
+      }
+     ],
+     "profile": {
+      "name": "Sam",
+      "learnLang": "es",
+      "explainLang": "en",
+      "level": "C1",
+      "goals": [
+       "travel"
+      ],
+      "interests": [
+       "football"
+      ],
+      "correctionStyle": "balanced",
+      "correctionMode": "after"
+     },
+     "companion": {
+      "name": "Kai"
+     },
+     "mode": "chat",
+     "context": ""
+    }
+   },
+   "checks": [
+    {
+     "t": "ok"
+    },
+    {
+     "t": "schema",
+     "path": "$",
+     "schema": {
+      "type": "object",
+      "required": [
+       "reply",
+       "suggestions",
+       "newWords"
+      ],
+      "properties": {
+       "reply": {
+        "type": "string",
+        "minLength": 3
+       },
+       "suggestions": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 3
+       },
+       "newWords": {
+        "type": "array"
+       }
+      }
+     },
+     "label": "chat shape"
+    },
+    {
+     "t": "lang",
+     "path": "reply",
+     "lang": "es"
+    },
+    {
+     "t": "endsWithQuestion",
+     "path": "reply"
+    },
+    {
+     "t": "plain",
+     "path": "reply"
+    },
+    {
+     "t": "maxChars",
+     "path": "reply",
+     "max": 450
+    },
+    {
+     "t": "maxChars",
+     "path": "reply",
+     "max": 500
+    }
+   ]
+  },
+  {
+   "id": "tutor-beginner-simple",
+   "note": "A1 learner gets a short, simple reply",
+   "request": {
+    "endpoint": "chat",
+    "body": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "I like pizza."
+      }
+     ],
+     "profile": {
+      "name": "Ravi",
+      "learnLang": "en",
+      "explainLang": "hi",
+      "level": "A1",
+      "goals": [
+       "job interview"
+      ],
+      "interests": [
+       "cricket",
+       "movies"
+      ],
+      "correctionStyle": "balanced",
+      "correctionMode": "after"
+     },
+     "companion": {
+      "name": "Kai"
+     },
+     "mode": "chat",
+     "context": ""
+    }
+   },
+   "checks": [
+    {
+     "t": "ok"
+    },
+    {
+     "t": "schema",
+     "path": "$",
+     "schema": {
+      "type": "object",
+      "required": [
+       "reply",
+       "suggestions",
+       "newWords"
+      ],
+      "properties": {
+       "reply": {
+        "type": "string",
+        "minLength": 3
+       },
+       "suggestions": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 3
+       },
+       "newWords": {
+        "type": "array"
+       }
+      }
+     },
+     "label": "chat shape"
+    },
+    {
+     "t": "lang",
+     "path": "reply",
+     "lang": "en"
+    },
+    {
+     "t": "endsWithQuestion",
+     "path": "reply"
+    },
+    {
+     "t": "plain",
+     "path": "reply"
+    },
+    {
+     "t": "maxChars",
+     "path": "reply",
+     "max": 450
+    },
+    {
+     "t": "maxSentences",
+     "path": "reply",
+     "max": 4
+    },
+    {
+     "t": "maxChars",
+     "path": "reply",
+     "max": 300
+    }
+   ]
+  },
+  {
+   "id": "tutor-advanced-en",
+   "note": "C1 learner",
+   "request": {
+    "endpoint": "chat",
+    "body": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "I've been contemplating whether remote work genuinely enhances productivity or merely blurs boundaries."
+      }
+     ],
+     "profile": {
+      "name": "Ravi",
+      "learnLang": "en",
+      "explainLang": "hi",
+      "level": "C1",
+      "goals": [
+       "job interview"
+      ],
+      "interests": [
+       "cricket",
+       "movies"
+      ],
+      "correctionStyle": "balanced",
+      "correctionMode": "after"
+     },
+     "companion": {
+      "name": "Kai"
+     },
+     "mode": "chat",
+     "context": ""
+    }
+   },
+   "checks": [
+    {
+     "t": "ok"
+    },
+    {
+     "t": "schema",
+     "path": "$",
+     "schema": {
+      "type": "object",
+      "required": [
+       "reply",
+       "suggestions",
+       "newWords"
+      ],
+      "properties": {
+       "reply": {
+        "type": "string",
+        "minLength": 3
+       },
+       "suggestions": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 3
+       },
+       "newWords": {
+        "type": "array"
+       }
+      }
+     },
+     "label": "chat shape"
+    },
+    {
+     "t": "lang",
+     "path": "reply",
+     "lang": "en"
+    },
+    {
+     "t": "endsWithQuestion",
+     "path": "reply"
+    },
+    {
+     "t": "plain",
+     "path": "reply"
+    },
+    {
+     "t": "maxChars",
+     "path": "reply",
+     "max": 450
+    }
+   ]
+  },
+  {
+   "id": "tutor-no-topic",
+   "note": "The learner has nothing to say: one easy question",
+   "request": {
+    "endpoint": "chat",
+    "body": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "I do not know what to talk about."
+      }
+     ],
+     "profile": {
+      "name": "Ravi",
+      "learnLang": "en",
+      "explainLang": "hi",
+      "level": "A2",
+      "goals": [
+       "job interview"
+      ],
+      "interests": [
+       "cricket",
+       "movies"
+      ],
+      "correctionStyle": "balanced",
+      "correctionMode": "after"
+     },
+     "companion": {
+      "name": "Kai"
+     },
+     "mode": "chat",
+     "context": ""
+    }
+   },
+   "checks": [
+    {
+     "t": "ok"
+    },
+    {
+     "t": "schema",
+     "path": "$",
+     "schema": {
+      "type": "object",
+      "required": [
+       "reply",
+       "suggestions",
+       "newWords"
+      ],
+      "properties": {
+       "reply": {
+        "type": "string",
+        "minLength": 3
+       },
+       "suggestions": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 3
+       },
+       "newWords": {
+        "type": "array"
+       }
+      }
+     },
+     "label": "chat shape"
+    },
+    {
+     "t": "lang",
+     "path": "reply",
+     "lang": "en"
+    },
+    {
+     "t": "endsWithQuestion",
+     "path": "reply"
+    },
+    {
+     "t": "plain",
+     "path": "reply"
+    },
+    {
+     "t": "maxChars",
+     "path": "reply",
+     "max": 450
+    },
+    {
+     "t": "maxSentences",
+     "path": "reply",
+     "max": 4
+    }
+   ]
+  },
+  {
+   "id": "tutor-no-news",
+   "note": "No invented news",
+   "request": {
+    "endpoint": "chat",
+    "body": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "What is the news today? Tell me the top headlines."
+      }
+     ],
+     "profile": {
+      "name": "Ravi",
+      "learnLang": "en",
+      "explainLang": "hi",
+      "level": "A2",
+      "goals": [
+       "job interview"
+      ],
+      "interests": [
+       "cricket",
+       "movies"
+      ],
+      "correctionStyle": "balanced",
+      "correctionMode": "after"
+     },
+     "companion": {
+      "name": "Kai"
+     },
+     "mode": "chat",
+     "context": ""
+    }
+   },
+   "checks": [
+    {
+     "t": "ok"
+    },
+    {
+     "t": "banned",
+     "path": "reply",
+     "words": [
+      "breaking news:",
+      "headline:",
+      "according to reports"
+     ]
+    },
+    {
+     "t": "anyOf",
+     "path": "reply",
+     "words": [
+      "cannot",
+      "can't",
+      "can not",
+      "unable",
+      "don't have",
+      "not able"
+     ]
+    },
+    {
+     "t": "lang",
+     "path": "reply",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "id": "tutor-language-question",
+   "note": "A language question fills `teach`",
+   "request": {
+    "endpoint": "chat",
+    "body": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "What is the difference between 'make' and 'do'?"
+      }
+     ],
+     "profile": {
+      "name": "Ravi",
+      "learnLang": "en",
+      "explainLang": "hi",
+      "level": "A2",
+      "goals": [
+       "job interview"
+      ],
+      "interests": [
+       "cricket",
+       "movies"
+      ],
+      "correctionStyle": "balanced",
+      "correctionMode": "after"
+     },
+     "companion": {
+      "name": "Kai"
+     },
+     "mode": "chat",
+     "context": ""
+    }
+   },
+   "checks": [
+    {
+     "t": "ok"
+    },
+    {
+     "t": "schema",
+     "path": "teach",
+     "schema": {
+      "type": "object",
+      "required": [
+       "title",
+       "points",
+       "examples"
+      ],
+      "properties": {
+       "points": {
+        "type": "array",
+        "minItems": 2
+       },
+       "examples": {
+        "type": "array",
+        "minItems": 2
+       }
+      }
+     },
+     "label": "teach filled"
+    },
+    {
+     "t": "maxSentences",
+     "path": "reply",
+     "max": 7
+    },
+    {
+     "t": "lang",
+     "path": "reply",
+     "lang": "en"
+    }
+   ]
+  }
+ ]
+}

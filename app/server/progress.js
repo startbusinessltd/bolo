@@ -6,6 +6,7 @@ import { limit, requireAuth } from './auth.js';
 import { avatarOf, callFor, peekProfile } from './community.js';
 import { jsonStore } from './store.js';
 import { daily } from './usage.js';
+import { track } from './events.js';
 
 const DAY = 86400000;
 const IST = 5.5 * 3600000;                                   // days are Indian calendar days (Asia/Kolkata, no DST)
@@ -171,6 +172,8 @@ export function recordEvent(mobile, ev, now = Date.now(), lookup = callFor) {
   if (seen(key) || seen(ev.id)) return nothing();
   const today = dayOf(now);
   const { raw, medal, reason, capped, medalDue } = apply(r, ev, today, now, call);
+  if (ev.kind === 'session' && int(ev.seconds, 0, 1800) >= SESSION_MIN_S) track('talk_ended', { seconds: int(ev.seconds, 0, 1800), kind: 'tutor' }, { mobile });    // the server's own count of a credited talk
+  else if ((ev.kind === 'quiz' || ev.kind === 'game') && ev.total > 0) track('quiz_finished', { id: ev.gameId, score: Math.round((ev.correct / ev.total) * 100) }, { mobile });
   if (raw > 0 || medal || call) {                            // an id that was credited is remembered for 30 days
     const old = dayAdd(today, -EARNED_DAYS);
     r.earned = [...r.earned.filter((e) => e[1] >= old), [key, today]].slice(-EARNED_MAX);

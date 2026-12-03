@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { DATA, jsonStore } from './store.js';
 import { recordLogin, recordUse } from './admin.js';
+import { track } from './events.js';
 
 const PROD = process.env.NODE_ENV === 'production';
 const SECRET_FILE = path.join(DATA, '.secret');
@@ -186,6 +187,7 @@ export function mountAuth(app) {
     users[mobile] = { name: '', v: 0, createdAt: now, ...users[mobile], lastLoginAt: now };
     await saveUsers();
     recordLogin(mobile, isNew);
+    if (isNew) track('signup', {}, { mobile });
     console.log(`sign-in ${mask(mobile)}${isNew ? ' (new)' : ''}`);
     res.json({ token: sign(mobile), user: { mobile, name: users[mobile].name || '', isNew } });
   });

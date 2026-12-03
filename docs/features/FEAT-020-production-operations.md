@@ -17,7 +17,7 @@
 - **Live server state is unverified.** The report says "the live server's deploy state is unchecked" and "the live server older than the repo" is risk #10. Production start refuses missing secrets (exit 1): `AUTH_SECRET` (32+ chars), `FAST2SMS_API_KEY`, `TRUST_PROXY` (verified in `DEPLOY.md`; report A8).
 - **TURN:** `/api/rtc/config` hands out STUN (Google) and TURN only when `TURN_URLS` and `TURN_SECRET` are set. No TURN server is installed (report risk #6: calls fail on many mobile networks; audio over mobile networks was not verifiable).
 - Monitoring: `GET /api/health` shows booleans (`llm`, `stt`, `mithi`, `auth`, `sms`); with `HEALTH_KEY` it adds speech-cache and community counters. The admin System page shows tiles, uptime, queue, live calls, accounts and data file sizes. Alerts: `MOD_WEBHOOK_URL` (a chat webhook) only for moderation events, and it is unset by default. No uptime monitor is wired. Crash reports from phones go to `client-errors.jsonl` (about 2 MB then rotated).
-- Backups: the documented nightly `restic` job (14 daily + 4 weekly kept) is not verified to be running, and a restore has never been tested (report B3). Files also keep a `.bak` copy made at each start.
+- Backups: the documented nightly `restic` job (14 daily + 4 weekly kept) is not verified to be running, and a restore has never been tested (report B3). Files also keep a `.bak` copy made at each start. The repo now has `deploy/backup.sh` (restic or tar mode, encrypted, writes `.last-backup`), `deploy/backup.cron`, `deploy/backup.env.example`, `deploy/restore.sh` (restores only into a new empty folder) and `deploy/restore-drill.mjs` (a throwaway end-to-end drill); these cover the **JSON data files** that exist today, not a database.
 - Cost: caps per user per day (`DAILY_CHAT=400`, `DAILY_STT=400`, `DAILY_TTS=1200`, `DAILY_OTHER=150`) exist, but nothing totals AI spend or shows cost per user (needs FEAT-003).
 - Android: D1 (dark window forced) and D6 (version string 1.0.4 vs package 1.2.0) are being fixed separately.
 
@@ -34,7 +34,13 @@ Nothing new, which is the point: calls connect on mobile data, the app does not 
 1. **Deploy script** `deploy/deploy.sh` (new): pull the tag, `npm ci --omit=dev`, build the web assets, restart `bolo`, call `/api/health`, roll back to the previous folder if health fails. Run by hand first; add a CI job later (GitHub Actions: typecheck, server suites, build).
 2. **TURN:** install coturn as in `DEPLOY.md` section 4 on a small VPS with a public IP; set `TURN_URLS` and `TURN_SECRET`; test with a trickle-ICE page and with a real phone on mobile data.
 3. **Monitoring:** external uptime check on `/api/health` every 1-5 minutes (UptimeRobot, Better Stack or healthchecks.io are named in `DEPLOY.md`); disk, memory and process alerts from the hosting provider; log shipping optional. Alert channel: the existing `MOD_WEBHOOK_URL` style webhook is reused for ops alerts (a new `OPS_WEBHOOK_URL` is cleaner).
-4. **Backups:** schedule the `restic` job, then do a **restore drill**: restore into a fresh folder, start a second API on another port with `DATA_DIR` pointing there, log in with a test account, check the admin numbers. Repeat monthly.
+4. **Backups:** schedule the `deploy/backup.sh` job (restic or tar), then do a **restore drill**: restore into a fresh folder with `deploy/restore.sh`, start a second API on another port with `DATA_DIR` pointing there, log in with a test account, check the admin numbers (`deploy/restore-drill.mjs` automates this on throwaway data). Repeat monthly.
+   **When FEAT-002 (MySQL) lands, the backup grows a database part** (not built yet; the JSON-file part above stays until M6 of FEAT-002 switches JSON writes off):
+   - *Logical dump, the baseline:* `mysqldump --defaults-extra-file=/etc/bolo-mysql-backup.cnf --single-transaction --routines --triggers --events --default-character-set=utf8mb4 --no-tablespaces bolo | gzip` run by `backup.sh` into the same private stage folder, so the dump is encrypted and kept 14 daily + 4 weekly with the rest. `--single-transaction` gives a consistent picture of InnoDB tables without locking the app. The password lives only in the `.cnf` file (mode 600), never on the command line. Add `--source-data=2` (MySQL 8.0.26+; `--master-data=2` on older versions and on MariaDB) to write the binary-log position into the dump. **MariaDB:** the tool is `mariadb-dump`; `--set-gtid-purged` does not exist there.
+   - *Point-in-time recovery:* switch on binary logs (`log_bin`, `binlog_expire_logs_seconds=604800`, 7 days) and copy them off the server (`mysqlbinlog`/rsync) at least hourly. To restore "to 14:32": restore the last dump, then replay `mysqlbinlog --start-position=<from the dump> --stop-datetime="2026-12-10 14:32:00" binlog.000123 binlog.000124 | mysql`. Times in binary logs follow the server time zone, which we set to UTC.
+   - *Bigger data or faster restores:* Percona XtraBackup (MySQL; `mariabackup` for MariaDB) takes a physical hot copy. Not needed until the dump takes too long (a guess: beyond a few tens of GB).
+   - *Managed service:* use its automatic snapshots and point-in-time restore feature, and still keep a nightly logical dump off the provider (another account or region), because a snapshot in the same account can be lost with the account. Check what the vendor offers and costs.
+   - *Restore drill (extended):* restore the newest dump into a scratch database (`CREATE DATABASE bolo_restore CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; mysql --default-character-set=utf8mb4 bolo_restore < dump.sql`), run `server/tools/verify-migration.js` style counts against it, start a second API pointed at it with `MYSQL_URL` and log in with a test account, then drop the scratch database. Monthly. The restore into the live database is never done by a script; a person does it, after a fresh dump of the broken state.
 5. **Cost dashboard:** from FEAT-003 `ai_use` events and a price table; shown in the admin System or Product tab; plus a daily threshold alert.
 
 | Item | Detail |
@@ -42,10 +48,10 @@ Nothing new, which is the point: calls connect on mobile data, the app does not 
 | New files | `deploy/deploy.sh`, `deploy/RESTORE.md` (a short runbook), optional `.github/workflows/ci.yml` |
 | New env | `OPS_WEBHOOK_URL`, `AI_COST_*` price table (with FEAT-003) |
 | Ports | TURN: UDP+TCP 3478, TCP 5349, UDP 49152-65535 (from `DEPLOY.md`) |
-| Health | `/api/health` public flags; add `disk`, `db`, `lastBackupAt` flags later (keep them out of the public answer) |
+| Health | `/api/health` public flags; add `disk`, `db` (MySQL reachable, migrations applied), `lastBackupAt` flags later (keep them out of the public answer) |
 
 ## 5. Decisions the OWNER must make
-1. **Where do we host?** The report did not check the live server. Decide: one VPS (cheap, you maintain it) or a managed platform (costs more, less upkeep). Recommended for now: one VPS in India plus managed Postgres later (FEAT-002). Money: unknown, ask hosting quotes.
+1. **Where do we host?** The report did not check the live server. Decide: one VPS (cheap, you maintain it) or a managed platform (costs more, less upkeep). Recommended for now: one VPS in India plus a managed MySQL later (FEAT-002; cloud vendors, names and prices are general knowledge and must be checked). Money: unknown, ask hosting quotes.
 2. **Who is on call?** Name a person who gets the alerts and who can restart or roll back. (Moderation also has no named owner: report risk #7.)
 3. **Alert channel:** SMS, WhatsApp, or chat. Recommended: a chat channel plus one SMS for "API down".
 4. **Backup location and encryption** (the data folder holds phone numbers; `DEPLOY.md` says to send it only to a place you control, encrypted). Recommended: an object storage bucket in India with `restic` encryption; keep the password in a password manager.
@@ -91,7 +97,7 @@ Nothing new, which is the point: calls connect on mobile data, the app does not 
 - Admin panel: System page shows service tiles and uptime now; **call connect success, backup age and AI cost are not available yet**.
 
 ## 12. Dependencies
-- Needs first: none. FEAT-002 changes the backup method (`pg_dump`). FEAT-003 provides cost data. FEAT-001 and FEAT-013 rely on a good server and TURN.
+- Needs first: none. FEAT-002 (MySQL) adds a database dump (`mysqldump`) and binary logs to the backup method. FEAT-003 provides cost data. FEAT-001 and FEAT-013 rely on a good server and TURN.
 
 ## 13. Open questions
 - Where does the live API run today, and which version?
