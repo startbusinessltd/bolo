@@ -16,6 +16,7 @@ The scripts live in the `deploy/` folder at the root of the repository (paths be
 | Set up the call relay (TURN) | `deploy/turn/README.md` (section 4 below is the short version) |
 | Alerts, uptime, disk, AI cost card | `app/server/OPS.md` |
 | Switch on the age gate (minors) | Section 10 below; mis-taps and parent requests: `app/server/OPS.md` |
+| Launch switches (streaming voice, age gate, TURN, cost limits) | `deploy/CHECKLIST.md` section C2 |
 | Automatic checks on every change | `.github/workflows/ci.yml` |
 
 **Two environments (recommended):** the current dev server is **staging** (try every version there first); a separate **production** server
@@ -380,3 +381,25 @@ Read `docs/features/FEAT-007-PLAN.md` for the full rules. Get the lawyer's OK fi
 
 **To switch off:** set `AGE_GATE=0` and restart. Nothing is deleted.
 Mis-taps and parent requests: see `app/server/OPS.md`, "Age gate".
+
+## 11. Phase 4 growth: certificate, goal tracks, friends (FEAT-030/031/032)
+
+All three are **built but off**. Turn each on in the settings file and restart:
+`CERTS=1` (level certificate), `TRACKS=1` (goal tracks + IELTS mock band), `FRIENDS=1` (friends and shared streaks;
+works only together with `AGE_GATE=1`, see section 10: with the gate off the log says so and friends stay off).
+Set `PUBLIC_URL` to the address people will open (default `https://bolo.bsoft.ltd`, no trailing slash).
+
+- **Links must reach the API.** Certificate links are `PUBLIC_URL/c/<id>` and invite links `PUBLIC_URL/f/<code>`.
+  With the nginx in section 3 (`location /` goes to the API) nothing more is needed. If `PUBLIC_URL` is a different
+  site (for example a static web app), add `location /c/` and `location /f/` blocks there with the same
+  `proxy_pass http://127.0.0.1:8787;` lines. Test: `curl -I https://<PUBLIC_URL host>/c/AAAAAAAA` answers 404 from the
+  API (not the web app's page) when on.
+- **Invite links that open the Android app (App Links).** The app asks Android to open `https://bolo.bsoft.ltd/f/...`
+  itself. Android only does this when the site serves `/.well-known/assetlinks.json` with the app id `ltd.bsoft.bolo`
+  and the SHA-256 fingerprint of the Play signing key (Play Console, App integrity). Without that file the link opens
+  the browser page, which still works (it tells the friend to open Bolo). If `PUBLIC_URL` is not `bolo.bsoft.ltd`,
+  change the host in `android/app/src/main/AndroidManifest.xml` too.
+- **Cost:** certificates and friends use no AI. Each IELTS mock makes one AI call (counted in the daily allowance).
+- **Data:** `certs.json` and `friends.json` in the data folder; both are in the account export and erased on account
+  delete. Back them up with the rest of the folder.
+- **To switch off:** remove the line (or set it to `0`) and restart. Nothing is deleted; old certificate links answer 404 while off.

@@ -5,15 +5,16 @@ import { useNavigate } from 'react-router-dom';
 import { MiniOrb } from '@/components/Orb';
 import { Aurora, Button, IconButton, Screen, Sheet, Toggle, item, stagger } from '@/components/ui';
 import { companionById } from '@/lib/data';
+import { translate, useT, type Key, type UiLang } from '@/lib/i18n';
 import { haptic, useStore, type Slot } from '@/lib/store';
-import { NOTIFY_TEXT, syncReminders, useReminderPermission } from '@/lib/notify';
+import { syncReminders, useReminderPermission } from '@/lib/notify';
 import { StepBar } from './parts/OnboardParts';
 
 type Tone = 'amber' | 'cyan' | 'violet';
-const SLOTS: { id: Slot['id']; title: string; sub: string; Icon: LucideIcon; times: string[]; tone: Tone }[] = [
-  { id: 'morning', title: 'Morning', sub: 'Warm-up · 2 min', Icon: Sunrise, times: ['07:00', '08:00', '09:00'], tone: 'amber' },
-  { id: 'lunch', title: 'Lunch', sub: 'Roleplay · 3 min', Icon: UtensilsCrossed, times: ['12:30', '13:00', '14:00'], tone: 'cyan' },
-  { id: 'night', title: 'Night', sub: 'Reflection · 5 min', Icon: MoonStar, times: ['21:00', '21:30', '22:00'], tone: 'violet' },
+const SLOTS: { id: Slot['id']; title: Key; sub: Key; Icon: LucideIcon; times: string[]; tone: Tone }[] = [
+  { id: 'morning', title: 'rhythm.morning', sub: 'rhythm.morningSub', Icon: Sunrise, times: ['07:00', '08:00', '09:00'], tone: 'amber' },
+  { id: 'lunch', title: 'rhythm.lunch', sub: 'rhythm.lunchSub', Icon: UtensilsCrossed, times: ['12:30', '13:00', '14:00'], tone: 'cyan' },
+  { id: 'night', title: 'rhythm.night', sub: 'rhythm.nightSub', Icon: MoonStar, times: ['21:00', '21:30', '22:00'], tone: 'violet' },
 ];
 const TONE: Record<Tone, { tile: string; border: string; dot: string }> = {
   amber: { tile: 'bg-amber/15 text-amber', border: 'border-amber/50', dot: 'bg-amber' },
@@ -21,11 +22,17 @@ const TONE: Record<Tone, { tile: string; border: string; dot: string }> = {
   violet: { tile: 'bg-violet/20 text-violet', border: 'border-violet/60', dot: 'bg-violet' },
 };
 
-/** "13:30" -> "1:30 PM" */
-function clock(t: string): string {
+/** "13:30" -> "1:30 PM" (Hindi: "दोपहर 1:30"); the same words as the Profile reminder times. */
+function clock(t: string, lang: UiLang = 'en'): string {
   const [h, m] = t.split(':').map(Number);
   if (!Number.isFinite(h) || !Number.isFinite(m)) return t;
-  return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`;
+  const hm = `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')}`;
+  return lang === 'en' ? `${hm} ${h < 12 ? 'AM' : 'PM'}` : translate(lang, h < 12 ? 'reminders.am' : h < 17 ? 'reminders.noon' : 'reminders.pm', { t: hm });
+}
+/** An hour mark on the day strip: "6 AM" (Hindi: "सुबह 6"). */
+function hourMark(h: number, lang: UiLang): string {
+  const n = String(((h + 11) % 12) + 1);
+  return lang === 'en' ? `${n} ${h < 12 ? 'AM' : 'PM'}` : translate(lang, h < 12 ? 'reminders.am' : h < 17 ? 'reminders.noon' : 'reminders.pm', { t: n });
 }
 /** Where a time sits on the 6 AM – midnight day strip, 0–100. */
 const DAY_START = 6, DAY_END = 24, QUIET = 22;
@@ -36,6 +43,8 @@ function dayPos(t: string): number {
 
 export default function Rhythm() {
   const navigate = useNavigate();
+  const tr = useT();
+  const at = (time: string) => clock(time, tr.lang);
   const set = useStore((s) => s.set);
   const setSettings = useStore((s) => s.setSettings);
   const smart = useStore((s) => s.settings.smartReminders);
@@ -67,7 +76,7 @@ export default function Rhythm() {
   const quietAt = ((QUIET - DAY_START) / (DAY_END - DAY_START)) * 100;
 
   return (
-    <Screen back footer={<Button onClick={() => void enter()}>Continue</Button>}>
+    <Screen back footer={<Button onClick={() => void enter()}>{tr('goal.continue')}</Button>}>
       <Aurora />
       <motion.div variants={stagger} initial="hidden" animate="show" className="pb-6 flex flex-col gap-4">
         <StepBar step={8} />
@@ -75,14 +84,14 @@ export default function Rhythm() {
         <motion.div variants={item} className="flex items-center gap-3.5 -mt-2">
           <MiniOrb size={60} image={companion.image} ring>{companion.name[0]}</MiniOrb>
           <div className="min-w-0">
-            <h1 className="font-display font-extrabold text-[25px] leading-[1.15] tracking-tight text-ink">When should {companion.name} call?</h1>
-            <p className="text-[14px] text-muted mt-1">Short calls, like a friend checking in.</p>
+            <h1 className="font-display font-extrabold text-[25px] leading-[1.15] tracking-tight text-ink">{tr('rhythm.title', { name: companion.name })}</h1>
+            <p className="text-[14px] text-muted mt-1">{tr('rhythm.lead')}</p>
           </div>
         </motion.div>
 
         {/* Day strip: where the chosen calls fall */}
         <motion.div variants={item} className="glass rounded-[24px] px-4 pt-4 pb-3 flex flex-col gap-2.5"
-          role="img" aria-label={onSlots.length ? `Your day: calls at ${onSlots.map((d) => clock(slots.find((s) => s.id === d.id)!.time)).join(', ')}` : 'Your day: no calls set yet'}>
+          role="img" aria-label={onSlots.length ? tr('rhythm.dayCalls', { times: onSlots.map((d) => at(slots.find((s) => s.id === d.id)!.time)).join(', ') }) : tr('rhythm.dayNone')}>
           <div className="relative h-3.5 rounded-full bg-gradient-to-r from-amber/20 via-cyan/15 to-violet/25">
             <span className="absolute top-0 bottom-0 right-0 rounded-r-full bg-ink/10" style={{ left: `${quietAt}%`, backgroundImage: 'repeating-linear-gradient(45deg, rgb(var(--line) / 0.12) 0 4px, transparent 4px 8px)' }} />
             {SLOTS.map((d) => {
@@ -93,7 +102,7 @@ export default function Rhythm() {
               );
             })}
           </div>
-          <div className="flex justify-between font-display text-[11px] font-bold text-muted"><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>Quiet</span></div>
+          <div className="flex justify-between font-display text-[11px] font-bold text-muted"><span>{hourMark(6, tr.lang)}</span><span>{hourMark(12, tr.lang)}</span><span>{hourMark(18, tr.lang)}</span><span>{tr('rhythm.quiet')}</span></div>
         </motion.div>
 
         <div className="flex flex-col gap-2.5">
@@ -105,53 +114,53 @@ export default function Rhythm() {
                 <div className="flex items-center gap-3">
                   <span className={`w-[42px] h-[42px] rounded-[14px] grid place-items-center shrink-0 ${TONE[d.tone].tile}`}><d.Icon size={21} aria-hidden /></span>
                   <div className="flex-1 min-w-0">
-                    <div className="font-display font-extrabold text-[16px] text-ink truncate">{d.title}</div>
-                    <div className="text-[12px] text-muted truncate">{d.sub}</div>
+                    <div className="font-display font-extrabold text-[16px] text-ink truncate">{tr(d.title)}</div>
+                    <div className="text-[12px] text-muted truncate">{tr(d.sub)}</div>
                   </div>
                   {s.on
-                    ? <motion.button whileTap={{ scale: 0.94 }} onClick={() => { haptic(); setPicking(d.id); }} aria-label={`${d.title} call at ${clock(s.time)}. Change time`} aria-haspopup="dialog"
-                        className="shrink-0 min-h-[44px] px-3 rounded-[13px] bg-cyan/10 text-cyan font-display font-extrabold text-[14px] tabular-nums">{clock(s.time)}</motion.button>
-                    : <span className="shrink-0 px-2.5 py-1.5 rounded-[11px] bg-ink/5 font-display font-extrabold text-[13px] text-muted">Off</span>}
-                  <Toggle on={s.on} onChange={(v) => { patch(d.id, { on: v }); if (v) turnedOn(); }} label={`${d.title} call`} />
+                    ? <motion.button whileTap={{ scale: 0.94 }} onClick={() => { haptic(); setPicking(d.id); }} aria-label={tr('rhythm.callAt', { slot: tr(d.title), time: at(s.time) })} aria-haspopup="dialog"
+                        className="shrink-0 min-h-[44px] px-3 rounded-[13px] bg-cyan/10 text-cyan font-display font-extrabold text-[14px] tabular-nums">{at(s.time)}</motion.button>
+                    : <span className="shrink-0 px-2.5 py-1.5 rounded-[11px] bg-ink/5 font-display font-extrabold text-[13px] text-muted">{tr('rhythm.off')}</span>}
+                  <Toggle on={s.on} onChange={(v) => { patch(d.id, { on: v }); if (v) turnedOn(); }} label={tr('rhythm.call', { slot: tr(d.title) })} />
                 </div>
               </motion.div>
             );
           })}
         </div>
 
-        {perm === 'prompt' && wantsReminders && <p className="text-[12.5px] text-muted px-2 -mt-1">{NOTIFY_TEXT.why.replace('{name}', companion.name)}</p>}
-        {perm === 'denied' && wantsReminders && <p role="status" className="text-[12.5px] text-muted px-2 -mt-1">{NOTIFY_TEXT.denied}</p>}
+        {perm === 'prompt' && wantsReminders && <p className="text-[12.5px] text-muted px-2 -mt-1">{tr('rhythm.why', { name: companion.name })}</p>}
+        {perm === 'denied' && wantsReminders && <p role="status" className="text-[12.5px] text-muted px-2 -mt-1">{tr('reminders.denied')}</p>}
 
         <motion.div variants={item} className="glass rounded-[24px] px-4 py-3 flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <div className="font-display font-extrabold text-[15px] text-ink">Daily goal</div>
-            <div className="text-[12px] text-muted">Total talk time</div>
+            <div className="font-display font-extrabold text-[15px] text-ink">{tr('rhythm.dailyGoal')}</div>
+            <div className="text-[12px] text-muted">{tr('rhythm.talkTime')}</div>
           </div>
           <div className="flex items-center gap-2.5">
-            <IconButton label="Less daily talk time" onClick={() => setDailyGoal((g) => Math.max(5, g - 5))}><Minus size={18} /></IconButton>
-            <span className="min-w-[64px] text-center font-display font-extrabold text-[24px] leading-none text-amber tabular-nums" aria-live="polite">{dailyGoal}<span className="text-[13px]"> min</span></span>
-            <IconButton label="More daily talk time" onClick={() => setDailyGoal((g) => Math.min(60, g + 5))}><Plus size={18} /></IconButton>
+            <IconButton label={tr('rhythm.less')} onClick={() => setDailyGoal((g) => Math.max(5, g - 5))}><Minus size={18} /></IconButton>
+            <span className="min-w-[64px] text-center font-display font-extrabold text-[24px] leading-none text-amber tabular-nums" aria-live="polite">{dailyGoal}<span className="text-[13px]">{' ' + tr('rhythm.min')}</span></span>
+            <IconButton label={tr('rhythm.more')} onClick={() => setDailyGoal((g) => Math.min(60, g + 5))}><Plus size={18} /></IconButton>
           </div>
         </motion.div>
 
         <motion.div variants={item} className="glass rounded-[24px] pl-4 pr-2 py-2 flex items-center gap-3">
           <div className="flex-1 min-w-0">
-            <div className="font-display font-extrabold text-[15px] text-ink">{NOTIFY_TEXT.smartRhythm}</div>
-            <div className="text-[12px] text-muted">{NOTIFY_TEXT.smartSubRhythm}</div>
+            <div className="font-display font-extrabold text-[15px] text-ink">{tr('rhythm.smart')}</div>
+            <div className="text-[12px] text-muted">{tr('rhythm.smartSub')}</div>
           </div>
-          <Toggle on={smart} onChange={(v) => { setSettings({ smartReminders: v }); if (v) turnedOn(); }} label={NOTIFY_TEXT.smartRhythm} />
+          <Toggle on={smart} onChange={(v) => { setSettings({ smartReminders: v }); if (v) turnedOn(); }} label={tr('rhythm.smart')} />
         </motion.div>
       </motion.div>
 
-      <Sheet open={!!picking} onClose={() => setPicking(null)} title={pickDef ? `${pickDef.title} call time` : undefined}>
+      <Sheet open={!!picking} onClose={() => setPicking(null)} title={pickDef ? tr('rhythm.callTime', { slot: tr(pickDef.title) }) : undefined}>
         {pickDef && pickSlot && (
-          <div className="flex flex-col gap-2 pb-2" role="radiogroup" aria-label={`${pickDef.title} call time`}>
+          <div className="flex flex-col gap-2 pb-2" role="radiogroup" aria-label={tr('rhythm.callTime', { slot: tr(pickDef.title) })}>
             {pickDef.times.map((t) => {
               const on = pickSlot.time === t;
               return (
                 <button key={t} role="radio" aria-checked={on} onClick={() => { haptic(); patch(pickDef.id, { time: t }); setPicking(null); turnedOn(); }}
                   className={`min-h-[52px] px-4 rounded-[18px] flex items-center justify-between border-2 font-display font-extrabold text-[16px] tabular-nums transition-colors ${on ? 'bg-cyan/10 border-cyan text-ink' : 'glass !border-transparent text-ink'}`}>
-                  {clock(t)}
+                  {at(t)}
                   {on && <span className="w-7 h-7 rounded-full bg-mint text-bg grid place-items-center"><Check size={15} strokeWidth={3.2} /></span>}
                 </button>
               );

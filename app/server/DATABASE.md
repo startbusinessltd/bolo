@@ -15,7 +15,7 @@ FEAT-002. Decision: MySQL 8 (`docs/decisions/ADR-001-database-mysql.md`). Brief:
 | `server/db/pool.js` | The `mysql2` connection pool: utf8mb4, UTC, strict SQL mode, `?` placeholders only. Opened only when a store needs MySQL. |
 | `server/db/migrate.js` | The migration runner (umzug + plain `.sql` files in `server/migrations/`, remembered in `schema_migrations`). |
 | `server/db/index.js` | `startDatabase()` (the startup check) and `dbHealth()` (the `db` part of the keyed `/api/health`). |
-| `server/db/repos/usage.js`, `repos/userdata.js` | The repositories: one async interface, a JSON adapter (today's code, unchanged), a MySQL adapter. |
+| `server/db/repos/usage.js`, `repos/userdata.js`, `repos/memory.js` | The repositories (`memory` = what Kai remembers per learner, FEAT-022, table `learner_memory`, migration 004): one async interface, a JSON adapter (today's code, unchanged), a MySQL adapter. |
 | `server/db/mirror.js` | The dual adapter: writes to two stores, compares, logs differences. |
 | `server/db/backfill.mjs`, `verify.mjs` | Copy JSON into MySQL; compare JSON with MySQL. |
 | `server/migrations/001..003_*.sql` | The tables `usage_daily`, `usage_totals`, `user_data`. |
@@ -44,7 +44,7 @@ In `/etc/bolo.env` (see `.env.example`, section "database"):
 | Setting | Meaning | Default |
 |---|---|---|
 | `DB_MODE` | `json`, `dual` or `mysql` | `json` |
-| `DB_STORES` | which stores follow `DB_MODE`: `usage`, `userdata` | empty (all on JSON) |
+| `DB_STORES` | which stores follow `DB_MODE`: `usage`, `userdata`, `memory` | empty (all on JSON) |
 | `DB_MODE_USAGE`, `DB_MODE_USERDATA` | optional per-store mode, wins over the two above | unset |
 | `DB_JSON_SHADOW` | in `mysql` mode keep writing the JSON files too (lossless rollback) | `1` |
 | `MYSQL_URL` | `mysql://bolo_app:PASSWORD@127.0.0.1:3306/bolo` (or the parts below) | - |

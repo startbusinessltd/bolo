@@ -361,8 +361,8 @@ async function main() {
     const sw = await switches(page);
     check('privacy: 4 working switches, no safe-mode lines', sw.length === 4 && sw.every((x) => !x.disabled) && !(await has(page, '[data-testid^=minor]')), sw);
     await open(page, '/identity?from=profile');
-    await waitFor(async () => /Your identity|Choose a name/.test((await mainText(page)) || ''));
-    check('identity: today\'s name step ("Choose a name"), no safe-mode card', /Choose a name/.test(await mainText(page)) && !(await has(page, '[data-testid=minor-identity]')));
+    await waitFor(async () => /Your identity|Choose a name|आपकी पहचान|नाम चुनें/.test((await mainText(page)) || ''));
+    check('identity: today\'s name step ("Choose a name"), no safe-mode card', /Choose a name|नाम चुनें/.test(await mainText(page)) && !(await has(page, '[data-testid=minor-identity]')));
     await ctx.close();
   }
   {

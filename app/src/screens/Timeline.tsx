@@ -18,7 +18,8 @@ function ago(t: TFn, ts: number) {
   if (days < 35) return t('timeline.weeksAgo', { n: Math.floor(days / 7) });
   return new Date(ts).toLocaleDateString(t.lang === 'hi' ? 'hi-IN' : undefined, { day: 'numeric', month: 'short' });
 }
-const avgScore = (s: Session) => (s.scores ? Math.round((s.scores.fluency + s.scores.grammar + s.scores.pronunciation) / 3) : null);
+// FEAT-022: the pronunciation number counts only when it was measured (older sessions had a model's guess)
+const avgScore = (s: Session) => { if (!s.scores) return null; const v = [s.scores.fluency, s.scores.grammar, ...(s.measured && typeof s.scores.pronunciation === 'number' ? [s.scores.pronunciation] : [])]; return Math.round(v.reduce((a, b) => a + b, 0) / v.length); };
 const KIND = { chat: 'timeline.kind.chat', scenario: 'timeline.kind.scenario', story: 'timeline.kind.story', game: 'timeline.kind.game', assessment: 'timeline.kind.assessment' } as const satisfies Record<Session['kind'], string>;
 
 // Colour is never the only signal: each state has its own icon and underline style.
@@ -66,7 +67,7 @@ function Detail({ s, lang, name }: { s: Session; lang: string; name: string }) {
         <div className="flex justify-around">
           <Ring value={s.scores.fluency} size={64} stroke={7} label={t('timeline.fluency')} />
           <Ring value={s.scores.grammar} size={64} stroke={7} label={t('timeline.grammar')} />
-          <Ring value={s.scores.pronunciation} size={64} stroke={7} label={t('timeline.pronunciation')} />
+          {s.measured && typeof s.scores.pronunciation === 'number' && <Ring value={s.scores.pronunciation} size={64} stroke={7} label={t('timeline.clarity')} />}
         </div>
       ) : (
         <div className="flex flex-col gap-2">
@@ -75,7 +76,7 @@ function Detail({ s, lang, name }: { s: Session; lang: string; name: string }) {
         </div>
       )}
       {s.summary && <p className="text-[14px] text-muted leading-relaxed">{s.summary}</p>}
-      {s.heat && s.heat.length > 0 && <Heatmap heat={s.heat} lang={lang} />}
+      {s.measured && s.heat && s.heat.length > 0 && <Heatmap heat={s.heat} lang={lang} />}
       {s.fixes && s.fixes.length > 0 && (
         <div>
           <div className="mb-2.5"><Label>{t('timeline.fixes')}</Label></div>

@@ -7,7 +7,13 @@ import { createPortal } from 'react-dom';
 import { useLocation, useNavigate, type NavigateFunction } from 'react-router-dom';
 import { micLevel } from '@/lib/voice';
 import { haptic, useStore } from '@/lib/store';
-import { useT, type Key } from '@/lib/i18n';
+import { translate, uiLangFor, type Key } from '@/lib/i18n';
+
+/** Labels for the shared chrome (Back, bottom nav) in the app language. Does not claim <html lang>: the screen around it decides that. */
+function useChromeT() {
+  const lang = uiLangFor(useStore((s) => s.explainLang));
+  return (key: Key, params?: Record<string, string | number>) => translate(lang, key, params);
+}
 import { companionById } from '@/lib/data';
 
 export const spring = { type: 'spring', stiffness: 380, damping: 30 } as const;
@@ -50,6 +56,7 @@ export function Screen({ children, footer, nav = false, back = false, title, rig
   children: ReactNode; footer?: ReactNode; nav?: boolean; back?: boolean | (() => void); title?: ReactNode; right?: ReactNode; scroll?: boolean; className?: string; pad?: boolean;
 }) {
   const navigate = useNavigate();
+  const tc = useChromeT();
   // The next screen mounts at once (no "wait" mode: its exit could hang and leave an empty screen); the leaving one
   // fades out underneath and can no longer be tapped.
   const present = useIsPresent();
@@ -58,7 +65,7 @@ export function Screen({ children, footer, nav = false, back = false, title, rig
       style={{ zIndex: present ? 1 : 0, pointerEvents: present ? undefined : 'none' }} aria-hidden={present ? undefined : true} className={`absolute inset-0 flex flex-col ${className}`}>
       {(back || title || right) && (
         <header className="flex items-center gap-2 px-4 pt-[max(14px,env(safe-area-inset-top))] pb-2 min-h-[56px] shrink-0">
-          {back && <IconButton label="Back" onClick={() => (typeof back === 'function' ? back() : goBack(navigate))}><ChevronLeft size={22} /></IconButton>}
+          {back && <IconButton label={tc('welcome.back')} onClick={() => (typeof back === 'function' ? back() : goBack(navigate))}><ChevronLeft size={22} /></IconButton>}
           <div className="flex-1 min-w-0 font-display font-semibold text-lg truncate">{title}</div>
           {right}
         </header>
@@ -263,10 +270,10 @@ export function BottomNav() {
   const { pathname } = useLocation(); const navigate = useNavigate();
   const current = TAB_OF[pathname.split('/')[1] || ''];
   const onTutor = current === '/tutor';
-  const tl = useT();
+  const tc = useChromeT();
   const tutorName = companionById(useStore((st) => st.companionId)).name;
   return (
-    <nav className="absolute inset-x-0 bottom-0 z-30 flex items-center gap-[10px] px-[14px] pt-[6px] pb-[max(18px,env(safe-area-inset-bottom))] pointer-events-none" aria-label={tl('nav.main')}>
+    <nav className="absolute inset-x-0 bottom-0 z-30 flex items-center gap-[10px] px-[14px] pt-[6px] pb-[max(18px,env(safe-area-inset-bottom))] pointer-events-none" aria-label={tc('nav.main')}>
       <div className="pointer-events-auto flex-1 h-[62px] p-[5px] rounded-[31px] bg-surface border border-ink/10 flex" style={{ boxShadow: NAV_SHADOW }}>
         {PILL_TABS.map(({ to, label, Icon }) => {
           const on = current === to;
@@ -274,12 +281,12 @@ export function BottomNav() {
             <button key={to} onClick={() => { haptic(); navigate(to); }} aria-current={on ? 'page' : undefined}
               className={`flex-1 h-full rounded-[26px] flex flex-col items-center justify-center gap-[3px] transition-colors duration-200 ${on ? 'bg-cyan/15 text-[rgb(var(--nav-on))]' : 'bg-transparent text-dim'}`}>
               <Icon size={22} strokeWidth={on ? 2.4 : 2} fill={on ? 'currentColor' : 'none'} fillOpacity={on ? 0.25 : undefined} />
-              <span className="text-[11px] font-bold leading-none whitespace-nowrap">{tl(label)}</span>
+              <span className="text-[11px] font-bold leading-none whitespace-nowrap">{tc(label)}</span>
             </button>
           );
         })}
       </div>
-      <motion.button whileTap={{ scale: 0.94 }} transition={spring} onClick={() => { haptic(); navigate('/tutor'); }} aria-label={tl('nav.talkTo', { name: tutorName })} aria-current={onTutor ? 'page' : undefined}
+      <motion.button whileTap={{ scale: 0.94 }} transition={spring} onClick={() => { haptic(); navigate('/tutor'); }} aria-label={tc('nav.talkTo', { name: tutorName })} aria-current={onTutor ? 'page' : undefined}
         className="pointer-events-auto shrink-0 w-[62px] h-[62px] rounded-full grid place-items-center text-white"
         style={{ background: 'radial-gradient(circle at 32% 26%, #CFE6FF 0%, #6FA8FF 30%, #3468F5 65%, #1C3FB8 100%)', boxShadow: `0 0 0 4px rgb(var(--bg)), ${NAV_SHADOW}` }}>
         <Mic size={26} />

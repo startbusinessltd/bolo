@@ -10,6 +10,7 @@ import { api } from '@/lib/api';
 import { ensureMic, listenOnce, stopListening } from '@/lib/voice';
 import { useT, type Key } from '@/lib/i18n';
 import { LessonCard, PhotoTile, ProBadge, SectionTitle, TagChip, iconFor } from './parts/ExploreParts';
+import { GrowthExplore } from './growth/GrowthCards';
 
 type Filter = 'foryou' | 'scenarios' | 'games' | 'stories' | 'companions';
 const FILTERS: { id: Filter; label: Key }[] = [{ id: 'foryou', label: 'explore.filter.forYou' }, { id: 'scenarios', label: 'explore.filter.scenarios' }, { id: 'games', label: 'explore.filter.games' }, { id: 'stories', label: 'explore.filter.stories' }, { id: 'companions', label: 'explore.filter.companions' }];
@@ -91,6 +92,9 @@ export default function Explore() {
         )}
         <span aria-hidden className="w-[46px] h-[46px] rounded-full grad-btn grid place-items-center shrink-0">{search === 'listening' ? <Square size={16} /> : <Mic size={20} />}</span>
       </motion.button>
+
+      {/* Phase 4 (FEAT-031): goal tracks banner, when the server has tracks on */}
+      <GrowthExplore />
 
       <AnimatePresence initial={false}>
         {query && search === 'idle' && (

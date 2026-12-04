@@ -280,7 +280,8 @@ async function main() {
     const done = await page.evaluate(() => { const d = document.querySelector('main:not([aria-hidden]) [data-review-fixed]'); return d ? { fixed: d.getAttribute('data-review-fixed'), total: d.getAttribute('data-review-total'), left: d.getAttribute('data-review-left'), text: d.innerText } : null; });
     check('finish screen: "You fixed 1 of 1!" and "All fixed"', done && done.fixed === '1' && done.total === '1' && done.left === '0' && /You fixed 1 of 1!/.test(done.text) && /All fixed/.test(done.text), done);
     const s1 = await store(page);
-    check('clearMiss ran: no misses left', s1.course.misses.length === 0, s1.course.misses);
+    // FEAT-022: a right answer no longer deletes the item: its FSRS card is scheduled for later (it leaves once well learned)
+    check('the miss is scheduled for later (FSRS), nothing due now', s1.course.misses.length === 1 && s1.course.misses[0].c?.state === 2 && s1.course.misses[0].c.due > Date.now() + 86000000, s1.course.misses);
     check('no stars or lesson record for the mistakes lesson; old stars unchanged', !s1.course.done['review-mistakes'] && s1.course.done.u01l1.stars === 2, s1.course.done);
     check('no hearts, no XP taken or given', s1.xp === xpBefore, { before: xpBefore, after: s1.xp });
     check('no overflow at 360 px (mistakes finish)', !(await overflow(page)).length, await overflow(page));
@@ -315,7 +316,8 @@ async function main() {
     const done = await page.evaluate(() => { const d = document.querySelector('main:not([aria-hidden]) [data-review-fixed]'); return d ? { fixed: d.getAttribute('data-review-fixed'), total: d.getAttribute('data-review-total'), left: d.getAttribute('data-review-left'), text: d.innerText } : null; });
     check('"You fixed 1 of 2!" and 1 still to practise', done && done.fixed === '1' && done.total === '2' && done.left === '1' && /You fixed 1 of 2!/.test(done.text) && /1 still to practise/.test(done.text), done);
     const s = await store(page);
-    check('store: only thank-you is left (the right phrase cleared, the unknown item dropped)', s.course.misses.length === 1 && s.course.misses[0].l === 'u01l2' && s.course.misses[0].i === 'thank-you', s.course.misses);
+    const dueNow = s.course.misses.filter((m) => !m.c || m.c.due <= Date.now() + 15 * 60000);
+    check('store: thank-you is due again soon, the right phrase is scheduled later, the unknown item dropped (FEAT-022)', s.course.misses.length === 2 && dueNow.length === 1 && dueNow[0].i === 'thank-you' && s.course.misses.find((m) => m.i === 'p-hello-my-friend')?.c?.due > Date.now() + 86000000, s.course.misses);
     check('back on the path', await backToPath(page, false));
     check('the button now says 1 to practise', await page.evaluate(() => document.querySelector('main:not([aria-hidden]) [data-act="fix-mistakes"]')?.getAttribute('data-misses') === '1'));
     check('no console errors', !errors.length, errors);
@@ -381,7 +383,8 @@ async function main() {
     const picks = r.steps.filter((x) => x.startsWith('pick:')).map((x) => x.slice(5));
     check('one round = the 8 newest misses, nothing else', JSON.stringify(picks) === JSON.stringify(misses.slice(0, 8).map((m) => m.i)), picks);
     const s = await store(page);
-    check('the 8 are cleared, the 2 older ones wait', s.course.misses.length === 2 && s.course.misses.every((m) => misses.slice(8).some((x) => x.i === m.i)), s.course.misses);
+    const waiting = s.course.misses.filter((m) => !m.c || m.c.due <= Date.now());
+    check('the 8 are scheduled for later (FEAT-022), the 2 older ones are still due', s.course.misses.length === 10 && waiting.length === 2 && waiting.every((m) => misses.slice(8).some((x) => x.i === m.i)), s.course.misses);
     check('finish screen in Hindi', /आपने 8 में से 8 ठीक कीं!/.test(await page.evaluate(() => document.querySelector('main:not([aria-hidden])')?.innerText || '')));
     check('no overflow at 360 px (mistakes finish, Hindi)', !(await overflow(page)).length, await overflow(page));
     await go(page, '/home');

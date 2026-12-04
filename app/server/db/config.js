@@ -1,7 +1,7 @@
 // Database settings (FEAT-002). Read once from the environment; nothing here opens a connection.
 //
 //   DB_MODE   json | dual | mysql   (default json: the JSON files only, exactly as before)
-//   DB_STORES which stores follow DB_MODE, comma separated (known: usage, userdata). Stores not listed stay on JSON.
+//   DB_STORES which stores follow DB_MODE, comma separated (known: usage, userdata, memory). Stores not listed stay on JSON.
 //   DB_MODE_<STORE>  optional per-store override, e.g. DB_MODE_USAGE=mysql while DB_MODE=dual for the rest
 //   DB_JSON_SHADOW  in mysql mode, keep writing the JSON files too so `DB_MODE=json` is a lossless rollback (default 1;
 //                   set 0 only at the final switch, FEAT-002 M6)
@@ -10,7 +10,7 @@
 
 export const MODES = ['json', 'dual', 'mysql'];
 /** Every store that has a MySQL implementation today. Later milestones add progress, community, activity, events. */
-export const KNOWN_STORES = ['usage', 'userdata'];
+export const KNOWN_STORES = ['usage', 'userdata', 'memory'];
 
 const str = (name, def = '') => String(process.env[name] ?? def).trim();
 const int = (name, def, lo, hi) => {

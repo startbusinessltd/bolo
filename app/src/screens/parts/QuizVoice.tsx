@@ -5,7 +5,8 @@ import { Check, MicOff, Minus, RotateCcw, SkipForward, Timer, Volume2, X } from 
 import type { ReactNode } from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { Button, Chip, Dots, Img, Ring, Wave } from '@/components/ui';
-import { api, type Difficulty } from '@/lib/api';
+import { api, type Difficulty, type PronResult } from '@/lib/api';
+import { PronWords } from '@/components/PronWords';
 import { haptic } from '@/lib/store';
 import { ensureMic, listenOnce, speak, stopListening, stopSpeaking } from '@/lib/voice';
 import type { QuizItem } from '@/lib/quizbank';
@@ -47,7 +48,7 @@ export function SayRound({ item, lang, voice, last, onDone }: RoundProps & { ite
   const [phase, setPhase] = useState<SayPhase>('idle');
   const [problem, setProblem] = useState<null | 'denied' | 'silent' | 'stt'>(null);
   const [tries, setTries] = useState(0);
-  const [best, setBest] = useState<(ReturnType<typeof scoreSpeech> & { heard: string }) | null>(null);
+  const [best, setBest] = useState<(ReturnType<typeof scoreSpeech> & { heard: string; pron: PronResult | null }) | null>(null);
   const guard = useVoiceGuard();
 
   const model = async () => {
@@ -64,10 +65,14 @@ export function SayRound({ item, lang, voice, last, onDone }: RoundProps & { ite
     if (!guard.ok(my)) return;
     if (!res.blob) { setProblem('silent'); setPhase(best ? 'done' : 'idle'); return; }
     setPhase('scoring');
-    const heard = (await api.stt(res.blob, lang)).trim();
+    // FEAT-022: graded from what the speech service heard; a mumbled word costs points even when its text matched
+    const r = await api.sttScored(res.blob, lang, item.text).catch(() => null);
+    const heard = (r?.text ?? '').trim();
     if (!guard.ok(my)) return;
     if (!heard) { setProblem('stt'); setPhase(best ? 'done' : 'idle'); return; }
-    const s = { ...scoreSpeech(item.text, heard), heard };
+    const text = scoreSpeech(item.text, heard);
+    const pron = r?.pron?.measured && r.pron.words.length ? r.pron : null;
+    const s = { ...text, score: pron ? Math.min(text.score, pron.score) : text.score, heard, pron };
     haptic(s.score >= SAY_PASS ? 12 : [20, 40, 20]);
     setTries((n) => n + 1);
     setBest((b) => (b && b.score >= s.score ? b : s));
@@ -88,7 +93,7 @@ export function SayRound({ item, lang, voice, last, onDone }: RoundProps & { ite
   const bar = phase === 'done' && best
     ? <FeedbackBar tone={passed ? 'mint' : 'rose'} title={passed ? t('quiz.clearCorrectBang') : t('quiz.almost')}
       action={<><ToneButton tone={passed ? 'mint' : 'coral'} onClick={finish}>{last ? t('quiz.seeResults') : t('quiz.continue')}</ToneButton>{canRetry && <Button variant="ghost" icon={<RotateCcw size={18} />} onClick={record}>{t('quiz.tryOnceMore')}</Button>}</>}>
-      {t('quiz.sayMatched', { score: best.score, pass: SAY_PASS })}
+      {best.pron ? t('quiz.sayClear', { score: best.score, pass: SAY_PASS }) : t('quiz.sayMatched', { score: best.score, pass: SAY_PASS })}
     </FeedbackBar>
     : undefined;
 
@@ -100,7 +105,9 @@ export function SayRound({ item, lang, voice, last, onDone }: RoundProps & { ite
       </div>
 
       <div className="glass rounded-2xl border-2 p-5">
-        {best && phase === 'done'
+        {best && phase === 'done' && best.pron
+          ? <PronWords words={best.pron.words} labels={{ clear: t('quiz.pron.clear'), unclear: t('quiz.pron.unclear'), missed: t('quiz.pron.missed') }} onPlay={(w) => void speak(w, { lang, voice, rate: 0.85 })} />
+          : best && phase === 'done'
           ? <div className="flex flex-wrap gap-1.5" aria-label={t('quiz.wordByWord')}>{best.words.map((w, i) => (
             <span key={i} className={`inline-flex items-center gap-1 h-9 px-2.5 rounded-xl border-2 text-[15px] font-bold ${w.hit ? 'border-mint/50 bg-mint/10 text-mint' : 'border-rose/50 bg-rose/10 text-rose'}`}>
               {w.hit ? <Check size={13} aria-label={t('quiz.heardMark')} /> : <X size={13} aria-label={t('quiz.missedMark')} />}{w.w}

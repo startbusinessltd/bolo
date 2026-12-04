@@ -7,7 +7,8 @@ import { Aurora, Button, Card, Chip, Screen, Toggle, Wave, item, spring, stagger
 import { api } from '@/lib/api';
 import { haptic, measuredLevel, useStore } from '@/lib/store';
 import { ensureMic, listenOnce, stopListening } from '@/lib/voice';
-import { MIC_BLOCKED_SHORT } from '@/native';
+import { useT } from '@/lib/i18n';
+import { IS_APP } from '@/native';
 import { StepBar } from './parts/OnboardParts';
 
 type MicState = 'idle' | 'listening' | 'thinking' | 'miss' | 'denied' | 'down';
@@ -24,6 +25,7 @@ function extractName(text: string): string {
 
 export default function Account() {
   const navigate = useNavigate();
+  const t = useT();
   const [params] = useSearchParams();
   const fromProfile = params.get('from') === 'profile';   // opened later from the profile to add or change the name
   const set = useStore((s) => s.set);
@@ -54,7 +56,7 @@ export default function Account() {
   };
   const saveWeekly = (v: boolean) => { setWeekly(v); try { localStorage.setItem(WEEKLY_KEY, v ? '1' : '0'); } catch { /* storage unavailable */ } };
 
-  const hint = { idle: name ? 'Nice to meet you.' : 'Tap the mic and say your first name.', listening: 'Listening… tap to finish.', thinking: 'Got it, one second…', miss: 'Didn’t catch that. Tap and say it again, or go on without a name.', denied: `${MIC_BLOCKED_SHORT} Or go on without a name.`, down: 'Bolo could not listen just now. Try again, or go on without a name.' }[mic];
+  const hint = t(({ idle: name ? 'account.hint.named' : 'account.hint.idle', listening: 'account.hint.listening', thinking: 'account.hint.thinking', miss: 'account.hint.miss', denied: IS_APP ? 'account.hint.deniedApp' : 'account.hint.deniedWeb', down: 'account.hint.down' } as const)[mic]);
   const stuck = mic === 'miss' || mic === 'denied' || mic === 'down';
   // Nobody is held here: the name is optional and can be added later from the profile.
   const go = (withName: boolean) => {
@@ -69,23 +71,23 @@ export default function Account() {
   return (
     <Screen back
       footer={
-        <Button disabled={!name} onClick={() => go(true)}>{fromProfile ? 'Save name' : 'Save & continue'}</Button>
+        <Button disabled={!name} onClick={() => go(true)}>{fromProfile ? t('account.saveName') : t('account.saveContinue')}</Button>
       }>
       <Aurora />
       <motion.div variants={stagger} initial="hidden" animate="show" className="pb-6 flex flex-col gap-4">
         {!fromProfile && <StepBar step={6} />}
 
         <motion.div variants={item} className={fromProfile ? '' : '-mt-2'}>
-          <h1 className="font-display font-extrabold text-[28px] leading-[1.15] tracking-tight text-ink">{fromProfile ? 'Your name' : 'Keep what you earned'}</h1>
-          <p className="text-[15px] text-muted mt-1.5">No forms, no typing. Just say your name.</p>
+          <h1 className="font-display font-extrabold text-[28px] leading-[1.15] tracking-tight text-ink">{fromProfile ? t('account.titleName') : t('account.title')}</h1>
+          <p className="text-[15px] text-muted mt-1.5">{t('account.lead')}</p>
         </motion.div>
 
         {earned && (
-          <motion.section variants={item} className="grad-btn rounded-[24px] px-4 py-3.5 flex items-center gap-3.5 shadow-glow" aria-label="What you have so far">
+          <motion.section variants={item} className="grad-btn rounded-[24px] px-4 py-3.5 flex items-center gap-3.5 shadow-glow" aria-label={t('account.earnedLabel')}>
             <span className="btn-mango shrink-0 w-14 h-14 rounded-[18px] grid place-items-center font-display font-extrabold text-[22px]">{earned.level}</span>
             <ul className="flex-1 min-w-0 grid grid-cols-2 gap-x-3 gap-y-1.5">
-              {['Learning DNA', '5 skill scores', 'First goal'].map((t) => (
-                <li key={t} className="flex items-center gap-1.5 text-[13px] font-bold font-display min-w-0"><Check size={15} strokeWidth={3} className="text-mint shrink-0" aria-hidden /><span className="truncate">{t}</span></li>
+              {[t('account.earned.dna'), t('account.earned.scores'), t('account.earned.goal')].map((x) => (
+                <li key={x} className="flex items-center gap-1.5 text-[13px] font-bold font-display min-w-0"><Check size={15} strokeWidth={3} className="text-mint shrink-0" aria-hidden /><span className="truncate">{x}</span></li>
               ))}
             </ul>
           </motion.section>
@@ -95,11 +97,11 @@ export default function Account() {
           <div className="self-stretch flex items-center gap-3 text-left">
             <span className="w-11 h-11 rounded-[14px] grid place-items-center shrink-0 bg-cyan/10 text-cyan"><Mic size={20} /></span>
             <div className="min-w-0">
-              <div className="font-display text-[11px] font-extrabold tracking-[0.08em] text-muted">SAY YOUR NAME</div>
-              <div className="font-display font-extrabold text-[17px] text-ink">So Bolo knows what to call you</div>
+              <div className="font-display text-[11px] font-extrabold tracking-[0.08em] text-muted">{t('account.sayEyebrow')}</div>
+              <div className="font-display font-extrabold text-[17px] text-ink">{t('account.sayTitle')}</div>
             </div>
           </div>
-          <motion.button whileTap={{ scale: 0.94 }} transition={spring} onClick={() => { haptic(); void listen(); }} aria-label={mic === 'listening' ? 'Stop listening' : 'Say your name'}
+          <motion.button whileTap={{ scale: 0.94 }} transition={spring} onClick={() => { haptic(); void listen(); }} aria-label={mic === 'listening' ? t('language.micStop') : t('account.micSay')}
             className={`w-[76px] h-[76px] rounded-full grid place-items-center mt-5 transition-opacity ${mic === 'listening' ? 'btn-mint' : 'grad-btn lip'} ${mic === 'thinking' ? 'opacity-60' : ''}`}>
             {mic === 'listening' ? <Square size={26} /> : <Mic size={30} />}
           </motion.button>
@@ -111,27 +113,27 @@ export default function Account() {
             </AnimatePresence>
           </div>
           <p className={`text-[14px] mt-1 max-w-[270px] ${stuck ? 'text-amber' : 'text-muted'}`} aria-live="polite">{hint}</p>
-          {(name || stuck) && mic !== 'listening' && mic !== 'thinking' && <Chip className="mt-4 !bg-cyan/10 !border-cyan/30 !text-cyan font-display !font-extrabold" icon={<RotateCcw size={15} />} onClick={() => void listen()}>Try again</Chip>}
+          {(name || stuck) && mic !== 'listening' && mic !== 'thinking' && <Chip className="mt-4 !bg-cyan/10 !border-cyan/30 !text-cyan font-display !font-extrabold" icon={<RotateCcw size={15} />} onClick={() => void listen()}>{t('permission.retry')}</Chip>}
           {!name && !fromProfile && mic !== 'listening' && mic !== 'thinking' && (
-            <button onClick={() => { haptic(); go(false); }} className={`min-h-[48px] mt-1 px-4 text-[14px] underline underline-offset-4 decoration-ink/20 ${stuck ? 'text-ink font-semibold' : 'text-muted'}`}>Continue without a name</button>
+            <button onClick={() => { haptic(); go(false); }} className={`min-h-[48px] mt-1 px-4 text-[14px] underline underline-offset-4 decoration-ink/20 ${stuck ? 'text-ink font-semibold' : 'text-muted'}`}>{t('account.noName')}</button>
           )}
         </Card>
 
         <motion.div variants={item} className="glass rounded-[24px] px-4 py-3.5 flex items-center gap-3">
           <span className="w-11 h-11 rounded-[14px] grid place-items-center shrink-0 bg-cyan/10 text-cyan"><Smartphone size={20} /></span>
           <div className="flex-1 min-w-0">
-            <div className="font-display text-[11px] font-extrabold tracking-[0.08em] text-muted">SIGNED IN WITH YOUR NUMBER</div>
-            <div className="font-display font-extrabold text-[17px] text-ink tabular-nums truncate">{masked || 'Your mobile number'}</div>
+            <div className="font-display text-[11px] font-extrabold tracking-[0.08em] text-muted">{t('account.signedIn')}</div>
+            <div className="font-display font-extrabold text-[17px] text-ink tabular-nums truncate">{masked || t('account.yourNumber')}</div>
           </div>
-          <span className="shrink-0 px-2.5 py-1.5 rounded-[10px] bg-mint/15 text-mint text-[12px] font-display font-extrabold">Saved</span>
+          <span className="shrink-0 px-2.5 py-1.5 rounded-[10px] bg-mint/15 text-mint text-[12px] font-display font-extrabold">{t('account.saved')}</span>
         </motion.div>
 
         <motion.div variants={item} className="hairline rounded-[20px] pl-4 pr-2 py-2 flex items-center gap-3">
           <div className="flex-1 min-w-0">
-            <div className="font-display font-extrabold text-[14px] text-ink">Weekly progress summary</div>
-            <div className="text-[12px] text-muted">Optional · a short recap every Sunday</div>
+            <div className="font-display font-extrabold text-[14px] text-ink">{t('account.weekly')}</div>
+            <div className="text-[12px] text-muted">{t('account.weeklySub')}</div>
           </div>
-          <Toggle on={weekly} onChange={saveWeekly} label="Weekly progress summary" />
+          <Toggle on={weekly} onChange={saveWeekly} label={t('account.weekly')} />
         </motion.div>
       </motion.div>
     </Screen>

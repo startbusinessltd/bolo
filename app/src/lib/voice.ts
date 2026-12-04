@@ -4,9 +4,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { motionValue } from 'framer-motion';
 import { ApiError, api, isDailyLimit, timedFetch, whyFailed, type ChatReply, type FailKind } from './api';
 import { apiUrl, authHeaders, sessionExpired } from './config';
+import { audioGet, audioKeep } from './audioCache';
 import { logEvent, type EventProps } from './events';
 import { tutorProfile, useStore, voiceOf, type Correction, type Turn } from './store';
 import type { Companion } from './data';
+import { bargeDetector, startVad, vadSupported, type VadHandle } from './vad';
 
 /** 0..1 live levels. Use with framer-motion (`useTransform`, `style`) — they never trigger re-renders. */
 export const micLevel = motionValue(0);
@@ -38,6 +40,18 @@ let mp3State: 'unknown' | 'ok' | 'bad' = (() => {
 const isMp3 = (b: ArrayBuffer) => { const u = new Uint8Array(b, 0, Math.min(3, b.byteLength)); return (u[0] === 0x49 && u[1] === 0x44 && u[2] === 0x33) || (u[0] === 0xff && (u[1] & 0xe0) === 0xe0); };
 async function mp3Decodes(b: ArrayBuffer): Promise<boolean> { try { await audioCtx().decodeAudioData(b.slice(0)); return true; } catch { return false; } }
 
+/**
+ * FEAT-022 Part 5: speech for one piece, from the audio saved for the offline lessons when it is there (no network needed),
+ * else fetchTts(); audio that belongs to the saved lessons is kept. Kept outside fetchTts() on purpose (that function is
+ * also changed by other work).
+ */
+async function speechBytes(text: string, lang: string, voice: string): Promise<ArrayBuffer | null> {
+  const saved = await audioGet(lang, voice, text).catch(() => null);
+  if (saved) return saved;
+  const buf = await fetchTts(text, lang, voice);
+  if (buf) audioKeep(lang, voice, text, buf);   // kept only when it belongs to the saved lessons
+  return buf;
+}
 /** Audio bytes (MP3 or WAV) for one piece of speech (null = Mithi cannot do it, use the device voice). Same request twice shares one download. */
 function fetchTts(text: string, lang: string, voice: string): Promise<ArrayBuffer | null> {
   const key = `${lang}|${voice}|${text}`;
@@ -111,7 +125,7 @@ export async function speak(text: string, opts: { lang?: string; voice?: string;
   const chunks = opts.chunks?.length ? opts.chunks : chunkSpeech(clean);
   // ask for the first two pieces at once: the server makes them one after the other, so the second is
   // usually ready by the time the first has played
-  const want = (i: number) => (i < chunks.length ? fetchTts(chunks[i], lang, voice) : null);
+  const want = (i: number) => (i < chunks.length ? speechBytes(chunks[i], lang, voice) : null);
   const asked0 = performance.now();
   let next = want(0); let after = want(1);
   let started = false;
@@ -141,7 +155,7 @@ function speechQueue(opts: { lang: string; voice: string; rate?: number; onStart
   const rate = opts.rate ?? useStore.getState().settings.speed;
   const pieces: string[] = []; const wavs: Promise<ArrayBuffer | null>[] = [];
   let ended = false; let wake: (() => void) | null = null; let at = 0; let asked0 = 0; let started = false;
-  const want = (i: number) => { if (i < pieces.length && !wavs[i]) { if (i === 0) asked0 = performance.now(); wavs[i] = fetchTts(pieces[i], opts.lang, opts.voice); } };
+  const want = (i: number) => { if (i < pieces.length && !wavs[i]) { if (i === 0) asked0 = performance.now(); wavs[i] = speechBytes(pieces[i], opts.lang, opts.voice); } };
   const poke = () => { const w = wake; wake = null; w?.(); };
   const onStart = () => { if (!started && my === speakSeq) { started = true; opts.onStart?.(); } };
   const done = (async () => {
@@ -233,7 +247,44 @@ export async function ensureMic(): Promise<boolean> {
     return true;
   } catch (e) { lastMicProblem = micProblemOf(e); useStore.getState().set({ micGranted: false }); return false; }
 }
-export function releaseMic() { stream?.getTracks().forEach((t) => t.stop()); stream = null; analyser = null; micLevel.set(0); }
+export function releaseMic() { dropBarge(); stream?.getTracks().forEach((t) => t.stop()); stream = null; analyser = null; micLevel.set(0); }
+
+const recMime = () => (MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' : '');
+
+// FEAT-022 Part 3: the recording started the moment the learner talked over Kai. It begins with the last ~0.6 s heard before the
+// barge-in was decided (the pre-roll) followed by the live microphone delayed by the same time, so the first words are kept;
+// listenOnce() takes it over and stops it `tailMs` after the end of speech (that delay) so the last words are kept too.
+interface BargeRec { rec: MediaRecorder; chunks: BlobPart[]; tailMs: number; at: number; done: () => void; }
+let barge: BargeRec | null = null;
+function dropBarge() { const b = barge; barge = null; if (!b) return; b.rec.onstop = null; try { b.rec.stop(); } catch { /* not recording */ } b.done(); }
+function startBargeRec(pre: { samples: Float32Array; rate: number } | null) {
+  dropBarge();
+  if (!stream || typeof MediaRecorder === 'undefined') return;
+  const mime = recMime(); const opts = mime ? { mimeType: mime } : undefined;
+  const nodes: AudioNode[] = []; const done = () => { for (const n of nodes) { try { n.disconnect(); } catch { /* gone */ } } };
+  let rec: MediaRecorder; let tailMs = 0;
+  try {
+    const ac = audioCtx();
+    if (!pre || !pre.samples.length || typeof ac.createMediaStreamDestination !== 'function') throw new Error('no pre-roll');
+    const dest = ac.createMediaStreamDestination();
+    const buf = ac.createBuffer(1, pre.samples.length, pre.rate); buf.getChannelData(0).set(pre.samples);
+    const old = ac.createBufferSource(); old.buffer = buf;
+    const live = ac.createMediaStreamSource(stream); const delay = ac.createDelay(2);
+    tailMs = Math.round((pre.samples.length / pre.rate) * 1000); delay.delayTime.value = tailMs / 1000;
+    old.connect(dest); live.connect(delay); delay.connect(dest); nodes.push(old, live, delay);
+    rec = new MediaRecorder(dest.stream, opts); old.start();
+  } catch {
+    done(); nodes.length = 0; tailMs = 0;
+    try { rec = new MediaRecorder(stream, opts); } catch { return; }   // no pre-roll: record from now on
+  }
+  const b: BargeRec = { rec, chunks: [], tailMs, at: performance.now(), done };
+  rec.ondataavailable = (e) => { if (e.data.size) b.chunks.push(e.data); };
+  try { rec.start(250); } catch { done(); return; }
+  barge = b;
+  // nobody took it over (the call ended, the loop stopped): throw it away
+  window.setTimeout(() => { if (barge === b) dropBarge(); }, 4000);
+}
+const takeBarge = (): BargeRec | null => { const b = barge; barge = null; return b && b.rec.state === 'recording' ? b : (b?.done(), null); };
 
 function rms(): number {
   if (!analyser) return 0;
@@ -273,16 +324,19 @@ export function listenOnce(opts: { noSpeechMs?: number; endSilenceMs?: number; m
   const noSpeechMs = opts.noSpeechMs ?? 9000, endSilenceMs = opts.endSilenceMs ?? 1300, maxMs = opts.maxMs ?? 30000;
   return new Promise((resolve) => {
     if (!stream) return resolve({ blob: null, reason: 'cancel' });
-    const mime = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' : '';
-    const rec = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
-    const chunks: BlobPart[] = [];
-    let spoke = false, loudMs = 0, quietMs = 0, reason: ListenResult['reason'] = 'speech', keepAudio = true, ended = false;
+    // FEAT-022: the learner already started talking over Kai: carry on with that recording (it holds the first words)
+    const b = takeBarge();
+    const mime = recMime();
+    const rec = b ? b.rec : new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
+    const chunks: BlobPart[] = b ? b.chunks : [];
+    let spoke = !!b, loudMs = 0, quietMs = 0, reason: ListenResult['reason'] = 'speech', keepAudio = true, ended = false;
     // FEAT-001: voice so far, start of the current stretch of voice (dips under 200 ms between syllables do not end it), long pauses
-    let voiced = 0, runStart = 0, lastLoud = 0, gaps = 0, endAt = 0, decidedAt = 0;
+    let voiced = b ? 300 : 0, runStart = b ? b.at - 300 : 0, lastLoud = b ? performance.now() : 0, gaps = 0, endAt = 0, decidedAt = 0;
     const t0 = performance.now(); let last = t0; let raf = 0; let floor = 0.012;
     rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
-    rec.onstop = () => { cancelAnimationFrame(raf); micLevel.set(0); cancelListen = null; resolve({ blob: keepAudio && spoke && chunks.length ? new Blob(chunks, { type: rec.mimeType || 'audio/webm' }) : null, reason, speechEndAt: endAt, detectedAt: decidedAt }); };
-    const end = (r: ListenResult['reason'], keep = true) => { if (ended) return; ended = true; reason = r; keepAudio = keep; decidedAt = performance.now(); endAt = endAt || decidedAt; try { rec.stop(); } catch { resolve({ blob: null, reason: r }); } };
+    rec.onstop = () => { b?.done(); cancelAnimationFrame(raf); micLevel.set(0); cancelListen = null; resolve({ blob: keepAudio && spoke && chunks.length ? new Blob(chunks, { type: rec.mimeType || 'audio/webm' }) : null, reason, speechEndAt: endAt, detectedAt: decidedAt }); };
+    // a barge-in recording runs `tailMs` behind the microphone: stop it that much later so the last words are in it
+    const end = (r: ListenResult['reason'], keep = true) => { if (ended) return; ended = true; cancelAnimationFrame(raf); reason = r; keepAudio = keep; decidedAt = performance.now(); endAt = endAt || decidedAt; const halt = () => { try { rec.stop(); } catch { resolve({ blob: null, reason: r }); } }; if (b?.tailMs && keep) window.setTimeout(halt, b.tailMs); else halt(); };
     cancelListen = (keep: boolean) => { if (keep) spoke = spoke || chunks.length > 0 || true; end(keep ? 'speech' : 'cancel', keep); };
     const tick = () => {
       const now = performance.now(); const dt = now - last; last = now;
@@ -300,7 +354,8 @@ export function listenOnce(opts: { noSpeechMs?: number; endSilenceMs?: number; m
       if (now - t0 > maxMs) return end('max');
       raf = requestAnimationFrame(tick);
     };
-    rec.start(250); tick();
+    if (!b) rec.start(250);
+    tick();
   });
 }
 
@@ -339,7 +394,7 @@ export function voiceCaps(): Promise<VoiceCaps> {
 const streamOff = () => { capsP = Promise.resolve(OFF); };
 
 /** performance.now() marks of one spoken turn. Only numbers leave the phone (event voice_turn), never text or audio. */
-interface TurnMarks { stream: boolean; speechEndAt: number; detectedAt: number; sttAt?: number; sttDone?: number; askAt?: number; replyAt?: number; ttsMs?: number; audioAt?: number; meta?: StreamMeta | null; degraded?: boolean; cut?: boolean; }
+interface TurnMarks { stream: boolean; speechEndAt: number; detectedAt: number; sttAt?: number; sttDone?: number; askAt?: number; replyAt?: number; ttsMs?: number; audioAt?: number; meta?: StreamMeta | null; degraded?: boolean; cut?: boolean; cutBy?: 'voice' | 'tap'; }
 interface StreamMeta { ttftMs?: number | null; llmMs?: number; provider?: string | null; model?: string | null; }
 function reportTurn(m: TurnMarks) {
   const props: EventProps = { stream: m.stream };
@@ -350,6 +405,7 @@ function reportTurn(m: TurnMarks) {
   if (m.meta) { put('ttftMs', m.meta.ttftMs); put('llmMs', m.meta.llmMs); put('provider', m.meta.provider); put('model', m.meta.model); }
   if (m.degraded) props.degraded = true;
   if (m.cut) props.cut = true;
+  if (m.cut && m.cutBy) props.cutBy = m.cutBy;        // FEAT-022: the learner talked over Kai ('voice') or tapped ('tap')
   // 'voice_turn' is on the server allow-list (server/events.js); logEvent honours the learner's analytics opt-out
   logEvent('voice_turn', props);
 }
@@ -434,6 +490,11 @@ export function useConversation(opts: ConversationOptions) {
   const [misses, setMisses] = useState(0);
   const [seconds, setSeconds] = useState(0);
   const [micOk, setMicOk] = useState(true);
+  // FEAT-022 Part 3: the voice detector runs, so talking over Kai interrupts him (false = tap only)
+  const [bargeIn, setBargeIn] = useState(false);
+  const vad = useRef<VadHandle | null>(null); const vadStream = useRef<MediaStream | null>(null);
+  const phaseRef = useRef<Phase>('idle'); phaseRef.current = phase;
+  const cutBy = useRef<'voice' | 'tap' | null>(null);
   // The tutor or the speech service could not be reached. The loop stops and says so: it never pretends to listen
   // and never makes up a reply. `retry()` picks up exactly where it stopped.
   // 'limit' = today's free AI allowance is used up: retrying cannot work, so the screen offers Close instead.
@@ -449,7 +510,36 @@ export function useConversation(opts: ConversationOptions) {
   const push = (t: Turn) => { turnsRef.current = [...turnsRef.current, t]; setTurns(turnsRef.current); };
 
   useEffect(() => { if (phase === 'idle' || phase === 'paused') return; const id = window.setInterval(() => setSeconds((s) => s + 1), 1000); return () => clearInterval(id); }, [phase]);
-  useEffect(() => () => { alive.current = false; endStream('drop'); stopSpeaking(); stopListening(false); }, []);
+  useEffect(() => () => { alive.current = false; endStream('drop'); stopSpeaking(); stopListening(false); stopVad(); }, []);
+
+  const stopVad = () => { vad.current?.stop(); vad.current = null; setBargeIn(false); };
+  /** FEAT-022: talking over Kai = what a tap does, then listening at once with the words already heard kept. */
+  const bargeNow = () => {
+    if (phaseRef.current !== 'speaking' || !alive.current) return;
+    startBargeRec(vad.current?.preroll(600) ?? null);
+    cutBy.current = 'voice'; endStream('cut'); stopSpeaking();
+    phaseRef.current = 'listening'; setPhase('listening');
+  };
+  /** Start the voice detector on the call's microphone (only when this phone can; it loads its files now, not at app start). */
+  const armVad = () => {
+    if (vad.current && vadStream.current === stream) return;
+    if (vad.current) stopVad();                                     // the microphone was opened again: follow the new one
+    if (!stream || !vadSupported()) return;
+    vadStream.current = stream;
+    const det = bargeDetector(); let was: Phase = 'idle';
+    const h = startVad(stream, {
+      ctx: audioCtx(),
+      active: () => phaseRef.current === 'speaking',                // the model runs only while Kai speaks (saves battery)
+      onFrame: (prob, level) => {
+        const ph = phaseRef.current;
+        if (ph !== was) { was = ph; det.reset(); }
+        if (ph === 'speaking' && det.feed({ prob, rms: level, out: outLevel.get() })) { det.reset(); bargeNow(); }
+      },
+      onFail: () => { if (vad.current === h) { vad.current = null; setBargeIn(false); } },
+    });
+    vad.current = h;
+    void h.ready.then((ok) => { if (vad.current === h) setBargeIn(ok); });
+  };
 
   const pendingSay = useRef<string | null>(null);
   const tutorSay = useCallback(async (text: string, m?: TurnMarks) => {
@@ -529,9 +619,10 @@ export function useConversation(opts: ConversationOptions) {
   /** Ask the tutor for its reply to the conversation so far (the last turn is the learner's). `m` = timing marks of a spoken turn. */
   const ask = useCallback(async (m?: TurnMarks) => {
     if (!alive.current) return;
-    setPhase('thinking'); setSuggestions([]);
+    setPhase('thinking'); setSuggestions([]); cutBy.current = null;
     const caps = await voiceCaps();
     if (caps.stream) await askStream(m); else await askWhole(m);
+    if (m && cutBy.current) { m.cut = true; m.cutBy = cutBy.current; }
     if (m) reportTurn(m);
   }, [askStream, askWhole]);
 
@@ -545,6 +636,7 @@ export function useConversation(opts: ConversationOptions) {
     if (busy.current) return; busy.current = true;
     while (alive.current && !paused.current) {
       if (!(await ensureMic())) { setMicOk(false); micRef.current = false; setPhase('idle'); break; }
+      armVad();
       setPhase('listening');
       const caps = await voiceCaps();
       // streaming on: the adaptive end-of-speech wait from the server; off: the fixed 1.3 s as always
@@ -587,6 +679,7 @@ export function useConversation(opts: ConversationOptions) {
     if (alive.current) return; alive.current = true; paused.current = false; audioCtx();
     void voiceCaps();                                             // FEAT-001: find out early whether this server streams
     const ok = await ensureMic(); setMicOk(ok); micRef.current = ok;
+    if (ok) armVad();
     if (!(await greet()) || !alive.current) return;
     if (ok) void loop(); else setPhase('idle');
   }, [loop, greet]);
@@ -614,7 +707,7 @@ export function useConversation(opts: ConversationOptions) {
   }, [loop, respond]);
 
   /** Tap while the companion talks to interrupt it; tap while listening to finish your turn now. */
-  const interrupt = useCallback(() => { if (phase === 'speaking') { endStream('cut'); stopSpeaking(); } else if (phase === 'listening') stopListening(true); }, [phase]);
+  const interrupt = useCallback(() => { if (phase === 'speaking') { cutBy.current = 'tap'; endStream('cut'); stopSpeaking(); } else if (phase === 'listening') stopListening(true); }, [phase]);
 
   const pause = useCallback(() => { paused.current = true; stopSpeaking(); stopListening(false); setPhase('paused'); }, []);
   const resume = useCallback(async () => {
@@ -623,7 +716,7 @@ export function useConversation(opts: ConversationOptions) {
     if (p) await tutorSay(p);
     if (alive.current && !paused.current) void loop();
   }, [loop, tutorSay]);
-  const stop = useCallback(() => { alive.current = false; paused.current = false; busy.current = false; stuckAt.current = null; endStream('drop'); stopSpeaking(); stopListening(false); setTrouble(null); setPhase('idle'); return turnsRef.current; }, []);
+  const stop = useCallback(() => { alive.current = false; paused.current = false; busy.current = false; stuckAt.current = null; endStream('drop'); stopSpeaking(); stopListening(false); stopVad(); dropBarge(); setTrouble(null); setPhase('idle'); return turnsRef.current; }, []);
   /** Repeat the companion's last line slowly; the mic waits until it finishes. */
   const replay = useCallback(async () => {
     const last = [...turnsRef.current].reverse().find((t) => t.role === 'assistant');
@@ -634,5 +727,5 @@ export function useConversation(opts: ConversationOptions) {
     paused.current = false; busy.current = false; void loop();
   }, [loop]);
 
-  return { phase, turns, suggestions, correction, clearCorrection: () => setCorrection(null), misses, seconds, micOk, trouble, retry, start, stop, say, interrupt, pause, resume, replay };
+  return { phase, turns, suggestions, correction, clearCorrection: () => setCorrection(null), misses, seconds, micOk, bargeIn, trouble, retry, start, stop, say, interrupt, pause, resume, replay };
 }

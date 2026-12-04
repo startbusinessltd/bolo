@@ -393,6 +393,11 @@ export default function Live() {
                       <Wave bars={7} height={20} level={micLevel} color="rgb(var(--mint))" />{tl('live.listeningAnytime')}
                     </motion.div>
                   )}
+                  {c.phase === 'speaking' && c.bargeIn && !hold && (
+                    <motion.div key="barge" data-barge-hint initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="text-muted text-[12px] font-semibold">
+                      Just start talking to interrupt
+                    </motion.div>
+                  )}
                 </AnimatePresence>
               </div>
             </div>

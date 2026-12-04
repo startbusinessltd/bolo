@@ -9,7 +9,8 @@ import { Mic, MicOff, Volume2 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Button } from '@/components/ui';
 import { MiniOrb } from '@/components/Orb';
-import { api } from '@/lib/api';
+import { api, type PronResult } from '@/lib/api';
+import { PronWords } from '@/components/PronWords';
 import { ensureMic, listenOnce, speak, stopListening, stopSpeaking } from '@/lib/voice';
 import { feedback, POP, praise } from '@/lib/course/feedback';
 import { builtInEnglish, unitConcepts } from '@/lib/course/loader';
@@ -23,6 +24,8 @@ export type Step =
   | { kind: 'pick'; id: string; key: string; retry: number; lesson?: string }
   | { kind: 'say'; id: string; key: string; phrase: boolean; lesson?: string }
   | { kind: 'build'; id: string; key: string; retry: number; lesson?: string }
+  /** FEAT-022: a sentence Kai corrected in a talk ("Fix my mistakes"): say the right version */
+  | { kind: 'fix'; id: string; key: string; lesson?: string; wrong: string; right: string; note: string }
   | { kind: 'recap'; key: string };
 /** What a step reports when it is left: right / wrong (tap steps), passed / gave-up (say steps), unscored (listen and repeat, recap). */
 export type StepResult = 'right' | 'wrong' | 'passed' | 'gave-up' | 'unscored';
@@ -291,16 +294,20 @@ export function BuildStep({ ctx, step, onDone }: { ctx: LessonCtx; step: Extract
 
 // ------------------------------------------------------------------ say it (or listen and repeat)
 type SayPhase = 'idle' | 'recording' | 'checking' | 'result';
-export function SayStep({ ctx, step, onDone }: { ctx: LessonCtx; step: Extract<Step, { kind: 'say' }>; onDone: (r: StepResult) => void }) {
-  const w = step.phrase ? undefined : wordOf(ctx, step.id);
-  const p = step.phrase ? phraseOf(ctx, step.id) : undefined;
-  const text = w ? w.text : p ? phraseText(p) : '';
+export function SayStep({ ctx, step, onDone }: { ctx: LessonCtx; step: Extract<Step, { kind: 'say' | 'fix' }>; onDone: (r: StepResult) => void }) {
+  // FEAT-022: a 'fix' step is a corrected sentence from a talk: the right version is the target, scored like a phrase
+  const fix = step.kind === 'fix' ? step : null;
+  const w = fix || (step.kind === 'say' && step.phrase) ? undefined : wordOf(ctx, step.id);
+  const p = !fix && step.kind === 'say' && step.phrase ? phraseOf(ctx, step.id) : undefined;
+  const text = fix ? fix.right : w ? w.text : p ? phraseText(p) : '';
   const concept = w ? conceptOf(ctx, w.id) : undefined;
   const [phase, setPhase] = useState<SayPhase>('idle');
   const [tries, setTries] = useState(0);
   const [heard, setHeard] = useState<string | null>(null);
   const [passed, setPassed] = useState(false);
   const [silent, setSilent] = useState(false);
+  /** FEAT-022: each target word graded from what the speech service heard (null = not available) */
+  const [pron, setPron] = useState<PronResult | null>(null);
   const g = useRef({ alive: true, id: 0 });
   useEffect(() => { const s = g.current; s.alive = true; say(ctx, text); return () => { s.alive = false; s.id++; stopListening(false); stopSpeaking(); }; /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [step.key]);
   const listenMode = ctx.noSpeech !== null;
@@ -315,22 +322,26 @@ export function SayStep({ ctx, step, onDone }: { ctx: LessonCtx; step: Extract<S
     if (!ok()) return;
     if (!res.blob) { setSilent(true); setPhase(tries ? 'result' : 'idle'); return; }   // silence is not counted as a try
     setPhase('checking');
-    let got = '';
-    try { got = (await api.sttStrict(res.blob, ctx.lang)).trim(); } catch { if (ok()) ctx.stopSpeech('stt'); return; }
+    let got = ''; let graded: PronResult | null = null;
+    // FEAT-022: the target goes with the recording so every word is graded from what was heard (never used as a hint to the speech service)
+    try { const r = await api.sttScored(res.blob, ctx.lang, text); got = r.text.trim(); graded = r.pron; } catch { if (ok()) ctx.stopSpeech('stt'); return; }
     if (!ok()) return;
-    const pass = w ? wordPasses(w.text, w.roman, got) : p ? phrasePasses(p, got) : false;
-    setHeard(got); setTries((n) => n + 1); setPassed(pass); setPhase('result');
+    // passing stays lenient (D7): the text decides; the colours below say honestly how clearly each word was heard
+    const pass = fix ? scoreSpeech(fix.right, got).score >= PHRASE_PASS : w ? wordPasses(w.text, w.roman, got) : p ? phrasePasses(p, got) : false;
+    setHeard(got); setPron(got && graded && graded.words.length ? graded : null); setTries((n) => n + 1); setPassed(pass); setPhase('result');
     feedback(pass ? 'correct' : 'wrong');
   };
 
   const picture = concept ? <div className="grid place-items-center py-2"><Picture concept={concept} alt={meaningOf(ctx, concept.id)} size={96} /></div> : null;
-  const meaning = <p className="text-[18px] text-muted leading-snug">{w ? meaningOf(ctx, w.id) : p ? pickMeaning(p.meaning, ctx.meaningLang) : ''}</p>;
+  const meaning = fix
+    ? <div className="space-y-1" data-fix-wrong><p className="text-[16px] text-muted leading-snug">{fmt(ctx.L.youSaid, { x: '' })}<span className="line-through decoration-rose/70">{fix.wrong}</span></p>{fix.note && <p className="text-[16px] text-muted leading-snug">{fix.note}</p>}</div>
+    : <p className="text-[18px] text-muted leading-snug">{w ? meaningOf(ctx, w.id) : p ? pickMeaning(p.meaning, ctx.meaningLang) : ''}</p>;
 
   if (listenMode) {
     const note = { none: '', chose: '', mic: ctx.L.micOff, stt: ctx.L.sttDown }[ctx.noSpeech!];
     return (
       <Shell action={<Continue ctx={ctx} tone="accent" onClick={() => onDone('unscored')} />}>
-        <KaiSays>{ctx.L.listenRepeat}</KaiSays>
+        <KaiSays>{fix ? ctx.L.fixTitle : ctx.L.listenRepeat}</KaiSays>
         {picture}
         <Target text={text} roman={w?.roman} onPlay={() => say(ctx, text)} label={ctx.L.playWord} lang={ctx.lang} />
         {meaning}
@@ -358,12 +369,14 @@ export function SayStep({ ctx, step, onDone }: { ctx: LessonCtx; step: Extract<S
         <Button variant="ghost" className="mt-2" icon={<MicOff size={18} />} onClick={() => ctx.stopSpeech('chose')}>{ctx.L.cantSpeak}</Button>
       </div>
     }>
-      <KaiSays>{ctx.L.sayTitle}</KaiSays>
+      <KaiSays>{fix ? ctx.L.fixTitle : ctx.L.sayTitle}</KaiSays>
       {picture}
       <Target text={text} roman={w?.roman} onPlay={() => say(ctx, text)} label={ctx.L.playWord} lang={ctx.lang} />
       {meaning}
       {phase === 'recording' && <p role="status" className="text-center text-[16px] font-semibold text-mint flex items-center justify-center gap-2"><Mic size={18} />{ctx.L.listening}</p>}
       {silent && phase !== 'recording' && <p role="status" className="text-center text-[16px] text-amber">{ctx.L.silent}</p>}
+      {phase === 'result' && pron && <PronWords big words={pron.words} labels={{ clear: ctx.L.pronClear, unclear: ctx.L.pronUnclear, missed: ctx.L.pronMissed }} onPlay={(x) => say(ctx, x)} />}
+      {phase === 'result' && passed && pron?.measured && pron.words.some((x) => x.s === 1) && <p role="status" data-not-clear className="text-center text-[15px] text-amber leading-snug">{ctx.L.notClear}</p>}
       {phase === 'result' && !done && heard !== null && (
         <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={POP} role="status" className="text-center text-[16px] text-muted">
           {heard ? fmt(ctx.L.heard, { x: heard }) : ctx.L.silent} {fmt(ctx.L.triesLeft, { n: SAY_TRIES - tries })}

@@ -59,6 +59,12 @@ Find out how the app is run first: see "Which process manager do I have?" in `de
 | 21 | Data folder permissions | `ls -ld /var/lib/bolo/data` | `drwx------ bolo bolo` | [ ] |
 | 22 | Staging data not mixed with production | production has its own data folder and secrets | separate | [ ] |
 
+## C2. Launch switches (Phase 1, set in the server's `.env`, then restart)
+- [ ] `VOICE_STREAMING=1`: Kai starts speaking the first sentence at once. Try on staging, check the admin "Voice speed" page.
+- [ ] `AGE_GATE=1`: required before the public launch (without it a child can join stranger calls on a tick box). Owner: legal review of the age policy first; DLT template for the consent SMS (`FAST2SMS_CONSENT_MESSAGE_ID`) when approved.
+- [ ] `TURN_URLS` + `TURN_SECRET`: a TURN relay (`deploy/turn/README.md`). Without it many calls on Indian mobile networks never connect.
+- [ ] Daily limits and cost: `DAILY_CHAT`, `DAILY_STT` (400 each by default) and the `AI_COST_*_INR` budget alert (`app/server/OPS.md`).
+
 ## D. Fix list (fill in)
 1. Deploy newer code to the live server (cloud saving, moderation tools, new admin panel). Use `deploy/deploy.sh` after items C1-C6 are fine. Owner: ______ Date: ______
 2. ____________________________________________

@@ -43,7 +43,8 @@ export default function Vocab() {
 
   useEffect(() => { mounted.current = true; return () => { mounted.current = false; window.clearTimeout(advanceTimer.current); stopSpeaking(); stopListening(false); releaseMic(); }; }, []);
 
-  const answer = (ok: boolean) => {
+  /** FEAT-022: `ok` = good / again; 2 = right but not clearly heard (FSRS "hard": the card comes back sooner) */
+  const answer = (ok: boolean | 2) => {
     if (!card || finished) return;
     window.clearTimeout(advanceTimer.current);
     audioToken.current++; stopSpeaking(); stopListening(false);
@@ -75,13 +76,16 @@ export default function Vocab() {
     if (!mounted.current || current.current !== id) return;
     if (!r.blob) { setMic('idle'); if (r.reason !== 'cancel') setFb({ tone: 'amber', text: t('vocab.didntCatch') }); return; }
     setMic('checking');
-    const text = await api.stt(r.blob, card.lang, card.word);
+    // FEAT-022: the word is the target to grade against, never a hint to the speech service (that would hide mistakes)
+    const res = await api.sttScored(r.blob, card.lang, card.word).catch(() => null);
+    const text = res?.text ?? '';
+    const unclear = !!res?.pron?.measured && res.pron.words.some((w) => w.s === 1);
     if (!mounted.current || current.current !== id) return;
     setMic('idle');
     const heard = normalizeSpeech(text), target = normalizeSpeech(card.word);
     if (heard && target && heard.includes(target)) {
-      haptic([12, 40, 12]); setFb({ tone: 'mint', text: t('vocab.perfect') });
-      advanceTimer.current = window.setTimeout(() => { if (mounted.current && current.current === id) answerRef.current(true); }, 900);
+      haptic([12, 40, 12]); setFb({ tone: 'mint', text: unclear ? t('vocab.rightUnclear') : t('vocab.perfect') });
+      advanceTimer.current = window.setTimeout(() => { if (mounted.current && current.current === id) answerRef.current(unclear ? 2 : true); }, unclear ? 1600 : 900);
     } else setFb({ tone: 'amber', text: text.trim() ? t('vocab.heardTry', { text: text.trim() }) : t('vocab.didntCatch') });
   };
   // `answer` is re-created each render; the timer above must call the latest one.

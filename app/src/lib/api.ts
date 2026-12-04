@@ -114,7 +114,35 @@ export interface ChatReply { reply: string; /** the reply split into speakable p
 export interface Teach { title: string; points: string[]; examples: string[]; practice: string; }
 /** `degraded: true` = the analysis could not be done; the three scores are then absent. */
 /** `tooShort: true` = under 20 s or fewer than 8 learner words: not analysed, no scores either. */
-export interface Analysis { degraded?: boolean; tooShort?: boolean; fluency?: number; grammar?: number; pronunciation?: number; fixes: Correction[]; words?: { word: string; meaning: string; example?: string }[]; summary?: string; heat?: HeatWord[]; wpm: number; userWords: number; }
+// ---- FEAT-022: pronunciation from what the speech service heard ----
+/** One heard word and how sure the speech service was about it (0..1; null = it did not say). */
+export interface HeardWord { w: string; p: number | null; }
+/** One sound of a word, only when the optional per-sound provider is on (server PRON_PROVIDER). */
+export interface PronSound { ph: string; score: number | null; hint?: string; pair?: string; }
+/** One target word: s 0 = good, 1 = heard but not clearly, 2 = wrong or missing. */
+export interface PronWord { w: string; s: 0 | 1 | 2; p: number | null; heard: string; score?: number | null; sounds?: PronSound[]; }
+/** `measured` = the speech service said how sure it was (else only the words were compared). */
+export interface PronResult { score: number; measured: boolean; words: PronWord[]; sounds?: boolean; }
+export interface SttScored { text: string; words: HeardWord[]; pron: PronResult | null; }
+const prob = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : null);
+function cleanHeard(v: unknown): HeardWord[] {
+  return (Array.isArray(v) ? v : []).slice(0, 200).filter(isObj).filter((x) => typeof x.w === 'string' && x.w).map((x) => ({ w: String(x.w).slice(0, 40), p: prob(x.p) }));
+}
+function cleanPron(v: unknown): PronResult | null {
+  if (!isObj(v) || typeof v.score !== 'number' || !Array.isArray(v.words)) return null;
+  const words = v.words.slice(0, 40).filter(isObj).filter((x) => typeof x.w === 'string').map((x): PronWord => ({
+    w: String(x.w).slice(0, 40), s: (x.s === 1 || x.s === 2 ? x.s : 0), p: prob(x.p), heard: typeof x.heard === 'string' ? x.heard.slice(0, 40) : '',
+    ...(typeof x.score === 'number' ? { score: Math.round(x.score) } : {}),
+    ...(Array.isArray(x.sounds) ? { sounds: x.sounds.slice(0, 20).filter(isObj).map((o) => ({ ph: String(o.ph ?? '').slice(0, 8), score: typeof o.score === 'number' ? Math.round(o.score) : null, ...(typeof o.hint === 'string' ? { hint: o.hint.slice(0, 200) } : {}), ...(typeof o.pair === 'string' ? { pair: o.pair.slice(0, 12) } : {}) })) } : {}),
+  }));
+  return { score: Math.min(100, Math.max(0, Math.round(v.score))), measured: v.measured === true, words, ...(v.sounds === true ? { sounds: true } : {}) };
+}
+/** The newest 80 transcripts with their word sureness (memory only: they are for the analysis right after a talk). */
+const heard = new Map<string, HeardWord[]>();
+function rememberHeard(text: string, words: HeardWord[]) { heard.delete(text); heard.set(text, words); if (heard.size > 80) heard.delete(heard.keys().next().value as string); }
+export const heardOf = (text: string): HeardWord[] | null => heard.get(text.trim()) ?? null;
+
+export interface Analysis { degraded?: boolean; tooShort?: boolean; fluency?: number; grammar?: number; pronunciation?: number; /** FEAT-022: true = `pronunciation` and `heat` were measured from the speech service; false = not measured (none given) */ measured?: boolean; fixes: Correction[]; words?: { word: string; meaning: string; example?: string }[]; summary?: string; heat?: HeatWord[]; wpm: number; userWords: number; }
 export interface Explain { title: string; rule: string; examples: string[]; tryThis: string; }
 
 // ---- v4: community identity, rewards, voices (shapes are fixed by CONTRACT-V4.md) ----
@@ -172,7 +200,25 @@ function keepProgress(raw: Progress): Progress {
 /** Runs `keep` only if the account that sent the request is still the one signed in: a late answer must never write one person's data into the next person's store. */
 function sameAccount<T>(keep: (v: T) => T): (v: T) => T { const t = useStore.getState().token; return (v) => (useStore.getState().token === t ? keep(v) : v); }
 
+/** FEAT-022 Part 4: one fact Kai remembers about this learner (kept on the server per account). */
+export interface MemoryFact { id: string; text: string; at: number; }
+
 export const api = {
+  // -- learner memory (FEAT-022 Part 4) --
+  /** What Kai remembers about this account (empty for a 13-17 account or when the server keeps none). */
+  memory: () => get<{ on: boolean; facts: MemoryFact[] }>('/api/memory'),
+  /** Kai forgets this fact (by its text, as the phone shows it). Safe to repeat. */
+  forgetMemory: (text: string) => post<{ ok: true; left: number }>('/api/memory/forget', { text }),
+  /** Kai forgets one fact by its server id (the Profile memory sheet). */
+  forgetMemoryId: (id: string) => post<{ ok: true; left: number }>('/api/memory/forget', { id }),
+  /** Kai forgets everything about this account. */
+  forgetAllMemory: async (): Promise<void> => {
+    const auth = authHeaders();
+    const r = await timedFetch('/api/memory', { method: 'DELETE', headers: auth });
+    if (r.status === 401) expiredIf(auth);
+    await answer<{ ok: true }>('/api/memory', r, auth);
+  },
+
   // -- community identity --
   /** Also copies the age-gate state (`age`, FEAT-007) into the store; an answer without `age` turns the gate off. */
   me: () => get<Me>('/api/me').then(must('/api/me', isMe)).then(tidyMe).then(sameAccount((me) => { applyAge(me.age); return keepMe(me); })),
@@ -296,17 +342,30 @@ export const api = {
   /** Speech → text. `lang` is an ISO code or 'auto'. Returns '' on failure. */
   stt: async (audio: Blob, lang: string, prompt?: string): Promise<string> => api.sttStrict(audio, lang, prompt).catch(() => ''),
   /** Like `stt`, but a call that failed throws ApiError, so "nothing was understood" ('') can be told apart from "the speech service was not reached". */
-  sttStrict: async (audio: Blob, lang: string, prompt?: string): Promise<string> => {
+  sttStrict: async (audio: Blob, lang: string, prompt?: string): Promise<string> => (await api.sttScored(audio, lang, '', prompt)).text,
+  /**
+   * FEAT-022: speech -> text plus how sure the speech service was about each word. With a `target` (the sentence the learner
+   * was asked to say) also `pron`: every target word graded 0 good / 1 unclear / 2 wrong or missing, from what was HEARD.
+   * The word sureness of every answer is kept for a short while (`heardOf`), so the talk analysis can be measured too.
+   * Throws ApiError like sttStrict.
+   */
+  sttScored: async (audio: Blob, lang: string, target = '', prompt?: string): Promise<SttScored> => {
     const fd = new FormData();
-    fd.append('audio', audio, 'speech.webm'); fd.append('lang', lang); if (prompt) fd.append('prompt', prompt);
+    fd.append('audio', audio, 'speech.webm'); fd.append('lang', lang); fd.append('detail', '1');
+    if (prompt) fd.append('prompt', prompt);
+    if (target) fd.append('target', target.slice(0, 300));
     const r = await timedFetch('/api/stt', { method: 'POST', headers: authHeaders(), body: fd });
-    const j = await answer<{ text?: unknown }>('/api/stt', r);
-    return typeof j?.text === 'string' ? j.text : '';
+    const j = await answer<{ text?: unknown; words?: unknown; pron?: unknown }>('/api/stt', r);
+    const text = typeof j?.text === 'string' ? j.text : '';
+    const words = cleanHeard(j?.words);
+    if (text.trim() && words.length) rememberHeard(text.trim(), words);
+    return { text, words, pron: cleanPron(j?.pron) };
   },
 
   /** `degraded: true` (and no level) = the level could not be worked out right now. */
   assess: (transcript: Turn[]) => post<Partial<Dna> & { degraded?: boolean }>('/api/assess', { transcript, profile: tutorProfile() }),
-  analyze: (transcript: Turn[], seconds: number) => post<Analysis>('/api/analyze', { transcript, seconds, profile: tutorProfile() }),
+  /** FEAT-022: `clarity` = the measured word sureness of each learner turn this phone still has (numbers and words, never audio). */
+  analyze: (transcript: Turn[], seconds: number) => post<Analysis>('/api/analyze', { transcript, seconds, profile: tutorProfile(), clarity: transcript.filter((t) => t.role === 'user').map((t) => heardOf(t.content) ?? []).filter((w) => w.length) }),
   explain: (p: { correction?: Correction | null; lastUser?: string; lastTutor?: string }) => post<Explain>('/api/explain', { ...p, profile: tutorProfile() }),
   /** Free-form JSON generation for games / stories. Returns null if the model failed. */
   generate: async <T = unknown>(system: string, user: string, temperature = 0.8): Promise<T | null> => {

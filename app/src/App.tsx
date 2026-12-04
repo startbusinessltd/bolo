@@ -52,12 +52,20 @@ const ParentConsent = lazy(() => import('@/screens/ParentConsent'));
 const loadLearnPath = () => import('@/screens/LearnPath'); const LearnPath = lazy(loadLearnPath);
 const Lesson = lazy(() => import('@/screens/Lesson'));
 const UnitTalk = lazy(() => import('@/screens/UnitTalk'));
+/* Phase 4 growth (FEAT-030..032): shown only when the server switches them on (GET /api/growth). */
+const Certificate = lazy(() => import('@/screens/growth/Certificate'));
+const Tracks = lazy(() => import('@/screens/growth/Tracks'));
+const Track = lazy(() => import('@/screens/growth/Track'));
+const IeltsMock = lazy(() => import('@/screens/growth/IeltsMock'));
+const Friends = lazy(() => import('@/screens/growth/Friends'));
+const FriendInvite = lazy(() => import('@/screens/growth/FriendInvite'));
 
 import { clearAccount, useServerSync } from '@/lib/sync';
 import { ErrorBoundary } from '@/components/Safety';
 import { applyNativeTheme } from '@/lib/nativeTheme';
 import { startReminders } from '@/lib/notify';
 import { useRouteEvents } from '@/lib/events';
+import { listenForInviteLinks } from '@/lib/growth/links';
 import { BottomNav, ONBOARD_ROUTES, TABS, goToLogin } from '@/components/ui';
 
 /** The tab screens' code, fetched in the background after sign-in so the first tap on a tab never flashes an empty screen. */
@@ -156,6 +164,7 @@ export default function App() {
   useEffect(() => { startReminders(); }, []);                 // daily "Kai is ready to talk" reminders (local, FEAT-005)
   const location = useLocation();
   const navigate = useNavigate();
+  useEffect(() => listenForInviteLinks((to) => navigate(to)), [navigate]);   // FEAT-032: friend invite links open /f/:code
   // The server rejected the session (401): sign out locally and ask for the number again.
   useEffect(() => onSessionExpired(() => { if (!useStore.getState().token) return; clearAccount(); goToLogin(navigate); }), [navigate]);
   // Remember the setup step a signed-in learner has reached, so closing the app does not send them back to step 1.
@@ -224,6 +233,12 @@ export default function App() {
               {BEGINNER_PATH && <Route path="/learn" element={<Gate><LearnPath /></Gate>} />}
               {BEGINNER_PATH && <Route path="/learn/talk/:unitId" element={<Gate><UnitTalk /></Gate>} />}
               {BEGINNER_PATH && <Route path="/learn/:lessonId" element={<Gate><Lesson /></Gate>} />}
+              <Route path="/certificate" element={<Gate><Certificate /></Gate>} />
+              <Route path="/tracks" element={<Gate><Tracks /></Gate>} />
+              <Route path="/track/ielts/mock" element={<Gate><IeltsMock /></Gate>} />
+              <Route path="/track/:id" element={<Gate><Track /></Gate>} />
+              <Route path="/friends" element={<Gate><Friends /></Gate>} />
+              <Route path="/f/:code" element={<FriendInvite />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
             </Suspense>

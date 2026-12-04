@@ -1,5 +1,6 @@
 // Age question (FEAT-007). Shown while the server's age gate asks for the birth month and year (route /age).
-// Tap only: a year grid (newest first) and a month grid, then the same neutral "Is this right?" check for every answer,
+// Tap only, three short steps: the age group (under 13 / 13 to 17 / 18 or older), then a short year list for that group
+// (18 or older picks the decade first), then a month grid. Then the same neutral "Is this right?" check for every answer,
 // so nothing on the screen hints which answer unlocks what. The server works out the age group; this screen never does.
 // Under 13 the server erases the account and the app keeps the band 'under13': this screen then shows a kind refusal,
 // and the only way on is to clear the account from the phone. For the rest of this browser session the question is not
@@ -19,8 +20,29 @@ import { Heading, SectionLabel } from './parts/OnboardParts';
 /** Set for the rest of the browser session once this device was refused: the age is not asked again until the app is closed. */
 const REFUSED_KEY = 'bolo-age-refused';
 const MONTH_KEYS: Key[] = ['age.m1', 'age.m2', 'age.m3', 'age.m4', 'age.m5', 'age.m6', 'age.m7', 'age.m8', 'age.m9', 'age.m10', 'age.m11', 'age.m12'];
-/** 100 years, newest first. This year and last year are left out: nobody that young picks a year on a phone. */
-const yearList = () => { const top = new Date().getFullYear() - 2; return Array.from({ length: 100 }, (_, i) => top - i); };
+/** The age groups of step 1 (the values are only screen state; the server still works out the band from year and month). */
+const U13 = 1, TEEN = 2, ADULT = 3;
+type Range = typeof U13 | typeof TEEN | typeof ADULT;
+const RANGE_KEYS: Record<Range, Key> = { [U13]: 'age.r.u13', [TEEN]: 'age.r.teen', [ADULT]: 'age.r.adult' };
+/** "Earlier" in the decade list (any year before the oldest decade shown). */
+const EARLIER = 0;
+const OLDEST_AGE = 101;
+const span = (from: number, to: number) => Array.from({ length: Math.max(0, from - to + 1) }, (_, i) => from - i); // newest first
+/** Years and decades for this calendar year. Neighbouring groups share their edge year on purpose (a 12- or 13-year-old
+ *  can be born in the same year); the server decides from year + month. */
+function yearPlan(now = new Date().getFullYear()) {
+  const top = now - 18;                                     // the youngest birth year that can be 18 or older
+  const first = Math.floor(top / 10) * 10;
+  const decades = [0, 1, 2, 3, 4].map((i) => first - i * 10);
+  const oldest = decades[decades.length - 1];
+  return {
+    [U13]: span(now - 1, now - 13),                         // the last 13 years
+    [TEEN]: span(now - 13, now - 18),                       // the 6 possible years
+    decades: [...decades, EARLIER],
+    oldest,
+    decadeYears: (d: number) => (d === EARLIER ? span(oldest - 1, now - OLDEST_AGE) : span(Math.min(d + 9, top), d)),
+  };
+}
 
 const refusedBefore = () => { try { return sessionStorage.getItem(REFUSED_KEY) === '1'; } catch { return false; } };
 const markRefused = () => { try { sessionStorage.setItem(REFUSED_KEY, '1'); } catch { /* storage unavailable */ } };
@@ -105,7 +127,9 @@ function Refused({ erased }: { erased: boolean }) {
 export default function AgeCheck() {
   const t = useT();
   const band = useStore((s) => s.ageBand);
-  const [years] = useState(yearList);
+  const [plan] = useState(() => yearPlan());
+  const [range, setRange] = useState<Range | null>(null);
+  const [decade, setDecade] = useState<number | null>(null);
   const [year, setYear] = useState<number | null>(null);
   const [month, setMonth] = useState<number | null>(null);
   const [confirm, setConfirm] = useState(false);
@@ -115,7 +139,9 @@ export default function AgeCheck() {
   const [refusedHere] = useState(refusedBefore);
   const busyRef = useRef(false);
   const alive = useRef(true);
-  
+  const yearBox = useRef<HTMLDivElement>(null);
+  const monthBox = useRef<HTMLDivElement>(null);
+
   useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
 
   const refused = band === 'under13' || refusedHere;
@@ -123,10 +149,23 @@ export default function AgeCheck() {
   // The confirm sheet: put the focus on its answer so a keyboard or screen-reader user lands inside it.
   useEffect(() => { if (confirm) { const id = window.setTimeout(() => (document.querySelector('[data-testid="age-yes"]') as HTMLButtonElement | null)?.focus(), 350); return () => window.clearTimeout(id); } }, [confirm]);
 
+  // Each step that opens slides into view, so the next tap is always on screen.
+  const reveal = (el: HTMLElement | null) => {
+    if (!el) return;
+    const reduce = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.requestAnimationFrame(() => el.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }));
+  };
+  useEffect(() => { if (range !== null) reveal(yearBox.current); }, [range, decade]);
+  useEffect(() => { if (year !== null) reveal(monthBox.current); }, [year]);
+
   if (refused) return <Refused erased={erased} />;
 
   const monthName = (m: number) => t(MONTH_KEYS[m - 1]);
   const ready = year !== null && month !== null;
+  const decadeName = (d: number) => (d === EARLIER ? t('age.earlier', { d: plan.oldest }) : t('age.decadeName', { d }));
+  const years = range === U13 || range === TEEN ? plan[range] : range === ADULT && decade !== null ? plan.decadeYears(decade) : null;
+  const pickRange = (r: Range) => { setErr(null); if (r !== range) { setRange(r); setDecade(null); setYear(null); } };
+  const pickDecade = (d: number) => { setErr(null); if (d !== decade) { setDecade(d); setYear(null); } };
 
   const submit = async () => {
     if (busyRef.current || year === null || month === null) return;
@@ -152,7 +191,7 @@ export default function AgeCheck() {
       <div className="flex flex-col gap-2">
         {err && canRetry && ready
           ? <Button disabled={busy} aria-busy={busy} icon={busy ? <Loader2 size={20} className="animate-spin" aria-hidden /> : <RotateCcw size={20} />} onClick={() => void submit()} data-testid="age-retry">{busy ? t('age.saving') : t('age.retry')}</Button>
-          : <Button disabled={!ready || busy} icon={ready ? <ArrowRight size={20} /> : undefined} onClick={() => { setErr(null); setConfirm(true); }} data-testid="age-continue">{ready ? t('age.continue') : t('age.pickBoth')}</Button>}
+          : <Button disabled={!ready || busy} icon={ready ? <ArrowRight size={20} /> : undefined} onClick={() => { setErr(null); setConfirm(true); }} data-testid="age-continue">{ready ? t('age.continue') : range === null ? t('age.pickRange') : t('age.pickBoth')}</Button>}
       </div>
     }>
       <Aurora />
@@ -163,17 +202,33 @@ export default function AgeCheck() {
         <Heading lead={t('age.lead')}>{t.rich('age.title')}</Heading>
 
         <motion.div variants={item}>
-          <SectionLabel>{t('age.year')}</SectionLabel>
-          {/* about four rows show; the rest scroll inside the box */}
-          <div className="max-h-[264px] overflow-y-auto no-scrollbar rounded-[20px] -mx-1 px-1 py-1 [mask-image:linear-gradient(to_bottom,black_88%,transparent)]">
-            <ChoiceGrid id="age-years" options={years} value={year} onChange={(v) => { setErr(null); setYear(v); }} cols={4} label={t('age.yearsLabel')} labelOf={String} />
-          </div>
+          <SectionLabel>{t('age.range')}</SectionLabel>
+          <ChoiceGrid id="age-ranges" options={[U13, TEEN, ADULT] as Range[]} value={range} onChange={pickRange} cols={1} label={t('age.rangeLabel')} labelOf={(r) => t(RANGE_KEYS[r])} />
         </motion.div>
 
-        <motion.div variants={item} className="mt-5">
-          <SectionLabel>{t('age.month')}</SectionLabel>
-          <ChoiceGrid id="age-months" options={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]} value={month} onChange={(v) => { setErr(null); setMonth(v); }} cols={3} label={t('age.monthsLabel')} labelOf={monthName} />
-        </motion.div>
+        {range === ADULT && (
+          <div className="mt-5" ref={decade === null ? yearBox : undefined}>
+            <SectionLabel>{t('age.decade')}</SectionLabel>
+            <ChoiceGrid id="age-decades" options={plan.decades} value={decade} onChange={pickDecade} cols={2} label={t('age.decadesLabel')} labelOf={decadeName} />
+          </div>
+        )}
+
+        {years && (
+          <div className="mt-5" ref={range !== ADULT || decade !== null ? yearBox : undefined}>
+            <SectionLabel>{t('age.year')}</SectionLabel>
+            {/* short lists show whole; only "earlier" (about 35 years) scrolls inside the box */}
+            <div className={years.length > 16 ? 'max-h-[264px] overflow-y-auto no-scrollbar rounded-[20px] -mx-1 px-1 py-1 [mask-image:linear-gradient(to_bottom,black_88%,transparent)]' : ''}>
+              <ChoiceGrid key={`${range}-${decade}`} id="age-years" options={years} value={year} onChange={(v) => { setErr(null); setYear(v); }} cols={4} label={t('age.yearsLabel')} labelOf={String} />
+            </div>
+          </div>
+        )}
+
+        {year !== null && (
+          <div className="mt-5" ref={monthBox}>
+            <SectionLabel>{t('age.month')}</SectionLabel>
+            <ChoiceGrid id="age-months" options={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]} value={month} onChange={(v) => { setErr(null); setMonth(v); }} cols={3} label={t('age.monthsLabel')} labelOf={monthName} />
+          </div>
+        )}
 
         <p aria-live="polite" role="status" data-testid="age-msg" className="min-h-[20px] text-[14px] font-medium mt-4 text-amber">{err ? t(err) : ''}</p>
       </motion.div>

@@ -1,11 +1,11 @@
 import { motion } from 'framer-motion';
-import { AudioLines, Award, Brain, Crown, Loader2, Lock, LogOut, Mic, Pencil, PhoneIncoming, Settings2, ShieldCheck, Smartphone, Sparkles, Target, Trash2, TrendingUp, UserRound } from 'lucide-react';
+import { AudioLines, Award, Crown, Loader2, Lock, LogOut, Mic, Pencil, PhoneIncoming, Settings2, ShieldCheck, Smartphone, Sparkles, Target, Trash2, TrendingUp, UserRound } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { maskMobile } from '@/components/BrandLine';
 import { MiniOrb } from '@/components/Orb';
 import { useOldServer } from '@/components/Safety';
-import { Button, EmptyState, IconButton, Screen, Sheet, Stepper, goToLogin, item, stagger } from '@/components/ui';
+import { Button, Screen, Sheet, Stepper, goToLogin, item, stagger } from '@/components/ui';
 import { api } from '@/lib/api';
 import { PLAY_BUILD, serverIsOld } from '@/lib/config';
 import { flushBeforeLeaving } from '@/lib/owed';
@@ -16,6 +16,7 @@ import { flushCloud, isCloudSaved } from '@/lib/cloud';
 import { useT } from '@/lib/i18n';
 import { Avatar } from './parts/IdentityParts';
 import { Group, Row, RowCard } from './parts/SettingsParts';
+import { MemoryList } from './parts/MemoryList';   // FEAT-022 Part 4: the server's list
 
 // Profile is about YOU: the hero card (with "Edit profile"), your tutor, your progress, community identity and privacy,
 // your plan and sign-out. Every preference (correction, voice speed, reminders, languages, theme, data) lives in /settings.
@@ -199,18 +200,7 @@ export default function Profile() {
       </Sheet>
 
       <Sheet open={memOpen} onClose={() => setMemOpen(false)} title={tl('profile.memTitle', { name: companion.name })}>
-        {s.memory.length === 0 ? (
-          <EmptyState icon={<Brain size={26} />} title={tl('profile.memEmpty', { name: companion.name })} />
-        ) : (
-          <ul className="flex flex-col gap-2 pb-2">
-            {s.memory.map((m, i) => (
-              <li key={m} className="flex items-center gap-3 rounded-[16px] bg-surface2 pl-4 pr-2 py-2">
-                <span className="flex-1 min-w-0 text-[14px]">{m}</span>
-                <IconButton label={tl('profile.memForget', { m })} onClick={() => s.removeMemory(i)}><Trash2 size={18} /></IconButton>
-              </li>
-            ))}
-          </ul>
-        )}
+        {memOpen && <MemoryList name={companion.name} />}
       </Sheet>
     </Screen>
   );
