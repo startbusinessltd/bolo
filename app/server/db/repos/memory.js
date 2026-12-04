@@ -1,6 +1,6 @@
 // Repository for learner memory (FEAT-022 Part 4, server/memory.js). One async interface, three adapters (like userdata.js).
 //
-//   get(mobile)        -> { updatedAt, facts: [...], forgotten: [...] } | null   (forgotten: fingerprints, see server/memory.js)
+//   get(mobile)        -> { updatedAt, facts: [...], forgotten: [...], migrated } | null   (forgotten: fingerprints, see server/memory.js)
 //   put(mobile, doc)   -> void   the whole document (last write wins: only the server changes it)
 //   erase(mobile)      -> void   safe to call twice
 //   list({ after, limit }) -> [[mobile, doc], ...] sorted by mobile (tools)
@@ -16,13 +16,13 @@ export function jsonMemoryRepo(store) {
   return {
     kind: 'json',
     async get(mobile) { return has(store.data, mobile) ? store.data[mobile] : null; },
-    async put(mobile, doc) { store.data[mobile] = { updatedAt: doc.updatedAt, facts: doc.facts, forgotten: doc.forgotten || [] }; await store.flush(); },
+    async put(mobile, doc) { store.data[mobile] = { updatedAt: doc.updatedAt, facts: doc.facts, forgotten: doc.forgotten || [], migrated: doc.migrated === true }; await store.flush(); },
     async erase(mobile) { delete store.data[mobile]; store.scrubBak((v) => { delete v[mobile]; }); await store.flush(); },
     async list({ after = '', limit = 500 } = {}) { return Object.keys(store.data).filter((k) => k > after).sort().slice(0, limit).map((k) => [k, store.data[k]]); },
   };
 }
 
-const fromRow = (r) => { const d = typeof r.data === 'string' ? JSON.parse(r.data) : r.data; return { updatedAt: r.updated_at instanceof Date ? r.updated_at.getTime() : Date.parse(`${r.updated_at}Z`), facts: Array.isArray(d?.facts) ? d.facts : [], forgotten: Array.isArray(d?.forgotten) ? d.forgotten : [] }; };
+const fromRow = (r) => { const d = typeof r.data === 'string' ? JSON.parse(r.data) : r.data; return { updatedAt: r.updated_at instanceof Date ? r.updated_at.getTime() : Date.parse(`${r.updated_at}Z`), facts: Array.isArray(d?.facts) ? d.facts : [], forgotten: Array.isArray(d?.forgotten) ? d.forgotten : [], migrated: d?.migrated === true }; };
 
 /** MySQL table learner_memory (migration 004). */
 export function mysqlMemoryRepo() {
@@ -30,7 +30,7 @@ export function mysqlMemoryRepo() {
     kind: 'mysql',
     async get(mobile) { const [rows] = await query('SELECT updated_at, data FROM learner_memory WHERE mobile = ?', [mobile]); return rows.length ? fromRow(rows[0]) : null; },
     async put(mobile, doc) {
-      const text = JSON.stringify({ facts: doc.facts, forgotten: doc.forgotten || [] });
+      const text = JSON.stringify({ facts: doc.facts, forgotten: doc.forgotten || [], migrated: doc.migrated === true });
       await query('INSERT INTO learner_memory (mobile, updated_at, data) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE updated_at = VALUES(updated_at), data = VALUES(data)', [mobile, new Date(doc.updatedAt), text]);
     },
     async erase(mobile) { await query('DELETE FROM learner_memory WHERE mobile = ?', [mobile]); },
@@ -41,7 +41,7 @@ export function mysqlMemoryRepo() {
   };
 }
 
-const same = (a, b) => (!a && !b) || (!!a && !!b && a.updatedAt === b.updatedAt && canonical(a.facts) === canonical(b.facts) && canonical(a.forgotten || []) === canonical(b.forgotten || []));
+const same = (a, b) => (!a && !b) || (!!a && !!b && a.updatedAt === b.updatedAt && canonical(a.facts) === canonical(b.facts) && canonical(a.forgotten || []) === canonical(b.forgotten || []) && !!a.migrated === !!b.migrated);
 
 /** The repository for the mode of the "memory" store (DB_MODE / DB_STORES / DB_MODE_MEMORY). */
 export function createMemoryRepo(store, mode = storeMode('memory')) {

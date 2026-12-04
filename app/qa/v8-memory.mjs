@@ -168,6 +168,20 @@ try {
   f = await until(async () => { const x = await facts(tA); return x.length <= 40 && x.some((y) => y.text.startsWith('Summary of')) ? x : null; }, 8000);
   check('over 40: the oldest are folded into a summary fact, 40 or fewer left', !!f && f.length <= 40, (await facts(tA)).length);
 
+  // verifier finding: the phone keeps sending its old list; after the move it must never be merged back in (that undid the summary)
+  const sumFile = () => JSON.parse(fs.readFileSync(MEMFILE(), 'utf8'))[A];
+  const nAfter = (await facts(tA)).length;
+  const oldPhone = Array.from({ length: 30 }, (_, i) => `Extra note ${i}: visited place${i} and liked food${i}`);
+  await chat(tA, 'hello again', { memory: oldPhone });
+  await sleep(500);
+  check('after the move, the old phone list is not merged back (no growth, no new summary)', (await facts(tA)).length === nAfter && sumFile().migrated === true, { before: nAfter, after: (await facts(tA)).length });
+  const tN = await adult('9000081004');
+  await chat(tN, 'hi', { memory: ['Teaches maths at a school'] });
+  await until(async () => (await facts(tN)).length === 1);
+  await chat(tN, 'hi', { memory: ['Teaches maths at a school', 'Owns a small bakery shop'] });
+  await sleep(400);
+  check('the phone list is moved only on the first talk', (await facts(tN)).length === 1, await facts(tN));
+
   section('export and erase');
   r = await call(tA, 'GET', '/api/account/export');
   check('the data export has tutorMemory with the facts', r.status === 200 && Array.isArray(r.json.tutorMemory?.facts) && r.json.tutorMemory.facts.length > 0 && !('forgotten' in r.json.tutorMemory), r.json.tutorMemory);
@@ -224,7 +238,7 @@ else {
   const { createRequire } = await import('node:module');
   const mysql = createRequire(path.join(APP, 'package.json'))('mysql2/promise');
   const conn = { host: set('MYSQL_HOST', '127.0.0.1'), port: Number(set('MYSQL_PORT', '3306')), user: set('MYSQL_USER'), password: set('MYSQL_PASSWORD') };
-  const pk = set('MYSQL_SERVER_PUBLIC_KEY'); if (pk) conn.authPlugins = undefined, conn.rsaPublicKey = fs.readFileSync(pk, 'utf8');
+  const pk = set('MYSQL_SERVER_PUBLIC_KEY'); if (pk) conn.serverPublicKey = fs.readFileSync(pk, 'utf8');
   let admin;
   try {
     admin = await mysql.createConnection(conn);

@@ -397,8 +397,8 @@ app.post('/api/analyze', guard, limit('analyze', 40), daily('other'), async (req
   const { target, native } = langsOf(obj(req.body.profile));
   const userWords = transcript.filter((t) => t.role === 'user').map((t) => t.content).join(' ').split(/\s+/).filter(Boolean).length;
   const wpm = seconds > 20 ? Math.min(180, Math.round(userWords / (seconds / 60) * 1.9)) : 0;
-  if (userWords < 8 || seconds < 20) return res.json({ tooShort: true, wpm, userWords });
-  const clarity = clarityOf(req.body.clarity);                 // FEAT-022: per-turn word sureness from /api/stt (numbers only), or null       // too little to judge: the model is not asked
+  if (userWords < 8 || seconds < 20) return res.json({ tooShort: true, wpm, userWords });       // too little to judge: the model is not asked
+  const clarity = clarityOf(req.body.clarity);                 // FEAT-022: per-turn word sureness from /api/stt (numbers only), or null
   try {
     const out = await llm([{ role: 'system', content: `You are a spoken-${target} coach. Analyse the learner's side of this conversation (speech transcribed, ignore punctuation). Return ONLY JSON: {"fluency": 0-100, "grammar": 0-100, "fixes": [up to 3 of {"wrong": string, "right": string, "note": "short reason in ${native}"}], "words": [up to 4 of {"word": "${target} word worth practising", "meaning": "in ${native}", "example": "short ${target} sentence"}], "summary": "one encouraging sentence in ${target}"}` }, { role: 'user', content: transcript.map((t) => `${t.role === 'assistant' ? 'Tutor' : 'Learner'}: ${t.content}`).join('\n') || 'Learner: hello' }], { temperature: 0.3, maxTokens: 900, task: 'analyze' });
     const j = parseJson(out);

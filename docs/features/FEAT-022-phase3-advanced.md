@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **ID** | FEAT-022 |
-| **Status** | In build (branch `phase3-advanced`) |
+| **Status** | Built, waiting for owner review (branch `phase3-advanced`; Parts 1, 2, 4, 5 committed there, Part 3 and final fixes not committed) |
 | **Effort** | L (five parts, each about 1-3 days) |
 | **Builds on** | FEAT-008 (pronunciation brief), FEAT-001 (voice loop), FEAT-010 (memory brief), FEAT-021 (beginner path), FEAT-002 (MySQL) |
 | **Switches** | `PRON_PROVIDER` (server, default off), `MEMORY_SERVER` (server, default on), `VITE_BARGE_IN` (app build, default on; the phone still falls back to tap), localStorage `bolo-barge-in` = `off` (one phone) |
@@ -73,8 +73,9 @@ Out of scope: the sixth finding is covered by other phases. No paid service is s
 
 ## 5. Decisions the OWNER must make
 1. Pronunciation provider for Step 2 (or none): see `FEAT-022-pron-providers.md`.
-2. OK to add about 13 MB to the APK for on-phone voice detection (Part 3)?
-3. How many units to offer offline (default 2).
+2. OK to add about 6 MB to the APK for on-phone voice detection (Part 3)? (measured: 17.2 MB unpacked in `dist/vad/`, about 6 MB zipped; not yet checked in a real APK)
+3. How many units to offer offline (built: 2 units = 8 lessons, needs 200 MB free, audio kept under 40 MB).
+4. Offline lessons earn no lesson XP today: the XP ticket needs the server, so a lesson finished offline sends `NO_TICKET` and only its new-word XP arrives later. Give offline lessons XP on reconnect (needs a server change), or keep it as is?
 
 ## 6. Milestones (one commit each)
 | M | What | Main files | Test |
@@ -88,7 +89,7 @@ Out of scope: the sixth finding is covered by other phases. No paid service is s
 
 ## 7. Test and undo
 - Every part has its own `qa/v8-*.mjs` suite (ports 8950-8979) and the touched v6/v7 suites must still pass.
-- Undo: Part 1 old behaviour = the app ignores `pron`, the analyze route falls back to "not measured"; Part 3 = `VITE_BARGE_IN=0`; Part 4 = `MEMORY_SERVER=off` (the phone list is sent as before); Part 5 = the button is not shown. Part 2 keeps `box` and `due`, so an older app still reads every card.
+- Undo: Part 1 old behaviour = the app ignores `pron`, the analyze route falls back to "not measured"; Part 3 = `VITE_BARGE_IN=0`; Part 4 = `MEMORY_SERVER=0` (the phone list is sent as before); Part 5 = the button is not shown. Part 2 keeps `box` and `due`, so an older app still reads every card.
 
 ## 8. How we know it worked
 - Pronunciation: share of talks with a measured score; learners who replay a red word.

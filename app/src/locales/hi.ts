@@ -450,6 +450,12 @@ export const hi: Record<keyof typeof en, string> = {
   'profile.memTitle': "{name} को याद है",
   'profile.memEmpty': "अभी कुछ नहीं। बात करते-करते {name} बातें याद रखता जाएगा।", // REVIEW: verb gender depends on the tutor
   'profile.memForget': "भुला दें: {m}",
+  // FEAT-022 Part 4 (AI draft, REVIEW)
+  'memory.loading': "{name} को जो याद है, वह ला रहे हैं…",
+  'memory.phoneOnly': "ऑफ़लाइन: इस फ़ोन पर सेव बातें दिख रही हैं।",
+  'memory.forgetAll': "सब भुला दें",
+  'memory.forgetAllSure': "सब भुलाने के लिए फिर से टैप करें",
+  'memory.failed': "यह नहीं हुआ। इंटरनेट देखें और फिर से कोशिश करें।",
 
   // ---- FEAT-021 lesson player (Lesson, parts/LessonSteps)
   'lesson.pickTitle': "सुनें, फिर सही तस्वीर पर टैप करें",

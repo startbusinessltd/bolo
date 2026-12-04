@@ -1,12 +1,12 @@
 import { motion } from 'framer-motion';
-import { AudioLines, Award, Bell, Brain, Captions, Check, ChevronRight, Clock, Crown, ExternalLink, FileText, HeartPulse, LifeBuoy, Languages, UserX, Loader2, Lock, LogOut, MessageSquareText, Mic, Minus, Pencil, PhoneIncoming, Plus, RotateCcw, ShieldCheck, Smartphone, Snowflake, Sparkles, Target, Trash2, TrendingUp, UserRound, Vibrate, Volume2 } from 'lucide-react';
+import { AudioLines, Award, Bell, Captions, Check, ChevronRight, Clock, Crown, ExternalLink, FileText, HeartPulse, LifeBuoy, Languages, UserX, Loader2, Lock, LogOut, MessageSquareText, Mic, Minus, Pencil, PhoneIncoming, Plus, RotateCcw, ShieldCheck, Smartphone, Snowflake, Sparkles, Target, Trash2, TrendingUp, UserRound, Vibrate, Volume2 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { BrandLine, maskMobile } from '@/components/BrandLine';
 import { MiniOrb } from '@/components/Orb';
 import { useOldServer } from '@/components/Safety';
-import { Button, Chip, EmptyState, IconButton, Screen, Sheet, Skeleton, Slider, Stepper, Toggle, goToLogin, item, stagger } from '@/components/ui';
+import { Button, Chip, IconButton, Screen, Sheet, Skeleton, Slider, Stepper, Toggle, goToLogin, item, stagger } from '@/components/ui';
 import { api, whyFailed } from '@/lib/api';
 import { APP_VERSION, LEGAL, PLAY_BUILD, serverIsOld } from '@/lib/config';
 import { flushBeforeLeaving } from '@/lib/owed';
@@ -20,6 +20,7 @@ import { DEFAULT_TIME, clampTime, learnedTime, syncReminders, useReminderPermiss
 import type { UiLang } from '@/lib/i18n';
 import { Avatar, CorrectionList } from './parts/IdentityParts';
 import { HoldButton } from './parts/ProgressHold';
+import { MemoryList } from './parts/MemoryList';   // FEAT-022 Part 4: the server's list
 
 /** Section label above a group of setting cards. */
 const Group = ({ children }: { children: string }) => <motion.h2 variants={item} className="eyebrow px-1 mt-3 -mb-0.5">{children}</motion.h2>;
@@ -536,18 +537,7 @@ export default function Profile() {
       </Sheet>
 
       <Sheet open={memOpen} onClose={() => setMemOpen(false)} title={tl('profile.memTitle', { name: companion.name })}>
-        {s.memory.length === 0 ? (
-          <EmptyState icon={<Brain size={26} />} title={tl('profile.memEmpty', { name: companion.name })} />
-        ) : (
-          <ul className="flex flex-col gap-2 pb-2">
-            {s.memory.map((m, i) => (
-              <li key={m} className="flex items-center gap-3 rounded-[16px] bg-surface2 pl-4 pr-2 py-2">
-                <span className="flex-1 min-w-0 text-[14px]">{m}</span>
-                <IconButton label={tl('profile.memForget', { m })} onClick={() => s.removeMemory(i)}><Trash2 size={18} /></IconButton>
-              </li>
-            ))}
-          </ul>
-        )}
+        {memOpen && <MemoryList name={companion.name} />}
       </Sheet>
     </Screen>
   );

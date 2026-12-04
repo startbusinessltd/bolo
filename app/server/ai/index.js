@@ -194,6 +194,10 @@ export async function chatStream({ messages, json = true, maxTokens = 700, tempe
 }
 
 // ---------------------------------------------------------------- speech to text
+// FEAT-022: providers (name|model) that refused verbose_json while plain json worked: not asked for it again for 6 hours,
+// so a provider without it costs one request per transcription, not two. Forgotten on restart (then learned again once).
+const noVerbose = new Map();
+const NO_VERBOSE_MS = (() => { const v = Number(process.env.AI_STT_VERBOSE_RETRY_MS); return Number.isFinite(v) && v >= 1000 ? v : 6 * 3600000; })();   // tests shorten it
 // FEAT-022: `detail` asks for verbose_json with word and segment timings, so the server can tell how sure the provider was
 // about each word (server/pron.js). A provider that refuses verbose_json (400/415/422) is asked once more for plain json:
 // the text still comes back, only the word details are missing.
@@ -210,9 +214,13 @@ async function sttOne(slot, { audioBuffer, mime, language, prompt, timeoutMs, de
     return fd;
   };
   const ask = (verbose) => fetch(`${slot.baseUrl}/audio/transcriptions`, { method: 'POST', headers: authHeader(slot), body: form(verbose), signal: AbortSignal.timeout(timeoutFor(slot, timeoutMs)) });
-  let verbose = !!detail;
+  const who = `${slot.name}|${slot.model}`;
+  let verbose = !!detail && !(noVerbose.get(who) > Date.now());
   let r = await ask(verbose);
-  if (verbose && [400, 415, 422].includes(r.status)) { verbose = false; r = await ask(false); }
+  if (verbose && [400, 415, 422].includes(r.status)) {
+    verbose = false; r = await ask(false);
+    if (r.ok) noVerbose.set(who, Date.now() + NO_VERBOSE_MS);   // plain json worked: the refusal was the format, so do not ask for it again for a while
+  }
   if (!r.ok) return { status: 'fail', error: httpCode(r.status), alive: ALIVE_STATUS.has(r.status), detail: `${r.status} ${(await r.text()).slice(0, 300)}` };
   let j;
   try { j = await r.json(); } catch (e) { return { status: 'fail', error: 'bad_response', detail: e.message }; }

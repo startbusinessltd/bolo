@@ -70,7 +70,7 @@ export function cleanDoc(d) {
     return [{ id, text, topic: typeof f.topic === 'string' ? f.topic.slice(0, 60) : '', at: num(f.at), uses: Math.max(0, Math.floor(num(f.uses))) }];
   }).slice(0, MAX_FACTS);
   const forgotten = (Array.isArray(o.forgotten) ? o.forgotten : []).filter((x) => typeof x === 'string' && /^[0-9a-f]{16}$/.test(x)).slice(-FORGOTTEN_MAX);
-  return { updatedAt: num(o.updatedAt), facts, forgotten };
+  return { updatedAt: num(o.updatedAt), facts, forgotten, migrated: o.migrated === true };
 }
 
 /**
@@ -135,7 +135,7 @@ function change(mobile, fn) {
   const run = prev.catch(() => {}).then(async () => {
     const doc = cleanDoc(await repo.get(mobile));
     const next = await fn(doc);
-    if (next) await repo.put(mobile, { updatedAt: Date.now(), facts: next.facts, forgotten: next.forgotten ?? doc.forgotten });
+    if (next) await repo.put(mobile, { updatedAt: Date.now(), facts: next.facts, forgotten: next.forgotten ?? doc.forgotten, migrated: next.migrated ?? doc.migrated });
     return next || doc;
   });
   const tail = run.finally(() => { if (chains.get(mobile) === tail) chains.delete(mobile); });
@@ -173,7 +173,9 @@ async function summarise(mobile) {
  * Middleware for /api/chat and /api/chat/stream (after the sign-in guard). Sets req.learnerMemory:
  *   undefined  memory switched off or not readable: the talk uses the phone's list, as before
  *   []         a 13-17 account (and anything kept before is deleted), or nothing kept yet and the phone sent nothing
- *   [facts]    the account's facts (the phone's list is added to them first, once: the move from phone-only memory)
+ *   [facts]    the account's facts. The phone's list is added ONCE (the move from phone-only memory; the record is then
+ *              marked `migrated`), never again: later the phone only repeats what the server told it, and re-adding it would
+ *              undo the summary of old facts.
  * Never fails the request.
  */
 export async function loadMemory(req, _res, next) {
@@ -187,9 +189,12 @@ export async function loadMemory(req, _res, next) {
     }
     const phone = Array.isArray(req.body?.profile?.memory) ? req.body.profile.memory.filter((x) => typeof x === 'string').slice(0, 30) : [];
     let doc = cleanDoc(await repo.get(mobile));
-    if (phone.length) {
-      const { changed } = addFacts(doc, [...phone].reverse());
-      if (changed) doc = await change(mobile, (d) => { const r = addFacts(d, [...phone].reverse(), { now: Date.now() - 1000 }); return r.changed ? { facts: r.facts } : null; });
+    if (!doc.migrated) {
+      doc = await change(mobile, (d) => {
+        if (d.migrated) return null;
+        const r = addFacts(d, [...phone].reverse(), { now: Date.now() - 1000 });
+        return { facts: r.facts, migrated: true };
+      });
     }
     req.learnerMemory = doc.facts;
   } catch (e) { console.error('memory: not read', e?.code || e?.message); }

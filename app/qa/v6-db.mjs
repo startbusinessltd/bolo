@@ -170,13 +170,13 @@ try {
       const prod = run('server/db/migrate.js', ['up'], { ...myEnv(DB), NODE_ENV: 'production' });
       check('up with NODE_ENV=production and no DB_MIGRATE=1: refused, exit 1, nothing applied', prod.code === 1 && /DB_MIGRATE=1/.test(prod.out) && (await q(DB, 'SELECT COUNT(*) AS n FROM DB.schema_migrations'))[0].n === 0, prod.out);
       const up = run('server/db/migrate.js', ['up'], myEnv(DB));
-      check('up from empty: applies 3 files, exit 0', up.code === 0 && /applied 3 migration/.test(up.out), up.out);
+      check('up from empty: applies 4 files (004 learner_memory, FEAT-022), exit 0', up.code === 0 && /applied 4 migration/.test(up.out), up.out);
       const again = run('server/db/migrate.js', ['up'], myEnv(DB));
       check('up again: nothing to do (idempotent)', again.code === 0 && /up to date/.test(again.out), again.out);
       const st2 = run('server/db/migrate.js', ['status'], myEnv(DB));
       check('status after up: nothing waiting, exit 0', st2.code === 0 && /waiting: \(none\)/.test(st2.out), st2.out);
       const tables = await q(DB, "SELECT table_name AS t, table_collation AS c, engine AS e FROM information_schema.tables WHERE table_schema = ? ORDER BY 1", [DB]);
-      check('4 tables, all InnoDB utf8mb4', tables.length === 4 && tables.every((t) => t.e === 'InnoDB' && /^utf8mb4_/.test(t.c)), tables);
+      check('5 tables, all InnoDB utf8mb4', tables.length === 5 && tables.every((t) => t.e === 'InnoDB' && /^utf8mb4_/.test(t.c)), tables);
       const cols = await q(DB, "SELECT table_name AS t, column_name AS c, character_set_name AS cs, data_type AS dt, datetime_precision AS p FROM information_schema.columns WHERE table_schema = ?", [DB]);
       check('text columns are utf8mb4 or ascii (ids), never latin1 / utf8mb3', cols.filter((c) => c.cs).every((c) => ['utf8mb4', 'ascii'].includes(c.cs)), cols.filter((c) => c.cs));
       check('every time column is DATETIME(3)', cols.filter((c) => /_at$/.test(c.c)).every((c) => c.dt === 'datetime' && c.p === 3), cols.filter((c) => /_at$/.test(c.c)));

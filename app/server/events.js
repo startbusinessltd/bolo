@@ -57,7 +57,7 @@ export const SPEC = {
   consent_sms: { from: 'server', props: { ok: bool } },                         // FEAT-007: one parent consent code sent (anonymous, for the SMS cost)
   ai_call: { from: 'server', props: { task: word(/^[a-z_]{1,16}$/), provider: word(/^[a-z0-9_.-]{1,24}$/), model: word(/^[A-Za-z0-9_.:/-]{1,48}$/), latencyMs: int(0, 600000), ok: bool, degraded: bool, tokensIn: int(0, 1e7), tokensOut: int(0, 1e7) } },
   // FEAT-001: one spoken tutor turn, milliseconds per phase only (never text or audio). firstAudioMs = end of the learner's speech -> Kai's first sound.
-  voice_turn: { from: 'client', props: { stream: bool, silenceMs: int(0, 60000), sttMs: int(0, 120000), replyMs: int(0, 120000), ttftMs: int(0, 120000), llmMs: int(0, 120000), ttsMs: int(0, 120000), firstAudioMs: int(0, 180000), provider: word(/^[a-z0-9_.-]{1,24}$/), model: word(/^[A-Za-z0-9_.:/-]{1,48}$/), degraded: bool, cut: bool }, need: ['stream'] },
+  voice_turn: { from: 'client', props: { stream: bool, silenceMs: int(0, 60000), sttMs: int(0, 120000), replyMs: int(0, 120000), ttftMs: int(0, 120000), llmMs: int(0, 120000), ttsMs: int(0, 120000), firstAudioMs: int(0, 180000), provider: word(/^[a-z0-9_.-]{1,24}$/), model: word(/^[A-Za-z0-9_.:/-]{1,48}$/), degraded: bool, cut: bool, cutBy: oneOf('voice', 'tap') }, need: ['stream'] },
 };
 const PLATFORMS = ['web', 'android', 'ios'];
 const cleanProps = (spec, props) => {

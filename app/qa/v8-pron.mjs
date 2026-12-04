@@ -98,7 +98,7 @@ const fake = http.createServer((req, res) => {
 const kids = [];
 const dir = path.join(tmp, 'data'); fs.mkdirSync(dir);
 const testEnv = { ...process.env, PORT: String(API_PORT), DATA_DIR: dir, NODE_ENV: '', BOLO_TEST_LLM: 'stub', AGE_GATE: '0', MOD_WEBHOOK_URL: '', FAST2SMS_API_KEY: '', GROQ_API_KEY: '', OPENROUTER_API_KEY: '', OPENAI_API_KEY: '', ANTHROPIC_API_KEY: '', GEMINI_API_KEY: '',
-  AI_STT_PROVIDERS: 'fakestt', AI_PROVIDER_FAKESTT_BASE_URL: `http://127.0.0.1:${FAKE_PORT}/v1`, AI_PROVIDER_FAKESTT_KEY_ENV: 'FAKESTT_TEST_KEY', FAKESTT_TEST_KEY: 'local-test-not-a-real-key', AI_PROVIDER_FAKESTT_STT_MODEL: 'whisper-test', PRON_PROVIDER: '' };
+  AI_STT_PROVIDERS: 'fakestt', AI_PROVIDER_FAKESTT_BASE_URL: `http://127.0.0.1:${FAKE_PORT}/v1`, AI_PROVIDER_FAKESTT_KEY_ENV: 'FAKESTT_TEST_KEY', FAKESTT_TEST_KEY: 'local-test-not-a-real-key', AI_PROVIDER_FAKESTT_STT_MODEL: 'whisper-test', PRON_PROVIDER: '', AI_STT_VERBOSE_RETRY_MS: '2500' };
 kids.push(spawn(process.execPath, ['server/index.js'], { cwd: APP, env: testEnv, stdio: 'ignore' }));
 const stop = () => { for (const k of kids) { try { k.kill(); } catch { /* gone */ } } try { fake.close(); } catch { /* closed */ } };
 process.on('exit', stop);
@@ -126,6 +126,10 @@ fakeMode = 'refuse';
 const a4 = await stt({ lang: 'en', target: 'I think this is the best' });
 check('provider refusing verbose_json: asked again with json, text still comes', a4.text === 'I think this is the best' && seen.at(-1)?.format === 'json', { a4, last: seen.slice(-2) });
 check('... and nothing is claimed as measured', a4.pron && a4.pron.measured === false && a4.pron.words.every((w) => w.s === 0), a4.pron);
+const before5 = seen.length;
+const a5 = await stt({ lang: 'en', target: 'I think this is the best' });
+check('the refusal is remembered: the next call asks once, plain json only', a5.text === 'I think this is the best' && seen.length === before5 + 1 && seen.at(-1)?.format === 'json', seen.slice(before5));
+await new Promise((r) => setTimeout(r, 2700));                // AI_STT_VERBOSE_RETRY_MS: after it, verbose is tried again
 fakeMode = 'mumbled';
 const transcript = [{ role: 'assistant', content: 'Hi! How was your day?' }, { role: 'user', content: 'It was good I went to the market today' }, { role: 'assistant', content: 'Nice! What did you buy?' }, { role: 'user', content: 'I bought some vegetables and fruits for home' }];
 const analyze = (body) => fetch(`${API}/api/analyze`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify({ transcript, seconds: 60, profile: { learnLang: 'en', explainLang: 'hi' }, ...body }) }).then(json);

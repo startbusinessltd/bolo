@@ -209,6 +209,15 @@ export const api = {
   memory: () => get<{ on: boolean; facts: MemoryFact[] }>('/api/memory'),
   /** Kai forgets this fact (by its text, as the phone shows it). Safe to repeat. */
   forgetMemory: (text: string) => post<{ ok: true; left: number }>('/api/memory/forget', { text }),
+  /** Kai forgets one fact by its server id (the Profile memory sheet). */
+  forgetMemoryId: (id: string) => post<{ ok: true; left: number }>('/api/memory/forget', { id }),
+  /** Kai forgets everything about this account. */
+  forgetAllMemory: async (): Promise<void> => {
+    const auth = authHeaders();
+    const r = await timedFetch('/api/memory', { method: 'DELETE', headers: auth });
+    if (r.status === 401) expiredIf(auth);
+    await answer<{ ok: true }>('/api/memory', r, auth);
+  },
 
   // -- community identity --
   /** Also copies the age-gate state (`age`, FEAT-007) into the store; an answer without `age` turns the gate off. */
