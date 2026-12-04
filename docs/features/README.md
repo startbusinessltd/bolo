@@ -32,6 +32,12 @@ Effort: S = about 1-3 days, M = about 4-10 days, L = more than 10 days (one deve
 | [FEAT-018](FEAT-018-camera-image-missions.md) | Camera/image missions | "Describe what you see" lessons; needs vision AI and privacy care | M | 019, 007, 003 | Not started | Vision provider; minors and photos; what may be photographed |
 | [FEAT-019](FEAT-019-ai-provider-layer-eval.md) | AI provider layer with an evaluation set | Models are hard-coded; no way to swap safely or measure quality | M | none | In progress (built, not run with real keys) | Providers; who defines "good"; quality bar to switch |
 | [FEAT-020](FEAT-020-production-operations.md) | Production operations: deploy, TURN, monitoring, backups with tested restore, cost dashboard | Closed-beta conditions and launch blockers in one place | M | none (cost dashboard needs 003) | In progress (tooling built; TURN not deployed) | Hosting; on-call person; alert channel; backup place |
+| [FEAT-030](FEAT-030-level-certificate.md) | Shareable level certificate (CEFR + Bolo score 10-160) | A WhatsApp/LinkedIn card brings new learners for free | S | 007 | Done (branch phase4-growth, switch CERTS) | Name on card; wording; domain links |
+| [FEAT-031](FEAT-031-goal-tracks.md) | Goal tracks: job interview, work English, IELTS speaking mock with estimated band | A clear "get ready for X" path keeps learners coming | M | none | Done (branch phase4-growth, switch TRACKS) | "IELTS" wording; free vs Pro; calibration |
+| [FEAT-032](FEAT-032-friends-shared-streaks.md) | Friends by link/QR, shared streaks, weekly joint quest | Friend streaks raise daily practice | M | 007 | Done (branch phase4-growth, switch FRIENDS) | Minor rule; quest reward; App Links |
+| [FEAT-033](FEAT-033-india-pricing-upi-family.md) | India pricing, UPI autopay, Family plan | Revenue in the way Indians pay | L | 006, 003, 007 | Briefed (waiting for owner) | Prices; Play vs Razorpay; family size; GST |
+| [FEAT-034](FEAT-034-parent-dashboard-weekly-report.md) | Parent dashboard + weekly report for 13-17 | Parents trust and pay | M | 007 | Briefed (waiting for owner) | What parents see; channel (paid?) |
+| [FEAT-035](FEAT-035-indian-explanation-languages.md) | App screens in Tamil, Telugu, Bengali, Marathi | Reach beyond Hindi/English | M | 004 | Briefed (waiting for owner) | Order; paid reviewers; fonts |
 
 ## Recommended build order
 
