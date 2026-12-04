@@ -25,6 +25,7 @@ import { mountAge } from './ageroutes.js';                       // FEAT-007: ag
 import { isMinor } from './age.js';
 import { mountCourse } from './course.js';                       // FEAT-021: POST /api/course/lesson (AI draft lessons, shared file cache)
 import { beginnerRules, isBeginnerMode } from './beginner.js';  // FEAT-021 D6: Kai's slow beginner mode (mode:'beginner')
+import { mountGrowth, noteAssessment } from './growth/index.js'; // Phase 4: certificate, tracks, friends (CERTS / TRACKS / FRIENDS, off by default)
 
 const app = guardRoutes(express());                             // every handler below, sync or async, fails through next(err)
 app.set('trust proxy', Number(process.env.TRUST_PROXY || 0));   // 1 behind nginx so req.ip is the real client
@@ -93,6 +94,12 @@ const langName = (c) => (Object.hasOwn(LANG_NAMES, c) ? LANG_NAMES[c] : c);     
 const STUB_LLM = process.env.BOLO_TEST_LLM === 'stub' && process.env.NODE_ENV !== 'production';
 function stubLlm(messages) {
   const last = [...messages].reverse().find((m) => m.role === 'user')?.content || '';
+  // FEAT-030 tests: the level check answers with a level ("[[level:B2]]" in the transcript picks it, default B1)
+  const sys = messages.find((m) => m.role === 'system')?.content || '';
+  if (typeof sys === 'string' && sys.startsWith('You are a CEFR examiner')) {
+    const lv = (last.match(/\[\[level:([ABC][12])\]\]/) || [])[1] || 'B1';
+    return JSON.stringify({ level: lv, rangeLow: lv, rangeHigh: lv, confidence: 70, skills: { speaking: 70, listening: 66, grammar: 60, vocabulary: 68, pronunciation: 64 }, strength: 'Clear answers', focus: 'Past tense', milestone: 'Talk for 2 minutes', weeks: 6 });
+  }
   const out = { reply: 'Okay. What would you like to say next?', correction: null, teach: null, suggestions: ['[[done:1,0,0]] One coffee, please.', '[[done:1,1,0]] How much is it?', '[[done:1,1,1]] The bill, please.'], newWords: [], memory: null };
   const d = last.match(/\[\[done:([01,]*)\]\]/);
   if (d) out.missionsDone = d[1].split(',').filter(Boolean).map((x) => x === '1');
@@ -358,6 +365,7 @@ app.post('/api/assess', guard, limit('assess', 40), daily('other'), async (req, 
     const out = await llm([{ role: 'system', content: `You are a CEFR examiner for spoken ${target}. From the learner's transcribed answers, estimate their level honestly. Return ONLY JSON: {"level": "A1|A2|B1|B2|C1|C2", "rangeLow": string, "rangeHigh": string, "confidence": 40-95, "skills": {"speaking": 0-100, "listening": 0-100, "grammar": 0-100, "vocabulary": 0-100, "pronunciation": 0-100}, "strength": "max 3 words", "focus": "max 3 words", "milestone": "one realistic next milestone linked to goals: ${words(profile.goals, 8, 40).join(', ')}", "weeks": number}` }, { role: 'user', content: transcript.map((t) => `${t.role === 'assistant' ? 'Examiner' : 'Learner'}: ${t.content}`).join('\n') || 'Learner: (said very little)' }], { temperature: 0.2, task: 'assess' });
     const j = parseJson(out);
     if (!j || !CEFR.includes(j.level) || !j.skills || typeof j.skills !== 'object') throw new Error('bad answer');
+    if (req.user?.mobile) noteAssessment(req.user.mobile, j, transcript, typeof profile.learnLang === 'string' ? profile.learnLang : '');   // FEAT-030: the level a certificate may be made from
     res.json(j);
   } catch { res.json({ degraded: true }); }                  // no level and no scores: the app must say it could not assess
 });
@@ -419,6 +427,7 @@ const port = Number(process.env.PORT || 8787);
 mountProgress(app, { llm: (messages, opts) => llm(messages, { ...opts, task: 'plan' }), parseJson });
 mountCourse(app, { guard, limit, daily, llm, parseJson, unsafeAnswer });   // FEAT-021 M3: POST /api/course/lesson
 mountUserData(app);
+mountGrowth(app, { llm, parseJson, daily });                     // Phase 4 growth routes (server/growth/)
 mountAccount(app);
 setEventGuard(isMinor);                                          // FEAT-007: nothing is recorded for a 13-17 account (server/age.js)
 mountEvents(app); startEvents();                                  // product events: POST /api/events and the daily totals (server/events.js)

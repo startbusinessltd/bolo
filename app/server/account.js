@@ -8,6 +8,8 @@ import { eraseAccount } from './erase.js';
 import { exportProgress } from './progress.js';
 import { DATA } from './store.js';
 import { exportUserData } from './userdata.js';
+import { exportCerts } from './growth/cert.js';
+import { exportFriends } from './growth/friends.js';
 import { usageOf } from './usage.js';
 import { track } from './events.js';
 
@@ -76,6 +78,10 @@ export function mountAccount(app) {
     const age = exportAge(mobile); const parentConsent = exportConsent(mobile);
     if (age) out.age = age;
     if (parentConsent) out.parentConsent = parentConsent;
+    // Phase 4 growth: level certificates (FEAT-030) and friends (FEAT-032), only when there are some
+    const certs = exportCerts(mobile); const friends = exportFriends(mobile);
+    if (certs) out.certificates = certs;
+    if (friends) out.friends = friends;
     if (out.savedData === undefined) return res.status(503).json({ error: 'DB_DOWN' });
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     res.setHeader('Content-Disposition', 'attachment; filename="bolo-data.json"');

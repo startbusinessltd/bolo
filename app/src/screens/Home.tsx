@@ -15,6 +15,7 @@ import type { CourseProgress, Skeleton as CourseSkeleton } from '@/lib/course/ty
 import { dueVocab, haptic, levelFromXp, minutesTodayOf, useStore, weekMinutes } from '@/lib/store';
 import { PLAN_KIND, isPlan, nextPlanDay } from './parts/TutorParts';
 import WeekCard from './parts/WeekCard';
+import { GrowthHome } from './growth/GrowthCards';
 
 const SKELETON = skeletonJson as unknown as CourseSkeleton;
 // The "Continue your course" card strings live in src/locales (course.*), in the app language.
@@ -287,6 +288,9 @@ export default function Home() {
             </div>
           </motion.div>
         )}
+
+        {/* Phase 4: certificate, goal tracks, friends (only what the server has switched on) */}
+        {!firstDay && <GrowthHome />}
 
         {/* today's plan (or the day-1 checklist) */}
         {firstDay ? (

@@ -32,6 +32,16 @@ const FREEZE_MAX = 2;                                        // at most 2 held
 const db = jsonStore('progress.json', {});                   // mobile -> record
 
 export const dayOf = (t = Date.now()) => new Date(t + IST).toISOString().slice(0, 10);
+// FEAT-032 (server/growth/friends.js): who wants to hear that an account earned XP today, and its XP per India day (last 20 days).
+const creditHooks = [];
+export const onXpCredited = (fn) => { creditHooks.push(fn); };
+/** { 'YYYY-MM-DD': xp } for the days the record still holds; {} for an account without a record (none is created). */
+export function dailyXpOf(mobile) {
+  const r = Object.hasOwn(db.data, mobile) ? db.data[mobile] : null;
+  const out = {};
+  if (r?.daily) for (const [d, v] of Object.entries(r.daily)) out[d] = v?.xp || 0;
+  return out;
+}
 const dayAdd = (d, n) => new Date(Date.parse(`${d}T00:00:00Z`) + n * DAY).toISOString().slice(0, 10);
 const weekStart = (d) => dayAdd(d, -((new Date(`${d}T00:00:00Z`).getUTCDay() + 6) % 7));       // Monday
 const int = (v, lo, hi) => { const n = Math.floor(Number(v)); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : lo; };
@@ -217,6 +227,7 @@ export function recordEvent(mobile, ev, now = Date.now(), lookup = callFor) {
   for (const k of Object.keys(r.daily)) if (k < cutoff) delete r.daily[k];
   const newBadges = badgesFor(r);
   db.save();
+  if (gained > 0) for (const fn of creditHooks) { try { fn(mobile, today); } catch (e) { console.error('progress: a credit listener failed', e.message); } }
   // `capped` says why a reward was reduced or withheld (absent when nothing was): `due` = the XP the result was worth
   // before the daily limit, `medalDue` = the medal the daily medal limit held back
   const why = capped.length ? { capped, ...(capped.includes('xp') ? { due: raw } : {}), ...(medalDue ? { medalDue } : {}) } : {};

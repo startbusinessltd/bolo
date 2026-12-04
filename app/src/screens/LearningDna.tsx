@@ -6,6 +6,7 @@ import { Aurora, Button, CountUp, Ring, Screen, item, stagger } from '@/componen
 import { useT, type Key } from '@/lib/i18n';
 import { haptic, measuredLevel, useStore } from '@/lib/store';
 import { StepBar } from './parts/OnboardParts';
+import { CertButton } from './growth/GrowthCards';
 
 const SKILLS = [
   ['speaking', 'dna.skill.speaking', 'dna.short.speaking', 'cyan'],
@@ -133,6 +134,9 @@ export default function LearningDna() {
             <b className="font-display">{t('dna.firstGoal')}</b> {dna.milestone} <span className="text-muted">{t.plural('dna.about', weeks, { m: dailyGoal })}</span>
           </p>
         </motion.div>
+
+        {/* Phase 4 (FEAT-030): shareable certificate, after setup only, when the server has it on */}
+        <motion.div variants={item}><CertButton /></motion.div>
       </motion.div>
     </Screen>
   );

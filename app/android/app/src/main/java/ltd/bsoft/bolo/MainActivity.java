@@ -9,6 +9,7 @@ public class MainActivity extends BridgeActivity {
     protected void onCreate(Bundle savedInstanceState) {
         registerPlugin(BoloAutofillPlugin.class);
         registerPlugin(BoloThemePlugin.class);
+        registerPlugin(BoloSharePlugin.class);   // Phase 4: share sheet for the certificate image and friend invites
         super.onCreate(savedInstanceState);
 
         // Default is the light Sky theme: light window, dark bar icons. The web app calls BoloTheme.setTheme
