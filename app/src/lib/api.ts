@@ -200,7 +200,16 @@ function keepProgress(raw: Progress): Progress {
 /** Runs `keep` only if the account that sent the request is still the one signed in: a late answer must never write one person's data into the next person's store. */
 function sameAccount<T>(keep: (v: T) => T): (v: T) => T { const t = useStore.getState().token; return (v) => (useStore.getState().token === t ? keep(v) : v); }
 
+/** FEAT-022 Part 4: one fact Kai remembers about this learner (kept on the server per account). */
+export interface MemoryFact { id: string; text: string; at: number; }
+
 export const api = {
+  // -- learner memory (FEAT-022 Part 4) --
+  /** What Kai remembers about this account (empty for a 13-17 account or when the server keeps none). */
+  memory: () => get<{ on: boolean; facts: MemoryFact[] }>('/api/memory'),
+  /** Kai forgets this fact (by its text, as the phone shows it). Safe to repeat. */
+  forgetMemory: (text: string) => post<{ ok: true; left: number }>('/api/memory/forget', { text }),
+
   // -- community identity --
   /** Also copies the age-gate state (`age`, FEAT-007) into the store; an answer without `age` turns the gate off. */
   me: () => get<Me>('/api/me').then(must('/api/me', isMe)).then(tidyMe).then(sameAccount((me) => { applyAge(me.age); return keepMe(me); })),
