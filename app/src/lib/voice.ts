@@ -2,9 +2,10 @@
 // (browser speech synthesis as fallback), and a ready-made conversation loop hook.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { motionValue } from 'framer-motion';
-import { api, isDailyLimit, timedFetch, whyFailed, type ChatReply, type FailKind } from './api';
-import { authHeaders } from './config';
-import { useStore, voiceOf, type Correction, type Turn } from './store';
+import { ApiError, api, isDailyLimit, timedFetch, whyFailed, type ChatReply, type FailKind } from './api';
+import { apiUrl, authHeaders, sessionExpired } from './config';
+import { logEvent, type EventProps } from './events';
+import { tutorProfile, useStore, voiceOf, type Correction, type Turn } from './store';
 import type { Companion } from './data';
 
 /** 0..1 live levels. Use with framer-motion (`useTransform`, `style`) — they never trigger re-renders. */
@@ -25,8 +26,9 @@ let currentStop: (() => void) | null = null;
 const ttsCache = new Map<string, Promise<ArrayBuffer | null>>();
 
 let speakSeq = 0;
+let wakeQueue: (() => void) | null = null;        // a speech queue (streamed reply) waiting for its next piece
 /** Stop whatever is being spoken right now. */
-export function stopSpeaking() { speakSeq++; currentStop?.(); currentStop = null; outLevel.set(0); }
+export function stopSpeaking() { speakSeq++; currentStop?.(); currentStop = null; wakeQueue?.(); outLevel.set(0); }
 
 /** WAV bytes for one piece of speech (null = Mithi cannot do it, use the device voice). Same request twice shares one download. */
 function fetchTts(text: string, lang: string, voice: string): Promise<ArrayBuffer | null> {
@@ -82,7 +84,7 @@ export function chunkSpeech(text: string): string[] {
  * Resolves `false` only when no audio at all could be produced (speech server unreachable and no usable device
  * voice); `true` otherwise, also when playback was stopped early. Callers that do not care can ignore the value.
  */
-export async function speak(text: string, opts: { lang?: string; voice?: string; rate?: number; onStart?: () => void; chunks?: string[]; deviceFallback?: boolean } = {}): Promise<boolean> {
+export async function speak(text: string, opts: { lang?: string; voice?: string; rate?: number; onStart?: () => void; chunks?: string[]; deviceFallback?: boolean; onTiming?: (t: { ttsMs: number }) => void } = {}): Promise<boolean> {
   stopSpeaking();
   const my = speakSeq;
   const clean = text.replace(/[*_#`]/g, '').trim();
@@ -94,11 +96,13 @@ export async function speak(text: string, opts: { lang?: string; voice?: string;
   // ask for the first two pieces at once: the server makes them one after the other, so the second is
   // usually ready by the time the first has played
   const want = (i: number) => (i < chunks.length ? fetchTts(chunks[i], lang, voice) : null);
+  const asked0 = performance.now();
   let next = want(0); let after = want(1);
   let started = false;
   const onStart = () => { if (!started && my === speakSeq) { started = true; opts.onStart?.(); } };
   for (let i = 0; i < chunks.length; i++) {
     const wav = await next;
+    if (i === 0) opts.onTiming?.({ ttsMs: Math.round(performance.now() - asked0) });
     if (my !== speakSeq) return true;
     next = after; after = want(i + 2);
     // a piece the speech server could not make (or whose audio cannot be decoded) is read by the device voice, if allowed
@@ -108,6 +112,44 @@ export async function speak(text: string, opts: { lang?: string; voice?: string;
     if (!played && !started) return false;
   }
   return started;
+}
+
+interface SpeechQueue { push: (text: string) => void; end: () => void; done: Promise<boolean>; }
+/**
+ * speak() for a reply that is still arriving (FEAT-001 streaming): pieces are spoken in order as they are pushed, the next two are fetched
+ * while one plays, end() says no more will come. stopSpeaking() ends it like any other speech. `done` resolves like speak().
+ */
+function speechQueue(opts: { lang: string; voice: string; rate?: number; onStart?: () => void; onTiming?: (t: { ttsMs: number }) => void }): SpeechQueue {
+  stopSpeaking();
+  const my = speakSeq;
+  const rate = opts.rate ?? useStore.getState().settings.speed;
+  const pieces: string[] = []; const wavs: Promise<ArrayBuffer | null>[] = [];
+  let ended = false; let wake: (() => void) | null = null; let at = 0; let asked0 = 0; let started = false;
+  const want = (i: number) => { if (i < pieces.length && !wavs[i]) { if (i === 0) asked0 = performance.now(); wavs[i] = fetchTts(pieces[i], opts.lang, opts.voice); } };
+  const poke = () => { const w = wake; wake = null; w?.(); };
+  const onStart = () => { if (!started && my === speakSeq) { started = true; opts.onStart?.(); } };
+  const done = (async () => {
+    for (let i = 0; ; i++) {
+      while (i >= pieces.length) {
+        if (ended || my !== speakSeq) return started;
+        await new Promise<void>((r) => { wake = r; wakeQueue = poke; });
+      }
+      if (my !== speakSeq) return true;
+      at = i; want(i); want(i + 1);
+      const wav = await wavs[i];
+      if (i === 0) opts.onTiming?.({ ttsMs: Math.round(performance.now() - asked0) });
+      if (my !== speakSeq) return true;
+      want(i + 2);
+      const played = (wav ? await playWav(wav, rate, onStart) : false) || (my === speakSeq && await speakDevice(pieces[i], opts.lang, rate, onStart));
+      if (my !== speakSeq) return true;
+      if (!played && !started) return false;
+    }
+  })();
+  return {
+    push: (t) => { if (ended || my !== speakSeq || !t.trim()) return; pieces.push(t); if (pieces.length - 1 <= at + 1) want(pieces.length - 1); poke(); },
+    end: () => { ended = true; poke(); },
+    done,
+  };
 }
 
 /** Resolves true when the clip was played (or stopped while playing), false when it could not be decoded. */
@@ -184,7 +226,25 @@ function rms(): number {
   return Math.sqrt(s / d.length);
 }
 
-export interface ListenResult { blob: Blob | null; reason: 'speech' | 'silence' | 'cancel' | 'max'; }
+export interface ListenResult {
+  blob: Blob | null; reason: 'speech' | 'silence' | 'cancel' | 'max';
+  /** performance.now() when the learner's voice last stopped (or when the turn was ended by a tap / the time limit) */
+  speechEndAt?: number;
+  /** performance.now() when the end of the turn was decided */
+  detectedAt?: number;
+}
+/** FEAT-001 adaptive end of speech: wait `fastMs` after clear speech, `slowMs` after a hesitation, never less than `floorMs`. */
+export interface AdaptiveSilence { fastMs: number; slowMs: number; floorMs: number; }
+/**
+ * How long to wait for more speech. Clear speech = at least 0.9 s of voice in total and a last sound of at least 0.35 s: then `fastMs`
+ * (halfway to `slowMs` when this speaker already paused for over 0.4 s mid-turn). A very short last sound ("umm", one word) or very
+ * little speech so far counts as a hesitation: `slowMs`.
+ */
+export function endWait(a: AdaptiveSilence, voicedMs: number, lastRunMs: number, longGaps: number): number {
+  const clear = voicedMs >= 900 && lastRunMs >= 350;
+  const w = clear ? (longGaps > 0 ? (a.fastMs + a.slowMs) / 2 : a.fastMs) : a.slowMs;
+  return Math.max(a.floorMs, Math.round(w));
+}
 let cancelListen: ((keep: boolean) => void) | null = null;
 /** Stop the current recording early. `keep` = true sends what was recorded so far. */
 export function stopListening(keep = true) { cancelListen?.(keep); }
@@ -193,7 +253,7 @@ export function stopListening(keep = true) { cancelListen?.(keep); }
  * Record one utterance. Ends automatically ~1.3 s after the speaker stops,
  * after `noSpeechMs` if nothing was said (reason 'silence'), or at `maxMs`.
  */
-export function listenOnce(opts: { noSpeechMs?: number; endSilenceMs?: number; maxMs?: number } = {}): Promise<ListenResult> {
+export function listenOnce(opts: { noSpeechMs?: number; endSilenceMs?: number; maxMs?: number; adaptive?: AdaptiveSilence } = {}): Promise<ListenResult> {
   const noSpeechMs = opts.noSpeechMs ?? 9000, endSilenceMs = opts.endSilenceMs ?? 1300, maxMs = opts.maxMs ?? 30000;
   return new Promise((resolve) => {
     if (!stream) return resolve({ blob: null, reason: 'cancel' });
@@ -201,18 +261,25 @@ export function listenOnce(opts: { noSpeechMs?: number; endSilenceMs?: number; m
     const rec = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
     const chunks: BlobPart[] = [];
     let spoke = false, loudMs = 0, quietMs = 0, reason: ListenResult['reason'] = 'speech', keepAudio = true, ended = false;
+    // FEAT-001: voice so far, start of the current stretch of voice (dips under 200 ms between syllables do not end it), long pauses
+    let voiced = 0, runStart = 0, lastLoud = 0, gaps = 0, endAt = 0, decidedAt = 0;
     const t0 = performance.now(); let last = t0; let raf = 0; let floor = 0.012;
     rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
-    rec.onstop = () => { cancelAnimationFrame(raf); micLevel.set(0); cancelListen = null; resolve({ blob: keepAudio && spoke && chunks.length ? new Blob(chunks, { type: rec.mimeType || 'audio/webm' }) : null, reason }); };
-    const end = (r: ListenResult['reason'], keep = true) => { if (ended) return; ended = true; reason = r; keepAudio = keep; try { rec.stop(); } catch { resolve({ blob: null, reason: r }); } };
+    rec.onstop = () => { cancelAnimationFrame(raf); micLevel.set(0); cancelListen = null; resolve({ blob: keepAudio && spoke && chunks.length ? new Blob(chunks, { type: rec.mimeType || 'audio/webm' }) : null, reason, speechEndAt: endAt, detectedAt: decidedAt }); };
+    const end = (r: ListenResult['reason'], keep = true) => { if (ended) return; ended = true; reason = r; keepAudio = keep; decidedAt = performance.now(); endAt = endAt || decidedAt; try { rec.stop(); } catch { resolve({ blob: null, reason: r }); } };
     cancelListen = (keep: boolean) => { if (keep) spoke = spoke || chunks.length > 0 || true; end(keep ? 'speech' : 'cancel', keep); };
     const tick = () => {
       const now = performance.now(); const dt = now - last; last = now;
       const level = rms(); micLevel.set(Math.min(1, level * 6));
       if (!spoke) floor = floor * 0.95 + Math.min(level, 0.03) * 0.05;
       const thr = Math.max(0.022, floor * 2.6);
-      if (level > thr) { loudMs += dt; quietMs = 0; if (loudMs > 140) spoke = true; } else { quietMs += dt; if (!spoke) loudMs = Math.max(0, loudMs - dt); }
-      if (spoke && quietMs > endSilenceMs) return end('speech');
+      if (level > thr) {
+        if (!runStart || quietMs > 200) { if (spoke && quietMs > 400) gaps++; runStart = now; } else voiced += quietMs;
+        voiced += dt; lastLoud = now;
+        loudMs += dt; quietMs = 0; if (loudMs > 140) spoke = true;
+      } else { quietMs += dt; if (!spoke) loudMs = Math.max(0, loudMs - dt); }
+      const wait = opts.adaptive ? endWait(opts.adaptive, voiced, lastLoud - runStart, gaps) : endSilenceMs;
+      if (spoke && quietMs > wait) { endAt = now - quietMs; return end('speech'); }
       if (!spoke && now - t0 > noSpeechMs) return end('silence', false);
       if (now - t0 > maxMs) return end('max');
       raf = requestAnimationFrame(tick);
@@ -228,6 +295,96 @@ const troubleOf = (e: unknown): Trouble => (isDailyLimit(e) ? 'limit' : whyFaile
 /** The tutor answered, but only with its "I cannot think right now" stand-in line: that is a failure, not a turn. */
 const unusable = (r: ChatReply | null | undefined) => !r || typeof r.reply !== 'string' || !r.reply.trim() || r.degraded === true;
 export type Phase ='idle' | 'speaking' | 'listening' | 'thinking' | 'paused';
+
+// ------------------------------------------------- FEAT-001: streaming switch and timing of one voice turn
+/** What the server offers: streaming on/off and the adaptive end-of-speech wait. Older server or any failure = off (the old loop). */
+export interface VoiceCaps { stream: boolean; endSilence?: AdaptiveSilence; }
+let capsP: Promise<VoiceCaps> | null = null;
+const OFF: VoiceCaps = { stream: false };
+/**
+ * Asked once per app start (GET /api/chat/stream). The server switch VOICE_STREAMING decides; on this phone
+ * localStorage 'bolo-voice-stream' = 'off' forces the old loop. A failed check is asked again next time.
+ */
+export function voiceCaps(): Promise<VoiceCaps> {
+  if (!capsP) {
+    capsP = (async (): Promise<VoiceCaps> => {
+      try { if (localStorage.getItem('bolo-voice-stream') === 'off') return OFF; } catch { /* no storage */ }
+      const r = await timedFetch('/api/chat/stream', { headers: authHeaders() }, 5000);
+      if (r.status === 404) return OFF;                                  // an older server: no streaming
+      if (!r.ok) throw new Error(String(r.status));
+      const j = await r.json() as { stream?: unknown; endSilence?: Partial<AdaptiveSilence> };
+      const es = j.endSilence; const n = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v) && v >= 300 && v <= 4000;
+      if (j.stream !== true) return OFF;
+      return es && n(es.fastMs) && n(es.slowMs) && n(es.floorMs) ? { stream: true, endSilence: { fastMs: es.fastMs, slowMs: es.slowMs, floorMs: es.floorMs } } : { stream: true };
+    })().catch(() => { capsP = null; return OFF; });
+  }
+  return capsP;
+}
+const streamOff = () => { capsP = Promise.resolve(OFF); };
+
+/** performance.now() marks of one spoken turn. Only numbers leave the phone (event voice_turn), never text or audio. */
+interface TurnMarks { stream: boolean; speechEndAt: number; detectedAt: number; sttAt?: number; sttDone?: number; askAt?: number; replyAt?: number; ttsMs?: number; audioAt?: number; meta?: StreamMeta | null; degraded?: boolean; cut?: boolean; }
+interface StreamMeta { ttftMs?: number | null; llmMs?: number; provider?: string | null; model?: string | null; }
+function reportTurn(m: TurnMarks) {
+  const props: EventProps = { stream: m.stream };
+  const put = (k: string, v: unknown) => { if (typeof v === 'number' && Number.isFinite(v) && v >= 0) props[k] = Math.round(v); else if (typeof v === 'string' && v) props[k] = v; };
+  const ms = (a?: number, b?: number) => (a !== undefined && b !== undefined && b >= a ? b - a : undefined);
+  put('silenceMs', ms(m.speechEndAt, m.detectedAt)); put('sttMs', ms(m.sttAt, m.sttDone)); put('replyMs', ms(m.askAt, m.replyAt));
+  put('ttsMs', m.ttsMs); put('firstAudioMs', ms(m.speechEndAt, m.audioAt));
+  if (m.meta) { put('ttftMs', m.meta.ttftMs); put('llmMs', m.meta.llmMs); put('provider', m.meta.provider); put('model', m.meta.model); }
+  if (m.degraded) props.degraded = true;
+  if (m.cut) props.cut = true;
+  // 'voice_turn' is on the server allow-list (server/events.js); logEvent honours the learner's analytics opt-out
+  logEvent('voice_turn', props);
+}
+
+class StreamOff extends Error {}
+/** The tutor body, exactly as api.chat sends it. */
+const chatBody = (messages: Turn[], companion: Companion, opts: { mode?: string; context?: string; missions?: string[]; missionsDone?: boolean[] }) => ({
+  messages: messages.map((m) => ({ role: m.role, content: m.content })), companion: { name: companion.name, role: companion.role, personality: companion.personality },
+  voice: voiceOf(companion), profile: tutorProfile(), mode: opts.mode || 'chat', context: opts.context || '', ...(opts.missions?.length ? { missions: opts.missions, missionsDone: opts.missionsDone } : {}),
+});
+/**
+ * POST /api/chat/stream: onPiece(text) for each speakable piece as soon as the server sends it, then the same answer api.chat gives.
+ * Throws StreamOff when the server has streaming switched off (404 / 503), ApiError otherwise (429 DAILY_LIMIT, status 0 = no answer).
+ */
+async function chatStreamed(body: unknown, onPiece: (t: string) => void, signal: AbortSignal): Promise<{ reply: ChatReply; meta: StreamMeta | null }> {
+  const auth = authHeaders();
+  const ac = new AbortController(); const stop = () => ac.abort(); signal.addEventListener('abort', stop);
+  const timer = setTimeout(stop, 45000);
+  const lost = () => new ApiError('/api/chat', 0, { error: ac.signal.aborted && !signal.aborted ? 'TIMEOUT' : 'NETWORK' });
+  try {
+    let r: Response;
+    try { r = await fetch(apiUrl('/api/chat/stream'), { method: 'POST', headers: { 'Content-Type': 'application/json', ...auth }, body: JSON.stringify(body), signal: ac.signal }); } catch { throw lost(); }
+    if (r.status === 404 || r.status === 503) throw new StreamOff();
+    if (!r.ok || !r.body) {
+      const j = await r.json().catch(() => null) as { error?: string; retryIn?: number } | null;
+      if (r.status === 401 && auth.Authorization && auth.Authorization === authHeaders().Authorization) sessionExpired();
+      throw new ApiError('/api/chat', r.status, j);
+    }
+    const reader = r.body.getReader(); const dec = new TextDecoder();
+    let buf = ''; let reply: ChatReply | null = null; let meta: StreamMeta | null = null;
+    for (;;) {
+      let part: ReadableStreamReadResult<Uint8Array>;
+      try { part = await reader.read(); } catch { throw lost(); }
+      if (part.done) break;
+      buf += dec.decode(part.value, { stream: true });
+      for (let k = buf.indexOf('\n\n'); k >= 0; k = buf.indexOf('\n\n')) {
+        const block = buf.slice(0, k); buf = buf.slice(k + 2);
+        let ev = 'message'; let data = '';
+        for (const line of block.split('\n')) { if (line.startsWith('event:')) ev = line.slice(6).trim(); else if (line.startsWith('data:')) data += line.slice(5).trim(); }
+        let j: unknown; try { j = JSON.parse(data); } catch { continue; }
+        const o = j && typeof j === 'object' ? j as Record<string, unknown> : null;
+        if (!o) continue;
+        if (ev === 'piece' && typeof o.text === 'string') onPiece(o.text);
+        else if (ev === 'meta') meta = o as StreamMeta;
+        else if (ev === 'done') reply = o as unknown as ChatReply;
+      }
+    }
+    if (!reply) throw lost();
+    return { reply, meta };
+  } finally { clearTimeout(timer); signal.removeEventListener('abort', stop); }
+}
 
 export interface ConversationOptions {
   companion: Companion;
@@ -268,18 +425,21 @@ export function useConversation(opts: ConversationOptions) {
   const stuckAt = useRef<'greet' | 'reply' | 'listen' | null>(null);
   const micRef = useRef(true);
   const turnsRef = useRef<Turn[]>([]); const alive = useRef(false); const paused = useRef(false); const busy = useRef(false);
+  // FEAT-001: the streamed reply in flight; 'cut' = the learner tapped to interrupt (keep what was said), 'drop' = forget it quietly
+  const streamAbort = useRef<AbortController | null>(null); const streamEnd = useRef<'cut' | 'drop' | null>(null);
+  const endStream = (why: 'cut' | 'drop') => { if (streamAbort.current) { streamEnd.current = why; streamAbort.current.abort(); streamAbort.current = null; } };
 
   const lang = () => o.current.lang || useStore.getState().learnLang;
   const push = (t: Turn) => { turnsRef.current = [...turnsRef.current, t]; setTurns(turnsRef.current); };
 
   useEffect(() => { if (phase === 'idle' || phase === 'paused') return; const id = window.setInterval(() => setSeconds((s) => s + 1), 1000); return () => clearInterval(id); }, [phase]);
-  useEffect(() => () => { alive.current = false; stopSpeaking(); stopListening(false); }, []);
+  useEffect(() => () => { alive.current = false; endStream('drop'); stopSpeaking(); stopListening(false); }, []);
 
   const pendingSay = useRef<string | null>(null);
-  const tutorSay = useCallback(async (text: string) => {
+  const tutorSay = useCallback(async (text: string, m?: TurnMarks) => {
     if (paused.current) { pendingSay.current = text; return; }   // reply arrived while paused: speak it on resume
     setPhase('thinking');                                         // voice is being synthesised
-    await speak(text, { lang: lang(), voice: voiceOf(o.current.companion), onStart: () => { if (alive.current && !paused.current) setPhase('speaking'); } });
+    await speak(text, { lang: lang(), voice: voiceOf(o.current.companion), onStart: () => { if (m && !m.audioAt) m.audioAt = performance.now(); if (alive.current && !paused.current) setPhase('speaking'); }, onTiming: (t) => { if (m) m.ttsMs = t.ttsMs; } });
   }, []);
 
   const halt = useCallback((at: 'greet' | 'reply' | 'listen', why: unknown) => {
@@ -287,27 +447,82 @@ export function useConversation(opts: ConversationOptions) {
     setTrouble(troubleOf(why)); setPhase('paused');
   }, []);
 
-  /** Ask the tutor for its reply to the conversation so far (the last turn is the learner's). */
-  const ask = useCallback(async () => {
-    if (!alive.current) return;
-    setPhase('thinking'); setSuggestions([]);
-    let reply: ChatReply;
-    try {
-      reply = await api.chat(turnsRef.current, o.current.companion, { mode: o.current.mode, context: o.current.context, missions: o.current.missions, missionsDone: o.current.getMissionsDone?.() });
-      if (unusable(reply)) throw new Error('empty or degraded reply');
-    } catch (e) { if (alive.current) halt('reply', e); return; }
-    if (!alive.current) return;
+  /** The tutor's answer arrived: correction, memory, the turn itself, suggestions. */
+  const take = useCallback((reply: ChatReply) => {
     if (reply.correction) { const last = turnsRef.current[turnsRef.current.length - 1]; if (last?.role === 'user') last.correction = reply.correction; setCorrection(reply.correction); }
     if (reply.memory) useStore.getState().addMemory(reply.memory);
     push({ role: 'assistant', content: reply.reply }); setSuggestions(Array.isArray(reply.suggestions) ? reply.suggestions : []);
     o.current.onReply?.(reply, turnsRef.current);
-    await tutorSay(reply.reply);
-  }, [tutorSay, halt]);
+  }, []);
 
-  const respond = useCallback(async (userText: string) => {
+  /** The old loop (streaming off): one whole answer, then speech. */
+  const askWhole = useCallback(async (m?: TurnMarks) => {
+    let reply: ChatReply;
+    try {
+      if (m) m.askAt = performance.now();
+      reply = await api.chat(turnsRef.current, o.current.companion, { mode: o.current.mode, context: o.current.context, missions: o.current.missions, missionsDone: o.current.getMissionsDone?.() });
+      if (m) m.replyAt = performance.now();
+      if (unusable(reply)) throw new Error('empty or degraded reply');
+    } catch (e) { if (m) m.degraded = true; if (alive.current) halt('reply', e); return; }
+    if (!alive.current) return;
+    take(reply);
+    await tutorSay(reply.reply, m);
+  }, [tutorSay, halt, take]);
+
+  /**
+   * FEAT-001 streaming: the first piece is spoken as soon as it arrives while the model is still writing; the correction card and suggestions
+   * come with the final answer. A tap while Kai speaks stops the voice and the model (what was said stays in the talk). Anything unusable
+   * (degraded, unsafe, failed) stops like the old loop does.
+   */
+  const askStream = useCallback(async (m?: TurnMarks) => {
+    const lng = lang(); const voice = voiceOf(o.current.companion);
+    const ac = new AbortController(); streamAbort.current = ac; streamEnd.current = null;
+    const heard: string[] = [];
+    let q: SpeechQueue | null = null;
+    const queue = () => (q ||= speechQueue({ lang: lng, voice, onStart: () => { if (m && !m.audioAt) m.audioAt = performance.now(); if (alive.current && !paused.current) setPhase('speaking'); }, onTiming: (t) => { if (m) m.ttsMs = t.ttsMs; } }));
+    let reply: ChatReply;
+    try {
+      if (m) m.askAt = performance.now();
+      const body = chatBody(turnsRef.current, o.current.companion, { mode: o.current.mode, context: o.current.context, missions: o.current.missions, missionsDone: o.current.getMissionsDone?.() });
+      const r = await chatStreamed(body, (piece) => {
+        if (m && !m.replyAt) m.replyAt = performance.now();
+        if (!alive.current || paused.current || ac.signal.aborted) return;
+        heard.push(piece); queue().push(piece);
+      }, ac.signal);
+      if (m) { m.meta = r.meta; if (!m.replyAt) m.replyAt = performance.now(); }
+      reply = r.reply;
+      if (unusable(reply)) throw new Error('empty or degraded reply');
+    } catch (e) {
+      if (streamAbort.current === ac) streamAbort.current = null;
+      (q as SpeechQueue | null)?.end();
+      const why = streamEnd.current; streamEnd.current = null;
+      if (why === 'cut') { if (m) m.cut = true; if (heard.length) push({ role: 'assistant', content: heard.join(' ') }); return; }
+      if (why === 'drop' || !alive.current) return;
+      if (e instanceof StreamOff && !heard.length) { streamOff(); if (m) m.stream = false; return askWhole(m); }
+      if (m) m.degraded = true;
+      stopSpeaking(); halt('reply', e); return;
+    }
+    if (streamAbort.current === ac) streamAbort.current = null;
+    if (!alive.current) { (q as SpeechQueue | null)?.end(); return; }
+    take(reply);
+    if (paused.current) { (q as SpeechQueue | null)?.end(); pendingSay.current = reply.reply; return; }      // paused while it arrived: said on resume
+    if (!heard.length) { setPhase('thinking'); for (const c of reply.chunks?.length ? reply.chunks : chunkSpeech(reply.reply)) queue().push(c); }
+    const sq = queue(); sq.end(); await sq.done;
+  }, [halt, take, askWhole]);
+
+  /** Ask the tutor for its reply to the conversation so far (the last turn is the learner's). `m` = timing marks of a spoken turn. */
+  const ask = useCallback(async (m?: TurnMarks) => {
+    if (!alive.current) return;
+    setPhase('thinking'); setSuggestions([]);
+    const caps = await voiceCaps();
+    if (caps.stream) await askStream(m); else await askWhole(m);
+    if (m) reportTurn(m);
+  }, [askStream, askWhole]);
+
+  const respond = useCallback(async (userText: string, m?: TurnMarks) => {
     if (!alive.current) return;
     setMisses(0); push({ role: 'user', content: userText }); o.current.onUser?.(userText);
-    await ask();
+    await ask(m);
   }, [ask]);
 
   const loop = useCallback(async () => {
@@ -315,17 +530,22 @@ export function useConversation(opts: ConversationOptions) {
     while (alive.current && !paused.current) {
       if (!(await ensureMic())) { setMicOk(false); micRef.current = false; setPhase('idle'); break; }
       setPhase('listening');
-      const res = await listenOnce();
+      const caps = await voiceCaps();
+      // streaming on: the adaptive end-of-speech wait from the server; off: the fixed 1.3 s as always
+      const res = await listenOnce(caps.stream && caps.endSilence ? { adaptive: caps.endSilence } : {});
       if (!alive.current || paused.current) break;
       if (res.reason === 'cancel') continue;
       if (!res.blob) { setMisses((m) => m + 1); continue; }
       setPhase('thinking');
+      const now = performance.now();
+      const marks: TurnMarks = { stream: caps.stream, speechEndAt: res.speechEndAt || now, detectedAt: res.detectedAt || now, sttAt: now };
       let text = '';
       // a recording that could not be sent is not "we did not catch that": the learner did nothing wrong
       try { text = await api.sttStrict(res.blob, lang()); } catch (e) { if (alive.current && !paused.current) halt('listen', e); break; }
+      marks.sttDone = performance.now();
       if (!alive.current) break;
       if (!text || text.length < 2) { setMisses((m) => m + 1); continue; }
-      await respond(text);
+      await respond(text, marks);
     }
     busy.current = false;
   }, [respond, halt]);
@@ -349,6 +569,7 @@ export function useConversation(opts: ConversationOptions) {
   /** Begin the session (call from a tap so audio is allowed). */
   const start = useCallback(async () => {
     if (alive.current) return; alive.current = true; paused.current = false; audioCtx();
+    void voiceCaps();                                             // FEAT-001: find out early whether this server streams
     const ok = await ensureMic(); setMicOk(ok); micRef.current = ok;
     if (!(await greet()) || !alive.current) return;
     if (ok) void loop(); else setPhase('idle');
@@ -367,7 +588,7 @@ export function useConversation(opts: ConversationOptions) {
 
   /** Send a learner line without speaking (suggestion chip / tap mode). */
   const say = useCallback(async (text: string) => {
-    if (!alive.current) return; stopSpeaking(); paused.current = true; stopListening(false);
+    if (!alive.current) return; endStream('drop'); stopSpeaking(); paused.current = true; stopListening(false);
     stuckAt.current = null; setTrouble(null);
     // a line that never got its answer is not sent twice
     const last = turnsRef.current[turnsRef.current.length - 1];
@@ -377,7 +598,7 @@ export function useConversation(opts: ConversationOptions) {
   }, [loop, respond]);
 
   /** Tap while the companion talks to interrupt it; tap while listening to finish your turn now. */
-  const interrupt = useCallback(() => { if (phase === 'speaking') stopSpeaking(); else if (phase === 'listening') stopListening(true); }, [phase]);
+  const interrupt = useCallback(() => { if (phase === 'speaking') { endStream('cut'); stopSpeaking(); } else if (phase === 'listening') stopListening(true); }, [phase]);
 
   const pause = useCallback(() => { paused.current = true; stopSpeaking(); stopListening(false); setPhase('paused'); }, []);
   const resume = useCallback(async () => {
@@ -386,7 +607,7 @@ export function useConversation(opts: ConversationOptions) {
     if (p) await tutorSay(p);
     if (alive.current && !paused.current) void loop();
   }, [loop, tutorSay]);
-  const stop = useCallback(() => { alive.current = false; paused.current = false; busy.current = false; stuckAt.current = null; stopSpeaking(); stopListening(false); setTrouble(null); setPhase('idle'); return turnsRef.current; }, []);
+  const stop = useCallback(() => { alive.current = false; paused.current = false; busy.current = false; stuckAt.current = null; endStream('drop'); stopSpeaking(); stopListening(false); setTrouble(null); setPhase('idle'); return turnsRef.current; }, []);
   /** Repeat the companion's last line slowly; the mic waits until it finishes. */
   const replay = useCallback(async () => {
     const last = [...turnsRef.current].reverse().find((t) => t.role === 'assistant');

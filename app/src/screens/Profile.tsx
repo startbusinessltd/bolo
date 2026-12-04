@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { AudioLines, Award, Bell, Brain, Captions, ChevronRight, Crown, ExternalLink, FileText, HeartPulse, LifeBuoy, Languages, UserX, Loader2, Lock, LogOut, MessageSquareText, Mic, Minus, PhoneIncoming, Plus, RotateCcw, ShieldCheck, Smartphone, Sparkles, Target, Trash2, TrendingUp, UserRound, Vibrate, Volume2 } from 'lucide-react';
+import { AudioLines, Award, Bell, Brain, Captions, Check, ChevronRight, Crown, ExternalLink, FileText, HeartPulse, LifeBuoy, Languages, UserX, Loader2, Lock, LogOut, MessageSquareText, Mic, Minus, PhoneIncoming, Plus, RotateCcw, ShieldCheck, Smartphone, Sparkles, Target, Trash2, TrendingUp, UserRound, Vibrate, Volume2 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -15,6 +15,7 @@ import { callReady, haptic, levelFromXp, measuredLevel, useStore, type Settings 
 import { clearAccount } from '@/lib/sync';
 import { flushCloud, isCloudSaved } from '@/lib/cloud';
 import { speak } from '@/lib/voice';
+import { APP_LANGS, setAppLang, translate, uiLangFor } from '@/lib/i18n';
 import { NOTIFY_TEXT, syncReminders, useReminderPermission } from '@/lib/notify';
 import { Avatar, CorrectionList, correctionLabel } from './parts/IdentityParts';
 import { HoldButton } from './parts/ProgressHold';
@@ -148,6 +149,10 @@ export default function Profile() {
   const [health, setHealth] = useState<Health | null>(null);
 
   const [corrOpen, setCorrOpen] = useState(false);
+  // App language: this screen is not translated yet, so only this row and its sheet use the phrase book (marked with `lang`).
+  const [appLangOpen, setAppLangOpen] = useState(false);
+  const appLang = uiLangFor(s.explainLang);
+  const tl = (k: Parameters<typeof translate>[1], p?: Parameters<typeof translate>[2]) => translate(appLang, k, p);
   // name of the chosen tutor voice: undefined = loading, null = could not load (falls back to the id)
   const [voiceName, setVoiceName] = useState<string | null | undefined>(undefined);
   const tutorVoice = s.tutorVoice;
@@ -266,6 +271,8 @@ export default function Profile() {
           <Row flat icon={<TrendingUp size={19} />} tint="bg-cyan/10 text-cyan" title="Progress" sub="Scores, streak and speaking time" onClick={() => navigate('/progress')} />
           <Row flat icon={<Award size={19} />} tint="bg-amber/15 text-amber" title="Achievements" sub="Badges and medals" onClick={() => navigate('/rewards')} />
         </RowCard>
+        <Row icon={<Languages size={19} />} tint="bg-cyan/10 text-cyan" title={<span lang={appLang}>{tl('app.language')}</span>}
+          sub={<span lang={appLang}>{APP_LANGS.find((l) => l.code === appLang)?.native}</span>} onClick={() => setAppLangOpen(true)} />
         <motion.div variants={item}>
           <div className="glass rounded-[22px] p-4 flex flex-col gap-2.5">
             <div className="flex items-center gap-3.5">
@@ -393,6 +400,25 @@ export default function Profile() {
             <HoldButton icon={deleting ? <Loader2 size={18} className="animate-spin" aria-hidden /> : <UserX size={18} />} onConfirm={() => void deleteAccount()}>{deleting ? 'Deleting your account' : 'Hold to delete my account'}</HoldButton>
           </div>
           <Button variant="ghost" className="!min-h-[48px]" disabled={deleting} onClick={() => setDelOpen(false)}>Cancel</Button>
+        </div>
+      </Sheet>
+
+      <Sheet open={appLangOpen} onClose={() => setAppLangOpen(false)} title={tl('app.language')}>
+        <div lang={appLang} className="flex flex-col gap-3 pb-2">
+          <div role="radiogroup" aria-label={tl('app.language')} className="flex flex-col gap-2">
+            {APP_LANGS.map((l) => {
+              const on = appLang === l.code;
+              return (
+                <button key={l.code} lang={l.code} role="radio" aria-checked={on} onClick={() => { haptic(); setAppLang(l.code); }}
+                  className={`w-full min-h-[56px] px-4 rounded-[18px] border-2 flex items-center justify-between gap-3 text-left font-display font-extrabold text-[16px] transition-colors ${on ? 'border-amber bg-amber/10 text-ink' : 'border-ink/10 text-ink'}`}>
+                  <span>{l.native}</span>
+                  {on && <span className="w-6 h-6 rounded-full bg-amber text-bg grid place-items-center shrink-0" aria-hidden><Check size={14} strokeWidth={3.5} /></span>}
+                </button>
+              );
+            })}
+          </div>
+          <p className="text-[14px] text-muted leading-snug">{tl('app.languageNote', { name: companion.name })}</p>
+          <Button variant="ghost" className="mt-1 !min-h-[48px] !text-[15px]" onClick={() => setAppLangOpen(false)}>{tl('app.languageDone')}</Button>
         </div>
       </Sheet>
 

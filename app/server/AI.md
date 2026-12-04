@@ -39,6 +39,7 @@ After `AI_BREAKER_FAILS` (3) failures in a row, a provider is skipped for `AI_BR
 | `AI_<JOB>_PROVIDERS` | order for one job (`CHAT MISSIONS ASSESS ANALYZE EXPLAIN PLAN GENERATE`) | `AI_PLAN_PROVIDERS=openrouter` |
 | `AI_STT_PROVIDERS` | speech to text order | `groq` |
 | `AI_PROVIDER_<NAME>_MODEL` / `_STT_MODEL` / `_BASE_URL` / `_KEY_ENV` / `_TIMEOUT_MS` / `_JSON_MODE` / `_EXTRA` | one provider | see above |
+| `AI_PROVIDER_<NAME>_STREAM` | `0` = this provider cannot stream; `chatStream` asks it for the whole answer (FEAT-001) | `AI_PROVIDER_OPENROUTER_STREAM=0` |
 | `AI_TIMEOUT_MS` | default timeout (ms) | `30000` |
 | `AI_BREAKER_FAILS`, `AI_BREAKER_COOLDOWN_MS` | breaker | `3`, `60000` |
 | `AI_COST_CHAT_INR`, `AI_COST_OTHER_INR` | prices used for the evaluation cost estimate | `0.30`, `0.40` |
@@ -56,7 +57,15 @@ Thresholds: overall 85 %, safety 100 %, JSON validity 90 % (`--threshold`, `--mi
 ```
 { at, task, kind: 'chat'|'stt', ok, degraded, provider, model, latencyMs, totalMs, inputTokens, outputTokens, attempts, fellBack, error }
 ```
-`error` is a code: `timeout network http_400 http_401 http_403 http_404 http_408 http_413 http_422 http_429 http_5xx http_other empty bad_response malformed circuit_open no_provider error`, or null. `ai.on('attempt', fn)` fires per provider tried: `{ at, task, kind, provider, model, ok, error, latencyMs, inputTokens, outputTokens, skipped }`. `ai.on('breaker', fn)`: `{ provider, model, kind, state: 'open'|'closed', cooldownMs?, at }`. A throwing handler never breaks a call. `ai.snapshot()` returns per provider: state, counts, last error code, p50/p95 latency; `ai.config()` returns the routing without keys. The AI-trouble alert in `ops.js` still works as before (the server counts a failed call once).
+`error` is a code: `cancelled timeout network http_400 http_401 http_403 http_404 http_408 http_413 http_422 http_429 http_5xx http_other empty bad_response malformed circuit_open no_provider error`, or null. `ai.on('attempt', fn)` fires per provider tried: `{ at, task, kind, provider, model, ok, error, latencyMs, inputTokens, outputTokens, skipped }`. `ai.on('breaker', fn)`: `{ provider, model, kind, state: 'open'|'closed', cooldownMs?, at }`. A throwing handler never breaks a call. `ai.snapshot()` returns per provider: state, counts, last error code, p50/p95 latency; `ai.config()` returns the routing without keys. The AI-trouble alert in `ops.js` still works as before (the server counts a failed call once).
+
+## Streamed answers (FEAT-001)
+`ai.chatStream({ messages, json, maxTokens, temperature, timeoutMs, task, onDelta, signal })` works like `ai.chat()` but asks the provider with `stream: true` (server-sent events, the OpenAI / Groq wire format) and calls `onDelta(text)` with each piece as it arrives. Same order of providers, same circuit breaker, same timeout (for the whole stream). Rules that differ:
+- Fallback to the next provider happens only while nothing has been handed on yet. Once a piece went out, a failure ends the call with `ok: false` (the route then gives its degraded answer); another provider cannot "take over" half a sentence.
+- A provider that answers plain JSON instead of a stream is used as it is (one piece). `AI_PROVIDER_<NAME>_STREAM=0` skips streaming for that provider.
+- `signal` (the learner interrupted, or closed the app) aborts the call with error `cancelled`: not logged as `llm failed:` and never counted against the provider's circuit.
+- Extra result fields: `ttftMs` (time to the first piece, from the start of the provider that answered) and `streamed`.
+Used by `POST /api/chat/stream` (`server/voice-stream.js`, switch `VOICE_STREAMING=1`, default off). The `call` / `attempt` events are the same as for `chat()`.
 
 ## When the AI is down
 Users get the degraded answers; nothing crashes. Check the server log for `llm failed:` / `stt failed:` lines (they name the model and status, never a key). Typical causes: out of credit (401/402/429), provider outage (5xx), a wrong model name (404). Fix: add a second provider to the list, or swap the model, restart. See `OPS.md` ("AI provider down").

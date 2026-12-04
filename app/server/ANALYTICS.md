@@ -19,6 +19,7 @@ Every time something small happens (someone opens a setup screen, finishes a tal
 | `call_ended` | server | `seconds`, `side` | A call ended. Side `a` is the call itself (counts calls), both sides together count minutes. |
 | `quiz_finished` | server | `id` (quiz name), `score` (0 to 100) | A quiz or game result arrived. |
 | `ai_call` | server (from the AI layer) | `task`, `provider`, `model`, `latencyMs`, `ok`, `degraded`, `tokensIn`, `tokensOut` | One AI call. Numbers and names only. Written without any account id. |
+| `voice_turn` | app | step times in ms (end-of-speech wait, upload+STT, tutor reply or first piece, first voice piece, end of speech to first sound), `streaming`; when streaming also model first-token/total ms, `provider`, `model`, `interrupted` | One spoken turn on the Live screen (FEAT-001). Numbers and names only, never text or audio. Covered by the opt-out. |
 | `account_deleted` | server | none | An account was deleted. Written without any account id. |
 
 The phone may only send the first four. Anything else from a phone is dropped. Unknown names, unknown props and wrong types are dropped silently.
@@ -35,7 +36,8 @@ No conversation text, no transcripts, no audio, no names, no phone numbers, no u
 - Daily totals: `DATA_DIR/events-daily.json`: counts per day, no ids at all. Kept **730 days**. A day that has closed is never changed again.
 - Deleting an account removes every raw line with that account's `uidHash` (all files). The totals are anonymous counts and stay. The deletion itself is counted as one anonymous `account_deleted` line.
 - Rotating `AUTH_SECRET` changes every `uidHash` (old lines then belong to nobody). Keep the secret.
-- Switch off: `EVENTS_ENABLED=0` on the server (the phone then gets `{ ok: true, dropped: true }` and nothing is written), `VITE_EVENTS=off` when building the app, or `setEventsEnabled(false)` in the app (for a future Privacy toggle).
+- Switch off for everyone: `EVENTS_ENABLED=0` on the server (the phone then gets `{ ok: true, dropped: true }` and nothing is written) or `VITE_EVENTS=off` when building the app. Switch off for one person: the learner's own **Help improve Bolo** switch (section 7a).
+- The opt-out list: `DATA_DIR/events-optout.json` (`{ v: 1, hashes: [uidHash, ...] }`, keyed hashes only, never a number). Back it up with the rest of `DATA_DIR`.
 - If a write fails the event is dropped and counted; the app and the server never stop because of it.
 
 ## 5. How the numbers are worked out
@@ -52,7 +54,29 @@ No conversation text, no transcripts, no audio, no names, no phone numbers, no u
 Open the admin, then **Product**. Top: six tiles for the chosen range (14, 30 or 90 days). Middle: day by day chart with tabs (Minutes spoken, Talks, Calls, Quiz plays, AI cost) and a Table view that shows every number. Bottom: the onboarding funnel. Hover or use the arrow keys on the chart to read a day. Fresh numbers appear within about 10 seconds.
 
 ## 7. The sentence for the privacy policy
-"We count simple, anonymous usage events (for example that a setup screen was reached, that a talk or call ended and for how long, or that a quiz was finished) linked to a random code that we cannot turn back into your phone number. We never record what you say or write, your voice, your name or your number in these events. Raw events are deleted after 90 days, only anonymous daily totals are kept longer, and when you delete your account your events are deleted too."
+"To improve Bolo we count simple usage events (for example that a setup screen was reached, that a talk or call ended and for how long, that a quiz was finished, and the app version) linked to a scrambled code made from your account, not your phone number. We never record what you say or write, your voice, your name or your number in these events. Raw events are deleted after 90 days; only daily totals with no code are kept longer. This is on by default and you can turn it off any time in the app under Privacy, \"Help improve Bolo\": we then stop counting for your account and delete the events we already have. When you delete your account your events are deleted too."
+
+Why the old wording changed: the keyed hash is stable per account, so under India's DPDP Act it is still personal data (pseudonymous, not anonymous). The policy must not call it "anonymous", and the learner must be able to say no (N3).
+
+## 7a. Consent: the "Help improve Bolo" switch (N3)
+Owner's decision (2026-12): keep our own analytics, **opt-out with a clear switch**, raw events kept **90 days**.
+- **Where:** Privacy screen, card "Help improve Bolo": one switch (on by default), two plain lines (what is counted: which screens you reach, how long talks and calls last, app version; never voice, words, name or number; kept 90 days; turning it off deletes what was counted) and the privacy policy link (`LEGAL.privacy`).
+- **Off means stop and forget, end to end:**
+  1. The phone stops at once (`setEventsConsent(false)` -> `setEventsEnabled(false)`): waiting events are dropped, nothing new is logged. Remembered on the phone (`localStorage bolo-events = off`), so it survives an app restart.
+  2. The phone calls `POST /api/events/optout { optOut: true }` (signed in, 10 a minute). The server adds the account's `uidHash` to `events-optout.json` (written before it answers, so it survives a server restart) and deletes every raw line with that hash (answer: `{ ok, optOut, removed }`).
+  3. From then on the server writes **no** event with that hash: not from the phone (`POST /api/events` answers `{ ok: true, dropped: true, optedOut: true }`, for old app versions) and not its own (`talk_ended`, `quiz_finished`, `call_matched`, `call_started`, `call_ended`). The other person in a call is still counted (their own line).
+- **On again:** `POST /api/events/optout { optOut: false }` removes the hash; counting starts again from that moment (nothing deleted comes back).
+- **Not affected:** `signup` (written at the first sign-in, before the learner can see the switch; it is deleted with the rest if they turn it off later), and the lines without any account id (`ai_call`, `account_deleted`). Closed daily totals are counts with no id and stay; open days are rebuilt from the raw lines, so the deleted lines drop out of them.
+- **Several phones:** `GET /api/events/optout` gives the account's choice. At sign-in, at app start and when Privacy opens, the phone lines up with the account and a "no" always wins: off on this phone -> the account is opted out; off on the account (set on another phone) -> this phone stops too. A choice made offline is kept on the phone and sent at the next start.
+- **Account deletion** removes the account's entry from the opt-out list as well as its raw events (`eraseEvents`, used by `erase.js`).
+- **Careful:** the list is keyed by the same hash as the events, so rotating `AUTH_SECRET` also forgets every opt-out (those people would be counted again until they open Privacy on a phone that still says off). Do not rotate it.
+- Test: `qa/v6-consent.mjs` (API, restarts, deletion, calls, the switch in headless Edge).
+
+## 7b. Google Play Data Safety (update the form)
+- Data type **App interactions** (and **App info and performance > Other** if asked for the app version): **Collected: yes. Shared: no. Processed ephemerally: no.**
+- **Is this collection required or optional? Optional: users can turn this off** (Privacy, "Help improve Bolo").
+- Purpose: **Analytics** only. Not used for advertising, not sold, not shared with third parties.
+- Encrypted in transit: yes (HTTPS). Users can request deletion: yes (switching off deletes the raw events; deleting the account deletes everything).
 
 ## 8. Moving to MySQL later (FEAT-002)
 - `events` table: `day` = `day`, `at` = `at` (as `DATETIME(3)`), `user_h` = `uidHash` (empty for anonymous lines), `name` = `name`, `props` = `props` (JSON). `session`, `app`, `platform` can go into `props` or three small columns. Partition by month and drop old partitions for the 90-day rule; erase with `DELETE ... WHERE user_h = ?`.

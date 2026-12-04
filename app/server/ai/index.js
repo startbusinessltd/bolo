@@ -4,6 +4,7 @@
 //   ai.chat({ messages, json, maxTokens, temperature, timeoutMs, task })        -> result
 //   ai.transcribe({ audioBuffer, mime, language, prompt, task })                -> result
 //   result = { ok, text, json, provider, model, latencyMs, totalMs, usage: { inputTokens, outputTokens }, degraded, fellBack, attempts, error, detail }
+//   ai.chatStream({ ...chat options, onDelta(text), signal })                     -> result + { ttftMs, streamed }   (FEAT-001, streamed answer)
 //   ai.on('call' | 'attempt' | 'breaker', fn)   events with numbers and names only (never a prompt, text, audio or key)
 //
 // Behaviour kept from the old llm() in index.js: same providers and models by default, same URL and headers, 30 s timeout per provider,
@@ -22,7 +23,7 @@ export function redact(s) {
 const log = (...a) => console.error(...a.map((x) => (typeof x === 'string' ? redact(x) : x)));
 
 /** The error CODES that may appear in events and results. Anything else is mapped to 'error'. */
-const CODES = new Set(['timeout', 'network', 'http_400', 'http_401', 'http_403', 'http_404', 'http_408', 'http_413', 'http_422', 'http_429', 'http_5xx', 'http_other', 'empty', 'bad_response', 'malformed', 'circuit_open', 'no_provider', 'error']);
+const CODES = new Set(['cancelled', 'timeout', 'network', 'http_400', 'http_401', 'http_403', 'http_404', 'http_408', 'http_413', 'http_422', 'http_429', 'http_5xx', 'http_other', 'empty', 'bad_response', 'malformed', 'circuit_open', 'no_provider', 'error']);
 const httpCode = (s) => (s >= 500 ? 'http_5xx' : CODES.has(`http_${s}`) ? `http_${s}` : 'http_other');
 // 4xx answers that say "your request is wrong", not "this provider is down": they do not count toward the circuit breaker
 const ALIVE_STATUS = new Set([400, 404, 413, 422]);
@@ -53,7 +54,7 @@ function attemptEvent(task, kind, slot, a) {
  * The shared loop: try each slot in order, skip circuits that are open, stop at the first usable answer.
  * `callOne(slot)` returns { status:'ok', text, usage } | { status:'soft', text, usage, error } | { status:'fail', error, detail, alive? }.
  */
-async function run(task, kind, slots, callOne) {
+async function run(task, kind, slots, callOne, opts = {}) {
   const t0 = Date.now();
   const attempts = []; let soft = null; let detail = 'no provider configured'; let lastCode = slots.length ? 'circuit_open' : 'no_provider';
   for (const slot of slots) {
@@ -69,14 +70,15 @@ async function run(task, kind, slots, callOne) {
     if (r.status === 'fail') {
       const code = CODES.has(r.error) ? r.error : 'error';
       detail = redact(r.detail || `${slot.model} ${code}`); lastCode = code;
-      log(kind === 'stt' ? 'stt failed:' : 'llm failed:', detail);
-      breaker.record(slot, kind, r.alive ? 'ok' : 'fail', { latencyMs, error: code });
+      if (code !== 'cancelled') log(kind === 'stt' ? 'stt failed:' : 'llm failed:', detail);      // the learner stopped it: not a provider fault
+      breaker.record(slot, kind, r.alive || code === 'cancelled' ? 'ok' : 'fail', { latencyMs, error: code });
       const a = { ok: false, error: code, latencyMs, usage }; attempts.push(a); attemptEvent(task, kind, slot, a);
+      if (opts.stop?.()) break;                               // streamed: words already went out, another provider cannot take over
       continue;
     }
     breaker.record(slot, kind, 'ok', { latencyMs });
     const a = { ok: true, error: r.status === 'soft' ? 'malformed' : null, latencyMs, usage }; attempts.push(a); attemptEvent(task, kind, slot, a);
-    if (r.status === 'soft') { if (!soft) soft = { slot, r, latencyMs }; continue; }       // usable but not what was asked: try the next one, keep this as the last resort
+    if (r.status === 'soft') { if (!soft) soft = { slot, r, latencyMs }; if (opts.stop?.()) break; continue; }       // usable but not what was asked: try the next one, keep this as the last resort
     return finish(task, kind, slot, r, latencyMs, attempts, t0, slots[0]);
   }
   if (soft) return finish(task, kind, soft.slot, soft.r, soft.latencyMs, attempts, t0, slots[0]);
@@ -116,6 +118,81 @@ export async function chat({ messages, json = true, maxTokens = 700, temperature
   return run(t, 'chat', slotsFor(t, 'chat'), (slot) => chatOne(slot, { messages, json, maxTokens, temperature, timeoutMs }));
 }
 
+// ---------------------------------------------------------------- streamed chat (FEAT-001)
+const STREAM_ERR = 'provider stream error';
+/** Read an OpenAI-style server-sent-events body: calls onDelta(text) for every piece of the answer. Returns { text, usage }. */
+async function readSse(body, onDelta) {
+  const dec = new TextDecoder(); let buf = ''; let text = ''; let usage = null;
+  const line = (l) => {
+    if (!l.startsWith('data:')) return false;
+    const data = l.slice(5).trim();
+    if (data === '[DONE]') return true;
+    let j; try { j = JSON.parse(data); } catch { return false; }
+    if (j?.error) throw new Error(STREAM_ERR);
+    const d = j?.choices?.[0]?.delta?.content;
+    if (typeof d === 'string' && d) { text += d; onDelta(d); }
+    const u = j?.usage || j?.x_groq?.usage; if (u) usage = usageOf({ usage: u });
+    return false;
+  };
+  for await (const chunk of body) {
+    buf += dec.decode(chunk, { stream: true });
+    let i;
+    while ((i = buf.indexOf('\n')) >= 0) { const l = buf.slice(0, i).replace(/\r$/, ''); buf = buf.slice(i + 1); if (line(l)) return { text, usage }; }
+  }
+  if (buf) line(buf.trim());
+  return { text, usage };
+}
+
+/** One provider, streamed. st = { emit(text), emitted, firstAt, slotAt } is shared over the providers of one call. */
+async function streamOne(slot, o, st) {
+  st.slotAt = Date.now();
+  const give = (t) => { if (!t) return; if (!st.firstAt) st.firstAt = Date.now(); st.emitted = true; st.emit(t); };
+  if (slot.stream === false) {                                   // AI_PROVIDER_<NAME>_STREAM=0: ask for the whole answer, hand it on in one piece
+    const r = await chatOne(slot, o);
+    if (r.status !== 'fail') give(r.text);
+    return r;
+  }
+  const body = { model: slot.model, messages: o.messages, temperature: o.temperature, max_tokens: o.maxTokens, ...slot.extra, stream: true };
+  if (o.json && slot.jsonMode === 'response_format') body.response_format = { type: 'json_object' };
+  const sig = o.signal ? AbortSignal.any([AbortSignal.timeout(timeoutFor(slot, o.timeoutMs)), o.signal]) : AbortSignal.timeout(timeoutFor(slot, o.timeoutMs));
+  let text; let usage;
+  try {
+    const r = await fetch(`${slot.baseUrl}/chat/completions`, { method: 'POST', headers: { ...authHeader(slot), 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: sig });
+    if (!r.ok) return { status: 'fail', error: httpCode(r.status), alive: ALIVE_STATUS.has(r.status), detail: `${slot.model} ${r.status} ${(await r.text()).slice(0, 200)}` };
+    if (!/text\/event-stream/i.test(r.headers.get('content-type') || '')) {
+      // the provider ignored stream: true and sent one whole answer: use it as it is
+      let j; try { j = await r.json(); } catch (e) { return { status: 'fail', error: 'bad_response', detail: `${slot.model} ${e.message}` }; }
+      text = j?.choices?.[0]?.message?.content; usage = usageOf(j);
+      if (typeof text === 'string') give(text);
+    } else ({ text, usage } = await readSse(r.body, give));
+  } catch (e) {
+    if (o.signal?.aborted) return { status: 'fail', error: 'cancelled', alive: true, detail: `${slot.model} cancelled` };
+    return { status: 'fail', error: e?.message === STREAM_ERR ? 'bad_response' : errCode(e), detail: `${slot.model} ${e?.message}` };
+  }
+  if (typeof text !== 'string' || !text.trim()) return { status: 'fail', error: 'empty', detail: `${slot.model} empty` };
+  if (o.json) {
+    const parsed = parseJsonLoose(text);
+    if (parsed === null || typeof parsed !== 'object') return { status: 'soft', text, json: null, usage };
+    return { status: 'ok', text, json: parsed, usage };
+  }
+  return { status: 'ok', text, json: null, usage };
+}
+
+/**
+ * chatStream({ messages, json = true, maxTokens = 700, temperature = 0.7, timeoutMs, task = 'chat', onDelta, signal }): like chat(), but the
+ * provider is asked with `stream: true` and onDelta(text) is called with each piece as it arrives. Same order, breaker and fallback as chat()
+ * as long as nothing was handed on yet; once a piece went out, a failure ends the call (ok: false) instead of starting again elsewhere.
+ * A provider that cannot stream (AI_PROVIDER_<NAME>_STREAM=0, or one that answers with plain JSON) is used without streaming.
+ * `signal` aborts (the learner interrupted): error 'cancelled', which never counts against the provider. Extra fields: ttftMs (first piece,
+ * from the start of the provider that answered), streamed (true once any piece went out).
+ */
+export async function chatStream({ messages, json = true, maxTokens = 700, temperature = 0.7, timeoutMs, task = 'chat', onDelta, signal } = {}) {
+  const t = TASKS.includes(task) ? task : 'chat';
+  const st = { emitted: false, firstAt: 0, slotAt: 0, emit: (x) => { try { onDelta?.(x); } catch { /* a bad listener must not break the call */ } } };
+  const r = await run(t, 'chat', slotsFor(t, 'chat'), (slot) => streamOne(slot, { messages, json, maxTokens, temperature, timeoutMs, signal }, st), { stop: () => st.emitted || !!signal?.aborted });
+  return { ...r, ttftMs: st.firstAt ? Math.max(0, st.firstAt - st.slotAt) : null, streamed: st.emitted };
+}
+
 // ---------------------------------------------------------------- speech to text
 async function sttOne(slot, { audioBuffer, mime, language, prompt, timeoutMs }) {
   const fd = new FormData();
@@ -143,7 +220,7 @@ export const chatAvailable = (task = 'chat') => slotsFor(task, 'chat').length > 
 export const sttAvailable = () => slotsFor('stt', 'stt').length > 0;
 
 export const ai = {
-  chat, transcribe, on, off, chatAvailable, sttAvailable, parseJsonLoose, redact, TASKS,
+  chat, chatStream, transcribe, on, off, chatAvailable, sttAvailable, parseJsonLoose, redact, TASKS,
   /** The routing as configured now (providers and models in order, no keys). */
   config: describeConfig,
   /** The state of every provider that has been called so far (circuit state, counts, last error code, latency p50/p95). */

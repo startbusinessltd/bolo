@@ -6,7 +6,7 @@ import { Button, Img, Screen } from '@/components/ui';
 import { HERO } from '@/lib/data';
 import { BrandLine } from '@/components/BrandLine';
 import { haptic, useStore } from '@/lib/store';
-import { useT, type Key } from '@/lib/i18n';
+import { APP_LANGS, setAppLang, useT, type Key } from '@/lib/i18n';
 
 type Slide = { k: 's1' | 's2' | 's3'; image: string; pos: string; tile: string; icon: ReactNode };
 const CARDS: Slide[] = [
@@ -64,7 +64,21 @@ export default function Welcome() {
             )}
             <div className="font-display font-extrabold text-[26px] tracking-[-0.04em] text-ink leading-none">bolo<span className="text-amber">.</span></div>
           </div>
-          <button onClick={() => { haptic(); begin(); }} className="min-h-[44px] px-2 -mr-2 text-[15px] font-semibold text-muted">{t('welcome.skip')}</button>
+          <div className="flex items-center gap-1 min-w-0">
+            {/* App language: one tap, switches every screen at once (it is the explain language, see lib/i18n.ts). */}
+            <div role="group" aria-label={t('app.language')} className="flex shrink-0 rounded-full bg-surface2 border border-ink/10">
+              {APP_LANGS.map((l) => {
+                const on = t.lang === l.code;
+                return (
+                  <button key={l.code} lang={l.code} aria-pressed={on} onClick={() => { haptic(); setAppLang(l.code); }}
+                    className={`min-h-[44px] px-2.5 rounded-full text-[13px] font-bold whitespace-nowrap transition-colors ${on ? 'bg-ink text-bg' : 'text-muted'}`}>
+                    {l.native}
+                  </button>
+                );
+              })}
+            </div>
+            <button onClick={() => { haptic(); begin(); }} className="min-h-[44px] px-2 -mr-2 text-[15px] font-semibold text-muted whitespace-nowrap">{t('welcome.skip')}</button>
+          </div>
         </div>
 
         <div className="flex-1 min-h-0 flex flex-col justify-center gap-6 py-3">

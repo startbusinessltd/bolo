@@ -29,6 +29,10 @@ export const en = {
   'welcome.slides': "Welcome slides",
   'welcome.slide': "Slide {n}",
   'welcome.slideOf': "{n} of {total}",
+  // ---- app language (Welcome pill, Profile row)
+  'app.language': "App language",
+  'app.languageNote': "This also sets the language {name} uses to explain things.",
+  'app.languageDone': "Done",
 
   // ---- Login
   'login.secure': "Secure sign-in",

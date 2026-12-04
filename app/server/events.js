@@ -4,6 +4,7 @@
 //   raw       DATA_DIR/events/YYYY-MM-DD.jsonl, one JSON line per event, appended in the background, 90 days kept
 //   totals    DATA_DIR/events-daily.json, counts per India day (no ids), kept 730 days; a closed day is never changed again
 //   never     transcripts, audio, names, phone numbers, user names, free text, IP addresses (props are an allow-list, see SPEC)
+//   consent   opt-out: POST /api/events/optout { optOut } (the Privacy switch); an opted-out account gets nothing recorded and its raw events are deleted
 // Nothing here may break a request: every failure is swallowed and counted (eventStats()).
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -52,6 +53,8 @@ export const SPEC = {
   reminder_enabled: { from: 'client', props: {} },
   account_deleted: { from: 'server', props: {} },
   ai_call: { from: 'server', props: { task: word(/^[a-z_]{1,16}$/), provider: word(/^[a-z0-9_.-]{1,24}$/), model: word(/^[A-Za-z0-9_.:/-]{1,48}$/), latencyMs: int(0, 600000), ok: bool, degraded: bool, tokensIn: int(0, 1e7), tokensOut: int(0, 1e7) } },
+  // FEAT-001: one spoken tutor turn, milliseconds per phase only (never text or audio). firstAudioMs = end of the learner's speech -> Kai's first sound.
+  voice_turn: { from: 'client', props: { stream: bool, silenceMs: int(0, 60000), sttMs: int(0, 120000), replyMs: int(0, 120000), ttftMs: int(0, 120000), llmMs: int(0, 120000), ttsMs: int(0, 120000), firstAudioMs: int(0, 180000), provider: word(/^[a-z0-9_.-]{1,24}$/), model: word(/^[A-Za-z0-9_.:/-]{1,48}$/), degraded: bool, cut: bool }, need: ['stream'] },
 };
 const PLATFORMS = ['web', 'android', 'ios'];
 const cleanProps = (spec, props) => {
@@ -63,12 +66,34 @@ const cleanProps = (spec, props) => {
 };
 
 // ---------------------------------------------------------------- counters (counts only: what was swallowed)
-const stats = { accepted: 0, written: 0, dropped: 0, duplicates: 0, queueFull: 0, writeErrors: 0, rollupErrors: 0, rejected: 0 };
+const stats = { accepted: 0, written: 0, dropped: 0, duplicates: 0, queueFull: 0, writeErrors: 0, rollupErrors: 0, rejected: 0, optedOut: 0 };
 /** Counts since the server started: for the admin page and the tests. Never any event content. */
 export const eventStats = () => ({ ...stats, queued: queue.length, enabled: eventsEnabled() });
 
 /** The keyed hash of an account for events: stable per account, not the number, not any id the app shows. 16 hex characters. */
 export const uidHashOf = (mobile) => (typeof mobile === 'string' && mobile ? fingerprint(`events:${mobile}`).slice(0, 16) : '');
+
+// ---------------------------------------------------------------- consent (N3): the accounts that switched "Help improve Bolo" off
+// DATA_DIR/events-optout.json = { v: 1, hashes: [uidHash, ...] }. Keyed by the same hash as the events (never the number).
+// An opted-out account: no event with its hash is written (phone or server), its raw events are deleted when it opts out,
+// and its entry goes when the account is erased. Anonymous events (ai_call, account_deleted) carry no hash and are not affected.
+const OPTOUT = path.join(DATA, 'events-optout.json');
+let optOuts = null;                   // Set of hashes, loaded on first use
+const loadOptOuts = () => {
+  if (optOuts) return optOuts;
+  optOuts = new Set();
+  try { const j = JSON.parse(fs.readFileSync(OPTOUT, 'utf8')); for (const h of Array.isArray(j?.hashes) ? j.hashes : []) if (typeof h === 'string' && /^[0-9a-f]{16}$/.test(h)) optOuts.add(h); }
+  catch (e) { if (e.code !== 'ENOENT') { stats.rollupErrors++; console.error('events opt-out list not read', e.code || e.message); } }
+  return optOuts;
+};
+const saveOptOuts = () => {           // small file, written at once (tmp + rename) so the choice survives a restart before the answer goes out
+  const tmp = `${OPTOUT}.tmp`;
+  fs.mkdirSync(path.dirname(OPTOUT), { recursive: true });
+  fs.writeFileSync(tmp, JSON.stringify({ v: 1, hashes: [...loadOptOuts()].sort() }), { mode: 0o600 });
+  fs.renameSync(tmp, OPTOUT);
+};
+/** True when this account (by mobile or by hash) switched product events off. */
+export const isOptedOut = (who) => { const h = /^[0-9a-f]{16}$/.test(String(who)) ? String(who) : uidHashOf(who); return !!h && loadOptOuts().has(h); };
 
 // ---------------------------------------------------------------- writing: a bounded queue, one background writer
 let queue = [];                       // { day, line, hash }
@@ -132,7 +157,9 @@ export function track(name, props = {}, ctx = {}) {
     const spec = Object.hasOwn(SPEC, name) ? SPEC[name] : null;
     const p = spec ? cleanProps(spec, props) : null;
     if (!p) { stats.rejected++; return false; }
-    return push(name, p, ctx?.mobile ? uidHashOf(ctx.mobile) : '', { session: '', app: '', platform: 'server' });
+    const hash = ctx?.mobile ? uidHashOf(ctx.mobile) : '';
+    if (hash && loadOptOuts().has(hash)) { stats.optedOut++; return false; }               // the person said no (Privacy, "Help improve Bolo")
+    return push(name, p, hash, { session: '', app: '', platform: 'server' });
   } catch (e) { stats.writeErrors++; return false; }
 }
 
@@ -164,6 +191,7 @@ export function mountEvents(app) {
       platform: PLATFORMS.includes(b.platform) ? b.platform : 'web',
     };
     const hash = uidHashOf(req.user.mobile);
+    if (loadOptOuts().has(hash)) { stats.optedOut += list.length; return res.json({ ok: true, dropped: true, optedOut: true }); }   // an old app that did not stop: nothing is kept
     const today = istDay();
     if (capDay !== today) { capDay = today; capCount.clear(); }
     let accepted = 0;
@@ -177,6 +205,26 @@ export function mountEvents(app) {
       if (push(name, props, hash, meta)) { accepted++; capCount.set(hash, n + 1); }
     }
     res.json({ ok: true, accepted, dropped: list.length - accepted, ignored: Array.isArray(b.events) ? Math.max(0, b.events.length - MAX_BATCH) : 0 });
+  });
+
+  // consent (N3): the Privacy switch "Help improve Bolo". GET = the saved choice; POST { optOut: true | false }.
+  // Off = stop and forget: the account is added to the opt-out list, then every raw event with its hash is deleted. On = removed from the list.
+  app.get('/api/events/optout', auth, limit('events-optout-read', 30, 60000), (req, res) => {
+    res.json({ ok: true, optOut: isOptedOut(req.user.mobile) });
+  });
+  app.post('/api/events/optout', auth, limit('events-optout', 10, 60000), async (req, res) => {
+    const want = req.body?.optOut;
+    if (typeof want !== 'boolean') return res.status(400).json({ error: 'BAD_REQUEST' });
+    const hash = uidHashOf(req.user.mobile);
+    if (!hash) return res.status(400).json({ error: 'BAD_REQUEST' });
+    const set = loadOptOuts();
+    const had = set.has(hash);
+    if (want) set.add(hash); else set.delete(hash);
+    try { if (had !== want) saveOptOuts(); }
+    catch (e) { if (had) set.add(hash); else set.delete(hash); console.error('events opt-out not saved', e.code || e.message); return res.status(500).json({ error: 'NOT_SAVED' }); }
+    let removed = 0;
+    if (want) { try { removed = await dropRaw(hash); } catch (e) { stats.writeErrors++; console.error('events opt-out erase failed', e.code || e.message); } }
+    res.json({ ok: true, optOut: want, removed });
   });
 }
 
@@ -280,9 +328,20 @@ export async function pruneEvents(now = Date.now()) {
   void saveDaily();
 }
 
-/** Account deletion: every raw event of this account goes (by its hash). Totals are anonymous counts and stay. Returns how many events went. */
+/**
+ * Account deletion: every raw event of this account goes (by its hash), and so does its opt-out entry (the account no longer exists).
+ * Totals are anonymous counts and stay. Returns how many events went.
+ */
 export async function eraseEvents(mobile) {
   const hash = uidHashOf(mobile);
+  if (!hash) return 0;
+  const set = loadOptOuts();
+  if (set.has(hash)) { set.delete(hash); try { saveOptOuts(); } catch (e) { stats.writeErrors++; console.error('events opt-out not saved', e.code || e.message); } }
+  return dropRaw(hash);
+}
+
+/** Deletes every raw event (waiting or on disk) with this hash. Used by account deletion and by switching "Help improve Bolo" off. */
+async function dropRaw(hash) {
   if (!hash) return 0;
   queue = queue.filter((e) => e.hash !== hash);
   for (const k of [...seen]) if (k.startsWith(`${hash}|`)) seen.delete(k);

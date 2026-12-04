@@ -43,6 +43,7 @@ function providerDef(name) {
     jsonMode: ['response_format', 'none'].includes(jm) ? jm : (b.jsonMode || 'none'),
     extra, extraGiven, extraOnlyFor: b.extraOnlyFor || null,
     timeoutMs: envNum(P + 'TIMEOUT_MS', 0),
+    stream: !['0', 'off', 'false', 'no'].includes(envStr(P + 'STREAM').toLowerCase()),   // FEAT-001: 0 = this provider cannot stream (chatStream asks it without stream: true)
   };
 }
 
@@ -75,7 +76,7 @@ export function slotsFor(task, kind = 'chat') {
     const id = `${e.name}|${model}|${kind}`;
     if (seen.has(id)) continue; seen.add(id);
     const extra = d.extraGiven || !d.extraOnlyFor || d.extraOnlyFor.test(model) ? d.extra : {};
-    out.push({ id, name: e.name, model, baseUrl: d.baseUrl, keyEnv: d.keyEnv, jsonMode: d.jsonMode, extra, timeoutMs: d.timeoutMs });
+    out.push({ id, name: e.name, model, baseUrl: d.baseUrl, keyEnv: d.keyEnv, jsonMode: d.jsonMode, extra, timeoutMs: d.timeoutMs, stream: d.stream });
   }
   return out;
 }

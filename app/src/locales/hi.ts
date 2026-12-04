@@ -36,6 +36,10 @@ export const hi: Record<keyof typeof en, string> = {
   'welcome.slides': "स्वागत स्लाइड",
   'welcome.slide': "स्लाइड {n}",
   'welcome.slideOf': "{total} में से {n}",
+  // ---- app language (Welcome pill, Profile row)
+  'app.language': "ऐप की भाषा",
+  'app.languageNote': "इससे {name} के समझाने की भाषा भी बदल जाती है।",
+  'app.languageDone': "ठीक है",
 
   // ---- Login
   'login.secure': "सुरक्षित साइन-इन",

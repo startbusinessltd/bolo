@@ -3,6 +3,7 @@
 // Safety: a wrong key is counted per IP (10 in 15 minutes, then 429); in production a key under 16 characters switches the admin off;
 // every sign-in to the admin and every wrong key is written (hashed IP prefix only, never the key) to admin-access.jsonl.
 // Events live in data/activity.json: { logins: [{m, at, isNew}], days: {'YYYY-MM-DD': [mobiles that used the app]} }, 90 days kept.
+// Account deletion removes the number from it at once: eraseActivity(), called from server/erase.js.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,6 +11,7 @@ import { PAGE } from './adminui.js';
 import { healthExtra, opsConfigured } from './ops.js';
 import { usageHistory } from './usage.js';
 import { productSummary } from './events.js';
+import { voiceSpeed } from './voice-stream.js';
 
 const DATA = process.env.DATA_DIR || path.resolve('data');
 const FILE = path.join(DATA, 'activity.json');
@@ -29,16 +31,67 @@ function prune() {
   const cutDay = istDay(cut);
   for (const d of Object.keys(act.days)) if (d < cutDay) delete act.days[d];
 }
-setInterval(async () => {
+/** tmp + fsync + rename, like store.js; Windows: a reader (backup, virus scanner) may hold the old file for a moment. */
+async function writeAtomic(file, text) {
+  const tmp = `${file}.tmp`;
+  const fh = await fs.promises.open(tmp, 'w', 0o600);
+  try { await fh.writeFile(text); await fh.sync(); } finally { await fh.close(); }
+  for (let i = 0; ; i++) {
+    try { return await fs.promises.rename(tmp, file); } catch (e) {
+      if (i >= 5 || !['EPERM', 'EBUSY', 'EACCES'].includes(e.code)) throw e;
+      await new Promise((r) => setTimeout(r, 25 * (i + 1)));
+    }
+  }
+}
+// Every write of activity.json goes through this chain, one after the other (the 30 s timer and an account deletion never
+// write the same .tmp at once). The text is taken when the write starts, so it always holds the latest memory.
+let actChain = Promise.resolve();
+function saveAct() {
+  const run = actChain.then(() => { prune(); return writeAtomic(FILE, JSON.stringify(act)); });
+  actChain = run.catch(() => {});
+  return run;
+}
+setInterval(() => {
   if (!dirty) return;
   dirty = false;
-  prune();
-  try {
-    const tmp = `${FILE}.tmp`;
-    await fs.promises.writeFile(tmp, JSON.stringify(act), { mode: 0o600 });
-    await fs.promises.rename(tmp, FILE);
-  } catch (e) { console.error('activity save failed', e.message); }
+  saveAct().catch((e) => { dirty = true; console.error('activity save failed', e.message); });
 }, 30000).unref();
+
+const caches = [];          // the admin page caches (filled by mountAdmin): emptied when an account is erased
+
+/**
+ * Account deletion: every sign-in and every "used the app" day of this number leaves activity.json. Memory changes at once
+ * (before the first await), then the file is written at once (not on the 30 s timer) and any leftover temp or backup copy
+ * of it is cleaned. The admin's daily numbers are counted from what is left, so the deleted person simply disappears from
+ * the history. Throws when the file could not be written (the delete route then answers 500 and can be repeated). Idempotent.
+ */
+export async function eraseActivity(mobile) {
+  if (typeof mobile !== 'string' || !mobile) return { logins: 0, days: 0 };
+  const before = act.logins.length;
+  act.logins = act.logins.filter((e) => e?.m !== mobile);
+  let days = 0;
+  for (const d of Object.keys(act.days)) {
+    const list = act.days[d];
+    if (!Array.isArray(list) || !list.includes(mobile)) continue;
+    act.days[d] = list.filter((m) => m !== mobile); days++;
+  }
+  for (const c of caches) c.clear();
+  await saveAct();
+  // copies of the file that may exist next to it: a copy made by hand or by a tool (.bak), a temp left by a crash (.tmp, .tmp-exit)
+  for (const ext of ['.bak', '.tmp-exit']) {
+    const f = `${FILE}${ext}`;
+    try {
+      const v = JSON.parse(await fs.promises.readFile(f, 'utf8'));
+      if (Array.isArray(v?.logins)) v.logins = v.logins.filter((e) => e?.m !== mobile);
+      if (v?.days && typeof v.days === 'object') for (const d of Object.keys(v.days)) if (Array.isArray(v.days[d])) v.days[d] = v.days[d].filter((m) => m !== mobile);
+      await writeAtomic(f, JSON.stringify(v));
+    } catch (e) {
+      if (e.code === 'ENOENT') continue;
+      try { await fs.promises.unlink(f); } catch (u) { if (u.code !== 'ENOENT') throw u; }       // unreadable copy: it goes
+    }
+  }
+  return { logins: before - act.logins.length, days };
+}
 
 export function recordLogin(mobile, isNew) {
   act.logins.push({ m: mobile, at: new Date().toISOString(), isNew: !!isNew });
@@ -152,7 +205,7 @@ export function mountAdmin(app, getUsers, sysInfo = async () => ({}), statusOf =
   });
 
   // The per-day numbers and the people list are built at most once every 10 s per range, however many admins refresh.
-  const cache = new Map();
+  const cache = new Map(); caches.push(cache);
   function build(days) {
     const hit = cache.get(days);
     if (hit && Date.now() - hit.at < CACHE_MS) return hit;
@@ -222,7 +275,7 @@ export function mountAdmin(app, getUsers, sysInfo = async () => ({}), statusOf =
   //   mau30 = different people active in the 30 days ending that day. activityFrom = the first day we have any activity for (earlier days are unknown, not zero).
   //   retention: of the accounts created in the range, D1 = active the next day, D7 = active on any of the next 7 days; only complete, tracked windows are measured.
   //   compare=1 adds prev = the same length of days just before (only when the 90 kept days cover both, otherwise prev is null).
-  const gcache = new Map();
+  const gcache = new Map(); caches.push(gcache);
   const nextDay = (d, n) => new Date(Date.parse(`${d}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
   function growth(days, compare) {
     const ck = `${days}${compare ? 'c' : ''}`;
@@ -304,6 +357,19 @@ export function mountAdmin(app, getUsers, sysInfo = async () => ({}), statusOf =
     if (hit && Date.now() - hit.at < CACHE_MS) return res.json(hit.out);
     const out = usageHistory(days);
     ucache.set(days, { at: Date.now(), out });
+    res.json(out);
+  });
+
+  // GET /api/admin/voice-speed?days=1..30 (default 7), FEAT-001: p50 / p95 per voice phase from the voice_turn events. Milliseconds and counts only. Cached 10 s.
+  const vcache = new Map();
+  app.get('/api/admin/voice-speed', adminGate, async (req, res) => {
+    const q = req.query.days;
+    if (q !== undefined && !(typeof q === 'string' && /^\d{1,2}$/.test(q) && Number(q) >= 1 && Number(q) <= 30)) return res.status(400).json({ error: 'BAD_DAYS' });
+    const days = q === undefined ? 7 : Number(q);
+    const hit = vcache.get(days);
+    if (hit && Date.now() - hit.at < CACHE_MS) return res.json(hit.out);
+    const out = await voiceSpeed(days, path.join(DATA, 'events'));
+    vcache.set(days, { at: Date.now(), out });
     res.json(out);
   });
 

@@ -1,5 +1,7 @@
 // Tiny translation helper (no library). See docs/features/FEAT-004-PROGRESS.md for the contract.
 //   - The app language is the learner's `explainLang` when we have a phrase book for it (en, hi), otherwise English.
+//   - A brand-new install starts from the phone's language (store.ts `phoneLang`); the learner switches with one tap
+//     (Welcome pill, Profile "App language"), and a restored cloud copy wins over the phone default.
 //   - A missing key in a language falls back to English, and a key that exists nowhere shows nothing (never the raw key).
 //   - Messages hold {name}-style holes and, for rich text, <em>accent word</em> and "\n" (line break).
 import { createElement, Fragment, useLayoutEffect, useMemo, type ReactNode } from 'react';
@@ -74,6 +76,16 @@ let users = 0;
 export function setDocumentLang(lang: UiLang) { if (typeof document !== 'undefined') document.documentElement.lang = lang; }
 
 export type TFn = ((key: Key, params?: Params) => string) & { rich: (key: Key, params?: Record<string, ReactNode>) => ReactNode[]; plural: (base: PluralKey, n: number, params?: Params) => string; lang: UiLang };
+
+/** The languages the app screens can be shown in, each under its own name (never translated). */
+export const APP_LANGS: { code: UiLang; native: string }[] = [{ code: 'en', native: 'English' }, { code: 'hi', native: 'हिन्दी' }];
+
+/** One tap: show the app in `lang`. The app language is the explain language, so this also sets how the tutor explains
+ *  things (saved to the cloud copy like any other choice). Nothing changes when the app already shows `lang`. */
+export function setAppLang(lang: UiLang) {
+  const st = useStore.getState();
+  if (uiLangFor(st.explainLang) !== lang) st.set({ explainLang: lang });
+}
 
 /** The language of the app screens right now. Re-renders when the learner's explainLang changes. */
 export function useUiLang(): UiLang {

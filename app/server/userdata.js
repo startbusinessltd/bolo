@@ -5,15 +5,19 @@
 import { limit, requireAuth } from './auth.js';
 import { list, obj, text } from './safe.js';
 import { jsonStore } from './store.js';
+import { registerRepo, isDbUnavailable } from './db/index.js';
+import { createUserdataRepo, EMPTY_DOC } from './db/repos/userdata.js';
 
 export const MAX_BYTES = 600 * 1024;
 const TRANSCRIPT_SESSIONS = 20;                              // only the newest sessions keep their conversation text
 const SESSIONS_MAX = 60;
 
 const db = jsonStore('userdata.json', {});                   // mobile -> { rev, updatedAt, data }
+// FEAT-002: every read and write goes through the repository (server/db/repos/userdata.js). DB_MODE=json (the default)
+// is exactly the old behaviour on userdata.json; dual and mysql modes add the MySQL table user_data.
+const repo = registerRepo('userdata', createUserdataRepo(db));
 
 // ---------------------------------------------------------------- cleaning
-const has = (o, k) => Object.hasOwn(o, k);
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const BIG = 1e15;
@@ -119,25 +123,34 @@ export function cleanUserData(d) {
 }
 
 // ---------------------------------------------------------------- account integration
-const current = (mobile) => (has(db.data, mobile) ? db.data[mobile] : { rev: 0, updatedAt: 0, data: null });
-
-/** Account deletion: the document is gone from memory at once, from the file and from the .bak copy before the call ends. */
+/** Account deletion: the document is gone from memory at once, from the file and its .bak copy (and the MySQL table in dual / mysql mode) before the call ends. */
 export async function eraseUserData(mobile) {
-  delete db.data[mobile];
-  db.scrubBak((v) => { delete v[mobile]; });
-  await db.flush();
+  await repo.erase(mobile);
 }
-/** The saved document for the data export (null when there is none). */
+/**
+ * The saved document for the data export (null when there is none). json and dual mode: the value itself, as before.
+ * mysql mode: a promise for it, so the caller must `await exportUserData(...)` (await works in every mode).
+ */
 export function exportUserData(mobile) {
-  return has(db.data, mobile) ? structuredClone(db.data[mobile]) : null;
+  if (repo.peek) { const d = repo.peek(mobile); return d ? structuredClone(d) : null; }
+  return repo.get(mobile).then((d) => (d ? structuredClone(d) : null));
 }
+
+const dbDown = (res, e, what) => {
+  console.error(`userdata: ${what}`, e?.code || e?.message);
+  if (res.headersSent) return;
+  if (e?.code !== 'SAVE_FAILED' && isDbUnavailable(e)) return res.status(503).json({ error: 'DB_DOWN' });
+  res.status(500).json({ error: 'SERVER' });
+};
 
 // ---------------------------------------------------------------- routes
 export function mountUserData(app) {
   const auth = requireAuth(true);
 
-  app.get('/api/me/data', auth, limit('userdataread', 600, 3600000), (req, res) => {
-    const { rev, updatedAt, data } = current(req.user.mobile);
+  app.get('/api/me/data', auth, limit('userdataread', 600, 3600000), async (req, res) => {
+    let doc;
+    try { doc = (await repo.get(req.user.mobile)) || EMPTY_DOC; } catch (e) { return dbDown(res, e, 'not read'); }
+    const { rev, updatedAt, data } = doc;
     res.setHeader('Cache-Control', 'no-store');
     res.json({ rev, updatedAt, data });
   });
@@ -151,17 +164,10 @@ export function mountUserData(app) {
     }
     const data = cleanUserData(b.data);
     if (Buffer.byteLength(JSON.stringify(data)) > MAX_BYTES) return res.status(413).json({ error: 'TOO_BIG' });
-    // from here to the assignment there is no await: a second request for the same account sees either the old or the new revision
-    const cur = current(mobile);
-    if (b.baseRev !== cur.rev) return res.status(409).json({ error: 'CONFLICT', rev: cur.rev, updatedAt: cur.updatedAt, data: cur.data });
-    const doc = { rev: cur.rev + 1, updatedAt: Date.now(), data };
-    const had = has(db.data, mobile) ? db.data[mobile] : undefined;
-    db.data[mobile] = doc;
-    try { await db.flush(); } catch (e) {
-      if (db.data[mobile] === doc) { if (had) db.data[mobile] = had; else delete db.data[mobile]; }   // not on disk: do not pretend it was saved
-      console.error('userdata: not saved', e.message);
-      return res.status(500).json({ error: 'SERVER' });
-    }
-    res.json({ rev: doc.rev, updatedAt: doc.updatedAt });
+    // the revision check and the write are one step in the repository (JSON: no await in between; MySQL: UPDATE ... WHERE rev = ?)
+    let r;
+    try { r = await repo.update(mobile, b.baseRev, data, Date.now()); } catch (e) { return dbDown(res, e, 'not saved'); }
+    if (!r.ok) { const cur = r.current; return res.status(409).json({ error: 'CONFLICT', rev: cur.rev, updatedAt: cur.updatedAt, data: cur.data }); }
+    res.json({ rev: r.doc.rev, updatedAt: r.doc.updatedAt });
   });
 }

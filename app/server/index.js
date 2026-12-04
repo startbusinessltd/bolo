@@ -13,12 +13,14 @@ import { mountModeration } from './moderation.js';
 import { communityInfo, mountCommunity, modSuspended, peekProfile } from './community.js';
 import { mountProgress } from './progress.js';
 import { mountUserData } from './userdata.js';
+import { dbHealth, startDatabase } from './db/index.js';           // FEAT-002: DB_MODE json (default) | dual | mysql (server/DATABASE.md)
 import { guardRoutes, keepServing, list, obj, text } from './safe.js';
 import { unsafeAnswer } from './moderate.js';
 import { flushAllSync } from './store.js';
 import { budgetInr, daily, pricesSet } from './usage.js';
 import { cleanMissions, cleanPrior, missionPrompt, normaliseDone } from './missions.js';
 import { ai } from './ai/index.js';                              // the AI provider layer: which model answers which job (server/AI.md)
+import { mountVoiceStream } from './voice-stream.js';            // FEAT-001: POST /api/chat/stream (streamed tutor turn, off by default)
 
 const app = guardRoutes(express());                             // every handler below, sync or async, fails through next(err)
 app.set('trust proxy', Number(process.env.TRUST_PROXY || 0));   // 1 behind nginx so req.ip is the real client
@@ -115,7 +117,7 @@ const mithiState = () => {
 app.get('/api/health', limit('health', 600), async (req, res) => {
   const a = authInfo();
   const out = { ok: true, llm: ai.chatAvailable(), stt: ai.sttAvailable(), mithi: await mithiState(), auth: a.required, sms: a.sms };
-  if (HEALTH_KEY && req.headers['x-health-key'] === HEALTH_KEY) Object.assign(out, { tts: ttsStats, community: communityInfo(), ...(await healthExtra()) });
+  if (HEALTH_KEY && req.headers['x-health-key'] === HEALTH_KEY) Object.assign(out, { tts: ttsStats, community: communityInfo(), ...(await healthExtra()), db: await dbHealth() });
   res.json(out);
 });
 
@@ -135,6 +137,7 @@ app.post('/api/stt', guard, limit('stt', 60), sttReady, daily('stt'), audioUploa
   // providers, order and fallback: server/ai/ (AI_STT_PROVIDERS); the reason for a failure is in the server log (stt failed: ...)
   const r = await ai.transcribe({ audioBuffer: req.file.buffer, mime: req.file.mimetype || 'audio/webm', language: lang, prompt, task: 'stt' });
   if (!r.ok) { noteAiTrouble(); return res.status(502).json({ error: 'STT_FAILED' }); }
+  res.setHeader('Server-Timing', `stt;dur=${r.totalMs}`);      // FEAT-001 timing: provider time only, never text
   res.json({ text: text(r.text, 20000).trim() });
 });
 
@@ -149,7 +152,7 @@ app.post('/api/tts', guard, limit('tts', 240), daily('tts'), async (req, res) =>
   const t = Date.now();
   try {
     const { buf, how } = await speech(say, lang, voice);
-    res.setHeader('Content-Type', 'audio/wav'); res.setHeader('X-Tts', `${how};${Date.now() - t}ms`);
+    res.setHeader('Content-Type', 'audio/wav'); res.setHeader('X-Tts', `${how};${Date.now() - t}ms`); res.setHeader('Server-Timing', `tts;dur=${Date.now() - t}`);
     res.end(buf);
   } catch (e) {
     // the reason (speech server down, its own error text) is for the server log, not for the app
@@ -263,32 +266,52 @@ function cleanTeach(t) {
 }
 
 const degradedChat = () => ({ reply: "I'm having a little trouble thinking right now. Tell me, how is your day going?", correction: null, teach: null, suggestions: ['It is going well.', 'I am a bit tired.', 'It was a busy day.'], newWords: [], memory: null, degraded: true });
-app.post('/api/chat', guard, limit('chat', 60), daily('chat'), async (req, res) => {
-  const b = req.body;
+// FEAT-001: /api/chat and /api/chat/stream (server/voice-stream.js) build the same prompt and the same answer from these two functions.
+/** The tutor request: { messages (system + last 16 turns), task, lang, voice, missions, prior }. Typed readers only: never throws on odd input. */
+function chatInput(b) {
   const profile = obj(b.profile);
   // only turns with a text survive; a turn that is not { role, content: string } is dropped
   const history = list(b.messages).filter((m) => m && typeof m === 'object' && typeof m.content === 'string').slice(-16).map((m) => ({ role: m.role === 'assistant' ? 'assistant' : 'user', content: m.content.slice(0, 800) }));
   // optional scenario missions: the model judges them, the server only validates the answer (server/missions.js)
   const missions = cleanMissions(b.missions);
   const prior = missions ? cleanPrior(b.missionsDone, missions.length) : null;
+  const system = tutorSystem({ companion: b.companion, profile, mode: b.mode, context: b.context }) + (missions ? `\n${missionPrompt(missions, prior)}\nThe JSON then also carries "missionsDone": [boolean x ${missions.length}].` : '');
+  return { messages: [{ role: 'system', content: system }, ...history], task: missions ? 'missions' : 'chat', lang: str(profile.learnLang, 8) || 'en', voice: text(b.voice, 40), missions, prior };
+}
+/** The answer the app gets from the model's raw text. null = the safety check blocked it (the caller answers degradedChat()). */
+function chatAnswer(out, ci) {
+  const j = obj(parseJson(out) || { reply: out.replace(/[{}"]/g, '').slice(0, 300) });
+  const reply = text(j.reply, 1200).trim() || "Sorry, could you say that again?";
+  if (unsafeAnswer(j)) { console.error('chat: model answer blocked by the safety check'); return null; }
+  const chunks = chunkSpeech(reply);
+  prewarm(chunks, ci.lang, ci.voice);          // start the voice while the answer travels to the phone
+  const newWords = list(j.newWords).map((w) => ({ word: str(w?.word, 60), meaning: str(w?.meaning, 160) })).filter((w) => w.word).slice(0, 2);
+  const body = { reply, chunks, correction: cleanCorrection(j.correction), teach: cleanTeach(j.teach), suggestions: words(j.suggestions, 3, 160), newWords, memory: str(j.memory, 200) || null };
+  const md = ci.missions ? normaliseDone(j.missionsDone, ci.missions.length, ci.prior) : null;   // malformed or missing: the field is left out
+  if (md) body.missionsDone = md;
+  return body;
+}
+const chatLimit = limit('chat', 60);                              // one per-minute budget shared by /api/chat and /api/chat/stream
+app.post('/api/chat', guard, chatLimit, daily('chat'), async (req, res) => {
   try {
-    const system = tutorSystem({ companion: b.companion, profile, mode: b.mode, context: b.context }) + (missions ? `\n${missionPrompt(missions, prior)}\nThe JSON then also carries "missionsDone": [boolean x ${missions.length}].` : '');
-    const out = await llm([{ role: 'system', content: system }, ...history], { maxTokens: 900, task: missions ? 'missions' : 'chat' });
-    const j = obj(parseJson(out) || { reply: out.replace(/[{}"]/g, '').slice(0, 300) });
-    const reply = text(j.reply, 1200).trim() || "Sorry, could you say that again?";
-    if (unsafeAnswer(j)) { console.error('chat: model answer blocked by the safety check'); return res.json(degradedChat()); }
-    const chunks = chunkSpeech(reply);
-    prewarm(chunks, str(profile.learnLang, 8) || 'en', text(b.voice, 40));          // start the voice while the answer travels to the phone
-    const newWords = list(j.newWords).map((w) => ({ word: str(w?.word, 60), meaning: str(w?.meaning, 160) })).filter((w) => w.word).slice(0, 2);
-    const body = { reply, chunks, correction: cleanCorrection(j.correction), teach: cleanTeach(j.teach), suggestions: words(j.suggestions, 3, 160), newWords, memory: str(j.memory, 200) || null };
-    const md = missions ? normaliseDone(j.missionsDone, missions.length, prior) : null;   // malformed or missing: the field is left out
-    if (md) body.missionsDone = md;
-    res.json(body);
+    const ci = chatInput(req.body);
+    const t = Date.now();
+    const out = await llm(ci.messages, { maxTokens: 900, task: ci.task });
+    res.setHeader('Server-Timing', `llm;dur=${Date.now() - t}`);            // FEAT-001 timing: milliseconds only
+    res.json(chatAnswer(out, ci) || degradedChat());
   } catch {
     // why it failed is in the server log (llm failed: ...), never in the answer
     res.json(degradedChat());
   }
 });
+// FEAT-001: the same tutor turn streamed piece by piece (server-sent events). Off unless VOICE_STREAMING=1. See server/voice-stream.js.
+mountVoiceStream(app, { guard, chatLimit, chatInput, chatAnswer, degradedChat,
+  llmStream: async (messages, o) => {
+    if (STUB_LLM) { const t = stubLlm(messages); o.onDelta(t); return { ok: true, text: t, provider: 'stub', model: 'stub', ttftMs: 0, totalMs: 0 }; }
+    const r = await ai.chatStream({ messages, json: true, ...o });
+    if (!r.ok && r.error !== 'cancelled') noteAiTrouble();
+    return r;
+  } });
 
 // ---- Level assessment -----------------------------------------------------
 // When the model fails, both this and /api/analyze answer 200 { degraded: true } with no numbers: never invented scores.
@@ -366,6 +389,7 @@ mountProgress(app, { llm: (messages, opts) => llm(messages, { ...opts, task: 'pl
 mountUserData(app);
 mountAccount(app);
 mountEvents(app); startEvents();                                  // product events: POST /api/events and the daily totals (server/events.js)
+await startDatabase();                                            // json: does nothing; dual/mysql: MySQL reachable and migrated, else exit 1
 // the http.Server is kept so the community signaling socket (/api/ws) can share the port
 // Start-up fails fast (a damaged data file, a port that is taken: exit 1, as before). Once the server listens, nothing
 // that escapes a handler, a timer or a socket callback may end the process: it is logged and the server keeps serving.

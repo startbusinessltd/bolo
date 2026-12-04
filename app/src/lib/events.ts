@@ -1,7 +1,8 @@
 // Product events (FEAT-003). Small, anonymous, never any text, name, number or audio. Not the same as `api.track` (that one sends XP progress).
 // Rules: events wait in memory only (at most 100), go out in batches of up to 20 (every 20 s, when 20 are waiting, and when the page is hidden),
 // failures are silent, nothing is sent before the first sign-in (the welcome and login screens are kept until then), and sign-out clears the waiting events.
-// Off switches: the build flag VITE_EVENTS=off, the server setting EVENTS_ENABLED=0, and setEventsEnabled(false) (for a future Privacy toggle).
+// Off switches: the build flag VITE_EVENTS=off, the server setting EVENTS_ENABLED=0, and the learner's own switch on the Privacy screen
+// ("Help improve Bolo", setEventsConsent): remembered on the phone and on the account, so server-side events stop too (N3, DPDP consent).
 import { Capacitor } from '@capacitor/core';
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
@@ -9,7 +10,7 @@ import { APP_VERSION, apiUrl, authHeaders } from './config';
 import { useStore } from './store';
 
 /** The kinds the phone may send (the server accepts only these from a phone; the others it writes itself). */
-export type EventName = 'app_opened' | 'onboarding_step' | 'first_talk_started' | 'reminder_enabled';
+export type EventName = 'app_opened' | 'onboarding_step' | 'first_talk_started' | 'reminder_enabled' | 'voice_turn';
 export type EventProps = Record<string, string | number | boolean>;
 type Item = { name: EventName; props?: EventProps };
 
@@ -38,6 +39,55 @@ export function setEventsEnabled(on: boolean) {
   if (!on) waiting = [];
 }
 export const eventsEnabled = () => enabled;
+/** True when this build was made with VITE_EVENTS=off: nothing is ever sent, the Privacy switch shows off. */
+export const eventsBuildOff = () => BUILD_OFF;
+
+// ---- consent (N3): the Privacy switch "Help improve Bolo" (default on). The phone remembers it (KEY) and the server keeps it per account
+// (POST /api/events/optout), so server-side events (talks, calls, quizzes) stop too and the account's earlier raw events are deleted.
+const SYNC_KEY = 'bolo-events-sync';                 // 'pending' = an "on" choice the server has not heard yet (the phone was offline)
+const pendingOn = () => { try { return localStorage.getItem(SYNC_KEY) === 'pending'; } catch { return false; } };
+const setPendingOn = (p: boolean) => { try { if (p) localStorage.setItem(SYNC_KEY, 'pending'); else localStorage.removeItem(SYNC_KEY); } catch { /* ignore */ } };
+async function tellServer(optOut: boolean): Promise<boolean> {
+  try {
+    const r = await fetch(apiUrl('/api/events/optout'), { method: 'POST', headers: { 'Content-Type': 'application/json', ...authHeaders() }, body: JSON.stringify({ optOut }) });
+    return r.ok;
+  } catch { return false; }
+}
+
+/**
+ * The switch. Off: stops at once on this phone (the waiting events are dropped), then tells the server (which stops server events for this
+ * account and deletes its earlier raw events). On: starts again. Returns false when the server could not be told: the phone still keeps the
+ * choice, and it is sent again at the next sign-in or app start.
+ */
+export async function setEventsConsent(on: boolean): Promise<boolean> {
+  setEventsEnabled(on);
+  if (!token()) { setPendingOn(on); return false; }
+  const ok = await tellServer(!on);
+  setPendingOn(on && !ok);
+  return ok;
+}
+
+let syncing: Promise<boolean> | null = null;
+/**
+ * Brings the phone and the account in line (at sign-in, at app start and when the Privacy screen opens). A "no" always wins:
+ * off on this phone = the account is told to opt out; off on the account (another phone) = this phone stops too. Returns the switch state.
+ */
+export function syncEventsConsent(): Promise<boolean> {
+  if (BUILD_OFF || !token()) return Promise.resolve(enabled);
+  if (syncing) return syncing;
+  syncing = (async () => {
+    try {
+      if (enabled && pendingOn()) { if (await tellServer(false)) setPendingOn(false); return enabled; }
+      const r = await fetch(apiUrl('/api/events/optout'), { headers: authHeaders() });
+      if (!r.ok) return enabled;
+      const j = (await r.json()) as { optOut?: boolean };
+      if (!enabled && j.optOut === false) await tellServer(true);
+      else if (enabled && j.optOut === true) setEventsEnabled(false);
+    } catch { /* offline: the phone's choice stays and is tried again later */ }
+    return enabled;
+  })().finally(() => { syncing = null; });
+  return syncing;
+}
 
 const beforeSignIn = (i: Item) => i.name === 'onboarding_step' && (i.props?.step === 'welcome' || i.props?.step === 'login');
 function arm() { if (!timer && waiting.length) { timer = setTimeout(() => { timer = null; void flush(); }, EVERY_MS); } }
@@ -77,9 +127,9 @@ try {
   useStore.subscribe((s, prev) => {
     if (s.token === prev.token) return;
     if (prev.token) { waiting = waiting.filter(beforeSignIn); fails = 0; }          // another account (or none): the old account's events never go out under a new token
-    if (s.token) { if (!opened) { opened = true; logEvent('app_opened'); } void flush(); }
+    if (s.token) { if (!opened) { opened = true; logEvent('app_opened'); } void flush(); void syncEventsConsent(); }
   });
-  if (token() && !opened) { opened = true; setTimeout(() => logEvent('app_opened'), 0); }
+  if (token() && !opened) { opened = true; setTimeout(() => { logEvent('app_opened'); void syncEventsConsent(); }, 0); }
 } catch { /* not a browser */ }
 
 // ---- onboarding steps from the route

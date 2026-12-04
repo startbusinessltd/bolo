@@ -1,10 +1,13 @@
 // Daily AI allowance per account (cost protection). The per-minute limits in auth.js stop bursts; this stops a slow,
-// steady drain. Counters reset at midnight Asia/Kolkata and live in usage.json (kept small: only today is stored).
+// steady drain. Counters reset at midnight Asia/Kolkata and live in usage.json (kept small: only today is stored),
+// or in MySQL when DB_STORES includes usage (server/DATABASE.md).
 // A signed-in account is counted by mobile number; an unsigned request (only possible when sign-in is off) by a
 // hash of its IP, so no raw IP is written to disk.
 import crypto from 'node:crypto';
 import { jsonStore } from './store.js';
 import { opsAlert } from './ops.js';
+import { registerRepo } from './db/index.js';
+import { createUsageRepo } from './db/repos/usage.js';
 
 const num = (name, def) => { const v = Number(process.env[name]); return Number.isFinite(v) && v >= 0 ? Math.floor(v) : def; };
 const LIMITS = { chat: num('DAILY_CHAT', 400), stt: num('DAILY_STT', 400), tts: num('DAILY_TTS', 1200), other: num('DAILY_OTHER', 150) };
@@ -15,35 +18,14 @@ const db = jsonStore('usage.json', {});            // { day: 'YYYY-MM-DD', c: { 
 // usage-history.json: { days: { 'YYYY-MM-DD': { chat, stt, tts, other, people } }, alerted: 'YYYY-MM-DD' }: 90 India days of TOTALS (no account ids;
 // `people` = how many different accounts used AI that day). Fed by the same daily() calls; `alerted` = the day the budget alert went out.
 const hist = jsonStore('usage-history.json', {});
-const KEEP_DAYS = 90;
+// FEAT-002: every read and write goes through the repository (server/db/repos/usage.js). DB_MODE=json (the default) is
+// exactly the old behaviour on these two files; dual and mysql modes add the MySQL tables usage_daily and usage_totals.
+const repo = registerRepo('usage', createUsageRepo(db, hist));
 const istDay = (t = Date.now()) => new Date(t + IST).toISOString().slice(0, 10);
 /** Seconds until the next midnight in India. */
 export const secondsToReset = (t = Date.now()) => Math.max(1, Math.ceil((DAY - ((t + IST) % DAY)) / 1000));
-
-let prunedOn = '';
-function histDays() {
-  if (typeof hist.data.days !== 'object' || hist.data.days === null || Array.isArray(hist.data.days)) hist.data.days = {};
-  const now = istDay();
-  if (prunedOn !== now) {                                  // old days go once per India day (and at the start)
-    prunedOn = now;
-    const cut = istDay(Date.now() - (KEEP_DAYS - 1) * DAY);
-    for (const d of Object.keys(hist.data.days)) if (d < cut || !/^\d{4}-\d{2}-\d{2}$/.test(d) || typeof hist.data.days[d] !== 'object' || hist.data.days[d] === null) delete hist.data.days[d];
-  }
-  return hist.data.days;
-}
 const emptyDay = () => ({ chat: 0, stt: 0, tts: 0, other: 0, people: 0 });
-const histToday = () => { const days = histDays(); return (days[istDay()] ||= emptyDay()); };
-
-function today() {
-  const d = istDay();
-  if (db.data.day !== d || typeof db.data.c !== 'object' || db.data.c === null) { db.data.day = d; db.data.c = {}; }      // old days are dropped here
-  return db.data.c;
-}
 const keyOf = (req) => (req.user?.mobile ? req.user.mobile : `ip:${crypto.createHash('sha256').update(String(req.ip || 'x')).digest('hex').slice(0, 16)}`);
-
-// the file is written at most every 2 s; a clean stop writes it too (flushAllSync), a crash loses at most the last 2 s
-let timer = null;
-const later = () => { if (!timer) { timer = setTimeout(() => { timer = null; db.save(); hist.save(); }, 2000); timer.unref(); } };
 
 // ---------------------------------------------------------------- price table and budget (the owner's own estimate, not a bill)
 const price = (name) => { const v = Number(process.env[name]); return Number.isFinite(v) && v > 0 ? v : 0; };
@@ -59,42 +41,39 @@ function checkBudget() {
   const budget = budgetInr();
   if (!budget || !pricesSet()) return;
   const d = istDay();
-  if (hist.data.alerted === d) return;
-  const spent = costOf(histToday());
+  if (repo.peekAlerted() === d) return;
+  const spent = costOf(repo.peekToday());
   if (spent <= budget) return;
-  hist.data.alerted = d; hist.save();
-  void opsAlert('budget', `AI budget alert: estimated AI cost today is about Rs ${spent.toFixed(2)}, over the daily budget of Rs ${budget.toFixed(2)}. This is an estimate from your own price table, not a bill.`, { bypassCap: true });
+  // markAlerted is true for exactly one caller per day (JSON: set before its first await; MySQL: one atomic UPDATE)
+  void repo.markAlerted(d).then((won) => {
+    if (won) void opsAlert('budget', `AI budget alert: estimated AI cost today is about Rs ${spent.toFixed(2)}, over the daily budget of Rs ${budget.toFixed(2)}. This is an estimate from your own price table, not a bill.`, { bypassCap: true });
+  }, (e) => console.error('usage: budget alert state not saved', e?.code || e?.message));
 }
-// first start with this file on a day that already has counters: start today's totals from them
-{ const t = histToday(); if (db.data.day === istDay() && db.data.c && !(t.chat + t.stt + t.tts + t.other)) for (const r of Object.values(db.data.c)) { for (const k of ['chat', 'stt', 'tts', 'other']) t[k] += r?.[k] || 0; t.people++; } }
 
-/** Express middleware: counts one use of `kind` ('chat' | 'stt' | 'tts' | 'other') or answers 429 DAILY_LIMIT. */
+/** Express middleware: counts one use of `kind` ('chat' | 'stt' | 'tts' | 'other') or answers 429 DAILY_LIMIT (503 DB_DOWN when MySQL cannot count it). */
 export function daily(kind) {
   return (req, res, next) => {
-    const all = today();
-    const k = keyOf(req);
-    const row = (all[k] ||= { chat: 0, stt: 0, tts: 0, other: 0 });
-    if ((row[kind] || 0) >= LIMITS[kind]) return res.status(429).json({ error: 'DAILY_LIMIT', retryIn: secondsToReset() });
-    const first = !(row.chat || row.stt || row.tts || row.other);
-    row[kind] = (row[kind] || 0) + 1;
-    const h = histToday(); h[kind] = (h[kind] || 0) + 1; if (first) h.people = (h.people || 0) + 1;
-    checkBudget();
-    later();
-    next();
+    repo.count(keyOf(req), istDay(), kind, LIMITS[kind]).then((r) => {
+      if (!r.ok) return res.status(429).json({ error: 'DAILY_LIMIT', retryIn: secondsToReset() });
+      checkBudget();
+      next();
+    }, (e) => {
+      console.error('usage: this use could not be counted', e?.code || e?.message);
+      if (!res.headersSent) res.status(503).json({ error: 'DB_DOWN' });
+    });
   };
 }
 
-/** Today's use of an account, with the limits: for GET /api/me?usage=1 and the data export. */
+/** Today's use of an account, with the limits: for GET /api/me?usage=1 and the data export. Synchronous in every mode (MySQL: from the cache). */
 export function usageOf(mobile) {
-  const row = today()[mobile] || {};
-  return { day: db.data.day, chat: row.chat || 0, stt: row.stt || 0, tts: row.tts || 0, other: row.other || 0, limitChat: LIMITS.chat, limitStt: LIMITS.stt, limitTts: LIMITS.tts, limitOther: LIMITS.other, resetsIn: secondsToReset() };
+  const day = repo.peekDay();
+  const row = repo.peekRow(mobile) || {};
+  return { day, chat: row.chat || 0, stt: row.stt || 0, tts: row.tts || 0, other: row.other || 0, limitChat: LIMITS.chat, limitStt: LIMITS.stt, limitTts: LIMITS.tts, limitOther: LIMITS.other, resetsIn: secondsToReset() };
 }
 
-/** Account deletion: the counters of this account are removed (memory now, disk when the promise resolves). */
+/** Account deletion: the counters of this account are removed (memory now, the file / the table before the promise resolves; both in dual mode). */
 export async function eraseUsage(mobile) {
-  if (db.data.c) delete db.data.c[mobile];
-  db.scrubBak((v) => { if (v && v.c) delete v.c[mobile]; });
-  await db.flush();
+  await repo.erase(mobile);
 }
 
 /**
@@ -102,7 +81,7 @@ export async function eraseUsage(mobile) {
  * (unknown, not zero). Cost is an estimate from the price table, or null when no price is set. perPerson = cost (or calls) / different people that day.
  */
 export function usageHistory(days) {
-  const all = histDays();
+  const all = repo.peekHistory();
   const p = prices(); const known = pricesSet(p);
   const first = Object.keys(all).sort()[0] || null;
   const rows = [];
@@ -122,7 +101,7 @@ export function usageHistory(days) {
   const spent = known ? t.costInr : null;
   return {
     estimate: true, pricesSet: known, prices: p, days: rows, totals, firstDay: first,
-    budget: { inr: budget, on: budget > 0 && known, spentTodayInr: spent, pct: budget > 0 && known ? Math.round((spent / budget) * 100) : null, over: budget > 0 && known && spent > budget, alertedToday: hist.data.alerted === istDay() },
+    budget: { inr: budget, on: budget > 0 && known, spentTodayInr: spent, pct: budget > 0 && known ? Math.round((spent / budget) * 100) : null, over: budget > 0 && known && spent > budget, alertedToday: repo.peekAlerted() === istDay() },
     generatedAt: new Date().toISOString(),
   };
 }

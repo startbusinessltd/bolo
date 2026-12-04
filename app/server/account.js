@@ -2,12 +2,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { exportUser, flushUsers, hasUser, limit, removeUser, requireAuth } from './auth.js';
-import { eraseCommunity, exportCommunity } from './community.js';
-import { eraseProgress, exportProgress } from './progress.js';
+import { exportCommunity } from './community.js';
+import { eraseAccount } from './erase.js';
+import { exportProgress } from './progress.js';
 import { DATA } from './store.js';
-import { eraseUserData, exportUserData } from './userdata.js';
-import { eraseUsage, usageOf } from './usage.js';
-import { eraseEvents, track } from './events.js';
+import { exportUserData } from './userdata.js';
+import { usageOf } from './usage.js';
+import { track } from './events.js';
 
 export function mountAccount(app) {
   const auth = requireAuth(true);
@@ -17,20 +18,19 @@ export function mountAccount(app) {
     const mobile = req.user.mobile;
     if (!hasUser(mobile)) return res.status(401).json({ error: 'SIGN_IN' });         // a parallel call got here first
     removeUser(mobile);                                                              // from this line every token of the account is dead
-    // all of these change memory immediately (no await before it), then write their file; the users file goes last so a
-    // crash in between leaves the account in place and the call can simply be repeated
-    const jobs = [eraseCommunity(mobile), eraseProgress(mobile), eraseUsage(mobile), eraseUserData(mobile), eraseEvents(mobile)];
+    // every store (erase.js) changes memory immediately (no await before it), then writes its file; the users file goes
+    // last so a crash in between leaves the account in place and the call can simply be repeated
+    const job = eraseAccount(mobile);
     track('account_deleted');                                                        // anonymous: no account id, so it is not erased with the rest
-    const done = await Promise.allSettled(jobs);
-    const failed = done.find((d) => d.status === 'rejected');
-    if (failed) { console.error('account delete: a file was not written:', failed.reason?.message); return res.status(500).json({ error: 'SERVER' }); }
+    const done = await job;
+    if (!done.ok) { console.error('account delete: a file was not written:', done.results.filter((r) => !r.ok).map((r) => `${r.store}: ${r.error}`).join('; ')); return res.status(500).json({ error: 'SERVER' }); }
     await flushUsers();
     console.log('account deleted');                                                  // never the number
     res.json({ ok: true });
   });
 
   // A file with everything the server keeps about this account. Nobody else's data, no secrets.
-  app.get('/api/account/export', auth, limit('accexport', 5, 3600000), (req, res) => {
+  app.get('/api/account/export', auth, limit('accexport', 5, 3600000), async (req, res) => {
     const mobile = req.user.mobile;
     const community = exportCommunity(mobile);
     const out = {
@@ -42,9 +42,11 @@ export function mountAccount(app) {
       blocked: community?.blocked ?? [],
       calls: community?.calls ?? [],
       progress: exportProgress(mobile),
-      savedData: exportUserData(mobile),
+      // await: in DB_MODE=mysql this is a promise; Express 4 does not catch async errors, so answer 503 ourselves.
+      savedData: await Promise.resolve(exportUserData(mobile)).catch(() => undefined),
       aiUsageToday: usageOf(mobile),
     };
+    if (out.savedData === undefined) return res.status(503).json({ error: 'DB_DOWN' });
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     res.setHeader('Content-Disposition', 'attachment; filename="bolo-data.json"');
     res.setHeader('Cache-Control', 'no-store');

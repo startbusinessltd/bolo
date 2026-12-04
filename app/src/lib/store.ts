@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { PLAY_BUILD, setAuthToken } from './config';
-import type { LangCode } from './data';
+import { EXPLAIN_LANGS, type LangCode } from './data';
 import type { ProgressEvent } from './api';
 
 export interface Correction { wrong: string; right: string; note: string; /** a more natural alternative */ better?: string; /** pronunciation tip */ say?: string; }
@@ -103,12 +103,29 @@ const dayKey = (d = new Date()) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.g
 const DAY = 86400000;
 const BOX_DAYS = [0, 1, 3, 7, 16, 35];
 
+/**
+ * The explain language (and so the app language) for a brand-new install: the phone's own language when the app can
+ * explain in it (hi, hi-IN -> hi; ta-IN -> ta ...), otherwise English. Only a default: a saved value on this phone, a
+ * restored cloud copy or the learner's own tap always win over it.
+ */
+export function phoneLang(): LangCode {
+  try {
+    const nav = typeof navigator === 'undefined' ? null : navigator;
+    const tags = nav ? (nav.languages && nav.languages.length ? Array.from(nav.languages) : [nav.language]) : [];
+    for (const tag of tags) {
+      const base = String(tag || '').toLowerCase().split(/[-_]/)[0] as LangCode;
+      if (EXPLAIN_LANGS.includes(base)) return base;
+    }
+  } catch { /* no navigator: English */ }
+  return 'en';
+}
+
 const initial = {
   onboarded: false, guest: true, name: '', phone: '', token: '',
   uid: '', username: '', avatar: 'a1', gender: '' as Gender, adult: false, interests: [] as string[],
   privacy: { showLevel: true, allowCalls: true, onLeaderboard: false } as Privacy, pendingIdentity: false, needsUsername: false,
   tutorVoice: '', progress: null as Progress | null, xpImported: false, xpCredited: 0, onboardAt: '', outbox: [] as OutboxItem[],
-  learnLang: 'en' as LangCode, explainLang: 'hi' as LangCode,
+  learnLang: 'en' as LangCode, explainLang: phoneLang(),
   goals: [] as string[], intensity: 10 as 5 | 10 | 20, micGranted: false, dna: null as Dna | null,
   companionId: 'kai',
   slots: [{ id: 'morning', on: true, time: '08:00' }, { id: 'lunch', on: true, time: '13:00' }, { id: 'night', on: false, time: '21:30' }] as Slot[],

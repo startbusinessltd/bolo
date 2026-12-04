@@ -1396,8 +1396,8 @@ function pageActivity(root) {
 
 /* ---------- System ---------- */
 function pageSystem(root) {
-  var tiles = h('div', { class: 'tiles' }), ai = h('section', { class: 'card', style: 'margin-top:18px' }), al = h('section', { class: 'card', style: 'margin-top:18px' }), files = h('section', { class: 'card', style: 'margin-top:18px' });
-  root.appendChild(tiles); root.appendChild(ai); root.appendChild(al); root.appendChild(files);
+  var tiles = h('div', { class: 'tiles' }), ai = h('section', { class: 'card', style: 'margin-top:18px' }), al = h('section', { class: 'card', style: 'margin-top:18px' }), files = h('section', { class: 'card', style: 'margin-top:18px' }), vs = h('section', { class: 'card', style: 'margin-top:18px' });
+  root.appendChild(tiles); root.appendChild(ai); root.appendChild(vs); root.appendChild(al); root.appendChild(files);
   function tile(title, ok, value, fix, optional) {
     return h('div', { class: 'card tile' }, [h('div', { class: 'hd' }, [h('span', { class: 'sdot ' + (ok ? 'ok' : 'warn'), role: 'img', 'aria-label': ok ? 'Working' : 'Needs attention' }), title]), h('div', { class: 'st' }, value),
       !ok && fix ? h('div', { class: 'fix' }, [optional ? 'Optional. ' : 'How to fix: ', fix]) : null]);
@@ -1426,6 +1426,17 @@ function pageSystem(root) {
     if (b.on) ai.appendChild(h('div', { class: 'frow' }, [h('div', null, [h('span', null, 'Today against the daily budget'), h('span', { class: 'mut num' }, rs(b.spentTodayInr) + ' of ' + rs(b.inr) + (b.over ? ' (over)' : ''))]), h('div', { class: 'fbar' + (b.over ? ' over' : b.pct >= 80 ? ' near' : ''), role: 'img', 'aria-label': b.pct + ' percent of the daily budget' }, h('i', { style: 'width:' + Math.min(100, b.pct) + '%' }))]));
     ai.appendChild(h('p', { class: 'mut', style: 'font-size:13px;margin-top:10px' }, !k ? ['Set prices to see cost: put ', code('AI_COST_CHAT_INR'), ', ', code('AI_COST_STT_INR'), ', ', code('AI_COST_TTS_INR'), ' and ', code('AI_COST_OTHER_INR'), ' (rupees per use) in .env.'] : !b.on ? ['No daily budget set. Set ', code('AI_DAILY_BUDGET_INR'), ' to get one alert on the day it is passed.'] : null));
   }
+  function drawVs(v) {
+    clear(vs); vs.appendChild(h('h2', null, 'Voice speed'));
+    vs.appendChild(h('p', { class: 'sub' }, 'From the end of the learner’s speech to Kai’s first sound, last 7 days. Target: p95 under ' + ((v && v.targetP95Ms) || 1200) / 1000 + ' s.'));
+    if (!v || !v.turns) { vs.appendChild(h('p', { class: 'mut', style: 'margin-top:10px' }, v ? 'No voice turns measured yet.' : 'The voice numbers could not be loaded.')); return; }
+    var ms = function (x) { return x == null ? '–' : (x / 1000).toFixed(2) + ' s'; }, f = v.phases.firstAudioMs, on = v.stream.on, off = v.stream.off;
+    vs.appendChild(h('div', { class: 'astats' }, [stat('First sound p50', ms(f.p50), num(v.turns) + ' turns'), stat('First sound p95', ms(f.p95), f.p95 != null && f.p95 <= v.targetP95Ms ? 'On target' : 'Above target'),
+      stat('Streaming on', ms(on.p50), num(on.n) + ' turns (p50)'), stat('Streaming off', ms(off.p50), num(off.n) + ' turns (p50)')]));
+    [['silenceMs', 'Waiting for the end of speech'], ['sttMs', 'Speech to text'], ['replyMs', 'Tutor answer (first piece)'], ['ttftMs', 'Model first word'], ['llmMs', 'Model whole answer'], ['ttsMs', 'First voice piece']].forEach(function (r) {
+      var p = v.phases[r[0]]; vs.appendChild(h('div', { class: 'frow' }, h('div', null, [h('span', null, r[1]), h('span', { class: 'mut num' }, p.n ? 'p50 ' + ms(p.p50) + ' · p95 ' + ms(p.p95) : 'not measured')])));
+    });
+  }
   var KINDS = [['started', 'Server started'], ['stopping', 'Server shutting down'], ['disk', 'Disk almost full'], ['errorSpike', 'Error spike'], ['aiTrouble', 'AI trouble'], ['uncaught', 'Unexpected error'], ['budget', 'Daily AI budget']];
   function drawAl(o) {
     clear(al);
@@ -1446,8 +1457,8 @@ function pageSystem(root) {
   }
   function opt(path) { return call(path).then(function (r) { return r.status === 200 ? r.json : null; }, function (e) { if (e && e.handled) throw e; return null; }); }
   function refresh() {
-    return Promise.all([call('/api/admin/system'), opt('/api/admin/ai-usage?days=30'), opt('/api/admin/ops')]).then(function (all) {
-      var s = all[0].json; clear(tiles); drawAi(all[1]); drawAl(all[2]);
+    return Promise.all([call('/api/admin/system'), opt('/api/admin/ai-usage?days=30'), opt('/api/admin/ops'), opt('/api/admin/voice-speed?days=7')]).then(function (all) {
+      var s = all[0].json; clear(tiles); drawAi(all[1]); drawAl(all[2]); drawVs(all[3]);
       var D = s.disk, bk = s.lastBackupAt ? Date.parse(s.lastBackupAt) : NaN, bkOk = !isNaN(bk) && Date.now() - bk <= 36 * 3600000;
       [tile('AI chat', s.ai, s.ai ? 'On' : 'Off', ['Set ', code('GROQ_API_KEY'), ' or ', code('OPENROUTER_API_KEY'), ' in .env.']),
         tile('Speech to text', s.stt, s.stt ? 'On' : 'Off', ['Set ', code('GROQ_API_KEY'), ' in .env.']),

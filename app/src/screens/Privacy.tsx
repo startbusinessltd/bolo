@@ -1,11 +1,12 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Ban, BarChart3, ChevronLeft, ChevronRight, ExternalLink, Eye, Loader2, Mic, PhoneCall, RotateCcw, ShieldCheck, Trophy, UserRoundPen } from 'lucide-react';
+import { Ban, BarChart3, ChevronLeft, ChevronRight, ExternalLink, Eye, HeartHandshake, Loader2, Mic, PhoneCall, RotateCcw, ShieldCheck, Trophy, UserRoundPen } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button, Pill, Screen, Skeleton, Toggle, goBack, item, stagger } from '@/components/ui';
 import { api, type PublicUser } from '@/lib/api';
 import { LEGAL } from '@/lib/config';
+import { eventsBuildOff, eventsEnabled, setEventsConsent, syncEventsConsent } from '@/lib/events';
 import { haptic, measuredLevel, useStore, type Privacy as PrivacyPrefs } from '@/lib/store';
 import { Avatar } from './parts/IdentityParts';
 
@@ -29,6 +30,19 @@ export default function Privacy() {
   const [busy, setBusy] = useState<string | null>(null);
   const [blockMsg, setBlockMsg] = useState('');
   const alive = useRef(true);
+  // "Help improve Bolo" (product events, N3): on by default; off stops them on this phone and on the account, and deletes what was counted
+  const [improve, setImprove] = useState(eventsEnabled);
+  const [improveBusy, setImproveBusy] = useState(false);
+  const [improveMsg, setImproveMsg] = useState('');
+  useEffect(() => { void syncEventsConsent().then((v) => { if (alive.current) setImprove(v); }); }, []);
+  const changeImprove = async (v: boolean) => {
+    setImprove(v); setImproveMsg(''); setImproveBusy(true);
+    const ok = await setEventsConsent(v);
+    if (!alive.current) return;
+    setImproveBusy(false);
+    setImprove(eventsEnabled());
+    setImproveMsg(!ok ? 'Saved on this phone. Bolo will tell its server next time you are online.' : v ? 'Thank you. Usage counting is on again.' : 'Turned off. What Bolo had counted about you is deleted.');
+  };
 
   const loadBlocks = useCallback(async () => {
     setBlocked(null);
@@ -118,6 +132,24 @@ export default function Privacy() {
             </ul>
             <a href={LEGAL.privacy} target="_blank" rel="noopener noreferrer" className="min-h-[44px] inline-flex items-center gap-1.5 text-[14px] font-bold text-cyan self-start">Privacy policy<ExternalLink size={15} aria-hidden /></a>
           </div>
+        </motion.div>
+
+        {/* consent for product usage counting (FEAT-003, N3) */}
+        <motion.div variants={item}>
+          <section aria-labelledby="improve-title" className="glass rounded-[22px] p-4 flex flex-col gap-2.5" data-testid="improve-card">
+            <div className="flex items-center gap-3.5">
+              <span className="w-11 h-11 rounded-full grid place-items-center shrink-0 bg-violet/15 text-violet"><HeartHandshake size={19} aria-hidden /></span>
+              <div className="flex-1 min-w-0">
+                <h2 id="improve-title" className="font-display font-extrabold text-[15px] leading-tight">Help improve Bolo</h2>
+                <div className="text-[13px] text-muted mt-0.5">{improveBusy ? 'Saving' : eventsBuildOff() ? 'Off in this version of the app' : improve ? 'On: simple usage is counted' : 'Off: nothing is counted'}</div>
+              </div>
+              {eventsBuildOff() ? null : <Toggle on={improve} onChange={(v) => { if (!improveBusy) void changeImprove(v); }} label="Help improve Bolo" />}
+            </div>
+            <p className="text-[14px] leading-snug">We count which screens you reach, how long your talks and calls last, and the app version. Never your voice, words, name or number.</p>
+            <p className="text-[14px] leading-snug text-muted">Kept 90 days. You can turn this off any time, and turning it off also deletes what was already counted about you.</p>
+            {improveMsg && <p role="status" className="text-[13px] text-muted leading-snug">{improveMsg}</p>}
+            <a href={LEGAL.privacy} target="_blank" rel="noopener noreferrer" className="min-h-[44px] inline-flex items-center gap-1.5 text-[14px] font-bold text-cyan self-start">Privacy policy<ExternalLink size={15} aria-hidden /></a>
+          </section>
         </motion.div>
 
         <motion.h2 variants={item} className="eyebrow px-1 mt-3">Sharing</motion.h2>

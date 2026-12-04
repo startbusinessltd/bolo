@@ -4,6 +4,7 @@
 # What a red cross means, in plain words:
 #   "Typecheck, syntax, build"  -> the code does not compile or the web build breaks. Fix before merging.
 #   "Server tests"              -> a server behaviour changed. The logs of the failing run are in the "Artifacts" box of the run page.
+#   "Database tests (MySQL 8)"  -> the MySQL layer (FEAT-002) broke: migrations, saving, counters, erase, backfill/verify.
 #   v5-backend-authz is allowed to fail (one known leaderboard check); it is shown as a warning, not a red cross.
 #
 # NOT COVERED here (needs a person / a real device): real SMS, real AI answers, calls on mobile data, the live server.
@@ -51,7 +52,7 @@ jobs:
       - name: Syntax check of every server file (node --check)
         run: |
           set -e
-          for f in server/*.js; do
+          for f in server/*.js server/db/*.js server/db/*.mjs server/db/repos/*.js; do
             node --check "$f"
           done
           echo "all server files parse"
@@ -159,6 +160,73 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: server-test-logs
+          path: ci-logs
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # FEAT-002: the real-database proof. A throwaway MySQL 8 runs next to the job (no secrets: the password below exists
+  # only inside this job). qa/v6-db.mjs creates databases named bolo_test_<random>, tests json, dual and mysql mode
+  # (migrations, the 409 rule under two writers, 50 parallel counters, the 600 KB cap, erase, dual-mode mismatch logging,
+  # backfill + verify) and the v6-userdata suite in all three modes, then drops its databases.
+  database-tests:
+    name: Database tests (MySQL 8)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: app
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: ci-root-only-in-this-job
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -pci-root-only-in-this-job"
+          --health-interval=5s --health-timeout=5s --health-retries=30
+    env:
+      LOGS: ${{ github.workspace }}/ci-logs
+      MYSQL_HOST: 127.0.0.1
+      MYSQL_PORT: '3306'
+      MYSQL_USER: bolo_test
+      MYSQL_PASSWORD: ci-test-only-in-this-job
+      MYSQL_DATABASE_PREFIX: bolo_test
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Install packages (npm ci)
+        run: npm ci --no-audit --no-fund
+
+      - name: Create the test-only MySQL user (rights only on bolo_test_* databases)
+        run: |
+          set -e
+          mysql -h 127.0.0.1 -P 3306 -uroot -pci-root-only-in-this-job -e "
+            SET GLOBAL max_allowed_packet = 67108864;
+            CREATE USER 'bolo_test'@'%' IDENTIFIED BY 'ci-test-only-in-this-job';
+            GRANT CREATE, DROP, ALTER, INDEX, REFERENCES, SELECT, INSERT, UPDATE, DELETE, CREATE TEMPORARY TABLES, LOCK TABLES ON \`bolo\_test%\`.* TO 'bolo_test'@'%';"
+          mysql -h 127.0.0.1 -P 3306 -uroot -pci-root-only-in-this-job -e "SELECT VERSION(), @@character_set_server, @@max_allowed_packet"
+
+      - name: Make the log folder
+        run: mkdir -p "$LOGS"
+
+      - name: v6-db (json, dual and mysql mode against real MySQL 8, plus v6-userdata and v5-backend-crash)
+        run: |
+          set -o pipefail
+          node qa/v6-db.mjs --require-mysql --suites 2>&1 | tee "$LOGS/test-v6-db.log"
+        shell: bash
+
+      - name: Upload the logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: database-test-logs
           path: ci-logs
           if-no-files-found: ignore
           retention-days: 14
