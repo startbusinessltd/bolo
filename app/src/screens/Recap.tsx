@@ -11,6 +11,8 @@ import { onOwedSettled, owedEvents, settle } from '@/lib/owed';
 import { haptic, useStore, type Turn } from '@/lib/store';
 import { speak, stopSpeaking } from '@/lib/voice';
 import { NATIVE_FONT } from './parts/CoreExplainSheet';
+import { LaterNudge } from './parts/LaterNudge';
+import { useT, type TFn } from '@/lib/i18n';
 
 // Guards against analysing the same session twice (StrictMode / quick re-mounts).
 const inflight = new Set<string>();
@@ -20,9 +22,10 @@ const isScore = (n: unknown): n is number => typeof n === 'number' && Number.isF
 const MIN_SECONDS = 20, MIN_WORDS = 8;
 const learnerWords = (turns: Turn[]) => turns.filter((t) => t.role === 'user').map((t) => t.content).join(' ').split(/\s+/).filter(Boolean).length;
 /** "17 sec" under a minute, whole minutes after that. */
-const lengthOf = (seconds: number) => (seconds < 60 ? `${Math.max(1, Math.round(seconds))} sec` : `${Math.round(seconds / 60)} min`);
+const lengthOf = (seconds: number, tl: TFn) => (seconds < 60 ? tl('recap.sec', { n: Math.max(1, Math.round(seconds)) }) : tl('recap.min', { n: Math.round(seconds / 60) }));
 
 export default function Recap() {
+  const tl = useT();
   const { id = '' } = useParams();
   const navigate = useNavigate();
   const session = useStore((s) => s.sessions.find((x) => x.id === id));
@@ -82,14 +85,14 @@ export default function Recap() {
 
   if (!session) {
     return (
-      <Screen back title="Recap">
-        <EmptyState icon={<SearchX size={26} />} title="This session is no longer saved." action="Back home" onAction={() => navigate('/home', { replace: true })} />
+      <Screen back title={tl('recap.title')}>
+        <EmptyState icon={<SearchX size={26} />} title={tl('recap.gone')} action={tl('recap.backHome')} onAction={() => navigate('/home', { replace: true })} />
       </Screen>
     );
   }
 
   const companion = companionById(session.companionId);
-  const length = lengthOf(session.seconds);
+  const length = lengthOf(session.seconds, tl);
   const words = session.words ?? [];
   const fixes = (session.fixes ?? []).slice(0, 3);
   // Every gentle correction the tutor noted during the call (the end-of-talk summary for "Summary at the end" mode).
@@ -98,7 +101,7 @@ export default function Recap() {
   const goHome = () => navigate('/home', { replace: true });
   const done = analysed || failed || tooShort;
   const saved = credited !== undefined;
-  const xpNote = saved ? ' Your XP is saved.' : xpState === 'later' ? (session && session.xp > 0 ? ' The talk is kept on this phone; its XP is added once it reaches Bolo.' : ' The talk is kept on this phone.') : '';
+  const xpNote = saved ? ' ' + tl('recap.xpNoteSaved') : xpState === 'later' ? ' ' + (session && session.xp > 0 ? tl('recap.xpNoteLater') : tl('recap.xpNoteKept')) : '';
 
   const shownFixes = fixes.filter((_, i) => !known.includes(i));
   const shortSummary = session.summary && session.summary.length <= 72 ? session.summary : '';
@@ -109,11 +112,11 @@ export default function Recap() {
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 0.35 }}>
           {words.length > 0 ? (
             <div className="flex gap-3">
-              <Button variant="ghost" className="!w-auto shrink-0 !px-7" onClick={goHome}>Home</Button>
-              <Button className="flex-1 !px-4 whitespace-nowrap" icon={<Layers size={18} />} onClick={() => navigate('/vocab')}>Practise {words.length} {words.length === 1 ? 'word' : 'words'}</Button>
+              <Button variant="ghost" className="!w-auto shrink-0 !px-7" onClick={goHome}>{tl('recap.home')}</Button>
+              <Button className="flex-1 !px-4 whitespace-nowrap" icon={<Layers size={18} />} onClick={() => navigate('/vocab')}>{tl.plural('recap.practise', words.length)}</Button>
             </div>
           ) : (
-            <Button onClick={goHome}>Back home</Button>
+            <Button onClick={goHome}>{tl('recap.backHome')}</Button>
           )}
         </motion.div>
       ) : undefined}
@@ -124,25 +127,25 @@ export default function Recap() {
           <motion.div key="thinking" exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.25 }} className="h-full flex flex-col items-center justify-center text-center gap-6 pb-10" aria-busy="true">
             <Orb size={96} image={companion.image} state="thinking">{companion.name[0]}</Orb>
             <div className="-mt-6">
-              <h1 className="font-display font-extrabold text-[26px] leading-tight tracking-tight">{companion.name} is reviewing your call</h1>
-              <p className="mt-2.5 text-[16px] text-muted">Analysing {length} of speech…</p>
+              <h1 className="font-display font-extrabold text-[26px] leading-tight tracking-tight">{tl('recap.reviewing', { name: companion.name })}</h1>
+              <p className="mt-2.5 text-[16px] text-muted">{tl('recap.analysingLength', { length })}</p>
             </div>
-            <div className="w-full h-3 rounded-full bg-ink/10 overflow-hidden" role="progressbar" aria-label="Analysing">
+            <div className="w-full h-3 rounded-full bg-ink/10 overflow-hidden" role="progressbar" aria-label={tl('recap.analysing')}>
               <motion.div className="h-full w-2/5 rounded-full bg-amber" animate={{ x: ['-100%', '260%'] }} transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }} />
             </div>
             <div className="glass w-full rounded-[20px] p-4 text-left">
-              <div className="text-[12px] font-extrabold tracking-[0.08em] uppercase text-amber">Quick tip</div>
-              <p className="mt-1.5 text-[15px] font-semibold leading-snug">Look at your recap right after the call — fixes stick better while the chat is fresh.</p>
+              <div className="text-[12px] font-extrabold tracking-[0.08em] uppercase text-amber">{tl('recap.tip')}</div>
+              <p className="mt-1.5 text-[15px] font-semibold leading-snug">{tl('recap.tipBody')}</p>
             </div>
           </motion.div>
         ) : (
           <motion.div key="reveal" variants={stagger} initial="hidden" animate="show" className="pt-1 pb-6 flex flex-col gap-3.5">
             {/* top row */}
             <motion.div variants={item} className="flex items-center justify-between">
-              <IconButton label="Close recap" onClick={goHome} className="!rounded-[14px] !bg-surface shadow-[var(--card-shadow)]"><X size={20} /></IconButton>
+              <IconButton label={tl('recap.close')} onClick={goHome} className="!rounded-[14px] !bg-surface shadow-[var(--card-shadow)]"><X size={20} /></IconButton>
               {streak > 0 && (
                 <span className="h-9 px-3 rounded-full inline-flex items-center gap-1.5 bg-amber/15 text-amber font-display font-extrabold text-[13px]">
-                  <Flame size={15} fill="currentColor" />{streak}-day streak!
+                  <Flame size={15} fill="currentColor" />{tl('recap.streak', { n: streak })}
                 </span>
               )}
             </motion.div>
@@ -158,9 +161,9 @@ export default function Recap() {
                 )}
               </div>
               <div className="min-w-0">
-                <div className="text-[12px] font-extrabold tracking-[0.08em] uppercase text-dim">Call recap · {length}</div>
+                <div className="text-[12px] font-extrabold tracking-[0.08em] uppercase text-dim">{tl('recap.eyebrow', { length })}</div>
                 <h1 className="mt-0.5 font-display font-extrabold text-[23px] leading-[1.2] tracking-tight" style={shortSummary ? NATIVE_FONT : undefined}>
-                  {shortSummary ? `“${shortSummary}”` : 'Session complete — well done!'}
+                  {shortSummary ? `“${shortSummary}”` : tl('recap.complete')}
                 </h1>
               </div>
             </motion.div>
@@ -169,13 +172,13 @@ export default function Recap() {
             {session.scores ? (
               <motion.div variants={item}>
                 <Card className="!px-2 !py-4 flex">
-                  <div className="flex-1 flex justify-center"><Ring value={session.scores.fluency} size={70} stroke={8} color="rgb(var(--violet))" label="Fluency" /></div>
-                  <div className="flex-1 flex justify-center"><Ring value={session.scores.grammar} size={70} stroke={8} color="rgb(var(--amber))" label="Grammar" /></div>
-                  <div className="flex-1 flex justify-center"><Ring value={session.scores.pronunciation} size={70} stroke={8} color="rgb(var(--mint))" label="Pronunciation" /></div>
+                  <div className="flex-1 flex justify-center"><Ring value={session.scores.fluency} size={70} stroke={8} color="rgb(var(--violet))" label={tl('recap.fluency')} /></div>
+                  <div className="flex-1 flex justify-center"><Ring value={session.scores.grammar} size={70} stroke={8} color="rgb(var(--amber))" label={tl('recap.grammar')} /></div>
+                  <div className="flex-1 flex justify-center"><Ring value={session.scores.pronunciation} size={70} stroke={8} color="rgb(var(--mint))" label={tl('recap.pronunciation')} /></div>
                   {session.wpm ? (
                     <div className="flex-1 flex flex-col items-center gap-1.5">
                       <div className="h-[70px] grid place-items-center font-display font-extrabold text-[26px] tabular-nums"><CountUp to={session.wpm} /></div>
-                      <div className="text-[12px] text-muted">words/min</div>
+                      <div className="text-[12px] text-muted">{tl('recap.wpmLabel')}</div>
                     </div>
                   ) : null}
                 </Card>
@@ -183,16 +186,16 @@ export default function Recap() {
             ) : tooShort ? (
               <motion.div variants={item}>
                 <Card className="text-center space-y-1.5">
-                  <div className="font-display font-bold text-[16px]">Too little speech to score</div>
-                  <p className="text-[14px] text-muted">This talk was too short for a fair score. Speak for a little longer next time.{xpNote}</p>
+                  <div className="font-display font-bold text-[16px]">{tl('recap.tooShort')}</div>
+                  <p className="text-[14px] text-muted">{tl('recap.tooShortBody')}{xpNote}</p>
                 </Card>
               </motion.div>
             ) : (
               <motion.div variants={item} role="alert">
                 <Card className="text-center space-y-3">
-                  <div className="font-display font-bold text-[16px]">Analysis is not available right now</div>
-                  <p className="text-[14px] text-muted">We could not analyse this talk, so there are no scores to show.{xpNote}</p>
-                  <Chip icon={<RotateCcw size={16} />} onClick={() => { setFailed(false); setAttempt((n) => n + 1); }}>Try again</Chip>
+                  <div className="font-display font-bold text-[16px]">{tl('recap.noAnalysis')}</div>
+                  <p className="text-[14px] text-muted">{tl('recap.noAnalysisBody')}{xpNote}</p>
+                  <Chip icon={<RotateCcw size={16} />} onClick={() => { setFailed(false); setAttempt((n) => n + 1); }}>{tl('recap.tryAgain')}</Chip>
                 </Card>
               </motion.div>
             )}
@@ -204,41 +207,41 @@ export default function Recap() {
                   <>
                     <span className="w-10 h-10 rounded-[14px] grid place-items-center bg-mint/15 text-mint shrink-0"><Check size={18} strokeWidth={3} aria-hidden /></span>
                     <div className="flex-1 min-w-0">
-                      <div className="font-display font-extrabold text-[15px]">You earned <span className="text-cyan tabular-nums">+<CountUp to={credited} duration={1.2} /> XP</span></div>
-                      <p className="mt-0.5 text-[13px] text-muted leading-snug">{credited > 0 ? (session.xpCapped ? 'Saved to your account. Today’s limit of 600 XP is reached, so only part of this talk’s XP was added.' : 'Saved to your account.')
-                        : session.xpCapped ? 'Talk saved. It added no new XP: today’s limit of 600 XP is reached. XP starts again tomorrow.'
-                          : session.seconds < 30 ? 'Talk saved. Talks under 30 seconds earn no XP.'
-                            : 'Talk saved. It added no new XP: it was already counted, or today’s XP limit is reached.'}</p>
+                      <div className="font-display font-extrabold text-[15px]">{tl.rich('recap.earned', { xp: <span className="text-cyan tabular-nums">+<CountUp to={credited} duration={1.2} /> XP</span> })}</div>
+                      <p className="mt-0.5 text-[13px] text-muted leading-snug">{credited > 0 ? (session.xpCapped ? tl('recap.savedPart') : tl('recap.savedFull'))
+                        : session.xpCapped ? tl('recap.savedCapped')
+                          : session.seconds < 30 ? tl('recap.savedShort')
+                            : tl('recap.savedNone')}</p>
                     </div>
                   </>
                 ) : xpState === 'sending' ? (
                   <div role="status" className="flex items-center gap-3">
                     <span className="w-10 h-10 rounded-[14px] grid place-items-center bg-cyan/10 text-cyan shrink-0"><Loader2 size={18} className="animate-spin" aria-hidden /></span>
                     <div>
-                      <div className="font-display font-extrabold text-[15px]">Saving your XP</div>
-                      <div className="text-[13px] text-muted">Sending this talk to your account…</div>
+                      <div className="font-display font-extrabold text-[15px]">{tl('recap.savingXp')}</div>
+                      <div className="text-[13px] text-muted">{tl('recap.sending')}</div>
                     </div>
                   </div>
                 ) : xpState === 'later' ? (
                   <div role="status" className="flex items-start gap-3">
                     <span className="w-10 h-10 rounded-[14px] grid place-items-center bg-amber/15 text-amber shrink-0"><CloudOff size={18} aria-hidden /></span>
                     <div className="flex-1 min-w-0">
-                      <div className="font-display font-extrabold text-[15px]">XP not saved yet</div>
-                      <p className="mt-0.5 text-[13px] text-ink/90 leading-snug">{!online ? 'Your phone is offline, so this talk is not on your account yet.' : oldServer ? 'This server cannot save talks to your account yet (your internet is fine).' : 'This talk has not reached Bolo yet, so it is not on your account.'} The talk is kept on this phone and sent again automatically. {session.xp > 0 ? `The server adds the XP then (about ${session.xp}).` : 'Talks under 30 seconds earn no XP.'}</p>
-                      <Chip className="mt-2" icon={<CloudUpload size={16} />} onClick={() => setSendTry((n) => n + 1)}>Send now</Chip>
+                      <div className="font-display font-extrabold text-[15px]">{tl('recap.notSaved')}</div>
+                      <p className="mt-0.5 text-[13px] text-ink/90 leading-snug">{!online ? tl('recap.offline') : oldServer ? tl('recap.oldServer') : tl('recap.notReached')} {tl('recap.keptAuto')} {session.xp > 0 ? tl('recap.xpThen', { n: session.xp }) : tl('recap.under30')}</p>
+                      <Chip className="mt-2" icon={<CloudUpload size={16} />} onClick={() => setSendTry((n) => n + 1)}>{tl('recap.sendNow')}</Chip>
                     </div>
                   </div>
                 ) : (
                   <div className="flex items-start gap-3">
                     <span className="w-10 h-10 rounded-[14px] grid place-items-center bg-ink/5 text-muted shrink-0"><CloudOff size={18} aria-hidden /></span>
                     <div>
-                      <div className="font-display font-extrabold text-[15px]">Talk saved on this phone</div>
-                      <p className="mt-0.5 text-[13px] text-muted">No XP was confirmed by the server for this talk.</p>
+                      <div className="font-display font-extrabold text-[15px]">{tl('recap.savedPhone')}</div>
+                      <p className="mt-0.5 text-[13px] text-muted">{tl('recap.noXp')}</p>
                     </div>
                   </div>
                 )}
               </Card>
-              <p className="mt-2 px-1 text-[13px] text-muted">{length} with {companion.name}{session.wpm ? ` · ${session.wpm} words/min` : ''}</p>
+              <p className="mt-2 px-1 text-[13px] text-muted">{tl('recap.lengthWith', { length, name: companion.name })}{session.wpm ? ` · ${tl('recap.wpm', { n: session.wpm })}` : ''}</p>
             </motion.div>
 
             {session.summary && !shortSummary && (
@@ -248,14 +251,14 @@ export default function Recap() {
             {fixes.length > 0 && (
               <motion.div variants={item} className="mt-1">
                 <div className="flex items-baseline justify-between mb-2.5">
-                  <span className="font-display font-extrabold text-[16px]">Fix these next time</span>
-                  <span className="text-[12px] text-dim">{shownFixes.length} left</span>
+                  <span className="font-display font-extrabold text-[16px]">{tl('recap.fixes')}</span>
+                  <span className="text-[12px] text-dim">{tl('recap.left', { n: shownFixes.length })}</span>
                 </div>
                 <div className="space-y-2.5">
                   <AnimatePresence initial={false}>
                     {fixes.map((f, i) => known.includes(i) ? null : (
                       <motion.div key={i} layout exit={{ opacity: 0, height: 0 }} className="glass rounded-[20px] pl-2.5 pr-2.5 py-2.5 flex items-center gap-2.5 overflow-hidden">
-                        <IconButton label={`Listen: ${f.right}`} onClick={() => say(f.right)} className="!bg-cyan/10 !text-cyan !border-transparent"><Play size={15} fill="currentColor" /></IconButton>
+                        <IconButton label={tl('recap.listen', { text: f.right })} onClick={() => say(f.right)} className="!bg-cyan/10 !text-cyan !border-transparent"><Play size={15} fill="currentColor" /></IconButton>
                         <div className="flex-1 min-w-0">
                           <div className="text-[14px] font-bold leading-snug">
                             <span className="text-rose line-through decoration-rose/70">{f.wrong}</span>
@@ -264,12 +267,12 @@ export default function Recap() {
                           </div>
                           {f.note && <p className="text-[12px] text-muted mt-0.5 leading-snug" style={NATIVE_FONT}>{f.note}</p>}
                         </div>
-                        <button onClick={() => { haptic(); setKnown((k) => [...k, i]); }} className="shrink-0 min-h-[40px] px-3 rounded-[12px] bg-mint/15 text-mint font-display font-extrabold text-[12px]">I know it</button>
+                        <button onClick={() => { haptic(); setKnown((k) => [...k, i]); }} className="shrink-0 min-h-[40px] px-3 rounded-[12px] bg-mint/15 text-mint font-display font-extrabold text-[12px]">{tl('recap.know')}</button>
                       </motion.div>
                     ))}
                   </AnimatePresence>
                   {shownFixes.length === 0 && (
-                    <div className="rounded-[16px] p-3.5 bg-mint/10 text-mint text-[14px] font-bold text-center">All clear — nice work!</div>
+                    <div className="rounded-[16px] p-3.5 bg-mint/10 text-mint text-[14px] font-bold text-center">{tl('recap.allClear')}</div>
                   )}
                 </div>
               </motion.div>
@@ -277,29 +280,29 @@ export default function Recap() {
 
             {(notes.length > 0 || session.kind === 'chat' || session.kind === 'scenario') && (
               <motion.div variants={item} className="mt-1">
-                <div className="font-display font-extrabold text-[16px]">Your notes from this talk</div>
+                <div className="font-display font-extrabold text-[16px]">{tl('recap.notes')}</div>
                 {notes.length > 0 ? (
                   <>
-                    <p className="mt-0.5 mb-2.5 text-[13px] text-muted">{notes.length === 1 ? 'One small polish' : `${notes.length} small polishes`} — you were understood every time.</p>
+                    <p className="mt-0.5 mb-2.5 text-[13px] text-muted">{tl.plural('recap.polishes', notes.length)}</p>
                     <div className="space-y-2.5">
                       {notes.map((n, i) => (
                         <div key={i} className="glass rounded-[20px] p-3.5 flex items-start gap-3">
                           <div className="flex-1 min-w-0">
-                            <div className="text-[12px] font-medium text-muted">You said</div>
+                            <div className="text-[12px] font-medium text-muted">{tl('recap.youSaid')}</div>
                             <p className="text-[14px] text-ink/80 leading-snug">{n.said}</p>
-                            <div className="mt-2 text-[12px] font-semibold text-cyan">A natural way</div>
+                            <div className="mt-2 text-[12px] font-semibold text-cyan">{tl('recap.natural')}</div>
                             <p className="text-[16px] text-mint font-bold leading-snug">{n.c.right}</p>
                             {n.c.note && <p className="text-[13px] text-muted mt-1.5 leading-snug" style={NATIVE_FONT}>{n.c.note}</p>}
-                            {n.c.better && <p className="text-[13px] mt-1.5 leading-snug"><span className="font-semibold text-cyan">Even more natural: </span><span className="text-ink/90">{n.c.better}</span></p>}
-                            {n.c.say && <p className="text-[13px] mt-1.5 leading-snug"><span className="font-semibold text-cyan">Say it like: </span><span className="text-ink/90">{n.c.say}</span></p>}
+                            {n.c.better && <p className="text-[13px] mt-1.5 leading-snug"><span className="font-semibold text-cyan">{tl('recap.moreNatural')} </span><span className="text-ink/90">{n.c.better}</span></p>}
+                            {n.c.say && <p className="text-[13px] mt-1.5 leading-snug"><span className="font-semibold text-cyan">{tl('recap.sayLike')} </span><span className="text-ink/90">{n.c.say}</span></p>}
                           </div>
-                          <IconButton label={`Listen: ${n.c.better || n.c.right}`} onClick={() => say(n.c.better || n.c.right)} className="!bg-cyan/10 !text-cyan !border-transparent"><Volume2 size={18} /></IconButton>
+                          <IconButton label={tl('recap.listen', { text: n.c.better || n.c.right })} onClick={() => say(n.c.better || n.c.right)} className="!bg-cyan/10 !text-cyan !border-transparent"><Volume2 size={18} /></IconButton>
                         </div>
                       ))}
                     </div>
                   </>
                 ) : (
-                  <p className="mt-1 text-[13px] text-muted">{analysed ? 'Nothing to polish this time. That was a smooth talk.' : `${companion.name} made no notes during this talk.`}</p>
+                  <p className="mt-1 text-[13px] text-muted">{analysed ? tl('recap.nothing') : tl('recap.noNotes', { name: companion.name })}</p>
                 )}
               </motion.div>
             )}
@@ -308,7 +311,7 @@ export default function Recap() {
               <motion.div variants={item} className="mt-1">
                 <div className="rounded-[18px] px-4 py-3 flex items-start gap-2.5 bg-violet/10 text-cyan text-[13px] font-bold">
                   <Plus size={18} strokeWidth={2.6} className="shrink-0 mt-[1px]" />
-                  <span>{words.length} new {words.length === 1 ? 'word' : 'words'} saved: {words.slice(0, 3).map((w) => w.word).join(', ')}{words.length > 3 ? '…' : ''}</span>
+                  <span>{tl.plural('recap.newWords', words.length, { list: words.slice(0, 3).map((w) => w.word).join(', ') + (words.length > 3 ? '…' : '') })}</span>
                 </div>
                 <div className="mt-2.5 flex flex-wrap gap-2">
                   {words.map((w) => (
@@ -319,6 +322,7 @@ export default function Recap() {
                 </div>
               </motion.div>
             )}
+            <LaterNudge />
           </motion.div>
         )}
       </AnimatePresence>

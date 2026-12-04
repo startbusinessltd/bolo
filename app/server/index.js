@@ -3,7 +3,7 @@ import 'dotenv/config';
 import { ORIGINS, securityHeaders } from './security.js';          // first: in production it stops a start with a missing secret / key / proxy setting
 import express from 'express';
 import multer from 'multer';
-import { CLONE_BASE, MITHI_LANGS, REACTIONS, chunkSpeech, mithiUp, prewarm, speech, stats as ttsStats, warmCommon } from './tts.js';
+import { CLONE_BASE, MITHI_LANGS, REACTIONS, chunkSpeech, mithiUp, mp3Stats, prewarm, speech, speechMp3, stats as ttsStats, warmCommon } from './tts.js';
 import { mountAccount } from './account.js';
 import { flushEvents, mountEvents, setEventGuard, startEvents } from './events.js';
 import { authInfo, limit, mountAuth, requireAuth, allUsers } from './auth.js';
@@ -135,7 +135,7 @@ const mithiState = () => {
 app.get('/api/health', limit('health', 600), async (req, res) => {
   const a = authInfo();
   const out = { ok: true, llm: ai.chatAvailable(), stt: ai.sttAvailable(), mithi: await mithiState(), auth: a.required, sms: a.sms };
-  if (HEALTH_KEY && req.headers['x-health-key'] === HEALTH_KEY) Object.assign(out, { tts: ttsStats, community: communityInfo(), ...(await healthExtra()), db: await dbHealth() });
+  if (HEALTH_KEY && req.headers['x-health-key'] === HEALTH_KEY) Object.assign(out, { tts: ttsStats, ttsMp3: mp3Stats, community: communityInfo(), ...(await healthExtra()), db: await dbHealth() });
   res.json(out);
 });
 
@@ -160,7 +160,9 @@ app.post('/api/stt', guard, limit('stt', 60), sttReady, daily('stt'), audioUploa
 });
 
 // ---- Text to speech (Mithi v2 Flash, cached) --------------------------------
-// Answers audio/wav. Header X-Tts says where the audio came from (memory | disk | joined | synth) and how long it took.
+// Answers audio/wav, or audio/mpeg (~10x smaller) when the app asks for it with `Accept: audio/mpeg` (Phase 2). Old apps and
+// any client that does not ask get WAV exactly as before. Header X-Tts says where the audio came from
+// (memory | disk | joined | synth) and how long it took.
 app.post('/api/tts', guard, limit('tts', 240), daily('tts'), async (req, res) => {
   const b = req.body;
   if ((b.text !== undefined && typeof b.text !== 'string') || (b.lang !== undefined && typeof b.lang !== 'string') || (b.voice !== undefined && typeof b.voice !== 'string')) return res.status(400).json({ error: 'BAD_REQUEST' });
@@ -169,8 +171,10 @@ app.post('/api/tts', guard, limit('tts', 240), daily('tts'), async (req, res) =>
   if (!MITHI_LANGS.has(lang)) return res.status(422).json({ error: 'LANG_UNSUPPORTED', fallback: true });
   const t = Date.now();
   try {
-    const { buf, how } = await speech(say, lang, voice);
-    res.setHeader('Content-Type', 'audio/wav'); res.setHeader('X-Tts', `${how};${Date.now() - t}ms`); res.setHeader('Server-Timing', `tts;dur=${Date.now() - t}`);
+    const wantMp3 = /audio\/(mpeg|mp3)/i.test(String(req.headers.accept || ''));
+    const { buf, how, wav } = wantMp3 ? await speechMp3(say, lang, voice) : { ...(await speech(say, lang, voice)), wav: true };
+    res.setHeader('Vary', 'Accept');
+    res.setHeader('Content-Type', wav ? 'audio/wav' : 'audio/mpeg'); res.setHeader('X-Tts', `${how};${Date.now() - t}ms`); res.setHeader('Server-Timing', `tts;dur=${Date.now() - t}`);
     res.end(buf);
   } catch (e) {
     // the reason (speech server down, its own error text) is for the server log, not for the app

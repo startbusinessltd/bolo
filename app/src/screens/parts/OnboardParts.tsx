@@ -5,11 +5,12 @@ import { item } from '@/components/ui';
 import { useT } from '@/lib/i18n';
 import type { Dna } from '@/lib/store';
 
-/** Number of setup screens after sign-in (language … identity). */
-export const SETUP_STEPS = 9;
+/** Number of setup screens after sign-in (Phase 2: language, goal, microphone; then the first talk with Kai). */
+export const SETUP_STEPS = 3;
 /** Step progress shown at the top of the setup steps: one segment per step, done steps filled, plus "step/total". */
 export function StepBar({ step, total = SETUP_STEPS }: { step: number; total?: number }) {
   const t = useT();
+  if (step > total) return null;          // a former setup step opened later (level check, tutor, call times): no step bar
   return (
     <motion.div variants={item} className="flex items-center gap-3 mb-5">
       <div className="flex-1 flex gap-[5px]" role="img" aria-label={t('onboard.stepOf', { n: step, total })}>

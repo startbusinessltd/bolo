@@ -10,6 +10,7 @@ import { LEGAL } from '@/lib/config';
 import { REPORT_REASONS, avatarById } from '@/lib/data';
 import type { CallError, MatchPref } from '@/lib/rtc';
 import { haptic } from '@/lib/store';
+import { t, useT, type Key, type TFn } from '@/lib/i18n';
 
 export const mmss = (s: number) => `${String(Math.floor(Math.max(0, s) / 60)).padStart(2, '0')}:${String(Math.max(0, s) % 60).padStart(2, '0')}`;
 
@@ -39,10 +40,11 @@ export function Radar() {
 
 /** Ring that empties as the time to answer runs out. */
 export function CountdownRing({ left, total, size = 132, children }: { left: number; total: number; size?: number; children: ReactNode }) {
+  const tl = useT();
   const stroke = 6; const r = (size - stroke) / 2; const c = 2 * Math.PI * r;
   const part = total > 0 ? Math.max(0, Math.min(1, left / total)) : 0;
   return (
-    <div className="relative grid place-items-center" style={{ width: size, height: size }} role="timer" aria-label={`${left} seconds left to answer`}>
+    <div className="relative grid place-items-center" style={{ width: size, height: size }} role="timer" aria-label={tl.plural('callparts.secondsLeft', left)}>
       <svg width={size} height={size} className="absolute inset-0 -rotate-90" aria-hidden>
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgb(var(--line) / 0.1)" strokeWidth={stroke} />
         <motion.circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={left <= 5 ? 'rgb(var(--amber))' : 'rgb(var(--cyan))'} strokeWidth={stroke} strokeLinecap="round" strokeDasharray={c}
@@ -71,9 +73,10 @@ export function ControlButton({ icon, label, onClick, tone = 'neutral', active =
 
 /** Matching preference. "Opposite gender" is shown but cannot be picked unless the user's gender is male or female. */
 export function PrefPicker({ value, onChange, canOpposite }: { value: MatchPref; onChange: (v: MatchPref) => void; canOpposite: boolean }) {
-  const options: { value: MatchPref; label: string }[] = [{ value: 'any', label: 'Anyone' }, { value: 'opposite', label: 'Opposite gender' }, { value: 'same', label: 'Same gender' }];
+  const tl = useT();
+  const options: { value: MatchPref; label: string }[] = [{ value: 'any', label: tl('callparts.prefAny') }, { value: 'opposite', label: tl('callparts.prefOpposite') }, { value: 'same', label: tl('callparts.prefSame') }];
   return (
-    <div className="bg-ink/5 hairline rounded-[20px] p-1 flex gap-1" role="radiogroup" aria-label="Who to match with">
+    <div className="bg-ink/5 hairline rounded-[20px] p-1 flex gap-1" role="radiogroup" aria-label={tl('callparts.prefAria')}>
       {options.map((o) => {
         const off = o.value === 'opposite' && !canOpposite; const on = o.value === value;
         return (
@@ -88,31 +91,27 @@ export function PrefPicker({ value, onChange, canOpposite }: { value: MatchPref;
   );
 }
 
-const RULES = [
-  'No harassment, insults or sexual talk.',
-  'Do not ask for or share personal details: real name, phone, address, social accounts, money.',
-  'Report and Block are one tap, during the call and right after it.',
-  'Repeated reports pause calling on an account.',
-];
+const RULES: Key[] = ['callparts.rule1', 'callparts.rule2', 'callparts.rule3', 'callparts.rule4'];
 export function RulesSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const tl = useT();
   return (
-    <Sheet open={open} onClose={onClose} title="Community rules">
+    <Sheet open={open} onClose={onClose} title={tl('callparts.rulesTitle')}>
       <ul className="space-y-3 mb-5">
         {RULES.map((r) => (
-          <li key={r} className="flex gap-3 text-[14px] text-ink/90"><Check size={18} className="text-mint shrink-0 mt-0.5" aria-hidden /><span>{r}</span></li>
+          <li key={r} className="flex gap-3 text-[14px] text-ink/90"><Check size={18} className="text-mint shrink-0 mt-0.5" aria-hidden /><span>{tl(r)}</span></li>
         ))}
       </ul>
-      <Button variant="ghost" onClick={onClose}>Got it</Button>
+      <Button variant="ghost" onClick={onClose}>{tl('callparts.gotIt')}</Button>
     </Sheet>
   );
 }
 
 /** Why a report or a block did not go through, without blaming the phone's connection when the server is the cause. */
-const notSent = (e: unknown, what: string, again: string) => {
+const notSent = (tl: TFn, e: unknown, what: string, again: string) => {
   const k = whyFailed(e);
-  return k === 'offline' ? `${what}: your phone is offline. Connect, then ${again}.`
-    : k === 'unreachable' ? `${what}: no answer from Bolo. Check your internet; if it works, ${again} in a moment.`
-      : `${what}: our server could not take it right now. Your internet is fine. Please ${again} in a moment.`;
+  return k === 'offline' ? tl('callparts.notSentOffline', { what, again })
+    : k === 'unreachable' ? tl('callparts.notSentUnreachable', { what, again })
+      : tl('callparts.notSentServer', { what, again });
 };
 
 function Failure({ children }: { children: ReactNode }) {
@@ -121,6 +120,7 @@ function Failure({ children }: { children: ReactNode }) {
 
 /** Pick a reason, send the report (the server also blocks the person), then `onDone`. */
 export function ReportSheet({ open, onClose, uid, username, callId, onDone }: { open: boolean; onClose: () => void; uid: string; username: string; callId: string; onDone: () => void }) {
+  const tl = useT();
   const [busy, setBusy] = useState<ReportReason | ''>('');
   const [fail, setFail] = useState('');
   useEffect(() => { if (open) { setFail(''); setBusy(''); } }, [open]);
@@ -130,28 +130,29 @@ export function ReportSheet({ open, onClose, uid, username, callId, onDone }: { 
     try { await api.report(uid, callId, reason); setBusy(''); onDone(); }
     catch (e) {
       setBusy('');
-      setFail(e instanceof ApiError && e.code === 'NO_CALL' ? 'We could not link this report to your call. You can still block this person.' : notSent(e, 'The report was not sent', 'tap a reason again'));
+      setFail(e instanceof ApiError && e.code === 'NO_CALL' ? tl('callparts.noCall') : notSent(tl, e, tl('callparts.reportNotSent'), tl('callparts.againReason')));
     }
   };
   return (
-    <Sheet open={open} onClose={() => { if (!busy) onClose(); }} title={`Report ${username}`}>
-      <p className="text-[14px] text-muted mb-3">What went wrong? This ends the call and blocks them for you.</p>
+    <Sheet open={open} onClose={() => { if (!busy) onClose(); }} title={tl('callparts.reportTitle', { name: username })}>
+      <p className="text-[14px] text-muted mb-3">{tl('callparts.reportLead')}</p>
       {fail && <Failure>{fail}</Failure>}
       <div className="space-y-2 mb-4">
         {REPORT_REASONS.map((r) => (
           <button key={r.id} disabled={!!busy} onClick={() => { haptic(); void submit(r.id); }} className={`w-full min-h-[54px] rounded-2xl border-2 px-4 flex items-center justify-between gap-3 text-left text-[15px] font-semibold text-ink ${busy === r.id ? 'border-rose bg-rose/10' : 'border-ink/10 bg-surface'} ${busy && busy !== r.id ? 'opacity-40' : ''}`}>
             <span>{r.label}</span>
-            {busy === r.id ? <Loader2 size={18} className="animate-spin text-cyan shrink-0" aria-label="Sending" /> : <Flag size={16} className="text-rose/70 shrink-0" aria-hidden />}
+            {busy === r.id ? <Loader2 size={18} className="animate-spin text-cyan shrink-0" aria-label={tl('callparts.sending')} /> : <Flag size={16} className="text-rose/70 shrink-0" aria-hidden />}
           </button>
         ))}
       </div>
-      <Button variant="ghost" disabled={!!busy} onClick={onClose}>Cancel</Button>
+      <Button variant="ghost" disabled={!!busy} onClick={onClose}>{tl('callparts.cancel')}</Button>
     </Sheet>
   );
 }
 
 /** Confirm, block, then `onDone`. */
 export function BlockSheet({ open, onClose, uid, username, onDone }: { open: boolean; onClose: () => void; uid: string; username: string; onDone: () => void }) {
+  const tl = useT();
   const [busy, setBusy] = useState(false);
   const [fail, setFail] = useState<'' | 'full' | 'net'>('');
   const [why, setWhy] = useState('');
@@ -160,40 +161,41 @@ export function BlockSheet({ open, onClose, uid, username, onDone }: { open: boo
     if (busy) return;
     setBusy(true); setFail('');
     // BLOCK_LIST_FULL: the server keeps at most 500 blocked people and did NOT block this one, so it must not look blocked
-    try { await api.block(uid); setBusy(false); onDone(); } catch (e) { setBusy(false); setWhy(notSent(e, `${username} was not blocked`, 'try again')); setFail(e instanceof ApiError && e.code === 'BLOCK_LIST_FULL' ? 'full' : 'net'); }
+    try { await api.block(uid); setBusy(false); onDone(); } catch (e) { setBusy(false); setWhy(notSent(tl, e, tl('callparts.notBlocked', { name: username }), tl('callparts.againTry'))); setFail(e instanceof ApiError && e.code === 'BLOCK_LIST_FULL' ? 'full' : 'net'); }
   };
   return (
-    <Sheet open={open} onClose={() => { if (!busy) onClose(); }} title={`Block ${username}?`}>
-      <p className="text-[14px] text-muted mb-4">You will not be matched with {username} again. This ends the call. You can unblock people in Privacy.</p>
+    <Sheet open={open} onClose={() => { if (!busy) onClose(); }} title={tl('callparts.blockTitle', { name: username })}>
+      <p className="text-[14px] text-muted mb-4">{tl('callparts.blockLead', { name: username })}</p>
       {fail === 'net' && <Failure>{why}</Failure>}
-      {fail === 'full' && <Failure>{username} was not blocked: your block list is full (500 people). Unblock someone in Privacy, then block again. You can still report this person.</Failure>}
+      {fail === 'full' && <Failure>{tl('callparts.blockFull', { name: username })}</Failure>}
       <div className="flex gap-3">
-        <Button variant="ghost" disabled={busy} onClick={onClose}>Cancel</Button>
-        <Button variant="danger" disabled={busy} icon={busy ? <Loader2 size={18} className="animate-spin" aria-hidden /> : <Ban size={18} aria-hidden />} onClick={() => void go()}>{busy ? 'Blocking' : 'Block'}</Button>
+        <Button variant="ghost" disabled={busy} onClick={onClose}>{tl('callparts.cancel')}</Button>
+        <Button variant="danger" disabled={busy} icon={busy ? <Loader2 size={18} className="animate-spin" aria-hidden /> : <Ban size={18} aria-hidden />} onClick={() => void go()}>{busy ? tl('callparts.blocking') : tl('callparts.block')}</Button>
       </div>
     </Sheet>
   );
 }
 
-/** Plain-words copy for every way a search or call can fail. */
+/** Plain-words copy for every way a search or call can fail (read in the app language each time it is shown). */
+const copy = (title: Key, body: Key) => ({ get title() { return t(title); }, get body() { return t(body); } });
 export const ERROR_COPY: Record<Exclude<CallError, ''>, { title: string; body: string }> = {
-  MIC: { title: 'Microphone is blocked', body: 'Calls need your microphone. On the phone: Settings, Apps, Bolo, Permissions, then allow Microphone. In a browser: tap the lock icon next to the address and allow Microphone. Then try again.' },
-  NO_MIC: { title: 'Microphone not found', body: 'Calls need a microphone, and this device does not have one we can use. Connect a headset or a microphone, then try again.' },
-  MIC_BUSY: { title: 'Microphone is busy', body: 'The microphone could not be opened. Another app or call may be using it. Close that app, then try again.' },
-  OFFLINE: { title: 'Your phone is offline', body: 'Calls need the internet. Connect, then try again.' },
-  UNREACHABLE: { title: 'Cannot reach Bolo', body: 'No answer from our server. Check your internet; if it works, try again in a little while.' },
-  UNAVAILABLE: { title: 'Calls are not available right now', body: 'Our server cannot set up calls at the moment. Your internet is fine, and your tutor still works. Try again in a little while.' },
-  PROFILE_INCOMPLETE: { title: 'Finish your call profile', body: 'Calls need a username, your gender and an 18+ confirmation.' },
-  SUSPENDED: { title: 'Calls are paused for now', body: 'Your calls are paused because other learners reported a problem. You can use everything else in Bolo. Calls will be available again later.' },
-  BANNED: { title: 'Calls are turned off for this account', body: 'This account can no longer use calls because it broke the community rules. Learning with your tutor still works.' },
-  RATE_LIMIT: { title: 'Too many searches', body: 'You have searched many times in a few minutes. Take a short break and try again.' },
-  BUSY: { title: 'Already in a call', body: 'This account is already searching or in a call on another device. End it there, then try again.' },
-  PREF_NEEDS_GENDER: { title: 'Opposite gender is not available', body: 'That preference needs Man or Woman set in your profile. You can search with Anyone instead.' },
-  CALLS_OFF: { title: 'Calls are switched off', body: 'You turned community calls off in Privacy. Switch them on to find a partner.' },
-  CONNECT_FAILED: { title: 'Could not connect audio', body: 'A partner was found, but the voice connection could not be set up on this network. Nothing was counted. Switch between Wi-Fi and mobile data and try again.' },
-  NO_START: { title: 'The call did not start', body: 'Your partner left before the voice connection was ready. Nothing was counted. Try again to find someone else.' },
-  AUTH: { title: 'Please sign in again', body: 'Your session could not be confirmed. Try again, or sign out and back in from Profile.' },
-  BAD_STATE: { title: 'Something went wrong', body: 'The call service did not accept that step. Please try again.' },
+  MIC: copy('callparts.err.mic.title', 'callparts.err.mic.body'),
+  NO_MIC: copy('callparts.err.noMic.title', 'callparts.err.noMic.body'),
+  MIC_BUSY: copy('callparts.err.micBusy.title', 'callparts.err.micBusy.body'),
+  OFFLINE: copy('callparts.err.offline.title', 'callparts.err.offline.body'),
+  UNREACHABLE: copy('callparts.err.unreachable.title', 'callparts.err.unreachable.body'),
+  UNAVAILABLE: copy('callparts.err.unavailable.title', 'callparts.err.unavailable.body'),
+  PROFILE_INCOMPLETE: copy('callparts.err.profile.title', 'callparts.err.profile.body'),
+  SUSPENDED: copy('callparts.err.suspended.title', 'callparts.err.suspended.body'),
+  BANNED: copy('callparts.err.banned.title', 'callparts.err.banned.body'),
+  RATE_LIMIT: copy('callparts.err.rateLimit.title', 'callparts.err.rateLimit.body'),
+  BUSY: copy('callparts.err.busy.title', 'callparts.err.busy.body'),
+  PREF_NEEDS_GENDER: copy('callparts.err.prefGender.title', 'callparts.err.prefGender.body'),
+  CALLS_OFF: copy('callparts.err.callsOff.title', 'callparts.err.callsOff.body'),
+  CONNECT_FAILED: copy('callparts.err.connectFailed.title', 'callparts.err.connectFailed.body'),
+  NO_START: copy('callparts.err.noStart.title', 'callparts.err.noStart.body'),
+  AUTH: copy('callparts.err.auth.title', 'callparts.err.auth.body'),
+  BAD_STATE: copy('callparts.err.badState.title', 'callparts.err.badState.body'),
 };
 
 /** Conversation starters. Static on purpose: no AI call during a private call. */
@@ -245,31 +247,32 @@ const STARTERS: Record<string, StarterTopic[]> = {
 export const startersFor = (lang: string): { topics: StarterTopic[]; native: boolean } => (STARTERS[lang] ? { topics: STARTERS[lang], native: true } : { topics: STARTERS.en, native: false });
 
 /** "in about 5 hours" / "in about 3 days"; "later" when the end is not known. */
-export function whenText(until: number): string {
+export function whenText(until: number, tl: TFn): string {
   const ms = until - Date.now();
-  if (!(until > 0) || !Number.isFinite(ms) || ms <= 0) return 'later';
+  if (!(until > 0) || !Number.isFinite(ms) || ms <= 0) return tl('callparts.whenLater');
   const h = Math.ceil(ms / 3600000);
-  if (h < 1) return 'in less than an hour';
-  if (h < 48) return `in about ${h} ${h === 1 ? 'hour' : 'hours'}`;
+  if (h < 1) return tl('callparts.whenSoon');
+  if (h < 48) return tl.plural('callparts.whenHours', h);
   const d = Math.round(ms / 86400000);
-  return `in about ${d} ${d === 1 ? 'day' : 'days'}`;
+  return tl.plural('callparts.whenDays', d);
 }
 
 /** Shown instead of the call screens when calls are paused (SUSPENDED) or turned off for good (BANNED). No search can start from here. */
 export function CallBlocked({ kind, until = 0, onOk }: { kind: 'paused' | 'banned'; until?: number; onOk: () => void }) {
+  const tl = useT();
   const paused = kind === 'paused';
-  const title = paused ? 'Calls are paused for now' : 'Calls are turned off for this account';
+  const title = paused ? tl('callparts.err.suspended.title') : tl('callparts.err.banned.title');
   const body = paused
-    ? `Your calls are paused because other learners reported a problem. You can use everything else in Bolo. Calls will be available again ${whenText(until)}.`
-    : 'This account can no longer use calls because it broke the community rules. Learning with your tutor still works.';
+    ? tl('callparts.pausedBody', { when: whenText(until, tl) })
+    : tl('callparts.err.banned.body');
   return (
     <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="glass rounded-[28px] p-6 flex flex-col items-center text-center gap-3" role="alert">
       <span className={`w-16 h-16 rounded-[22px] grid place-items-center ${paused ? 'bg-amber/15 text-amber' : 'bg-rose/10 text-rose'}`}>{paused ? <PauseCircle size={30} aria-hidden /> : <ShieldOff size={30} aria-hidden />}</span>
       <h1 className="font-display font-extrabold text-[24px] leading-tight tracking-tight">{title}</h1>
       <p className="text-[15px] text-muted leading-relaxed max-w-[320px]">{body}</p>
-      {!paused && <p className="text-[13px] text-dim">If you think this is a mistake, tell us.</p>}
-      <a href={LEGAL.support} target="_blank" rel="noopener noreferrer" aria-label="Need help? Opens the support page in a new tab" className="min-h-[44px] px-4 inline-flex items-center font-display font-bold text-[15px] text-cyan underline underline-offset-2">Need help?</a>
-      <Button onClick={onOk} aria-label="OK, go back">OK</Button>
+      {!paused && <p className="text-[13px] text-dim">{tl('callparts.mistake')}</p>}
+      <a href={LEGAL.support} target="_blank" rel="noopener noreferrer" aria-label={tl('callparts.helpAria')} className="min-h-[44px] px-4 inline-flex items-center font-display font-bold text-[15px] text-cyan underline underline-offset-2">{tl('callparts.help')}</a>
+      <Button onClick={onOk} aria-label={tl('callparts.okAria')}>{tl('callparts.ok')}</Button>
     </motion.div>
   );
 }

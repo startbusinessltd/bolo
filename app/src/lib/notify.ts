@@ -32,7 +32,7 @@ export const NOTIFY_TEXT = {
   smartSub: 'A short nudge at your practice time',
   /** Rhythm (onboarding): the call slots above do NOT set the reminder time (FEAT-005 v2): Profile does, or it is learned */
   smartRhythm: 'Reminders: a nudge at your practice time',
-  smartSubRhythm: 'Set the time in Profile, or Bolo learns it from when you practise',
+  smartSubRhythm: 'Set the time in Settings, or Bolo learns it from when you practise',
   /** Android notification channel is created by the plugin with its own default name */
 } as const;
 

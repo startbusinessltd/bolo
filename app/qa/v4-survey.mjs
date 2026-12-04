@@ -9,7 +9,7 @@ const browser = await launch();
 const U = await account('T');
 // route -> the bottom tab that should be lit (null = the screen has no bottom nav by design, '?' = just record)
 const ROUTES = [['/home', 'Home'], ['/tutor', 'Tutor'], ['/plan', '?'], ['/progress', '?'], ['/voices', '?'], ['/privacy', '?'], ['/identity', '?'], ['/profile', 'Profile'],
-  ['/community', 'Call'], ['/community?mode=challenge', 'Call'], ['/games', 'Games'], ['/leaderboard', '?'], ['/rewards', '?'], ['/quiz/grammar', '?'], ['/quiz/rapid', '?'], ['/quiz/nope', '?'], ['/explore', '?']];
+  ['/community', 'Connect'], ['/community?mode=challenge', 'Connect'], ['/games', 'Games'], ['/leaderboard', '?'], ['/rewards', '?'], ['/quiz/grammar', '?'], ['/quiz/rapid', '?'], ['/quiz/nope', '?'], ['/explore', '?']];
 const out = [];
 for (const size of [{ width: 360, height: 740 }, { width: 412, height: 880 }]) {
   const page = await openUser(browser, U, { ...size, to: '/home' });

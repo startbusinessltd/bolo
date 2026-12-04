@@ -6,7 +6,9 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useLocation, useNavigate, type NavigateFunction } from 'react-router-dom';
 import { micLevel } from '@/lib/voice';
-import { haptic } from '@/lib/store';
+import { haptic, useStore } from '@/lib/store';
+import { useT, type Key } from '@/lib/i18n';
+import { companionById } from '@/lib/data';
 
 export const spring = { type: 'spring', stiffness: 380, damping: 30 } as const;
 export const fadeUp = { initial: { opacity: 0, y: 16 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] } } as const;
@@ -15,7 +17,9 @@ export const stagger = { hidden: {}, show: { transition: { staggerChildren: 0.06
 export const item = { hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0, transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] } } };
 
 /** The setup steps after sign-in, in order (the app reopens at the one that was reached; Back walks this list). */
-export const ONBOARD_ROUTES = ['/language', '/goal', '/permission', '/assessment', '/dna', '/account', '/companion', '/rhythm', '/identity'];
+/** Setup before Home (Phase 2: three taps, then the first talk with Kai). Level check, tutor, call times, name and the
+ *  community identity are asked later, when first needed (see screens/parts/LaterNudge.tsx and the Connect tab). */
+export const ONBOARD_ROUTES = ['/language', '/goal', '/permission'];
 
 /**
  * Back from a screen. Normally one step in the history; when this screen is the first entry (the app was reopened
@@ -241,7 +245,8 @@ export function EmptyState({ icon, title, action, onAction }: { icon: ReactNode;
   );
 }
 
-export const TABS = [{ to: '/home', label: 'Home', Icon: Home }, { to: '/explore', label: 'Explore', Icon: Compass }, { to: '/tutor', label: 'Tutor', Icon: Mic }, { to: '/community', label: 'Call', Icon: PhoneCall }, { to: '/games', label: 'Games', Icon: Gamepad2 }, { to: '/profile', label: 'Profile', Icon: User }];
+/** The tabs. `label` is a locale key (Phase 2: the Call tab is now "Connect" / "लोगों से बात"; for a 13-17 account it holds the Kai call). */
+export const TABS: { to: string; label: Key; Icon: typeof Home }[] = [{ to: '/home', label: 'nav.home', Icon: Home }, { to: '/explore', label: 'nav.explore', Icon: Compass }, { to: '/tutor', label: 'nav.tutor', Icon: Mic }, { to: '/community', label: 'nav.connect', Icon: PhoneCall }, { to: '/games', label: 'nav.games', Icon: Gamepad2 }, { to: '/profile', label: 'nav.profile', Icon: User }];
 /** The tab each route belongs to (first path segment → tab), so a sub-screen keeps its parent tab lit. */
 const TAB_OF: Record<string, string> = {
   home: '/home', learn: '/home', explore: '/explore', plan: '/home', progress: '/home', vocab: '/home', timeline: '/home', galaxy: '/home',
@@ -258,8 +263,10 @@ export function BottomNav() {
   const { pathname } = useLocation(); const navigate = useNavigate();
   const current = TAB_OF[pathname.split('/')[1] || ''];
   const onTutor = current === '/tutor';
+  const tl = useT();
+  const tutorName = companionById(useStore((st) => st.companionId)).name;
   return (
-    <nav className="absolute inset-x-0 bottom-0 z-30 flex items-center gap-[10px] px-[14px] pt-[6px] pb-[max(18px,env(safe-area-inset-bottom))] pointer-events-none" aria-label="Main">
+    <nav className="absolute inset-x-0 bottom-0 z-30 flex items-center gap-[10px] px-[14px] pt-[6px] pb-[max(18px,env(safe-area-inset-bottom))] pointer-events-none" aria-label={tl('nav.main')}>
       <div className="pointer-events-auto flex-1 h-[62px] p-[5px] rounded-[31px] bg-surface border border-ink/10 flex" style={{ boxShadow: NAV_SHADOW }}>
         {PILL_TABS.map(({ to, label, Icon }) => {
           const on = current === to;
@@ -267,12 +274,12 @@ export function BottomNav() {
             <button key={to} onClick={() => { haptic(); navigate(to); }} aria-current={on ? 'page' : undefined}
               className={`flex-1 h-full rounded-[26px] flex flex-col items-center justify-center gap-[3px] transition-colors duration-200 ${on ? 'bg-cyan/15 text-[rgb(var(--nav-on))]' : 'bg-transparent text-dim'}`}>
               <Icon size={22} strokeWidth={on ? 2.4 : 2} fill={on ? 'currentColor' : 'none'} fillOpacity={on ? 0.25 : undefined} />
-              <span className="text-[11px] font-bold leading-none">{label}</span>
+              <span className="text-[11px] font-bold leading-none whitespace-nowrap">{tl(label)}</span>
             </button>
           );
         })}
       </div>
-      <motion.button whileTap={{ scale: 0.94 }} transition={spring} onClick={() => { haptic(); navigate('/tutor'); }} aria-label="Talk to Kai" aria-current={onTutor ? 'page' : undefined}
+      <motion.button whileTap={{ scale: 0.94 }} transition={spring} onClick={() => { haptic(); navigate('/tutor'); }} aria-label={tl('nav.talkTo', { name: tutorName })} aria-current={onTutor ? 'page' : undefined}
         className="pointer-events-auto shrink-0 w-[62px] h-[62px] rounded-full grid place-items-center text-white"
         style={{ background: 'radial-gradient(circle at 32% 26%, #CFE6FF 0%, #6FA8FF 30%, #3468F5 65%, #1C3FB8 100%)', boxShadow: `0 0 0 4px rgb(var(--bg)), ${NAV_SHADOW}` }}>
         <Mic size={26} />

@@ -30,16 +30,32 @@ let wakeQueue: (() => void) | null = null;        // a speech queue (streamed re
 /** Stop whatever is being spoken right now. */
 export function stopSpeaking() { speakSeq++; currentStop?.(); currentStop = null; wakeQueue?.(); outLevel.set(0); }
 
-/** WAV bytes for one piece of speech (null = Mithi cannot do it, use the device voice). Same request twice shares one download. */
+/** Compressed voice (Phase 2): the server sends MP3 (~5 KB/s instead of ~48 KB/s WAV) when the app asks for it.
+ *  The first MP3 is test-decoded once; a WebView that cannot decode it gets WAV from then on (and for that piece). */
+let mp3State: 'unknown' | 'ok' | 'bad' = (() => {
+  try { return typeof Audio !== 'undefined' && new Audio().canPlayType('audio/mpeg') ? 'unknown' : 'bad'; } catch { return 'bad'; }
+})();
+const isMp3 = (b: ArrayBuffer) => { const u = new Uint8Array(b, 0, Math.min(3, b.byteLength)); return (u[0] === 0x49 && u[1] === 0x44 && u[2] === 0x33) || (u[0] === 0xff && (u[1] & 0xe0) === 0xe0); };
+async function mp3Decodes(b: ArrayBuffer): Promise<boolean> { try { await audioCtx().decodeAudioData(b.slice(0)); return true; } catch { return false; } }
+
+/** Audio bytes (MP3 or WAV) for one piece of speech (null = Mithi cannot do it, use the device voice). Same request twice shares one download. */
 function fetchTts(text: string, lang: string, voice: string): Promise<ArrayBuffer | null> {
   const key = `${lang}|${voice}|${text}`;
   const hit = ttsCache.get(key); if (hit) return hit;
+  const get = async (mp3: boolean): Promise<ArrayBuffer | null> => {
+    const r = await timedFetch('/api/tts', { method: 'POST', headers: { 'Content-Type': 'application/json', ...(mp3 ? { Accept: 'audio/mpeg, audio/wav;q=0.5' } : { Accept: 'audio/wav' }), ...authHeaders() }, body: JSON.stringify({ text, lang, voice }) });
+    if (!r.ok) return null;
+    const buf = await r.arrayBuffer();
+    return buf.byteLength > 44 ? buf : null;
+  };
   const p = (async () => {
     try {
-      const r = await timedFetch('/api/tts', { method: 'POST', headers: { 'Content-Type': 'application/json', ...authHeaders() }, body: JSON.stringify({ text, lang, voice }) });
-      if (!r.ok) return null;
-      const buf = await r.arrayBuffer();
-      return buf.byteLength > 44 ? buf : null;
+      const buf = await get(mp3State !== 'bad');
+      if (buf && mp3State === 'unknown' && isMp3(buf)) {
+        mp3State = (await mp3Decodes(buf)) ? 'ok' : 'bad';
+        if (mp3State === 'bad') return await get(false);
+      }
+      return buf;
     } catch { return null; }
   })();
   ttsCache.set(key, p);

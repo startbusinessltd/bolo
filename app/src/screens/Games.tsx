@@ -11,6 +11,7 @@ import { flushOwed, onOwedSettled, owedEvents } from '@/lib/owed';
 import { haptic, levelFromXp, soundProgress, useStore } from '@/lib/store';
 import { SectionTitle, iconFor } from './parts/ExploreParts';
 import { SKILL_LABEL, dailyDoneToday, quizIcon } from './parts/QuizKit';
+import { useT } from '@/lib/i18n';
 
 /** Where a game card leads, decided by its engine. */
 function routeFor(g: QuizGame): string {
@@ -69,6 +70,7 @@ function PhotoTile({ image, icon, title, blurb, onClick }: { image: string; icon
 
 export default function Games() {
   const navigate = useNavigate();
+  const t = useT();
   const saved = useStore((s) => s.progress);
   const progress = useMemo(() => soundProgress(saved), [saved]);       // never drawn raw: an odd answer cannot blank this tab
   const localXp = useStore((s) => (Number.isFinite(s.xp) ? s.xp : 0));
@@ -98,7 +100,7 @@ export default function Games() {
     <Screen nav>
       <Aurora />
       <motion.div variants={stagger} initial="hidden" animate="show" className="space-y-3 pb-8">
-        <motion.div variants={item} className="pt-2 pb-1"><Title lead="Play a little, learn a lot">Your <em>games</em></Title></motion.div>
+        <motion.div variants={item} className="pt-2 pb-1"><Title lead={t('gamestab.lead')}>{t.rich('gamestab.title')}</Title></motion.div>
 
         {/* level, XP and streak */}
         <motion.div variants={item} className="glass rounded-xl3 p-4" aria-busy={waiting}>
@@ -109,13 +111,13 @@ export default function Games() {
               <div className="flex items-center gap-4">
                 <div className="shrink-0 w-[72px] h-[72px] rounded-[22px] grad-btn lip grid place-items-center">
                   <div className="text-center leading-none">
-                    <div className="text-[10px] font-bold tracking-wider opacity-80">LEVEL</div>
+                    <div className="text-[10px] font-bold tracking-wider opacity-80">{t('gamestab.level')}</div>
                     <div className="font-display font-extrabold text-[30px] tabular-nums mt-0.5">{lv.level}</div>
                   </div>
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className="font-display font-bold text-[15px]">Next: level {lv.level + 1}</span>
+                    <span className="font-display font-bold text-[15px]">{t('gamestab.nextLevel', { n: lv.level + 1 })}</span>
                     <span className="text-[12px] text-muted tabular-nums shrink-0">{lv.into} / {lv.need} XP</span>
                   </div>
                   <Bar value={lv.need ? (lv.into / lv.need) * 100 : 0} className="mt-2 !h-3" />
@@ -124,15 +126,15 @@ export default function Games() {
               <div className="grid grid-cols-2 gap-2.5 mt-4">
                 <div className="rounded-2xl bg-amber/10 px-3 py-2.5 flex items-center gap-2.5">
                   <span className="w-9 h-9 rounded-xl bg-amber/20 text-amber grid place-items-center shrink-0"><Zap size={18} fill="currentColor" /></span>
-                  <span className="min-w-0"><span className="block font-display font-extrabold text-[17px] leading-none tabular-nums">{lv.xp}</span><span className="block text-[12px] text-muted mt-1">Total XP</span></span>
+                  <span className="min-w-0"><span className="block font-display font-extrabold text-[17px] leading-none tabular-nums">{lv.xp}</span><span className="block text-[12px] text-muted mt-1">{t('gamestab.totalXp')}</span></span>
                 </div>
                 <div className="rounded-2xl bg-rose/10 px-3 py-2.5 flex items-center gap-2.5">
                   <span className="w-9 h-9 rounded-xl bg-rose/20 text-rose grid place-items-center shrink-0"><Flame size={18} fill="currentColor" /></span>
-                  <span className="min-w-0"><span className="block font-display font-extrabold text-[17px] leading-none tabular-nums">{lv.streak}</span><span className="block text-[12px] text-muted mt-1">Day streak</span></span>
+                  <span className="min-w-0"><span className="block font-display font-extrabold text-[17px] leading-none tabular-nums">{lv.streak}</span><span className="block text-[12px] text-muted mt-1">{t('gamestab.dayStreak')}</span></span>
                 </div>
               </div>
-              {sync === 'error' && <p role="status" className="text-[13px] text-amber mt-2 leading-snug">{why === 'offline' ? 'Your phone is offline.' : why === 'unreachable' ? 'No answer from Bolo just now. Check your internet.' : oldServer ? 'XP sync, the leaderboard and rewards are not available on this server yet. Your internet is fine.' : 'Your XP could not be refreshed from our server just now. Your internet is fine.'} Showing what is saved on this phone.</p>}
-              {unsent > 0 && <p role="status" className="text-[13px] text-amber mt-2 leading-snug flex items-start gap-2"><CloudOff size={15} className="shrink-0 mt-0.5" aria-hidden /><span>{unsent} game result{unsent === 1 ? ' is' : 's are'} saved on this phone and {unsent === 1 ? 'is' : 'are'} sent as soon as Bolo can take {unsent === 1 ? 'it' : 'them'}. XP is added then.</span></p>}
+              {sync === 'error' && <p role="status" className="text-[13px] text-amber mt-2 leading-snug">{why === 'offline' ? t('gamestab.err.offline') : why === 'unreachable' ? t('gamestab.err.unreachable') : oldServer ? t('gamestab.err.old') : t('gamestab.err.server')} {t('gamestab.err.local')}</p>}
+              {unsent > 0 && <p role="status" className="text-[13px] text-amber mt-2 leading-snug flex items-start gap-2"><CloudOff size={15} className="shrink-0 mt-0.5" aria-hidden /><span>{t.plural('gamestab.unsent', unsent)}</span></p>}
             </>
           )}
         </motion.div>
@@ -142,10 +144,10 @@ export default function Games() {
           <motion.div variants={item}>
             <PhotoCard image={HERO.mic} side="right" minH={164} onClick={() => navigate(routeFor(daily))} className={dailyDone ? '' : 'border-2 !border-amber/60'}>
               <div className="max-w-[58%]">
-                {dailyDone ? <Pill tone="mint" icon={<Check size={14} />}>Done today</Pill> : <Pill tone="amber" icon={<Zap size={14} fill="currentColor" />}>Today</Pill>}
+                {dailyDone ? <Pill tone="mint" icon={<Check size={14} />}>{t('gamestab.doneToday')}</Pill> : <Pill tone="amber" icon={<Zap size={14} fill="currentColor" />}>{t('gamestab.today')}</Pill>}
                 <div className="font-display font-extrabold text-[20px] leading-tight mt-2.5">{daily.title}</div>
-                <p className="text-[13px] text-muted leading-snug mt-1">{dailyDone ? 'Nicely done. Play again any time for practice.' : daily.blurb}</p>
-                <span className={`mt-3 inline-flex items-center gap-1.5 h-10 px-4 rounded-2xl text-[14px] font-display font-extrabold ${dailyDone ? 'btn-mint' : 'btn-mango'}`}>{dailyDone ? 'Play again' : 'Start'}<ArrowRight size={14} /></span>
+                <p className="text-[13px] text-muted leading-snug mt-1">{dailyDone ? t('gamestab.dailyDone') : daily.blurb}</p>
+                <span className={`mt-3 inline-flex items-center gap-1.5 h-10 px-4 rounded-2xl text-[14px] font-display font-extrabold ${dailyDone ? 'btn-mint' : 'btn-mango'}`}>{dailyDone ? t('gamestab.playAgain') : t('gamestab.start')}<ArrowRight size={14} /></span>
               </div>
             </PhotoCard>
           </motion.div>
@@ -155,20 +157,20 @@ export default function Games() {
         {!oldServer && <motion.div variants={item} className="grid grid-cols-2 gap-3">
           <button onClick={() => { haptic(); navigate('/leaderboard'); }} className="glass rounded-xl3 p-4 text-left min-h-[96px] border-b-4 !border-b-ink/10">
             <div className="flex items-center justify-between"><span className="w-11 h-11 rounded-2xl bg-amber/15 text-amber grid place-items-center"><Trophy size={20} /></span><ChevronRight size={18} className="text-dim" /></div>
-            <div className="font-display font-bold text-[15px] mt-2.5">Leaderboard</div>
-            <div className="text-[13px] text-muted">See where you stand</div>
+            <div className="font-display font-bold text-[15px] mt-2.5">{t('gamestab.leaderboard')}</div>
+            <div className="text-[13px] text-muted">{t('gamestab.leaderboardSub')}</div>
           </button>
           <button onClick={() => { haptic(); navigate('/rewards'); }} className="glass rounded-xl3 p-4 text-left min-h-[96px] border-b-4 !border-b-ink/10">
             <div className="flex items-center justify-between"><span className="w-11 h-11 rounded-2xl bg-mint/15 text-mint grid place-items-center"><MedalGlyph size={20} /></span><ChevronRight size={18} className="text-dim" /></div>
-            <div className="font-display font-bold text-[15px] mt-2.5">Rewards</div>
-            <div className="text-[13px] text-muted tabular-nums">{progress ? `${medals} medal${medals === 1 ? '' : 's'} · ${progress.badges.length} badge${progress.badges.length === 1 ? '' : 's'}` : 'Medals and badges'}</div>
+            <div className="font-display font-bold text-[15px] mt-2.5">{t('gamestab.rewards')}</div>
+            <div className="text-[13px] text-muted tabular-nums">{progress ? `${t.plural('gamestab.medals', medals)} · ${t.plural('gamestab.badges', progress.badges.length)}` : t('gamestab.rewardsSub')}</div>
           </button>
         </motion.div>}
 
         {/* weekly challenges */}
         {progress && progress.weekly.length > 0 && (
           <motion.div variants={item} className="glass rounded-xl3 p-4">
-            <div className="font-display font-bold text-[16px]">This week</div>
+            <div className="font-display font-bold text-[16px]">{t('gamestab.thisWeek')}</div>
             <ul className="mt-3 space-y-3.5">
               {progress.weekly.map((w) => {
                 const done = w.goal > 0 && w.done >= w.goal;
@@ -186,19 +188,19 @@ export default function Games() {
           </motion.div>
         )}
 
-        <Section title="Quizzes" aside={`${quizzes.length} games`}>
+        <Section title={t('gamestab.quizzes')} aside={t('gamestab.nGames', { n: quizzes.length })}>
           {quizzes.map((g) => { const I = quizIcon(g.icon); return <Tile key={g.id} icon={<I size={20} strokeWidth={2.2} />} title={g.title} blurb={g.blurb} tag={SKILL_LABEL[g.skill]} tone="accent" onClick={() => navigate(routeFor(g))} />; })}
         </Section>
-        <Section title="Speaking challenges" aside="Use your voice">
+        <Section title={t('gamestab.speaking')} aside={t('gamestab.speakingAside')}>
           {speaking.map((g) => { const I = quizIcon(g.icon); return <Tile key={g.id} icon={<I size={20} strokeWidth={2.2} />} title={g.title} blurb={g.blurb} tag={SKILL_LABEL[g.skill]} tone="mango" onClick={() => navigate(routeFor(g))} />; })}
         </Section>
-        <Section title="Voice games" aside="Play with Bolo">
+        <Section title={t('gamestab.voiceGames')} aside={t('gamestab.voiceGamesAside')}>
           {GAMES.map((g) => { const I = iconFor(g.icon); return <PhotoTile key={g.id} image={g.image} icon={<I size={18} strokeWidth={2.4} />} title={g.title} blurb={g.blurb} onClick={() => navigate(`/game/${g.id}`)} />; })}
         </Section>
 
         {multiplayer.length > 0 && !oldServer && (
           <motion.div variants={item} className="pt-3">
-            <SectionTitle aside="Real people, live">Multiplayer</SectionTitle>
+            <SectionTitle aside={t('gamestab.multiAside')}>{t('gamestab.multi')}</SectionTitle>
             {multiplayer.map((g) => {
               const I = quizIcon(g.icon);
               return (

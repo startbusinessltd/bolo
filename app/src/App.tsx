@@ -36,6 +36,7 @@ const Celebration = lazy(() => import('@/screens/Celebration'));
 const Identity = lazy(() => import('@/screens/Identity'));
 const VoiceSelect = lazy(() => import('@/screens/VoiceSelect'));
 const Privacy = lazy(() => import('@/screens/Privacy'));
+const Settings = lazy(() => import('@/screens/Settings'));
 const loadTutor = () => import('@/screens/Tutor'); const Tutor = lazy(loadTutor);
 const Plan = lazy(() => import('@/screens/Plan'));
 const loadCallLobby = () => import('@/screens/CallLobby'); const CallLobby = lazy(loadCallLobby);
@@ -211,6 +212,7 @@ export default function App() {
               <Route path="/identity" element={<Authed><Identity /></Authed>} />
               <Route path="/voices" element={<Authed><VoiceSelect /></Authed>} />
               <Route path="/privacy" element={<Gate><Privacy /></Gate>} />
+              <Route path="/settings" element={<Gate><Settings /></Gate>} />
               <Route path="/tutor" element={<Gate><Tutor /></Gate>} />
               <Route path="/plan" element={<Gate><Plan /></Gate>} />
               <Route path="/community" element={<Gate><CallLobby /></Gate>} />

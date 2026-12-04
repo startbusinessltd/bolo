@@ -8,6 +8,7 @@ import type { LangCode } from '@/lib/data';
 import { useStore } from '@/lib/store';
 import { api } from '@/lib/api';
 import { stopListening } from '@/lib/voice';
+import { useT } from '@/lib/i18n';
 import { Caption, WhoTag } from './ExploreParts';
 import { ToneButton } from './QuizKit';
 
@@ -71,6 +72,7 @@ const isLatin = (w: string) => /^[a-z]+$/.test(strip(w));
 const cleanWord = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{M}]/gu, '');
 
 export function WordChain({ ctx, resumeTick }: GameProps) {
+  const t = useT();
   const g = useRef({ chain: [] as { w: string; by: 'ai' | 'you' }[], used: new Set<string>(), need: '', msg: '', bad: false, loading: true }).current;
   const bump = useBump();
   const begin = useSteps(ctx, resumeTick, () => void aiTurn());
@@ -92,7 +94,7 @@ export function WordChain({ ctx, resumeTick }: GameProps) {
     let w = cleanWord(typeof r?.word === 'string' ? r.word : '');
     if (!w || g.used.has(w) || (letter && isLatin(w) && strip(w)[0] !== letter)) w = localWord(letter);
     if (!w) { // the AI is stuck: the learner gets a bonus and starts a fresh chain
-      g.msg = 'I am stuck. Bonus for you! Say any new word.'; g.bad = false; g.need = ''; g.loading = false; ctx.addScore(20); bump();
+      g.msg = t('exgames.stuck'); g.bad = false; g.need = ''; g.loading = false; ctx.addScore(20); bump();
       return void learnerTurn(true);
     }
     add(w, 'ai'); ctx.log('assistant', w);
@@ -110,21 +112,21 @@ export function WordChain({ ctx, resumeTick }: GameProps) {
     await sleep(1200);
     if (ok()) void learnerTurn(true);
   }
-  const timeUp = () => { stopListening(false); void fail('Time is up.'); };
+  const timeUp = () => { stopListening(false); void fail(t('exgames.timeUp')); };
 
   async function learnerTurn(fresh: boolean) {
     const ok = begin(() => void learnerTurn(false));
     if (fresh) ctx.startTimer(12, timeUp);
     const example = localWord(g.need);
-    ctx.setHint(g.need ? `Say a word that starts with “${g.need.toUpperCase()}”${example ? `, like “${example}”.` : '.'}` : 'Say any word that has not been used yet.');
+    ctx.setHint(g.need ? (example ? t('exgames.hintLetterEx', { letter: g.need.toUpperCase(), word: example }) : t('exgames.hintLetter', { letter: g.need.toUpperCase() })) : t('exgames.hintAny'));
     ctx.onTap(null);
     const text = await ctx.hear();
     if (text === null || !ok()) return;
     const w = cleanWord(text.trim().split(/\s+/)[0] ?? '');
     if (!w) return void learnerTurn(false);
     ctx.log('user', w);
-    if (g.used.has(w)) return void fail(`“${w}” was already used.`);
-    if (g.need && isLatin(w) && strip(w)[0] !== g.need) return void fail(`“${w}” does not start with “${g.need.toUpperCase()}”.`);
+    if (g.used.has(w)) return void fail(t('exgames.used', { word: w }));
+    if (g.need && isLatin(w) && strip(w)[0] !== g.need) return void fail(t('exgames.wrongStart', { word: w, letter: g.need.toUpperCase() }));
     ctx.stopTimer(); ctx.hit(10); add(w, 'you');
     void aiTurn();
   }
@@ -135,8 +137,8 @@ export function WordChain({ ctx, resumeTick }: GameProps) {
       <div className="glass rounded-2xl border-2 p-4 flex items-center gap-4">
         <motion.div key={g.need || 'any'} initial={{ scale: 0.7, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={spring} className="grad-btn lip w-16 h-16 mb-1 rounded-2xl grid place-items-center font-display font-extrabold text-[32px] shrink-0 uppercase">{g.need || '∗'}</motion.div>
         <div className="flex-1 min-w-0">
-          <Caption>{last?.by === 'ai' ? 'Your turn' : 'Bolo is thinking'}</Caption>
-          <div className="font-display font-bold text-[16px] mt-0.5 leading-snug">{g.loading ? 'Picking the first word…' : g.need ? <>Say a word that starts with <b className="text-cyan uppercase">{g.need}</b></> : 'Say any new word'}</div>
+          <Caption>{last?.by === 'ai' ? t('exgames.yourTurn') : t('exgames.boloThinking')}</Caption>
+          <div className="font-display font-bold text-[16px] mt-0.5 leading-snug">{g.loading ? t('exgames.picking') : g.need ? t.rich('exgames.sayStartsWith', { letter: <b className="text-cyan uppercase">{g.need}</b> }) : t('exgames.sayAnyNew')}</div>
         </div>
       </div>
       <AnimatePresence mode="wait">
@@ -155,7 +157,7 @@ export function WordChain({ ctx, resumeTick }: GameProps) {
           </div>
         )}
       </div>
-      <div className="text-[12px] text-muted text-right tabular-nums">{g.chain.length} words</div>
+      <div className="text-[12px] text-muted text-right tabular-nums">{t.plural('exgames.words', g.chain.length)}</div>
     </div>
   );
 }
@@ -164,6 +166,7 @@ export function WordChain({ ctx, resumeTick }: GameProps) {
 const SECRETS = [{ answer: 'elephant', category: 'animal' }, { answer: 'bicycle', category: 'vehicle' }, { answer: 'mango', category: 'fruit' }, { answer: 'umbrella', category: 'everyday object' }, { answer: 'mobile phone', category: 'gadget' }, { answer: 'tea', category: 'drink' }, { answer: 'moon', category: 'thing in the sky' }, { answer: 'pillow', category: 'thing at home' }];
 
 export function Twenty({ ctx, resumeTick }: GameProps) {
+  const t = useT();
   const g = useRef({ answer: '', category: '', intro: '', introLang: 'en' as string, qa: [] as { q: string; a: string }[], asked: 0, pending: '', msg: '', done: false, won: false }).current;
   const bump = useBump();
   const begin = useSteps(ctx, resumeTick, () => void setup());
@@ -180,7 +183,7 @@ export function Twenty({ ctx, resumeTick }: GameProps) {
       } else { const s = pick(SECRETS); g.answer = s.answer; g.category = s.category; }
       if (!g.intro) g.intro = `I am thinking of something. The category is ${g.category}. Ask me yes or no questions.`;
     }
-    ctx.setHint(`Category: ${g.category}. Ask about size, colour or where you find it.`);
+    ctx.setHint(t('exgames.twentyHint', { cat: g.category }));
     ctx.onTap(() => void ask());
     bump();
     const ok2 = begin(() => void ask());
@@ -200,7 +203,7 @@ export function Twenty({ ctx, resumeTick }: GameProps) {
     const ok = begin(() => void ask());
     const text = await ctx.hear();
     if (text === null || !ok()) return;
-    if (!text) { g.msg = 'Tap the orb to ask your question.'; bump(); begin(() => {}); return; }
+    if (!text) { g.msg = t('exgames.tapToAsk'); bump(); begin(() => {}); return; }
     g.msg = ''; g.pending = text; ctx.log('user', text); ctx.setOrb('thinking'); bump();
     const r = await api.generate<{ reply?: string; guessed?: boolean }>(`You host a game of 20 Questions for a ${ctx.langName} learner. The secret answer is "${g.answer}" (category: ${g.category}). The learner asks a yes/no question or makes a guess. Return only JSON {"reply":"Yes or No in ${ctx.langName}, plus one short simple sentence in ${ctx.langName}. Never say the secret answer unless they guessed it.","guessed":true only if the learner clearly named the secret answer, else false}.`, `Learner said: "${text}"`, 0.3);
     if (!ok()) return;
@@ -223,14 +226,14 @@ export function Twenty({ ctx, resumeTick }: GameProps) {
   return (
     <div className="h-full flex flex-col gap-3">
       <div className="glass rounded-2xl border-2 p-4 flex items-center justify-between gap-3">
-        <div className="min-w-0"><Caption>Bolo is thinking of</Caption><div className="font-display font-extrabold text-[22px] leading-tight mt-0.5 truncate">{g.done ? g.answer : g.category ? `A secret ${g.category}` : 'Something secret…'}</div></div>
-        <span className="shrink-0 tabular-nums"><Pill tone="accent">Q {Math.min(20, g.asked + (g.done ? 0 : 1))} / 20</Pill></span>
+        <div className="min-w-0"><Caption>{t('exgames.thinkingOf')}</Caption><div className="font-display font-extrabold text-[22px] leading-tight mt-0.5 truncate">{g.done ? g.answer : g.category ? t('exgames.secretCat', { cat: g.category }) : t('exgames.somethingSecret')}</div></div>
+        <span className="shrink-0 tabular-nums"><Pill tone="accent">{t('exgames.qOf', { n: Math.min(20, g.asked + (g.done ? 0 : 1)) })}</Pill></span>
       </div>
-      {g.done && <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className={`rounded-2xl border-2 px-4 py-2.5 text-[14px] font-semibold ${g.won ? 'text-mint border-mint/40 bg-mint/10' : 'text-amber border-amber/40 bg-amber/10'}`}>{g.won ? `You got it in ${g.asked}!` : 'Out of questions. That was the answer.'}</motion.p>}
+      {g.done && <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className={`rounded-2xl border-2 px-4 py-2.5 text-[14px] font-semibold ${g.won ? 'text-mint border-mint/40 bg-mint/10' : 'text-amber border-amber/40 bg-amber/10'}`}>{g.won ? t('exgames.gotIt', { n: g.asked }) : t('exgames.outOfQuestions')}</motion.p>}
       {g.msg && <p role="status" className="text-[14px] text-amber">{g.msg}</p>}
       <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar space-y-2">
         {g.pending && <div className="glass rounded-2xl border-2 px-4 py-3 flex items-start justify-between gap-3 opacity-70"><span className="font-display font-bold text-[15px] leading-snug">{g.pending}</span><WhoTag who="you" /></div>}
-        {!g.qa.length && !g.pending && (g.category ? <p className="text-muted text-[14px]">Ask things like “Is it alive?” or “Can I eat it?”</p> : <div className="space-y-2"><Skeleton className="h-[52px] w-full" /><Skeleton className="h-[52px] w-full" /></div>)}
+        {!g.qa.length && !g.pending && (g.category ? <p className="text-muted text-[14px]">{t('exgames.askLike')}</p> : <div className="space-y-2"><Skeleton className="h-[52px] w-full" /><Skeleton className="h-[52px] w-full" /></div>)}
         <AnimatePresence initial={false}>
           {g.qa.map((x, i) => (
             <motion.div key={g.qa.length - i} layout initial={{ opacity: 0, y: -10 }} animate={{ opacity: i === 0 ? 1 : 0.65, y: 0 }} className="glass rounded-2xl border-2 px-4 divide-y divide-ink/10">
@@ -259,6 +262,7 @@ const ROUNDS = 5;
 const tokens = (s: string) => { const t = s.toLowerCase().replace(/[^\p{L}\p{M}\p{N}\s]/gu, ' ').split(/\s+/).filter(Boolean); return t.length > 1 ? t : [...(t[0] ?? '')]; };
 
 export function Twister({ ctx, resumeTick }: GameProps) {
+  const t = useT();
   const g = useRef({ list: [] as string[], lang: 'en' as string, round: 0, res: null as null | { hits: boolean[]; pct: number; heard: string }, msg: '' }).current;
   const bump = useBump();
   const begin = useSteps(ctx, resumeTick, () => void setup());
@@ -283,7 +287,7 @@ export function Twister({ ctx, resumeTick }: GameProps) {
     g.res = null; g.msg = '';
     const line = g.list[g.round];
     ctx.setRing((g.round / ROUNDS) * 100, `${g.round + 1}/${ROUNDS}`);
-    ctx.setHint('Listen first. Then go slow and clear, speed comes later.', () => void ctx.say(line, { lang: g.lang, rate: 0.8 }));
+    ctx.setHint(t('exgames.twisterHint'), () => void ctx.say(line, { lang: g.lang, rate: 0.8 }));
     ctx.onTap(() => void attempt());
     begin(() => ctx.setOrb('idle'));
     bump();
@@ -295,7 +299,7 @@ export function Twister({ ctx, resumeTick }: GameProps) {
     g.msg = ''; bump();
     const text = await ctx.hear();
     if (text === null || !ok()) return;
-    if (!text) { g.msg = 'Did not hear you. Tap the orb and try again.'; bump(); return; }
+    if (!text) { g.msg = t('exgames.notHeard'); bump(); return; }
     ctx.log('user', text);
     const said = tokens(text); const bag = new Map<string, number>();
     said.forEach((w) => bag.set(w, (bag.get(w) ?? 0) + 1));
@@ -313,7 +317,7 @@ export function Twister({ ctx, resumeTick }: GameProps) {
   return (
     <div className="h-full flex flex-col gap-3">
       <div className="glass rounded-2xl border-2 p-5">
-        <Caption>Round {g.round + 1} of {ROUNDS}</Caption>
+        <Caption>{t('exgames.roundOf', { n: g.round + 1, total: ROUNDS })}</Caption>
         <AnimatePresence mode="wait">
           <motion.p key={g.round} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="font-display font-extrabold text-[26px] leading-snug tracking-tight mt-2">
             {parts.map((w, i) => {
@@ -329,11 +333,11 @@ export function Twister({ ctx, resumeTick }: GameProps) {
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className={`rounded-2xl border-2 p-4 ${g.res.pct >= 70 ? 'border-mint/40 bg-mint/10' : g.res.pct >= 40 ? 'border-amber/40 bg-amber/10' : 'border-rose/40 bg-rose/10'}`}>
           <div className="flex items-start justify-between gap-3"><p className="text-[14px] text-ink/85 leading-snug">“{g.res.heard}”</p><WhoTag who="you" /></div>
           <div className="flex items-end justify-between gap-3 mt-3">
-            <div><span className="font-display font-extrabold text-[40px] leading-none tabular-nums">{g.res.pct}<span className="text-[18px] text-muted font-bold">%</span></span><span className={`text-[13px] font-medium ml-2 ${g.res.pct >= 70 ? 'text-mint' : g.res.pct >= 40 ? 'text-amber' : 'text-rose'}`}>{g.res.pct >= 70 ? 'Clean!' : g.res.pct >= 40 ? 'Close.' : 'Tricky one.'}</span></div>
-            <ToneButton tone={g.res.pct >= 70 ? 'mint' : g.res.pct >= 40 ? 'mango' : 'coral'} className="!w-auto !min-h-[48px] !px-5 shrink-0" icon={g.round + 1 >= ROUNDS ? <Flag size={16} /> : <ArrowRight size={16} />} onClick={next}>{g.round + 1 >= ROUNDS ? 'Finish' : 'Next'}</ToneButton>
+            <div><span className="font-display font-extrabold text-[40px] leading-none tabular-nums">{g.res.pct}<span className="text-[18px] text-muted font-bold">%</span></span><span className={`text-[13px] font-medium ml-2 ${g.res.pct >= 70 ? 'text-mint' : g.res.pct >= 40 ? 'text-amber' : 'text-rose'}`}>{g.res.pct >= 70 ? t('exgames.clean') : g.res.pct >= 40 ? t('exgames.close') : t('exgames.tricky')}</span></div>
+            <ToneButton tone={g.res.pct >= 70 ? 'mint' : g.res.pct >= 40 ? 'mango' : 'coral'} className="!w-auto !min-h-[48px] !px-5 shrink-0" icon={g.round + 1 >= ROUNDS ? <Flag size={16} /> : <ArrowRight size={16} />} onClick={next}>{g.round + 1 >= ROUNDS ? t('lesson.finish') : t('welcome.next')}</ToneButton>
           </div>
         </motion.div>
-      ) : <p className="text-[13px] text-muted">Tap the orb, then say it out loud.</p>}
+      ) : <p className="text-[13px] text-muted">{t('exgames.tapThenSay')}</p>}
     </div>
   );
 }
@@ -342,6 +346,7 @@ export function Twister({ ctx, resumeTick }: GameProps) {
 const TOPICS = [{ topic: 'Cats are better pets than dogs', side: 'for' }, { topic: 'Working from home is better than the office', side: 'against' }, { topic: 'Tea is better than coffee', side: 'for' }, { topic: 'Everyone should learn to cook', side: 'for' }, { topic: 'Mobile phones should be banned in classrooms', side: 'against' }, { topic: 'Summer is better than winter', side: 'against' }];
 
 export function Debate({ ctx, resumeTick }: GameProps) {
+  const t = useT();
   const g = useRef({ topic: '', side: 'for' as 'for' | 'against', topicLang: 'en' as string, said: '', judging: false, msg: '', result: null as null | { score: number; praise: string; tip: string } }).current;
   const bump = useBump();
   const begin = useSteps(ctx, resumeTick, () => void setup());
@@ -355,7 +360,7 @@ export function Debate({ ctx, resumeTick }: GameProps) {
       if (r && typeof r.topic === 'string' && r.topic.trim()) { g.topic = r.topic.trim().replace(/\.$/, ''); g.side = String(r.side).toLowerCase().includes('against') ? 'against' : 'for'; g.topicLang = ctx.lang; }
       else { const t = pick(TOPICS); g.topic = t.topic; g.side = t.side as 'for' | 'against'; }
     }
-    ctx.setHint('Give one clear reason, one example, then sum up in a sentence.');
+    ctx.setHint(t('exgames.debateHint'));
     ctx.onTap(() => void argue());
     begin(() => ctx.setOrb('idle'));
     bump();
@@ -370,7 +375,7 @@ export function Debate({ ctx, resumeTick }: GameProps) {
     const text = await ctx.hear({ maxMs: 45000, endSilenceMs: 2500 });
     ctx.stopTimer();
     if (text === null || !ok()) return;
-    if (!text) { g.msg = 'Did not hear you. Tap the orb and try again.'; ctx.setRing(100, '45'); bump(); return; }
+    if (!text) { g.msg = t('exgames.notHeard'); ctx.setRing(100, '45'); bump(); return; }
     ctx.log('user', text); g.said = text; g.judging = true; bump();
     void judge();
   }
@@ -398,8 +403,8 @@ export function Debate({ ctx, resumeTick }: GameProps) {
     <div className="h-full flex flex-col gap-3">
       <div className="glass rounded-2xl border-2 p-5">
         <div className="flex items-center justify-between gap-3">
-          <Caption>Topic</Caption>
-          <Pill tone={For ? 'mint' : 'rose'} icon={For ? <ThumbsUp size={14} /> : <ThumbsDown size={14} />}>You are {For ? 'for' : 'against'}</Pill>
+          <Caption>{t('exgames.topic')}</Caption>
+          <Pill tone={For ? 'mint' : 'rose'} icon={For ? <ThumbsUp size={14} /> : <ThumbsDown size={14} />}>{For ? t('exgames.youFor') : t('exgames.youAgainst')}</Pill>
         </div>
         <motion.h2 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="font-display font-extrabold text-[24px] leading-snug tracking-tight mt-3">{g.topic}</motion.h2>
       </div>
@@ -409,11 +414,11 @@ export function Debate({ ctx, resumeTick }: GameProps) {
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="glass rounded-2xl border-2 p-4 space-y-3">
           <div className="flex items-center gap-4">
             <Ring value={g.result.score} size={84} stroke={8} />
-            <div className="min-w-0"><p className="text-[15px] font-medium leading-snug">{g.result.praise}</p><p className="text-[13px] text-muted mt-1.5 leading-snug">Tip: {g.result.tip}</p></div>
+            <div className="min-w-0"><p className="text-[15px] font-medium leading-snug">{g.result.praise}</p><p className="text-[13px] text-muted mt-1.5 leading-snug">{t('exgames.tip', { tip: g.result.tip })}</p></div>
           </div>
-          <div className="flex justify-end"><ToneButton tone="mint" className="!w-auto !min-h-[48px] !px-5" icon={<Flag size={16} />} onClick={ctx.end}>Finish</ToneButton></div>
+          <div className="flex justify-end"><ToneButton tone="mint" className="!w-auto !min-h-[48px] !px-5" icon={<Flag size={16} />} onClick={ctx.end}>{t('lesson.finish')}</ToneButton></div>
         </motion.div>
-      ) : g.judging ? <p className="text-[14px] text-cyan font-display font-bold">Judging your argument…</p> : <p className="text-[13px] text-muted">Tap the orb and argue your side. Up to 45 seconds.</p>}
+      ) : g.judging ? <p className="text-[14px] text-cyan font-display font-bold">{t('exgames.judging')}</p> : <p className="text-[13px] text-muted">{t('exgames.argueNote')}</p>}
     </div>
   );
 }

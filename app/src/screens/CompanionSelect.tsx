@@ -52,7 +52,7 @@ export default function CompanionSelect() {
   };
 
   return (
-    <Screen back pad={false} footer={<Button onClick={() => { stopSpeaking(); set({ companionId: current.id }); navigate('/rhythm'); }}>Talk with {current.name}</Button>}>
+    <Screen back pad={false} footer={<Button onClick={() => { stopSpeaking(); set({ companionId: current.id }); if (useStore.getState().onboarded) navigate('/home', { replace: true }); else navigate('/rhythm'); }}>Talk with {current.name}</Button>}>
       <Aurora />
       <motion.div variants={stagger} initial="hidden" animate="show" className="pb-4">
         <div className="px-5"><StepBar step={7} /></div>

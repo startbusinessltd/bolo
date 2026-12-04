@@ -8,14 +8,16 @@ import { COMPANIONS, GAMES, GOALS, HERO, SCENARIOS, STORY, type Scenario } from 
 import { haptic, useStore } from '@/lib/store';
 import { api } from '@/lib/api';
 import { ensureMic, listenOnce, stopListening } from '@/lib/voice';
+import { useT, type Key } from '@/lib/i18n';
 import { LessonCard, PhotoTile, ProBadge, SectionTitle, TagChip, iconFor } from './parts/ExploreParts';
 
 type Filter = 'foryou' | 'scenarios' | 'games' | 'stories' | 'companions';
-const FILTERS: { id: Filter; label: string }[] = [{ id: 'foryou', label: 'For you' }, { id: 'scenarios', label: 'Scenarios' }, { id: 'games', label: 'Games' }, { id: 'stories', label: 'Stories' }, { id: 'companions', label: 'Companions' }];
+const FILTERS: { id: Filter; label: Key }[] = [{ id: 'foryou', label: 'explore.filter.forYou' }, { id: 'scenarios', label: 'explore.filter.scenarios' }, { id: 'games', label: 'explore.filter.games' }, { id: 'stories', label: 'explore.filter.stories' }, { id: 'companions', label: 'explore.filter.companions' }];
 const STOP = new Set(['the', 'and', 'for', 'show', 'find', 'want', 'with', 'about', 'some', 'please', 'play', 'open', 'something', 'me', 'to', 'an', 'my', 'of', 'in', 'on', 'at', 'is', 'it']);
 
 export default function Explore() {
   const navigate = useNavigate();
+  const t = useT();
   const goals = useStore((s) => s.goals);
   const plan = useStore((s) => s.plan);
   const storyProgress = useStore((s) => s.storyProgress);
@@ -32,16 +34,16 @@ export default function Explore() {
     if (search === 'listening') return stopListening(true);
     if (search !== 'idle') return;
     setNote('');
-    if (!(await ensureMic())) { setNote('Allow the microphone to search by voice.'); return; }
+    if (!(await ensureMic())) { setNote(t('explore.micNeeded')); return; }
     setSearch('listening');
     const r = await listenOnce({ noSpeechMs: 6000, endSilenceMs: 900, maxMs: 12000 });
     if (!mounted.current) return;
-    if (!r.blob) { setSearch('idle'); if (r.reason !== 'cancel') setNote('Did not catch that. Tap the mic and try again.'); return; }
+    if (!r.blob) { setSearch('idle'); if (r.reason !== 'cancel') setNote(t('explore.didNotCatch')); return; }
     setSearch('thinking');
     const text = (await api.stt(r.blob, 'auto')).trim();
     if (!mounted.current) return;
     setSearch('idle');
-    if (text.length < 2) { setNote('Did not catch that. Tap the mic and try again.'); return; }
+    if (text.length < 2) { setNote(t('explore.didNotCatch')); return; }
     setQuery(text.replace(/[.?!]+$/, '')); setFilter('foryou');
   };
 
@@ -71,19 +73,19 @@ export default function Explore() {
     <Screen nav>
       <Aurora />
       <div className="flex items-center justify-between gap-3 pt-2 pb-4">
-        <h1 className="font-display font-extrabold text-[30px] leading-none tracking-tight">Explore</h1>
-        {goalLabel && <span className="min-w-0 text-[13px] font-semibold text-muted truncate">For your goal: <b className="text-amber font-bold">{goalLabel}</b></span>}
+        <h1 className="font-display font-extrabold text-[30px] leading-none tracking-tight">{t('explore.title')}</h1>
+        {goalLabel && <span className="min-w-0 text-[13px] font-semibold text-muted truncate">{t('explore.forGoal')} <b className="text-amber font-bold">{goalLabel}</b></span>}
       </div>
 
       {/* search pill: the whole pill starts (or stops) voice search */}
       <motion.button type="button" whileTap={{ scale: 0.98 }} transition={spring} onClick={() => { haptic(); void voiceSearch(); }}
-        aria-label={search === 'listening' ? 'Stop listening' : 'Search by voice'} title={search === 'listening' ? 'Stop listening' : 'Search by voice'}
+        aria-label={search === 'listening' ? t('explore.stopListening') : t('explore.searchByVoice')} title={search === 'listening' ? t('explore.stopListening') : t('explore.searchByVoice')}
         className={`glass w-full h-[58px] rounded-full pl-5 pr-1.5 flex items-center gap-3 text-left ${search !== 'idle' ? '!border-cyan/60' : ''}`}>
         {search === 'idle' ? (
-          <span className="flex-1 min-w-0 text-[15px] text-muted truncate">Say a topic… “airport”, “meeting”</span>
+          <span className="flex-1 min-w-0 text-[15px] text-muted truncate">{t('explore.searchHint')}</span>
         ) : (
           <span className="flex-1 min-w-0 flex items-center gap-3">
-            <span className="text-[14px] text-cyan font-semibold shrink-0">{search === 'listening' ? 'Listening…' : 'Finding…'}</span>
+            <span className="text-[14px] text-cyan font-semibold shrink-0">{search === 'listening' ? t('explore.listening') : t('explore.finding')}</span>
             <span className="flex-1 overflow-hidden"><Wave bars={18} height={28} /></span>
           </span>
         )}
@@ -93,7 +95,7 @@ export default function Explore() {
       <AnimatePresence initial={false}>
         {query && search === 'idle' && (
           <motion.div key="query" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} className="mt-3">
-            <Chip active onClick={() => setQuery('')} icon={<Mic size={14} className="shrink-0" />} className="max-w-full"><span className="truncate">“{query}”</span><X size={16} className="shrink-0" aria-label="Clear search" /></Chip>
+            <Chip active onClick={() => setQuery('')} icon={<Mic size={14} className="shrink-0" />} className="max-w-full"><span className="truncate">“{query}”</span><X size={16} className="shrink-0" aria-label={t('explore.clearSearch')} /></Chip>
           </motion.div>
         )}
         {note && search === 'idle' && (
@@ -102,36 +104,36 @@ export default function Explore() {
       </AnimatePresence>
 
       <div className="-mx-5 px-5 mt-4 flex gap-2 overflow-x-auto no-scrollbar pb-1">
-        {FILTERS.map((f) => <Chip key={f.id} active={filter === f.id} onClick={() => setFilter(f.id)} className="shrink-0">{f.label}</Chip>)}
+        {FILTERS.map((f) => <Chip key={f.id} active={filter === f.id} onClick={() => setFilter(f.id)} className="shrink-0">{t(f.label)}</Chip>)}
       </div>
 
       {nothing ? (
-        <EmptyState icon={<Mic size={26} />} title={`Nothing matches “${query}”. Try another word.`} action="Clear search" onAction={() => setQuery('')} />
+        <EmptyState icon={<Mic size={26} />} title={t('explore.nothing', { query })} action={t('explore.clearSearch')} onAction={() => setQuery('')} />
       ) : (
         <motion.div key={filter + '|' + query} variants={stagger} initial="hidden" animate="show" className="pt-5 pb-8 space-y-7">
           {/* For you: one 2-column grid of photo tiles (Connect, the best match, the story, then everything else) */}
           {filter === 'foryou' && (
             <motion.section variants={item} className="grid grid-cols-2 gap-3">
               {!searching && (
-                <GridTile image={SCENE_CONNECT} tag="Real people" tone="amber" icon={<Users size={11} strokeWidth={2.6} />} title="Bolo Connect"
-                  meta={oldServer ? 'Not available right now' : 'Talk to real people'} onClick={() => navigate('/community')} />
+                <GridTile image={SCENE_CONNECT} tag={t('explore.tag.realPeople')} tone="amber" icon={<Users size={11} strokeWidth={2.6} />} title="Bolo Connect"
+                  meta={oldServer ? t('explore.connectOff') : t('explore.connectOn')} onClick={() => navigate('/community')} />
               )}
               {ordered.slice(0, searching ? 0 : 1).map((s) => (
-                <GridTile key={s.id} image={s.image} tag={goalMatches.length ? 'For your goal' : 'Picked for you'} tone="amber" highlight
-                  title={s.title} meta={`${s.level} · ${s.minutes} min`} pro={locked(s)} onClick={() => navigate(`/scenario/${s.id}`)} />
+                <GridTile key={s.id} image={s.image} tag={goalMatches.length ? t('explore.tag.forGoal') : t('explore.tag.picked')} tone="amber" highlight
+                  title={s.title} meta={`${s.level} · ${t('goal.minutes', { n: s.minutes })}`} pro={locked(s)} onClick={() => navigate(`/scenario/${s.id}`)} />
               ))}
               {storyOn && (
-                <GridTile image={ep?.image ?? HERO.story} tag="Story" tone="rose" title={STORY.title} meta={`Season 1 · Ep ${episode}`} onClick={() => navigate('/story')} />
+                <GridTile image={ep?.image ?? HERO.story} tag={t('explore.tag.story')} tone="rose" title={STORY.title} meta={t('explore.seasonEp', { n: episode })} onClick={() => navigate('/story')} />
               )}
               {ordered.slice(searching ? 0 : 1).map((s) => (
-                <GridTile key={s.id} image={s.image} tag="Roleplay" tone="cyan" title={s.title} meta={`${s.level} · ${s.minutes} min`} pro={locked(s)} onClick={() => navigate(`/scenario/${s.id}`)} />
+                <GridTile key={s.id} image={s.image} tag={t('explore.tag.roleplay')} tone="cyan" title={s.title} meta={`${s.level} · ${t('goal.minutes', { n: s.minutes })}`} pro={locked(s)} onClick={() => navigate(`/scenario/${s.id}`)} />
               ))}
               {games.map((g) => {
                 const Icon = iconFor(g.icon);
-                return <GridTile key={g.id} image={g.image} tag="Game" tone="amber" icon={<Icon size={11} strokeWidth={2.6} />} title={g.title} meta={g.blurb} onClick={() => navigate(`/game/${g.id}`)} />;
+                return <GridTile key={g.id} image={g.image} tag={t('explore.tag.game')} tone="amber" icon={<Icon size={11} strokeWidth={2.6} />} title={g.title} meta={g.blurb} onClick={() => navigate(`/game/${g.id}`)} />;
               })}
               {companions.map((c) => (
-                <GridTile key={c.id} image={c.image} tag="Companion" tone="mint" title={c.name} meta={c.role.replace(/^The /, '')} pro={!!c.pro && plan === 'free'}
+                <GridTile key={c.id} image={c.image} tag={t('explore.tag.companion')} tone="mint" title={c.name} meta={c.role.replace(/^The /, '')} pro={!!c.pro && plan === 'free'}
                   imgClass="object-[50%_20%]" onClick={() => navigate(`/companion/${c.id}`)} />
               ))}
             </motion.section>
@@ -141,21 +143,21 @@ export default function Explore() {
             <motion.section variants={item}>
               <SectionTitle className="!items-center" aside={levels.length > 1 ? (
                 <span className="relative inline-flex">
-                  <select aria-label="Filter scenarios by level" value={levelOn} onChange={(e) => { haptic(); setLevel(e.target.value); }}
+                  <select aria-label={t('explore.filterLevel')} value={levelOn} onChange={(e) => { haptic(); setLevel(e.target.value); }}
                     className="appearance-none glass h-11 rounded-full pl-4 pr-9 text-[13px] font-semibold text-ink cursor-pointer">
-                    <option value="">All levels</option>
-                    {levels.map((l) => <option key={l} value={l}>Level {l}</option>)}
+                    <option value="">{t('explore.allLevels')}</option>
+                    {levels.map((l) => <option key={l} value={l}>{t('explore.levelN', { level: l })}</option>)}
                   </select>
                   <ChevronDown size={16} aria-hidden className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-muted" />
                 </span>
               ) : undefined}>
-                Scenarios <span className="text-muted font-semibold text-[14px]">· {shown.length}</span>
+                {t('explore.filter.scenarios')} <span className="text-muted font-semibold text-[14px]">· {shown.length}</span>
               </SectionTitle>
               <div className={filter === 'scenarios' ? 'grid grid-cols-2 gap-3' : '-mx-5 px-5 flex gap-3 overflow-x-auto no-scrollbar pb-2'}>
                 {shown.map((s) => (
                   <LessonCard key={s.id} image={s.image} title={s.title} subtitle={s.place} pro={locked(s)} onClick={() => navigate(`/scenario/${s.id}`)}
                     className={filter === 'scenarios' ? 'w-full' : 'w-[190px] shrink-0'}
-                    tags={<><TagChip tone="cyan">{s.level}</TagChip><TagChip tone="amber" icon={<Clock size={11} strokeWidth={2.6} />}>{s.minutes} min</TagChip></>} />
+                    tags={<><TagChip tone="cyan">{s.level}</TagChip><TagChip tone="amber" icon={<Clock size={11} strokeWidth={2.6} />}>{t('goal.minutes', { n: s.minutes })}</TagChip></>} />
                 ))}
               </div>
             </motion.section>
@@ -163,11 +165,11 @@ export default function Explore() {
 
           {filter === 'games' && games.length > 0 && (
             <motion.section variants={item}>
-              <SectionTitle>Voice games</SectionTitle>
+              <SectionTitle>{t('explore.voiceGames')}</SectionTitle>
               <div className="grid grid-cols-2 gap-3">
                 {games.map((g) => {
                   const Icon = iconFor(g.icon);
-                  return <PhotoTile key={g.id} image={g.image} tag="Game" tone="amber" icon={<Icon size={11} strokeWidth={2.6} />} title={g.title} meta={<span className="block whitespace-normal line-clamp-2">{g.blurb}</span>} onClick={() => navigate(`/game/${g.id}`)} className="h-[176px]" />;
+                  return <PhotoTile key={g.id} image={g.image} tag={t('explore.tag.game')} tone="amber" icon={<Icon size={11} strokeWidth={2.6} />} title={g.title} meta={<span className="block whitespace-normal line-clamp-2">{g.blurb}</span>} onClick={() => navigate(`/game/${g.id}`)} className="h-[176px]" />;
                 })}
               </div>
             </motion.section>
@@ -175,9 +177,9 @@ export default function Explore() {
 
           {filter === 'stories' && storyOn && (
             <motion.section variants={item}>
-              <SectionTitle>Story</SectionTitle>
-              <PhotoTile image={ep?.image ?? HERO.story} tag="Story" tone="rose" title={<span className="text-[20px]">{STORY.title}</span>} meta={`Season 1 · Episode ${episode} of 5`} onClick={() => navigate('/story')} className="w-full h-[180px]">
-                <span className="mt-3 block h-2 rounded-full bg-white/25 overflow-hidden" role="img" aria-label={`${Math.min(5, storyProgress)} of 5 episodes played`}>
+              <SectionTitle>{t('explore.tag.story')}</SectionTitle>
+              <PhotoTile image={ep?.image ?? HERO.story} tag={t('explore.tag.story')} tone="rose" title={<span className="text-[20px]">{STORY.title}</span>} meta={t('explore.seasonEpisodeOf', { n: episode })} onClick={() => navigate('/story')} className="w-full h-[180px]">
+                <span className="mt-3 block h-2 rounded-full bg-white/25 overflow-hidden" role="img" aria-label={t('story.episodesPlayed', { n: Math.min(5, storyProgress) })}>
                   <span className="block h-full rounded-full bg-amber" style={{ width: `${(Math.min(5, storyProgress) / 5) * 100}%` }} />
                 </span>
               </PhotoTile>
@@ -186,10 +188,10 @@ export default function Explore() {
 
           {filter === 'companions' && companions.length > 0 && (
             <motion.section variants={item}>
-              <SectionTitle>Companions</SectionTitle>
+              <SectionTitle>{t('explore.filter.companions')}</SectionTitle>
               <div className="-mx-5 px-5 flex gap-3 overflow-x-auto no-scrollbar pb-2">
                 {companions.map((c) => (
-                  <PhotoTile key={c.id} image={c.image} tag="Companion" tone="mint" title={c.name} meta={c.role.replace(/^The /, '')} pro={!!c.pro && plan === 'free'}
+                  <PhotoTile key={c.id} image={c.image} tag={t('explore.tag.companion')} tone="mint" title={c.name} meta={c.role.replace(/^The /, '')} pro={!!c.pro && plan === 'free'}
                     onClick={() => navigate(`/companion/${c.id}`)} className="w-[140px] h-[180px] shrink-0" imgClass="object-[50%_20%]" />
                 ))}
               </div>

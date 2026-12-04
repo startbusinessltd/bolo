@@ -8,9 +8,10 @@ import { api, whyFailed, type FailKind, type TutorVoice } from '@/lib/api';
 import { companionById, langName } from '@/lib/data';
 import { haptic, useStore } from '@/lib/store';
 import { speak, stopSpeaking } from '@/lib/voice';
+import { useT, type Key } from '@/lib/i18n';
 
 type GenderFilter = 'all' | 'female' | 'male';
-const GENDER_FILTERS: { id: GenderFilter; label: string }[] = [{ id: 'all', label: 'All' }, { id: 'female', label: 'Female' }, { id: 'male', label: 'Male' }];
+const GENDER_FILTERS: { id: GenderFilter; label: Key }[] = [{ id: 'all', label: 'voices.all' }, { id: 'female', label: 'voices.female' }, { id: 'male', label: 'voices.male' }];
 const OWN = '__own__';   // preview key for the companion's own voice
 const cap = (x: string) => (x ? x[0].toUpperCase() + x.slice(1) : x);
 
@@ -24,25 +25,27 @@ function Fact({ label, children, className = '' }: { label: string; children: st
 }
 
 function CardActions({ playing, ready, failed, selected, name, onPreview, onSelect }: { playing: boolean; ready: boolean; failed: boolean; selected: boolean; name: string; onPreview: () => void; onSelect: () => void }) {
+  const t = useT();
   return (
     <>
     <div className="flex items-center gap-2.5 mt-4">
-      <Button variant="soft" className="flex-1 !min-h-[46px] !px-4 !text-[14px] !font-bold" aria-label={playing ? `Stop preview of ${name}` : `Preview ${name}`}
+      <Button variant="soft" className="flex-1 !min-h-[46px] !px-4 !text-[14px] !font-bold" aria-label={playing ? t('voices.stopPreviewOf', { name }) : t('voices.previewOf', { name })}
         icon={playing ? (ready ? <Square size={15} /> : <Loader2 size={16} className="animate-spin" />) : <Volume2 size={17} />} onClick={onPreview}>
-        {playing ? (ready ? 'Stop' : 'Loading') : 'Preview'}
+        {playing ? (ready ? t('voices.stop') : t('voices.loading')) : t('voices.preview')}
       </Button>
       {selected ? (
-        <span className="flex-1 min-h-[46px] rounded-full bg-mint/15 text-mint font-display font-extrabold text-[14px] inline-flex items-center justify-center gap-2" role="status"><Check size={17} strokeWidth={3} />Selected</span>
+        <span className="flex-1 min-h-[46px] rounded-full bg-mint/15 text-mint font-display font-extrabold text-[14px] inline-flex items-center justify-center gap-2" role="status"><Check size={17} strokeWidth={3} />{t('voices.selected')}</span>
       ) : (
-        <Button className="flex-1 !min-h-[46px] !px-4 !text-[14px]" aria-label={`Select ${name}`} onClick={onSelect}>Select</Button>
+        <Button className="flex-1 !min-h-[46px] !px-4 !text-[14px]" aria-label={t('voices.selectName', { name })} onClick={onSelect}>{t('voices.select')}</Button>
       )}
     </div>
-    {failed && <p role="alert" className="mt-3 text-[13px] text-amber leading-snug flex items-start gap-2"><VolumeX size={16} className="shrink-0 mt-0.5" aria-hidden />Preview not available right now. You can still select this voice and try the preview again later.</p>}
+    {failed && <p role="alert" className="mt-3 text-[13px] text-amber leading-snug flex items-start gap-2"><VolumeX size={16} className="shrink-0 mt-0.5" aria-hidden />{t('voices.previewFailed')}</p>}
     </>
   );
 }
 
 export default function VoiceSelect() {
+  const t = useT();
   const tutorVoice = useStore((s) => s.tutorVoice);
   const companion = companionById(useStore((s) => s.companionId));
   const [voices, setVoices] = useState<TutorVoice[] | null>(null);   // null = loading
@@ -81,20 +84,20 @@ export default function VoiceSelect() {
   const select = (id: string) => { haptic(20); useStore.getState().set({ tutorVoice: id }); };
 
   return (
-    <Screen back right={<IconButton label="About voice cloning" onClick={() => setAbout(true)}><Info size={20} /></IconButton>}>
+    <Screen back right={<IconButton label={t('voices.about')} onClick={() => setAbout(true)}><Info size={20} /></IconButton>}>
       <Aurora />
       <motion.div variants={stagger} initial="hidden" animate="show" className="flex flex-col gap-3 pb-8">
         <motion.div variants={item} className="mb-1">
-          <div className="font-display text-[12px] font-extrabold tracking-[0.1em] text-amber">TUTOR VOICE</div>
-          <h1 className="font-display font-extrabold text-[28px] leading-[1.15] tracking-tight text-ink mt-1">Who you hear when you practise</h1>
+          <div className="font-display text-[12px] font-extrabold tracking-[0.1em] text-amber">{t('voices.eyebrow')}</div>
+          <h1 className="font-display font-extrabold text-[28px] leading-[1.15] tracking-tight text-ink mt-1">{t('voices.title')}</h1>
         </motion.div>
 
-        <motion.div variants={item} className="flex gap-2 overflow-x-auto no-scrollbar -mx-5 px-5" role="group" aria-label="Filter by gender">
-          {GENDER_FILTERS.map((g) => <Chip key={g.id} active={gender === g.id} onClick={() => setGender(g.id)} className="shrink-0">{g.label}</Chip>)}
+        <motion.div variants={item} className="flex gap-2 overflow-x-auto no-scrollbar -mx-5 px-5" role="group" aria-label={t('voices.filterGender')}>
+          {GENDER_FILTERS.map((g) => <Chip key={g.id} active={gender === g.id} onClick={() => setGender(g.id)} className="shrink-0">{t(g.label)}</Chip>)}
         </motion.div>
         {styles.length > 1 && (
-          <motion.div variants={item} className="flex gap-2 overflow-x-auto no-scrollbar -mx-5 px-5" role="group" aria-label="Filter by style">
-            <Chip active={!style} onClick={() => setStyle('')} className="shrink-0">Any style</Chip>
+          <motion.div variants={item} className="flex gap-2 overflow-x-auto no-scrollbar -mx-5 px-5" role="group" aria-label={t('voices.filterStyle')}>
+            <Chip active={!style} onClick={() => setStyle('')} className="shrink-0">{t('voices.anyStyle')}</Chip>
             {styles.map((st) => <Chip key={st} active={style === st} onClick={() => setStyle(st)} className="shrink-0">{cap(st)}</Chip>)}
           </motion.div>
         )}
@@ -105,18 +108,18 @@ export default function VoiceSelect() {
               <div className="flex items-center gap-3.5">
                 <MiniOrb size={56} image={companion.image} ring={tutorVoice === ''}>{companion.name[0]}</MiniOrb>
                 <div className="flex-1 min-w-0">
-                  <div className="font-display text-[11px] font-extrabold tracking-[0.08em] text-cyan">RECOMMENDED</div>
-                  <div className="font-display font-extrabold text-[17px] text-ink">Companion&apos;s own voice</div>
-                  <div className="text-[13px] text-muted leading-snug">Each companion speaks in their own voice. Right now: {companion.name}.</div>
+                  <div className="font-display text-[11px] font-extrabold tracking-[0.08em] text-cyan">{t('voices.recommended')}</div>
+                  <div className="font-display font-extrabold text-[17px] text-ink">{t('voices.ownVoice')}</div>
+                  <div className="text-[13px] text-muted leading-snug">{t('voices.ownBody', { name: companion.name })}</div>
                 </div>
               </div>
-              <CardActions name="the companion's own voice" playing={playing === OWN} ready={ready} failed={failed === OWN} selected={tutorVoice === ''} onPreview={() => void preview(OWN, companion.intro, companion.voice)} onSelect={() => select('')} />
+              <CardActions name={t('voices.ownName')} playing={playing === OWN} ready={ready} failed={failed === OWN} selected={tutorVoice === ''} onPreview={() => void preview(OWN, companion.intro, companion.voice)} onSelect={() => select('')} />
             </Card>
           </motion.div>
         )}
 
         {voices === null && [0, 1, 2].map((i) => (
-          <motion.div key={i} variants={item} role="status" aria-label="Loading voices">
+          <motion.div key={i} variants={item} role="status" aria-label={t('voices.loadingVoices')}>
             <Card className="rounded-[24px] !p-5">
               <div className="flex items-center gap-3"><Skeleton className="w-11 h-11 !rounded-[14px]" /><div className="flex-1"><Skeleton className="h-4 w-32" /><Skeleton className="h-3 w-44 mt-2" /></div></div>
               <Skeleton className="h-10 mt-4" />
@@ -130,16 +133,16 @@ export default function VoiceSelect() {
             <Card className="rounded-[24px] flex flex-col items-center text-center gap-3 !py-6">
               <span className="w-[52px] h-[52px] rounded-[16px] grid place-items-center bg-amber/15 text-amber"><WifiOff size={22} /></span>
               <div className="font-display text-[16px] font-extrabold">{failCopy(why, 'The voice list').title}</div>
-              <p className="text-[13px] text-muted max-w-[270px]">{why === 'offline' ? 'Connect to the internet to see the voices.' : why === 'unreachable' ? 'No answer from our server. Check your internet, or try again in a little while.' : 'More voices cannot be loaded from our server at the moment. Your internet is fine.'} Your current voice keeps working.</p>
-              <Button variant="soft" className="!w-auto !min-h-[46px] !text-[14px]" onClick={() => void load()}>Try again</Button>
+              <p className="text-[13px] text-muted max-w-[270px]">{why === 'offline' ? t('voices.errOffline') : why === 'unreachable' ? t('voices.errUnreachable') : t('voices.errUnavailable')} {t('voices.errTail')}</p>
+              <Button variant="soft" className="!w-auto !min-h-[46px] !text-[14px]" onClick={() => void load()}>{t('voices.tryAgain')}</Button>
             </Card>
           </motion.div>
         )}
 
-        {voices !== null && !error && voices.length === 0 && <EmptyState icon={<Mic2 size={26} />} title="No extra voices are available yet. Your companion's own voice is ready." />}
+        {voices !== null && !error && voices.length === 0 && <EmptyState icon={<Mic2 size={26} />} title={t('voices.empty')} />}
 
         {voices !== null && !error && voices.length > 0 && list.length === 0 && (
-          <EmptyState icon={<AudioLines size={26} />} title="No voices match these filters." action="Clear filters" onAction={() => { setGender('all'); setStyle(''); }} />
+          <EmptyState icon={<AudioLines size={26} />} title={t('voices.noMatch')} action={t('voices.clearFilters')} onAction={() => { setGender('all'); setStyle(''); }} />
         )}
 
         {list.map((v) => {
@@ -151,15 +154,15 @@ export default function VoiceSelect() {
                   <span className={`w-11 h-11 rounded-[14px] grid place-items-center shrink-0 ${selected ? 'grad-btn' : v.gender === 'female' ? 'bg-rose/10 text-rose' : 'bg-cyan/10 text-cyan'}`}><AudioLines size={20} /></span>
                   <div className="flex-1 min-w-0">
                     <div className="font-display font-extrabold text-[17px] text-ink truncate">{v.name}</div>
-                    <div className="text-[13px] text-muted">{v.gender === 'female' ? 'Female' : 'Male'} voice</div>
+                    <div className="text-[13px] text-muted">{v.gender === 'female' ? t('voices.femaleVoice') : t('voices.maleVoice')}</div>
                   </div>
-                  {v.cloned && <Pill tone="accent" icon={<Mic2 size={13} />}>Studio voice</Pill>}
+                  {v.cloned && <Pill tone="accent" icon={<Mic2 size={13} />}>{t('voices.studio')}</Pill>}
                 </div>
                 <dl className="grid grid-cols-2 gap-2 mt-4">
-                  <Fact label="Languages" className="col-span-2">{v.langs.length ? v.langs.slice(0, 3).map(langName).join(', ') + (v.langs.length > 3 ? ` +${v.langs.length - 3}` : '') : 'English'}</Fact>
-                  <Fact label="Accent">{v.accent || 'Neutral'}</Fact>
-                  <Fact label="Personality">{v.personality || 'Friendly'}</Fact>
-                  <Fact label="Style">{cap(v.style) || 'Everyday'}</Fact>
+                  <Fact label={t('voices.languages')} className="col-span-2">{v.langs.length ? v.langs.slice(0, 3).map(langName).join(', ') + (v.langs.length > 3 ? ` +${v.langs.length - 3}` : '') : 'English'}</Fact>
+                  <Fact label={t('voices.accent')}>{v.accent || t('voices.neutral')}</Fact>
+                  <Fact label={t('voices.personality')}>{v.personality || t('voices.friendly')}</Fact>
+                  <Fact label={t('voices.style')}>{cap(v.style) || t('voices.everyday')}</Fact>
                 </dl>
                 <CardActions name={v.name} playing={playing === v.id} ready={ready} failed={failed === v.id} selected={selected} onPreview={() => void preview(v.id, v.sample || `Hello, I am ${v.name}. Let us practise together.`, v.id)} onSelect={() => select(v.id)} />
               </Card>
@@ -168,19 +171,19 @@ export default function VoiceSelect() {
         })}
 
         <motion.button variants={item} whileTap={{ scale: 0.98 }} onClick={() => { haptic(); setAbout(true); }} className="min-h-[48px] flex items-center justify-center gap-2 text-[14px] font-semibold text-cyan">
-          <ShieldCheck size={17} aria-hidden />About voice cloning
+          <ShieldCheck size={17} aria-hidden />{t('voices.about')}
         </motion.button>
       </motion.div>
 
-      <Sheet open={about} onClose={() => setAbout(false)} title="About voice cloning">
+      <Sheet open={about} onClose={() => setAbout(false)} title={t('voices.about')}>
         <div className="flex flex-col gap-3 pb-2">
-          <h2 className="font-display font-extrabold text-[20px] leading-tight">Only licensed studio voices</h2>
+          <h2 className="font-display font-extrabold text-[20px] leading-tight">{t('voices.onlyLicensed')}</h2>
           <ul className="flex flex-col gap-3 text-[14px] text-ink/90">
-            <li className="flex gap-3"><Check size={18} className="text-mint shrink-0 mt-0.5" aria-hidden /><span>Bolo only uses licensed studio voices, including the ones marked &quot;Studio voice&quot;.</span></li>
-            <li className="flex gap-3"><Info size={18} className="text-amber shrink-0 mt-0.5" aria-hidden /><span>Cloning your own voice, or anyone else&apos;s, is not available in the app.</span></li>
-            <li className="flex gap-3"><ShieldCheck size={18} className="text-cyan shrink-0 mt-0.5" aria-hidden /><span>Voices of celebrities or other real people are never cloned without their written permission.</span></li>
+            <li className="flex gap-3"><Check size={18} className="text-mint shrink-0 mt-0.5" aria-hidden /><span>{t('voices.li1')}</span></li>
+            <li className="flex gap-3"><Info size={18} className="text-amber shrink-0 mt-0.5" aria-hidden /><span>{t('voices.li2')}</span></li>
+            <li className="flex gap-3"><ShieldCheck size={18} className="text-cyan shrink-0 mt-0.5" aria-hidden /><span>{t('voices.li3')}</span></li>
           </ul>
-          <Button variant="ghost" className="mt-2 !min-h-[48px] !text-[15px]" onClick={() => setAbout(false)}>Got it</Button>
+          <Button variant="ghost" className="mt-2 !min-h-[48px] !text-[15px]" onClick={() => setAbout(false)}>{t('voices.gotIt')}</Button>
         </div>
       </Sheet>
     </Screen>

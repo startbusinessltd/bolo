@@ -4,6 +4,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { mp3Stats, wavToMp3 } from './mp3.js';
 
 // Primary speech server (e.g. the fast Mithi box behind https://tts.bsoft.ltd, which needs MITHI_KEY) and an optional
 // fallback (e.g. the local engine on this machine). Cloned voices exist only on the primary; on the fallback they are
@@ -28,7 +29,7 @@ export const stats = { hits: 0, disk: 0, synth: 0, joined: 0, failed: 0, lastSyn
 // Cloned voices carry a revision: bump it when the clones are retrained so cached audio of the old voice is not reused.
 const CLONE_REV = 'r2';
 const keyOf = (text, lang, voice) => crypto.createHash('sha1').update(`${lang}|${voice}${CLONE_BASE[voice] ? '@' + CLONE_REV : ''}|${text}`).digest('hex');
-const fileOf = (k) => path.join(DIR, `${k}.wav`);
+const fileOf = (k, ext = 'wav') => path.join(DIR, `${k}.${ext}`);
 function remember(k, buf) { mem.delete(k); mem.set(k, buf); if (mem.size > MEM_MAX) mem.delete(mem.keys().next().value); }
 
 const words = (s) => s.split(' ').length;
@@ -79,7 +80,7 @@ async function synth(text, lang, voice) {
   return buf;
 }
 
-/** WAV bytes for one piece. `how` tells where it came from: memory | disk | joined | synth. */
+/** WAV bytes for one piece (speechMp3 below gives the small MP3 form). `how` tells where it came from: memory | disk | joined | synth. */
 export async function speech(text, lang, voice) {
   const clean = String(text || '').trim().slice(0, 600);
   const v = MITHI_VOICES.has(voice) ? voice : 'anirban';
@@ -110,6 +111,38 @@ export async function speech(text, lang, voice) {
   }
 }
 
+const memMp3 = new Map();     // key -> MP3 Buffer (most recent last)
+const flyingMp3 = new Map();  // key -> Promise<Buffer|null>
+function rememberMp3(k, buf) { memMp3.delete(k); memMp3.set(k, buf); if (memMp3.size > MEM_MAX) memMp3.delete(memMp3.keys().next().value); }
+export { mp3Stats };
+
+/** MP3 bytes for one piece (Phase 2: ~10x smaller than WAV). Made from the cached WAV once, then cached itself
+ *  (memory + disk, same key). Falls back to the WAV ({ wav: true }) when encoding is not possible. */
+export async function speechMp3(text, lang, voice) {
+  const clean = String(text || '').trim().slice(0, 600);
+  const v = MITHI_VOICES.has(voice) ? voice : 'anirban';
+  const k = keyOf(clean, lang, v);
+  const hit = memMp3.get(k);
+  if (hit) { stats.hits++; rememberMp3(k, hit); return { buf: hit, how: 'memory' }; }
+  const f = fileOf(k, 'mp3');
+  try {
+    const buf = await fs.promises.readFile(f);
+    if (buf.length > 64) { rememberMp3(k, buf); stats.disk++; void fs.promises.utimes(f, new Date(), new Date()).catch(() => {}); return { buf, how: 'disk' }; }
+  } catch { /* not on disk */ }
+  const w = await speech(clean, lang, v);              // the WAV (its own cache, in-flight sharing and fallback)
+  if (w.how === 'fallback') return { ...w, wav: true }; // the stand-in voice is never cached, so not encoded either
+  let going = flyingMp3.get(k);
+  if (!going) {
+    going = wavToMp3(w.buf).then((mp3) => {
+      if (mp3) { rememberMp3(k, mp3); if (clean.length <= 220) void fs.promises.writeFile(f, mp3).catch(() => {}); }
+      return mp3;
+    }).finally(() => flyingMp3.delete(k));
+    flyingMp3.set(k, going);
+  }
+  const mp3 = await going;
+  return mp3 ? { buf: mp3, how: w.how } : { ...w, wav: true };
+}
+
 /** Start making the first pieces of a reply before the app asks for them. Never throws. */
 export function prewarm(chunks, lang, voice, n = 2) {
   if (!MITHI_LANGS.has(lang)) return;
@@ -119,7 +152,7 @@ export function prewarm(chunks, lang, voice, n = 2) {
 /** Keep the disk cache under its size cap by dropping the least recently used files. */
 export async function trimCache() {
   try {
-    const names = (await fs.promises.readdir(DIR)).filter((n) => n.endsWith('.wav'));
+    const names = (await fs.promises.readdir(DIR)).filter((n) => n.endsWith('.wav') || n.endsWith('.mp3'));
     const files = await Promise.all(names.map(async (n) => { const s = await fs.promises.stat(path.join(DIR, n)); return { n, size: s.size, t: s.mtimeMs }; }));
     let total = files.reduce((a, f) => a + f.size, 0);
     if (total <= DISK_MAX_MB * 1048576) return;

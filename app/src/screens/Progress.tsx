@@ -6,39 +6,44 @@ import { useNavigate } from 'react-router-dom';
 import { Bar, Card, Chip, CountUp, Pill, Screen, Skeleton, item, stagger } from '@/components/ui';
 import { api, whyFailed, type FailKind } from '@/lib/api';
 import { failCopy } from '@/components/Safety';
+import { useT, type Key, type TFn } from '@/lib/i18n';
 import { CEFR } from '@/lib/data';
 import { levelFromXp, measuredLevel, useStore, weekMinutes, type Dna, type Progress as ServerProgress, type Session } from '@/lib/store';
 import { MinutesBars, SkillRadar } from './parts/ProgressCharts';
 import { TrendLine } from './parts/TutorParts';
 
 const DAY = 86400000;
-const INITIALS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+/** Day initials, Sunday first (phrase-book keys). */
+const INITIALS = ['progress.day0', 'progress.day1', 'progress.day2', 'progress.day3', 'progress.day4', 'progress.day5', 'progress.day6'] as const;
 
 const pct = (correct: number, total: number) => (total > 0 ? Math.max(0, Math.min(100, Math.round((correct / total) * 100))) : null);
 
 /** Where each skill is best practised. */
-const SKILL_NEXT: Record<string, { label: string; to: string; action: string }> = {
-  vocabulary: { label: 'Vocabulary', to: '/quiz/vocab', action: 'Play Vocabulary Challenge' },
-  grammar: { label: 'Grammar', to: '/quiz/grammar', action: 'Play Grammar Quiz' },
-  pronunciation: { label: 'Pronunciation', to: '/quiz/pronounce', action: 'Try Pronunciation Challenge' },
-  listening: { label: 'Listening', to: '/quiz/listen', action: 'Play Listen & Answer' },
-  speaking: { label: 'Speaking', to: '/quiz/daily', action: 'Do the Daily Speaking Challenge' },
-  conversation: { label: 'Conversation', to: '/live', action: 'Have a conversation' },
+const SKILL_NEXT: Record<string, { to: string }> = {
+  vocabulary: { to: '/quiz/vocab' },
+  grammar: { to: '/quiz/grammar' },
+  pronunciation: { to: '/quiz/pronounce' },
+  listening: { to: '/quiz/listen' },
+  speaking: { to: '/quiz/daily' },
+  conversation: { to: '/live' },
 };
+/** The skill's name and its suggested action, from the phrase book. */
+const skillNext = (t: TFn, k: string) => ({ to: SKILL_NEXT[k].to, label: t(`progress.skill.${k}` as Key), action: t(`progress.act.${k}` as Key) });
 
 /** A simple rule, not an AI report: the skill with the lowest result so far (game answers first, level check second). */
-function recommend(p: ServerProgress | null, dna: Dna | null): { label: string; to: string; action: string; why: string } | null {
+function recommend(t: TFn, p: ServerProgress | null, dna: Dna | null): { label: string; to: string; action: string; why: string } | null {
   const played = Object.entries(p?.stats?.bySkill ?? {})
     .filter(([k, v]) => SKILL_NEXT[k] && v && v.total >= 5)
     .map(([k, v]) => ({ k, score: (v.correct / v.total) * 100 }))
     .sort((a, b) => a.score - b.score);
   if (played.length) {
     const w = played[0];
-    return { ...SKILL_NEXT[w.k], why: `${SKILL_NEXT[w.k].label} is your lowest game result so far: ${Math.round(w.score)}% right.` };
+    const n = skillNext(t, w.k);
+    return { ...n, why: t('progress.whyGame', { skill: n.label, n: Math.round(w.score) }) };
   }
   if (dna) {
     const w = Object.entries(dna.skills).filter(([k]) => SKILL_NEXT[k]).sort((a, b) => a[1] - b[1])[0];
-    if (w) return { ...SKILL_NEXT[w[0]], why: `Your level check showed ${SKILL_NEXT[w[0]].label.toLowerCase()} has the most room to grow (${Math.round(w[1])} / 100).` };
+    if (w) { const n = skillNext(t, w[0]); return { ...n, why: t('progress.whyCheck', { skill: t.lang === 'en' ? n.label.toLowerCase() : n.label, n: Math.round(w[1]) }) }; }
   }
   return null;
 }
@@ -98,13 +103,14 @@ type Stop = 'done' | 'now' | 'next' | 'locked';
 
 /** One stop on the level path (drawn on the blue hero, so white-based). */
 function PathNode({ code, state }: { code: string; state: Stop }) {
+  const t = useT();
   const look = {
     done: 'bg-mint text-white',
     now: 'bg-amber text-white ring-[5px] ring-amber/30',
     next: 'border-[2.5px] border-dashed border-amber bg-white/10 text-white',
     locked: 'bg-white/20 text-white/80',
   }[state];
-  const cap = { done: code, now: 'Now', next: 'Next', locked: code }[state];
+  const cap = { done: code, now: t('progress.pathNow'), next: t('progress.pathNext'), locked: code }[state];
   return (
     <div className="relative flex flex-col items-center gap-1.5 w-[52px]">
       <span className={`w-[46px] h-[46px] rounded-full grid place-items-center font-display font-extrabold text-[14px] ${look}`}>
@@ -116,6 +122,7 @@ function PathNode({ code, state }: { code: string; state: Stop }) {
 }
 
 export default function Progress() {
+  const t = useT();
   const navigate = useNavigate();
   const [range, setRange] = useState<'week' | 'month'>('week');
   const sessions = useStore((s) => s.sessions);
@@ -140,11 +147,11 @@ export default function Progress() {
 
   const stats = server?.stats;
   const xpWeek = useMemo(() => { const w = (server?.week ?? []).slice(-7).map((n) => Math.max(0, Math.round(Number(n) || 0))); return [...Array(Math.max(0, 7 - w.length)).fill(0) as number[], ...w]; }, [server]);
-  const dayLabels = useMemo(() => { const today = new Date().getDay(); return Array.from({ length: 7 }, (_, i) => INITIALS[(today - 6 + i + 14) % 7]); }, []);
+  const dayLabels = useMemo(() => { const today = new Date().getDay(); return Array.from({ length: 7 }, (_, i) => t(INITIALS[(today - 6 + i + 14) % 7])); }, [t]);
   // Fluency per analysed conversation, oldest first (saved on this phone by the recap screen).
   const fluency = useMemo(() => sessions.filter((s) => s.scores).slice(0, 8).reverse().map((s) => s.scores!.fluency), [sessions]);
   const fluencyDelta = fluency.length > 1 ? Math.round(fluency[fluency.length - 1] - fluency[0]) : 0;
-  const tip = useMemo(() => recommend(server, dna), [server, dna]);
+  const tip = useMemo(() => recommend(t, server, dna), [t, server, dna]);
 
   const lv = levelFromXp(xp);
   const cefr = dna?.level ?? '';
@@ -154,10 +161,10 @@ export default function Progress() {
   const chart = useMemo(() => {
     if (range === 'week') {
       const today = new Date().getDay();
-      return { values: weekMinutes(sessions), labels: Array.from({ length: 7 }, (_, i) => INITIALS[(today - 6 + i + 14) % 7]), highlight: 6 };
+      return { values: weekMinutes(sessions), labels: Array.from({ length: 7 }, (_, i) => t(INITIALS[(today - 6 + i + 14) % 7])), highlight: 6 };
     }
-    return { values: monthMinutes(sessions), labels: ['3w ago', '2w ago', 'Last wk', 'This wk'], highlight: 3 };
-  }, [range, sessions]);
+    return { values: monthMinutes(sessions), labels: [t('progress.wk3'), t('progress.wk2'), t('progress.wkLast'), t('progress.wkThis')], highlight: 3 };
+  }, [range, sessions, t]);
   const total = chart.values.reduce((a, b) => a + b, 0);
 
   const avgWpm = useMemo(() => {
@@ -167,8 +174,8 @@ export default function Progress() {
   }, [sessions, range]);
 
   const radar = dna ? [
-    { label: 'Speaking', value: dna.skills.speaking }, { label: 'Listening', value: dna.skills.listening }, { label: 'Grammar', value: dna.skills.grammar },
-    { label: 'Vocabulary', value: dna.skills.vocabulary }, { label: 'Pronunciation', value: dna.skills.pronunciation },
+    { label: t('progress.skill.speaking'), value: dna.skills.speaking }, { label: t('progress.skill.listening'), value: dna.skills.listening }, { label: t('progress.skill.grammar'), value: dna.skills.grammar },
+    { label: t('progress.skill.vocabulary'), value: dna.skills.vocabulary }, { label: t('progress.skill.pronunciation'), value: dna.skills.pronunciation },
   ] : null;
   const empty = sessions.length === 0;
 
@@ -185,12 +192,12 @@ export default function Progress() {
     <Screen back>
       <motion.div variants={stagger} initial="hidden" animate="show" className="flex flex-col gap-3 pt-1 pb-6">
         <motion.div variants={item} className="flex items-center justify-between gap-3 mb-1">
-          <h1 className="font-display font-extrabold text-[30px] leading-none tracking-tight">Progress</h1>
-          <div role="group" aria-label="Time range" className="flex p-1 rounded-full bg-surface2 shrink-0">
+          <h1 className="font-display font-extrabold text-[30px] leading-none tracking-tight">{t('progress.title')}</h1>
+          <div role="group" aria-label={t('progress.range')} className="flex p-1 rounded-full bg-surface2 shrink-0">
             {(['week', 'month'] as const).map((r) => (
               <button key={r} onClick={() => setRange(r)} aria-pressed={range === r}
                 className={`min-h-[40px] px-4 rounded-full font-display font-extrabold text-[14px] transition-colors ${range === r ? 'bg-ink text-bg' : 'text-muted'}`}>
-                {r === 'week' ? 'Week' : 'Month'}
+                {r === 'week' ? t('progress.week') : t('progress.month')}
               </button>
             ))}
           </div>
@@ -200,25 +207,25 @@ export default function Progress() {
         <motion.div variants={item}>
           <div className="grad-btn rounded-[26px] p-4 relative overflow-hidden">
             <div className="flex items-baseline justify-between gap-2">
-              <span className="font-display font-extrabold text-[16px]">Your level path</span>
-              <span className="text-[12px] font-bold text-white/80 tabular-nums">Level {lv.level} · {lv.need - lv.into} XP to go</span>
+              <span className="font-display font-extrabold text-[16px]">{t('progress.levelPath')}</span>
+              <span className="text-[12px] font-bold text-white/80 tabular-nums">{t('progress.levelToGo', { level: lv.level, n: lv.need - lv.into })}</span>
             </div>
             {cefr ? (
-              <div className="relative mt-4 flex justify-between items-start" role="img" aria-label={`Speaking level ${cefr}${next ? `, ${next} next` : ', top level reached'}`}>
+              <div className="relative mt-4 flex justify-between items-start" role="img" aria-label={next ? t('progress.levelAriaNext', { level: cefr, next }) : t('progress.levelAriaTop', { level: cefr })}>
                 <span aria-hidden className="absolute left-[26px] right-[26px] top-[21px] h-1 rounded-full bg-white/25" />
                 {nowAt > 0 && <span aria-hidden className="absolute left-[26px] top-[21px] h-1 rounded-full bg-mint" style={{ width: `calc((100% - 52px) * ${nowAt / Math.max(1, path.length - 1)})` }} />}
                 {path.map((p) => <PathNode key={p.code} code={p.code} state={p.state} />)}
               </div>
             ) : (
               <div className="mt-3">
-                <div className="font-display font-extrabold text-[24px] leading-tight">Not measured yet</div>
-                <p className="text-[13px] text-white/80 mt-1">Your speaking level (A1 to C2) appears after a 90-second level check.</p>
+                <div className="font-display font-extrabold text-[24px] leading-tight">{t('progress.notMeasured')}</div>
+                <p className="text-[13px] text-white/80 mt-1">{t('progress.notMeasuredBody')}</p>
                 <button onClick={() => navigate('/assessment')} className="mt-3 min-h-[44px] px-4 rounded-full bg-white text-cyan font-display font-extrabold text-[14px] inline-flex items-center gap-2">
-                  Take the level check <ArrowRight size={15} />
+                  {t('progress.takeCheck')} <ArrowRight size={15} />
                 </button>
               </div>
             )}
-            <div className="mt-4 h-2 rounded-full bg-white/25 overflow-hidden" role="progressbar" aria-label="XP to next level" aria-valuenow={Math.round(xpPct)} aria-valuemin={0} aria-valuemax={100}>
+            <div className="mt-4 h-2 rounded-full bg-white/25 overflow-hidden" role="progressbar" aria-label={t('progress.xpToNext')} aria-valuenow={Math.round(xpPct)} aria-valuemin={0} aria-valuemax={100}>
               <motion.div className="h-full rounded-full bg-white" initial={{ width: 0 }} animate={{ width: `${xpPct}%` }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} />
             </div>
             <p className="text-[12px] font-semibold text-white/80 mt-1.5 tabular-nums">{lv.into} / {lv.need} XP</p>
@@ -232,12 +239,12 @@ export default function Progress() {
               <div className="flex items-center gap-3">
                 <span className="w-11 h-11 rounded-full grid place-items-center bg-cyan/10 text-cyan shrink-0"><TrendingUp size={20} aria-hidden /></span>
                 <div className="min-w-0">
-                  <div className="font-display font-extrabold text-[16px] leading-tight">Your trends appear after your first chat</div>
-                  <p className="text-[13px] text-muted mt-0.5">Minutes, streak and words show up here.</p>
+                  <div className="font-display font-extrabold text-[16px] leading-tight">{t('progress.emptyTitle')}</div>
+                  <p className="text-[13px] text-muted mt-0.5">{t('progress.emptyBody')}</p>
                 </div>
               </div>
               <button onClick={() => navigate('/live')} className="grad-btn mt-3 w-full min-h-[44px] rounded-full font-display font-extrabold text-[14px] inline-flex items-center justify-center gap-2">
-                Start talking <ArrowRight size={15} aria-hidden />
+                {t('progress.startTalking')} <ArrowRight size={15} aria-hidden />
               </button>
             </Card>
           </motion.div>
@@ -246,25 +253,25 @@ export default function Progress() {
             <motion.div variants={item}>
               <Card className="!rounded-[24px] !p-4">
                 <div className="flex items-baseline justify-between gap-2">
-                  <span className="font-display font-extrabold text-[16px]">Minutes spoken</span>
-                  <span className="font-display font-extrabold text-[22px] text-mint tabular-nums">{total} <span className="text-[12px] font-bold text-muted">{range === 'week' ? 'this week' : 'this month'}</span></span>
+                  <span className="font-display font-extrabold text-[16px]">{t('progress.minutesSpoken')}</span>
+                  <span className="font-display font-extrabold text-[22px] text-mint tabular-nums">{total} <span className="text-[12px] font-bold text-muted">{range === 'week' ? t('progress.thisWeek') : t('progress.thisMonth')}</span></span>
                 </div>
                 <div className="mt-3"><MinutesBars key={range} {...chart} /></div>
               </Card>
             </motion.div>
 
             <motion.div variants={item} className="grid grid-cols-3 gap-2">
-              <Tile value={streak} unit={streak === 1 ? 'day' : 'days'} label="Streak" tone="amber" />
-              <Tile value={avgWpm} label="words / min" />
-              <Tile value={words} label="Words learned" tone="mint" />
+              <Tile value={streak} unit={t.plural('progress.day', streak)} label={t('progress.streak')} tone="amber" />
+              <Tile value={avgWpm} label={t('progress.wpm')} />
+              <Tile value={words} label={t('progress.wordsLearned')} tone="mint" />
             </motion.div>
           </>
         )}
 
         <motion.div variants={item} className="grid grid-cols-3 gap-2">
-          <LinkTile icon={<Route size={17} />} label="My plan" tint="bg-amber/15 text-amber" onClick={() => navigate('/plan')} />
-          <LinkTile icon={<List size={17} />} label="All chats" tint="bg-cyan/10 text-cyan" sub={empty ? 'Every chat, replayable' : `${sessions.length} conversation${sessions.length === 1 ? '' : 's'}`} onClick={() => navigate('/timeline')} />
-          <LinkTile icon={<Star size={17} fill="currentColor" />} label="Skill map" tint="bg-violet/15 text-violet" sub={masteredCount ? `${masteredCount} skill${masteredCount === 1 ? '' : 's'} mastered` : 'Master your first skill'} onClick={() => navigate('/galaxy')} />
+          <LinkTile icon={<Route size={17} />} label={t('progress.myPlan')} tint="bg-amber/15 text-amber" onClick={() => navigate('/plan')} />
+          <LinkTile icon={<List size={17} />} label={t('progress.allChats')} tint="bg-cyan/10 text-cyan" sub={empty ? t('progress.allChatsEmpty') : t.plural('progress.convos', sessions.length)} onClick={() => navigate('/timeline')} />
+          <LinkTile icon={<Star size={17} fill="currentColor" />} label={t('progress.skillMap')} tint="bg-violet/15 text-violet" sub={masteredCount ? t.plural('progress.mastered', masteredCount) : t('progress.masterFirst')} onClick={() => navigate('/galaxy')} />
         </motion.div>
 
         {/* what to do next: a local rule on the learner's own numbers */}
@@ -272,17 +279,17 @@ export default function Progress() {
           <Card className="!rounded-[24px] !p-4">
             <div className="flex items-center gap-3">
               <span className="w-10 h-10 rounded-full grid place-items-center bg-amber/15 text-amber shrink-0"><Lightbulb size={19} /></span>
-              <div className="font-display font-extrabold text-[16px]">What to do next</div>
+              <div className="font-display font-extrabold text-[16px]">{t('progress.next')}</div>
             </div>
-            <p className="mt-3 text-[14px] leading-snug text-ink/90">{tip ? tip.why : 'Play a few games or have a talk, and a suggestion based on your own results will appear here.'}</p>
+            <p className="mt-3 text-[14px] leading-snug text-ink/90">{tip ? tip.why : t('progress.nextEmpty')}</p>
             {tip && <div className="mt-3 flex flex-wrap gap-2"><Chip className="!text-cyan !border-cyan/60 font-semibold" icon={<ArrowRight size={15} />} onClick={() => navigate(tip.to)}>{tip.action}</Chip></div>}
-            <p className="mt-3 text-[12px] text-dim">A suggestion from your lowest score so far, not a full report.</p>
+            <p className="mt-3 text-[12px] text-dim">{t('progress.nextNote')}</p>
           </Card>
         </motion.div>
 
         {/* server-backed analytics */}
         {!server && sync === 'loading' && (
-          <motion.div variants={item} className="flex flex-col gap-3" aria-busy="true" aria-label="Loading your numbers">
+          <motion.div variants={item} className="flex flex-col gap-3" aria-busy="true" aria-label={t('progress.loading')}>
             <Skeleton className="h-[150px] w-full !rounded-[24px]" />
             <Skeleton className="h-[170px] w-full !rounded-[24px]" />
           </motion.div>
@@ -293,9 +300,9 @@ export default function Progress() {
               <span className="w-10 h-10 rounded-full grid place-items-center bg-rose/10 text-rose shrink-0"><WifiOff size={18} /></span>
               <div className="flex-1 min-w-0">
                 <div className="font-display font-bold text-[15px]">{failCopy(why, 'Your full numbers').title}</div>
-                <div className="text-[13px] text-muted">{why === 'unavailable' ? 'Your full numbers cannot be loaded from our server at the moment.' : why === 'offline' ? 'Connect to the internet to load your full numbers.' : 'No answer from our server.'} What is saved on this phone is still shown.</div>
+                <div className="text-[13px] text-muted">{why === 'unavailable' ? t('progress.failUnavailable') : why === 'offline' ? t('progress.failOffline') : t('progress.failUnreachable')} {t('progress.failSaved')}</div>
               </div>
-              <Chip icon={<RotateCcw size={15} />} onClick={() => setTries((n) => n + 1)}>Retry</Chip>
+              <Chip icon={<RotateCcw size={15} />} onClick={() => setTries((n) => n + 1)}>{t('progress.retry')}</Chip>
             </Card>
           </motion.div>
         )}
@@ -304,26 +311,26 @@ export default function Progress() {
             <motion.div variants={item}>
               <Card className="!rounded-[24px] !p-4">
                 <div className="flex items-center justify-between gap-2 min-h-[32px]">
-                  <div className="font-display font-extrabold text-[16px]">All time</div>
-                  {sync === 'offline' && <button onClick={() => setTries((n) => n + 1)} aria-label="Showing last saved numbers. Retry" className="min-h-[44px] -my-2 flex items-center"><Pill tone="amber" icon={<WifiOff size={14} />}>{why === 'offline' ? 'Offline · last saved' : 'Not updated · last saved'}</Pill></button>}
-                  {sync === 'loading' && <span className="text-[12px] text-dim">Updating…</span>}
+                  <div className="font-display font-extrabold text-[16px]">{t('progress.allTime')}</div>
+                  {sync === 'offline' && <button onClick={() => setTries((n) => n + 1)} aria-label={t('progress.lastSavedAria')} className="min-h-[44px] -my-2 flex items-center"><Pill tone="amber" icon={<WifiOff size={14} />}>{why === 'offline' ? t('progress.offlineSaved') : t('progress.notUpdatedSaved')}</Pill></button>}
+                  {sync === 'loading' && <span className="text-[12px] text-dim">{t('progress.updating')}</span>}
                 </div>
                 <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-5">
-                  <Num value={Math.round((stats.speakSeconds || 0) / 60)} unit="min" label="Speaking time" />
-                  <Num value={stats.words || 0} label="Words learned" />
-                  <Num value={server.streak || 0} unit={server.streak === 1 ? 'day' : 'days'} label="Streak" />
-                  <Num value={stats.calls || 0} label="Community calls" />
+                  <Num value={Math.round((stats.speakSeconds || 0) / 60)} unit={t('progress.min')} label={t('progress.speakingTime')} />
+                  <Num value={stats.words || 0} label={t('progress.wordsLearned')} />
+                  <Num value={server.streak || 0} unit={t.plural('progress.day', server.streak || 0)} label={t('progress.streak')} />
+                  <Num value={stats.calls || 0} label={t('progress.calls')} />
                 </div>
               </Card>
             </motion.div>
 
             <motion.div variants={item}>
               <Card className="!rounded-[24px] !p-4">
-                <div className="font-display font-extrabold text-[16px]">Accuracy</div>
+                <div className="font-display font-extrabold text-[16px]">{t('progress.accuracy')}</div>
                 <div className="mt-3 space-y-4">
-                  <Accuracy label="Grammar" value={pct(stats.bySkill?.grammar?.correct ?? 0, stats.bySkill?.grammar?.total ?? 0)} empty="No grammar games yet" />
-                  <Accuracy label="Pronunciation" value={pct(stats.bySkill?.pronunciation?.correct ?? 0, stats.bySkill?.pronunciation?.total ?? 0)} empty="No pronunciation rounds yet" />
-                  <Accuracy label={`Quizzes${stats.quizzes ? ` · ${stats.quizzes} played` : ''}`} value={pct(stats.quizCorrect || 0, stats.quizTotal || 0)} empty="No quizzes yet" />
+                  <Accuracy label={t('progress.skill.grammar')} value={pct(stats.bySkill?.grammar?.correct ?? 0, stats.bySkill?.grammar?.total ?? 0)} empty={t('progress.noGrammar')} />
+                  <Accuracy label={t('progress.skill.pronunciation')} value={pct(stats.bySkill?.pronunciation?.correct ?? 0, stats.bySkill?.pronunciation?.total ?? 0)} empty={t('progress.noPron')} />
+                  <Accuracy label={stats.quizzes ? t('progress.quizzesPlayed', { n: stats.quizzes }) : t('progress.quizzes')} value={pct(stats.quizCorrect || 0, stats.quizTotal || 0)} empty={t('progress.noQuizzes')} />
                 </div>
               </Card>
             </motion.div>
@@ -331,8 +338,8 @@ export default function Progress() {
             <motion.div variants={item}>
               <Card className="!rounded-[24px] !p-4">
                 <div className="flex items-baseline justify-between gap-2">
-                  <span className="font-display font-extrabold text-[16px]">XP, last 7 days</span>
-                  <span className="font-display font-extrabold text-[22px] text-mint tabular-nums">{xpWeek.reduce((a, b) => a + b, 0)} <span className="text-[12px] font-bold text-muted">XP · {server.todayXp || 0} today</span></span>
+                  <span className="font-display font-extrabold text-[16px]">{t('progress.xp7')}</span>
+                  <span className="font-display font-extrabold text-[22px] text-mint tabular-nums">{xpWeek.reduce((a, b) => a + b, 0)} <span className="text-[12px] font-bold text-muted">{t('progress.xpToday', { n: server.todayXp || 0 })}</span></span>
                 </div>
                 <div className="mt-3"><MinutesBars values={xpWeek} labels={dayLabels} highlight={6} unit="XP" /></div>
               </Card>
@@ -343,14 +350,14 @@ export default function Progress() {
         {fluency.length > 0 && (
           <motion.div variants={item}>
             <Card className="!rounded-[24px] !p-4">
-              <div className="font-display font-extrabold text-[16px]">Fluency trend</div>
+              <div className="font-display font-extrabold text-[16px]">{t('progress.fluency')}</div>
               <div className="flex items-baseline gap-1.5 mt-2">
                 <span className="font-display font-extrabold text-[40px] leading-none tabular-nums">{Math.round(fluency[fluency.length - 1])}</span>
                 <span className="text-[13px] text-muted">
-                  {fluency.length < 2 ? 'in your latest talk · the trend starts after one more' : fluencyDelta > 0 ? `up ${fluencyDelta} over your last ${fluency.length} talks` : fluencyDelta < 0 ? `${-fluencyDelta} lower than ${fluency.length} talks ago · keep going` : `steady over your last ${fluency.length} talks`}
+                  {fluency.length < 2 ? t('progress.fluOne') : fluencyDelta > 0 ? t('progress.fluUp', { d: fluencyDelta, n: fluency.length }) : fluencyDelta < 0 ? t('progress.fluDown', { d: -fluencyDelta, n: fluency.length }) : t('progress.fluSteady', { n: fluency.length })}
                 </span>
               </div>
-              <div className="mt-3"><TrendLine values={fluency} label="Fluency score per conversation, oldest first" /></div>
+              <div className="mt-3"><TrendLine values={fluency} label={t('progress.fluAria')} /></div>
             </Card>
           </motion.div>
         )}
@@ -358,14 +365,14 @@ export default function Progress() {
         {!empty && radar && (
           <motion.div variants={item}>
             <Card className="!rounded-[24px] !p-4">
-              <div className="font-display font-extrabold text-[16px] mb-1">Skill shape</div>
+              <div className="font-display font-extrabold text-[16px] mb-1">{t('progress.skillShape')}</div>
               <SkillRadar skills={radar} />
-              {dna?.focus && <p className="text-[13px] text-muted text-center mt-1">Focus next: <span className="text-ink font-semibold">{dna.focus}</span></p>}
+              {dna?.focus && <p className="text-[13px] text-muted text-center mt-1">{t('progress.focusNext')} <span className="text-ink font-semibold">{dna.focus}</span></p>}
             </Card>
           </motion.div>
         )}
 
-        {empty && <motion.p variants={item} className="text-[13px] text-dim text-center flex items-center justify-center gap-1.5 mt-1"><MessageCircle size={14} /> Two minutes of talking is enough to start.</motion.p>}
+        {empty && <motion.p variants={item} className="text-[13px] text-dim text-center flex items-center justify-center gap-1.5 mt-1"><MessageCircle size={14} /> {t('progress.twoMinutes')}</motion.p>}
       </motion.div>
     </Screen>
   );

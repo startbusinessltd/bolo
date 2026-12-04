@@ -7,6 +7,7 @@ import { MiniOrb } from '@/components/Orb';
 import { companionById, scenarioById } from '@/lib/data';
 import { PLAY_BUILD } from '@/lib/config';
 import { haptic, useStore } from '@/lib/store';
+import { useT } from '@/lib/i18n';
 import { HeroPhoto, LockBadge } from './parts/ExploreParts';
 
 type Difficulty = 'easy' | 'normal' | 'hard';
@@ -30,6 +31,7 @@ function Stack<T extends string>({ label, options, value, onChange, on }: { labe
 export default function ScenarioBrief() {
   const { id = '' } = useParams();
   const navigate = useNavigate();
+  const t = useT();
   const s = scenarioById(id);
   const companion = companionById(s.companionId);
   const plan = useStore((st) => st.plan);
@@ -42,8 +44,8 @@ export default function ScenarioBrief() {
   return (
     <Screen pad={false} footer={
       <div>
-        <Button icon={<DoorOpen size={18} />} onClick={enter}>Enter the room</Button>
-        <p className="text-center text-[12px] text-muted mt-2.5">Each mission ticks off as you talk.</p>
+        <Button icon={<DoorOpen size={18} />} onClick={enter}>{t('scenariobrief.enter')}</Button>
+        <p className="text-center text-[12px] text-muted mt-2.5">{t('scenariobrief.ticksNote')}</p>
       </div>
     }>
       <motion.div variants={stagger} initial="hidden" animate="show" className="pb-6">
@@ -51,7 +53,7 @@ export default function ScenarioBrief() {
         <HeroPhoto image={s.image} alt={s.title} height={290} onBack={() => goBack(navigate)}
           right={<span className="flex items-center gap-2">
             {showPro && <LockBadge />}
-            <span className="h-8 px-3 rounded-full bg-black/55 text-violet text-[11px] font-extrabold tracking-[0.06em] uppercase inline-flex items-center whitespace-nowrap">{showPro ? '' : 'Roleplay · '}{s.level} · {s.minutes} min</span>
+            <span className="h-8 px-3 rounded-full bg-black/55 text-violet text-[11px] font-extrabold tracking-[0.06em] uppercase inline-flex items-center whitespace-nowrap">{showPro ? '' : `${t('explore.tag.roleplay')} · `}{s.level} · {t('goal.minutes', { n: s.minutes })}</span>
           </span>}>
           <h1 className="font-display font-extrabold text-[32px] leading-[1.05] tracking-tight">{s.title}</h1>
           <span className="text-[15px] font-semibold text-ink/75 mt-1 flex items-center gap-1.5"><MapPin size={14} className="text-cyan" />{s.place}</span>
@@ -64,7 +66,7 @@ export default function ScenarioBrief() {
           <motion.div variants={item} className="glass rounded-[24px] p-3 flex items-center gap-3">
             <span className="w-11 h-11 rounded-full grad-btn grid place-items-center shrink-0"><User size={20} /></span>
             <div className="flex-1 min-w-0">
-              <div className="eyebrow !text-[11px]">You</div>
+              <div className="eyebrow !text-[11px]">{t('scenariobrief.you')}</div>
               <div className="font-display font-bold text-[14px] leading-tight mt-0.5 line-clamp-2">{s.you}</div>
             </div>
             <ArrowLeftRight size={18} className="text-dim shrink-0" aria-hidden />
@@ -77,8 +79,8 @@ export default function ScenarioBrief() {
 
           <motion.div variants={item} className="glass rounded-[24px] p-5 space-y-3.5">
             <div className="flex items-baseline justify-between gap-3">
-              <div className="eyebrow !text-amber">Your mission</div>
-              <span className="text-[12px] text-muted">Ticks while you talk</span>
+              <div className="eyebrow !text-amber">{t('scenariobrief.mission')}</div>
+              <span className="text-[12px] text-muted">{t('scenariobrief.ticks')}</span>
             </div>
             {s.missions.map((m, i) => (
               <div key={m} className="flex items-center gap-3">
@@ -89,8 +91,8 @@ export default function ScenarioBrief() {
           </motion.div>
 
           <motion.div variants={item} className="grid grid-cols-2 gap-3">
-            <Stack<Difficulty> label="Difficulty" value={difficulty} onChange={setDifficulty} on="bg-ink text-bg" options={[{ value: 'easy', label: 'Easy' }, { value: 'normal', label: 'Normal' }, { value: 'hard', label: 'Hard' }]} />
-            <Stack<Mood> label={`${companion.name}'s mood`} value={mood} onChange={setMood} on="grad-btn" options={[{ value: 'friendly', label: 'Friendly' }, { value: 'formal', label: 'Formal' }, { value: 'tough', label: 'Tough' }]} />
+            <Stack<Difficulty> label={t('scenariobrief.difficulty')} value={difficulty} onChange={setDifficulty} on="bg-ink text-bg" options={[{ value: 'easy', label: t('scenariobrief.easy') }, { value: 'normal', label: t('scenariobrief.normal') }, { value: 'hard', label: t('scenariobrief.hard') }]} />
+            <Stack<Mood> label={t('scenariobrief.mood', { name: companion.name })} value={mood} onChange={setMood} on="grad-btn" options={[{ value: 'friendly', label: t('scenariobrief.friendly') }, { value: 'formal', label: t('scenariobrief.formal') }, { value: 'tough', label: t('scenariobrief.tough') }]} />
           </motion.div>
         </div>
       </motion.div>

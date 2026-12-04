@@ -49,7 +49,7 @@ export default function LearningDna() {
   const pickNote = best !== weakest && pick === best ? 'Your strongest skill' : best !== weakest && pick === weakest ? 'Most room to grow' : 'Your score';
 
   return (
-    <Screen back footer={<Button onClick={() => navigate('/account')}>Save my progress</Button>}>
+    <Screen back footer={<Button onClick={() => navigate(useStore.getState().onboarded ? '/home' : '/account', { replace: useStore.getState().onboarded })}>Save my progress</Button>}>
       <Aurora />
       <motion.div variants={stagger} initial="hidden" animate="show" className="pb-6 flex flex-col gap-4">
         <StepBar step={5} />

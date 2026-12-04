@@ -5,22 +5,24 @@ import { useNavigate } from 'react-router-dom';
 import { Button, Pill, Screen, Sheet, goBack, spring } from '@/components/ui';
 import { SKILL_CLUSTERS } from '@/lib/data';
 import { haptic, useStore } from '@/lib/store';
+import { useT, type Key } from '@/lib/i18n';
 
 type StarState = 'mastered' | 'growing' | 'locked';
 interface Star { name: string; cluster: string; clusterId: string; state: StarState; }
 interface ClusterNode { id: string; label: string; stars: Star[]; done: number; }
 
-const TONE: Record<StarState, { label: string; pill: 'mint' | 'accent' | 'neutral' }> = {
-  mastered: { label: 'Mastered', pill: 'mint' },
-  growing: { label: 'Growing', pill: 'accent' },
-  locked: { label: 'Locked', pill: 'neutral' },
+const TONE: Record<StarState, { label: Key; pill: 'mint' | 'accent' | 'neutral' }> = {
+  mastered: { label: 'galaxy.mastered', pill: 'mint' },
+  growing: { label: 'galaxy.growing', pill: 'accent' },
+  locked: { label: 'galaxy.locked', pill: 'neutral' },
 };
-const DESCRIBE: Record<string, (s: string) => string> = {
-  grammar: (s) => `Use ${s.toLowerCase()} correctly without stopping to think.`,
-  smalltalk: (s) => `Keep an easy, friendly chat going about ${s.toLowerCase()}.`,
-  career: (s) => `Sound confident and clear when it comes to ${s.toLowerCase()}.`,
-  travel: (s) => `Handle real ${s.toLowerCase()} situations on a trip.`,
-  sound: (s) => `Train your mouth and ear for ${s.toLowerCase()}.`,
+/** One line per cluster; {skill} is the skill name in lower case. */
+const DESCRIBE: Record<string, Key> = {
+  grammar: 'galaxy.desc.grammar',
+  smalltalk: 'galaxy.desc.smalltalk',
+  career: 'galaxy.desc.career',
+  travel: 'galaxy.desc.travel',
+  sound: 'galaxy.desc.sound',
 };
 /** Each cluster's colour (theme tokens only): solid bubble, soft label tint, bar and outline. */
 const HUE: Record<string, { solid: string; soft: string; text: string; border: string; bar: string }> = {
@@ -61,6 +63,7 @@ function Mark({ state }: { state: StarState }) {
 
 export default function Galaxy() {
   const navigate = useNavigate();
+  const t = useT();
   const reduce = useReducedMotion();
   const mastered = useStore((s) => s.mastered);
   const [picked, setPicked] = useState<Star | null>(null);
@@ -90,18 +93,18 @@ export default function Galaxy() {
     <Screen>
       <div className="flex flex-col gap-3 pt-1 pb-6">
         <div className="flex items-center gap-3.5">
-          <motion.button whileTap={{ scale: 0.92 }} onClick={() => { haptic(); goBack(navigate); }} aria-label="Back" className="glass w-11 h-11 rounded-[14px] grid place-items-center shrink-0"><ChevronLeft size={22} /></motion.button>
+          <motion.button whileTap={{ scale: 0.92 }} onClick={() => { haptic(); goBack(navigate); }} aria-label={t('welcome.back')} className="glass w-11 h-11 rounded-[14px] grid place-items-center shrink-0"><ChevronLeft size={22} /></motion.button>
           <div className="min-w-0">
-            <h1 className="font-display font-extrabold text-[24px] leading-tight tracking-tight">Skill Galaxy</h1>
-            <p className="text-[13px] text-muted"><b className="text-amber font-extrabold tabular-nums">{doneCount}</b> of {all.length} skills mastered</p>
+            <h1 className="font-display font-extrabold text-[24px] leading-tight tracking-tight">{t('galaxy.title')}</h1>
+            <p className="text-[13px] text-muted">{t.rich('galaxy.doneOf', { done: <b className="text-amber font-extrabold tabular-nums">{doneCount}</b>, total: all.length })}</p>
           </div>
         </div>
-        <div className="h-2 rounded-full bg-ink/10 overflow-hidden" role="progressbar" aria-label="Skills mastered" aria-valuenow={doneCount} aria-valuemin={0} aria-valuemax={all.length}>
+        <div className="h-2 rounded-full bg-ink/10 overflow-hidden" role="progressbar" aria-label={t('galaxy.skillsMastered')} aria-valuenow={doneCount} aria-valuemin={0} aria-valuemax={all.length}>
           <motion.div className="h-full rounded-full bg-violet" initial={{ width: 0 }} animate={{ width: `${(doneCount / Math.max(1, all.length)) * 100}%` }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} />
         </div>
 
         {/* cluster bubbles */}
-        <div className="relative h-[340px] -mx-1" role="group" aria-label="Skill clusters. Tap one">
+        <div className="relative h-[340px] -mx-1" role="group" aria-label={t('galaxy.clustersAria')}>
           {DUST.map(([x, y, s, filled], i) => (
             <motion.span key={i} aria-hidden className={`absolute rounded-full ${filled ? 'bg-violet/40' : 'border-2 border-violet/60'}`} style={{ left: `${x}%`, top: `${y}%`, width: s, height: s }}
               animate={reduce || !filled ? undefined : { opacity: [0.4, 1, 0.4] }} transition={{ duration: 3, repeat: Infinity, delay: i * 0.4, ease: 'easeInOut' }} />
@@ -113,7 +116,7 @@ export default function Galaxy() {
             const size = 64 + Math.round((c.done / Math.max(1, c.stars.length)) * 34);
             const fresh = c.done === 0;
             return (
-              <motion.button key={c.id} whileTap={{ scale: 0.94 }} transition={spring} aria-pressed={on} aria-label={`${c.label}: ${c.done} of ${c.stars.length} mastered`}
+              <motion.button key={c.id} whileTap={{ scale: 0.94 }} transition={spring} aria-pressed={on} aria-label={`${c.label}: ${t('galaxy.doneOfShort', { done: c.done, total: c.stars.length })}`}
                 onClick={() => { haptic(); setSel(i); }}
                 className="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-2.5" style={{ left: `${x}%`, top: `${y}%` }}>
                 <span className={`rounded-full grid place-items-center font-display font-extrabold text-[14px] tabular-nums ${fresh ? `border-[2.5px] border-dashed ${ch.border} ${ch.soft} ${ch.text}` : `${ch.solid} text-white`} ${on ? 'ring-4 ring-surface shadow-glow' : ''}`} style={{ width: size, height: size }}>
@@ -126,32 +129,32 @@ export default function Galaxy() {
         </div>
 
         <div className="flex justify-center gap-4 text-[12px] font-bold text-muted">
-          {(['mastered', 'growing', 'locked'] as StarState[]).map((st) => <span key={st} className="inline-flex items-center gap-1.5"><Mark state={st} />{TONE[st].label}</span>)}
+          {(['mastered', 'growing', 'locked'] as StarState[]).map((st) => <span key={st} className="inline-flex items-center gap-1.5"><Mark state={st} />{t(TONE[st].label)}</span>)}
         </div>
 
         {/* next unlock in the selected cluster */}
         {nextUp ? (
           <div className="grad-btn rounded-[26px] p-4 flex flex-col gap-2.5">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[12px] font-extrabold tracking-[0.08em] uppercase text-white/85">{cur.label} · Next unlock</span>
-              <span className="text-[12px] font-bold text-white/75 tabular-nums">{cur.done} of {cur.stars.length} mastered</span>
+              <span className="text-[12px] font-extrabold tracking-[0.08em] uppercase text-white/85">{cur.label} · {t('galaxy.nextUnlock')}</span>
+              <span className="text-[12px] font-bold text-white/75 tabular-nums">{t('galaxy.doneOfShort', { done: cur.done, total: cur.stars.length })}</span>
             </div>
             <div className="font-display font-extrabold text-[19px] leading-tight">{nextUp.name}</div>
             <div className="h-2 rounded-full bg-white/25 overflow-hidden"><div className="h-full rounded-full bg-white" style={{ width: `${(cur.done / Math.max(1, cur.stars.length)) * 100}%` }} /></div>
-            <p className="text-[12px] text-white/80">Finish two chats on this topic to master it.</p>
+            <p className="text-[12px] text-white/80">{t('galaxy.finishTwo')}</p>
             <button onClick={() => { haptic(); practise(nextUp); }} className="btn-mango min-h-[52px] rounded-[16px] font-display font-extrabold text-[16px] inline-flex items-center justify-center gap-2 mt-1 mb-1">
-              <Play size={17} aria-hidden fill="currentColor" />Practise 2 min
+              <Play size={17} aria-hidden fill="currentColor" />{t('galaxy.practise2')}
             </button>
           </div>
         ) : (
-          <div className="glass rounded-[24px] p-4 flex items-center justify-center gap-2 font-display font-bold"><Check size={18} className="text-mint" aria-hidden />Every {cur.label.toLowerCase()} skill mastered</div>
+          <div className="glass rounded-[24px] p-4 flex items-center justify-center gap-2 font-display font-bold"><Check size={18} className="text-mint" aria-hidden />{t('galaxy.everyMastered', { cluster: cur.label.toLowerCase() })}</div>
         )}
         {/* the selected cluster's skills */}
         <div className="glass rounded-[24px] p-4">
           <div className="font-display font-extrabold text-[16px] mb-3">{cur.label}</div>
           <div className="flex flex-wrap gap-2">
             {cur.stars.map((s) => (
-              <motion.button key={s.name} whileTap={{ scale: 0.95 }} transition={spring} onClick={() => { haptic(); pick(s); }} aria-label={`${s.name}, ${TONE[s.state].label}`}
+              <motion.button key={s.name} whileTap={{ scale: 0.95 }} transition={spring} onClick={() => { haptic(); pick(s); }} aria-label={`${s.name}, ${t(TONE[s.state].label)}`}
                 className={`min-h-[44px] px-3.5 rounded-full inline-flex items-center gap-1.5 text-[14px] font-semibold ${s.state === 'mastered' ? `${h.soft} ${h.text}` : s.state === 'growing' ? `border-2 ${h.border} ${h.text}` : 'bg-ink/5 text-dim'}`}>
                 <StateIcon state={s.state} />{s.name}
               </motion.button>
@@ -169,11 +172,11 @@ export default function Galaxy() {
               <div className="flex-1 min-w-0">
                 <h2 className="font-display font-extrabold text-2xl leading-tight">{shown.name}</h2>
               </div>
-              <Pill tone={TONE[shown.state].pill} icon={<StateIcon state={shown.state} />}>{TONE[shown.state].label}</Pill>
+              <Pill tone={TONE[shown.state].pill} icon={<StateIcon state={shown.state} />}>{t(TONE[shown.state].label)}</Pill>
             </div>
-            <p className="text-muted">{(DESCRIBE[shown.clusterId] ?? DESCRIBE.grammar)(shown.name)}</p>
-            <p className="text-[13px] text-muted">{shown.state === 'mastered' ? 'Mastered. A quick practice keeps it fresh.' : 'Finish two chats on this topic to master it.'}</p>
-            <Button icon={<Play size={18} />} onClick={() => practise(shown)}>2-minute practice</Button>
+            <p className="text-muted">{t(DESCRIBE[shown.clusterId] ?? DESCRIBE.grammar, { skill: shown.name.toLowerCase() })}</p>
+            <p className="text-[13px] text-muted">{shown.state === 'mastered' ? t('galaxy.masteredKeep') : t('galaxy.finishTwo')}</p>
+            <Button icon={<Play size={18} />} onClick={() => practise(shown)}>{t('galaxy.practice2')}</Button>
           </div>
         )}
       </Sheet>

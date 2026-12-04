@@ -7,6 +7,7 @@ import { api, type Explain } from '@/lib/api';
 import { companionById, langByCode } from '@/lib/data';
 import { haptic, useStore, type Correction } from '@/lib/store';
 import { ensureMic, listenOnce, speak, stopListening, stopSpeaking } from '@/lib/voice';
+import { t as tNow, useT } from '@/lib/i18n';
 
 /** Font stack that renders Devanagari and other native scripts cleanly. */
 export const NATIVE_FONT = { fontFamily: "'Noto Sans Devanagari', Inter, sans-serif" } as const;
@@ -31,6 +32,7 @@ export interface ExplainSheetProps { open: boolean; onClose: () => void; correct
 type CheckState = 'idle' | 'listening' | 'checking' | 'ok' | 'almost' | 'nomic';
 
 export function ExplainSheet({ open, onClose, correction, lastTutor, lastUser }: ExplainSheetProps) {
+  const tl = useT();
   const learnLang = useStore((s) => s.learnLang);
   const explainLang = useStore((s) => s.explainLang);
   const voice = companionById(useStore((s) => s.companionId)).voice;
@@ -53,7 +55,7 @@ export function ExplainSheet({ open, onClose, correction, lastTutor, lastUser }:
       .catch(() => {
         if (id !== req.current) return;
         // Graceful fallback: the correction itself is already a small explanation.
-        if (a.correction) setData({ title: 'Quick fix', rule: a.correction.note || `Say: ${a.correction.right}`, examples: [a.correction.right], tryThis: a.correction.right });
+        if (a.correction) setData({ title: tNow('explain.quickFix'), rule: a.correction.note || tNow('explain.say', { text: a.correction.right }), examples: [a.correction.right], tryThis: a.correction.right });
         else setFailed(true);
       })
       .finally(() => { if (id === req.current) setLoading(false); });
@@ -87,7 +89,7 @@ export function ExplainSheet({ open, onClose, correction, lastTutor, lastUser }:
   };
 
   return (
-    <Sheet open={open} onClose={close} title={`Quick explain · ${langByCode(explainLang).native}`}>
+    <Sheet open={open} onClose={close} title={tl('explain.title', { lang: langByCode(explainLang).native })}>
       {/* the fix being explained, big and clear */}
       {correction && correction.right && (
         <div className="grad-btn rounded-[22px] px-4 py-4 mb-4 flex items-center justify-center gap-3 flex-wrap text-center" style={NATIVE_FONT}>
@@ -98,7 +100,7 @@ export function ExplainSheet({ open, onClose, correction, lastTutor, lastUser }:
       )}
 
       {loading && (
-        <div className="space-y-3 pb-2" aria-busy="true" aria-label="Loading explanation">
+        <div className="space-y-3 pb-2" aria-busy="true" aria-label={tl('explain.loading')}>
           <Skeleton className="h-7 w-2/3" />
           <Skeleton className="h-20 w-full" />
           <Skeleton className="h-14 w-full !rounded-[18px]" />
@@ -108,8 +110,8 @@ export function ExplainSheet({ open, onClose, correction, lastTutor, lastUser }:
 
       {!loading && failed && (
         <div className="py-6 text-center space-y-4">
-          <p className="text-muted">Could not load the explanation right now.</p>
-          <Chip icon={<RotateCcw size={16} />} onClick={() => setAttempt((n) => n + 1)}>Try again</Chip>
+          <p className="text-muted">{tl('explain.failed')}</p>
+          <Chip icon={<RotateCcw size={16} />} onClick={() => setAttempt((n) => n + 1)}>{tl('explain.tryAgain')}</Chip>
         </div>
       )}
 
@@ -117,7 +119,7 @@ export function ExplainSheet({ open, onClose, correction, lastTutor, lastUser }:
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} className="space-y-3.5">
           <div className="flex items-start gap-3">
             <h2 className="flex-1 font-display font-extrabold text-[22px] leading-tight tracking-tight" style={NATIVE_FONT}>{data.title}</h2>
-            <IconButton label="Listen to the explanation" onClick={playRule} className="!bg-cyan/10 !text-cyan !border-transparent"><Volume2 size={20} /></IconButton>
+            <IconButton label={tl('explain.listen')} onClick={playRule} className="!bg-cyan/10 !text-cyan !border-transparent"><Volume2 size={20} /></IconButton>
           </div>
           <p className="text-[16px] leading-[1.7] text-ink/90" style={NATIVE_FONT}>{data.rule}</p>
 
@@ -125,7 +127,7 @@ export function ExplainSheet({ open, onClose, correction, lastTutor, lastUser }:
             <div className="space-y-2">
               {data.examples.slice(0, 4).map((ex, i) => (
                 <div key={i} className="bg-violet/10 rounded-[18px] pl-2.5 pr-3 py-2.5 flex items-center gap-3">
-                  <motion.button whileTap={{ scale: 0.9 }} transition={spring} onClick={() => { haptic(); playExample(ex); }} aria-label={`Play example ${i + 1}`} title={`Play example ${i + 1}`}
+                  <motion.button whileTap={{ scale: 0.9 }} transition={spring} onClick={() => { haptic(); playExample(ex); }} aria-label={tl('explain.playExample', { n: i + 1 })} title={tl('explain.playExample', { n: i + 1 })}
                     className="btn-mango !shadow-none w-11 h-11 rounded-full grid place-items-center shrink-0"><Play size={15} fill="currentColor" /></motion.button>
                   <span className="flex-1 text-[15px] font-bold leading-snug" style={NATIVE_FONT}>{ex}</span>
                 </div>
@@ -135,20 +137,20 @@ export function ExplainSheet({ open, onClose, correction, lastTutor, lastUser }:
 
           {data.tryThis && (
             <div className={`rounded-[20px] p-3 flex items-center gap-3.5 border-[1.5px] border-dashed transition-colors ${check === 'ok' ? 'border-mint/60 bg-mint/10' : 'border-cyan/50 bg-cyan/5'}`}>
-              <motion.button aria-label={check === 'listening' ? 'Stop recording' : 'Say it now'} whileTap={{ scale: 0.9 }} transition={spring} onClick={() => { haptic(); void sayIt(); }}
+              <motion.button aria-label={check === 'listening' ? tl('explain.stop') : tl('explain.sayNow')} whileTap={{ scale: 0.9 }} transition={spring} onClick={() => { haptic(); void sayIt(); }}
                 className={`w-12 h-12 rounded-full grid place-items-center shrink-0 ${check === 'ok' || check === 'listening' ? 'bg-mint/15 text-mint border border-mint/60' : 'grad-btn'}`}>
                 {check === 'ok' ? <Check size={22} strokeWidth={2.6} /> : <Mic size={21} />}
               </motion.button>
               <div className="flex-1 min-w-0">
-                <div className="font-display font-extrabold text-[15px]">Say it once to lock it in</div>
+                <div className="font-display font-extrabold text-[15px]">{tl('explain.lockIn')}</div>
                 <div className="text-[13px] text-muted mt-0.5" style={NATIVE_FONT}>“{data.tryThis}”</div>
                 <div className="min-h-[20px] mt-1 text-[13px]" aria-live="polite">
                   <AnimatePresence mode="wait">
                     {check === 'listening' && <motion.div key="l" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex justify-start"><Wave bars={16} height={20} color="rgb(var(--mint))" /></motion.div>}
-                    {check === 'checking' && <motion.span key="c" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="text-muted">Checking…</motion.span>}
-                    {check === 'ok' && <motion.span key="o" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="text-mint font-medium">Perfect — you said it.</motion.span>}
-                    {check === 'almost' && <motion.span key="a" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="text-amber">{heard ? `Almost — heard “${heard}”` : 'Almost — try once more'}</motion.span>}
-                    {check === 'nomic' && <motion.span key="n" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="text-amber">Mic is off — listen and repeat aloud.</motion.span>}
+                    {check === 'checking' && <motion.span key="c" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="text-muted">{tl('explain.checking')}</motion.span>}
+                    {check === 'ok' && <motion.span key="o" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="text-mint font-medium">{tl('explain.ok')}</motion.span>}
+                    {check === 'almost' && <motion.span key="a" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="text-amber">{heard ? tl('explain.almostHeard', { text: heard }) : tl('explain.almost')}</motion.span>}
+                    {check === 'nomic' && <motion.span key="n" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="text-amber">{tl('explain.noMic')}</motion.span>}
                   </AnimatePresence>
                 </div>
               </div>
@@ -157,7 +159,7 @@ export function ExplainSheet({ open, onClose, correction, lastTutor, lastUser }:
         </motion.div>
       )}
 
-      <Button className="mt-5" onClick={close}>Got it — back to the call</Button>
+      <Button className="mt-5" onClick={close}>{tl('explain.back')}</Button>
     </Sheet>
   );
 }

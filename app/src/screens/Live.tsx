@@ -8,9 +8,10 @@ import type { Teach } from '@/lib/api';
 import { SCENARIOS, companionById, langByCode, scenarioById } from '@/lib/data';
 import { logEvent } from '@/lib/events';
 import { haptic, useStore, type Correction, type Session, type Turn } from '@/lib/store';
-import { DAILY_LIMIT_TEXT, micLevel, micProblem, releaseMic, useConversation } from '@/lib/voice';
+import { micLevel, micProblem, releaseMic, useConversation } from '@/lib/voice';
 import { ExplainSheet, NATIVE_FONT } from './parts/CoreExplainSheet';
 import { CorrectionCard, CorrectionModeSheet, TeachCard, cleanTeach } from './parts/TutorParts';
+import { useT } from '@/lib/i18n';
 
 const mmss = (s: number) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 /** A talk counts once the tutor has answered the learner at least once (a line that never got an answer is not a talk). */
@@ -18,6 +19,7 @@ const wasTalk = (turns: Turn[]) => turns.some((t, i) => t.role === 'assistant' &
 const FALLBACK_HINTS = ['Could you say that again?', 'Can you speak a little slower?', 'What does that mean?'];
 
 export default function Live() {
+  const tl = useT();
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const storeCompanionId = useStore((s) => s.companionId);
@@ -36,7 +38,8 @@ export default function Live() {
   const difficulty = params.get('difficulty') || 'normal';
   const mood = params.get('mood') || 'friendly';
   const companion = companionById(params.get('companion') || scenario?.companionId || storeCompanionId);
-  const topicLabel = scenario ? scenario.title : topic || 'Free talk';
+  const topicLabel = scenario ? scenario.title : topic || 'Free talk';   // stored with the talk (English); shown translated below
+  const shownTopic = scenario ? scenario.title : topic || tl('live.freeTalk');
 
   // Built once per call so the tutor brief does not shift mid-conversation.
   const context = useMemo(() => {
@@ -194,31 +197,31 @@ export default function Live() {
   };
 
   const orbTap = () => { if (!started) begin(); else if (trouble === 'limit') return; else if (trouble) void c.retry(); else if (hold || c.phase === 'paused') resumeCall(); else c.interrupt(); };
-  const orbLabel = !started ? 'Start talking' : trouble === 'limit' ? 'Talk time used up' : trouble ? 'Try again' : hold ? 'Resume' : c.phase === 'listening' ? 'Tap when you are done' : 'Tap to interrupt';
+  const orbLabel = !started ? tl('live.startTalking') : trouble === 'limit' ? tl('live.orbLimit') : trouble ? tl('live.tryAgain') : hold ? tl('live.resume') : c.phase === 'listening' ? tl('live.orbDone') : tl('live.orbInterrupt');
 
   const mp = micProblem();
-  const micMsg = mp === 'busy' ? 'Another app is using the microphone. Close it and try again.'
-    : mp === 'missing' ? 'No microphone found on this phone.'
-    : mp === 'denied' ? 'Microphone is off for Bolo. Turn it on in Settings, or tap the answer buttons.'
-    : 'The microphone is not working. You can still tap the answer buttons.';
+  const micMsg = mp === 'busy' ? tl('live.micBusy')
+    : mp === 'missing' ? tl('live.micMissing')
+    : mp === 'denied' ? tl('live.micDenied')
+    : tl('live.micBroken');
 
-  const status = !started ? 'Tap to start talking'
-    : trouble === 'limit' ? DAILY_LIMIT_TEXT
-    : trouble === 'offline' ? `Your phone is offline. ${companion.name} cannot hear you.`
-    : trouble === 'unreachable' ? `Cannot reach ${companion.name}. Check your internet.`
-    : trouble ? `${companion.name} is not available right now.`
-    : connecting ? `Connecting to ${companion.name}…`
-    : hold ? 'Paused — tap the photo to resume'
-    : c.phase === 'listening' ? 'Listening…'
-    : c.phase === 'thinking' ? 'Thinking…'
-    : c.phase === 'speaking' ? `${companion.name} is speaking — tap to interrupt`
-    : c.phase === 'paused' ? 'Paused — tap the photo to resume'
-    : c.micOk ? 'One moment…' : 'Tap a reply below';
+  const status = !started ? tl('live.stStart')
+    : trouble === 'limit' ? tl('live.stLimit')
+    : trouble === 'offline' ? tl('live.stOffline', { name: companion.name })
+    : trouble === 'unreachable' ? tl('live.stUnreachable', { name: companion.name })
+    : trouble ? tl('live.stUnavailable', { name: companion.name })
+    : connecting ? tl('live.stConnecting', { name: companion.name })
+    : hold ? tl('live.stPaused')
+    : c.phase === 'listening' ? tl('live.stListening')
+    : c.phase === 'thinking' ? tl('live.stThinking')
+    : c.phase === 'speaking' ? tl('live.stSpeaking', { name: companion.name })
+    : c.phase === 'paused' ? tl('live.stPaused')
+    : c.micOk ? tl('live.stMoment') : tl('live.stTapReply');
 
-  const banner = trouble ? { key: 'net', tone: 'amber', icon: <WifiOff size={16} />, text: trouble === 'limit' ? 'Talk time used up for today' : trouble === 'offline' ? 'No internet connection' : trouble === 'unreachable' ? 'No answer from Bolo' : 'Tutor not available' }
-    : !live ? null : !c.micOk ? { key: 'mic', tone: 'amber', icon: <MicOff size={16} />, text: 'Mic is off — tap mode' }
-    : c.misses === 1 ? { key: 'miss', tone: 'ink', icon: <Mic size={16} />, text: "Didn't catch that — try again" }
-    : correctionMode === 'summary' && notesSaved > 0 ? { key: 'notes', tone: 'ink', icon: <NotebookPen size={15} />, text: `${notesSaved} ${notesSaved === 1 ? 'note' : 'notes'} saved for the end` } : null;
+  const banner = trouble ? { key: 'net', tone: 'amber', icon: <WifiOff size={16} />, text: trouble === 'limit' ? tl('live.banLimit') : trouble === 'offline' ? tl('live.banOffline') : trouble === 'unreachable' ? tl('live.banUnreachable') : tl('live.banUnavailable') }
+    : !live ? null : !c.micOk ? { key: 'mic', tone: 'amber', icon: <MicOff size={16} />, text: tl('live.banMic') }
+    : c.misses === 1 ? { key: 'miss', tone: 'ink', icon: <Mic size={16} />, text: tl('live.banMiss') }
+    : correctionMode === 'summary' && notesSaved > 0 ? { key: 'notes', tone: 'ink', icon: <NotebookPen size={15} />, text: tl.plural('live.notesSaved', notesSaved) } : null;
 
   const doneCount = missionsDone.filter(Boolean).length;
   const firstOpen = scenario ? scenario.missions.findIndex((_, i) => missionsDone[i] !== true) : 0;
@@ -240,30 +243,30 @@ export default function Live() {
         <div className="shrink-0 px-4 pt-[max(14px,env(safe-area-inset-top))] flex items-center gap-2 min-h-[56px]">
           <AnimatePresence mode="popLayout" initial={false}>
             {started ? (
-              <motion.div key="live" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={spring} role="timer" aria-label={`Live ${mmss(c.seconds)}`}
+              <motion.div key="live" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={spring} role="timer" aria-label={tl('live.timerAria', { time: mmss(c.seconds) })}
                 className="glass h-10 px-3.5 rounded-full inline-flex items-center gap-2 font-display font-extrabold text-[14px] shrink-0">
                 <span className={`w-2 h-2 rounded-full ${trouble ? 'bg-amber' : 'bg-rose'} ${hold ? 'opacity-40' : ''}`} />
-                {trouble ? <>Not connected <span className="tabular-nums">{mmss(c.seconds)}</span></> : connecting ? 'Connecting' : <span className="tabular-nums">{mmss(c.seconds)}</span>}
+                {trouble ? <>{tl('live.notConnected')} <span className="tabular-nums">{mmss(c.seconds)}</span></> : connecting ? tl('live.connecting') : <span className="tabular-nums">{mmss(c.seconds)}</span>}
               </motion.div>
             ) : (
               <motion.div key="ready" exit={{ opacity: 0 }} className="glass h-10 px-3.5 rounded-full inline-flex items-center gap-2 font-display font-extrabold text-[14px] shrink-0">
-                <span className="w-2 h-2 rounded-full bg-mint" />Ready
+                <span className="w-2 h-2 rounded-full bg-mint" />{tl('live.ready')}
               </motion.div>
             )}
           </AnimatePresence>
           <div className="flex-1 min-w-0 flex justify-end">
             <span className="glass h-10 max-w-full px-3.5 rounded-full inline-flex items-center text-[13px] font-bold truncate">
-              <span className="truncate">{scenario ? 'Role-play' : 'Topic'} · {topicLabel}</span>
+              <span className="truncate">{scenario ? tl('live.rolePlay') : tl('live.topic')} · {shownTopic}</span>
             </span>
           </div>
-          {started && <IconButton label="Correction preference" onClick={() => setModeOpen(true)} className="!bg-surface shadow-[var(--card-shadow)]"><SlidersHorizontal size={19} /></IconButton>}
-          {!started && <IconButton label="Close" onClick={leave} className="!bg-surface shadow-[var(--card-shadow)]"><X size={20} /></IconButton>}
+          {started && <IconButton label={tl('live.correctionPref')} onClick={() => setModeOpen(true)} className="!bg-surface shadow-[var(--card-shadow)]"><SlidersHorizontal size={19} /></IconButton>}
+          {!started && <IconButton label={tl('live.close')} onClick={leave} className="!bg-surface shadow-[var(--card-shadow)]"><X size={20} /></IconButton>}
         </div>
 
         {/* scenario missions */}
         {scenario && (
           <div className="shrink-0 px-4 mt-2">
-            <div className="glass rounded-full pl-1.5 pr-4 py-1.5 flex items-center gap-3" aria-label={`Missions: ${doneCount} of ${scenario.missions.length} done`}>
+            <div className="glass rounded-full pl-1.5 pr-4 py-1.5 flex items-center gap-3" aria-label={tl('live.missionsAria', { n: doneCount, total: scenario.missions.length })}>
               <div className="flex gap-1 shrink-0">
                 {scenario.missions.map((m, i) => (
                   <motion.span key={m} title={m} animate={{ scale: missionsDone[i] ? [1, 1.2, 1] : 1 }} transition={{ duration: 0.35 }}
@@ -276,7 +279,7 @@ export default function Live() {
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.div key={allDone ? 'done' : missionsOff && doneCount === 0 ? 'off' : missionNow} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.2 }} className={`text-[13px] font-semibold truncate flex items-center gap-1.5 ${allDone ? 'text-mint' : 'text-ink/90'}`}>
                     {!allDone && <Target size={14} className="text-cyan shrink-0" />}
-                    <span className="truncate">{allDone ? 'All missions done — wrap up when ready' : missionsOff ? 'Missions need the tutor online' : scenario.missions[missionNow]}</span>
+                    <span className="truncate">{allDone ? tl('live.missionsDone') : missionsOff ? tl('live.missionsOff') : scenario.missions[missionNow]}</span>
                   </motion.div>
                 </AnimatePresence>
               </div>
@@ -296,7 +299,7 @@ export default function Live() {
               <motion.div key="mic" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.22 }}
                 className="mt-2 w-full rounded-[16px] px-3 py-2.5 flex items-center gap-2.5 bg-amber/10 border border-amber/35">
                 <MicOff size={18} className="text-amber shrink-0" />
-                <span className="flex-1 text-[13px] font-semibold leading-snug"><span className="text-amber">Tap mode.</span> {micMsg}</span>
+                <span className="flex-1 text-[13px] font-semibold leading-snug"><span className="text-amber">{tl('live.tapMode')}</span> {micMsg}</span>
               </motion.div>
             )}
           </AnimatePresence>
@@ -312,8 +315,8 @@ export default function Live() {
 
           {!started ? (
             <div className="shrink-0 text-center">
-              <Title lead={`Talk with ${companion.name}`}>Ready when <em>you are</em></Title>
-              <p className="mt-3 mx-auto text-[14px] text-muted max-w-[270px]">{scenario ? `${scenario.place} · you are the ${scenario.you.toLowerCase()}` : `A real voice call with ${companion.name}. Just speak.`}</p>
+              <Title lead={tl('live.talkWith', { name: companion.name })}>{tl.rich('live.readyTitle')}</Title>
+              <p className="mt-3 mx-auto text-[14px] text-muted max-w-[270px]">{scenario ? tl('live.scenarioLine', { place: scenario.place, role: scenario.you.toLowerCase() }) : tl('live.callLine', { name: companion.name })}</p>
               {!scenario && (
                 <div className="glass mt-5 mx-auto max-w-[300px] rounded-[20px_20px_20px_6px] px-4 py-3 flex items-start gap-3 text-left">
                   <MiniOrb size={32} image={companion.image}>{companion.name[0]}</MiniOrb>
@@ -324,19 +327,19 @@ export default function Live() {
           ) : trouble ? (
             /* weak / no network: say so plainly and offer the retry; the talk so far is kept */
             <div className="shrink-0 w-full flex flex-col items-center text-center gap-2" aria-live="polite">
-              <div className="font-display font-extrabold text-[24px] leading-tight tracking-tight">{trouble === 'limit' ? 'That is all for today' : trouble === 'offline' ? 'No connection…' : trouble === 'unreachable' ? 'Weak connection…' : `${companion.name} is not available`}</div>
+              <div className="font-display font-extrabold text-[24px] leading-tight tracking-tight">{trouble === 'limit' ? tl('live.trLimit') : trouble === 'offline' ? tl('live.trOffline') : trouble === 'unreachable' ? tl('live.trUnreachable') : tl('live.trUnavailable', { name: companion.name })}</div>
               <p className="text-[15px] text-muted max-w-[300px] leading-relaxed">{status}</p>
               <div className="glass mt-3 w-full rounded-[20px] p-4 text-left">
-                <div className="text-[12px] font-extrabold tracking-[0.08em] uppercase text-cyan">While you wait</div>
-                <p className="mt-1.5 text-[14px] font-semibold leading-snug">What you said so far is kept on this phone. End the call any time and it is still saved.</p>
+                <div className="text-[12px] font-extrabold tracking-[0.08em] uppercase text-cyan">{tl('live.whileWait')}</div>
+                <p className="mt-1.5 text-[14px] font-semibold leading-snug">{tl('live.keptNote')}</p>
               </div>
               {trouble === 'limit' ? (
                 <button onClick={() => { haptic(); end(); }} className="btn-mint mt-3 w-full min-h-[54px] rounded-[18px] font-display font-extrabold text-[16px] inline-flex items-center justify-center gap-2">
-                  <X size={18} />Close
+                  <X size={18} />{tl('live.close')}
                 </button>
               ) : (
                 <button onClick={() => void c.retry()} className="btn-mint mt-3 w-full min-h-[54px] rounded-[18px] font-display font-extrabold text-[16px] inline-flex items-center justify-center gap-2">
-                  <RotateCcw size={18} />Try again
+                  <RotateCcw size={18} />{tl('live.tryAgain')}
                 </button>
               )}
             </div>
@@ -353,7 +356,7 @@ export default function Live() {
                 {hesitant && (
                   <motion.div initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                     className="mt-2 h-8 px-3 rounded-full inline-flex items-center gap-1.5 bg-cyan/10 text-cyan text-[12px] font-bold">
-                    <Heart size={14} />Sensed hesitation — slowing down
+                    <Heart size={14} />{tl('live.hesitant')}
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -387,7 +390,7 @@ export default function Live() {
                 <AnimatePresence>
                   {c.phase === 'listening' && !hold && (
                     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex items-center gap-2.5 text-mint text-[12px] font-bold">
-                      <Wave bars={7} height={20} level={micLevel} color="rgb(var(--mint))" />Listening — interrupt anytime
+                      <Wave bars={7} height={20} level={micLevel} color="rgb(var(--mint))" />{tl('live.listeningAnytime')}
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -399,7 +402,7 @@ export default function Live() {
         {/* pre-call: one primary action */}
         {!started && (
           <div className="shrink-0 px-5 pt-3 pb-[max(18px,env(safe-area-inset-bottom))]">
-            <Button icon={<Mic size={18} />} onClick={begin}>Start talking</Button>
+            <Button icon={<Mic size={18} />} onClick={begin}>{tl('live.startTalking')}</Button>
           </div>
         )}
 
@@ -428,7 +431,7 @@ export default function Live() {
               {showHints && (
                 <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.25 }} className="overflow-hidden">
                   <div className="px-4 pb-3">
-                    <div className="text-[11px] font-extrabold tracking-[0.08em] uppercase text-dim mb-2">{c.micOk ? 'Try saying' : 'Tap a reply'}</div>
+                    <div className="text-[11px] font-extrabold tracking-[0.08em] uppercase text-dim mb-2">{c.micOk ? tl('live.trySaying') : tl('live.tapAReply')}</div>
                     {hints.length ? (
                       c.micOk ? (
                         <div className="-mx-4 px-4 flex gap-2 overflow-x-auto no-scrollbar">
@@ -446,7 +449,7 @@ export default function Live() {
                         </div>
                       )
                     ) : (
-                      <p className="text-[13px] text-muted min-h-[44px] flex items-center">{c.phase === 'thinking' ? 'Getting ideas…' : 'Hints appear after the next line.'}</p>
+                      <p className="text-[13px] text-muted min-h-[44px] flex items-center">{c.phase === 'thinking' ? tl('live.gettingIdeas') : tl('live.hintsLater')}</p>
                     )}
                   </div>
                 </motion.div>
@@ -455,19 +458,19 @@ export default function Live() {
 
             <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ ...spring, delay: 0.1 }} className="px-4 pb-[max(16px,env(safe-area-inset-bottom))]">
               <div className="glass rounded-[28px] px-3 py-3 flex items-start justify-between">
-                <Control label="Slow" onClick={() => void c.replay()}><Turtle size={20} /></Control>
-                <Control label={explainLang.name} aria={`Explain in ${explainLang.name}`} onClick={() => openExplain(null)}>
+                <Control label={tl('live.slow')} onClick={() => void c.replay()}><Turtle size={20} /></Control>
+                <Control label={explainLang.name} aria={tl('live.explainIn', { lang: explainLang.name })} onClick={() => openExplain(null)}>
                   <span className="font-display font-extrabold text-[19px] leading-none text-amber" style={NATIVE_FONT}>{explainGlyph}</span>
                 </Control>
-                <Control label="Hint" active={hintOn} onClick={() => setHintOn((v) => !v)}><Lightbulb size={20} /></Control>
-                <Control label="Subtitles" active={subtitles} onClick={() => setSettings({ subtitles: !subtitles })}>{subtitles ? <Captions size={20} /> : <CaptionsOff size={20} />}</Control>
-                <Control label={hold ? 'Resume' : 'Pause'} active={hold} onClick={() => (hold ? resumeCall() : pauseCall())}>{hold ? <Play size={20} /> : <Pause size={20} />}</Control>
+                <Control label={tl('live.hint')} active={hintOn} onClick={() => setHintOn((v) => !v)}><Lightbulb size={20} /></Control>
+                <Control label={tl('live.subtitles')} active={subtitles} onClick={() => setSettings({ subtitles: !subtitles })}>{subtitles ? <Captions size={20} /> : <CaptionsOff size={20} />}</Control>
+                <Control label={hold ? tl('live.resume') : tl('live.pause')} active={hold} onClick={() => (hold ? resumeCall() : pauseCall())}>{hold ? <Play size={20} /> : <Pause size={20} />}</Control>
                 <div className="flex flex-col items-center gap-1.5 w-[58px]">
-                  <motion.button whileTap={{ scale: 0.94 }} transition={spring} onClick={() => { haptic(); end(); }} aria-label="End call" title="End call"
+                  <motion.button whileTap={{ scale: 0.94 }} transition={spring} onClick={() => { haptic(); end(); }} aria-label={tl('live.endCall')} title={tl('live.endCall')}
                     className="btn-coral w-[54px] h-[54px] -mt-0.5 rounded-full grid place-items-center">
                     <PhoneOff size={22} />
                   </motion.button>
-                  <span className="text-[11px] font-bold text-muted">End</span>
+                  <span className="text-[11px] font-bold text-muted">{tl('live.end')}</span>
                 </div>
               </div>
             </motion.div>
@@ -478,28 +481,28 @@ export default function Live() {
       {/* paused: full overlay, the call continues from the same moment */}
       <AnimatePresence>
         {started && hold && !explain && !trouble && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 z-30 bg-bg/90 backdrop-blur-md flex flex-col items-center justify-center gap-3 px-8 text-center" role="dialog" aria-label="Call paused">
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 z-30 bg-bg/90 backdrop-blur-md flex flex-col items-center justify-center gap-3 px-8 text-center" role="dialog" aria-label={tl('live.pausedAria')}>
             <span className="relative w-24 h-24 rounded-full overflow-hidden bg-surface2 opacity-90 shadow-[var(--card-shadow)]"><Img src={companion.image} className="absolute inset-0 w-full h-full object-cover" /></span>
-            <div className="font-display font-extrabold text-[26px] tracking-tight">Paused</div>
-            <p className="text-[15px] text-muted leading-relaxed">Take your time. {companion.name} will continue from the same moment — no penalty.</p>
+            <div className="font-display font-extrabold text-[26px] tracking-tight">{tl('live.paused')}</div>
+            <p className="text-[15px] text-muted leading-relaxed">{tl('live.pausedBody', { name: companion.name })}</p>
             <button onClick={() => { haptic(); resumeCall(); }} className="btn-mint mt-2 min-h-[56px] px-9 rounded-[18px] font-display font-extrabold text-[16px] inline-flex items-center gap-2">
-              <Play size={18} fill="currentColor" />Resume call
+              <Play size={18} fill="currentColor" />{tl('live.resumeCall')}
             </button>
-            <button onClick={() => { haptic(); end(); }} className="min-h-[44px] px-4 text-[14px] font-bold text-rose">End call</button>
+            <button onClick={() => { haptic(); end(); }} className="min-h-[44px] px-4 text-[14px] font-bold text-rose">{tl('live.endCall')}</button>
           </motion.div>
         )}
       </AnimatePresence>
 
-      <Sheet open={confirmLeave} onClose={() => setConfirmLeave(false)} title="Leave this talk?">
+      <Sheet open={confirmLeave} onClose={() => setConfirmLeave(false)} title={tl('live.leaveTitle')}>
         <div className="flex flex-col gap-3 pt-2">
-          <div className="font-display font-extrabold text-[22px] leading-tight">Leave this talk?</div>
-          <p className="text-[14px] text-muted leading-relaxed">If you end it now, what you said so far is saved and you get your recap.</p>
-          <button onClick={() => { haptic(); setConfirmLeave(false); }} className="btn-mint w-full min-h-[56px] rounded-[18px] font-display font-extrabold text-[16px]">Keep talking</button>
-          <button onClick={() => { haptic(); end(); }} className="w-full min-h-[52px] rounded-[18px] bg-ink/[0.06] font-display font-extrabold text-[16px] text-rose">End and save</button>
+          <div className="font-display font-extrabold text-[22px] leading-tight">{tl('live.leaveTitle')}</div>
+          <p className="text-[14px] text-muted leading-relaxed">{tl('live.leaveBody')}</p>
+          <button onClick={() => { haptic(); setConfirmLeave(false); }} className="btn-mint w-full min-h-[56px] rounded-[18px] font-display font-extrabold text-[16px]">{tl('live.keepTalking')}</button>
+          <button onClick={() => { haptic(); end(); }} className="w-full min-h-[52px] rounded-[18px] bg-ink/[0.06] font-display font-extrabold text-[16px] text-rose">{tl('live.endSave')}</button>
         </div>
       </Sheet>
       <ExplainSheet open={!!explain} onClose={closeExplain} correction={explain?.correction ?? null} lastTutor={lastTutor} lastUser={lastUser} />
-      <CorrectionModeSheet open={modeOpen} onClose={() => setModeOpen(false)} note="Your choice applies from your next line." />
+      <CorrectionModeSheet open={modeOpen} onClose={() => setModeOpen(false)} note={tl('live.modeNote')} />
     </Screen>
   );
 }

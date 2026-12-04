@@ -10,6 +10,7 @@ import { onOwedSettled, owe, settle, type Settled } from '@/lib/owed';
 import { useStore, voiceOf } from '@/lib/store';
 import { audioCtx, stopListening, stopSpeaking } from '@/lib/voice';
 import { familyOf, loadItems, type QuizItem } from '@/lib/quizbank';
+import { useT, type TFn } from '@/lib/i18n';
 import { DAILY_XP_CAP, DIFFICULTIES, SKILL_LABEL, XP_PER, difficultyFor, markDailyDone, medalRule, medalTitle, quizIcon, ToneButton, type Outcome } from './parts/QuizKit';
 import { McqRound, OrderRound, SpellRound } from './parts/QuizRounds';
 import { SAY_PASS, SPEAK_PASS, SayRound, SpeakRound } from './parts/QuizVoice';
@@ -17,15 +18,15 @@ import { QuizResult, type SaveState } from './parts/QuizResult';
 
 type Stage = 'setup' | 'loading' | 'failed' | 'playing' | 'result';
 
-function rulesFor(game: QuizGame): string[] {
-  const n = `${game.rounds} ${game.rounds === 1 ? 'round' : 'rounds'}`;
+function rulesFor(game: QuizGame, t: TFn): string[] {
+  const rounds = t.plural('quiz.rounds', game.rounds);
   switch (game.engine) {
-    case 'mcq': return [`${n}, four choices each.`, game.timed ? `${game.timed} seconds a question. Running out of time counts as wrong.` : 'No timer. Read, think, tap.', 'You see the right answer and why after every question.'];
-    case 'listen': return [`${n}. Each clip plays once.`, 'You can replay a clip twice.', 'Then pick the right answer.'];
-    case 'order': return [`${n}. Tap the words into a sentence.`, 'The capital letter starts it and the final mark ends it. Tap a word in the tray to take it back.', 'Check when every word is placed.'];
-    case 'spell': return [`${n}. Hear the word and read the hint.`, 'Tap the letters in order. Hard adds two extra letters.', 'Tap a letter in the row to remove it.'];
-    case 'say': return [`${n}. Listen to the line, then record yourself.`, `${SAY_PASS}% of the words matched counts as correct.`, 'One retry per line. A skipped line is not counted.'];
-    case 'speak': return [`${n}, up to ${game.timed ?? 60} seconds of speaking each.`, 'Your coach scores it and shows a stronger version.', `A score of ${SPEAK_PASS} or more counts as a win. A round that cannot be recorded or judged is not counted.`];
+    case 'mcq': return [t('quiz.rule.mcq1', { rounds }), game.timed ? t('quiz.rule.mcqTimed', { s: game.timed }) : t('quiz.rule.mcqUntimed'), t('quiz.rule.mcq3')];
+    case 'listen': return [t('quiz.rule.listen1', { rounds }), t('quiz.rule.listen2'), t('quiz.rule.listen3')];
+    case 'order': return [t('quiz.rule.order1', { rounds }), t('quiz.rule.order2'), t('quiz.rule.order3')];
+    case 'spell': return [t('quiz.rule.spell1', { rounds }), t('quiz.rule.spell2'), t('quiz.rule.spell3')];
+    case 'say': return [t('quiz.rule.say1', { rounds }), t('quiz.rule.say2', { n: SAY_PASS }), t('quiz.rule.say3')];
+    case 'speak': return [t('quiz.rule.speak1', { rounds, s: game.timed ?? 60 }), t('quiz.rule.speak2'), t('quiz.rule.speak3', { n: SPEAK_PASS })];
     default: return [];
   }
 }
@@ -33,6 +34,7 @@ function rulesFor(game: QuizGame): string[] {
 export default function Quiz() {
   const { id = '' } = useParams();
   const navigate = useNavigate();
+  const t = useT();
   const game = QUIZ_GAMES.find((x) => x.id === id);
   const fam = game ? familyOf(game.id) : null;
   const learnLang = useStore((s) => s.learnLang);
@@ -61,8 +63,8 @@ export default function Quiz() {
 
   if (!game || !fam) {
     return (
-      <Screen back title="Quiz">
-        <EmptyState icon={<Gamepad2 size={26} />} title="This game is not played here. Pick one from the games hub." action="Back to games" onAction={() => navigate('/games', { replace: true })} />
+      <Screen back title={t('quiz.title')}>
+        <EmptyState icon={<Gamepad2 size={26} />} title={t('quiz.notHere')} action={t('quiz.backToGames')} onAction={() => navigate('/games', { replace: true })} />
       </Screen>
     );
   }
@@ -131,7 +133,7 @@ export default function Quiz() {
         // The overlay adds its `xp` to the local counter when it is closed, but the server total is already in the
         // store. Put the counter back once the overlay is gone, so XP is never invented on the client.
         const unsub = useStore.subscribe((s) => { if (s.pendingCelebration) return; unsub(); if (s.progress && s.xp !== s.progress.xp) s.set({ xp: s.progress.xp }); });
-        useStore.getState().celebrate({ kind: 'game', title: res.medal ? `${medalTitle(res.medal)} medal!` : 'New badge unlocked!', sub: `${game.title}: ${correct} of ${total} correct.`, xp: res.gained });
+        useStore.getState().celebrate({ kind: 'game', title: res.medal ? t('quiz.medalWon', { medal: medalTitle(res.medal) }) : t('quiz.newBadge'), sub: t('quiz.celebrateSub', { game: game.title, correct, total }), xp: res.gained });
       }, 1400);
     }
   };
@@ -151,11 +153,11 @@ export default function Quiz() {
   const last = index === items.length - 1;
   const common = { lang: contentLang, voice, last, onDone };
   const footer = stage === 'setup'
-    ? <Button icon={<Play size={18} />} onClick={start}>Start</Button>
+    ? <Button icon={<Play size={18} />} onClick={start}>{t('quiz.start')}</Button>
     : stage === 'failed'
-      ? <div className="space-y-3"><Button icon={<RotateCcw size={18} />} onClick={start}>Try again</Button><Button variant="ghost" onClick={() => navigate('/games', { replace: true })}>Back to games</Button></div>
+      ? <div className="space-y-3"><Button icon={<RotateCcw size={18} />} onClick={start}>{t('quiz.tryAgain')}</Button><Button variant="ghost" onClick={() => navigate('/games', { replace: true })}>{t('quiz.backToGames')}</Button></div>
     : stage === 'result'
-      ? <div className="space-y-3"><ToneButton tone="mint" onClick={() => navigate('/games', { replace: true })}>Continue</ToneButton><Button variant="ghost" icon={<RotateCcw size={18} />} onClick={start} disabled={save.state === 'saving'}>Play again</Button></div>
+      ? <div className="space-y-3"><ToneButton tone="mint" onClick={() => navigate('/games', { replace: true })}>{t('quiz.continue')}</ToneButton><Button variant="ghost" icon={<RotateCcw size={18} />} onClick={start} disabled={save.state === 'saving'}>{t('quiz.playAgain')}</Button></div>
       : undefined;
   const words = game.title.split(' '); const tail = words.length > 1 ? words.pop() : undefined;
 
@@ -163,9 +165,9 @@ export default function Quiz() {
     <Screen back={stage === 'playing' ? undefined : back} footer={footer}
       title={stage === 'setup' ? undefined : stage === 'playing'
         // quiz header: close, a thick progress bar and the round count (the close button opens "Quit this game?")
-        ? <div className="flex items-center gap-3 p-1 -ml-1"><IconButton label="Back" onClick={back}><X size={22} strokeWidth={2.6} /></IconButton><Bar value={(index / items.length) * 100} color="rgb(var(--mint))" className="flex-1 !h-3" /></div>
+        ? <div className="flex items-center gap-3 p-1 -ml-1"><IconButton label={t('welcome.back')} onClick={back}><X size={22} strokeWidth={2.6} /></IconButton><Bar value={(index / items.length) * 100} color="rgb(var(--mint))" className="flex-1 !h-3" /></div>
         : game.title}
-      right={stage === 'playing' ? <span className="min-w-[44px] text-right text-[15px] font-display font-extrabold tabular-nums text-muted pr-1" aria-label={`Round ${index + 1} of ${items.length}`}>{index + 1}<span className="text-dim font-bold">/{items.length}</span></span> : undefined}>
+      right={stage === 'playing' ? <span className="min-w-[44px] text-right text-[15px] font-display font-extrabold tabular-nums text-muted pr-1" aria-label={t('quiz.roundOf', { n: index + 1, total: items.length })}>{index + 1}<span className="text-dim font-bold">/{items.length}</span></span> : undefined}>
       {stage === 'setup' && (
         <motion.div variants={stagger} initial="hidden" animate="show" className="space-y-4 pb-4">
           <Aurora />
@@ -174,26 +176,26 @@ export default function Quiz() {
             <Title lead={game.blurb}>{words.join(' ')}{tail && <> <em>{tail}</em></>}</Title>
           </motion.div>
           <motion.div variants={itemV}>
-            <div className="font-display font-bold text-[16px] mb-2.5">Difficulty</div>
+            <div className="font-display font-bold text-[16px] mb-2.5">{t('quiz.difficulty')}</div>
             <Segmented id="quiz-difficulty" options={DIFFICULTIES} value={difficulty} onChange={setDifficulty} />
           </motion.div>
           <motion.div variants={itemV} className="glass rounded-xl3 p-4">
-            <div className="font-display font-bold text-[16px]">How it works</div>
+            <div className="font-display font-bold text-[16px]">{t('quiz.howItWorks')}</div>
             <ol className="mt-3 space-y-3">
-              {rulesFor(game).map((line, i) => (
+              {rulesFor(game, t).map((line, i) => (
                 <li key={line} className="flex items-start gap-3 text-[15px] leading-snug"><span className="grad-btn rounded-full w-7 h-7 grid place-items-center font-display font-bold text-[13px] tabular-nums shrink-0">{i + 1}</span><span className="pt-0.5">{line}</span></li>
               ))}
             </ol>
           </motion.div>
           {learnLang !== 'en' && game.id !== 'picture' && (
-            <motion.p variants={itemV} className="text-[13px] text-muted leading-snug flex items-start gap-2"><Info size={15} className="shrink-0 mt-0.5" />{fam === 'speak' ? <>Topics are written fresh in {language.name} when your coach is reachable. If not, the topic is shown in English and you still answer in {language.name}.</> : <>Rounds are written fresh in {language.name} by your coach, so this game needs the internet.</>}</motion.p>
+            <motion.p variants={itemV} className="text-[13px] text-muted leading-snug flex items-start gap-2"><Info size={15} className="shrink-0 mt-0.5" />{fam === 'speak' ? t('quiz.speakNote', { lang: language.name }) : t('quiz.freshNote', { lang: language.name })}</motion.p>
           )}
         </motion.div>
       )}
 
       {stage === 'loading' && (
-        <div className="space-y-3 pt-2" role="status" aria-label="Preparing your game">
-          <p className="text-[14px] text-muted">Preparing your rounds…</p>
+        <div className="space-y-3 pt-2" role="status" aria-label={t('quiz.preparing')}>
+          <p className="text-[14px] text-muted">{t('quiz.preparingRounds')}</p>
           <Skeleton className="h-8 w-4/5" />
           {[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-14" />)}
         </div>
@@ -202,14 +204,14 @@ export default function Quiz() {
       {stage === 'failed' && (
         <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="pt-10 flex flex-col items-center text-center gap-4" role="alert">
           <div className="w-16 h-16 rounded-full grid place-items-center bg-amber/10 text-amber hairline"><WifiOff size={26} /></div>
-          <div className="font-display font-extrabold text-[20px] leading-tight">Your {language.name} rounds did not load</div>
-          <p className="text-[15px] text-muted leading-snug max-w-[290px]">Your coach writes these rounds fresh in {language.name}, and it did not answer this time. Check your internet, then tap Try again. Nothing was lost.</p>
+          <div className="font-display font-extrabold text-[20px] leading-tight">{t('quiz.failedTitle', { lang: language.name })}</div>
+          <p className="text-[15px] text-muted leading-snug max-w-[290px]">{t('quiz.failedBody', { lang: language.name })}</p>
         </motion.div>
       )}
 
       {stage === 'playing' && current && (
         <div className="min-h-full flex flex-col pt-2">
-          {fellBack && index === 0 && fam === 'speak' && <p className="text-[13px] text-muted leading-snug mb-3 flex items-start gap-2"><Info size={15} className="shrink-0 mt-0.5" />The task is shown in English. Answer in {language.name}.</p>}
+          {fellBack && index === 0 && fam === 'speak' && <p className="text-[13px] text-muted leading-snug mb-3 flex items-start gap-2"><Info size={15} className="shrink-0 mt-0.5" />{t('quiz.taskInEnglish', { lang: language.name })}</p>}
           {/* one round at a time: the keyed wrapper remounts the round, so its audio, mic and timers always stop first */}
           <motion.div key={`${run}-${index}`} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.22 }} className="flex-1 flex flex-col">
             {(current.kind === 'mcq' || current.kind === 'listen') && <McqRound item={current} timed={game.engine === 'mcq' ? game.timed : undefined} paused={confirm} {...common} />}
@@ -223,11 +225,11 @@ export default function Quiz() {
 
       {stage === 'result' && <QuizResult game={game} difficulty={r.result.total || r.result.correct ? r.result.difficulty : difficulty} outcomes={outcomes} correct={tally.correct} total={tally.total} save={save} onSendNow={sendNow} />}
 
-      <Sheet open={confirm} onClose={() => setConfirm(false)} title="Quit this game?">
-        <p className="text-[15px] text-muted leading-snug">Your answers so far will not be saved, and no XP is earned for an unfinished game.</p>
+      <Sheet open={confirm} onClose={() => setConfirm(false)} title={t('quiz.quitTitle')}>
+        <p className="text-[15px] text-muted leading-snug">{t('quiz.quitBody')}</p>
         <div className="flex gap-3 mt-5">
-          <Button variant="ghost" className="flex-1 !px-3" onClick={quit}>Quit</Button>
-          <Button className="flex-1 !px-3" onClick={() => setConfirm(false)}>Keep playing</Button>
+          <Button variant="ghost" className="flex-1 !px-3" onClick={quit}>{t('quiz.quit')}</Button>
+          <Button className="flex-1 !px-3" onClick={() => setConfirm(false)}>{t('quiz.keepPlaying')}</Button>
         </div>
       </Sheet>
     </Screen>

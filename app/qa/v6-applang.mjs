@@ -204,7 +204,7 @@ async function main() {
       const { useStore } = await import('/src/lib/store.ts'); const { restoreForLogin } = await import('/src/lib/cloud.ts');
       useStore.getState().set({ token, phone: mobile, guest: false }); await restoreForLogin(8000);
     }, acct.token, acct.user.mobile);
-    await page.goto(`${WEB}/profile`, { waitUntil: 'domcontentloaded' }); await sleep(2500);
+    await page.goto(`${WEB}/settings`, { waitUntil: 'domcontentloaded' }); await sleep(2500);
     const ex = await page.evaluate(async () => (await import('/src/lib/store.ts')).useStore.getState().explainLang);
     check(`${c.phoneLangs[0]} phone, saved copy says ${c.doc}: phone default was ${c.phoneLangs[0].slice(0, 2)} before sign-in`, before === c.phoneLangs[0].slice(0, 2), before);
     check(`${c.phoneLangs[0]} phone, saved copy says ${c.doc}: after restore explainLang is ${c.doc}`, ex === c.doc, ex);
@@ -218,7 +218,7 @@ async function main() {
     await closePhone(browser);
   }
 
-  section('Profile "App language" row and sheet');
+  section('Settings "App language" row and sheet (Phase 2: moved from Profile)');
   {
     const acct = await signIn('9000051030');
     await saveDoc(acct.token, { v: 1, onboarded: true, name: 'Ravi', learnLang: 'en', explainLang: 'en', goals: ['travel'], intensity: 10, dailyGoal: 10, companionId: 'kai' });
@@ -228,7 +228,7 @@ async function main() {
       const { useStore } = await import('/src/lib/store.ts'); const { restoreForLogin } = await import('/src/lib/cloud.ts');
       useStore.getState().set({ token, phone: mobile, guest: false }); await restoreForLogin(8000);
     }, acct.token, acct.user.mobile);
-    await page.goto(`${WEB}/profile`, { waitUntil: 'domcontentloaded' }); await sleep(2500);
+    await page.goto(`${WEB}/settings`, { waitUntil: 'domcontentloaded' }); await sleep(2500);
     const opened = await clickText(page, 'button', '^App language');
     await sleep(900);
     const sheet = await page.evaluate(() => { const d = document.querySelector('[role="dialog"]'); return d ? { label: d.getAttribute('aria-label'), text: d.innerText, radios: [...d.querySelectorAll('[role="radio"]')].map((r) => ({ t: r.textContent.trim(), on: r.getAttribute('aria-checked'), h: Math.round(r.getBoundingClientRect().height) })) } : null; });

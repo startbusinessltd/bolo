@@ -181,9 +181,9 @@ console.log('\n[2] web build: the screens show no reminder claims, and the wordi
   const p = await open({ native: false, to: '/home' });
   await spa(p, '/rhythm'); const t = await text(p);
   ok('Rhythm on the web: no permission line, no "phone settings" note', !/show notifications|phone settings/.test(t), t.slice(0, 160));
-  ok('Rhythm: honest switch ("a nudge at your practice time", time set in Profile), no "notify me at these times"', t.includes(RHYTHM_SWITCH) && /Set the time in Profile/.test(t) && !/notify me at these times/i.test(t), t.slice(-260));
+  ok('Rhythm: honest switch ("a nudge at your practice time", time set in Settings), no "notify me at these times"', t.includes(RHYTHM_SWITCH) && /Set the time in Settings/.test(t) && !/notify me at these times/i.test(t), t.slice(-260));
   ok('Rhythm switch has the same accessible name', !!(await p.$(`button[role=switch][aria-label="${RHYTHM_SWITCH}"]`)));
-  await spa(p, '/profile'); const t2 = await text(p);
+  await spa(p, '/settings'); const t2 = await text(p);
   ok('Profile on the web: Smart reminders row present, practice-time subtitle', /Smart reminders/.test(t2) && /at your practice time/.test(t2) && !/phone settings/.test(t2));
   ok('web: no page errors', p.errs.length === 0, p.errs.join(' | '));
   await p.close_();
@@ -216,7 +216,7 @@ console.log('\n[3] phone (fake bridge): start-up never asks; once allowed, the v
   ok('text uses the companion name, no emoji, no placeholder left', n.every((x) => /Kai/.test(x.title + x.body) && !/\{/.test(x.title + x.body) && !/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(x.title + x.body)), n[0] && n[0].title + ' / ' + n[0].body);
   ok('no schedule call without permission, ever', (await ln(p)).badSchedules === 0);
   ok('still only ONE permission request', (await ln(p)).requests === 1);
-  ok('went on to the next step', (await path(p)) === '/identity', await path(p));
+  ok('went on to the next step (set up already: back to Home)', (await path(p)) === '/home', await path(p));
 
   console.log('\n[4] the time comes from Profile, not from the Rhythm slots (rest of the v2 rules: qa/v7-reminders.mjs)');
   await spa(p, '/rhythm');
@@ -234,7 +234,7 @@ console.log('\n[3] phone (fake bridge): start-up never asks; once allowed, the v
   m = await plan(p);
   ok('companion changed -> the text follows (Ada, not Kai)', m.length > 0 && m.every((x) => /Ada/.test(x.title + x.body) && !/Kai/.test(x.title + x.body)), m[0] && m[0].title);
   const before = (await ln(p)).requests;
-  await spa(p, '/profile');
+  await spa(p, '/settings');
   await toggle(p, 'Smart reminders'); await sleep(1500);
   ok('Profile: Smart reminders OFF cancels everything', (await plan(p)).length === 0, JSON.stringify((await plan(p)).map((x) => x.id)));
   await toggle(p, 'Smart reminders'); await sleep(1500);
@@ -261,8 +261,8 @@ console.log('\n[5] denied: honest note, choice kept, no nagging');
   const saved = await p.evaluate(() => JSON.parse(localStorage.getItem('bolo-v1')).state);
   ok('choice is kept: night and morning ON, reminders switch ON', saved.slots.find((x) => x.id === 'night').on && saved.slots.find((x) => x.id === 'morning').on && saved.settings.smartReminders === true, JSON.stringify(saved.slots));
   ok('nothing scheduled, no schedule call made', Object.keys(s.pending).length === 0 && s.badSchedules === 0 && s.schedules === 0);
-  ok('the step still continued', (await path(p)) === '/identity');
-  await spa(p, '/profile');
+  ok('the step still continued (back to Home)', (await path(p)) === '/home');
+  await spa(p, '/settings');
   ok('Profile shows the same honest note under Smart reminders', /Reminders are off in your phone settings/.test(await text(p)));
   ok('denied: no page errors', p.errs.length === 0, p.errs.join(' | '));
   await p.close_();

@@ -60,7 +60,7 @@ export default function Rhythm() {
     set({ slots, dailyGoal });
     if (wantsReminders && perm === 'prompt') await askPermission();
     void syncReminders(true);
-    navigate('/identity');
+    if (useStore.getState().onboarded) navigate('/home', { replace: true }); else navigate('/identity');
   };
   // Turning a call on, or the switch on, is a tap: the phone's box appears once, under the one-line reason shown below.
   const turnedOn = () => { if (perm === 'prompt') void askPermission(); };

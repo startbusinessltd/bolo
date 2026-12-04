@@ -229,7 +229,7 @@ S.genderOther = async (kWoman, kOther, kNa) => {
 // ------------------------------------------------------------------ browser Back while searching / matched / live
 S.back = async (k1, k2) => {
   const p1 = await open(k1, { w: 360, h: 740, to: '/home' }); await toSetup(k2);
-  await tap(p1, /^Call$/); await sleep(1200);
+  await tap(p1, /^Connect$/); await sleep(1200);
   await search(k1); await sleep(1500);
   await p1.goBack(); await sleep(1500);
   T.ok('Back while searching: leaves the lobby, queue left, microphone released', pathOf(p1) !== '/community' && (await health()).queue === 0 && (await mics(p1)).every((x) => x === 'ended'), `${pathOf(p1)} ${JSON.stringify(await health())} ${JSON.stringify(await mics(p1))}`);
@@ -246,7 +246,7 @@ S.back = async (k1, k2) => {
   }
   await toSetup(k1); await toSetup(k2);
   // live
-  await p1.goto(WEB + '/home', { waitUntil: 'networkidle2' }); await sleep(600); await tap(p1, /^Call$/); await sleep(1000);
+  await p1.goto(WEB + '/home', { waitUntil: 'networkidle2' }); await sleep(600); await tap(p1, /^Connect$/); await sleep(1000);
   if (await goLive(k1, k2, 'back-live')) {
     await sleep(3000);
     await p1.goBack(); await sleep(3500);
@@ -266,7 +266,7 @@ S.tabs = async (k1) => {
   const p = await open(k1, { w: 412, h: 880 });
   for (const [gap, label] of [[1500, 'after 1.5 s'], [150, 'within 0.15 s']]) {
     await search(k1); await sleep(1500);
-    await tap(p, /^Games$/); await sleep(gap); await tap(p, /^Call$/); await sleep(1800);
+    await tap(p, /^Games$/); await sleep(gap); await tap(p, /^Connect$/); await sleep(1800);
     const t = await textOf(p); const h = await health(); const m = await mics(p);
     const searching = /Looking for a partner|Getting ready/.test(t);
     T.ok(`search -> Games tab -> back to Call ${label}: the screen and the server agree (searching <=> queued, setup <=> not queued + mic released)`, searching ? h.queue === 1 && m.includes('live') : h.queue === 0 && m.every((x) => x === 'ended') && /Start matching/.test((await buttons(p)).join('|')), `screen "${t.slice(0, 70)}" server ${JSON.stringify(h)} mic ${JSON.stringify(m)}`);

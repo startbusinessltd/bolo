@@ -8,6 +8,7 @@ import { HERO, companionById, langByCode } from '@/lib/data';
 import { dueVocab, haptic, useStore, type VocabCard } from '@/lib/store';
 import { ensureMic, listenOnce, releaseMic, speak, stopListening, stopSpeaking } from '@/lib/voice';
 import { NATIVE_FONT, normalizeSpeech } from './parts/CoreExplainSheet';
+import { useT } from '@/lib/i18n';
 
 const RUN_SIZE = 8;
 const XP_PER_CARD = 5;
@@ -17,6 +18,7 @@ interface Feedback { tone: 'mint' | 'amber'; text: string; }
 
 export default function Vocab() {
   const navigate = useNavigate();
+  const t = useT();
   const vocab = useStore((s) => s.vocab);
   const reviewVocab = useStore((s) => s.reviewVocab);
   const addXp = useStore((s) => s.addXp);
@@ -67,26 +69,26 @@ export default function Vocab() {
     if (mic === 'checking') return;
     const id = card.id;
     audioToken.current++; stopSpeaking();
-    if (!(await ensureMic())) { setFb({ tone: 'amber', text: 'Mic is off — use the buttons below' }); return; }
+    if (!(await ensureMic())) { setFb({ tone: 'amber', text: t('vocab.micOff') }); return; }
     setMic('listening'); setFb(null);
     const r = await listenOnce({ noSpeechMs: 6000, maxMs: 10000 });
     if (!mounted.current || current.current !== id) return;
-    if (!r.blob) { setMic('idle'); if (r.reason !== 'cancel') setFb({ tone: 'amber', text: "Didn't catch that — try again" }); return; }
+    if (!r.blob) { setMic('idle'); if (r.reason !== 'cancel') setFb({ tone: 'amber', text: t('vocab.didntCatch') }); return; }
     setMic('checking');
     const text = await api.stt(r.blob, card.lang, card.word);
     if (!mounted.current || current.current !== id) return;
     setMic('idle');
     const heard = normalizeSpeech(text), target = normalizeSpeech(card.word);
     if (heard && target && heard.includes(target)) {
-      haptic([12, 40, 12]); setFb({ tone: 'mint', text: 'Perfect' });
+      haptic([12, 40, 12]); setFb({ tone: 'mint', text: t('vocab.perfect') });
       advanceTimer.current = window.setTimeout(() => { if (mounted.current && current.current === id) answerRef.current(true); }, 900);
-    } else setFb({ tone: 'amber', text: text.trim() ? `Heard: “${text.trim()}” — try again` : "Didn't catch that — try again" });
+    } else setFb({ tone: 'amber', text: text.trim() ? t('vocab.heardTry', { text: text.trim() }) : t('vocab.didntCatch') });
   };
   // `answer` is re-created each render; the timer above must call the latest one.
   const answerRef = useRef(answer); answerRef.current = answer;
 
   const close = () => goBack(navigate);
-  const closeBtn = <IconButton label="Close" onClick={close} className="!rounded-[14px] !bg-surface shadow-[var(--card-shadow)]"><X size={20} /></IconButton>;
+  const closeBtn = <IconButton label={t('vocab.close')} onClick={close} className="!rounded-[14px] !bg-surface shadow-[var(--card-shadow)]"><X size={20} /></IconButton>;
   const sayWord = (w: VocabCard) => void speak(w.word, { lang: w.lang, voice });
 
   if (run.length === 0) {
@@ -95,11 +97,11 @@ export default function Vocab() {
         <Aurora />
         <div className="pt-1 flex items-center">{closeBtn}</div>
         <div className="min-h-[calc(100%-44px)] flex flex-col">
-          <Title className="mt-5" lead="From your own chats">Word <em>practice</em></Title>
+          <Title className="mt-5" lead={t('vocab.fromChats')}>{t.rich('vocab.title')}</Title>
           <div className="flex-1 flex flex-col justify-center pb-10">
-            <EmptyState icon={<Sparkles size={26} />} title="All caught up — talk to learn more" action="Start talking" onAction={() => navigate('/live')} />
+            <EmptyState icon={<Sparkles size={26} />} title={t('vocab.emptyTitle')} action={t('vocab.startTalking')} onAction={() => navigate('/live')} />
             <p className="-mt-6 mx-auto flex items-center justify-center gap-2 text-[13px] text-dim text-center">
-              <MessageCircle size={15} className="shrink-0" aria-hidden />Words from your next chat appear here
+              <MessageCircle size={15} className="shrink-0" aria-hidden />{t('vocab.nextChat')}
             </p>
           </div>
         </div>
@@ -109,22 +111,22 @@ export default function Vocab() {
 
   if (finished) {
     return (
-      <Screen footer={<Button onClick={() => navigate('/home', { replace: true })}>Back home</Button>}>
+      <Screen footer={<Button onClick={() => navigate('/home', { replace: true })}>{t('vocab.backHome')}</Button>}>
         <Aurora />
         <motion.div variants={stagger} initial="hidden" animate="show" className="pt-3 pb-6 flex flex-col items-center gap-3 text-center">
           <motion.div variants={item} className="relative w-[180px] h-[180px] rounded-[32px] overflow-hidden bg-cyan/10 shadow-[var(--card-shadow)]">
             <Img src={HERO.vocab} className="absolute inset-0 w-full h-full object-cover" />
           </motion.div>
           <motion.div variants={item} className="mt-2">
-            <h1 className="font-display font-extrabold text-[26px] tracking-tight">All caught up!</h1>
-            <p className="mt-1.5 text-[15px] text-muted" aria-label={`${known} of ${run.length} locked in`}>
-              <span className="font-display font-extrabold text-cyan tabular-nums"><CountUp to={known} /> / {run.length}</span> words locked in.{' '}
-              {known === run.length ? 'Every word, first try.' : `${run.length - known} will come back soon.`}
+            <h1 className="font-display font-extrabold text-[26px] tracking-tight">{t('vocab.caughtUp')}</h1>
+            <p className="mt-1.5 text-[15px] text-muted" aria-label={t('vocab.lockedAria', { n: known, total: run.length })}>
+              {t.rich('vocab.lockedIn', { count: <span className="font-display font-extrabold text-cyan tabular-nums"><CountUp to={known} /> / {run.length}</span> })}{' '}
+              {known === run.length ? t('vocab.everyWord') : t('vocab.comeBack', { n: run.length - known })}
             </p>
           </motion.div>
           <motion.div variants={item} className="flex items-center gap-3">
             <Pill tone="mint" icon={<Zap size={14} />}>+<CountUp to={run.length * XP_PER_CARD} />&nbsp;XP</Pill>
-            {dueLeft > 0 && <span className="text-[13px] text-muted">{dueLeft} more due later</span>}
+            {dueLeft > 0 && <span className="text-[13px] text-muted">{t('vocab.moreDue', { n: dueLeft })}</span>}
           </motion.div>
 
           {/* the words from this run */}
@@ -135,7 +137,7 @@ export default function Vocab() {
                   <div className="font-display font-extrabold text-[18px] leading-tight truncate" style={WORD_FONT}>{w.word}</div>
                   {w.meaning && <div className="mt-0.5 text-[14px] text-muted truncate" style={NATIVE_FONT}>{w.meaning}</div>}
                 </div>
-                <IconButton label={`Listen: ${w.word}`} onClick={() => sayWord(w)} className="!bg-cyan/10 !text-cyan !border-transparent"><Volume2 size={19} /></IconButton>
+                <IconButton label={t('vocab.listenWord', { word: w.word })} onClick={() => sayWord(w)} className="!bg-cyan/10 !text-cyan !border-transparent"><Volume2 size={19} /></IconButton>
               </div>
             ))}
           </motion.div>
@@ -150,11 +152,11 @@ export default function Vocab() {
         <div className="flex gap-3">
           <motion.button whileTap={{ scale: 0.97 }} transition={spring} onClick={() => { haptic(); answerRef.current(false); }}
             className="flex-1 min-h-[56px] rounded-[18px] bg-rose/10 text-rose font-display font-extrabold text-[16px] inline-flex items-center justify-center gap-2">
-            <RotateCcw size={18} />Again
+            <RotateCcw size={18} />{t('vocab.again')}
           </motion.button>
           <button onClick={() => { haptic(); answerRef.current(true); }}
             className="btn-mint flex-1 min-h-[56px] rounded-[18px] font-display font-extrabold text-[16px] inline-flex items-center justify-center gap-2">
-            <Check size={18} strokeWidth={3} />Got it
+            <Check size={18} strokeWidth={3} />{t('vocab.gotIt')}
           </button>
         </div>
       }>
@@ -163,7 +165,7 @@ export default function Vocab() {
         {/* close · segmented progress · count */}
         <div className="flex items-center gap-3">
           {closeBtn}
-          <div className="flex-1 flex gap-1.5" role="progressbar" aria-valuenow={index} aria-valuemin={0} aria-valuemax={run.length} aria-label={`Card ${index + 1} of ${run.length}`}>
+          <div className="flex-1 flex gap-1.5" role="progressbar" aria-valuenow={index} aria-valuemin={0} aria-valuemax={run.length} aria-label={t('vocab.cardOf', { n: index + 1, total: run.length })}>
             {run.map((r, k) => <span key={r.id} className={`flex-1 h-2 rounded-full transition-colors ${k < index ? 'bg-mint' : k === index ? 'bg-amber' : 'bg-ink/10'}`} />)}
           </div>
           <span className="text-[14px] font-extrabold text-mint tabular-nums">{index}/{run.length}</span>
@@ -177,7 +179,7 @@ export default function Vocab() {
               mic={mic} fb={fb} onMic={() => { haptic(); void tryMic(); }} />
           </AnimatePresence>
         </div>
-        <p className="mt-5 text-center text-[12px] text-dim">Swipe right if you know it · left to see it again · <span className="tabular-nums">{dueLeft} due</span></p>
+        <p className="mt-5 text-center text-[12px] text-dim">{t.rich('vocab.swipeHint', { due: <span className="tabular-nums">{t('vocab.due', { n: dueLeft })}</span> })}</p>
       </div>
     </Screen>
   );
@@ -199,17 +201,18 @@ function SwipeCard({ card, dir, langNative, onSwipe, onListen, mic, fb, onMic }:
   const yes = useTransform(x, [24, 120], [0, 1]);
   const no = useTransform(x, [-120, -24], [1, 0]);
   const [shown, setShown] = useState(false);
+  const t = useT();
   return (
     <motion.div custom={dir} variants={cardVariants} initial="enter" animate="center" exit="exit"
       drag="x" dragSnapToOrigin dragElastic={0.9} dragConstraints={{ left: 0, right: 0 }} style={{ x, rotate }}
       onDragEnd={(_, info) => { if (info.offset.x > 110 || info.velocity.x > 600) onSwipe(true); else if (info.offset.x < -110 || info.velocity.x < -600) onSwipe(false); }}
       className="absolute inset-0 glass !border-mint/25 rounded-[32px] overflow-hidden px-5 py-5 flex flex-col gap-3.5 cursor-grab active:cursor-grabbing touch-pan-y select-none">
-      <motion.div aria-hidden style={{ opacity: yes }} className="absolute top-20 left-4 px-3 h-8 rounded-full border border-mint/60 bg-mint/10 text-mint text-[13px] font-semibold flex items-center">Got it</motion.div>
-      <motion.div aria-hidden style={{ opacity: no }} className="absolute top-20 right-4 px-3 h-8 rounded-full border border-amber/60 bg-amber/10 text-amber text-[13px] font-semibold flex items-center">Again</motion.div>
+      <motion.div aria-hidden style={{ opacity: yes }} className="absolute top-20 left-4 px-3 h-8 rounded-full border border-mint/60 bg-mint/10 text-mint text-[13px] font-semibold flex items-center">{t('vocab.gotIt')}</motion.div>
+      <motion.div aria-hidden style={{ opacity: no }} className="absolute top-20 right-4 px-3 h-8 rounded-full border border-amber/60 bg-amber/10 text-amber text-[13px] font-semibold flex items-center">{t('vocab.again')}</motion.div>
 
       <div className="flex items-center justify-between">
-        <span className="h-8 px-3 rounded-full inline-flex items-center bg-mint/15 text-mint text-[11px] font-extrabold tracking-[0.06em] uppercase">From your chat</span>
-        <motion.button whileTap={{ scale: 0.92 }} transition={spring} onClick={() => { haptic(); onListen(); }} aria-label={`Listen: ${card.word}`} title="Listen"
+        <span className="h-8 px-3 rounded-full inline-flex items-center bg-mint/15 text-mint text-[11px] font-extrabold tracking-[0.06em] uppercase">{t('vocab.fromChat')}</span>
+        <motion.button whileTap={{ scale: 0.92 }} transition={spring} onClick={() => { haptic(); onListen(); }} aria-label={t('vocab.listenWord', { word: card.word })} title={t('vocab.listen')}
           className="btn-mango w-12 h-12 rounded-full grid place-items-center"><Volume2 size={22} strokeWidth={2.4} /></motion.button>
       </div>
 
@@ -223,14 +226,14 @@ function SwipeCard({ card, dir, langNative, onSwipe, onListen, mic, fb, onMic }:
         </div>
       ) : (
         <button onClick={() => { haptic(); setShown(true); }} className="min-h-[52px] rounded-[16px] border-[1.5px] border-dashed border-cyan/40 text-cyan text-[15px] font-bold px-3" style={NATIVE_FONT}>
-          Tap to see the meaning in {langNative}
+          {t('vocab.tapMeaning', { lang: langNative })}
         </button>
       ))}
 
       {card.example && (
         <div className="rounded-[16px] px-4 py-3 bg-ink/5 text-[15px] leading-relaxed" style={NATIVE_FONT}>
           <span className="line-clamp-3">“{card.example}”</span>
-          <span className="block mt-1 text-[12px] text-dim">From your own chats</span>
+          <span className="block mt-1 text-[12px] text-dim">{t('vocab.fromChats')}</span>
         </div>
       )}
 
@@ -238,7 +241,7 @@ function SwipeCard({ card, dir, langNative, onSwipe, onListen, mic, fb, onMic }:
 
       {/* voice check */}
       <div className="flex flex-col items-center gap-2">
-        <motion.button whileTap={{ scale: 0.92 }} transition={spring} onClick={onMic} onPointerDownCapture={(e) => e.stopPropagation()} aria-label={mic === 'listening' ? 'Stop recording' : 'Say the word'}
+        <motion.button whileTap={{ scale: 0.92 }} transition={spring} onClick={onMic} onPointerDownCapture={(e) => e.stopPropagation()} aria-label={mic === 'listening' ? t('vocab.stopRec') : t('vocab.sayWord')}
           className={`w-[76px] h-[76px] rounded-full grid place-items-center shrink-0 ${mic === 'listening' ? 'btn-mint ring-[10px] ring-mint/20' : 'grad-btn lip ring-[10px] ring-cyan/15'} ${mic === 'checking' ? 'opacity-50' : ''}`}>
           {mic === 'listening' ? <Square size={22} fill="currentColor" /> : <Mic size={30} strokeWidth={2.2} />}
         </motion.button>
@@ -246,7 +249,7 @@ function SwipeCard({ card, dir, langNative, onSwipe, onListen, mic, fb, onMic }:
           <AnimatePresence mode="wait" initial={false}>
             <motion.div key={fb?.text ?? mic} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}
               className={fb ? (fb.tone === 'mint' ? 'text-mint flex items-center justify-center gap-1.5' : 'text-amber') : 'text-muted'}>
-              {fb ? <>{fb.tone === 'mint' && <Check size={16} strokeWidth={3} />}{fb.text}</> : mic === 'listening' ? 'Listening…' : mic === 'checking' ? 'Checking…' : 'Tap and say it'}
+              {fb ? <>{fb.tone === 'mint' && <Check size={16} strokeWidth={3} />}{fb.text}</> : mic === 'listening' ? t('vocab.listening') : mic === 'checking' ? t('vocab.checking') : t('vocab.tapSay')}
             </motion.div>
           </AnimatePresence>
         </div>

@@ -91,7 +91,7 @@ try {
     await step(p, `${tag}-N2-02-three-backs-after-onboarding`);
     await go(p, '/home', 1500);
     // tabs, an inner screen, then back all the way
-    for (const t of [/^Tutor$/, /^Call$/, /^Games$/, /^Profile$/]) { await tap(p, t); await sleep(1300); await aud(p, pathOf(p)); }
+    for (const t of [/^Tutor$/, /^Connect$/, /^Games$/, /^Profile$/]) { await tap(p, t); await sleep(1300); await aud(p, pathOf(p)); }
     await tap(p, /^Privacy and blocked users/); await sleep(1500); await aud(p, '/privacy');
     await tap(p, /^Change name or avatar/); await sleep(1500);
     for (let i = 0; i < 7; i++) await back(p, `#${i + 1}`);

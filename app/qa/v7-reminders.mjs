@@ -8,7 +8,7 @@
 //  [2] phone (fake Capacitor bridge): what really gets scheduled, practice cancels today's, off and sign-out cancel all;
 //  [3] server streak freeze with a fake clock (server/progress.js, temp DATA_DIR): earn every 7 days, cap 2, auto-use, too many missed;
 //  [4] server over HTTP (8886): progress carries freezes, export and account delete still work;
-//  [5] Profile UI (8887): switch, time pick by tap, freeze count, 360 px, light/dark, en/hi, minor wording, no console errors.
+//  [5] Settings UI (8887, Phase 2: moved from Profile): switch, time pick by tap, freeze count, 360 px, light/dark, en/hi, minor wording, no console errors.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -356,13 +356,16 @@ async function serverHttp() {
   check('the deleted number is not in progress.json any more', !left, files);
 }
 
+/** In-app navigation without a reload (react-router listens to popstate). */
+async function spaGo(p, route) { await p.evaluate((r) => { history.pushState({}, '', r); dispatchEvent(new PopStateEvent('popstate')); }, route); await sleep(1500); }
+
 // ------------------------------------------------------------------------------------------ [5] Profile UI
 async function profileUi() {
   section('[5] Profile UI (Vite 8887)');
   for (const [lang, theme, width] of [['en', 'light', 390], ['en', 'dark', 360], ['hi', 'light', 360], ['hi', 'dark', 390]]) {
     const acct = await account();                               // a fresh person each time: an earlier run's cloud copy cannot change the language
     const p = await page({ width });
-    await openApp(p, { token: acct.token, onboarded: true, guest: false, name: 'Asha', phone: acct.mobile, micGranted: true, companionId: 'kai', explainLang: lang, xpImported: true, settings: { smartReminders: true, theme } }, '/profile');
+    await openApp(p, { token: acct.token, onboarded: true, guest: false, name: 'Asha', phone: acct.mobile, micGranted: true, companionId: 'kai', explainLang: lang, xpImported: true, settings: { smartReminders: true, theme } }, '/settings');
     const tag = `${lang} ${theme} ${width}px`;
     const L = lang === 'hi'
       ? { smart: 'स्मार्ट रिमाइंडर', streak: 'लगातार अभ्यास की याद', time: 'रिमाइंडर का समय', eight: 'शाम 8:00', chosen: 'हर दिन शाम 8:00', freeze: 'स्ट्रीक फ़्रीज़', two: '2 में से 2 तैयार', auto: 'अपने-आप' }
@@ -417,7 +420,7 @@ async function profileUi() {
   for (const minor of [false, true]) {
     const acct = await account();
     const p = await page({ width: 360 });
-    await openApp(p, { token: acct.token, onboarded: true, guest: false, name: 'Asha', phone: acct.mobile, micGranted: true, companionId: 'kai', xpImported: true, settings: { smartReminders: true } }, '/profile');
+    await openApp(p, { token: acct.token, onboarded: true, guest: false, name: 'Asha', phone: acct.mobile, micGranted: true, companionId: 'kai', xpImported: true, settings: { smartReminders: true } }, '/settings');
     if (minor) { await p.evaluate(async () => { const { useStore } = await import('/src/lib/store.ts'); useStore.getState().set({ ageGate: true, ageBand: '13-17' }); }); await sleep(400); }
     const tag = minor ? 'minor' : 'adult';
     const t = await p.evaluate(() => (document.querySelector('[data-testid=reminders]')?.innerText || '').replace(/\s+/g, ' '));
@@ -429,12 +432,14 @@ async function profileUi() {
     check(`${tag}: time options ${minor ? 'end at 20:30, quiet-hours note says 8:30 PM' : 'go to 21:30'}`, minor ? opts[opts.length - 1] === '20:30' && !opts.includes('21:00') && note : opts[opts.length - 1] === '21:30' && !note, opts);
     await p.evaluate(() => [...document.querySelectorAll('button')].find((b) => b.innerText.trim() === 'Done')?.click());
     await sleep(600);
+    await spaGo(p, '/profile');                                   // Phase 2: sign-out stays on Profile, the rest is in Settings
     await p.evaluate(() => [...document.querySelectorAll('button')].find((b) => /^Sign out\s*Removes your data/.test(b.innerText.trim()))?.click());
     await sleep(900);
     let sheet = await p.evaluate(() => [...document.querySelectorAll('[role=dialog]')].map((d) => d.innerText).join(' ').replace(/\s+/g, ' '));
     check(`${tag}: sign-out sheet ${minor ? 'does not mention a community name' : 'mentions the community name'}`, /Kept on your account/.test(sheet) && (minor ? !/community name/i.test(sheet) : /community name/i.test(sheet)), sheet.slice(0, 400));
     await p.evaluate(() => [...document.querySelectorAll('button')].find((b) => b.innerText.trim() === 'Stay')?.click());
     await sleep(700);
+    await spaGo(p, '/settings');
     await p.evaluate(() => [...document.querySelectorAll('button')].find((b) => b.innerText.includes('Delete my account'))?.click());
     await sleep(900);
     sheet = await p.evaluate(() => [...document.querySelectorAll('[role=dialog]')].map((d) => d.innerText).join(' ').replace(/\s+/g, ' '));

@@ -1,13 +1,15 @@
 // Hand-built animated charts for the Progress area (no chart library). Accent-only, flat.
 import { motion } from 'framer-motion';
+import { useT } from '@/lib/i18n';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 /** Thick rounded bars. `highlight` = index of the mint bar (today / this week); the rest are a soft light-accent tint. */
 export function MinutesBars({ values, labels, highlight, unit = 'min' }: { values: number[]; labels: string[]; highlight: number; unit?: string }) {
+  const t = useT();
   const max = Math.max(1, ...values);
   return (
-    <div className="flex items-end gap-2 h-[150px]" role="img" aria-label={`Minutes spoken: ${values.map((v, i) => `${labels[i]} ${v} ${unit}`).join(', ')}`}>
+    <div className="flex items-end gap-2 h-[150px]" role="img" aria-label={t('progress.barsAria', { list: values.map((v, i) => `${labels[i]} ${v} ${unit}`).join(', ') })}>
       {values.map((v, i) => {
         const on = i === highlight;
         const h = Math.max(0.06, v / max);
@@ -31,13 +33,14 @@ export function MinutesBars({ values, labels, highlight, unit = 'min' }: { value
 
 /** Pentagon radar for the five skills (values 0–100): thin grey grid, accent shape. */
 export function SkillRadar({ skills, size = 250 }: { skills: { label: string; value: number }[]; size?: number }) {
+  const t = useT();
   const cx = size / 2, cy = size / 2, R = size / 2 - 46, n = skills.length;
   const pt = (i: number, r: number) => { const a = -Math.PI / 2 + (i * 2 * Math.PI) / n; return [cx + Math.cos(a) * r, cy + Math.sin(a) * r] as const; };
   const ring = (f: number) => skills.map((_, i) => pt(i, R * f).join(',')).join(' ');
   const shape = skills.map((s, i) => pt(i, R * Math.max(0.08, Math.min(1, s.value / 100))));
   const d = `M ${shape.map((p) => p.join(' ')).join(' L ')} Z`;
   return (
-    <svg viewBox={`-40 0 ${size + 80} ${size}`} className="w-full max-w-[330px] mx-auto block" role="img" aria-label={`Skill radar: ${skills.map((s) => `${s.label} ${Math.round(s.value)}`).join(', ')}`}>
+    <svg viewBox={`-40 0 ${size + 80} ${size}`} className="w-full max-w-[330px] mx-auto block" role="img" aria-label={t('progress.radarAria', { list: skills.map((s) => `${s.label} ${Math.round(s.value)}`).join(', ') })}>
       {[0.25, 0.5, 0.75, 1].map((f) => <polygon key={f} points={ring(f)} fill="none" stroke="rgb(var(--line) / 0.12)" strokeWidth={1} />)}
       {skills.map((_, i) => { const [x, y] = pt(i, R); return <line key={i} x1={cx} y1={cy} x2={x} y2={y} stroke="rgb(var(--line) / 0.1)" strokeWidth={1} />; })}
       <motion.path d={d} fill="rgb(var(--cyan) / 0.2)" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6, delay: 0.25, ease: EASE }} />

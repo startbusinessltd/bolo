@@ -138,28 +138,31 @@ export default function CallLobby() {
   // ---------- age gate: the age is still needed (the age screen asks it) ----------
   if (ageNeeded) return <Navigate to="/age" replace />;
 
-  // ---------- age gate: 13-17 (safe mode): no calls with strangers, the tutor instead ----------
+  // ---------- age gate: 13-17 (safe mode): the Connect tab is a call with the AI tutor, never with strangers ----------
   if (minor) {
     const tutor = companionById(companionId);
+    const callTutor = () => { haptic(20); navigate('/live'); };
     return (
-      <Screen nav footer={<Button icon={<MessageCircle size={18} aria-hidden />} onClick={() => navigate('/tutor')}><span lang={appLang}>{tm('minor.calls.kaiCta', { name: tutor.name })}</span></Button>}>
+      <Screen nav footer={<Button icon={<PhoneCall size={18} aria-hidden />} onClick={callTutor}><span lang={appLang}>{tm('minor.calls.callNow', { name: tutor.name })}</span></Button>}>
         <motion.div variants={stagger} initial="hidden" animate="show" className="pt-4 pb-4" lang={appLang} data-testid="minor-calls">
           <motion.div variants={item}><Title lead={tm('minor.calls.lead')}>{translateRich(appLang, 'minor.calls.title')}</Title></motion.div>
           <motion.div variants={item}>
-            <Card className="mt-6 !p-5" role="status">
-              <div className="flex items-center gap-3 mb-3"><Tile tone="mint"><ShieldCheck size={22} aria-hidden /></Tile><div className="font-display font-bold text-[17px] leading-snug">{tm('minor.safe.badge')}</div></div>
-              <p className="text-[14px] text-muted leading-relaxed">{tm('minor.calls.body')}</p>
-              <p className="text-[13px] text-dim leading-snug mt-2">{tm('minor.calls.later')}</p>
+            <Card className="mt-6 !p-5 flex flex-col items-center text-center gap-3" onClick={callTutor} data-testid="minor-kai-call">
+              <span className="w-24 h-24 rounded-full overflow-hidden bg-amber/30 ring-[4px] ring-amber"><Img src={tutor.image} className="w-full h-full object-cover" /></span>
+              <div className="font-display font-bold text-[20px] leading-snug">{tm('minor.calls.callNow', { name: tutor.name })}</div>
+              <p className="text-[14px] text-muted leading-snug">{tm('minor.calls.callSub')}</p>
+              <span className="w-16 h-16 rounded-full grid place-items-center btn-mint text-white" aria-hidden><PhoneCall size={26} /></span>
             </Card>
           </motion.div>
           <motion.div variants={item}>
-            <Card className="mt-3 flex items-center gap-3.5" onClick={() => navigate('/tutor')}>
-              <span className="w-14 h-14 rounded-full overflow-hidden shrink-0 bg-amber/30 ring-[3px] ring-amber"><Img src={tutor.image} className="w-full h-full object-cover" /></span>
-              <div className="min-w-0">
-                <div className="font-display font-bold text-[16px] leading-snug">{tm('minor.calls.kaiTitle', { name: tutor.name })}</div>
-                <p className="text-[13px] text-muted leading-snug mt-0.5">{tm('minor.calls.kaiBody', { name: tutor.name })}</p>
-              </div>
+            <Card className="mt-3 !p-4" role="status">
+              <div className="flex items-center gap-3 mb-2"><Tile tone="mint"><ShieldCheck size={20} aria-hidden /></Tile><div className="font-display font-bold text-[16px] leading-snug">{tm('minor.safe.badge')}</div></div>
+              <p className="text-[13px] text-muted leading-relaxed">{tm('minor.calls.body')}</p>
+              <p className="text-[13px] text-dim leading-snug mt-1.5">{tm('minor.calls.later')}</p>
             </Card>
+          </motion.div>
+          <motion.div variants={item} className="mt-3 flex justify-center">
+            <Chip icon={<MessageCircle size={16} aria-hidden />} onClick={() => navigate('/tutor')}><span lang={appLang}>{tm('minor.calls.kaiCta', { name: tutor.name })}</span></Chip>
           </motion.div>
         </motion.div>
       </Screen>

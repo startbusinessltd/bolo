@@ -60,7 +60,7 @@ export default function Account() {
   const go = (withName: boolean) => {
     stopListening(false);
     if (withName) { set({ name, guest: false }); void api.saveProfile({ name }); } else set({ guest: false });
-    if (fromProfile) { if ((window.history.state as { idx?: number } | null)?.idx) navigate(-1); else navigate('/profile', { replace: true }); } else navigate('/companion');
+    if (fromProfile) { if ((window.history.state as { idx?: number } | null)?.idx) navigate(-1); else navigate('/profile', { replace: true }); } else navigate(useStore.getState().onboarded ? '/home' : '/companion');
   };
 
   const earned = !fromProfile && dna && measuredLevel(dna) ? dna : null;

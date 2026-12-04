@@ -39,7 +39,7 @@ try {
   console.log('\n===== B3. Back presses on the sign-in screen after sign-out =====');
   p = await openPage(browser, { mode: 'real', to: '/welcome', wait: 1500, state: signedState(R, {}) });
   await tap(p, /^Begin/); await sleep(1500);            // signed in + onboarded -> /home
-  for (const t of [/^Tutor$/, /^Games$/, /^Call$/, /^Home$/, /^Tutor$/, /^Profile$/]) { await tap(p, t); await sleep(900); }
+  for (const t of [/^Tutor$/, /^Games$/, /^Connect$/, /^Home$/, /^Tutor$/, /^Profile$/]) { await tap(p, t); await sleep(900); }
   const depth = (await look(p)).hist;
   // do not sign R out on the server (other scripts use the session): only the local part of "Sign out"
   await p.setRequestInterception(true).catch(() => {});

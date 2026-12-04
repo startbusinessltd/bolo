@@ -5,12 +5,14 @@ import { useNavigate } from 'react-router-dom';
 import { Button, Img, Screen, goBack, item, spring, stagger } from '@/components/ui';
 import { HERO, STORY } from '@/lib/data';
 import { haptic, useStore } from '@/lib/store';
+import { useT } from '@/lib/i18n';
 import { audioCtx, ensureMic } from '@/lib/voice';
 import { HeroPhoto, SectionTitle } from './parts/ExploreParts';
 import StoryPlayer from './parts/ExploreStoryPlayer';
 
 export default function Story() {
   const navigate = useNavigate();
+  const t = useT();
   const storyProgress = useStore((s) => s.storyProgress);
   const current = Math.min(4, storyProgress); // index of the episode to play next
   const [selected, setSelected] = useState(current);
@@ -30,11 +32,11 @@ export default function Story() {
   const done = Math.min(5, storyProgress);
 
   return (
-    <Screen pad={false} footer={<Button icon={<Play size={18} />} onClick={play} disabled={starting}>{starting ? 'Opening scene…' : `Play episode ${ep.number}`}</Button>}>
+    <Screen pad={false} footer={<Button icon={<Play size={18} />} onClick={play} disabled={starting}>{starting ? t('story.opening') : t('story.playEpisode', { n: ep.number })}</Button>}>
       <motion.div variants={stagger} initial="hidden" animate="show" className="pb-6">
         <div className="relative">
         <HeroPhoto image={HERO.story} alt="" height={330} onBack={() => goBack(navigate)}>
-          <div className="inline-flex items-center h-6 px-2.5 rounded-full bg-amber text-black/85 text-[11px] font-extrabold tracking-[0.08em] uppercase">Season 1 · 5 episodes</div>
+          <div className="inline-flex items-center h-6 px-2.5 rounded-full bg-amber text-black/85 text-[11px] font-extrabold tracking-[0.08em] uppercase">{t('story.seasonBadge')}</div>
           <h1 className="font-display font-extrabold text-[34px] leading-[1.05] tracking-tight mt-1.5">{STORY.title}</h1>
           <p className="text-[14px] text-ink/75 mt-1.5 leading-snug">{STORY.blurb}</p>
         </HeroPhoto>
@@ -45,15 +47,15 @@ export default function Story() {
         <div className="px-5">
           <motion.div variants={item} className="mt-4 mb-6">
             <div className="flex items-baseline justify-between mb-2">
-              <span className="text-[14px] font-semibold text-ink/80">Season 1</span>
+              <span className="text-[14px] font-semibold text-ink/80">{t('story.season1')}</span>
               <span className="font-display font-bold text-[14px] tabular-nums">{done}<span className="text-muted font-medium"> / 5</span></span>
             </div>
-            <div className="h-2.5 rounded-full bg-ink/10 overflow-hidden" role="img" aria-label={`${done} of 5 episodes played`}>
+            <div className="h-2.5 rounded-full bg-ink/10 overflow-hidden" role="img" aria-label={t('story.episodesPlayed', { n: done })}>
               <div className="h-full rounded-full bg-amber transition-[width]" style={{ width: `${(done / 5) * 100}%` }} />
             </div>
           </motion.div>
 
-          <motion.div variants={item}><SectionTitle>Episodes</SectionTitle></motion.div>
+          <motion.div variants={item}><SectionTitle>{t('story.episodes')}</SectionTitle></motion.div>
           <div className="space-y-3">
             {STORY.episodes.map((e, i) => {
               const locked = i > storyProgress, isCurrent = i === storyProgress, played = i < storyProgress, on = i === selected;
@@ -66,11 +68,11 @@ export default function Story() {
                     <Img src={e.image} className="absolute inset-0 w-full h-full object-cover" />
                   </span>
                   <span className="flex-1 min-w-0">
-                    <span className="block text-[11px] font-bold tracking-[0.06em] uppercase text-muted">Episode {e.number}</span>
+                    <span className="block text-[11px] font-bold tracking-[0.06em] uppercase text-muted">{t('story.episodeN', { n: e.number })}</span>
                     <span className="block font-display font-bold text-[16px] leading-tight mt-0.5">{e.title}</span>
-                    <span className={`block text-[13px] mt-1 ${isCurrent ? 'text-cyan font-semibold' : 'text-muted'}`}>{locked ? `Unlocks after episode ${e.number - 1}` : isCurrent ? 'Up next' : 'Played · tap to replay'}</span>
+                    <span className={`block text-[13px] mt-1 ${isCurrent ? 'text-cyan font-semibold' : 'text-muted'}`}>{locked ? t('story.unlocksAfter', { n: e.number - 1 }) : isCurrent ? t('story.upNext') : t('story.played')}</span>
                   </span>
-                  {locked ? <Lock size={18} className="text-dim shrink-0" aria-label="Locked" /> : played ? <span className="w-9 h-9 rounded-full grid place-items-center bg-mint/15 text-mint shrink-0"><Check size={16} strokeWidth={3} /></span> : <span className="w-9 h-9 rounded-full grid place-items-center grad-btn shrink-0"><Play size={14} fill="currentColor" className="ml-0.5" /></span>}
+                  {locked ? <Lock size={18} className="text-dim shrink-0" aria-label={t('path.stLocked')} /> : played ? <span className="w-9 h-9 rounded-full grid place-items-center bg-mint/15 text-mint shrink-0"><Check size={16} strokeWidth={3} /></span> : <span className="w-9 h-9 rounded-full grid place-items-center grad-btn shrink-0"><Play size={14} fill="currentColor" className="ml-0.5" /></span>}
                 </motion.button>
               );
             })}

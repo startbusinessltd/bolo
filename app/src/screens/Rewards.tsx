@@ -8,26 +8,27 @@ import { BADGES, MEDALS } from '@/lib/data';
 import { FailBlock, useOldServer } from '@/components/Safety';
 import { api, whyFailed, type FailKind } from '@/lib/api';
 import { soundProgress, useStore, type Progress } from '@/lib/store';
+import { useT, type TFn } from '@/lib/i18n';
 import { MedalDisc, quizIcon } from './parts/QuizKit';
 
-const day = (at: number) => { try { return new Date(at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }); } catch { return ''; } };
+const day = (at: number, lang: string) => { try { return new Date(at).toLocaleDateString(lang === 'hi' ? 'hi-IN' : undefined, { day: 'numeric', month: 'short', year: 'numeric' }); } catch { return ''; } };
 
 /** Minutes spoken: with the tutor and in community calls, the same sum the server uses for the Speaking badge and "Speak 30 minutes". */
 const spokenMinutes = (p: Progress) => Math.floor(((p.stats.speakSeconds || 0) + (p.stats.callSeconds || 0)) / 60);
 
 /** Learning milestones worked out from the server's stats (nothing here is stored or awarded by the app). */
-function milestones(p: Progress) {
+function milestones(t: TFn, p: Progress) {
   const s = p.stats, minutes = spokenMinutes(p);
   return [
-    { title: 'First conversation', have: s.sessions, goal: 1 },
-    { title: '10 minutes spoken', have: minutes, goal: 10 },
-    { title: 'First quiz finished', have: s.quizzes, goal: 1 },
-    { title: '25 words learned', have: s.words, goal: 25 },
-    { title: '100 correct answers', have: s.quizCorrect, goal: 100 },
-    { title: 'First community call', have: s.calls, goal: 1 },
-    { title: '7-day streak', have: p.streak, goal: 7 },
-    { title: 'Reach level 5', have: p.level, goal: 5 },
-    { title: '60 minutes spoken', have: minutes, goal: 60 },
+    { title: t('rewards.m.firstTalk'), have: s.sessions, goal: 1 },
+    { title: t('rewards.m.minutes', { n: 10 }), have: minutes, goal: 10 },
+    { title: t('rewards.m.firstQuiz'), have: s.quizzes, goal: 1 },
+    { title: t('rewards.m.words', { n: 25 }), have: s.words, goal: 25 },
+    { title: t('rewards.m.correct', { n: 100 }), have: s.quizCorrect, goal: 100 },
+    { title: t('rewards.m.firstCall'), have: s.calls, goal: 1 },
+    { title: t('rewards.m.streak', { n: 7 }), have: p.streak, goal: 7 },
+    { title: t('rewards.m.level', { n: 5 }), have: p.level, goal: 5 },
+    { title: t('rewards.m.minutes', { n: 60 }), have: minutes, goal: 60 },
   ];
 }
 
@@ -51,6 +52,7 @@ function Stat({ value, unit, label }: { value: string; unit?: string; label: str
 }
 
 export default function Rewards() {
+  const t = useT();
   const navigate = useNavigate();
   const saved = useStore((s) => s.progress);
   const progress = useMemo(() => soundProgress(saved), [saved]);       // never drawn raw: an odd answer cannot blank this screen
@@ -76,10 +78,10 @@ export default function Rewards() {
     <Screen back>
       <Aurora />
       <div className="pb-8">
-        <Title lead="Everything you have earned" className="pt-1 pb-4">Your <em>rewards</em></Title>
+        <Title lead={t('rewards.lead')} className="pt-1 pb-4">{t.rich('rewards.title')}</Title>
 
         {!p && state === 'loading' && (
-          <div className="space-y-3" role="status" aria-label="Loading your rewards">
+          <div className="space-y-3" role="status" aria-label={t('rewards.loading')}>
             <Skeleton className="h-[132px] !rounded-[28px]" />
             <Skeleton className="h-[132px] !rounded-[28px]" />
             <div className="grid grid-cols-2 gap-3">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-[120px] !rounded-[28px]" />)}</div>
@@ -90,38 +92,38 @@ export default function Rewards() {
 
         {p && (
           <motion.div variants={stagger} initial="hidden" animate="show" className="space-y-3">
-            {state === 'error' && <motion.p variants={item} role="status" className="text-[13px] text-amber leading-snug flex items-start gap-2">{why === 'offline' ? <WifiOff size={15} className="shrink-0 mt-0.5" aria-hidden /> : <CloudOff size={15} className="shrink-0 mt-0.5" aria-hidden />}<span>{why === 'offline' ? 'Your phone is offline.' : why === 'unreachable' ? 'No answer from Bolo just now. Check your internet.' : oldServer ? 'Rewards are not available on this server yet. Your internet is fine.' : 'Your rewards could not be refreshed from our server just now. Your internet is fine.'} Showing the last progress saved on this phone.</span></motion.p>}
+            {state === 'error' && <motion.p variants={item} role="status" className="text-[13px] text-amber leading-snug flex items-start gap-2">{why === 'offline' ? <WifiOff size={15} className="shrink-0 mt-0.5" aria-hidden /> : <CloudOff size={15} className="shrink-0 mt-0.5" aria-hidden />}<span>{why === 'offline' ? t('rewards.failOffline') : why === 'unreachable' ? t('rewards.failUnreachable') : oldServer ? t('rewards.failOldServer') : t('rewards.failUnavailable')} {t('rewards.failSaved')}</span></motion.p>}
 
             {/* level + streak + counts */}
             <motion.div variants={item} className="glass rounded-xl3 p-4">
               <div className="flex items-start justify-between gap-3">
-                <div className="shrink-0 w-[72px] h-[72px] rounded-[22px] grad-btn lip grid place-items-center" aria-label={`Level ${p.level}`}>
+                <div className="shrink-0 w-[72px] h-[72px] rounded-[22px] grad-btn lip grid place-items-center" aria-label={t('rewards.levelAria', { n: p.level })}>
                   <div className="text-center leading-none" aria-hidden>
-                    <div className="text-[10px] font-bold tracking-wider opacity-80">LEVEL</div>
+                    <div className="text-[10px] font-bold tracking-wider opacity-80">{t('rewards.level')}</div>
                     <div className="font-display font-extrabold text-[30px] tabular-nums mt-0.5">{p.level}</div>
                   </div>
                 </div>
-                <Pill tone={p.streak > 0 ? 'amber' : 'neutral'} icon={<Flame size={14} />}>{p.streak}-day streak</Pill>
+                <Pill tone={p.streak > 0 ? 'amber' : 'neutral'} icon={<Flame size={14} />}>{t('rewards.streak', { n: p.streak })}</Pill>
               </div>
               <Bar value={p.need ? (p.into / p.need) * 100 : 0} className="mt-4 !h-2.5" />
-              <div className="flex justify-between text-[13px] text-muted mt-2 tabular-nums"><span>{p.into} / {p.need} XP to level {p.level + 1}</span><span>{p.xp.toLocaleString()} XP</span></div>
+              <div className="flex justify-between text-[13px] text-muted mt-2 tabular-nums"><span>{t('rewards.xpToLevel', { into: p.into, need: p.need, n: p.level + 1 })}</span><span>{p.xp.toLocaleString()} XP</span></div>
               <div className="grid grid-cols-2 gap-2 mt-4">
-                <div className="rounded-xl2 bg-amber/10 px-3 py-2.5"><div className="font-display font-extrabold text-[22px] leading-none tabular-nums text-amber">{medalTotal}</div><div className="text-[12px] text-muted mt-1">Medals earned</div></div>
-                <div className="rounded-xl2 bg-cyan/10 px-3 py-2.5"><div className="font-display font-extrabold text-[22px] leading-none tabular-nums text-cyan">{earned.size}<span className="text-[14px] text-muted font-semibold"> / {BADGES.length}</span></div><div className="text-[12px] text-muted mt-1">Badges earned</div></div>
+                <div className="rounded-xl2 bg-amber/10 px-3 py-2.5"><div className="font-display font-extrabold text-[22px] leading-none tabular-nums text-amber">{medalTotal}</div><div className="text-[12px] text-muted mt-1">{t('rewards.medalsEarned')}</div></div>
+                <div className="rounded-xl2 bg-cyan/10 px-3 py-2.5"><div className="font-display font-extrabold text-[22px] leading-none tabular-nums text-cyan">{earned.size}<span className="text-[14px] text-muted font-semibold"> / {BADGES.length}</span></div><div className="text-[12px] text-muted mt-1">{t('rewards.badgesEarned')}</div></div>
               </div>
             </motion.div>
 
             {untouched && (
               <motion.div variants={item} className="glass rounded-xl3 p-4 flex items-center gap-3">
                 <div className="w-11 h-11 rounded-full grid place-items-center bg-cyan/15 text-cyan shrink-0"><Sparkles size={20} /></div>
-                <p className="flex-1 text-[14px] text-muted leading-snug">Nothing here yet. Finish one game to earn your first XP and medal.</p>
-                <Button variant="soft" className="!w-auto !min-h-[44px] !px-4 !text-[14px]" onClick={() => navigate('/games')}>Play</Button>
+                <p className="flex-1 text-[14px] text-muted leading-snug">{t('rewards.empty')}</p>
+                <Button variant="soft" className="!w-auto !min-h-[44px] !px-4 !text-[14px]" onClick={() => navigate('/games')}>{t('rewards.play')}</Button>
               </motion.div>
             )}
 
             {/* medals */}
             <motion.div variants={item} className="pt-3">
-              <div className="flex items-baseline justify-between mb-3"><h2 className="font-display font-bold text-[16px]">Medals</h2><span className="text-[13px] text-muted tabular-nums">{medalTotal} earned</span></div>
+              <div className="flex items-baseline justify-between mb-3"><h2 className="font-display font-bold text-[16px]">{t('rewards.medals')}</h2><span className="text-[13px] text-muted tabular-nums">{t('rewards.earnedN', { n: medalTotal })}</span></div>
               <div className="glass rounded-xl3 px-2 py-4 grid grid-cols-4 gap-2">
                 {MEDALS.map((m) => {
                   const n = p.medals[m.id] ?? 0;
@@ -143,7 +145,7 @@ export default function Rewards() {
 
             {/* badges */}
             <motion.div variants={item} className="pt-3">
-              <div className="flex items-baseline justify-between mb-3"><h2 className="font-display font-bold text-[16px]">Badges</h2><span className="text-[13px] text-muted tabular-nums">{earned.size} of {BADGES.length}</span></div>
+              <div className="flex items-baseline justify-between mb-3"><h2 className="font-display font-bold text-[16px]">{t('rewards.badges')}</h2><span className="text-[13px] text-muted tabular-nums">{t('rewards.nOf', { n: earned.size, total: BADGES.length })}</span></div>
               <div className="glass rounded-xl3 px-2 py-4 grid grid-cols-3 gap-x-2 gap-y-5">
                 {BADGES.map((b) => {
                   const at = earned.get(b.id); const got = at !== undefined; const I = quizIcon(b.icon);
@@ -152,11 +154,11 @@ export default function Rewards() {
                       <div className="relative">
                         <div className={`w-16 h-16 rounded-full grid place-items-center ${got ? BADGE_TONE[b.id] ?? 'bg-cyan/15 text-cyan border-2 border-cyan/50' : 'bg-ink/5 text-dim hairline'}`}><I size={26} strokeWidth={2.2} /></div>
                         {got
-                          ? <span className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full grid place-items-center bg-mint text-bg"><Check size={14} strokeWidth={3} aria-label="Earned" /></span>
-                          : <span className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full grid place-items-center bg-surface hairline text-dim"><Lock size={12} aria-label="Locked" /></span>}
+                          ? <span className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full grid place-items-center bg-mint text-bg"><Check size={14} strokeWidth={3} aria-label={t('rewards.earned')} /></span>
+                          : <span className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full grid place-items-center bg-surface hairline text-dim"><Lock size={12} aria-label={t('rewards.locked')} /></span>}
                       </div>
                       <div className={`font-display font-bold text-[13px] mt-2 ${got ? '' : 'text-muted'}`}>{b.title}</div>
-                      <div className="text-[12px] text-muted leading-tight mt-0.5">{got ? (at > 0 ? `Earned ${day(at)}` : 'Earned') : b.how}</div>
+                      <div className="text-[12px] text-muted leading-tight mt-0.5">{got ? (at > 0 ? t('rewards.earnedOn', { date: day(at, t.lang) }) : t('rewards.earned')) : b.how}</div>
                     </div>
                   );
                 })}
@@ -165,20 +167,20 @@ export default function Rewards() {
 
             {/* stats */}
             <motion.div variants={item} className="pt-3">
-              <h2 className="font-display font-bold text-[16px] mb-3">Your numbers</h2>
+              <h2 className="font-display font-bold text-[16px] mb-3">{t('rewards.numbers')}</h2>
               <div className="grid grid-cols-2 gap-3">
-                <Stat value={String(spokenMinutes(p))} unit="min" label="Minutes spoken (tutor and calls)" />
-                <Stat value={String(p.stats.words)} label="Words learned" />
-                <Stat value={accuracy === null ? '–' : String(accuracy)} unit={accuracy === null ? undefined : '%'} label={accuracy === null ? 'Quiz accuracy (no quizzes yet)' : `Quiz accuracy over ${p.stats.quizzes} game${p.stats.quizzes === 1 ? '' : 's'}`} />
-                <Stat value={String(p.stats.calls)} label="Community calls" />
+                <Stat value={String(spokenMinutes(p))} unit={t('rewards.min')} label={t('rewards.minutesSpoken')} />
+                <Stat value={String(p.stats.words)} label={t('rewards.wordsLearned')} />
+                <Stat value={accuracy === null ? '–' : String(accuracy)} unit={accuracy === null ? undefined : '%'} label={accuracy === null ? t('rewards.accuracyNone') : t.plural('rewards.accuracy', p.stats.quizzes)} />
+                <Stat value={String(p.stats.calls)} label={t('rewards.calls')} />
               </div>
             </motion.div>
 
             {/* milestones */}
             <motion.div variants={item} className="pt-3">
-              <h2 className="font-display font-bold text-[16px] mb-3">Milestones</h2>
+              <h2 className="font-display font-bold text-[16px] mb-3">{t('rewards.milestones')}</h2>
               <ul className="glass rounded-xl3 p-4 space-y-4">
-                {milestones(p).map((m) => {
+                {milestones(t, p).map((m) => {
                   const done = m.have >= m.goal;
                   return (
                     <li key={m.title}>

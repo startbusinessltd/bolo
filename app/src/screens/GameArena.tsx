@@ -8,20 +8,21 @@ import { haptic } from '@/lib/store';
 import { companionById, gameById, langByCode } from '@/lib/data';
 import { useStore, type Turn } from '@/lib/store';
 import { api } from '@/lib/api';
+import { useT, t as tNow, type Key } from '@/lib/i18n';
 import { audioCtx, ensureMic, listenOnce, outLevel, speak, stopListening, stopSpeaking } from '@/lib/voice';
 import { ToneButton } from './parts/QuizKit';
 import { Caption, NumDot, iconFor } from './parts/ExploreParts';
 import { Debate, Twenty, Twister, WordChain, type GameCtx } from './parts/ExploreGames';
 
 type Status = 'ready' | 'playing' | 'paused' | 'over';
-const HOW: Record<string, string[]> = {
-  wordchain: ['Bolo says a word.', 'You say a word that starts with its last letter.', '12 seconds a turn. No repeats.'],
-  twenty: ['Bolo thinks of something.', 'Ask yes or no questions by voice.', 'Guess it in 20 questions or fewer.'],
-  twister: ['Read the twister on screen.', 'Tap the orb and say it clearly.', '5 rounds. Every matched word scores.'],
-  debate: ['You get a topic and a side.', 'Tap the orb and argue for up to 45 seconds.', 'Bolo scores your argument.'],
+const HOW: Record<string, Key[]> = {
+  wordchain: ['gamearena.how.wordchain1', 'gamearena.how.wordchain2', 'gamearena.how.wordchain3'],
+  twenty: ['gamearena.how.twenty1', 'gamearena.how.twenty2', 'gamearena.how.twenty3'],
+  twister: ['gamearena.how.twister1', 'gamearena.how.twister2', 'gamearena.how.twister3'],
+  debate: ['gamearena.how.debate1', 'gamearena.how.debate2', 'gamearena.how.debate3'],
 };
 const BOARDS = { wordchain: WordChain, twenty: Twenty, twister: Twister, debate: Debate } as const;
-const STATUS_LINE: Record<OrbState, string> = { idle: 'Tap the orb to speak', listening: 'Listening… tap to send', thinking: 'Thinking…', speaking: 'Speaking…', paused: 'Paused' };
+const STATUS_LINE: Record<OrbState, Key> = { idle: 'gamearena.st.idle', listening: 'gamearena.st.listening', thinking: 'gamearena.st.thinking', speaking: 'gamearena.st.speaking', paused: 'gamearena.paused' };
 
 /**
  * The big round mic for the voice games (it stands in for the orb and keeps its states): accent with a 3D lip;
@@ -49,6 +50,7 @@ const writeBest = (id: string, n: number) => { try { localStorage.setItem(bestKe
 export default function GameArena() {
   const { id = '' } = useParams();
   const navigate = useNavigate();
+  const t = useT();
   const game = gameById(id);
   const learnLang = useStore((s) => s.learnLang);
   const companion = companionById(useStore((s) => s.companionId));
@@ -93,7 +95,7 @@ export default function GameArena() {
       if (r.spoken >= 3) st.addSession({ id: String(Date.now()), date: Date.now(), seconds: Math.round(r.seconds), companionId: st.companionId, topic: game.title, kind: 'game', transcript: r.turns.slice(), xp });
       else st.addXp(xp);
       setResult({ score: sc, best: Math.max(prev, sc), xp, newBest });
-      if (sc > 100 && newBest) window.setTimeout(() => { if (r.mounted) useStore.getState().celebrate({ kind: 'game', title: 'New high score!', sub: game.title, xp }); }, 900);
+      if (sc > 100 && newBest) window.setTimeout(() => { if (r.mounted) useStore.getState().celebrate({ kind: 'game', title: tNow('gamearena.newHigh'), sub: game.title, xp }); }, 900);
     };
 
     const ctx: GameCtx = {
@@ -178,18 +180,18 @@ export default function GameArena() {
   const low = r.timer.running && Number(ring.text) <= 3;
 
   const footer = status === 'ready'
-    ? <Button icon={<Play size={18} />} onClick={begin} disabled={starting}>{starting ? 'Getting ready…' : 'Start'}</Button>
+    ? <Button icon={<Play size={18} />} onClick={begin} disabled={starting}>{starting ? t('gamearena.gettingReady') : t('path.start')}</Button>
     : status === 'over'
-      ? <div className="space-y-3"><ToneButton tone="mint" onClick={() => navigate('/explore')}>Continue</ToneButton><Button variant="ghost" icon={<RotateCcw size={18} />} onClick={begin} disabled={starting}>Play again</Button></div>
+      ? <div className="space-y-3"><ToneButton tone="mint" onClick={() => navigate('/explore')}>{t('goal.continue')}</ToneButton><Button variant="ghost" icon={<RotateCcw size={18} />} onClick={begin} disabled={starting}>{t('gamearena.playAgain')}</Button></div>
       : undefined;
 
   const titleWords = game.title.split(' ');
   const titleTail = titleWords.length > 1 ? titleWords.pop() : undefined;
   const best = readBest(game.id);
-  const headline = result ? (result.newBest && result.score > 0 ? 'New best' : lives === 0 ? 'Out of lives' : 'Game over') : '';
+  const headline = result ? (result.newBest && result.score > 0 ? t('gamearena.newBest') : lives === 0 ? t('gamearena.outOfLives') : t('gamearena.gameOver')) : '';
 
   const hearts = inPlay ? (
-    <div className="flex gap-1 items-center pr-1" role="img" aria-label={`${lives} lives left`}>
+    <div className="flex gap-1 items-center pr-1" role="img" aria-label={t.plural('gamearena.livesLeft', lives)}>
       {[0, 1, 2].map((i) => <motion.span key={i} animate={{ scale: i < lives ? 1 : 0.8, opacity: i < lives ? 1 : 0.35 }} transition={spring}><Heart size={22} className={i < lives ? 'text-rose' : 'text-dim'} fill={i < lives ? 'currentColor' : 'none'} /></motion.span>)}
     </div>
   ) : undefined;
@@ -202,16 +204,16 @@ export default function GameArena() {
           <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="shrink-0 pb-3">
             <div className="grid grid-cols-3 gap-2.5">
               <div className="glass rounded-[18px] px-2 py-2.5 text-center">
-                <div className="text-[11px] font-extrabold tracking-wider text-muted leading-none">SCORE</div>
+                <div className="text-[11px] font-extrabold tracking-wider text-muted leading-none">{t('gamearena.score')}</div>
                 <div className="font-display font-extrabold text-[26px] leading-none tabular-nums mt-1.5"><CountUp to={score} duration={0.4} /></div>
               </div>
               <motion.div key={combo} initial={{ scale: 1.12 }} animate={{ scale: 1 }} transition={spring}
                 className={`rounded-[18px] px-2 py-2.5 text-center ${combo > 1 ? 'btn-mango' : 'glass'}`}>
-                <div className={`text-[11px] font-extrabold tracking-wider leading-none ${combo > 1 ? '' : 'text-muted'}`}>COMBO</div>
+                <div className={`text-[11px] font-extrabold tracking-wider leading-none ${combo > 1 ? '' : 'text-muted'}`}>{t('gamearena.combo')}</div>
                 <div className="font-display font-extrabold text-[26px] leading-none tabular-nums mt-1.5">×{combo}</div>
               </motion.div>
               <div className="glass rounded-[18px] px-2 py-2.5 text-center">
-                <div className="text-[11px] font-extrabold tracking-wider text-muted leading-none">{game.id === 'wordchain' ? 'WORDS' : 'TURNS'}</div>
+                <div className="text-[11px] font-extrabold tracking-wider text-muted leading-none">{game.id === 'wordchain' ? t('gamearena.words') : t('gamearena.turns')}</div>
                 <div className="font-display font-extrabold text-[26px] leading-none tabular-nums mt-1.5">{words}</div>
               </div>
             </div>
@@ -230,8 +232,8 @@ export default function GameArena() {
               <motion.div variants={item}>
                 <PhotoCard image={game.image} side="cover" minH={280}>
                   <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center h-8 px-3 rounded-full bg-surface text-ink text-[13px] font-bold shadow-sm">Played in {language.name}</span>
-                    {best > 0 && <span className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-surface text-ink text-[13px] font-bold shadow-sm tabular-nums"><Trophy size={14} className="text-cyan" />Best {best}</span>}
+                    <span className="inline-flex items-center h-8 px-3 rounded-full bg-surface text-ink text-[13px] font-bold shadow-sm">{t('gamearena.playedIn', { lang: language.name })}</span>
+                    {best > 0 && <span className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-surface text-ink text-[13px] font-bold shadow-sm tabular-nums"><Trophy size={14} className="text-cyan" />{t('gamearena.best', { n: best })}</span>}
                   </div>
                   <IconBadge size={48}><GameIcon size={22} strokeWidth={2.2} /></IconBadge>
                   <Title className="mt-3">{titleWords.join(' ')}{titleTail && <> <em>{titleTail}</em></>}</Title>
@@ -239,14 +241,14 @@ export default function GameArena() {
                 </PhotoCard>
               </motion.div>
               <motion.div variants={item} className="glass rounded-xl3 p-4">
-                <div className="font-display font-bold text-[16px]">How to play</div>
+                <div className="font-display font-bold text-[16px]">{t('gamearena.howTo')}</div>
                 <ol className="mt-3.5 space-y-3.5">
                   {(HOW[game.id] ?? []).map((line, i) => (
-                    <li key={line} className="flex items-center gap-3 text-[15px] leading-snug"><NumDot n={i + 1} />{line}</li>
+                    <li key={line} className="flex items-center gap-3 text-[15px] leading-snug"><NumDot n={i + 1} />{t(line)}</li>
                   ))}
                 </ol>
               </motion.div>
-              {micNote && <p className="text-[13px] text-amber flex items-center gap-2"><MicOff size={14} />Allow the microphone to play.</p>}
+              {micNote && <p className="text-[13px] text-amber flex items-center gap-2"><MicOff size={14} />{t('gamearena.micToPlay')}</p>}
               </div>
             </motion.div>
           )}
@@ -260,8 +262,8 @@ export default function GameArena() {
             {status === 'paused' && (
               <motion.div key="paused" initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 grid place-items-center">
                 <div className="text-center">
-                  <div className="font-display font-extrabold text-[26px]">Paused</div>
-                  <p className="text-muted text-[14px] mt-1">{micNote ? 'Allow the microphone, then resume.' : 'Tap resume when you are ready.'}</p>
+                  <div className="font-display font-extrabold text-[26px]">{t('gamearena.paused')}</div>
+                  <p className="text-muted text-[14px] mt-1">{micNote ? t('gamearena.micResume') : t('gamearena.tapResume')}</p>
                 </div>
               </motion.div>
             )}
@@ -281,12 +283,12 @@ export default function GameArena() {
                 </motion.div>
                 <div className="font-display font-extrabold text-[26px] leading-tight tracking-tight mt-4">{headline}</div>
                 <div className="font-display font-extrabold text-[64px] leading-none tracking-tight mt-3"><CountUp to={result.score} duration={1.1} /></div>
-                <Caption className="mt-2">points in {game.title}</Caption>
+                <Caption className="mt-2">{t('gamearena.pointsIn', { game: game.title })}</Caption>
                 <div className="mt-4 flex flex-wrap justify-center gap-2">
                   <span className="inline-flex items-center gap-2 h-11 pl-1.5 pr-4 rounded-full bg-amber/10 border-2 border-b-4 border-amber/50 font-display font-extrabold text-[18px] text-amber tabular-nums">
                     <span aria-hidden className="w-8 h-8 rounded-full grid place-items-center bg-amber/20"><Zap size={16} fill="currentColor" /></span>+<CountUp to={result.xp} /> XP
                   </span>
-                  <span className="inline-flex items-center gap-2 h-11 px-4 rounded-full border-2 border-b-4 border-ink/10 font-display font-bold text-[16px] tabular-nums"><Trophy size={16} className="text-cyan" />Best {result.best}</span>
+                  <span className="inline-flex items-center gap-2 h-11 px-4 rounded-full border-2 border-b-4 border-ink/10 font-display font-bold text-[16px] tabular-nums"><Trophy size={16} className="text-cyan" />{t('gamearena.best', { n: result.best })}</span>
                 </div>
               </motion.div>
             </motion.div>
@@ -297,15 +299,15 @@ export default function GameArena() {
         {inPlay && (
           <div className="shrink-0 pt-1 pb-[max(10px,env(safe-area-inset-bottom))]">
             <div className="flex items-center justify-between">
-              <Chip icon={<Lightbulb size={16} />} active={hintOpen} onClick={showHint} className={hint ? '' : 'opacity-40 pointer-events-none'}>Hint</Chip>
-              <ArenaMic state={orb} paused={status === 'paused'} label={STATUS_LINE[orb]} onClick={orbTap} />
-              <Chip icon={status === 'paused' ? <Play size={16} /> : <Pause size={16} />} active={status === 'paused'} onClick={status === 'paused' ? engine.resume : engine.pause}>{status === 'paused' ? 'Resume' : 'Pause'}</Chip>
+              <Chip icon={<Lightbulb size={16} />} active={hintOpen} onClick={showHint} className={hint ? '' : 'opacity-40 pointer-events-none'}>{t('gamearena.hint')}</Chip>
+              <ArenaMic state={orb} paused={status === 'paused'} label={t(STATUS_LINE[orb])} onClick={orbTap} />
+              <Chip icon={status === 'paused' ? <Play size={16} /> : <Pause size={16} />} active={status === 'paused'} onClick={status === 'paused' ? engine.resume : engine.pause}>{status === 'paused' ? t('gamearena.resume') : t('gamearena.pause')}</Chip>
             </div>
             <div className="h-6 mt-1 flex items-center justify-center" aria-hidden>
               {orb === 'listening' && <Wave bars={22} height={22} color="rgb(var(--mint))" />}
               {orb === 'speaking' && <Wave bars={22} height={22} level={outLevel} />}
             </div>
-            <p className={`text-center text-[14px] font-display font-bold ${orb === 'listening' ? 'text-mint' : orb === 'thinking' || orb === 'speaking' ? 'text-cyan' : 'text-muted'}`} aria-live="polite">{STATUS_LINE[orb]}</p>
+            <p className={`text-center text-[14px] font-display font-bold ${orb === 'listening' ? 'text-mint' : orb === 'thinking' || orb === 'speaking' ? 'text-cyan' : 'text-muted'}`} aria-live="polite">{t(STATUS_LINE[orb])}</p>
           </div>
         )}
       </div>

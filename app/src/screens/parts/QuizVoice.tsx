@@ -10,6 +10,7 @@ import { haptic } from '@/lib/store';
 import { ensureMic, listenOnce, speak, stopListening, stopSpeaking } from '@/lib/voice';
 import type { QuizItem } from '@/lib/quizbank';
 import { FeedbackBar, MicButton, RoundShell, ToneButton, WhyBox, normWords, scoreSpeech, type RoundProps } from './QuizKit';
+import { useT } from '@/lib/i18n';
 
 type Of<K extends QuizItem['kind']> = Extract<QuizItem, { kind: K }>;
 export const SAY_PASS = 70;
@@ -23,7 +24,8 @@ function useVoiceGuard() {
 }
 
 function MicNote({ kind }: { kind: 'denied' | 'silent' | 'stt' }) {
-  const text = { denied: 'The microphone is blocked. Allow it in your phone settings, then try again.', silent: 'We did not hear anything. Move closer to the phone and try again.', stt: 'We could not turn your voice into text just now. This is not your microphone. Try again in a moment.' }[kind];
+  const t = useT();
+  const text = t(kind === 'denied' ? 'quiz.mic.denied' : kind === 'silent' ? 'quiz.mic.silent' : 'quiz.mic.stt');
   return <p role="alert" className="rounded-2xl border-2 border-amber/40 bg-amber/10 px-4 py-3 text-[14px] text-amber flex items-start gap-2.5 leading-snug"><MicOff size={18} className="shrink-0 mt-px" />{text}</p>;
 }
 
@@ -41,6 +43,7 @@ function MicDock({ mic, caption, children }: { mic: ReactNode; caption: string; 
 // ------------------------------------------------------------------ pronunciation
 type SayPhase = 'idle' | 'model' | 'recording' | 'scoring' | 'done';
 export function SayRound({ item, lang, voice, last, onDone }: RoundProps & { item: Of<'say'> }) {
+  const t = useT();
   const [phase, setPhase] = useState<SayPhase>('idle');
   const [problem, setProblem] = useState<null | 'denied' | 'silent' | 'stt'>(null);
   const [tries, setTries] = useState(0);
@@ -70,59 +73,59 @@ export function SayRound({ item, lang, voice, last, onDone }: RoundProps & { ite
     setBest((b) => (b && b.score >= s.score ? b : s));
     setPhase('done');
   };
-  const finish = () => best && onDone({ q: 'Say it clearly', answer: item.text, answerLabel: 'Line', why: item.tip, yours: `${best.heard} (${best.score}%)`, correct: best.score >= SAY_PASS, score: best.score });
-  const skip = () => onDone({ q: 'Say it clearly', answer: item.text, answerLabel: 'Line', why: item.tip, correct: false, skipped: true, unable: problem !== 'silent' });
+  const finish = () => best && onDone({ q: t('quiz.sayQ'), answer: item.text, answerLabel: t('quiz.lineLabel'), why: item.tip, yours: `${best.heard} (${best.score}%)`, correct: best.score >= SAY_PASS, score: best.score });
+  const skip = () => onDone({ q: t('quiz.sayQ'), answer: item.text, answerLabel: t('quiz.lineLabel'), why: item.tip, correct: false, skipped: true, unable: problem !== 'silent' });
 
   const passed = !!best && best.score >= SAY_PASS;
   const canRetry = phase === 'done' && tries < 2;
   const action = phase === 'recording'
-    ? <MicDock caption="Tap when done" mic={<MicButton state="listening" label="Done speaking" onClick={() => stopListening(true)} />} />
+    ? <MicDock caption={t('quiz.tapWhenDone')} mic={<MicButton state="listening" label={t('quiz.doneSpeaking')} onClick={() => stopListening(true)} />} />
     : phase === 'scoring'
-      ? <MicDock caption="Checking…" mic={<MicButton state="thinking" label="Checking…" />} />
-      : <MicDock caption={phase === 'model' ? 'Listen first' : 'Tap to record'} mic={<MicButton state="idle" label="Record" onClick={record} disabled={phase === 'model'} />}>
-        {problem && <Button variant="ghost" icon={<SkipForward size={18} />} onClick={skip}>Skip this line</Button>}
+      ? <MicDock caption={t('quiz.checking')} mic={<MicButton state="thinking" label={t('quiz.checking')} />} />
+      : <MicDock caption={phase === 'model' ? t('quiz.listenFirst') : t('quiz.tapToRecord')} mic={<MicButton state="idle" label={t('quiz.record')} onClick={record} disabled={phase === 'model'} />}>
+        {problem && <Button variant="ghost" icon={<SkipForward size={18} />} onClick={skip}>{t('quiz.skipLine')}</Button>}
       </MicDock>;
   const bar = phase === 'done' && best
-    ? <FeedbackBar tone={passed ? 'mint' : 'rose'} title={passed ? 'Clear and correct!' : 'Almost there'}
-      action={<><ToneButton tone={passed ? 'mint' : 'coral'} onClick={finish}>{last ? 'See results' : 'Continue'}</ToneButton>{canRetry && <Button variant="ghost" icon={<RotateCcw size={18} />} onClick={record}>Try once more</Button>}</>}>
-      {best.score}% of the line matched. {SAY_PASS}% or more counts as correct.
+    ? <FeedbackBar tone={passed ? 'mint' : 'rose'} title={passed ? t('quiz.clearCorrectBang') : t('quiz.almost')}
+      action={<><ToneButton tone={passed ? 'mint' : 'coral'} onClick={finish}>{last ? t('quiz.seeResults') : t('quiz.continue')}</ToneButton>{canRetry && <Button variant="ghost" icon={<RotateCcw size={18} />} onClick={record}>{t('quiz.tryOnceMore')}</Button>}</>}>
+      {t('quiz.sayMatched', { score: best.score, pass: SAY_PASS })}
     </FeedbackBar>
     : undefined;
 
   return (
     <RoundShell action={action} bar={bar}>
       <div className="flex items-center justify-between gap-3">
-        <h2 className="font-display font-extrabold text-[22px] leading-snug tracking-tight">Read this line aloud</h2>
-        <Chip icon={<Volume2 size={15} />} active={phase === 'model'} onClick={phase === 'recording' || phase === 'scoring' ? undefined : model} className={phase === 'recording' || phase === 'scoring' ? 'opacity-40 pointer-events-none' : ''}>Listen</Chip>
+        <h2 className="font-display font-extrabold text-[22px] leading-snug tracking-tight">{t('quiz.readAloud')}</h2>
+        <Chip icon={<Volume2 size={15} />} active={phase === 'model'} onClick={phase === 'recording' || phase === 'scoring' ? undefined : model} className={phase === 'recording' || phase === 'scoring' ? 'opacity-40 pointer-events-none' : ''}>{t('quiz.listen')}</Chip>
       </div>
 
       <div className="glass rounded-2xl border-2 p-5">
         {best && phase === 'done'
-          ? <div className="flex flex-wrap gap-1.5" aria-label="Word by word result">{best.words.map((w, i) => (
+          ? <div className="flex flex-wrap gap-1.5" aria-label={t('quiz.wordByWord')}>{best.words.map((w, i) => (
             <span key={i} className={`inline-flex items-center gap-1 h-9 px-2.5 rounded-xl border-2 text-[15px] font-bold ${w.hit ? 'border-mint/50 bg-mint/10 text-mint' : 'border-rose/50 bg-rose/10 text-rose'}`}>
-              {w.hit ? <Check size={13} aria-label="heard" /> : <X size={13} aria-label="missed" />}{w.w}
+              {w.hit ? <Check size={13} aria-label={t('quiz.heardMark')} /> : <X size={13} aria-label={t('quiz.missedMark')} />}{w.w}
             </span>))}</div>
           : <p className="font-display font-bold text-[22px] leading-snug">{item.text}</p>}
       </div>
 
-      {phase === 'recording' && <div className="py-2" role="status" aria-label="Recording"><Wave color="rgb(var(--mint))" /><p className="text-center text-[14px] font-semibold text-mint mt-2">Listening… speak now</p></div>}
-      {phase === 'scoring' && <p role="status" className="text-center text-[14px] font-semibold text-cyan py-3">Checking what we heard…</p>}
-      {phase === 'model' && <p role="status" className="text-center text-[14px] font-semibold text-cyan py-3">Playing the model line…</p>}
+      {phase === 'recording' && <div className="py-2" role="status" aria-label={t('quiz.recording')}><Wave color="rgb(var(--mint))" /><p className="text-center text-[14px] font-semibold text-mint mt-2">{t('quiz.listeningNow')}</p></div>}
+      {phase === 'scoring' && <p role="status" className="text-center text-[14px] font-semibold text-cyan py-3">{t('quiz.checkingHeard')}</p>}
+      {phase === 'model' && <p role="status" className="text-center text-[14px] font-semibold text-cyan py-3">{t('quiz.playingModel')}</p>}
 
       {best && phase === 'done' && (
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-3">
           <div className="flex items-center gap-4">
-            <Ring value={best.score} size={76} color={passed ? 'rgb(var(--mint))' : 'rgb(var(--rose))'} label="match"><span className="tabular-nums">{best.score}%</span></Ring>
+            <Ring value={best.score} size={76} color={passed ? 'rgb(var(--mint))' : 'rgb(var(--rose))'} label={t('quiz.matchRing')}><span className="tabular-nums">{best.score}%</span></Ring>
             <div className="flex-1 min-w-0">
-              <div className="font-display font-bold text-[16px]">{passed ? 'Clear and correct' : 'Almost there'}</div>
-              <div className="text-[13px] text-muted leading-snug">{best.matched} of {best.words.length} words matched. {SAY_PASS}% or more counts as correct.</div>
-              <div className="text-[13px] text-dim leading-snug mt-1">We heard: “{best.heard}”</div>
+              <div className="font-display font-bold text-[16px]">{passed ? t('quiz.clearCorrect') : t('quiz.almost')}</div>
+              <div className="text-[13px] text-muted leading-snug">{t('quiz.wordsMatched', { matched: best.matched, total: best.words.length, pass: SAY_PASS })}</div>
+              <div className="text-[13px] text-dim leading-snug mt-1">{t('quiz.weHeard', { text: best.heard })}</div>
             </div>
           </div>
-          <WhyBox tone="accent" title="Tip">{item.tip}</WhyBox>
+          <WhyBox tone="accent" title={t('quiz.tip')}>{item.tip}</WhyBox>
         </motion.div>
       )}
-      {phase !== 'done' && phase !== 'recording' && phase !== 'scoring' && !problem && <p className="text-[13px] text-muted">Tap Listen to hear it first, then Record and say the whole line.</p>}
+      {phase !== 'done' && phase !== 'recording' && phase !== 'scoring' && !problem && <p className="text-[13px] text-muted">{t('quiz.sayHint')}</p>}
       {problem && phase !== 'recording' && phase !== 'scoring' && <MicNote kind={problem} />}
     </RoundShell>
   );
@@ -137,6 +140,7 @@ const judgeTimeout = <T,>(p: Promise<T>, ms: number): Promise<T | null> => new P
 export function SpeakRound({ item, seconds, difficulty, langName, explainName, level, lang, last, onDone, round, rounds }: RoundProps & {
   item: Of<'speak'>; seconds: number; difficulty: Difficulty; langName: string; explainName: string; level: string; round: number; rounds: number;
 }) {
+  const t = useT();
   const [phase, setPhase] = useState<SpeakPhase>('idle');
   const [problem, setProblem] = useState<null | 'denied' | 'silent' | 'stt'>(null);
   const [left, setLeft] = useState(seconds);
@@ -159,11 +163,11 @@ export function SpeakRound({ item, seconds, difficulty, langName, explainName, l
     const res = await listenOnce({ noSpeechMs: 10000, endSilenceMs: 4000, maxMs: seconds * 1000 });
     if (!guard.ok(my)) return;
     if (!res.blob) { setProblem('silent'); setPhase('idle'); return; }
-    setPhase('working'); setWork('Writing down what you said…');
+    setPhase('working'); setWork(t('quiz.writingDown'));
     const said = (await api.stt(res.blob, lang)).trim();
     if (!guard.ok(my)) return;
     if (!said) { setProblem('stt'); setPhase('idle'); return; }
-    setWork('Your coach is listening back…');
+    setWork(t('quiz.coachListening'));
     const words = normWords(said).length;
     const j = await judgeTimeout(api.generate<{ score?: unknown; good?: unknown; improve?: unknown; better?: unknown }>(
       `You are a kind, encouraging speaking coach for a ${langName} learner at CEFR level ${level} (${difficulty} task). The learner answered a speaking task aloud and you see the speech-to-text transcript, so ignore punctuation and small transcription slips. Judge relevance to the task, clarity, range and grammar at the learner's level. Be generous but honest; an answer that is on topic and understandable should score 60 or more. Return only JSON {"score": integer 0-100, "good": "one warm, specific sentence in simple ${explainName} about what went well", "improve": "one short, practical tip in simple ${explainName}", "better": "one or two sentences in ${langName} showing a stronger way to say part of their answer"}.`,
@@ -179,26 +183,26 @@ export function SpeakRound({ item, seconds, difficulty, langName, explainName, l
   };
   const q = item.caption ? `${item.prompt} (${item.caption})` : item.prompt;
   const finish = () => result && onDone(result.judged
-    ? { q, answer: result.better, answerLabel: 'A stronger way to say it', why: `${result.good} ${result.improve}`, yours: `${result.said} (${result.score}%)`, correct: result.score >= SPEAK_PASS, score: result.score }
-    : { q, answer: '', why: 'Not judged: your coach could not be reached. This round has no score and is not counted.', yours: result.said, correct: false, notJudged: true });
+    ? { q, answer: result.better, answerLabel: t('quiz.stronger'), why: `${result.good} ${result.improve}`, yours: `${result.said} (${result.score}%)`, correct: result.score >= SPEAK_PASS, score: result.score }
+    : { q, answer: '', why: t('quiz.notJudgedWhy'), yours: result.said, correct: false, notJudged: true });
   // Skip is only offered after a problem. Silence is the learner's own skip; a blocked microphone or speech-to-text that
   // is down means the round could not be attempted at all, and that is never counted as a miss.
   const unable = problem === 'denied' || problem === 'stt';
-  const skip = () => onDone({ q: item.prompt, answer: '', why: unable ? (problem === 'denied' ? 'Could not be attempted: the microphone is blocked. Not counted.' : 'Could not be attempted: your voice could not be turned into text. Not counted.') : 'Not attempted.', correct: false, skipped: true, unable });
+  const skip = () => onDone({ q: item.prompt, answer: '', why: unable ? (problem === 'denied' ? t('quiz.unableMic') : t('quiz.unableStt')) : t('quiz.notAttempted'), correct: false, skipped: true, unable });
   const again = () => { guard.begin(); setResult(null); setProblem(null); setPhase('idle'); };
 
   const passed = !!result && result.judged && result.score >= SPEAK_PASS;
   const action = phase === 'recording'
-    ? <MicDock caption="Tap when done" mic={<MicButton state="listening" label="I am done" onClick={() => stopListening(true)} />} />
+    ? <MicDock caption={t('quiz.tapWhenDone')} mic={<MicButton state="listening" label={t('quiz.iAmDone')} onClick={() => stopListening(true)} />} />
     : phase === 'working'
-      ? <MicDock caption="One moment…" mic={<MicButton state="thinking" label="One moment…" />} />
-      : <MicDock caption="Tap to start speaking" mic={<MicButton state="idle" label="Start speaking" onClick={record} />}>
-        {problem && <Button variant="ghost" icon={<SkipForward size={18} />} onClick={skip}>Skip this one</Button>}
+      ? <MicDock caption={t('quiz.oneMoment')} mic={<MicButton state="thinking" label={t('quiz.oneMoment')} />} />
+      : <MicDock caption={t('quiz.tapToSpeak')} mic={<MicButton state="idle" label={t('quiz.startSpeaking')} onClick={record} />}>
+        {problem && <Button variant="ghost" icon={<SkipForward size={18} />} onClick={skip}>{t('quiz.skipOne')}</Button>}
       </MicDock>;
   const bar = phase === 'done' && result
-    ? <FeedbackBar tone={!result.judged ? 'neutral' : passed ? 'mint' : 'rose'} title={!result.judged ? 'Not judged' : passed ? 'Well spoken!' : 'Good try'}
-      action={<><ToneButton tone={!result.judged ? 'accent' : passed ? 'mint' : 'coral'} onClick={finish}>{last ? 'See results' : 'Continue'}</ToneButton>{!result.judged && <Button variant="ghost" icon={<RotateCcw size={18} />} onClick={again}>Try again</Button>}</>}>
-      {!result.judged ? 'This round is not counted.' : `Score ${result.score}. ${SPEAK_PASS} or more counts as a win.`}
+    ? <FeedbackBar tone={!result.judged ? 'neutral' : passed ? 'mint' : 'rose'} title={!result.judged ? t('quiz.notJudged') : passed ? t('quiz.wellSpokenBang') : t('quiz.goodTry')}
+      action={<><ToneButton tone={!result.judged ? 'accent' : passed ? 'mint' : 'coral'} onClick={finish}>{last ? t('quiz.seeResults') : t('quiz.continue')}</ToneButton>{!result.judged && <Button variant="ghost" icon={<RotateCcw size={18} />} onClick={again}>{t('quiz.tryAgain')}</Button>}</>}>
+      {!result.judged ? t('quiz.notCounted') : t('quiz.scoreWin', { score: result.score, pass: SPEAK_PASS })}
     </FeedbackBar>
     : undefined;
 
@@ -208,23 +212,23 @@ export function SpeakRound({ item, seconds, difficulty, langName, explainName, l
       {item.image && (
         <div className="relative overflow-hidden rounded-2xl border-2 border-ink/10 bg-surface2 aspect-[16/10] grid place-items-center">
           <span className="text-[14px] text-muted px-6 text-center">{item.caption}</span>
-          <Img src={item.image} alt={item.caption ?? 'Picture to describe'} className="absolute inset-0 w-full h-full object-cover" />
+          <Img src={item.image} alt={item.caption ?? t('quiz.pictureAlt')} className="absolute inset-0 w-full h-full object-cover" />
         </div>
       )}
       <div className="glass rounded-2xl border-2 p-5">
         <p className="font-display font-extrabold text-[21px] leading-snug tracking-tight">{item.prompt}</p>
-        {phase === 'idle' && <p className="text-[13px] text-muted mt-2">Speak in {langName} for up to {seconds} seconds. Take a breath first; there is no rush.</p>}
+        {phase === 'idle' && <p className="text-[13px] text-muted mt-2">{t('quiz.speakFor', { lang: langName, n: seconds })}</p>}
       </div>
 
       {phase === 'recording' && (
-        <div role="status" aria-label={`Recording, ${Math.ceil(left)} seconds left`} className="space-y-3">
+        <div role="status" aria-label={t('quiz.recordingLeft', { n: Math.ceil(left) })} className="space-y-3">
           <div className="flex items-center gap-3">
             <Timer size={16} className={left <= 5 ? 'text-rose' : 'text-muted'} />
             <div className="flex-1 h-2.5 rounded-full bg-ink/10 overflow-hidden"><div className={`h-full rounded-full origin-left ${left <= 5 ? 'bg-rose' : 'bg-mint'}`} style={{ transform: `scaleX(${Math.max(0, Math.min(1, left / seconds))})`, transition: 'transform 200ms linear' }} /></div>
             <span className="w-7 text-right text-[13px] font-semibold tabular-nums text-muted">{Math.ceil(left)}</span>
           </div>
           <Wave color="rgb(var(--mint))" />
-          <p aria-hidden className="text-center text-[14px] font-semibold text-mint">Listening…</p>
+          <p aria-hidden className="text-center text-[14px] font-semibold text-mint">{t('quiz.listening')}</p>
         </div>
       )}
       {phase === 'working' && <p role="status" className="text-center text-[14px] font-semibold text-cyan py-3">{work}</p>}
@@ -233,29 +237,29 @@ export function SpeakRound({ item, seconds, difficulty, langName, explainName, l
       {result && phase === 'done' && !result.judged && (
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-3">
           <div className="flex items-center gap-4">
-            <div className="w-[76px] h-[76px] rounded-full grid place-items-center bg-ink/5 hairline text-muted shrink-0" role="img" aria-label="No score"><Minus size={28} /></div>
+            <div className="w-[76px] h-[76px] rounded-full grid place-items-center bg-ink/5 hairline text-muted shrink-0" role="img" aria-label={t('quiz.noScore')}><Minus size={28} /></div>
             <div className="flex-1 min-w-0">
-              <div className="font-display font-bold text-[16px]">Not judged</div>
-              <div className="text-[13px] text-muted leading-snug">No score for this round. It is not counted and earns no XP.</div>
+              <div className="font-display font-bold text-[16px]">{t('quiz.notJudged')}</div>
+              <div className="text-[13px] text-muted leading-snug">{t('quiz.notJudgedBody')}</div>
             </div>
           </div>
-          <p role="alert" className="text-[13px] text-amber leading-snug">Feedback is limited right now: your coach could not be reached, so your answer could not be judged. You can try again, or move on.</p>
-          <p className="text-[13px] text-dim leading-snug">We heard ({result.words} word{result.words === 1 ? '' : 's'}): “{result.said}”</p>
+          <p role="alert" className="text-[13px] text-amber leading-snug">{t('quiz.limited')}</p>
+          <p className="text-[13px] text-dim leading-snug">{t.plural('quiz.weHeardWords', result.words, { text: result.said })}</p>
         </motion.div>
       )}
       {result && phase === 'done' && result.judged && (
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-3">
           <div className="flex items-center gap-4">
-            <Ring value={result.score} size={76} color={passed ? 'rgb(var(--mint))' : 'rgb(var(--amber))'} label="score"><span className="tabular-nums">{result.score}</span></Ring>
+            <Ring value={result.score} size={76} color={passed ? 'rgb(var(--mint))' : 'rgb(var(--amber))'} label={t('quiz.scoreRing')}><span className="tabular-nums">{result.score}</span></Ring>
             <div className="flex-1 min-w-0">
-              <div className="font-display font-bold text-[16px]">{passed ? 'Well spoken' : 'Good try'}</div>
-              <div className="text-[13px] text-muted leading-snug">{SPEAK_PASS} or more counts as a win. You said {result.words} word{result.words === 1 ? '' : 's'}.</div>
+              <div className="font-display font-bold text-[16px]">{passed ? t('quiz.wellSpoken') : t('quiz.goodTry')}</div>
+              <div className="text-[13px] text-muted leading-snug">{t.plural('quiz.winWords', result.words, { pass: SPEAK_PASS })}</div>
             </div>
           </div>
-          <WhyBox tone="mint" title="What went well">{result.good}</WhyBox>
-          <WhyBox tone="accent" title="Try this next">{result.improve}</WhyBox>
-          {result.better && <WhyBox tone="accent" title="A stronger way to say it">{result.better}</WhyBox>}
-          <p className="text-[13px] text-dim leading-snug">We heard: “{result.said}”</p>
+          <WhyBox tone="mint" title={t('quiz.wentWell')}>{result.good}</WhyBox>
+          <WhyBox tone="accent" title={t('quiz.tryNext')}>{result.improve}</WhyBox>
+          {result.better && <WhyBox tone="accent" title={t('quiz.stronger')}>{result.better}</WhyBox>}
+          <p className="text-[13px] text-dim leading-snug">{t('quiz.weHeard', { text: result.said })}</p>
         </motion.div>
       )}
     </RoundShell>

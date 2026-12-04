@@ -10,6 +10,7 @@ import { COMPANIONS, LANGUAGES, companionById, langByCode, type LangCode } from 
 import { PLAY_BUILD } from '@/lib/config';
 import { haptic, useStore } from '@/lib/store';
 import { CorrectionModeSheet, correctionModeLabel } from './parts/TutorParts';
+import { useT, type TFn } from '@/lib/i18n';
 
 /** Easy topics for "I don't know what to talk about" when no interests are saved. One per day. */
 const EASY_TOPICS = ['My favourite food', 'A place I want to visit', 'My daily routine', 'A movie I enjoyed', 'My best friend', 'What I do on weekends', 'My home town'];
@@ -17,9 +18,9 @@ const dayNumber = () => Math.floor((Date.now() - new Date().getTimezoneOffset() 
 
 const live = (topic?: string) => `/live?mode=chat${topic ? `&topic=${encodeURIComponent(topic)}` : ''}`;
 
-function ago(t: number) {
-  const d = Math.floor((Date.now() - t) / 86400000);
-  return d <= 0 ? 'Today' : d === 1 ? 'Yesterday' : d < 7 ? `${d} days ago` : new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+function ago(when: number, t: TFn) {
+  const d = Math.floor((Date.now() - when) / 86400000);
+  return d <= 0 ? t('tutor.today') : d === 1 ? t('tutor.yesterday') : d < 7 ? t('tutor.daysAgo', { n: d }) : new Date(when).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
 }
 
 function Row({ icon, label, value, onClick, tone }: { icon: ReactNode; label: string; value: string; onClick: () => void; tone: string }) {
@@ -37,6 +38,7 @@ function Row({ icon, label, value, onClick, tone }: { icon: ReactNode; label: st
 
 export default function Tutor() {
   const navigate = useNavigate();
+  const t = useT();
   const companionId = useStore((s) => s.companionId);
   const tutorVoice = useStore((s) => s.tutorVoice);
   const learnLang = useStore((s) => s.learnLang);
@@ -62,9 +64,9 @@ export default function Tutor() {
       .catch(() => { if (on) setVoiceName({ id: tutorVoice, name: '', state: 'failed' }); });
     return () => { on = false; };
   }, [tutorVoice]);
-  const voiceLabel = !tutorVoice ? `${companion.name}'s own voice`
+  const voiceLabel = !tutorVoice ? t('tutor.ownVoice', { name: companion.name })
     : voiceName.id === tutorVoice && voiceName.name ? voiceName.name
-    : voiceName.id === tutorVoice && voiceName.state === 'loading' ? 'Loading…'
+    : voiceName.id === tutorVoice && voiceName.state === 'loading' ? t('tutor.loading')
     : tutorVoice.charAt(0).toUpperCase() + tutorVoice.slice(1);
 
   const surprise = useMemo(() => {
@@ -73,14 +75,14 @@ export default function Tutor() {
   }, [interests]);
 
   const starters: { label: string; to: string }[] = [
-    { label: 'Just talk to me', to: live() },
-    { label: 'Improve my communication', to: live('Improving my everyday communication') },
-    { label: 'Practise an interview', to: '/scenario/interview' },
-    { label: 'Build my confidence', to: live('Building my speaking confidence with easy questions') },
-    { label: 'Learn new vocabulary', to: live('Learning new vocabulary and using each new word') },
-    { label: 'Speak professionally', to: live('Speaking professionally at work') },
-    { label: 'Talk about the news', to: live('News and current events') },
-    { label: "I don't know what to talk about", to: live(surprise) },
+    { label: t('tutor.s.justTalk'), to: live() },
+    { label: t('tutor.s.communication'), to: live('Improving my everyday communication') },
+    { label: t('tutor.s.interview'), to: '/scenario/interview' },
+    { label: t('tutor.s.confidence'), to: live('Building my speaking confidence with easy questions') },
+    { label: t('tutor.s.vocabulary'), to: live('Learning new vocabulary and using each new word') },
+    { label: t('tutor.s.professional'), to: live('Speaking professionally at work') },
+    { label: t('tutor.s.news'), to: live('News and current events') },
+    { label: t('tutor.s.dontKnow'), to: live(surprise) },
   ];
 
   const pickLanguage = (code: LangCode) => {
@@ -97,32 +99,32 @@ export default function Tutor() {
       <Aurora />
       <motion.div variants={stagger} initial="hidden" animate="show" className="flex flex-col gap-3 pt-3 pb-6">
         <motion.div variants={item} className="mb-1">
-          <p className="text-[14px] font-semibold text-muted">Your AI tutor, always free to talk</p>
-          <h1 className="font-display font-extrabold text-[26px] leading-[1.15] tracking-tight">Let's <span className="text-cyan">talk</span></h1>
+          <p className="text-[14px] font-semibold text-muted">{t('tutor.eyebrow')}</p>
+          <h1 className="font-display font-extrabold text-[26px] leading-[1.15] tracking-tight">{t.rich('tutor.title', { talk: <span className="text-cyan">{t('tutor.titleTalk')}</span> })}</h1>
         </motion.div>
 
         {/* hero: current tutor, change chip and the one primary action (same look as Home) */}
         <motion.div variants={item} className="relative isolate overflow-hidden rounded-xl3 bg-cyan h-[220px] shadow-[0_6px_0_rgb(var(--accent-lip)/0.55)]">
           <Img src={companion.image} className="absolute inset-0 -z-20 w-full h-full object-cover object-[50%_18%]" />
           <span aria-hidden className="absolute inset-0 -z-10" style={{ background: 'linear-gradient(180deg, rgba(8,14,34,0) 25%, rgba(8,14,34,.9) 100%)' }} />
-          <motion.button whileTap={{ scale: 0.95 }} transition={spring} onClick={() => { haptic(); setSheet('companion'); }} aria-label="Change tutor"
+          <motion.button whileTap={{ scale: 0.95 }} transition={spring} onClick={() => { haptic(); setSheet('companion'); }} aria-label={t('tutor.changeTutor')}
             className="absolute top-3 left-3 min-h-[44px] px-3 rounded-full inline-flex items-center gap-1.5 bg-black/55 text-white font-display font-extrabold text-[13px] backdrop-blur-sm">
-            <ArrowLeftRight size={14} />Change tutor
+            <ArrowLeftRight size={14} />{t('tutor.changeTutor')}
           </motion.button>
           <div className="absolute left-4 right-4 bottom-4 flex items-end gap-3 text-white">
             <div className="flex-1 min-w-0">
-              <div className="text-[11px] font-extrabold tracking-[0.08em] uppercase text-white/75 truncate">Your tutor · {companion.role}</div>
+              <div className="text-[11px] font-extrabold tracking-[0.08em] uppercase text-white/75 truncate">{t('tutor.yourTutor', { role: companion.role })}</div>
               <p className="mt-0.5 font-display font-extrabold text-[24px] leading-tight">{companion.name}</p>
               <p className="text-[13px] text-white/80 line-clamp-2">“{companion.intro}”</p>
             </div>
-            <motion.button whileTap={{ scale: 0.94 }} transition={spring} onClick={() => { haptic(); navigate('/live'); }} aria-label="Start talking"
+            <motion.button whileTap={{ scale: 0.94 }} transition={spring} onClick={() => { haptic(); navigate('/live'); }} aria-label={t('tutor.startTalking')}
               className="btn-mint shrink-0 w-[56px] h-[56px] rounded-full grid place-items-center"><Mic size={24} strokeWidth={2.4} /></motion.button>
           </div>
         </motion.div>
 
         {/* topic picker */}
         <motion.div variants={item} className="mt-2">
-          <div className="font-display font-extrabold text-[16px] mb-3">What would you like to do?</div>
+          <div className="font-display font-extrabold text-[16px] mb-3">{t('tutor.whatToDo')}</div>
           <div className="grid grid-cols-2 gap-2">
             {starters.map((s) => <Chip key={s.label} className="w-full min-w-0 justify-center text-center !px-3 !rounded-[18px] leading-tight !bg-surface !border-transparent shadow-[var(--card-shadow)] font-semibold" onClick={() => navigate(s.to)}>{s.label}</Chip>)}
           </div>
@@ -131,20 +133,20 @@ export default function Tutor() {
         {/* setup */}
         <motion.div variants={item} className="mt-2">
           <Card className="!py-1.5 !px-3.5 divide-y divide-ink/[0.06]">
-            <Row tone="bg-cyan/10 text-cyan" icon={<AudioLines size={18} />} label="Voice" value={voiceLabel} onClick={() => navigate('/voices')} />
-            <Row tone="bg-mint/15 text-mint" icon={<Languages size={18} />} label="Language you are practising" value={`${lang.name} · ${lang.native}`} onClick={() => setSheet('language')} />
-            <Row tone="bg-amber/15 text-amber" icon={<SlidersHorizontal size={18} />} label="When I help you" value={correctionModeLabel(correctionMode)} onClick={() => setSheet('correction')} />
+            <Row tone="bg-cyan/10 text-cyan" icon={<AudioLines size={18} />} label={t('tutor.voice')} value={voiceLabel} onClick={() => navigate('/voices')} />
+            <Row tone="bg-mint/15 text-mint" icon={<Languages size={18} />} label={t('tutor.practising')} value={`${lang.name} · ${lang.native}`} onClick={() => setSheet('language')} />
+            <Row tone="bg-amber/15 text-amber" icon={<SlidersHorizontal size={18} />} label={t('tutor.whenHelp')} value={correctionModeLabel(correctionMode)} onClick={() => setSheet('correction')} />
           </Card>
         </motion.div>
 
         {/* history */}
         <motion.div variants={item} className="mt-2">
           <div className="flex items-center justify-between mb-3">
-            <div className="font-display font-extrabold text-[16px]">Recent talks</div>
-            {sessions.length > recent.length && <button onClick={() => { haptic(); navigate('/timeline'); }} className="min-h-[44px] px-2 text-[13px] font-semibold text-cyan">See all</button>}
+            <div className="font-display font-extrabold text-[16px]">{t('tutor.recent')}</div>
+            {sessions.length > recent.length && <button onClick={() => { haptic(); navigate('/timeline'); }} className="min-h-[44px] px-2 text-[13px] font-semibold text-cyan">{t('tutor.seeAll')}</button>}
           </div>
           {recent.length === 0 ? (
-            <Card><EmptyState icon={<History size={26} />} title="Your talks will appear here after your first conversation." /></Card>
+            <Card><EmptyState icon={<History size={26} />} title={t('tutor.emptyRecent')} /></Card>
           ) : (
             <div className="space-y-3">
               {recent.map((s) => {
@@ -154,8 +156,8 @@ export default function Tutor() {
                   <Card key={s.id} onClick={() => navigate(`/recap/${s.id}`)} className="!rounded-[24px] !p-3 flex items-center gap-3">
                     <MiniOrb size={44} image={who.image}>{who.name[0]}</MiniOrb>
                     <div className="flex-1 min-w-0">
-                      <div className="font-display font-bold text-[15px] truncate">{s.topic || 'Free talk'}</div>
-                      <div className="text-[13px] text-muted truncate">{who.name} · {mins} min · {ago(s.date)}</div>
+                      <div className="font-display font-bold text-[15px] truncate">{s.topic || t('tutor.freeTalk')}</div>
+                      <div className="text-[13px] text-muted truncate">{who.name} · {t('goal.minutes', { n: mins })} · {ago(s.date, t)}</div>
                     </div>
                     <ChevronRight size={20} className="text-dim shrink-0" />
                   </Card>
@@ -166,7 +168,7 @@ export default function Tutor() {
         </motion.div>
       </motion.div>
 
-      <Sheet open={sheet === 'companion'} onClose={() => setSheet(null)} title="Talk with">
+      <Sheet open={sheet === 'companion'} onClose={() => setSheet(null)} title={t('tutor.talkWith')}>
         <div className="space-y-2 pb-1">
           {COMPANIONS.map((c) => {
             const on = c.id === companion.id;
@@ -180,14 +182,14 @@ export default function Tutor() {
                   <div className="font-display font-bold text-[16px]">{c.name}</div>
                   <div className="text-[13px] text-muted truncate">{c.role}</div>
                 </div>
-                {on ? <Check size={20} className="text-cyan" /> : locked && !PLAY_BUILD ? <Pill tone="amber">Pro preview</Pill> : null}
+                {on ? <Check size={20} className="text-cyan" /> : locked && !PLAY_BUILD ? <Pill tone="amber">{t('tutor.proPreview')}</Pill> : null}
               </motion.button>
             );
           })}
         </div>
       </Sheet>
 
-      <Sheet open={sheet === 'language'} onClose={() => setSheet(null)} title="Language to practise">
+      <Sheet open={sheet === 'language'} onClose={() => setSheet(null)} title={t('tutor.langSheet')}>
         <div className="grid grid-cols-2 gap-2 pb-1">
           {LANGUAGES.map((l) => {
             const on = l.code === learnLang;

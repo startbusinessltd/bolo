@@ -6,20 +6,22 @@ import { Button, CountUp } from '@/components/ui';
 import { MiniOrb } from '@/components/Orb';
 import { companionById } from '@/lib/data';
 import { haptic, useStore } from '@/lib/store';
+import { useT } from '@/lib/i18n';
 
 const COLORS = ['var(--cyan)', 'var(--violet)', 'var(--amber)', 'var(--mint)', 'var(--rose)'];
 /** Every kind the overlay can show ('lesson' = a FEAT-021 course lesson, with its stars). */
 type Kind = NonNullable<ReturnType<typeof useStore.getState>['pendingCelebration']>['kind'];
 const ICONS: Record<Kind, typeof Trophy> = { streak: Flame, level: Trophy, game: Trophy, mission: Target, lesson: Star };
-const INITIALS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+/** Day initials, Sunday first (phrase-book keys shared with Progress). */
+const INITIALS = ['progress.day0', 'progress.day1', 'progress.day2', 'progress.day3', 'progress.day4', 'progress.day5', 'progress.day6'] as const;
 /** The companion's word of praise: generic on purpose, it never quotes a number the app did not measure. */
 const PRAISE = {
-  streak: 'Showing up day after day is how speaking gets easy. Proud of you!',
-  level: 'Look at you go! Every talk is making you sharper.',
-  game: 'Nice work! Bring that energy to our next chat.',
-  mission: 'Mission done. That is real practice, well done!',
-  lesson: 'Lesson done! Say your new words out loud today and they will stick.',
-} satisfies Record<Kind, string>;
+  streak: 'celebration.praise.streak',
+  level: 'celebration.praise.level',
+  game: 'celebration.praise.game',
+  mission: 'celebration.praise.mission',
+  lesson: 'celebration.praise.lesson',
+} as const satisfies Record<Kind, string>;
 
 /** A lesson's stars (0-3): the `stars` field when given, else the ★ marks the lesson player puts at the start of `sub`. */
 function lessonStars(c: { sub: string } & { stars?: unknown }): number {
@@ -46,10 +48,11 @@ function Confetti() {
 
 /** The last seven days ending today; a streak of N means the last N days were all practice days. */
 function WeekStrip({ streak }: { streak: number }) {
+  const t = useT();
   const today = new Date().getDay();
-  const days = Array.from({ length: 7 }, (_, i) => ({ label: i === 6 ? 'Today' : INITIALS[(today - 6 + i + 14) % 7], on: 6 - i < streak, today: i === 6 }));
+  const days = Array.from({ length: 7 }, (_, i) => ({ label: i === 6 ? t('celebration.today') : t(INITIALS[(today - 6 + i + 14) % 7]), on: 6 - i < streak, today: i === 6 }));
   return (
-    <div className="glass w-full rounded-[22px] px-2 py-3 flex" role="img" aria-label={`Practised ${Math.min(7, streak)} of the last 7 days`}>
+    <div className="glass w-full rounded-[22px] px-2 py-3 flex" role="img" aria-label={t('celebration.weekAria', { n: Math.min(7, streak) })}>
       {days.map((d, i) => (
         <div key={i} className={`flex-1 flex flex-col items-center gap-1.5 text-[11px] font-extrabold ${d.today ? 'text-amber' : 'text-muted'}`}>
           <span className={`w-[34px] h-[34px] rounded-full grid place-items-center ${d.today && d.on ? 'bg-amber text-white ring-[3px] ring-amber/30' : d.on ? 'bg-amber/20 text-amber' : 'bg-ink/5 text-dim'}`}>
@@ -63,6 +66,7 @@ function WeekStrip({ streak }: { streak: number }) {
 }
 
 export default function Celebration() {
+  const t = useT();
   const c = useStore((s) => s.pendingCelebration);
   const celebrate = useStore((s) => s.celebrate);
   const addXp = useStore((s) => s.addXp);
@@ -76,7 +80,7 @@ export default function Celebration() {
   const close = () => { if (!c) return; if (!useStore.getState().progress) addXp(c.xp); celebrate(null); };   // with server-side progress the XP is already counted
   const share = async () => {
     if (!c) return;
-    const text = `${c.title} I just earned +${c.xp} XP on Bolo.`;
+    const text = t('celebration.shareText', { title: c.title, n: c.xp });
     try {
       if (typeof navigator.share === 'function') { await navigator.share({ text }); return; }
       await navigator.clipboard.writeText(text); setCopied(true);
@@ -101,7 +105,7 @@ export default function Celebration() {
           <motion.div className="relative btn-mango w-[150px] h-[150px] rounded-[46px] flex flex-col items-center justify-center gap-1"
             initial={reduce ? false : { scale: 0.6, rotate: -10 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 14, delay: 0.1 }}>
             {isLesson ? (
-              <span className="flex items-end gap-1" role="img" aria-label={`${stars} of 3 stars`} data-celebration-stars={stars}>
+              <span className="flex items-end gap-1" role="img" aria-label={t('celebration.stars', { n: stars })} data-celebration-stars={stars}>
                 {[1, 2, 3].map((n) => (
                   <motion.span key={n} initial={reduce ? false : { scale: 0, rotate: -30 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 300, damping: 14, delay: reduce ? 0 : 0.2 + 0.15 * n }}
                     className={n <= stars ? '' : 'opacity-30'} style={{ marginBottom: n === 2 ? 10 : 0 }}>
@@ -129,7 +133,7 @@ export default function Celebration() {
           <motion.figure className="relative w-full mt-3 glass rounded-[22px] p-3.5 flex items-center gap-3 text-left" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.58 }}>
             <MiniOrb image={companion.image} size={48}>{companion.name[0]}</MiniOrb>
             <div className="flex-1 min-w-0">
-              <blockquote className="font-display font-bold text-[15px] leading-snug">&ldquo;{PRAISE[kind]}&rdquo;</blockquote>
+              <blockquote className="font-display font-bold text-[15px] leading-snug">&ldquo;{t(PRAISE[kind])}&rdquo;</blockquote>
               <figcaption className="text-[12px] text-muted mt-0.5">{companion.name}</figcaption>
             </div>
           </motion.figure>
@@ -139,7 +143,7 @@ export default function Celebration() {
             <img src="/img/hero/welcome1.jpg" alt="" aria-hidden className="absolute inset-0 w-full h-full object-cover" />
             <span aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/10" />
             <div className="relative p-4 flex flex-col gap-1.5 text-white max-w-[75%]">
-              <span className="text-[11px] font-extrabold tracking-[0.08em] uppercase text-white/80">Your share card</span>
+              <span className="text-[11px] font-extrabold tracking-[0.08em] uppercase text-white/80">{t('celebration.shareCard')}</span>
               <span className="font-display font-extrabold text-[19px] leading-tight">{c.title}</span>
               <span className="font-display font-extrabold text-[18px] tracking-tight">bolo<span className="text-amber">.</span></span>
             </div>
@@ -148,8 +152,8 @@ export default function Celebration() {
           <div className="flex-1 min-h-[24px]" />
 
           <motion.div className="relative w-full flex gap-3" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }}>
-            <Button variant="ghost" className="flex-1 !px-3" icon={copied ? <Check size={18} className="text-mint" /> : <Share2 size={18} />} onClick={share}>{copied ? 'Copied' : 'Share'}</Button>
-            <Button className="flex-1 !px-3" onClick={close}>Continue</Button>
+            <Button variant="ghost" className="flex-1 !px-3" icon={copied ? <Check size={18} className="text-mint" /> : <Share2 size={18} />} onClick={share}>{copied ? t('celebration.copied') : t('celebration.share')}</Button>
+            <Button className="flex-1 !px-3" onClick={close}>{t('celebration.continue')}</Button>
           </motion.div>
         </motion.div>
       )}

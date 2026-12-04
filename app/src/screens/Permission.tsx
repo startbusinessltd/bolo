@@ -2,6 +2,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { AudioLines, Brain, Lock, Mic, MicOff } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useStore } from '@/lib/store';
 import { Aurora, Button, Img, Screen, item, stagger } from '@/components/ui';
 import { HERO } from '@/lib/data';
 import { haptic } from '@/lib/store';
@@ -36,12 +37,15 @@ export default function Permission() {
   const alive = useRef(true);
   useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
 
+  // Phase 2: the microphone is the last setup question. The learner is set up now and goes straight into a first talk
+  // with Kai; Home comes after it. Everything else is asked later, when it is first needed.
+  const finish = () => { useStore.getState().set({ onboarded: true }); navigate('/live', { replace: true }); };
   const enable = async () => {
     if (state === 'asking') return;
     setState('asking');
     const ok = await ensureMic();
     if (!alive.current) return;
-    if (ok) { haptic(20); navigate('/assessment'); } else setState('denied');
+    if (ok) { haptic(20); finish(); } else setState('denied');
   };
 
   return (
@@ -49,7 +53,7 @@ export default function Permission() {
       footer={
         <div className="flex flex-col gap-1">
           <Button disabled={state === 'asking'} icon={state === 'denied' ? <MicOff size={20} /> : <Mic size={20} />} onClick={() => void enable()}>{state === 'asking' ? t('permission.waiting') : state === 'denied' ? t('permission.retry') : t('permission.turnOn')}</Button>
-          <button onClick={() => { haptic(); navigate('/assessment'); }} className="min-h-[48px] text-[15px] font-display font-bold text-cyan">
+          <button onClick={() => { haptic(); finish(); }} className="min-h-[48px] text-[15px] font-display font-bold text-cyan">
             {state === 'denied' ? t('permission.tapModeDenied') : t('permission.tapMode')}
           </button>
         </div>

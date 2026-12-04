@@ -241,13 +241,17 @@ async function main() {
     await open(page, '/community');
     const card = await waitFor(() => has(page, '[data-testid=minor-calls]'), 30000);
     const c = await mainText(page);
-    check('call lobby: calm card "Calls with strangers are off", points to Kai', card && /Calls with strangers are off/.test(c) && /Practise with Kai instead/.test(c) && /Talk to Kai/.test(c), c);
+    check('call lobby (Connect tab): calm card "Calls with strangers are off", leads with a call to Kai', card && /Calls with strangers are off/.test(c) && /Call Kai/.test(c) && /Never with strangers/.test(c) && /Talk to Kai/.test(c), c);
     check('call lobby: no matching button, no setup list', !/Start matching|Set up my call profile|Three quick things/.test(c));
     check('call lobby: the app never opened the call socket', !seen.some((r) => r.url.startsWith('/api/ws')));
     const s = await store(page);
     check('store: gate on, band 13-17, no consent needed', s.ageGate === true && s.ageBand === '13-17' && !s.consentNeeded && !s.ageNeeded, { g: s.ageGate, b: s.ageBand, c: s.consentNeeded });
     await tapText(page, '^Talk to Kai$');
     check('"Talk to Kai" opens the tutor', (await waitFor(async () => (await where(page)) === '/tutor')) === true, await where(page));
+    await open(page, '/community');
+    await waitFor(() => has(page, '[data-testid=minor-kai-call]'), 30000);
+    await tap(page, '[data-testid=minor-kai-call]');
+    check('Phase 2: the Kai call card starts a voice call with Kai (/live)', (await waitFor(async () => (await where(page)) === '/live')) === true, await where(page));
 
     const before = seen.length;
     await open(page, '/leaderboard');
