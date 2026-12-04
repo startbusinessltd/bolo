@@ -84,6 +84,7 @@ function cleanSession(x, keepTranscript) {
     topic: text(o.topic, 200), kind: oneOf(o.kind, KINDS) ?? 'chat', xp: num(o.xp, 0, 1e5) ?? 0 };
   put(s, 'credited', num(o.credited, 0, 1e5));
   if (typeof o.xpCapped === 'boolean') s.xpCapped = o.xpCapped;
+  if (typeof o.measured === 'boolean') s.measured = o.measured;     // FEAT-022: pronunciation and heat were measured from the speech service
   if (typeof o.summary === 'string') s.summary = text(o.summary, 800);
   put(s, 'wpm', num(o.wpm, 0, 1000));
   if (o.scores !== undefined) { const sc = obj(o.scores); const out = {}; for (const k of ['fluency', 'grammar', 'pronunciation']) put(out, k, num(sc[k])); s.scores = out; }

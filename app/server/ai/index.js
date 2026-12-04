@@ -194,24 +194,37 @@ export async function chatStream({ messages, json = true, maxTokens = 700, tempe
 }
 
 // ---------------------------------------------------------------- speech to text
-async function sttOne(slot, { audioBuffer, mime, language, prompt, timeoutMs }) {
-  const fd = new FormData();
-  fd.append('file', new Blob([audioBuffer], { type: mime || 'audio/webm' }), 'speech.webm');
-  fd.append('model', slot.model);
-  fd.append('response_format', 'json');
-  fd.append('temperature', '0');
-  if (typeof language === 'string' && /^[a-z]{2,3}$/.test(language)) fd.append('language', language);
-  if (typeof prompt === 'string' && prompt) fd.append('prompt', prompt);
-  const r = await fetch(`${slot.baseUrl}/audio/transcriptions`, { method: 'POST', headers: authHeader(slot), body: fd, signal: AbortSignal.timeout(timeoutFor(slot, timeoutMs)) });
+// FEAT-022: `detail` asks for verbose_json with word and segment timings, so the server can tell how sure the provider was
+// about each word (server/pron.js). A provider that refuses verbose_json (400/415/422) is asked once more for plain json:
+// the text still comes back, only the word details are missing.
+async function sttOne(slot, { audioBuffer, mime, language, prompt, timeoutMs, detail }) {
+  const form = (verbose) => {
+    const fd = new FormData();
+    fd.append('file', new Blob([audioBuffer], { type: mime || 'audio/webm' }), 'speech.webm');
+    fd.append('model', slot.model);
+    fd.append('response_format', verbose ? 'verbose_json' : 'json');
+    if (verbose) { fd.append('timestamp_granularities[]', 'word'); fd.append('timestamp_granularities[]', 'segment'); }
+    fd.append('temperature', '0');
+    if (typeof language === 'string' && /^[a-z]{2,3}$/.test(language)) fd.append('language', language);
+    if (typeof prompt === 'string' && prompt) fd.append('prompt', prompt);
+    return fd;
+  };
+  const ask = (verbose) => fetch(`${slot.baseUrl}/audio/transcriptions`, { method: 'POST', headers: authHeader(slot), body: form(verbose), signal: AbortSignal.timeout(timeoutFor(slot, timeoutMs)) });
+  let verbose = !!detail;
+  let r = await ask(verbose);
+  if (verbose && [400, 415, 422].includes(r.status)) { verbose = false; r = await ask(false); }
   if (!r.ok) return { status: 'fail', error: httpCode(r.status), alive: ALIVE_STATUS.has(r.status), detail: `${r.status} ${(await r.text()).slice(0, 300)}` };
   let j;
   try { j = await r.json(); } catch (e) { return { status: 'fail', error: 'bad_response', detail: e.message }; }
-  return { status: 'ok', text: typeof j?.text === 'string' ? j.text : '', json: null, usage: usageOf(j) };
+  return { status: 'ok', text: typeof j?.text === 'string' ? j.text : '', json: verbose && j && typeof j === 'object' ? j : null, usage: usageOf(j) };
 }
 
-/** transcribe({ audioBuffer, mime, language, prompt, task = 'stt' }): an empty transcript is still a success (nobody spoke). */
-export async function transcribe({ audioBuffer, mime, language, prompt, timeoutMs } = {}) {
-  return run('stt', 'stt', slotsFor('stt', 'stt'), (slot) => sttOne(slot, { audioBuffer, mime, language, prompt, timeoutMs }));
+/**
+ * transcribe({ audioBuffer, mime, language, prompt, detail, task = 'stt' }): an empty transcript is still a success (nobody spoke).
+ * With `detail: true` the result's `json` is the provider's verbose answer (words, segments) when it gave one, else null.
+ */
+export async function transcribe({ audioBuffer, mime, language, prompt, timeoutMs, detail } = {}) {
+  return run('stt', 'stt', slotsFor('stt', 'stt'), (slot) => sttOne(slot, { audioBuffer, mime, language, prompt, timeoutMs, detail }));
 }
 
 // ---------------------------------------------------------------- the small public surface

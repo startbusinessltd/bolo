@@ -35,9 +35,12 @@ export interface Session {
   kind: 'chat' | 'scenario' | 'story' | 'game' | 'assessment';
   transcript: Turn[];
   /** present only when the talk was really analysed (never fallback numbers) */
-  scores?: { fluency: number; grammar: number; pronunciation: number };
+  /** `pronunciation` only when it was measured from what the speech service heard (FEAT-022); older sessions may have a model guess */
+  scores?: { fluency: number; grammar: number; pronunciation?: number };
   fixes?: Correction[]; words?: { word: string; meaning: string; example?: string }[];
   heat?: HeatWord[]; summary?: string; wpm?: number; xp: number;
+  /** FEAT-022: true = `scores.pronunciation` and `heat` were measured from what the speech service heard. Older sessions (a model's guess) are not shown as measured. */
+  measured?: boolean;
   /** XP the server really gave for this talk. Absent until the server has answered (then `xp` above is only this phone's estimate). */
   credited?: number;
   /** the server said today's XP limit held back some or all of this talk's XP (`capped` in its answer) */

@@ -25,6 +25,8 @@ import { mountAge } from './ageroutes.js';                       // FEAT-007: ag
 import { isMinor } from './age.js';
 import { mountCourse } from './course.js';                       // FEAT-021: POST /api/course/lesson (AI draft lessons, shared file cache)
 import { beginnerRules, isBeginnerMode } from './beginner.js';  // FEAT-021 D6: Kai's slow beginner mode (mode:'beginner')
+import { clarityOf, scoreTarget, wordsFromStt } from './pron.js';     // FEAT-022: pronunciation from what the speech service heard
+import { assessSounds, mergeSounds } from './pron/index.js';     // FEAT-022 step 2: optional per-sound provider (PRON_PROVIDER, off)
 
 const app = guardRoutes(express());                             // every handler below, sync or async, fails through next(err)
 app.set('trust proxy', Number(process.env.TRUST_PROXY || 0));   // 1 behind nginx so req.ip is the real client
@@ -152,11 +154,25 @@ app.post('/api/stt', guard, limit('stt', 60), sttReady, daily('stt'), audioUploa
   if (!req.file) return res.status(400).json({ error: 'NO_AUDIO' });
   const body = obj(req.body);                                 // multipart fields: strings, but a client can also send lang[x]=1
   const lang = text(body.lang, 8); const prompt = text(body.prompt, 200);
+  // FEAT-022: detail=1 -> also how sure the provider was about each word; target = the sentence the learner was asked to
+  // say -> also { pron } graded word by word (server/pron.js). The target is never given to the provider as a prompt.
+  const target = text(body.target, 300).trim(); const detail = body.detail === '1' || !!target;
   // providers, order and fallback: server/ai/ (AI_STT_PROVIDERS); the reason for a failure is in the server log (stt failed: ...)
-  const r = await ai.transcribe({ audioBuffer: req.file.buffer, mime: req.file.mimetype || 'audio/webm', language: lang, prompt, task: 'stt' });
+  const r = await ai.transcribe({ audioBuffer: req.file.buffer, mime: req.file.mimetype || 'audio/webm', language: lang, prompt, detail, task: 'stt' });
   if (!r.ok) { noteAiTrouble(); return res.status(502).json({ error: 'STT_FAILED' }); }
   res.setHeader('Server-Timing', `stt;dur=${r.totalMs}`);      // FEAT-001 timing: provider time only, never text
-  res.json({ text: text(r.text, 20000).trim() });
+  const out = { text: text(r.text, 20000).trim() };
+  if (detail) {
+    const heard = wordsFromStt(r.json || { text: out.text });
+    out.words = heard.map((h) => ({ w: h.w, p: h.p }));
+    if (target) {
+      out.pron = scoreTarget(target, heard);
+      // FEAT-022 step 2: an optional per-sound assessment provider (off unless PRON_PROVIDER is set; server/pron/)
+      const extra = await assessSounds({ audioBuffer: req.file.buffer, mime: req.file.mimetype || 'audio/webm', target, lang }).catch(() => null);
+      if (extra) out.pron = { ...out.pron, ...extra, words: mergeSounds(out.pron.words, extra.words) };
+    }
+  }
+  res.json(out);
 });
 
 // ---- Text to speech (Mithi v2 Flash, cached) --------------------------------
@@ -369,13 +385,16 @@ app.post('/api/analyze', guard, limit('analyze', 40), daily('other'), async (req
   const { target, native } = langsOf(obj(req.body.profile));
   const userWords = transcript.filter((t) => t.role === 'user').map((t) => t.content).join(' ').split(/\s+/).filter(Boolean).length;
   const wpm = seconds > 20 ? Math.min(180, Math.round(userWords / (seconds / 60) * 1.9)) : 0;
-  if (userWords < 8 || seconds < 20) return res.json({ tooShort: true, wpm, userWords });       // too little to judge: the model is not asked
+  if (userWords < 8 || seconds < 20) return res.json({ tooShort: true, wpm, userWords });
+  const clarity = clarityOf(req.body.clarity);                 // FEAT-022: per-turn word sureness from /api/stt (numbers only), or null       // too little to judge: the model is not asked
   try {
-    const out = await llm([{ role: 'system', content: `You are a spoken-${target} coach. Analyse the learner's side of this conversation (speech transcribed, ignore punctuation). Return ONLY JSON: {"fluency": 0-100, "grammar": 0-100, "pronunciation": 0-100, "fixes": [up to 3 of {"wrong": string, "right": string, "note": "short reason in ${native}"}], "words": [up to 4 of {"word": "${target} word worth practising", "meaning": "in ${native}", "example": "short ${target} sentence"}], "summary": "one encouraging sentence in ${target}", "heat": [up to 14 of {"w": "word from one learner sentence in order", "s": 0|1|2}] }  (s: 0 = good, 1 = slightly off, 2 = likely mispronounced or misused).` }, { role: 'user', content: transcript.map((t) => `${t.role === 'assistant' ? 'Tutor' : 'Learner'}: ${t.content}`).join('\n') || 'Learner: hello' }], { temperature: 0.3, maxTokens: 900, task: 'analyze' });
+    const out = await llm([{ role: 'system', content: `You are a spoken-${target} coach. Analyse the learner's side of this conversation (speech transcribed, ignore punctuation). Return ONLY JSON: {"fluency": 0-100, "grammar": 0-100, "fixes": [up to 3 of {"wrong": string, "right": string, "note": "short reason in ${native}"}], "words": [up to 4 of {"word": "${target} word worth practising", "meaning": "in ${native}", "example": "short ${target} sentence"}], "summary": "one encouraging sentence in ${target}"}` }, { role: 'user', content: transcript.map((t) => `${t.role === 'assistant' ? 'Tutor' : 'Learner'}: ${t.content}`).join('\n') || 'Learner: hello' }], { temperature: 0.3, maxTokens: 900, task: 'analyze' });
     const j = parseJson(out);
-    if (!j || !score(j.fluency) || !score(j.grammar) || !score(j.pronunciation)) throw new Error('bad answer');
-    res.json({ fixes: [], words: [], summary: '', heat: [], ...j, wpm, userWords });
-  } catch { res.json({ degraded: true, wpm, userWords }); }
+    if (!j || !score(j.fluency) || !score(j.grammar)) throw new Error('bad answer');
+    // FEAT-022: pronunciation and the coloured words come only from what the speech service measured, never from the model
+    const { pronunciation: _p, heat: _h, ...rest } = j;
+    res.json({ fixes: [], words: [], summary: '', ...rest, heat: clarity ? clarity.heat : [], ...(clarity ? { pronunciation: clarity.pronunciation, measured: true } : { measured: false }), wpm, userWords });
+  } catch { res.json({ degraded: true, wpm, userWords, ...(clarity ? { pronunciation: clarity.pronunciation, heat: clarity.heat, measured: true } : {}) }); }
 });
 
 // ---- Explain a rule in the native language --------------------------------

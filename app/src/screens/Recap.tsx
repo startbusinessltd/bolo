@@ -69,9 +69,11 @@ export default function Recap() {
       .then((a) => {
         // `degraded` = the analysis did not happen. Nothing is stored then: scores on a session are always real ones.
         if (a.tooShort) { setShort(true); return; }
-        if (a.degraded || !isScore(a.fluency) || !isScore(a.grammar) || !isScore(a.pronunciation)) { setFailed(true); return; }
+        if (a.degraded || !isScore(a.fluency) || !isScore(a.grammar)) { setFailed(true); return; }
+        // FEAT-022: pronunciation only when the speech service measured it (never a model's guess)
+        const measured = a.measured === true && isScore(a.pronunciation);
         const words = Array.isArray(a.words) ? a.words.filter((w) => w && w.word) : [];
-        updateSession(id, { scores: { fluency: clamp(a.fluency), grammar: clamp(a.grammar), pronunciation: clamp(a.pronunciation) }, fixes: Array.isArray(a.fixes) ? a.fixes : [], words, heat: Array.isArray(a.heat) ? a.heat : [], summary: a.summary || '', wpm: Math.round(Number(a.wpm) || 0) });
+        updateSession(id, { scores: { fluency: clamp(a.fluency), grammar: clamp(a.grammar), ...(measured ? { pronunciation: clamp(a.pronunciation as number) } : {}) }, measured, fixes: Array.isArray(a.fixes) ? a.fixes : [], words, heat: measured && Array.isArray(a.heat) ? a.heat : [], summary: a.summary || '', wpm: Math.round(Number(a.wpm) || 0) });
         addVocab(words);
       })
       .catch(() => setFailed(true))
@@ -171,7 +173,7 @@ export default function Recap() {
                 <Card className="!px-2 !py-4 flex">
                   <div className="flex-1 flex justify-center"><Ring value={session.scores.fluency} size={70} stroke={8} color="rgb(var(--violet))" label="Fluency" /></div>
                   <div className="flex-1 flex justify-center"><Ring value={session.scores.grammar} size={70} stroke={8} color="rgb(var(--amber))" label="Grammar" /></div>
-                  <div className="flex-1 flex justify-center"><Ring value={session.scores.pronunciation} size={70} stroke={8} color="rgb(var(--mint))" label="Pronunciation" /></div>
+                  {session.measured && typeof session.scores.pronunciation === 'number' && <div className="flex-1 flex justify-center" title="How clearly the speech service heard you"><Ring value={session.scores.pronunciation} size={70} stroke={8} color="rgb(var(--mint))" label="Clarity" /></div>}
                   {session.wpm ? (
                     <div className="flex-1 flex flex-col items-center gap-1.5">
                       <div className="h-[70px] grid place-items-center font-display font-extrabold text-[26px] tabular-nums"><CountUp to={session.wpm} /></div>

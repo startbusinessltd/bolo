@@ -9,7 +9,8 @@ import { Mic, MicOff, Volume2 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Button } from '@/components/ui';
 import { MiniOrb } from '@/components/Orb';
-import { api } from '@/lib/api';
+import { api, type PronResult } from '@/lib/api';
+import { PronWords } from '@/components/PronWords';
 import { ensureMic, listenOnce, speak, stopListening, stopSpeaking } from '@/lib/voice';
 import { feedback, POP, praise } from '@/lib/course/feedback';
 import { builtInEnglish, unitConcepts } from '@/lib/course/loader';
@@ -301,6 +302,8 @@ export function SayStep({ ctx, step, onDone }: { ctx: LessonCtx; step: Extract<S
   const [heard, setHeard] = useState<string | null>(null);
   const [passed, setPassed] = useState(false);
   const [silent, setSilent] = useState(false);
+  /** FEAT-022: each target word graded from what the speech service heard (null = not available) */
+  const [pron, setPron] = useState<PronResult | null>(null);
   const g = useRef({ alive: true, id: 0 });
   useEffect(() => { const s = g.current; s.alive = true; say(ctx, text); return () => { s.alive = false; s.id++; stopListening(false); stopSpeaking(); }; /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [step.key]);
   const listenMode = ctx.noSpeech !== null;
@@ -315,11 +318,13 @@ export function SayStep({ ctx, step, onDone }: { ctx: LessonCtx; step: Extract<S
     if (!ok()) return;
     if (!res.blob) { setSilent(true); setPhase(tries ? 'result' : 'idle'); return; }   // silence is not counted as a try
     setPhase('checking');
-    let got = '';
-    try { got = (await api.sttStrict(res.blob, ctx.lang)).trim(); } catch { if (ok()) ctx.stopSpeech('stt'); return; }
+    let got = ''; let graded: PronResult | null = null;
+    // FEAT-022: the target goes with the recording so every word is graded from what was heard (never used as a hint to the speech service)
+    try { const r = await api.sttScored(res.blob, ctx.lang, text); got = r.text.trim(); graded = r.pron; } catch { if (ok()) ctx.stopSpeech('stt'); return; }
     if (!ok()) return;
+    // passing stays lenient (D7): the text decides; the colours below say honestly how clearly each word was heard
     const pass = w ? wordPasses(w.text, w.roman, got) : p ? phrasePasses(p, got) : false;
-    setHeard(got); setTries((n) => n + 1); setPassed(pass); setPhase('result');
+    setHeard(got); setPron(got && graded && graded.words.length ? graded : null); setTries((n) => n + 1); setPassed(pass); setPhase('result');
     feedback(pass ? 'correct' : 'wrong');
   };
 
@@ -364,6 +369,8 @@ export function SayStep({ ctx, step, onDone }: { ctx: LessonCtx; step: Extract<S
       {meaning}
       {phase === 'recording' && <p role="status" className="text-center text-[16px] font-semibold text-mint flex items-center justify-center gap-2"><Mic size={18} />{ctx.L.listening}</p>}
       {silent && phase !== 'recording' && <p role="status" className="text-center text-[16px] text-amber">{ctx.L.silent}</p>}
+      {phase === 'result' && pron && <PronWords big words={pron.words} labels={{ clear: ctx.L.pronClear, unclear: ctx.L.pronUnclear, missed: ctx.L.pronMissed }} onPlay={(x) => say(ctx, x)} />}
+      {phase === 'result' && passed && pron?.measured && pron.words.some((x) => x.s === 1) && <p role="status" data-not-clear className="text-center text-[15px] text-amber leading-snug">{ctx.L.notClear}</p>}
       {phase === 'result' && !done && heard !== null && (
         <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={POP} role="status" className="text-center text-[16px] text-muted">
           {heard ? fmt(ctx.L.heard, { x: heard }) : ctx.L.silent} {fmt(ctx.L.triesLeft, { n: SAY_TRIES - tries })}

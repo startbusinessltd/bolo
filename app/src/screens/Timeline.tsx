@@ -17,7 +17,8 @@ function ago(ts: number) {
   if (days < 35) return `${Math.floor(days / 7)} wk ago`;
   return new Date(ts).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
 }
-const avgScore = (s: Session) => (s.scores ? Math.round((s.scores.fluency + s.scores.grammar + s.scores.pronunciation) / 3) : null);
+// FEAT-022: the pronunciation number counts only when it was measured (older sessions had a model's guess)
+const avgScore = (s: Session) => { if (!s.scores) return null; const v = [s.scores.fluency, s.scores.grammar, ...(s.measured && typeof s.scores.pronunciation === 'number' ? [s.scores.pronunciation] : [])]; return Math.round(v.reduce((a, b) => a + b, 0) / v.length); };
 const KIND: Record<Session['kind'], string> = { chat: 'Chat', scenario: 'Scenario', story: 'Story', game: 'Game', assessment: 'Level check' };
 
 // Colour is never the only signal: each state has its own icon and underline style.
@@ -33,7 +34,7 @@ function Heatmap({ heat, lang }: { heat: HeatWord[]; lang: string }) {
   return (
     <div>
       <div className="flex items-center justify-between mb-2.5">
-        <Label>Pronunciation · tap a word</Label>
+        <Label>How clearly you were heard · tap a word</Label>
         <Volume2 size={14} className="text-muted" aria-hidden />
       </div>
       <div className="flex flex-wrap gap-1.5">
@@ -63,7 +64,7 @@ function Detail({ s, lang, name }: { s: Session; lang: string; name: string }) {
         <div className="flex justify-around">
           <Ring value={s.scores.fluency} size={64} stroke={7} label="Fluency" />
           <Ring value={s.scores.grammar} size={64} stroke={7} label="Grammar" />
-          <Ring value={s.scores.pronunciation} size={64} stroke={7} label="Pronunciation" />
+          {s.measured && typeof s.scores.pronunciation === 'number' && <Ring value={s.scores.pronunciation} size={64} stroke={7} label="Clarity" />}
         </div>
       ) : (
         <div className="flex flex-col gap-2">
@@ -72,7 +73,7 @@ function Detail({ s, lang, name }: { s: Session; lang: string; name: string }) {
         </div>
       )}
       {s.summary && <p className="text-[14px] text-muted leading-relaxed">{s.summary}</p>}
-      {s.heat && s.heat.length > 0 && <Heatmap heat={s.heat} lang={lang} />}
+      {s.measured && s.heat && s.heat.length > 0 && <Heatmap heat={s.heat} lang={lang} />}
       {s.fixes && s.fixes.length > 0 && (
         <div>
           <div className="mb-2.5"><Label>Fixes</Label></div>
