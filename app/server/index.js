@@ -26,6 +26,9 @@ import { isMinor } from './age.js';
 import { mountCourse } from './course.js';                       // FEAT-021: POST /api/course/lesson (AI draft lessons, shared file cache)
 import { beginnerRules, isBeginnerMode } from './beginner.js';  // FEAT-021 D6: Kai's slow beginner mode (mode:'beginner')
 import { mountGrowth, noteAssessment } from './growth/index.js'; // Phase 4: certificate, tracks, friends (CERTS / TRACKS / FRIENDS, off by default)
+import { clarityOf, scoreTarget, wordsFromStt } from './pron.js';     // FEAT-022: pronunciation from what the speech service heard
+import { assessSounds, mergeSounds } from './pron/index.js';     // FEAT-022 step 2: optional per-sound provider (PRON_PROVIDER, off)
+import { loadMemory, memoryForTalk, mountMemory, rememberAfterTurn } from './memory.js';   // FEAT-022 Part 4: learner memory per account (MEMORY_SERVER, on)
 
 const app = guardRoutes(express());                             // every handler below, sync or async, fails through next(err)
 app.set('trust proxy', Number(process.env.TRUST_PROXY || 0));   // 1 behind nginx so req.ip is the real client
@@ -101,6 +104,9 @@ function stubLlm(messages) {
     return JSON.stringify({ level: lv, rangeLow: lv, rangeHigh: lv, confidence: 70, skills: { speaking: 70, listening: 66, grammar: 60, vocabulary: 68, pronunciation: 64 }, strength: 'Clear answers', focus: 'Past tense', milestone: 'Talk for 2 minutes', weeks: 6 });
   }
   const out = { reply: 'Okay. What would you like to say next?', correction: null, teach: null, suggestions: ['[[done:1,0,0]] One coffee, please.', '[[done:1,1,0]] How much is it?', '[[done:1,1,1]] The bill, please.'], newWords: [], memory: null };
+  // FEAT-022 Part 4: [[memory:some fact]] = the model remembers that fact; the memory-summary prompt gets one merged fact
+  const mem = last.match(/\[\[memory:([^\]]{1,200})\]\]/); if (mem) out.memory = mem[1];
+  if (messages.some((m) => m.role === 'system' && typeof m.content === 'string' && m.content.startsWith('You keep short notes'))) return JSON.stringify({ facts: [`Summary of ${last.split(String.fromCharCode(10)).length} older notes`] });
   const d = last.match(/\[\[done:([01,]*)\]\]/);
   if (d) out.missionsDone = d[1].split(',').filter(Boolean).map((x) => x === '1');
   else if (last.includes('[[bad]]')) out.missionsDone = 'yes';
@@ -159,11 +165,25 @@ app.post('/api/stt', guard, limit('stt', 60), sttReady, daily('stt'), audioUploa
   if (!req.file) return res.status(400).json({ error: 'NO_AUDIO' });
   const body = obj(req.body);                                 // multipart fields: strings, but a client can also send lang[x]=1
   const lang = text(body.lang, 8); const prompt = text(body.prompt, 200);
+  // FEAT-022: detail=1 -> also how sure the provider was about each word; target = the sentence the learner was asked to
+  // say -> also { pron } graded word by word (server/pron.js). The target is never given to the provider as a prompt.
+  const target = text(body.target, 300).trim(); const detail = body.detail === '1' || !!target;
   // providers, order and fallback: server/ai/ (AI_STT_PROVIDERS); the reason for a failure is in the server log (stt failed: ...)
-  const r = await ai.transcribe({ audioBuffer: req.file.buffer, mime: req.file.mimetype || 'audio/webm', language: lang, prompt, task: 'stt' });
+  const r = await ai.transcribe({ audioBuffer: req.file.buffer, mime: req.file.mimetype || 'audio/webm', language: lang, prompt, detail, task: 'stt' });
   if (!r.ok) { noteAiTrouble(); return res.status(502).json({ error: 'STT_FAILED' }); }
   res.setHeader('Server-Timing', `stt;dur=${r.totalMs}`);      // FEAT-001 timing: provider time only, never text
-  res.json({ text: text(r.text, 20000).trim() });
+  const out = { text: text(r.text, 20000).trim() };
+  if (detail) {
+    const heard = wordsFromStt(r.json || { text: out.text });
+    out.words = heard.map((h) => ({ w: h.w, p: h.p }));
+    if (target) {
+      out.pron = scoreTarget(target, heard);
+      // FEAT-022 step 2: an optional per-sound assessment provider (off unless PRON_PROVIDER is set; server/pron/)
+      const extra = await assessSounds({ audioBuffer: req.file.buffer, mime: req.file.mimetype || 'audio/webm', target, lang }).catch(() => null);
+      if (extra) out.pron = { ...out.pron, ...extra, words: mergeSounds(out.pron.words, extra.words) };
+    }
+  }
+  res.json(out);
 });
 
 // ---- Text to speech (Mithi v2 Flash, cached) --------------------------------
@@ -310,10 +330,16 @@ function chatInput(b, req) {
   const missions = cleanMissions(b.missions);
   const prior = missions ? cleanPrior(b.missionsDone, missions.length) : null;
   const beginner = isBeginnerMode(b);                            // FEAT-021 D6
-  const system = tutorSystem({ companion: b.companion, profile, mode: b.mode, context: b.context }) + (beginner ? `
+  // FEAT-022 Part 4: the facts Kai remembers come from the account (only those relevant to this talk); a 13-17 account gets none.
+  // Memory switched off or not readable: the phone's own list, as before.
+  const topic = [str(b.context, 600), ...history.filter((m) => m.role === 'user').slice(-3).map((m) => m.content)].join(' ');
+  const kept = minor || beginner ? [] : memoryForTalk(req, topic);
+  const prof = kept ? { ...profile, memory: kept } : profile;
+  const system = tutorSystem({ companion: b.companion, profile: prof, mode: b.mode, context: b.context }) + (beginner ? `
 ${beginnerRules({ ...langsOf(profile), context: b.context })}` : '') + (minor ? `
 ${MINOR_RULES}` : '') + (missions ? `\n${missionPrompt(missions, prior)}\nThe JSON then also carries "missionsDone": [boolean x ${missions.length}].` : '');
-  return { messages: [{ role: 'system', content: system }, ...history], task: missions ? 'missions' : 'chat', lang: str(profile.learnLang, 8) || 'en', voice: text(b.voice, 40), missions, prior, beginner };
+  return { messages: [{ role: 'system', content: system }, ...history], task: missions ? 'missions' : 'chat', lang: str(profile.learnLang, 8) || 'en', voice: text(b.voice, 40), missions, prior, beginner,
+    minor, mobile: req?.user?.mobile || '', topic: str(b.context, 60), used: minor || beginner ? [] : (req?.memoryPicked || []) };
 }
 /** The answer the app gets from the model's raw text. null = the safety check blocked it (the caller answers degradedChat()). */
 function chatAnswer(out, ci) {
@@ -327,10 +353,12 @@ function chatAnswer(out, ci) {
   const md = ci.missions ? normaliseDone(j.missionsDone, ci.missions.length, ci.prior) : null;   // malformed or missing: the field is left out
   if (md) body.missionsDone = md;
   if (ci.beginner) { body.teach = null; body.memory = null; }   // FEAT-021 D6: beginner mode keeps no memory and no grammar cards
+  if (ci.minor) body.memory = null;                               // FEAT-022 Part 4: nothing personal is kept for a 13-17 account
+  if (!ci.beginner && ci.mobile) rememberAfterTurn(ci.mobile, body.memory, { topic: ci.topic, used: ci.used });
   return body;
 }
 const chatLimit = limit('chat', 60);                              // one per-minute budget shared by /api/chat and /api/chat/stream
-app.post('/api/chat', guard, chatLimit, daily('chat'), async (req, res) => {
+app.post('/api/chat', guard, chatLimit, daily('chat'), loadMemory, async (req, res) => {
   try {
     const ci = chatInput(req.body, req);
     const t = Date.now();
@@ -343,7 +371,7 @@ app.post('/api/chat', guard, chatLimit, daily('chat'), async (req, res) => {
   }
 });
 // FEAT-001: the same tutor turn streamed piece by piece (server-sent events). Off unless VOICE_STREAMING=1. See server/voice-stream.js.
-mountVoiceStream(app, { guard, chatLimit, chatInput, chatAnswer, degradedChat,
+mountVoiceStream(app, { guard: [guard, loadMemory], chatLimit, chatInput, chatAnswer, degradedChat,
   llmStream: async (messages, o) => {
     if (STUB_LLM) { const t = stubLlm(messages); o.onDelta(t); return { ok: true, text: t, provider: 'stub', model: 'stub', ttftMs: 0, totalMs: 0 }; }
     const r = await ai.chatStream({ messages, json: true, ...o });
@@ -378,12 +406,15 @@ app.post('/api/analyze', guard, limit('analyze', 40), daily('other'), async (req
   const userWords = transcript.filter((t) => t.role === 'user').map((t) => t.content).join(' ').split(/\s+/).filter(Boolean).length;
   const wpm = seconds > 20 ? Math.min(180, Math.round(userWords / (seconds / 60) * 1.9)) : 0;
   if (userWords < 8 || seconds < 20) return res.json({ tooShort: true, wpm, userWords });       // too little to judge: the model is not asked
+  const clarity = clarityOf(req.body.clarity);                 // FEAT-022: per-turn word sureness from /api/stt (numbers only), or null
   try {
-    const out = await llm([{ role: 'system', content: `You are a spoken-${target} coach. Analyse the learner's side of this conversation (speech transcribed, ignore punctuation). Return ONLY JSON: {"fluency": 0-100, "grammar": 0-100, "pronunciation": 0-100, "fixes": [up to 3 of {"wrong": string, "right": string, "note": "short reason in ${native}"}], "words": [up to 4 of {"word": "${target} word worth practising", "meaning": "in ${native}", "example": "short ${target} sentence"}], "summary": "one encouraging sentence in ${target}", "heat": [up to 14 of {"w": "word from one learner sentence in order", "s": 0|1|2}] }  (s: 0 = good, 1 = slightly off, 2 = likely mispronounced or misused).` }, { role: 'user', content: transcript.map((t) => `${t.role === 'assistant' ? 'Tutor' : 'Learner'}: ${t.content}`).join('\n') || 'Learner: hello' }], { temperature: 0.3, maxTokens: 900, task: 'analyze' });
+    const out = await llm([{ role: 'system', content: `You are a spoken-${target} coach. Analyse the learner's side of this conversation (speech transcribed, ignore punctuation). Return ONLY JSON: {"fluency": 0-100, "grammar": 0-100, "fixes": [up to 3 of {"wrong": string, "right": string, "note": "short reason in ${native}"}], "words": [up to 4 of {"word": "${target} word worth practising", "meaning": "in ${native}", "example": "short ${target} sentence"}], "summary": "one encouraging sentence in ${target}"}` }, { role: 'user', content: transcript.map((t) => `${t.role === 'assistant' ? 'Tutor' : 'Learner'}: ${t.content}`).join('\n') || 'Learner: hello' }], { temperature: 0.3, maxTokens: 900, task: 'analyze' });
     const j = parseJson(out);
-    if (!j || !score(j.fluency) || !score(j.grammar) || !score(j.pronunciation)) throw new Error('bad answer');
-    res.json({ fixes: [], words: [], summary: '', heat: [], ...j, wpm, userWords });
-  } catch { res.json({ degraded: true, wpm, userWords }); }
+    if (!j || !score(j.fluency) || !score(j.grammar)) throw new Error('bad answer');
+    // FEAT-022: pronunciation and the coloured words come only from what the speech service measured, never from the model
+    const { pronunciation: _p, heat: _h, ...rest } = j;
+    res.json({ fixes: [], words: [], summary: '', ...rest, heat: clarity ? clarity.heat : [], ...(clarity ? { pronunciation: clarity.pronunciation, measured: true } : { measured: false }), wpm, userWords });
+  } catch { res.json({ degraded: true, wpm, userWords, ...(clarity ? { pronunciation: clarity.pronunciation, heat: clarity.heat, measured: true } : {}) }); }
 });
 
 // ---- Explain a rule in the native language --------------------------------
@@ -428,6 +459,7 @@ mountProgress(app, { llm: (messages, opts) => llm(messages, { ...opts, task: 'pl
 mountCourse(app, { guard, limit, daily, llm, parseJson, unsafeAnswer });   // FEAT-021 M3: POST /api/course/lesson
 mountUserData(app);
 mountGrowth(app, { llm, parseJson, daily });                     // Phase 4 growth routes (server/growth/)
+mountMemory(app, { guard, llm, parseJson });                     // FEAT-022 Part 4: GET /api/memory, POST /api/memory/forget, DELETE /api/memory
 mountAccount(app);
 setEventGuard(isMinor);                                          // FEAT-007: nothing is recorded for a 13-17 account (server/age.js)
 mountEvents(app); startEvents();                                  // product events: POST /api/events and the daily totals (server/events.js)

@@ -521,6 +521,12 @@ export const hi: Record<keyof typeof en, string> = {
   'profile.memTitle': "{name} को याद है",
   'profile.memEmpty': "अभी कुछ नहीं। बात करते-करते {name} बातें याद रखता जाएगा।", // REVIEW: verb gender depends on the tutor
   'profile.memForget': "भुला दें: {m}",
+  // FEAT-022 Part 4 (AI draft, REVIEW)
+  'memory.loading': "{name} को जो याद है, वह ला रहे हैं…",
+  'memory.phoneOnly': "ऑफ़लाइन: इस फ़ोन पर सेव बातें दिख रही हैं।",
+  'memory.forgetAll': "सब भुला दें",
+  'memory.forgetAllSure': "सब भुलाने के लिए फिर से टैप करें",
+  'memory.failed': "यह नहीं हुआ। इंटरनेट देखें और फिर से कोशिश करें।",
 
   // ---- FEAT-021 lesson player (Lesson, parts/LessonSteps)
   'lesson.pickTitle': "सुनें, फिर सही तस्वीर पर टैप करें",
@@ -548,6 +554,12 @@ export const hi: Record<keyof typeof en, string> = {
   'lesson.cantSpeak': "अभी नहीं बोल सकते",
   'lesson.micOff': "माइक बंद है। बस सुनें, फिर ज़ोर से बोलें।",
   'lesson.sttDown': "अभी आपकी आवाज़ जाँच नहीं पा रहे। सुनें, फिर ज़ोर से बोलें।",
+  'lesson.pronClear': "साफ़",
+  'lesson.pronUnclear': "साफ़ नहीं",
+  'lesson.pronMissed': "छूट गया",
+  'lesson.fixTitle': "Kai ने इसे बेहतर बोलना सिखाया। अब आप बोलिए:",
+  'lesson.youSaid': "आपने कहा: {x}",
+  'lesson.notClear': "Kai ने सुना, पर साफ़ नहीं। पीले शब्द को एक बार फिर बोलें।",
   'lesson.answerRow': "आपका वाक्य",
   'lesson.tiles': "शब्दों की टाइलें",
   'lesson.removeTile': "{x} वापस लें",
@@ -674,6 +686,24 @@ export const hi: Record<keyof typeof en, string> = {
   'week.summary': "इस हफ़्ते: {l} पाठ, {w} नए शब्द, {m} मिनट अभ्यास।",
   'week.zero': "इस हफ़्ते अभी कोई पाठ नहीं — आज एक शुरू करें",
   'week.note': "पिछले 7 दिन, इसी फ़ोन पर गिने गए।",
+
+  // ---- FEAT-022 Part 5: "Save for offline" on the path (parts/OfflineCard)
+  'offline.banner': "ऑफ़लाइन: आपकी प्रगति बाद में भेजी जाएगी",
+  'offline.title': "ऑफ़लाइन के लिए सेव करें",
+  'offline.sub': "यूनिट 1-2 · लगभग {mb} MB",
+  'offline.save': "सेव करें",
+  'offline.saving': "सेव हो रहा है… {p}%",
+  'offline.cancel': "रोकें",
+  'offline.saved': "ऑफ़लाइन के लिए सेव ✓",
+  'offline.savedSub': "{n} पाठ · {mb} MB",
+  'offline.remove': "ऑफ़लाइन पाठ हटाएँ",
+  'offline.err.OFFLINE': "सेव करने के लिए इंटरनेट से जुड़ें।",
+  'offline.err.QUOTA': "फ़ोन में जगह कम है। 200 MB खाली होना चाहिए।",
+  'offline.err.CAP': "इस फ़ोन के लिए बहुत बड़ा (40 MB से ज़्यादा)। पहले ऑफ़लाइन पाठ हटाएँ।",
+  'offline.err.LESSONS': "कुछ पाठ डाउनलोड नहीं हुए। फिर से कोशिश के लिए सेव दबाएँ।",
+  'offline.err.AUDIO': "कुछ आवाज़ें डाउनलोड नहीं हुईं। आगे बढ़ने के लिए सेव दबाएँ।",
+  'offline.err.NO_STORAGE': "यह फ़ोन पाठ ऑफ़लाइन नहीं रख सकता।",
+  'offline.err.CANCELLED': "रुक गया। आगे बढ़ने के लिए सेव दबाएँ।",
 
   // ---- FEAT-021 "Continue your course" card (Home)
   'course.eyebrow': "शून्य से शुरू · यूनिट {u}",

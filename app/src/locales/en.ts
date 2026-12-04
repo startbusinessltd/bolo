@@ -514,6 +514,12 @@ export const en = {
   'profile.memTitle': "{name} remembers",
   'profile.memEmpty': "Nothing yet. {name} picks things up as you chat.",
   'profile.memForget': "Forget: {m}",
+  // FEAT-022 Part 4: the memory sheet reads the account's list from the server
+  'memory.loading': "Getting what {name} remembers…",
+  'memory.phoneOnly': "Offline: showing what is saved on this phone.",
+  'memory.forgetAll': "Forget everything",
+  'memory.forgetAllSure': "Tap again to forget everything",
+  'memory.failed': "That did not work. Check your internet and try again.",
 
   // ---- FEAT-021 lesson player (Lesson, parts/LessonSteps)
   'lesson.pickTitle': "Listen, then tap the right picture",
@@ -541,6 +547,12 @@ export const en = {
   'lesson.cantSpeak': "I can’t speak now",
   'lesson.micOff': "The microphone is off. Just listen, then say it out loud.",
   'lesson.sttDown': "We cannot check your voice right now. Listen, then say it out loud.",
+  'lesson.pronClear': "Clear",
+  'lesson.pronUnclear': "Not clear",
+  'lesson.pronMissed': "Missed",
+  'lesson.fixTitle': "Kai helped you say this better. Now you say it:",
+  'lesson.youSaid': "You said: {x}",
+  'lesson.notClear': "Kai heard it, but not clearly. Say the amber word once more.",
   'lesson.answerRow': "Your sentence",
   'lesson.tiles': "Word tiles",
   'lesson.removeTile': "Take back {x}",
@@ -667,6 +679,24 @@ export const en = {
   'week.summary': "This week: {l} lessons, {w} new words, {m} minutes of practice.",
   'week.zero': "No lessons yet this week — start one today",
   'week.note': "Last 7 days, counted on this phone.",
+
+  // ---- FEAT-022 Part 5: "Save for offline" on the path (parts/OfflineCard)
+  'offline.banner': "Offline: your progress will be sent later",
+  'offline.title': "Save for offline",
+  'offline.sub': "Units 1-2 · about {mb} MB",
+  'offline.save': "Save",
+  'offline.saving': "Saving… {p}%",
+  'offline.cancel': "Stop",
+  'offline.saved': "Saved for offline ✓",
+  'offline.savedSub': "{n} lessons · {mb} MB",
+  'offline.remove': "Remove offline lessons",
+  'offline.err.OFFLINE': "Connect to the internet to save.",
+  'offline.err.QUOTA': "Not enough space on this phone. 200 MB must be free.",
+  'offline.err.CAP': "Too big for this phone (more than 40 MB). Remove offline lessons first.",
+  'offline.err.LESSONS': "Some lessons did not download. Tap Save to try again.",
+  'offline.err.AUDIO': "Some sounds did not download. Tap Save to go on.",
+  'offline.err.NO_STORAGE': "This phone cannot keep lessons offline.",
+  'offline.err.CANCELLED': "Stopped. Tap Save to go on.",
 
   // ---- FEAT-021 "Continue your course" card (Home)
   'course.eyebrow': "Start from zero · Unit {u}",

@@ -1,6 +1,7 @@
 // FEAT-021 "Start from zero": types for the course skeleton, the lesson fills and the learner's course progress,
 // plus pure validators. The validators use no imports and no browser or Node APIs, so server/course.js can port them 1:1.
 import type { LangCode } from '../data';
+import type { SrsCard } from '../srs';
 
 // ---------- skeleton (src/lib/course/skeleton.json, v:1) ----------
 /**
@@ -30,8 +31,8 @@ export type LessonFill = { lessonId: string; lang: LangCode; status: FillStatus;
 
 // ---------- progress (store field `course`, synced in the cloud document) ----------
 export type LessonDone = { stars: 0 | 1 | 2 | 3; perfect: boolean; at: number; secs: number };
-/** A missed item: `l` = lesson id, `i` = word or phrase id, `at` = time (ms). */
-export type CourseMiss = { l: string; i: string; at: number };
+/** A missed item: `l` = lesson id, `i` = word or phrase id, `at` = time (ms) it was last missed, `c` = its FSRS review card (FEAT-022; absent on items saved by older versions = due now). */
+export type CourseMiss = { l: string; i: string; at: number; c?: SrsCard };
 export type CourseProgress = {
   v: 1;
   /** The learner chose "I'm completely new". */

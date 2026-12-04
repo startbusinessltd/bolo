@@ -14,7 +14,7 @@ import { Ring, Screen } from '@/components/ui';
 import { BEGINNER_PATH } from '@/lib/config';
 import { companionById } from '@/lib/data';
 import { useUiLang } from '@/lib/i18n';
-import { haptic, minutesTodayOf, useStore, voiceOf } from '@/lib/store';
+import { dueFixes, dueMisses, haptic, minutesTodayOf, useStore, voiceOf } from '@/lib/store';
 import { speak, stopSpeaking } from '@/lib/voice';
 import skeletonJson from '@/lib/course/skeleton.json';
 import { lessonState, nextLesson, talkDone, totalStars, unitDone } from '@/lib/course/progress';
@@ -22,6 +22,7 @@ import type { SkelLesson, SkelUnit, Skeleton } from '@/lib/course/types';
 import { PathToast, REVIEW_ID, REVIEW_MAX, UnitSection, fmt, type NodeState, type UnitView } from './parts/PathParts';
 import { localeGroup } from './parts/localeGroup';
 import WeekCard from './parts/WeekCard';
+import OfflineCard from './parts/OfflineCard';
 
 const SKELETON = skeletonJson as unknown as Skeleton;
 
@@ -57,8 +58,9 @@ export default function LearnPath() {
     talk: talkDone(course, unit.id) ? 'done' : unitDone(course, unit) ? 'open' : 'locked',
   })), [course, next]);
   const stars = totalStars(course);
-  /** how many missed items one "Fix my mistakes" round will practise */
-  const misses = Math.min(course.misses.length, REVIEW_MAX);
+  /** how many items one "Fix my mistakes" round will practise: what is DUE now (FEAT-022 FSRS), missed lesson items and corrected sentences */
+  const fixes = useStore((s) => s.fixes);
+  const misses = Math.min(dueMisses(course).length, REVIEW_MAX) + Math.min(dueFixes(fixes).length, 5);
   const fixSub = fmt(S[misses === 1 ? 'fixSub.one' : 'fixSub.other'], { n: misses });   // one / many, as before (shown only when misses > 0)
   const mins = Math.round(minutes);
   const goalPct = dailyGoal > 0 ? Math.min(100, (mins / dailyGoal) * 100) : 0;
@@ -113,6 +115,7 @@ export default function LearnPath() {
       right={<span role="img" aria-label={fmt(S.xp, { n: xp })} className="glass h-10 px-3 rounded-full inline-flex items-center gap-1.5 text-cyan font-display font-extrabold text-[15px] tabular-nums"><Zap size={16} fill="currentColor" aria-hidden />{xp.toLocaleString()}</span>}>
       <div className="flex flex-col gap-4 pt-1 pb-6" data-learn-path>
         <WeekCard />
+        <OfflineCard />
 
         {/* "Fix my mistakes": only the learner's own misses; hidden when there are none */}
         {misses > 0 && (

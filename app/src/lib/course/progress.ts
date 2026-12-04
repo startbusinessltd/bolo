@@ -13,6 +13,7 @@ import {
   LESSON_ID_RE, MISSES_CAP, UNIT_ID_RE, ITEM_ID_RE,
   type CourseMiss, type CourseProgress, type LessonDone, type SkelLesson, type SkelUnit, type Skeleton,
 } from './types';
+import { cleanCard } from '../srs';
 
 const DAY = 86400000;
 /** Most lessons and talks a progress copy may hold (the skeleton has 40 and 10; the room is for later units). */
@@ -41,13 +42,17 @@ function cleanDone(v: unknown): LessonDone | null {
 const okMiss = (m: unknown): m is CourseMiss => isObj(m) && typeof m.l === 'string' && LESSON_ID_RE.test(m.l)
   && typeof m.i === 'string' && m.i.length <= ITEM_ID_MAX && ITEM_ID_RE.test(m.i) && fin(m.at);
 
-/** Newest first, one entry per (lesson, item), at most MISSES_CAP. */
+/** When this miss last changed: missed again (`at`) or reviewed (`c.last`). */
+const touched = (m: CourseMiss) => Math.max(m.at, m.c?.last ?? 0);
+/** Newest first, one entry per (lesson, item), at most MISSES_CAP. Of two copies the one changed last wins (its review card with it). */
 function tidyMisses(list: CourseMiss[]): CourseMiss[] {
   const best = new Map<string, CourseMiss>();
   for (const m of list) {
     const k = `${m.l}|${m.i}`;
     const have = best.get(k);
-    if (!have || m.at > have.at) best.set(k, { l: m.l, i: m.i, at: Math.max(0, m.at) });
+    const c = cleanCard((m as { c?: unknown }).c);
+    const x: CourseMiss = { l: m.l, i: m.i, at: Math.max(0, m.at), ...(c ? { c } : {}) };
+    if (!have || touched(x) > touched(have)) best.set(k, x);
   }
   return Array.from(best.values()).sort((a, b) => b.at - a.at).slice(0, MISSES_CAP);
 }

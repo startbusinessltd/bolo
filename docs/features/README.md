@@ -38,6 +38,7 @@ Effort: S = about 1-3 days, M = about 4-10 days, L = more than 10 days (one deve
 | [FEAT-033](FEAT-033-india-pricing-upi-family.md) | India pricing, UPI autopay, Family plan | Revenue in the way Indians pay | L | 006, 003, 007 | Briefed (waiting for owner) | Prices; Play vs Razorpay; family size; GST |
 | [FEAT-034](FEAT-034-parent-dashboard-weekly-report.md) | Parent dashboard + weekly report for 13-17 | Parents trust and pay | M | 007 | Briefed (waiting for owner) | What parents see; channel (paid?) |
 | [FEAT-035](FEAT-035-indian-explanation-languages.md) | App screens in Tamil, Telugu, Bengali, Marathi | Reach beyond Hindi/English | M | 004 | Briefed (waiting for owner) | Order; paid reviewers; fonts |
+| [FEAT-022](FEAT-022-phase3-advanced.md) | Phase 3: honest pronunciation, FSRS review, talk over Kai, server memory, offline start | Fixes five tech-review findings (fake score, fixed boxes, tap-only interrupt, phone-only memory, no offline) | L | 008, 001, 010, 021, 002 | In build | Pronunciation provider; APK size for VAD; offline units |
 
 ## Recommended build order
 

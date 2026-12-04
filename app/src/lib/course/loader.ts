@@ -4,6 +4,7 @@
 //   Other targets   -> this phone's cache (localStorage 'bolo-course-cache-v1', at most 60 lessons / 400 KB, least
 //                      recently used goes first), else POST /api/course/lesson (25 s). Every lesson from the server or the
 //                      cache is checked with validateFill before use.
+// FEAT-022 Part 5: lessons saved for offline are pinned ('bolo-course-pin-v1'): the cache never drops them.
 // A non-English target NEVER gets English content: when its lesson cannot be had, the answer is 'failed' or 'old-server'.
 import skeletonJson from './skeleton.json';
 import { EN_U01_05 } from './en-u01-05';
@@ -53,11 +54,33 @@ function readCache(): Entry[] {
     return Array.isArray(list) ? list.filter((e): e is Entry => !!e && typeof e === 'object' && typeof (e as Entry).k === 'string' && typeof (e as Entry).used === 'number' && !!(e as Entry).fill) : [];
   } catch { return []; }
 }
+// lessons saved for offline (FEAT-022 Part 5): kept whatever the caps say (8 lessons, a few KB)
+const PIN_KEY = 'bolo-course-pin-v1';
+function pinned(): Set<string> {
+  try { const x = JSON.parse(localStorage.getItem(PIN_KEY) || '[]') as unknown; return new Set(Array.isArray(x) ? x.filter((k): k is string => typeof k === 'string') : []); } catch { return new Set(); }
+}
+/** Keep these lessons in the phone cache whatever the caps say (null = pin nothing). Replaces the earlier pins. */
+export function pinLessons(lang: string, explain: string, lessonIds: string[] | null) {
+  const ex = explainFor(lang, explain);
+  try {
+    if (lessonIds?.length) localStorage.setItem(PIN_KEY, JSON.stringify(lessonIds.map((id) => keyOf(lang, ex, id))));
+    else localStorage.removeItem(PIN_KEY);
+  } catch { /* storage off */ }
+}
+/** True when the lesson's fill is in the phone cache (it plays without the server). English with en/hi meanings is built in. */
+export function lessonCached(lang: string, explain: string, lessonId: string): boolean {
+  const ex = explainFor(lang, explain);
+  if (lang === 'en' && (ex === 'en' || ex === 'hi')) return !!EN_FILLS[lessonId];
+  const k = keyOf(lang, ex, lessonId);
+  return readCache().some((e) => e.k === k);
+}
 function writeCache(list: Entry[]) {
-  // newest use first; drop the oldest until both caps hold
-  let keep = [...list].sort((a, b) => b.used - a.used).slice(0, CACHE_MAX);
-  let s = JSON.stringify(keep);
-  while (keep.length && s.length > CACHE_BYTES) { keep = keep.slice(0, -1); s = JSON.stringify(keep); }
+  // pinned lessons always stay; of the others the newest use first, dropping the oldest until both caps hold
+  const pins = pinned();
+  const fixed = list.filter((e) => pins.has(e.k));
+  let rest = list.filter((e) => !pins.has(e.k)).sort((a, b) => b.used - a.used).slice(0, Math.max(0, CACHE_MAX - fixed.length));
+  let s = JSON.stringify([...fixed, ...rest]);
+  while (rest.length && s.length > CACHE_BYTES) { rest = rest.slice(0, -1); s = JSON.stringify([...fixed, ...rest]); }
   try { localStorage.setItem(CACHE_KEY, s); } catch { /* storage full or off: the lesson still plays from memory */ }
 }
 function cacheGet(k: string): LessonFill | null {

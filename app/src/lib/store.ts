@@ -5,6 +5,7 @@ import { EXPLAIN_LANGS, type LangCode } from './data';
 import type { ProgressEvent } from './api';
 import { LESSON_ID_RE, UNIT_ID_RE, ITEM_ID_RE, MISSES_CAP, type CourseProgress, type LessonDone } from './course/types';
 import { cleanCourse, emptyCourse, LESSON_SECS_MAX } from './course/progress';
+import { boxOf, cleanCard, fromBox, graduated, newCard, review, type Grade, type SrsCard } from './srs';
 
 export interface Correction { wrong: string; right: string; note: string; /** a more natural alternative */ better?: string; /** pronunciation tip */ say?: string; }
 export type CorrectionMode = 'immediate' | 'after' | 'important' | 'summary';
@@ -28,16 +29,27 @@ export interface Progress {
 /** A progress event the server has not confirmed yet (lib/owed.ts sends and removes them; any `kind`). */
 export interface OutboxItem { ev: ProgressEvent; /** account it belongs to */ uid: string; at: number; /** times it was sent */ tries: number; /** times the server answered that it does not know this call yet */ unknown?: number; }
 export interface Turn { role: 'user' | 'assistant'; content: string; correction?: Correction | null; }
-export interface VocabCard { id: string; word: string; meaning: string; example: string; lang: LangCode; box: number; due: number; added: number; }
+/**
+ * A word card. FEAT-022: `srs` is its FSRS schedule (src/lib/srs.ts); `due` is kept equal to `srs.due` and `box` is a rough
+ * bucket worked out from the stability, so an older app version (and an older server) still reads every card.
+ */
+export interface VocabCard { id: string; word: string; meaning: string; example: string; lang: LangCode; box: number; due: number; added: number; srs?: SrsCard; }
+/** FEAT-022: a sentence Kai corrected in a talk, practised in "Fix my mistakes" until it is well learned. */
+export interface FixCard { id: string; wrong: string; right: string; note: string; at: number; c?: SrsCard; }
+/** The newest corrections kept for review. */
+export const FIXES_MAX = 60;
 export interface HeatWord { w: string; s: 0 | 1 | 2; }
 export interface Session {
   id: string; date: number; seconds: number; companionId: string; topic: string;
   kind: 'chat' | 'scenario' | 'story' | 'game' | 'assessment';
   transcript: Turn[];
   /** present only when the talk was really analysed (never fallback numbers) */
-  scores?: { fluency: number; grammar: number; pronunciation: number };
+  /** `pronunciation` only when it was measured from what the speech service heard (FEAT-022); older sessions may have a model guess */
+  scores?: { fluency: number; grammar: number; pronunciation?: number };
   fixes?: Correction[]; words?: { word: string; meaning: string; example?: string }[];
   heat?: HeatWord[]; summary?: string; wpm?: number; xp: number;
+  /** FEAT-022: true = `scores.pronunciation` and `heat` were measured from what the speech service heard. Older sessions (a model's guess) are not shown as measured. */
+  measured?: boolean;
   /** XP the server really gave for this talk. Absent until the server has answered (then `xp` above is only this phone's estimate). */
   credited?: number;
   /** the server said today's XP limit held back some or all of this talk's XP (`capped` in its answer) */
@@ -96,6 +108,10 @@ interface State {
   onboardAt: string;
   /** progress events waiting for the server's answer: written before they are sent, removed only when it confirms (lib/owed.ts) */
   outbox: OutboxItem[];
+  /** FEAT-022 Part 4: facts the learner told Kai to forget that the server has not confirmed yet (lib/memorySync.ts sends them) */
+  forgetQ: string[];
+  /** the last 50 facts the learner removed: a cloud copy from another phone cannot bring them back (lib/cloud.ts applyToStore) */
+  forgotten: string[];
   learnLang: LangCode; explainLang: LangCode;
   goals: string[]; intensity: 5 | 10 | 20;
   micGranted: boolean;
@@ -106,6 +122,8 @@ interface State {
   plan: 'free' | 'pro' | 'family';
   xp: number; streak: number; lastActiveDay: string; minutesToday: number; todayKey: string;
   sessions: Session[]; vocab: VocabCard[]; memory: string[];
+  /** FEAT-022: corrections from talks, scheduled for review (newest first, at most FIXES_MAX; synced in the cloud document) */
+  fixes: FixCard[];
   mastered: string[];                 // mastered skill names
   storyProgress: number;              // index of next episode
   pendingCelebration: null | { kind: 'streak' | 'level' | 'mission' | 'game' | 'lesson'; title: string; sub: string; xp: number; /** a course lesson's stars (0-3), kind 'lesson' only */ stars?: number };
@@ -127,15 +145,21 @@ interface State {
   completeLesson: (lessonId: string, r: { stars: number; perfect: boolean; secs: number }) => void;
   /** An item was missed in a lesson (kept once per lesson+item, newest first, at most 40). */
   noteMiss: (lessonId: string, itemId: string) => void;
-  /** A missed item was got right later ("Fix my mistakes"): it is removed. */
+  /** A missed item is removed (its lesson or item no longer exists). */
   clearMiss: (lessonId: string, itemId: string) => void;
+  /** FEAT-022: a missed item was practised in "Fix my mistakes": its FSRS card moves on; once well learned it leaves the list. */
+  gradeMiss: (lessonId: string, itemId: string, grade: Grade) => void;
+  /** FEAT-022: a corrected sentence was practised: same rules as gradeMiss. `grade` 0 = could not be checked (tomorrow, unchanged). */
+  gradeFix: (id: string, grade: Grade | 0) => void;
+  removeFix: (id: string) => void;
   /** The unit talk with Kai was finished. */
   markUnitTalk: (unitId: string) => void;
   /** The learner chose "I'm completely new". */
   chooseBeginner: () => void;
   updateSession: (id: string, p: Partial<Session>) => void;
   addVocab: (items: { word: string; meaning: string; example?: string }[]) => void;
-  reviewVocab: (id: string, ok: boolean) => void;
+  /** FEAT-022: `ok` true = good, false = again; or an FSRS grade 1-4. */
+  reviewVocab: (id: string, ok: boolean | Grade) => void;
   addMemory: (m: string) => void; removeMemory: (i: number) => void;
   addXp: (n: number) => void;
   celebrate: (c: State['pendingCelebration']) => void;
@@ -145,7 +169,35 @@ interface State {
 
 const dayKey = (d = new Date()) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
 const DAY = 86400000;
-const BOX_DAYS = [0, 1, 3, 7, 16, 35];
+
+/** FEAT-022: a word card with its FSRS schedule; an old box card (no `srs`) is converted once (srs.fromBox), keeping its due time. */
+export function withSrs(v: VocabCard): VocabCard {
+  const c = cleanCard(v.srs);
+  if (c) return { ...v, srs: c, due: c.due };
+  const srs = fromBox(v.box, v.due, v.added);
+  return { ...v, srs, due: srs.due };
+}
+/** FEAT-022: fix cards read from storage or the cloud, checked field by field; newest first, at most FIXES_MAX. */
+export function cleanFixes(v: unknown): FixCard[] {
+  const s = (x: unknown, n: number) => (typeof x === 'string' ? x.slice(0, n) : '');
+  return (Array.isArray(v) ? v : []).filter((x): x is Record<string, unknown> => !!x && typeof x === 'object' && typeof (x as FixCard).id === 'string' && typeof (x as FixCard).right === 'string' && !!(x as FixCard).right.trim())
+    .map((x) => { const c = cleanCard(x.c); return { id: s(x.id, 80), wrong: s(x.wrong, 300), right: s(x.right, 300), note: s(x.note, 300), at: typeof x.at === 'number' && Number.isFinite(x.at) ? x.at : 0, ...(c ? { c } : {}) }; })
+    .sort((a, b) => b.at - a.at).slice(0, FIXES_MAX);
+}
+const fixKey = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
+/** The talk's corrections added as fix cards (due tomorrow: the talk itself was the first practice). A sentence already in the list is not added twice. */
+export function addFixes(list: FixCard[], transcript: Turn[], now = Date.now()): FixCard[] {
+  const have = new Set(list.map((f) => fixKey(f.right)));
+  const fresh: FixCard[] = [];
+  for (const t of transcript) {
+    const c = t.role === 'user' ? t.correction : null;
+    if (!c || typeof c.right !== 'string' || !c.right.trim() || c.right.length > 300) continue;
+    const k = fixKey(c.right); if (!k || have.has(k) || fixKey(c.wrong || '') === k) continue;
+    have.add(k);
+    fresh.push({ id: `f${now.toString(36)}${fresh.length}`, wrong: String(c.wrong || t.content || '').slice(0, 300), right: c.right.slice(0, 300), note: String(c.note || '').slice(0, 300), at: now, c: { ...newCard(now), due: now + DAY } });
+  }
+  return fresh.length ? [...fresh, ...list].slice(0, FIXES_MAX) : list;
+}
 
 /**
  * The explain language (and so the app language) for a brand-new install: the phone's own language when the app can
@@ -168,7 +220,7 @@ const initial = {
   onboarded: false, guest: true, name: '', phone: '', token: '',
   uid: '', username: '', avatar: 'a1', gender: '' as Gender, adult: false, interests: [] as string[],
   privacy: { showLevel: true, allowCalls: true, onLeaderboard: false } as Privacy, pendingIdentity: false, needsUsername: false,
-  tutorVoice: '', ageGate: false, ageBand: '' as AgeBand, ageNeeded: false, consentNeeded: false, progress: null as Progress | null, xpImported: false, xpCredited: 0, onboardAt: '', outbox: [] as OutboxItem[],
+  tutorVoice: '', ageGate: false, ageBand: '' as AgeBand, ageNeeded: false, consentNeeded: false, progress: null as Progress | null, xpImported: false, xpCredited: 0, onboardAt: '', outbox: [] as OutboxItem[], forgetQ: [] as string[], forgotten: [] as string[],
   learnLang: 'en' as LangCode, explainLang: phoneLang(),
   goals: [] as string[], intensity: 10 as 5 | 10 | 20, micGranted: false, dna: null as Dna | null,
   companionId: 'kai',
@@ -177,7 +229,7 @@ const initial = {
   settings: { correctionStyle: 'balanced', correctionMode: 'after', speed: 1, subtitles: true, emotionAdaptive: true, haptics: true, smartReminders: true, streakReminder: true, remindTime: '', theme: 'light' } as Settings,
   plan: (PLAY_BUILD ? 'pro' : 'free') as 'free' | 'pro' | 'family',
   xp: 0, streak: 0, lastActiveDay: '', minutesToday: 0, todayKey: dayKey(),
-  sessions: [] as Session[], vocab: [] as VocabCard[], memory: [] as string[], mastered: [] as string[],
+  sessions: [] as Session[], vocab: [] as VocabCard[], memory: [] as string[], mastered: [] as string[], fixes: [] as FixCard[],
   storyProgress: 0, pendingCelebration: null as State['pendingCelebration'],
   course: emptyCourse(),
   practiceTimes: [] as number[],
@@ -223,7 +275,8 @@ function sane(p: Partial<State>): Partial<State> {
   if (pr && (typeof pr.xp !== 'number' || !pr.stats || !pr.medals || !Array.isArray(pr.badges) || !Array.isArray(pr.week) || !Array.isArray(pr.weekly))) out.progress = null;
   else if (pr) out.progress = soundProgress(pr);               // a kept copy is read with every number and list made sound
   if (Array.isArray(out.sessions)) out.sessions = (out.sessions as Session[]).filter((x) => x && typeof x.id === 'string' && Array.isArray(x.transcript));
-  if (Array.isArray(out.vocab)) out.vocab = (out.vocab as VocabCard[]).filter((x) => x && typeof x.word === 'string');
+  if (Array.isArray(out.vocab)) out.vocab = (out.vocab as VocabCard[]).filter((x) => x && typeof x.word === 'string').map(withSrs);
+  if (Array.isArray(out.fixes)) out.fixes = cleanFixes(out.fixes);
   if ('course' in out) out.course = cleanCourse(out.course);
   return out as Partial<State>;
 }
@@ -237,7 +290,8 @@ export const useStore = create<State>()(
       toggleGoal: (id) => set((s) => ({ goals: s.goals.includes(id) ? s.goals.filter((g) => g !== id) : [...s.goals, id] })),
       addSession: (sess) => {
         const s = get();
-        set({ sessions: [sess, ...s.sessions].slice(0, 60), xp: s.xp + sess.xp, ...activityPatch(s, sess.seconds), practiceTimes: notePractice(s.practiceTimes, sess.seconds) });
+        // FEAT-022: every correction Kai made in this talk is scheduled for "Fix my mistakes"
+        set({ sessions: [sess, ...s.sessions].slice(0, 60), xp: s.xp + sess.xp, ...activityPatch(s, sess.seconds), practiceTimes: notePractice(s.practiceTimes, sess.seconds), fixes: addFixes(s.fixes, sess.transcript) });
       },
       markActive: (seconds) => {
         const secs = typeof seconds === 'number' && Number.isFinite(seconds) ? Math.max(0, seconds) : 0;
@@ -254,7 +308,11 @@ export const useStore = create<State>()(
       noteMiss: (lessonId, itemId) => {
         if (typeof lessonId !== 'string' || !LESSON_ID_RE.test(lessonId) || typeof itemId !== 'string' || itemId.length > 40 || !ITEM_ID_RE.test(itemId)) return;
         const c = get().course;
-        const misses = [{ l: lessonId, i: itemId, at: Date.now() }, ...c.misses.filter((m) => !(m.l === lessonId && m.i === itemId))].slice(0, MISSES_CAP);
+        // FEAT-022: missed again = its card is reviewed as "again" (due soon); a first miss = a new card, due now
+        const old = c.misses.find((m) => m.l === lessonId && m.i === itemId);
+        const now = Date.now();
+        const card = old?.c ? review(old.c, 1, now) : newCard(now);
+        const misses = [{ l: lessonId, i: itemId, at: now, c: card }, ...c.misses.filter((m) => !(m.l === lessonId && m.i === itemId))].slice(0, MISSES_CAP);
         set({ course: { ...c, misses } });
       },
       clearMiss: (lessonId, itemId) => {
@@ -262,6 +320,22 @@ export const useStore = create<State>()(
         if (!c.misses.some((m) => m.l === lessonId && m.i === itemId)) return;
         set({ course: { ...c, misses: c.misses.filter((m) => !(m.l === lessonId && m.i === itemId)) } });
       },
+      gradeMiss: (lessonId, itemId, grade) => {
+        const c = get().course;
+        const m = c.misses.find((x) => x.l === lessonId && x.i === itemId);
+        if (!m) return;
+        const card = review(m.c ?? fromBox(0, m.at, m.at), grade);
+        const misses = graduated(card) ? c.misses.filter((x) => x !== m) : c.misses.map((x) => (x === m ? { ...x, c: card } : x));
+        set({ course: { ...c, misses } });
+      },
+      gradeFix: (id, grade) => set((s) => {
+        const f = s.fixes.find((x) => x.id === id);
+        if (!f) return {};
+        const now = Date.now();
+        const card: SrsCard = grade === 0 ? { ...(f.c ?? newCard(now)), due: now + 86400000 } : review(f.c, grade, now);
+        return { fixes: graduated(card) ? s.fixes.filter((x) => x.id !== id) : s.fixes.map((x) => (x.id === id ? { ...x, c: card } : x)) };
+      }),
+      removeFix: (id) => set((s) => ({ fixes: s.fixes.filter((x) => x.id !== id) })),
       markUnitTalk: (unitId) => {
         if (typeof unitId !== 'string' || !UNIT_ID_RE.test(unitId)) return;
         const c = get().course;
@@ -271,12 +345,18 @@ export const useStore = create<State>()(
       updateSession: (id, p) => set((s) => ({ sessions: s.sessions.map((x) => (x.id === id ? { ...x, ...p } : x)) })),
       addVocab: (items) => set((s) => {
         const have = new Set(s.vocab.map((v) => v.word.toLowerCase()));
-        const fresh = items.filter((i) => i.word && !have.has(i.word.toLowerCase())).map((i, k) => ({ id: `${Date.now()}-${k}`, word: i.word, meaning: i.meaning || '', example: i.example || '', lang: s.learnLang, box: 0, due: Date.now(), added: Date.now() }));
+        const fresh = items.filter((i) => i.word && !have.has(i.word.toLowerCase())).map((i, k) => ({ id: `${Date.now()}-${k}`, word: i.word, meaning: i.meaning || '', example: i.example || '', lang: s.learnLang, box: 0, due: Date.now(), added: Date.now(), srs: newCard() }));
         return { vocab: [...fresh, ...s.vocab].slice(0, 300) };
       }),
-      reviewVocab: (id, ok) => set((s) => ({ vocab: s.vocab.map((v) => { if (v.id !== id) return v; const box = ok ? Math.min(5, v.box + 1) : 0; return { ...v, box, due: Date.now() + (ok ? BOX_DAYS[box] * DAY : 60000) }; }) })),
+      reviewVocab: (id, ok) => set((s) => ({ vocab: s.vocab.map((v) => {
+        if (v.id !== id) return v;
+        const g: Grade = ok === true ? 3 : ok === false ? 1 : ok;
+        const srs = review(withSrs(v).srs, g);
+        return { ...v, srs, due: srs.due, box: boxOf(srs.s, srs.state) };
+      }) })),
       addMemory: (m) => set((s) => (m && !s.memory.includes(m) ? { memory: [m, ...s.memory].slice(0, 30) } : {})),
-      removeMemory: (i) => set((s) => ({ memory: s.memory.filter((_, k) => k !== i) })),
+      // FEAT-022 Part 4: also queued for the server (lib/memorySync.ts), so Kai forgets it on every phone
+      removeMemory: (i) => set((s) => { const m = s.memory[i]; return { memory: s.memory.filter((_, k) => k !== i), forgetQ: m ? [...s.forgetQ.filter((x) => x !== m), m].slice(-30) : s.forgetQ, forgotten: m ? [...s.forgotten.filter((x) => x !== m), m].slice(-50) : s.forgotten }; }),
       addXp: (n) => set((s) => ({ xp: s.xp + n })),
       celebrate: (c) => set({ pendingCelebration: c }),
       reset: (keepDevice = false) => {
@@ -314,6 +394,11 @@ export function soundProgress(p: Progress | null | undefined): Progress | null {
   };
 }
 export const dueVocab = (vocab: VocabCard[]) => vocab.filter((v) => v.due <= Date.now());
+/** An item answered wrong comes back in 10 minutes (FSRS "again"); within this window it already counts as due. */
+const SOON = 15 * 60000;
+/** FEAT-022: "Fix my mistakes" items due now (or within SOON): missed lesson items (no card yet = due) and corrected sentences. */
+export const dueMisses = (c: CourseProgress, now = Date.now()) => c.misses.filter((m) => !m.c || m.c.due <= now + SOON);
+export const dueFixes = (fixes: FixCard[], now = Date.now()) => fixes.filter((f) => !f.c || f.c.due <= now + SOON);
 export const minutesTodayOf = (s: { minutesToday: number; todayKey: string }) => (s.todayKey === dayKey() ? s.minutesToday : 0);
 export const levelFromXp = (xp: number) => ({ level: Math.floor(xp / 500) + 1, into: xp % 500, need: 500 });
 export const weekMinutes = (sessions: Session[]) => {

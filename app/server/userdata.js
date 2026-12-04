@@ -5,6 +5,7 @@
 import { limit, requireAuth } from './auth.js';
 import { list, obj, text } from './safe.js';
 import { jsonStore } from './store.js';
+import { isMinor } from './age.js';
 import { registerRepo, isDbUnavailable } from './db/index.js';
 import { createUserdataRepo, EMPTY_DOC } from './db/repos/userdata.js';
 
@@ -73,7 +74,7 @@ const cleanVocab = (v) => list(v).slice(0, 300).flatMap((x) => {
   const o = obj(x);
   if (typeof o.id !== 'string' || !o.id || typeof o.word !== 'string' || !o.word) return [];
   return [{ id: text(o.id, 80), word: text(o.word, 80), meaning: text(o.meaning, 200), example: text(o.example, 300), lang: text(o.lang, 8),
-    box: Math.floor(num(o.box, 0, 5) ?? 0), due: num(o.due, 0) ?? 0, added: num(o.added, 0) ?? 0 }];
+    box: Math.floor(num(o.box, 0, 5) ?? 0), due: num(o.due, 0) ?? 0, added: num(o.added, 0) ?? 0, ...(cleanCard(o.srs) ? { srs: cleanCard(o.srs) } : {}) }];
 });
 
 const KINDS = ['chat', 'scenario', 'story', 'game', 'assessment'];
@@ -84,6 +85,7 @@ function cleanSession(x, keepTranscript) {
     topic: text(o.topic, 200), kind: oneOf(o.kind, KINDS) ?? 'chat', xp: num(o.xp, 0, 1e5) ?? 0 };
   put(s, 'credited', num(o.credited, 0, 1e5));
   if (typeof o.xpCapped === 'boolean') s.xpCapped = o.xpCapped;
+  if (typeof o.measured === 'boolean') s.measured = o.measured;     // FEAT-022: pronunciation and heat were measured from the speech service
   if (typeof o.summary === 'string') s.summary = text(o.summary, 800);
   put(s, 'wpm', num(o.wpm, 0, 1000));
   if (o.scores !== undefined) { const sc = obj(o.scores); const out = {}; for (const k of ['fluency', 'grammar', 'pronunciation']) put(out, k, num(sc[k])); s.scores = out; }
@@ -107,6 +109,24 @@ function cleanSession(x, keepTranscript) {
   return s;
 }
 
+// FEAT-022: one FSRS review card (src/lib/srs.ts cleanCard, same rules): { s, d, reps, lapses, last, due, state } or undefined.
+export function cleanCard(v) {
+  const o = obj(v);
+  if (!isNum(o.s) || !isNum(o.due)) return undefined;
+  return { s: clamp(o.s, 0, 36500), d: isNum(o.d) ? clamp(o.d, 0, 10) : 0, reps: isNum(o.reps) ? clamp(Math.floor(o.reps), 0, 100000) : 0,
+    lapses: isNum(o.lapses) ? clamp(Math.floor(o.lapses), 0, 100000) : 0, last: isNum(o.last) ? Math.max(0, o.last) : 0,
+    due: Math.max(0, o.due), state: o.state === 1 || o.state === 2 ? o.state : 0 };
+}
+// FEAT-022: a sentence Kai corrected, scheduled for "Fix my mistakes": { id, wrong, right, note, at, c }. Newest 60.
+const FIXES_MAX = 60;
+const cleanFixes = (v) => list(v).slice(0, 200).flatMap((x) => {
+  const o = obj(x);
+  if (typeof o.id !== 'string' || !o.id || typeof o.right !== 'string' || !o.right.trim()) return [];
+  const f = { id: text(o.id, 80), wrong: text(o.wrong, 300), right: text(o.right, 300), note: text(o.note, 300), at: num(o.at, 0) ?? 0 };
+  const c = cleanCard(o.c); if (c) f.c = c;
+  return [f];
+}).sort((a, b) => b.at - a.at).slice(0, FIXES_MAX);
+
 // FEAT-021 course progress: the same rules as cleanCourse in src/lib/course/progress.ts. Worst case about 6 KB.
 const LESSON_ID = /^u\d\dl\d$/, UNIT_ID = /^u\d\d$/, ITEM_ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const COURSE_DONE_CAP = 60, COURSE_TALKS_CAP = 20, MISSES_CAP = 40, LESSON_SECS_MAX = 1800;
@@ -128,11 +148,13 @@ export function cleanCourse(c) {
     if (UNIT_ID.test(id) && isNum(at)) { out.talks[id] = num(at, 0); n++; }
   }
   const best = new Map();
+  const touched = (m) => Math.max(m.at, m.c ? m.c.last : 0);
   for (const m of list(o.misses).slice(0, 400)) {
     const p = obj(m);
     if (typeof p.l !== 'string' || !LESSON_ID.test(p.l) || typeof p.i !== 'string' || p.i.length > 40 || !ITEM_ID.test(p.i) || !isNum(p.at)) continue;
-    const k = `${p.l}|${p.i}`; const at = num(p.at, 0);
-    if (!best.has(k) || at > best.get(k).at) best.set(k, { l: p.l, i: p.i, at });
+    const k = `${p.l}|${p.i}`; const c = cleanCard(p.c);
+    const x = { l: p.l, i: p.i, at: num(p.at, 0), ...(c ? { c } : {}) };
+    if (!best.has(k) || touched(x) > touched(best.get(k))) best.set(k, x);
   }
   out.misses = [...best.values()].sort((a, b) => b.at - a.at).slice(0, MISSES_CAP);
   return out;
@@ -155,6 +177,7 @@ export function cleanUserData(d) {
   if (o.settings !== undefined) out.settings = cleanSettings(o.settings);
   if (o.dna !== undefined) put(out, 'dna', cleanDna(o.dna));
   if (o.vocab !== undefined) out.vocab = cleanVocab(o.vocab);
+  if (o.fixes !== undefined) out.fixes = cleanFixes(o.fixes);
   if (o.sessions !== undefined) {
     const raw = list(o.sessions).slice(0, SESSIONS_MAX);
     const newest = new Set(raw.map((s, i) => [i, num(obj(s).date, 0) ?? 0]).sort((a, b) => b[1] - a[1] || a[0] - b[0]).slice(0, TRANSCRIPT_SESSIONS).map((p) => p[0]));
@@ -205,6 +228,7 @@ export function mountUserData(app) {
       return res.status(400).json({ error: 'BAD_REQUEST' });
     }
     const data = cleanUserData(b.data);
+    if (isMinor(mobile)) delete data.memory;                     // FEAT-022 Part 4: nothing Kai learned about a 13-17 learner is kept
     if (Buffer.byteLength(JSON.stringify(data)) > MAX_BYTES) return res.status(413).json({ error: 'TOO_BIG' });
     // the revision check and the write are one step in the repository (JSON: no await in between; MySQL: UPDATE ... WHERE rev = ?)
     let r;

@@ -1,0 +1,2 @@
+silero_vad.onnx: Silero VAD v5 (tag v5.1.2) from https://github.com/snakers4/silero-vad (src/silero_vad/data/silero_vad.onnx), MIT License, (c) Silero Team. 2,327,524 bytes, sha256 2623a2953f6ff3d2c1e61740c6cdb7168133479b267dfef114a4a3cc5bdd788f.
+The onnxruntime-web runtime files (ort.wasm.bundle.min.mjs, ort-wasm-simd-threaded.wasm, MIT, Microsoft) are added next to it by vite.config.ts (dev server and build) from node_modules/onnxruntime-web 1.31.1.

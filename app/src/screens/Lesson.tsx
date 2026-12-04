@@ -18,9 +18,9 @@ import { api } from '@/lib/api';
 import { companionById, langByCode } from '@/lib/data';
 import { useUiLang } from '@/lib/i18n';
 import { onOwedSettled, owe, settle, type Settled } from '@/lib/owed';
-import { useStore, voiceOf } from '@/lib/store';
+import { dueFixes, dueMisses, useStore, voiceOf, type FixCard } from '@/lib/store';
 import { audioCtx, stopListening, stopSpeaking } from '@/lib/voice';
-import { getLesson, type LoadResult } from '@/lib/course/loader';
+import { getLesson, lessonOf, type LoadResult } from '@/lib/course/loader';
 import { feedback, POP, praise } from '@/lib/course/feedback';
 import { localeGroup } from './parts/localeGroup';
 import { REVIEW_ID, REVIEW_MAX } from './parts/PathParts';
@@ -33,6 +33,8 @@ type OkLoad = Extract<LoadResult, { status: 'ok' }>;
 type Xp = { state: 'saving' } | { state: 'saved'; gained: number } | { state: 'later' } | { state: 'none' };
 /** A wrong item comes back at most this many more times in one lesson. */
 const MAX_RETRIES = 2;
+/** FEAT-022: corrected sentences practised in one "Fix my mistakes" round (newest due first). */
+const FIX_ROUND = 5;
 
 export default function Lesson() {
   const { lessonId = '' } = useParams();
@@ -52,6 +54,8 @@ export default function Lesson() {
   const [loads, setLoads] = useState<Record<string, OkLoad>>({});
   /** "Fix my mistakes": the missed items being practised */
   const [items, setItems] = useState<{ l: string; i: string }[]>([]);
+  /** FEAT-022: the corrected sentences from talks being practised in this round */
+  const [fixItems, setFixItems] = useState<FixCard[]>([]);
   const [fix, setFix] = useState({ fixed: 0, total: 0, left: 0 });
   const [reason, setReason] = useState('');
   const [queue, setQueue] = useState<Step[]>([]);
@@ -64,7 +68,7 @@ export default function Lesson() {
   const [tryN, setTryN] = useState(0);
 
   // run state that must not wait for a render: the double-tap guards, misses, the ticket and the start time
-  const r = useRef({ alive: true, load: 0, runId: '', finished: false, missed: new Set<string>(), firstWrong: new Set<string>(), retries: {} as Record<string, number>, ticket: Promise.resolve(''), t0: 0, stepDone: -1, cheered: '' }).current;
+  const r = useRef({ alive: true, load: 0, runId: '', finished: false, missed: new Set<string>(), firstWrong: new Set<string>(), retries: {} as Record<string, number>, ticket: Promise.resolve(''), t0: 0, stepDone: -1, cheered: '', fixRes: {} as Record<string, StepResult> }).current;
   useEffect(() => { r.alive = true; return () => { r.alive = false; r.load++; stopListening(false); stopSpeaking(); }; }, [r]);
 
   // load the lesson (again on Try again)
@@ -73,7 +77,9 @@ export default function Lesson() {
     setStage('loading');
     // speaking is scored only where this phone can record and the server can turn speech into text
     const canRecord = typeof navigator !== 'undefined' && !!navigator.mediaDevices?.getUserMedia && typeof MediaRecorder !== 'undefined';
-    const stt = canRecord ? api.health().then((h) => h.stt === true).catch(() => false) : Promise.resolve(false);
+    // offline (FEAT-022 Part 5): no server check, the lesson opens at once from the saved fill as "Listen and repeat"
+    const online = typeof navigator === 'undefined' || navigator.onLine !== false;
+    const stt = canRecord && online ? Promise.race([api.health().then((h) => h.stt === true).catch(() => false), new Promise<boolean>((done) => { window.setTimeout(() => done(false), 6000); })]) : Promise.resolve(false);
     const fail = (res: LoadResult) => {
       if (res.status === 'missing') setStage('missing');
       else if (res.status === 'old-server') setStage('old');
@@ -83,15 +89,30 @@ export default function Lesson() {
       setLoad(first); setLoads(all);
       setQueue(steps);
       setPos(0); setAnswers(0); setNoSpeech(sttOk ? null : 'none');
-      r.finished = false; r.missed = new Set(); r.firstWrong = new Set(); r.retries = {}; r.stepDone = -1; r.t0 = Date.now();
+      r.finished = false; r.missed = new Set(); r.firstWrong = new Set(); r.retries = {}; r.fixRes = {}; r.stepDone = -1; r.t0 = Date.now();
       r.runId = `l0-${lessonId}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-      r.ticket = review ? Promise.resolve('') : api.startGame(`l0-${lessonId}`, 'easy');   // "Fix my mistakes" earns no XP
+      r.ticket = review || !online ? Promise.resolve('') : api.startGame(`l0-${lessonId}`, 'easy');   // "Fix my mistakes" earns no XP; offline: no ticket, the result is owed
       setStage('playing');
     };
 
     if (review) {
-      const misses = useStore.getState().course.misses.slice(0, REVIEW_MAX);
-      if (!misses.length) { setStage('empty'); return; }
+      // FEAT-022: only what is DUE (FSRS): missed lesson items, then sentences Kai corrected in talks
+      const misses = dueMisses(useStore.getState().course).slice(0, REVIEW_MAX);
+      const fixes = dueFixes(useStore.getState().fixes).slice(0, FIX_ROUND);
+      if (!misses.length && !fixes.length) { setStage('empty'); return; }
+      setFixItems(fixes);
+      const fixSteps = (lesson: string): Step[] => fixes.map((f) => ({ kind: 'fix', id: f.id, key: `fix-${f.id}`, lesson, wrong: f.wrong, right: f.right, note: f.note }));
+      if (!misses.length) {
+        // corrections only: no lesson is needed, the first lesson's skeleton just carries the shared lesson context
+        const base = lessonOf('u01l1');
+        void stt.then((sttOk) => {
+          if (!r.alive || my !== r.load || !base) return;
+          const pseudo: OkLoad = { status: 'ok', fill: { lessonId: 'u01l1', lang: learnLang, status: 'reviewed', words: [], phrases: [] }, skel: base.skel, unit: base.unit, draft: false, meaningLang: explainLang };
+          setItems([]);
+          begin(pseudo, { u01l1: pseudo }, [...fixSteps('u01l1'), { kind: 'recap', key: 'recap' }], sttOk);
+        });
+        return;
+      }
       const ids = [...new Set(misses.map((m) => m.l))];
       void Promise.all([Promise.all(ids.map((id) => getLesson(learnLang, explainLang, id))), stt]).then(([results, sttOk]) => {
         if (!r.alive || my !== r.load) return;
@@ -107,10 +128,13 @@ export default function Lesson() {
         // an item that is no longer in its lesson can never be practised: let it go
         misses.filter((m) => ok[m.l] && !has(m)).forEach((m) => st.clearMiss(m.l, m.i));
         const list = misses.filter(has);
-        const steps = reviewSteps(list.map((m) => ({ lesson: m.l, id: m.i, fill: ok[m.l].fill })));
-        if (!steps.length) { if (bad) fail(bad); else setStage('empty'); return; }
+        const lessonSteps = reviewSteps(list.map((m) => ({ lesson: m.l, id: m.i, fill: ok[m.l].fill }))).filter((s) => s.kind !== 'recap');
+        const first = list[0]?.l ?? ids.find((id) => ok[id]);
+        const steps: Step[] = [...lessonSteps, ...(first ? fixSteps(first) : [])];
+        if (!steps.length || !first) { if (bad) fail(bad); else setStage('empty'); return; }
+        steps.push({ kind: 'recap', key: 'recap' });
         setItems(list.map((m) => ({ l: m.l, i: m.i })));
-        begin(ok[list[0].l], ok, steps, sttOk);
+        begin(ok[first], ok, steps, sttOk);
       });
       return;
     }
@@ -139,7 +163,13 @@ export default function Lesson() {
 
   const step = queue[pos];
   const ctx: LessonCtx | null = load ? (ctxs[(step && step.kind !== 'recap' && step.lesson) || load.skel.id] ?? null) : null;
-  const recapItems = useMemo(() => (review ? items.map((m) => (ctxs[m.l] ? recapItem(ctxs[m.l], m.i) : null)).filter((x): x is RecapItem => !!x) : undefined), [review, items, ctxs]);
+  const recapItems = useMemo(() => {
+    if (!review) return undefined;
+    const own = items.map((m) => (ctxs[m.l] ? recapItem(ctxs[m.l], m.i) : null)).filter((x): x is RecapItem => !!x);
+    const any = Object.values(ctxs)[0];
+    // FEAT-022: the corrected sentences, the right version with Kai's note
+    return any ? [...own, ...fixItems.map((f): RecapItem => ({ ctx: any, id: f.id, text: f.right, meaning: f.note || f.wrong }))] : own;
+  }, [review, items, fixItems, ctxs]);
 
   const finish = () => {
     if (!load || r.finished) return;            // double tap on Finish
@@ -148,12 +178,16 @@ export default function Lesson() {
     const st = useStore.getState();
     const secs = Math.max(1, Math.round((Date.now() - r.t0) / 1000));
     if (review) {
-      // "Fix my mistakes": every item got right in this round is cleared; the others simply stay for next time
+      // "Fix my mistakes" (FEAT-022): every item moves on in its FSRS schedule: right = later (and gone once well
+      // learned), wrong = again soon. Corrected sentences: passed = good, gave up = again, not checkable = tomorrow.
       const fixed = items.filter((m) => !r.missed.has(m.i));
-      fixed.forEach((m) => st.clearMiss(m.l, m.i));
+      items.forEach((m) => st.gradeMiss(m.l, m.i, r.missed.has(m.i) ? 1 : 3));
+      let fixesRight = 0;
+      fixItems.forEach((f) => { const res = r.fixRes[f.id]; if (res === 'passed') fixesRight++; st.gradeFix(f.id, res === 'passed' ? 3 : res === 'gave-up' ? 1 : 0); });
       st.markActive(secs);
       feedback('finish');
-      setFix({ fixed: fixed.length, total: items.length, left: useStore.getState().course.misses.length });
+      const after = useStore.getState();
+      setFix({ fixed: fixed.length + fixesRight, total: items.length + fixItems.length, left: dueMisses(after.course).length + dueFixes(after.fixes).length });
       setStage('done');
       return;
     }
@@ -197,6 +231,7 @@ export default function Lesson() {
     r.stepDone = pos;
     stopSpeaking();
     const id = step.kind === 'recap' ? '' : step.id;
+    if (step.kind === 'fix') { r.fixRes[id] = res; if (res !== 'unscored') setAnswers((n) => n + 1); setPos(pos + 1); return; }
     const first = (step.kind === 'pick' || step.kind === 'build') ? step.retry === 0 : true;
     if (res === 'wrong' || res === 'gave-up') {
       if (!review && !r.missed.has(id)) useStore.getState().noteMiss(lessonId, id);   // in "Fix my mistakes" it is already noted
@@ -273,7 +308,7 @@ export default function Lesson() {
               className="flex-1 flex flex-col pt-1" onPointerDown={() => { try { audioCtx(); } catch { /* unlocked on a later tap */ } }}>
               {step.kind === 'pick' && <PickStep ctx={ctx} step={step} onDone={onDone} />}
               {step.kind === 'build' && <BuildStep ctx={ctx} step={step} onDone={onDone} />}
-              {step.kind === 'say' && <SayStep ctx={ctx} step={step} onDone={onDone} />}
+              {(step.kind === 'say' || step.kind === 'fix') && <SayStep ctx={ctx} step={step} onDone={onDone} />}
               {step.kind === 'recap' && <RecapStep ctx={ctx} onDone={finish} busy={r.finished} items={recapItems} />}
             </motion.div>
           </>
