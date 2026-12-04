@@ -16,6 +16,7 @@ The scripts live in the `deploy/` folder at the root of the repository (paths be
 | Set up the call relay (TURN) | `deploy/turn/README.md` (section 4 below is the short version) |
 | Alerts, uptime, disk, AI cost card | `app/server/OPS.md` |
 | Switch on the age gate (minors) | Section 10 below; mis-taps and parent requests: `app/server/OPS.md` |
+| Launch switches (streaming voice, age gate, TURN, cost limits) | `deploy/CHECKLIST.md` section C2 |
 | Automatic checks on every change | `.github/workflows/ci.yml` |
 
 **Two environments (recommended):** the current dev server is **staging** (try every version there first); a separate **production** server

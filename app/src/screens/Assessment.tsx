@@ -19,11 +19,12 @@ const TAP_REPLIES: Record<string, string[]> = {
   en: ['I am a student.', 'I work in an office.', 'I like movies and music.'],
   hi: ['मैं एक छात्र हूँ।', 'मैं ऑफिस में काम करता हूँ।', 'मुझे फिल्में और संगीत पसंद है।'],
 };
-const PHASE_LABEL = { idle: 'Tap a reply below', speaking: 'Kai is speaking', listening: 'Your turn — speak', thinking: 'Thinking…', paused: 'Paused' } as const;
+const PHASE_LABEL = { idle: 'assess.phase.idle', speaking: 'assess.phase.speaking', listening: 'assess.phase.listening', thinking: 'assess.phase.thinking', paused: 'assess.phase.paused' } as const;
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
 /** Kai's portrait inside the timer ring (amber arc = time used). Tapping it interrupts Kai. */
 function KaiDial({ image, value, phase, time, timeLabel, onClick }: { image?: string; value: number; phase: OrbState; time: string; timeLabel: string; onClick?: () => void }) {
+  const t = useT();
   const reduce = useReducedMotion();
   const [broken, setBroken] = useState(false);
   const size = 196, stroke = 8, r = (size - stroke) / 2, c = 2 * Math.PI * r;
@@ -44,7 +45,7 @@ function KaiDial({ image, value, phase, time, timeLabel, onClick }: { image?: st
       {phase === 'thinking' && !reduce && (
         <motion.span aria-hidden className="absolute rounded-full" style={{ width: 172, height: 172, border: '2px solid transparent', borderTopColor: 'rgb(var(--cyan))' }} animate={{ rotate: 360 }} transition={{ duration: 1.1, repeat: Infinity, ease: 'linear' }} />
       )}
-      <Tag onClick={onClick} aria-label={onClick ? 'Tap to interrupt' : undefined} whileTap={onClick ? { scale: 0.96 } : undefined}
+      <Tag onClick={onClick} aria-label={onClick ? t('assess.interrupt') : undefined} whileTap={onClick ? { scale: 0.96 } : undefined}
         className="relative w-[158px] h-[158px] rounded-full overflow-hidden grid place-items-center grad-btn font-display font-extrabold text-[48px]"
         style={{ boxShadow: `0 0 0 3px rgb(var(--bg)), 0 0 0 5px ${active ? tone : 'transparent'}` }}>
         {image && !broken ? <img src={image} alt="Kai" onError={() => setBroken(true)} draggable={false} className="absolute inset-0 w-full h-full object-cover" /> : 'K'}
@@ -66,6 +67,7 @@ function Tile({ icon, label, onClick, disabled = false }: { icon: ReactNode; lab
 
 export default function Assessment() {
   const navigate = useNavigate();
+  const t = useT();   // every string on this screen lives in src/locales (assess.*, path.newBtn / path.newSub)
   const learnLang = useStore((s) => s.learnLang);
   const explainLang = useStore((s) => s.explainLang);
   const kai = useMemo(() => companionById('kai'), []);
@@ -99,7 +101,6 @@ export default function Assessment() {
     useStore.getState().set({ dna });
     navigate('/dna', { replace: true });
   }, [navigate]);
-  const t = useT();   // FEAT-021 "Start from zero" strings: path.newBtn / path.newSub in src/locales
   /**
    * "I'm completely new" (FEAT-021): no level check, no level stored; the learner starts the beginner path. A learner who
    * has finished setup goes straight to the path; during setup the remaining steps come first (the path needs a finished
@@ -157,11 +158,11 @@ export default function Assessment() {
 
   return (
     <Screen back
-      right={stage === 'intro' || live ? <button onClick={skip} className="min-h-[44px] px-2 text-[13px] font-display font-extrabold text-muted">Skip</button> : undefined}
+      right={stage === 'intro' || live ? <button onClick={skip} className="min-h-[44px] min-w-[44px] px-2 text-[13px] font-display font-extrabold text-muted">{t('welcome.skip')}</button> : undefined}
       footer={
         stage === 'intro' ? (
           <div className="flex flex-col gap-2.5">
-            <Button icon={<Mic size={20} />} onClick={begin}>Start level check</Button>
+            <Button icon={<Mic size={20} />} onClick={begin}>{t('assess.start')}</Button>
             {BEGINNER_PATH && (
               <Button variant="ghost" icon={<Sprout size={20} className="text-mint shrink-0" />} onClick={beginner} data-act="beginner" aria-describedby="beginner-sub" className="!h-auto py-2">
                 <span className="flex flex-col items-start text-left leading-tight"><span>{t('path.newBtn')}</span><span id="beginner-sub" className="text-[12px] font-sans font-semibold text-muted">{t('path.newSub')}</span></span>
@@ -171,13 +172,13 @@ export default function Assessment() {
         )
           : live ? (
             <div className="flex gap-2">
-              <Tile icon={<Turtle size={20} className="text-cyan" />} label="Slower" onClick={() => void c.replay()} />
-              <Tile icon={<Languages size={20} className="text-amber" />} label={`In ${langByCode(explainLang).name}`} onClick={() => void openExplain()} />
-              {c.trouble && <Tile icon={<RotateCcw size={20} className="text-mint" />} label="Try again" onClick={() => void c.retry()} />}
-              <Tile icon={<ChevronsRight size={20} className="text-rose" />} label="Finish" disabled={n < 2} onClick={() => void finish()} />
+              <Tile icon={<Turtle size={20} className="text-cyan" />} label={t('assess.slower')} onClick={() => void c.replay()} />
+              <Tile icon={<Languages size={20} className="text-amber" />} label={t('assess.inLang', { lang: t.lang === 'en' ? langByCode(explainLang).name : explainName })} onClick={() => void openExplain()} />
+              {c.trouble && <Tile icon={<RotateCcw size={20} className="text-mint" />} label={t('permission.retry')} onClick={() => void c.retry()} />}
+              <Tile icon={<ChevronsRight size={20} className="text-rose" />} label={t('assess.finish')} disabled={n < 2} onClick={() => void finish()} />
             </div>
           )
-            : stage === 'failed' ? <div className="flex gap-3"><Button variant="ghost" className="flex-1 !px-3" onClick={later}>Continue</Button><Button className="flex-1 !px-3" icon={<RotateCcw size={18} />} onClick={() => void build()}>Try again</Button></div>
+            : stage === 'failed' ? <div className="flex gap-3"><Button variant="ghost" className="flex-1 !px-3" onClick={later}>{t('goal.continue')}</Button><Button className="flex-1 !px-3" icon={<RotateCcw size={18} />} onClick={() => void build()}>{t('permission.retry')}</Button></div>
               : undefined
       }>
       <Aurora />
@@ -185,30 +186,30 @@ export default function Assessment() {
       {stage === 'building' ? (
         <div className="h-full flex flex-col items-center justify-center text-center pb-16" role="status">
           <Orb size={120} image={kai.image} state="thinking">K</Orb>
-          <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="font-display font-extrabold text-[22px] tracking-tight text-ink mt-2">Building your Learning DNA…</motion.p>
-          <p className="text-muted text-[14px] mt-2">Reading how you speak, not just what you said.</p>
+          <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="font-display font-extrabold text-[22px] tracking-tight text-ink mt-2">{t('assess.building')}</motion.p>
+          <p className="text-muted text-[14px] mt-2">{t('assess.buildingSub')}</p>
         </div>
       ) : stage === 'failed' ? (
         <div className="h-full flex flex-col items-center justify-center text-center gap-3 pb-16" role="alert">
           <div className="w-16 h-16 rounded-full grid place-items-center bg-amber/15 text-amber"><CloudOff size={26} aria-hidden /></div>
-          <h2 className="font-display font-extrabold text-[22px] leading-tight tracking-tight text-ink">Level check is not available right now</h2>
-          <p className="text-muted text-[14px] max-w-[300px]">We could not work out your level from this chat, and we will not guess it. Try again, or continue and take the level check later.</p>
+          <h2 className="font-display font-extrabold text-[22px] leading-tight tracking-tight text-ink">{t('assess.failTitle')}</h2>
+          <p className="text-muted text-[14px] max-w-[300px]">{t('assess.failBody')}</p>
         </div>
       ) : stage === 'intro' ? (
         <motion.div variants={stagger} initial="hidden" animate="show" className="pb-6">
           <StepBar step={4} />
           <motion.div variants={item} className="flex flex-col items-center gap-3 pt-1">
-            <KaiDial image={kai.image} value={0} phase="idle" time={mmss(LIMIT)} timeLabel={`About ${LIMIT} seconds`} />
+            <KaiDial image={kai.image} value={0} phase="idle" time={mmss(LIMIT)} timeLabel={t('assess.aboutSecs', { n: LIMIT })} />
             <div className="text-center mt-1">
-              <h1 className="font-display font-extrabold text-[22px] tracking-tight text-ink">Quick chat with Kai</h1>
-              <p className="text-[14px] text-muted mt-0.5">Finding your level — it’s not a test</p>
+              <h1 className="font-display font-extrabold text-[22px] tracking-tight text-ink">{t('assess.title')}</h1>
+              <p className="text-[14px] text-muted mt-0.5">{t('assess.sub')}</p>
             </div>
           </motion.div>
           <motion.div variants={item} className="glass rounded-[24px] p-4 mt-5 flex flex-col gap-3">
             {[
-              { Icon: Timer, tile: 'bg-amber/15 text-amber', text: 'About 90 seconds — ends early once your level is clear' },
-              { Icon: Mic, tile: 'bg-cyan/10 text-cyan', text: 'Just answer out loud. No corrections now.' },
-              { Icon: Languages, tile: 'bg-mint/15 text-mint', text: `Stuck? Get help in ${explainName}.` },
+              { Icon: Timer, tile: 'bg-amber/15 text-amber', text: t('assess.point1', { n: LIMIT }) },
+              { Icon: Mic, tile: 'bg-cyan/10 text-cyan', text: t('assess.point2') },
+              { Icon: Languages, tile: 'bg-mint/15 text-mint', text: t('assess.point3', { lang: explainName }) },
             ].map(({ Icon, tile, text }) => (
               <div key={text} className="flex items-center gap-3">
                 <span className={`shrink-0 w-10 h-10 rounded-[13px] grid place-items-center ${tile}`}><Icon size={19} /></span>
@@ -223,10 +224,10 @@ export default function Assessment() {
 
           <div className="flex flex-col items-center gap-3">
             <KaiDial image={kai.image} value={(Math.min(c.seconds, LIMIT) / LIMIT) * 100} phase={c.phase} time={mmss(left)} onClick={c.interrupt}
-              timeLabel={`About ${left} seconds left; ends early once your level is clear`} />
+              timeLabel={t('assess.left', { n: left })} />
             <div className="text-center mt-1">
-              <h1 className="font-display font-extrabold text-[18px] tracking-tight text-ink">Quick chat with Kai</h1>
-              <div className="text-[13px] text-muted" aria-live="polite">{c.trouble ? <span className="text-amber font-semibold">{c.trouble === 'offline' ? 'Your phone is offline. Kai cannot hear you.' : c.trouble === 'unreachable' ? 'Cannot reach Kai. Check your internet.' : 'Kai is not available right now.'}</span> : PHASE_LABEL[c.phase]}</div>
+              <h1 className="font-display font-extrabold text-[18px] tracking-tight text-ink">{t('assess.title')}</h1>
+              <div className="text-[13px] text-muted" aria-live="polite">{c.trouble ? <span className="text-amber font-semibold">{t(c.trouble === 'offline' ? 'assess.offline' : c.trouble === 'unreachable' ? 'assess.unreachable' : 'assess.down')}</span> : t(PHASE_LABEL[c.phase])}</div>
             </div>
           </div>
 
@@ -240,20 +241,20 @@ export default function Assessment() {
             </AnimatePresence>
             {c.phase === 'listening' && !c.trouble ? (
               <div className="self-end max-w-[86%] grad-btn rounded-[20px] rounded-br-md px-4 py-3">
-                <span className="sr-only">Listening</span>
+                <span className="sr-only">{t('assess.listening')}</span>
                 <Wave bars={18} height={22} color="#fff" />
               </div>
             ) : lastUser ? (
               <motion.div key={lastUser} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="self-end max-w-[86%] grad-btn rounded-[20px] rounded-br-md px-4 py-3">
-                <span className="sr-only">You said: </span><p className="text-[16px] leading-snug">{lastUser}</p>
+                <span className="sr-only">{t('assess.youSaid')}</span><p className="text-[16px] leading-snug">{lastUser}</p>
               </motion.div>
             ) : null}
           </div>
 
           {/* Answers so far */}
           <div className="glass rounded-[18px] flex items-center gap-3 px-3.5 py-3 mt-4">
-            <span className="text-[13px] font-display font-extrabold text-muted">Answers</span>
-            <div className="flex-1 flex gap-1" role="img" aria-label={`${n} of 5 answers`}>
+            <span className="text-[13px] font-display font-extrabold text-muted">{t('assess.answers')}</span>
+            <div className="flex-1 flex gap-1" role="img" aria-label={t('assess.answersAria', { n })}>
               {Array.from({ length: 5 }, (_, i) => <span key={i} className={`flex-1 h-2 rounded-full transition-colors ${i < n ? (i < 2 ? 'bg-mint' : 'bg-amber') : 'bg-ink/10'}`} />)}
             </div>
             <span className="text-[13px] font-display font-extrabold text-amber tabular-nums" aria-hidden>{Math.min(n, 5)}/5</span>
@@ -261,28 +262,28 @@ export default function Assessment() {
 
           {tapMode && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-4">
-              <div className="text-[13px] font-semibold text-muted mb-2">{c.micOk ? 'Hard to hear you — tap a reply' : 'Tap a reply'}</div>
+              <div className="text-[13px] font-semibold text-muted mb-2">{t(c.micOk ? 'assess.hardToHear' : 'assess.tapReply')}</div>
               {replies.length ? <div className="flex flex-wrap gap-2">{replies.map((s) => <Chip key={s} onClick={() => void c.say(s)} className="!h-auto py-2 text-left">{s}</Chip>)}</div>
-                : <p className="text-[13px] text-muted">{c.phase === 'thinking' ? 'Replies are on the way…' : 'No replies ready — tap Skip to continue.'}</p>}
+                : <p className="text-[13px] text-muted">{t(c.phase === 'thinking' ? 'assess.repliesComing' : 'assess.noReplies')}</p>}
             </motion.div>
           )}
         </div>
       )}
 
-      <Sheet open={sheet} onClose={closeExplain} title={`In ${explainName}`}>
+      <Sheet open={sheet} onClose={closeExplain} title={t('assess.inLang', { lang: explainName })}>
         {explain ? (
           <div className="pb-2">
             <h2 className="font-display font-bold text-[20px] text-ink">{explain.title}</h2>
             <p className="text-[15px] text-ink/90 mt-2">{explain.rule}</p>
             {Array.isArray(explain.examples) && explain.examples.length > 0 && <ul className="mt-3 flex flex-col gap-2">{explain.examples.slice(0, 3).map((e) => <li key={e} className="rounded-2xl bg-surface2 hairline px-3 py-2 text-[14px] text-ink">{e}</li>)}</ul>}
-            {explain.tryThis && <p className="text-[14px] text-cyan font-medium mt-3">Try: {explain.tryThis}</p>}
+            {explain.tryThis && <p className="text-[14px] text-cyan font-medium mt-3">{t('assess.tryThis', { text: explain.tryThis })}</p>}
           </div>
         ) : explainFail ? (
-          <p className="text-[15px] text-muted pb-2">Couldn’t load the explanation right now. Tap “Slower” to hear the question again.</p>
+          <p className="text-[15px] text-muted pb-2">{t('assess.explainFail')}</p>
         ) : (
-          <div className="flex flex-col gap-3 pb-2" role="status" aria-label="Loading"><Skeleton className="h-6 w-2/3" /><Skeleton className="h-4 w-full" /><Skeleton className="h-4 w-5/6" /></div>
+          <div className="flex flex-col gap-3 pb-2" role="status" aria-label={t('profile.loading')}><Skeleton className="h-6 w-2/3" /><Skeleton className="h-4 w-full" /><Skeleton className="h-4 w-5/6" /></div>
         )}
-        <Button variant="ghost" className="mt-4" onClick={closeExplain}>Back to the chat</Button>
+        <Button variant="ghost" className="mt-4" onClick={closeExplain}>{t('assess.backToChat')}</Button>
       </Sheet>
     </Screen>
   );

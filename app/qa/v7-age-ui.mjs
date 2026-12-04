@@ -112,8 +112,15 @@ async function setLook(page, { lang = 'en', dark = false } = {}) {
   await page.evaluate(async (lang, dark) => { const { useStore } = await import('/src/lib/store.ts'); const st = useStore.getState(); st.set({ explainLang: lang, settings: { ...st.settings, theme: dark ? 'dark' : 'light' } }); }, lang, dark);
   await sleep(350);
 }
+/** The group for a birth year (1 under 13, 2 13-17, 3 18+) and, for 18+, the decade button (0 = "Before ..."). */
+const rangeOf = (year) => (YEAR - year >= 18 ? 3 : YEAR - year >= 14 ? 2 : 1);
+const decadeOf = (year) => { const first = Math.floor((YEAR - 18) / 10) * 10; const d = Math.floor(year / 10) * 10; return d < first - 40 ? 0 : d; };
+/** Step 1 group, (18+: the decade), the year, the month. */
 async function pickAge(page, year, month) {
-  await page.waitForSelector('#age-years', { timeout: 30000 });
+  await page.waitForSelector('#age-ranges', { timeout: 30000 });
+  const r = rangeOf(year);
+  await tap(page, `#age-ranges [data-value="${r}"]`);
+  if (r === 3) await tap(page, `#age-decades [data-value="${decadeOf(year)}"]`);
   await tap(page, `#age-years [data-value="${year}"]`);
   await tap(page, `#age-months [data-value="${month}"]`);
 }
@@ -170,21 +177,47 @@ async function main() {
     await open(page, '/language');
     const w0 = await settle(page, '/age', 30000);
     check('a new learner with the gate on lands on /age', w0 === '/age', w0);
-    await page.waitForSelector('#age-years', { timeout: 30000 });
+    await page.waitForSelector('#age-ranges', { timeout: 30000 });
     const title = await text(page, 'h1');
     check('neutral title "When were you born?"', title === 'When were you born?', title);
-    const years = await page.$$eval('#age-years [role=radio]', (b) => b.map((x) => Number(x.getAttribute('data-value'))));
-    check('100 years, newest first, this year left out', years.length === 100 && years[0] === YEAR - 2 && years[0] > years[1] && !years.includes(YEAR), years.slice(0, 3));
-    const months = await page.$$eval('#age-months [role=radio]', (b) => b.map((x) => x.textContent.trim()));
-    check('12 month buttons with names', months.length === 12 && months[0] === 'January' && months[11] === 'December', months);
-    check('Continue is off until both are picked', await page.$eval('[data-testid=age-continue]', (b) => b.disabled));
+    const vals = (sel) => page.$$eval(`${sel} [role=radio]`, (b) => b.map((x) => Number(x.getAttribute('data-value'))));
+    const labels = (sel) => page.$$eval(`${sel} [role=radio]`, (b) => b.map((x) => x.textContent.trim()));
+    const rl = await labels('#age-ranges');
+    check('step 1: three age groups', rl.join('|') === 'Under 13|13 to 17|18 or older', rl);
+    check('before a group: no year, decade or month grid', !(await page.$('#age-years')) && !(await page.$('#age-decades')) && !(await page.$('#age-months')));
+    check('Continue is off and says "Pick your age first"', await page.$eval('[data-testid=age-continue]', (b) => b.disabled && /Pick your age first/.test(b.textContent)));
     check('no bottom nav on /age', !(await page.evaluate(() => !!document.querySelector('nav'))));
+    await tap(page, '#age-ranges [data-value="1"]');
+    let ys = await vals('#age-years');
+    check('under 13: the last 13 years, newest first, this year left out', ys.length === 13 && ys[0] === YEAR - 1 && ys[12] === YEAR - 13 && !ys.includes(YEAR), ys);
+    await tap(page, '#age-ranges [data-value="2"]');
+    ys = await vals('#age-years');
+    check('13 to 17: the 6 possible years', ys.length === 6 && ys[0] === YEAR - 13 && ys[5] === YEAR - 18, ys);
+    await tap(page, '#age-ranges [data-value="3"]');
+    check('18+: no year grid until a decade is picked', !(await page.$('#age-years')));
+    const dl = await labels('#age-decades'); const dv = await vals('#age-decades');
+    const first = Math.floor((YEAR - 18) / 10) * 10;
+    check('18+: five decades newest first, then "Before ..."', dv.length === 6 && dv[0] === first && dv[4] === first - 40 && dv[5] === 0 && dl[0] === `${first}s` && dl[5] === `Before ${first - 40}`, dl);
+    await tap(page, `#age-decades [data-value="${first - 30}"]`);
+    ys = await vals('#age-years');
+    check('a decade shows its 10 years, newest first', ys.length === 10 && ys[0] === first - 21 && ys[9] === first - 30, ys);
+    await tap(page, `#age-decades [data-value="${first}"]`);
+    ys = await vals('#age-years');
+    check('the newest decade stops at 18 years ago', ys[0] === Math.min(first + 9, YEAR - 18) && ys.at(-1) === first && !ys.some((y) => y > YEAR - 18), ys);
+    await tap(page, '#age-decades [data-value="0"]');
+    ys = await vals('#age-years');
+    check('"Before" lists the older years down to about 100 years ago', ys[0] === first - 41 && ys.at(-1) === YEAR - 101, [ys[0], ys.at(-1), ys.length]);
+    check('no month grid until a year is picked', !(await page.$('#age-months')));
+    await tap(page, `#age-decades [data-value="${first - 30}"]`);
     // keyboard: arrows move the choice inside the radio group
-    await page.focus(`#age-years [data-value="${YEAR - 2}"]`); await page.keyboard.press('ArrowRight'); await page.keyboard.press('ArrowDown'); await sleep(200);
+    await page.focus(`#age-years [data-value="${first - 21}"]`); await page.keyboard.press('ArrowRight'); await page.keyboard.press('ArrowDown'); await sleep(200);
     const kb = await page.$eval('#age-years [aria-checked=true]', (b) => Number(b.getAttribute('data-value')));
-    check('keyboard: arrow keys move the year choice (radio group)', kb === YEAR - 2 - 1 - 4, kb);
+    check('keyboard: arrow keys move the year choice (radio group)', kb === first - 21 - 1 - 4, kb);
     const tabStops = await page.$$eval('#age-years [role=radio]', (b) => b.filter((x) => x.tabIndex === 0).length);
     check('keyboard: one tab stop per radio group', tabStops === 1, tabStops);
+    const months = await labels('#age-months');
+    check('12 month buttons with names once a year is picked', months.length === 12 && months[0] === 'January' && months[11] === 'December', months);
+    check('Continue is off until the month is picked', await page.$eval('[data-testid=age-continue]', (b) => b.disabled));
     await pickAge(page, YEAR - 30, 3);
     check('Continue turns on', !(await page.$eval('[data-testid=age-continue]', (b) => b.disabled)));
     await tap(page, '[data-testid=age-continue]');
@@ -209,7 +242,7 @@ async function main() {
   {
     const a = await signIn();
     const { ctx, page } = await phone(() => null, seedFor(a));
-    await open(page, '/age'); await page.waitForSelector('#age-years', { timeout: 30000 });
+    await open(page, '/age'); await page.waitForSelector('#age-ranges', { timeout: 30000 });
     const sheets = [];
     for (const y of [YEAR - 40, YEAR - 15, YEAR - 8]) {
       await pickAge(page, y, 6); await tap(page, '[data-testid=age-continue]'); await page.waitForSelector('[data-testid=age-confirm]');
@@ -363,7 +396,7 @@ async function main() {
     let ans = null;
     const fake = (u, m) => (u === '/api/me/age' && m === 'POST' ? ans : null);
     const { ctx, page } = await phone(fake, seedFor(a));
-    await open(page, '/age'); await page.waitForSelector('#age-years', { timeout: 30000 });
+    await open(page, '/age'); await page.waitForSelector('#age-ranges', { timeout: 30000 });
     const submit = async () => { await tap(page, '[data-testid=age-continue]'); await page.waitForSelector('[data-testid=age-yes]'); await tap(page, '[data-testid=age-yes]'); };
     await pickAge(page, YEAR - 33, 2);
     ans = { abort: true }; await submit();
@@ -390,7 +423,7 @@ async function main() {
   {
     const a = await signIn();
     const { ctx, page } = await phone(() => null, seedFor(a));
-    await open(page, '/age'); await page.waitForSelector('#age-years', { timeout: 30000 });
+    await open(page, '/age'); await page.waitForSelector('#age-ranges', { timeout: 30000 });
     await pickAge(page, YEAR - 8, 7);
     await tap(page, '[data-testid=age-continue]'); await page.waitForSelector('[data-testid=age-yes]'); await tap(page, '[data-testid=age-yes]');
     const scr = await waitFor(async () => ((await screenOf(page)) === 'age-refused' ? 'age-refused' : null), 10000);
@@ -399,7 +432,7 @@ async function main() {
     check('says "Bolo is for ages 13 and up", nothing was kept, support link', /Bolo is for ages 13 and up/.test(body) && /Nothing you told us was kept/.test(body), body);
     const href = await page.evaluate(() => [...document.querySelectorAll('[data-screen=age-refused] a')].pop()?.href || '');
     check('support link is the app support page', href === 'https://bolo.bsoft.ltd/support', href);
-    check('no year or month to pick again', !(await page.$('main:not([aria-hidden]) #age-years')));
+    check('no year or month to pick again', !(await page.$('main:not([aria-hidden]) #age-ranges')));
     const me = await authed(a.token, '/api/me');
     check('the server erased the account (its token no longer works)', me.status === 401, me.status);
     await sleep(2000);
@@ -413,7 +446,7 @@ async function main() {
     await page.evaluate(async (tok, mob) => { const { useStore } = await import('/src/lib/store.ts'); useStore.getState().set({ token: tok, phone: mob, guest: false }); }, b.token, b.mobile);
     await open(page, '/age');
     const again = await waitFor(async () => ((await screenOf(page)) === 'age-refused' ? 'age-refused' : null), 15000);
-    check('same session, new sign-in: refusal again, no age question', again === 'age-refused' && !(await page.$('main:not([aria-hidden]) #age-years')), await screenOf(page));
+    check('same session, new sign-in: refusal again, no age question', again === 'age-refused' && !(await page.$('main:not([aria-hidden]) #age-ranges')), await screenOf(page));
     await tap(page, '[data-testid=age-refused-ok]');
     await settle(page, '/welcome', 10000);
     const me2 = await authed(b.token, '/api/me');
@@ -431,13 +464,13 @@ async function main() {
         // /age: the pickers, and the confirm sheet
         {
           const { ctx, page } = await phone(() => null, seedFor(a), { w: 360, h: 740 });
-          await open(page, '/age'); await page.waitForSelector('#age-years', { timeout: 30000 });
+          await open(page, '/age'); await page.waitForSelector('#age-ranges', { timeout: 30000 });
           await setLook(page, { lang, dark });
           const theme = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
           const htmlLang = await page.evaluate(() => document.documentElement.lang);
           check(`${tag} /age: theme and <html lang>`, theme === (dark ? 'dark' : 'light') && htmlLang === lang, { theme, htmlLang });
-          if (lang === 'hi') { const h = await text(page, 'h1'); check(`${tag} /age: title in Hindi`, /जन्म/.test(h || ''), h); const mo = await page.$$eval('#age-months [role=radio]', (b) => b.map((x) => x.textContent.trim())); check(`${tag} months in Hindi`, mo[0] === 'जनवरी' && mo[8] === 'सितंबर', mo); }
           await pickAge(page, YEAR - 25, 9);
+          if (lang === 'hi') { const h = await text(page, 'h1'); check(`${tag} /age: title in Hindi`, /जन्म/.test(h || ''), h); const rg = await text(page, '#age-ranges'); check(`${tag} age groups in Hindi`, /13 से कम/.test(rg || '') && /18 या उससे ज़्यादा/.test(rg || ''), rg); const mo = await page.$$eval('#age-months [role=radio]', (b) => b.map((x) => x.textContent.trim())); check(`${tag} months in Hindi`, mo[0] === 'जनवरी' && mo[8] === 'सितंबर', mo); }
           let l = await layout(page); check(`${tag} /age fits at 360 px, targets big enough`, layoutOk(l), l);
           await page.screenshot({ path: path.join(SHOTS, `age-${tag}.png`) });
           await tap(page, '[data-testid=age-continue]'); await page.waitForSelector('[data-testid=age-yes]'); await sleep(500);

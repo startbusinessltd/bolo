@@ -1,6 +1,6 @@
 // /games — the Games tab: level and streak, the daily challenge, every quiz, speaking challenge, voice game and duel.
 import { motion } from 'framer-motion';
-import { ArrowRight, Check, ChevronRight, CloudOff, Flame, Medal as MedalGlyph, Trophy, Zap } from 'lucide-react';
+import { ArrowRight, Check, ChevronRight, CloudOff, Flame, Gamepad2, Medal as MedalGlyph, Trophy, Zap } from 'lucide-react';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Aurora, Bar, PhotoCard, Pill, Screen, Skeleton, Title, item, stagger } from '@/components/ui';
@@ -8,6 +8,7 @@ import { GAMES, HERO, QUIZ_GAMES, type QuizGame } from '@/lib/data';
 import { useOldServer } from '@/components/Safety';
 import { api, whyFailed, type FailKind } from '@/lib/api';
 import { flushOwed, onOwedSettled, owedEvents } from '@/lib/owed';
+import { useT } from '@/lib/i18n';
 import { haptic, levelFromXp, soundProgress, useStore } from '@/lib/store';
 import { SectionTitle, iconFor } from './parts/ExploreParts';
 import { SKILL_LABEL, dailyDoneToday, quizIcon } from './parts/QuizKit';
@@ -93,6 +94,14 @@ export default function Games() {
   const lv = progress ? { level: progress.level, into: progress.into, need: progress.need, streak: progress.streak, xp: progress.xp } : { ...local, streak: localStreak, xp: localXp };
   const medals = progress ? Object.values(progress.medals).reduce((a, b) => a + b, 0) : 0;
   const waiting = sync === 'loading' && !progress;
+  const t = useT();
+  // a new player has nothing to show yet: one friendly line instead of rows of zeros (never a made-up number)
+  const fresh = lv.xp <= 0 && lv.streak <= 0 && lv.level <= 1;
+  const stats = [
+    lv.xp > 0 && { key: 'xp', tone: 'amber', Icon: Zap, value: lv.xp, label: 'Total XP' },
+    lv.streak > 0 && { key: 'streak', tone: 'rose', Icon: Flame, value: lv.streak, label: 'Day streak' },
+  ].filter(Boolean) as { key: string; tone: 'amber' | 'rose'; Icon: typeof Zap; value: number; label: string }[];
+  const STAT = { amber: ['bg-amber/10', 'bg-amber/20 text-amber'], rose: ['bg-rose/10', 'bg-rose/20 text-rose'] } as const;
 
   return (
     <Screen nav>
@@ -106,6 +115,15 @@ export default function Games() {
             <div className="space-y-3"><Skeleton className="h-9 w-1/2" /><Skeleton className="h-2 w-full" /><Skeleton className="h-4 w-1/3" /></div>
           ) : (
             <>
+              {fresh ? (
+                <div className="flex items-center gap-4" data-testid="games-fresh">
+                  <span className="shrink-0 w-[56px] h-[56px] rounded-[18px] bg-cyan/15 text-cyan grid place-items-center" aria-hidden><Gamepad2 size={26} /></span>
+                  <div className="flex-1 min-w-0">
+                    <p className="font-display font-extrabold text-[16px] leading-snug">{t('games.fresh.title')}</p>
+                    <p className="text-[13px] text-muted leading-snug mt-0.5">{t('games.fresh.sub')}</p>
+                  </div>
+                </div>
+              ) : <>
               <div className="flex items-center gap-4">
                 <div className="shrink-0 w-[72px] h-[72px] rounded-[22px] grad-btn lip grid place-items-center">
                   <div className="text-center leading-none">
@@ -121,16 +139,17 @@ export default function Games() {
                   <Bar value={lv.need ? (lv.into / lv.need) * 100 : 0} className="mt-2 !h-3" />
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-2.5 mt-4">
-                <div className="rounded-2xl bg-amber/10 px-3 py-2.5 flex items-center gap-2.5">
-                  <span className="w-9 h-9 rounded-xl bg-amber/20 text-amber grid place-items-center shrink-0"><Zap size={18} fill="currentColor" /></span>
-                  <span className="min-w-0"><span className="block font-display font-extrabold text-[17px] leading-none tabular-nums">{lv.xp}</span><span className="block text-[12px] text-muted mt-1">Total XP</span></span>
+              {stats.length > 0 && (
+                <div className={`grid ${stats.length > 1 ? 'grid-cols-2' : 'grid-cols-1'} gap-2.5 mt-4`}>
+                  {stats.map(({ key, tone, Icon, value, label }) => (
+                    <div key={key} className={`rounded-2xl ${STAT[tone][0]} px-3 py-2.5 flex items-center gap-2.5`}>
+                      <span className={`w-9 h-9 rounded-xl ${STAT[tone][1]} grid place-items-center shrink-0`}><Icon size={18} fill="currentColor" /></span>
+                      <span className="min-w-0"><span className="block font-display font-extrabold text-[17px] leading-none tabular-nums">{value}</span><span className="block text-[12px] text-muted mt-1">{label}</span></span>
+                    </div>
+                  ))}
                 </div>
-                <div className="rounded-2xl bg-rose/10 px-3 py-2.5 flex items-center gap-2.5">
-                  <span className="w-9 h-9 rounded-xl bg-rose/20 text-rose grid place-items-center shrink-0"><Flame size={18} fill="currentColor" /></span>
-                  <span className="min-w-0"><span className="block font-display font-extrabold text-[17px] leading-none tabular-nums">{lv.streak}</span><span className="block text-[12px] text-muted mt-1">Day streak</span></span>
-                </div>
-              </div>
+              )}
+              </>}
               {sync === 'error' && <p role="status" className="text-[13px] text-amber mt-2 leading-snug">{why === 'offline' ? 'Your phone is offline.' : why === 'unreachable' ? 'No answer from Bolo just now. Check your internet.' : oldServer ? 'XP sync, the leaderboard and rewards are not available on this server yet. Your internet is fine.' : 'Your XP could not be refreshed from our server just now. Your internet is fine.'} Showing what is saved on this phone.</p>}
               {unsent > 0 && <p role="status" className="text-[13px] text-amber mt-2 leading-snug flex items-start gap-2"><CloudOff size={15} className="shrink-0 mt-0.5" aria-hidden /><span>{unsent} game result{unsent === 1 ? ' is' : 's are'} saved on this phone and {unsent === 1 ? 'is' : 'are'} sent as soon as Bolo can take {unsent === 1 ? 'it' : 'them'}. XP is added then.</span></p>}
             </>
@@ -161,7 +180,7 @@ export default function Games() {
           <button onClick={() => { haptic(); navigate('/rewards'); }} className="glass rounded-xl3 p-4 text-left min-h-[96px] border-b-4 !border-b-ink/10">
             <div className="flex items-center justify-between"><span className="w-11 h-11 rounded-2xl bg-mint/15 text-mint grid place-items-center"><MedalGlyph size={20} /></span><ChevronRight size={18} className="text-dim" /></div>
             <div className="font-display font-bold text-[15px] mt-2.5">Rewards</div>
-            <div className="text-[13px] text-muted tabular-nums">{progress ? `${medals} medal${medals === 1 ? '' : 's'} · ${progress.badges.length} badge${progress.badges.length === 1 ? '' : 's'}` : 'Medals and badges'}</div>
+            <div className="text-[13px] text-muted tabular-nums">{progress && (medals > 0 || progress.badges.length > 0) ? `${medals} medal${medals === 1 ? '' : 's'} · ${progress.badges.length} badge${progress.badges.length === 1 ? '' : 's'}` : 'Medals and badges'}</div>
           </button>
         </motion.div>}
 

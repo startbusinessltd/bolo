@@ -94,7 +94,6 @@ export default function Home() {
   const plan = useStore((s) => s.plan);
   const storyProgress = useStore((s) => s.storyProgress);
   const sessionCount = useStore((s) => s.sessions.length);
-  const slotsOn = useStore((s) => s.slots.some((x) => x.on));
   const setStore = useStore((s) => s.set);
   const course = useStore((s) => s.course);
   const showCourse = BEGINNER_PATH && (course.chosen || Object.keys(course.done).length > 0);
@@ -143,13 +142,11 @@ export default function Home() {
   const activeDays = weekMins.filter((m) => m > 0).length;
   const go = (to: string) => { haptic(); navigate(to); };
 
-  // Day-1 checklist: every tick comes from real state.
+  // Day-1 checklist: only real tasks that are still open. The first call is the hero above (never listed twice), and
+  // setup choices such as the call time are not ticked here as if they were today's work.
   const firstTasks = [
-    { title: 'Have your first call', sub: `${companion.name} will keep it easy`, done: sessionCount > 0, to: '/live' },
     { title: 'Learn 3 words from it', sub: vocab.length ? `Vocabulary Studio · ${Math.min(vocab.length, 3)} of 3` : 'Vocabulary Studio · 1 min', done: vocab.length >= 3, to: '/vocab' },
-    { title: 'Set your daily call time', sub: slotsOn ? 'Done during setup' : 'Pick a time that suits you', done: slotsOn, to: '' },
-  ];
-  const firstDone = firstTasks.filter((t) => t.done).length;
+  ].filter((t) => !t.done);
 
   return (
     <Screen nav>
@@ -294,16 +291,17 @@ export default function Home() {
         {/* today's plan (or the day-1 checklist) */}
         {firstDay ? (
           <>
-            <motion.div variants={item} className="mt-2 flex items-baseline justify-between">
-              <span className="font-display font-extrabold text-[16px]">Your first day</span>
-              <span className="text-[13px] font-extrabold text-mint tabular-nums">{firstDone} / {firstTasks.length} done</span>
-            </motion.div>
+            {firstTasks.length > 0 && (
+              <motion.div variants={item} className="mt-2 flex items-baseline justify-between">
+                <span className="font-display font-extrabold text-[16px]">Your first day</span>
+              </motion.div>
+            )}
             {/* the whole row is the tap target; a chevron, not an XP label, because these tasks award no fixed XP */}
             {firstTasks.map((t) => (
               <motion.div variants={item} key={t.title}>
-                <TaskRow lead={<Tick on={t.done} />} title={t.title} sub={t.sub} done={t.done}
-                  onClick={!t.done && t.to ? () => go(t.to) : undefined} ariaLabel={!t.done && t.to ? `${t.title}: ${t.sub}` : undefined}
-                  trail={!t.done && t.to ? <ChevronRight size={20} className="text-dim shrink-0 mr-1" aria-hidden /> : undefined} />
+                <TaskRow lead={<Tick on={false} />} title={t.title} sub={t.sub}
+                  onClick={() => go(t.to)} ariaLabel={`${t.title}: ${t.sub}`}
+                  trail={<ChevronRight size={20} className="text-dim shrink-0 mr-1" aria-hidden />} />
               </motion.div>
             ))}
             {/* evening teaser: episode 1 is already open, so the card stays tappable */}
