@@ -25,7 +25,7 @@ async function startApi(port, dataDir, extra) {
     NODE_ENV: '', BOLO_TEST_LLM: 'stub', DB_MODE: 'json', MOD_WEBHOOK_URL: '', FAST2SMS_API_KEY: '', OTP_TEST_MOBILE: '', OTP_TEST_CODE: '',
     GROQ_API_KEY: 'demo-not-real', OPENROUTER_API_KEY: '', MITHI_URL: 'http://127.0.0.1:9', MITHI_FALLBACK_URL: '', VOICE_STREAMING: '0',
     PUBLIC_URL: 'https://bolo.example.test', CERTS: '', TRACKS: '', FRIENDS: '', ...extra } });
-  let err = ''; p.stderr.on('data', (d) => { err += d; });
+  let err = ''; p.stderr.on('data', (d) => { err += d; }); p.errText = () => err;
   kids.push(p);
   for (let i = 0; i < 120; i++) { try { if ((await fetch(`http://127.0.0.1:${port}/api/health`)).status < 500) return p; } catch { /* not yet */ } await sleep(250); }
   throw new Error(`API on ${port} did not start (port busy? wait and retry): ${err.slice(0, 400)}`);
@@ -144,10 +144,30 @@ try {
   const cUid = (await json(await call(C.token, '/api/me')))?.uid;
   await call(C.token, '/api/blocks', { uid: (await json(await call(A.token, '/api/me')))?.uid });
   check('C blocks A: the pair is gone for A', (await json(await call(A.token, '/api/friends')))?.friends?.every((x) => x.id !== cUid));
-  check('blocked person cannot accept again: 403 BLOCKED', (await json(await call(A.token, '/api/friends/accept', { code: invC.code })))?.error === 'BLOCKED');
+  check('the old link of the blocker is cancelled (404)', (await call(A.token, '/api/friends/accept', { code: invC.code })).status === 404);
+  const invC2 = await json(await call(C.token, '/api/friends/invite', {}));
+  check('blocked person cannot accept a new link either: 403 BLOCKED', (await json(await call(A.token, '/api/friends/accept', { code: invC2.code })))?.error === 'BLOCKED');
   const bUid = (await json(await call(B.token, '/api/me')))?.uid;
   await call(A.token, '/api/friends/remove', { id: bUid });
   check('remove: B gone for both', (await json(await call(A.token, '/api/friends')))?.friends?.length === 0 && (await json(await call(B.token, '/api/friends')))?.friends?.length === 0);
+  check('remove cancels the remover\'s open links: B cannot re-accept the old one (404)', (await call(B.token, '/api/friends/accept', { code: inv.code })).status === 404);
+  const invA2 = await json(await call(A.token, '/api/friends/invite', {}));
+  const pvB = await json(await call(B.token, `/api/friends/invite/${invA2.code}`));
+  check('removed person sees a new link from the remover as refused, no name', pvB?.problem === 'REMOVED' && pvB.from.name === '', pvB);
+  r = await call(B.token, '/api/friends/accept', { code: invA2.code });
+  check('removed person cannot come back on their own: 403 REMOVED', r.status === 403 && (await json(r))?.error === 'REMOVED');
+  const invB2 = await json(await call(B.token, '/api/friends/invite', {}));
+  r = await call(A.token, '/api/friends/accept', { code: invB2.code });
+  check('the remover may bring them back (accepts the other\'s link)', r.ok && (await json(r))?.friends?.length === 1);
+  await call(A.token, '/api/friends/remove', { id: bUid });
+
+  section('FEAT-032 age not answered (AGE_GATE on)');
+  const U = await signIn();
+  const uCalls = await Promise.all([call(U.token, '/api/friends'), call(U.token, '/api/friends/invite', {}), call(U.token, `/api/friends/invite/${invA2.code}`), call(U.token, '/api/friends/accept', { code: invA2.code })]);
+  const uBodies = await Promise.all(uCalls.map(json));
+  check('unknown age: list, invite, preview and accept all 403 FRIENDS_AGE', uCalls.every((x) => x.status === 403) && uBodies.every((x) => x?.error === 'FRIENDS_AGE'), uBodies);
+  check('unknown age never sees the inviter\'s name', !uBodies.some((x) => JSON.stringify(x).includes('RiverStone')));
+  check('the adult\'s friends list is unchanged (no pair made)', (await json(await call(A.token, '/api/friends')))?.friends?.length === 0);
 
   section('FEAT-032 minors (AGE_GATE on)');
   const P = await adult(); const T = await teenWithConsent(P.mobile); const T2 = await teenWithConsent(String(nextMobile + 500));
@@ -179,13 +199,14 @@ try {
   // ============================================================ part 2
   section('switches off');
   const data2 = path.join(tmp, 'd2'); fs.mkdirSync(data2);
-  await startApi(8954, data2, {});
+  const api2 = await startApi(8954, data2, { FRIENDS: '1', AGE_GATE: '0' });   // FRIENDS=1 without the age gate must stay off
   API = 'http://127.0.0.1:8954';
   const Z = await signIn();
   check('GET /api/growth: all off', JSON.stringify(await json(await call('', '/api/growth'))) === JSON.stringify({ certs: false, tracks: false, friends: false }));
   const offs = await Promise.all([['/api/cert/issue', {}], ['/api/cert'], ['/api/track/band', { transcript: words(70) }], ['/api/friends'], ['/api/friends/invite', {}]].map(([u, bd]) => call(Z.token, u, bd).then((x) => x.status)));
   check('every growth route answers 404', offs.every((s) => s === 404), offs);
   check('/c/ and /f/ pages 404', (await fetch(`${API}/c/ABCDEFGH`)).status === 404 && (await fetch(`${API}/f/ABCDEFGHJK`)).status === 404);
+  check('FRIENDS=1 with AGE_GATE off: friends stay off, one clear log line', /FRIENDS=1 is set but AGE_GATE is off/.test(api2.errText()), api2.errText().slice(0, 300));
   for (const k of kids.splice(0)) await stop(k);
 
   // ============================================================ part 3
@@ -223,6 +244,15 @@ try {
   const old = fr.makeInvite(x, mon).code;
   check('an invite expires after 7 days', fr.acceptInvite('9000019003', old, mon + 8 * DAYMS).error === 'EXPIRED');
   check('the shared-streak days only count since they became friends', (() => { const z = '9000019004'; profileOf(z); practise(z, mon + 7 * DAYMS - 3 * DAYMS); const c = fr.makeInvite(z, mon + 7 * DAYMS).code; fr.acceptInvite(x, c, mon + 7 * DAYMS + 2000); const row = fr.friendsOf(z, mon + 7 * DAYMS + 3000)[0]; return row && row.shared.best === 0 && row.quest.days === 0; })());
+  const w = '9000019011', v = '9000019012'; profileOf(w); profileOf(v);
+  const { peekProfile } = await import('../server/community.js');
+  peekProfile(v).banned = true;
+  check('a banned account cannot accept: UNAVAILABLE', fr.acceptInvite(v, fr.makeInvite(w, mon).code, mon).error === 'UNAVAILABLE');
+  check('…and cannot be added by others', fr.acceptInvite(w, fr.makeInvite(v, mon).code, mon).error === 'UNAVAILABLE');
+  delete peekProfile(v).banned; peekProfile(v).suspendedUntil = Date.now() + DAYMS;
+  check('a suspended account cannot accept: UNAVAILABLE', fr.acceptInvite(v, fr.makeInvite(w, Date.now()).code, Date.now()).error === 'UNAVAILABLE');
+  peekProfile(v).suspendedUntil = 0;
+  check('after the suspension ends it works', fr.acceptInvite(v, fr.makeInvite(w, Date.now()).code, Date.now()).ok === true);
 } catch (e) {
   failed++; console.log('FAIL  run stopped:', e.stack || e.message);
 } finally {

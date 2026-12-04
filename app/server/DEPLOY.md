@@ -384,7 +384,8 @@ Mis-taps and parent requests: see `app/server/OPS.md`, "Age gate".
 ## 11. Phase 4 growth: certificate, goal tracks, friends (FEAT-030/031/032)
 
 All three are **built but off**. Turn each on in the settings file and restart:
-`CERTS=1` (level certificate), `TRACKS=1` (goal tracks + IELTS mock band), `FRIENDS=1` (friends and shared streaks).
+`CERTS=1` (level certificate), `TRACKS=1` (goal tracks + IELTS mock band), `FRIENDS=1` (friends and shared streaks;
+works only together with `AGE_GATE=1`, see section 10: with the gate off the log says so and friends stay off).
 Set `PUBLIC_URL` to the address people will open (default `https://bolo.bsoft.ltd`, no trailing slash).
 
 - **Links must reach the API.** Certificate links are `PUBLIC_URL/c/<id>` and invite links `PUBLIC_URL/f/<code>`.

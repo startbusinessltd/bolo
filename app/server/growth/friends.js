@@ -3,6 +3,8 @@
 // Store friends.json:
 //   invites[CODE] = { m: mobile, at, exp }                      a link/QR anyone may accept until it expires (7 days)
 //   pairs['mA|mB'] = { a, b, since, streak, last, best, quests: ['YYYY-MM-DD' week starts] }   a < b
+//   removed['mA|mB'] = { by: mobile, at }   a removed (or blocked) pair: only the one who removed it can bring it back
+//                                           (by accepting the other's link); the other can never re-accept on their own.
 // Shared streak: days in a row (India days) on which BOTH earned XP. Worked out from progress.js daily XP, moved on when
 // either friend earns XP (onXpCredited) and when the list is read. Weekly quest (Monday-Sunday): both practised on 4 days
 // and earned 300 XP together.
@@ -10,6 +12,9 @@
 //   - a 13-17 account (with consent) only with another 13-17 account with consent, or with its own consenting parent
 //     (an 18+ account whose number's fingerprint is the consent record's parentMobileHash);
 //   - an account the age guard blocks (no consent, under 13, unknown when required) has no friends at all;
+//   - with the gate on, an account whose age is not answered yet has no friends at all (FRIENDS_AGE) - and friends
+//     never run without the gate (common.js switchOn);
+//   - a banned or suspended community account cannot add friends (UNAVAILABLE);
 //   - a block in either direction removes the pair; nothing about a person is returned except a public name (adults with
 //     a username only), an avatar id, their own streak and week XP.
 // Routes (switch FRIENDS=1, else 404): see mountFriends.
@@ -28,8 +33,8 @@ const FRIENDS_MAX = 100;
 const CODE_LEN = 10;
 export const QUEST = { days: 4, xp: 300 };
 
-const db = jsonStore('friends.json', { invites: {}, pairs: {} });
-db.data.invites ||= {}; db.data.pairs ||= {};
+const db = jsonStore('friends.json', { invites: {}, pairs: {}, removed: {} });
+db.data.invites ||= {}; db.data.pairs ||= {}; db.data.removed ||= {};
 const byMobile = new Map();                                  // mobile -> Set(pair keys)
 const index = (k, p) => { for (const m of [p.a, p.b]) { if (!byMobile.has(m)) byMobile.set(m, new Set()); byMobile.get(m).add(k); } };
 for (const [k, p] of Object.entries(db.data.pairs)) index(k, p);
@@ -51,6 +56,7 @@ export function pairProblem(x, y) {
   if (x === y) return 'SELF';
   for (const m of [x, y]) { const why = guardCode(m); if (why) return m === x ? why : 'FRIENDS_AGE'; }
   if (!gateOn()) return null;
+  for (const m of [x, y]) if (bandOf(m) === '') return 'FRIENDS_AGE';   // age not answered yet: nobody
   const tx = isTeen(x), ty = isTeen(y);
   if (tx && ty) return null;
   if (tx || ty) {
@@ -59,6 +65,10 @@ export function pairProblem(x, y) {
   }
   return null;
 }
+/** A banned or (now) suspended community account. */
+const barred = (m, now = Date.now()) => { const p = peekProfile(m); return !!(p && (p.banned === true || (p.suspendedUntil || 0) > now)); };
+/** Who blocked whom (x when x blocked y). */
+const blockerOf = (x, y) => (Array.isArray(peekProfile(x)?.blocked) && peekProfile(x).blocked.includes(peekProfile(y)?.uid) ? x : y);
 const blockedEither = (x, y) => {
   const px = peekProfile(x), py = peekProfile(y);
   return !!(px && py && ((Array.isArray(px.blocked) && px.blocked.includes(py.uid)) || (Array.isArray(py.blocked) && py.blocked.includes(px.uid))));
@@ -112,6 +122,15 @@ function dropPair(k) {
   delete db.data.pairs[k];
   for (const m of [p.a, p.b]) byMobile.get(m)?.delete(k);
 }
+/** Remove by one friend: the pair goes, the remover's open links are cancelled, and the other person cannot come back on their own. */
+export function removePair(k, by, now = Date.now()) {
+  if (!db.data.pairs[k]) return false;
+  dropPair(k);
+  db.data.removed[k] = { by, at: now };
+  for (const [c, v] of Object.entries(db.data.invites)) if (v.m === by) delete db.data.invites[c];
+  db.save();
+  return true;
+}
 const pairsOf = (m) => [...(byMobile.get(m) || [])].map((k) => [k, db.data.pairs[k]]).filter(([, p]) => p);
 
 /** The friends list of one account, after removing pairs that break a rule now. */
@@ -121,7 +140,8 @@ export function friendsOf(mobile, now = Date.now()) {
   const out = [];
   for (const [k, p] of pairsOf(mobile)) {
     const o = other(p, mobile);
-    if (!userRecord(o) || blockedEither(mobile, o) || pairProblem(mobile, o)) { dropPair(k); changed = true; continue; }
+    if (blockedEither(mobile, o)) { removePair(k, blockerOf(mobile, o)); changed = true; continue; }   // a block (Community too) = a removal the blocked one cannot undo
+    if (!userRecord(o) || pairProblem(mobile, o)) { dropPair(k); changed = true; continue; }
     if (settlePair(p, today)) changed = true;
     const xa = dailyXpOf(mobile), xo = dailyXpOf(o);
     const alive = p.last === today || p.last === dayAdd(today, -1);
@@ -166,8 +186,12 @@ export function acceptInvite(mobile, raw, now = Date.now()) {
   if (blockedEither(mobile, o)) return { error: 'BLOCKED' };
   const why = pairProblem(mobile, o);
   if (why) return { error: why };
+  if (barred(mobile, now) || barred(o, now)) return { error: 'UNAVAILABLE' };
   const k = keyOf(mobile, o);
   if (db.data.pairs[k]) return { ok: true, already: true, id: profileOf(o).uid };
+  const gone = db.data.removed[k];
+  if (gone && gone.by !== mobile) return { error: 'REMOVED' };   // removed by the other person: their old (or new) link does not bring it back
+  delete db.data.removed[k];
   if (pairsOf(mobile).length >= FRIENDS_MAX || pairsOf(o).length >= FRIENDS_MAX) return { error: 'FRIENDS_FULL' };
   const [a, b] = mobile < o ? [mobile, o] : [o, mobile];
   db.data.pairs[k] = { a, b, since: now, streak: 0, last: '', best: 0, quests: [] };
@@ -182,7 +206,9 @@ export async function eraseFriends(mobile) {
   for (const [k] of pairsOf(mobile)) dropPair(k);
   byMobile.delete(mobile);
   for (const [c, v] of Object.entries(db.data.invites)) if (v.m === mobile) delete db.data.invites[c];
+  for (const k of Object.keys(db.data.removed)) if (k.split('|').includes(mobile)) delete db.data.removed[k];
   db.scrubBak((v) => {
+    for (const k of Object.keys(v.removed || {})) if (k.split('|').includes(mobile)) delete v.removed[k];
     for (const [k, p] of Object.entries(v.pairs || {})) if (p?.a === mobile || p?.b === mobile) delete v.pairs[k];
     for (const [c, i] of Object.entries(v.invites || {})) if (i?.m === mobile) delete v.invites[c];
   });
@@ -206,10 +232,10 @@ export function mountFriends(app) {
   const on = needSwitch('FRIENDS');
   const auth = requireAuth(true);
   // an account the age guard blocks never gets this far
-  const guard = (req, res, next) => { const why = guardCode(req.user.mobile); return why ? res.status(403).json({ error: why }) : next(); };
+  // an age not answered yet (gate on) gets FRIENDS_AGE on every friends route: no invites, no previews, no list
+  const guard = (req, res, next) => { const why = guardCode(req.user.mobile) || (gateOn() && bandOf(req.user.mobile) === '' ? 'FRIENDS_AGE' : null); return why ? res.status(403).json({ error: why }) : next(); };
 
   app.post('/api/friends/invite', on, auth, guard, limit('finvite', 20, DAY), (req, res) => {
-    // an unknown age (gate on, not required) may invite: the rules are checked again when someone accepts
     const { code, exp } = makeInvite(req.user.mobile);
     res.json({ code, url: inviteLink(code), expiresAt: exp });
   });
@@ -217,7 +243,8 @@ export function mountFriends(app) {
     const f = findInvite(req.params.code);
     if (f.error) return res.status(f.error === 'EXPIRED' ? 410 : 404).json({ error: f.error });
     const me = req.user.mobile;
-    const problem = f.owner === me ? 'SELF' : blockedEither(me, f.owner) ? 'BLOCKED' : pairProblem(me, f.owner);
+    const gone = db.data.removed[keyOf(me, f.owner)];
+    const problem = f.owner === me ? 'SELF' : blockedEither(me, f.owner) ? 'BLOCKED' : pairProblem(me, f.owner) || (barred(me) || barred(f.owner) ? 'UNAVAILABLE' : gone && gone.by !== me ? 'REMOVED' : null);
     // a refused pair learns nothing about the other person
     res.json({ from: problem ? { name: '', avatar: '' } : publicOf(f.owner), already: !!db.data.pairs[keyOf(me, f.owner)], ...(problem ? { problem } : {}) });
   });
@@ -234,7 +261,7 @@ export function mountFriends(app) {
   app.post('/api/friends/remove', on, auth, guard, limit('fremove', 30), async (req, res) => {
     const id = typeof req.body?.id === 'string' ? req.body.id : '';
     const hit = pairsOf(req.user.mobile).find(([, p]) => peekProfile(other(p, req.user.mobile))?.uid === id);
-    if (hit) { dropPair(hit[0]); try { await db.flush(); } catch { return res.status(503).json({ error: 'SERVER' }); } }
+    if (hit) { removePair(hit[0], req.user.mobile); try { await db.flush(); } catch { return res.status(503).json({ error: 'SERVER' }); } }
     res.json({ ok: true, friends: friendsOf(req.user.mobile) });
   });
   app.get('/f/:code', on, limit('fpage', 60), (req, res) => {

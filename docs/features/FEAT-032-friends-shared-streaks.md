@@ -19,7 +19,7 @@
 ## 3. What the user will see
 1. `/friends`: my friends with shared-streak flames, the weekly quest per friend, buttons **Invite** (share sheet) and **My QR**.
 2. Opening an invite (`/f/<code>`, from the link or QR): "Ravi wants to practise with you" + avatar, **Accept** / **Not now**.
-3. Friend row action: **Remove** (with a confirm step). There is no Block button on this screen in the first release; a block made in Community still ends the friendship and stops new invites.
+3. Friend row actions: **Remove** and **Block** (each with a confirm step). Remove cancels the remover's open links and the removed person can never re-add on their own (only the remover can, by accepting the other's link). Block also puts them on the community block list. A block made in Community counts the same.
 4. Home card: "Shared streak with Ravi: 5 days. Practise today to keep it."
 
 ## 4. How it works (explained simply)
@@ -37,13 +37,15 @@
 | 13-17 without consent, under 13, age unknown with the gate on | Nobody (403 `CONSENT_REQUIRED` / `AGE_REQUIRED` / `FRIENDS_AGE`). |
 - A minor's invite preview never shows a username (minors have none): it shows "A Bolo learner". Friends of a minor see "Bolo friend".
 - Blocks always win: a block in either direction hides and removes the pair; a blocked person cannot accept an invite.
+- An account whose age is not answered yet (gate on) has no friends routes at all (403 `FRIENDS_AGE`; the app asks the age first).
+- A banned or suspended community account cannot add or be added (`UNAVAILABLE`).
 - When an account becomes 13-17 later (age answered after friendships were made), pairs that break these rules are removed on the next read.
 
 | Item | Detail |
 |---|---|
 | Routes | `POST /api/friends/invite`, `GET /api/friends/invite/:code`, `POST /api/friends/accept`, `GET /api/friends`, `POST /api/friends/remove` |
 | Limits | 100 friends; 5 open invites; invite 20/day; accept 20/hour; preview 60/hour |
-| Switch | Off by default. `FRIENDS=1` turns it on; unset or `0` = every route 404 and the app hides the screens |
+| Switch | Off by default. `FRIENDS=1` turns it on, and only together with `AGE_GATE=1` (without the age gate there is no minor protection: friends stay off and the server logs one line at start). Unset or `0` = every route 404 and the app hides the screens |
 | Deletion | eraser in `server/erase.js`: pairs and invites of the account go |
 
 ## 5. Decisions the OWNER must make (recommended answer built)

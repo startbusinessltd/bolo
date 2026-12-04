@@ -19,6 +19,7 @@ export default function Certificate() {
   const navigate = useNavigate();
   const flags = useGrowth();
   const storeName = useStore((s) => s.name);
+  const minor = useStore((s) => s.ageGate && s.ageBand === '13-17');   // LinkedIn is for 16+: no LinkedIn button for 13-17
   const [stage, setStage] = useState<Stage>('loading');
   const [cert, setCert] = useState<Cert | null>(null);
   const [canIssue, setCanIssue] = useState(false);
@@ -103,10 +104,10 @@ export default function Certificate() {
                 <p className="text-[13px] text-muted">{g('cert.idLine', { id: `${cert.id.slice(0, 4)}-${cert.id.slice(4)}` })}</p>
               </div>
             </motion.div>
-            <motion.div variants={item} className="grid grid-cols-2 gap-2.5">
-              <button onClick={() => openExternal(linkedInUrl(cert))} data-act="linkedin" className="min-h-[52px] rounded-[18px] glass flex items-center justify-center gap-2 px-3 text-[14px] font-bold text-ink">
+            <motion.div variants={item} className={`grid gap-2.5 ${minor ? 'grid-cols-1' : 'grid-cols-2'}`}>
+              {!minor && <button onClick={() => openExternal(linkedInUrl(cert))} data-act="linkedin" className="min-h-[52px] rounded-[18px] glass flex items-center justify-center gap-2 px-3 text-[14px] font-bold text-ink">
                 <Linkedin size={18} className="text-cyan shrink-0" /><span>{g('cert.linkedin')}</span>
-              </button>
+              </button>}
               <button onClick={() => openExternal(cert.url)} data-act="check" className="min-h-[52px] rounded-[18px] glass flex items-center justify-center gap-2 px-3 text-[14px] font-bold text-ink">
                 <ExternalLink size={18} className="text-cyan shrink-0" /><span>{g('cert.check')}</span>
               </button>

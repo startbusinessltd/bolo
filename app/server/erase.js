@@ -30,9 +30,9 @@ export const ERASERS = [
   ['usage', eraseUsage],           // usage.json (+.bak): today's AI counters
   ['userdata', eraseUserData],     // userdata.json (+.bak): the saved learner document
   ['activity', eraseActivity],     // activity.json (+.bak/.tmp copies): admin sign-in log and "used the app" days
-  ['consent', eraseConsent],
+  ['consent', eraseConsent],       // FEAT-007 parent consent: pending codes and send counters (memory); the consent record itself is in users.json
   ['certs', eraseCerts],           // FEAT-030 certs.json (+.bak): stored level check and certificates (their check links stop working)
-  ['friends', eraseFriends],       // FEAT-032 friends.json (+.bak): friend pairs and open invites       // FEAT-007 parent consent: pending codes and send counters (memory); the consent record itself is in users.json
+  ['friends', eraseFriends],       // FEAT-032 friends.json (+.bak): friend pairs, open invites and removal records
   ['events', eraseEvents],         // events/YYYY-MM-DD.jsonl: raw product events, by keyed hash  (runs last of the erasers above: it also clears the analytics opt-out, so a failed delete before it keeps that choice)
 ];
 

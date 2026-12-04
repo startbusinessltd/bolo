@@ -334,6 +334,43 @@ async function main() {
     check('Remove friend (with a confirm step) empties the list', await waitFor(() => has(page, '[data-empty]')));
   }
 
+  section('FEAT-032 block a friend');
+  {
+    const D = await adult('LakeView');
+    const invD = await json(await call(D.token, '/api/friends/invite', {}));
+    const acc = await call(B.token, '/api/friends/accept', { code: invD.code });
+    check('a new friend for the block test', acc.ok);
+    const { page } = pb;
+    await open(page, '/friends');
+    await waitFor(() => has(page, '[data-act=block]'), 20000);
+    await looks(page, 'friends-block-row');
+    await tap(page, '[data-act=block]');
+    check('Block asks first', await waitFor(() => has(page, '[data-act=block-yes]')));
+    await tap(page, '[data-act=block-yes]');
+    check('Block: the friend is gone from the list', await waitFor(() => has(page, '[data-empty]')));
+    const dUid = (await json(await call(D.token, '/api/me')))?.uid;
+    const bl = await json(await call(B.token, '/api/blocks'));
+    check('...and is on the block list', bl?.blocked?.some((u) => u.uid === dUid), bl);
+    const invD2 = await json(await call(D.token, '/api/friends/invite', {}));
+    check('...and cannot come back with a new link (BLOCKED)', (await json(await call(B.token, '/api/friends/accept', { code: invD2.code })))?.error === 'BLOCKED');
+  }
+
+  section('FEAT-032 age not answered yet');
+  {
+    const U = await signIn();
+    const { page, ctx } = await phone(seedFor(U));
+    await open(page, '/friends');
+    // the app may already send an unanswered age to /age on its own; otherwise Friends asks first
+    const shown = await waitFor(async () => (await has(page, '[data-age-first]')) || (await where(page)) === '/age', 20000);
+    check('no friends list or invite before the age is answered', shown && !(await has(page, '[data-act=invite]')), (await mainText(page)).slice(0, 200));
+    if (await has(page, '[data-age-first]')) {
+      await looks(page, 'friends-age-first');
+      await tap(page, '[data-act=age]');
+    }
+    check('the learner lands on the age question', await waitFor(async () => (await where(page)) === '/age'), await where(page));
+    await ctx.close();
+  }
+
   section('FEAT-032 invite opened before sign-in');
   {
     const C = await adult('SunnyHill');
@@ -354,9 +391,17 @@ async function main() {
     const { page, ctx } = await phone(seedFor(T, { ageGate: true, ageBand: '13-17' }));
     await open(page, '/friends');
     check('teen sees who they may add', await waitFor(() => has(page, '[data-minor]'), 20000));
+    code = (await json(await call(B.token, '/api/friends/invite', {}))).code;   // the earlier link was cancelled by Remove
     await open(page, `/f/${code}`);
     check('an adult stranger\'s invite is refused, and says why', await waitFor(async () => (await page.evaluate(() => document.querySelector('[data-problem]')?.getAttribute('data-problem'))) === 'invite.age', 20000), (await mainText(page)).slice(0, 200));
     check('…without showing the adult\'s name', !/MoonRiver7/.test(await mainText(page)));
+    await call(T.token, '/api/assess', { transcript: ANSWERS, profile: { learnLang: 'en' } });
+    await open(page, '/certificate');
+    await waitFor(() => has(page, '[data-act=issue]'), 20000);
+    await tap(page, '[data-act=issue]');
+    check('a 13-17 learner gets a certificate...', await waitFor(() => has(page, 'img[data-cert]'), 20000));
+    check('...without the LinkedIn button (LinkedIn is 16+)', !(await has(page, '[data-act=linkedin]')) && await has(page, '[data-act=check]'));
+    await looks(page, 'certificate-teen');
     await ctx.close();
   }
 

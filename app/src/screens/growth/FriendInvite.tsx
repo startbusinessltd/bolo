@@ -12,7 +12,7 @@ import { growthApi, pendingInvite, useGrowth, type InvitePreview } from '@/lib/g
 import { useGT, type GrowthKey } from '@/lib/growth/text';
 import { FriendAvatar } from './Friends';
 
-const PROBLEM: Record<string, GrowthKey> = { SELF: 'invite.self', BLOCKED: 'invite.blocked', FRIENDS_AGE: 'invite.age', EXPIRED: 'invite.expired', NOT_FOUND: 'invite.notFound', FRIENDS_FULL: 'invite.full' };
+const PROBLEM: Record<string, GrowthKey> = { SELF: 'invite.self', BLOCKED: 'invite.blocked', FRIENDS_AGE: 'invite.age', EXPIRED: 'invite.expired', NOT_FOUND: 'invite.notFound', FRIENDS_FULL: 'invite.full', REMOVED: 'invite.removed', UNAVAILABLE: 'invite.unavailable' };
 const CODE_RE = /^[A-Za-z0-9-]{6,24}$/;
 
 export default function FriendInvite() {

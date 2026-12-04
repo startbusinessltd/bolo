@@ -19,6 +19,7 @@
 - `/api/assess` (`server/index.js`) works out the level but does not remember it.
 
 ## 3. What the user will see
+0. 13-17 accounts see no "Add to LinkedIn" button (LinkedIn is for 16+); sharing the picture and the check link stay.
 1. Level result screen (`/dna`) gets a button **"Get my shareable certificate"** and Home gets a certificate tile (built on Home instead of Progress: Home is seen every day).
 2. `/certificate`: the card image (portrait 1080x1350), the honest note, buttons **Share**, **Add to LinkedIn**, **Check link**.
 3. A new level check later gives a new certificate (the newest one is shown; old IDs still verify, marked "a newer level exists").
