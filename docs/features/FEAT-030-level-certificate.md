@@ -19,7 +19,7 @@
 - `/api/assess` (`server/index.js`) works out the level but does not remember it.
 
 ## 3. What the user will see
-1. Level result screen (`/dna`) and Progress get a button **"Get my certificate"**.
+1. Level result screen (`/dna`) gets a button **"Get my shareable certificate"** and Home gets a certificate tile (built on Home instead of Progress: Home is seen every day).
 2. `/certificate`: the card image (portrait 1080x1350), the honest note, buttons **Share**, **Add to LinkedIn**, **Check link**.
 3. A new level check later gives a new certificate (the newest one is shown; old IDs still verify, marked "a newer level exists").
 ```
@@ -38,7 +38,7 @@
 - `POST /api/cert/issue` makes a certificate **from the server's own stored result** (never from numbers the phone sends): ID = 8 random characters (no 0/O/1/I), score worked out on the server.
 - Score: each CEFR step is a band of 25 points: A1 10-34, A2 35-59, B1 60-84, B2 85-109, C1 110-134, C2 135-160. Inside a band the average of the five skill scores moves it up. "B1+" never scores below the middle of B1.
 - `GET /api/cert` the learner's newest certificate; `GET /c/:id` a small public HTML check page (no login, `noindex`), `GET /api/cert/check/:id` the same as JSON.
-- The image is drawn on the phone with a `<canvas>` (no paid image service), then shared with `@capacitor/share` + `@capacitor/filesystem` on Android, the Web Share API on the web, or downloaded.
+- The image is drawn on the phone with a `<canvas>` (no paid image service), then shared through a small native plugin in the app (`BoloSharePlugin.java`: the Android share sheet via the existing FileProvider, no new package) on Android, the Web Share API on the web, or downloaded.
 - Account deletion removes the stored result and every certificate (eraser in `server/erase.js`), so old links stop working.
 
 | Item | Detail |
@@ -46,7 +46,7 @@
 | Routes | `POST /api/cert/issue`, `GET /api/cert`, `GET /api/cert/check/:id`, `GET /c/:id` |
 | Limits | issue 10 per hour; one stored result per account; at most 20 certificates per account (oldest dropped) |
 | Minors (FEAT-007) | a 13-17 account without consent is refused like other guarded routes; the check page never shows a name for anyone |
-| Switch | `CERTS=0` turns every route off (404) and the app hides the button |
+| Switch | Off by default. `CERTS=1` turns it on; unset or `0` = every route 404 and the app hides the tile and button |
 
 ## 5. Decisions the OWNER must make (recommended answer built)
 1. **Name on the card?** Recommended and built: the learner's own name from sign-up on the image only; never on the public check page.
@@ -60,7 +60,7 @@
 |---|---|---|---|
 | M1 | Server: keep the assessed result, issue, check, erase | `qa/v8-growth-api.mjs` certificate part passes | `server/growth/cert.js`, `server/index.js`, `server/erase.js` |
 | M2 | Screen + card image + share + LinkedIn | `qa/v8-growth-ui.mjs` certificate part passes at 360 px | `src/screens/growth/Certificate.tsx`, `src/lib/growth/certImage.ts`, `src/lib/growth/share.ts` |
-| M3 | Entry buttons (Level result, Progress) | Button visible only with a measured level | `LearningDna.tsx`, `Progress.tsx` |
+| M3 | Entry buttons (Level result, Home tile) | Tile visible only with a measured level | `LearningDna.tsx`, `Home.tsx` (one line each), `GrowthCards.tsx` |
 
 ## 7. First small step
 M1, then M2 (done).
@@ -73,7 +73,7 @@ M1, then M2 (done).
 ## 9. Risks and how to undo
 - People present it as an official certificate: honest note on the image itself (cannot be cropped without cutting the ID line) and on the check page.
 - Level inflation by retaking until lucky: newest result wins; the check page says the date; optional limit (one new certificate per 7 days) is an owner choice (not built).
-- Undo: `CERTS=0`.
+- Undo: remove `CERTS=1` (or set `CERTS=0`). Certificates already made stay stored; their check links answer 404 while off.
 
 ## 10. Production checklist
 - Security: IDs are random (40 bits); check route rate-limited 60/min per IP; no PII on the public page.

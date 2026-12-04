@@ -9,7 +9,7 @@
 
 ## 1. In one minute
 - Three tracks: **Job interview**, **English for work**, **IELTS speaking mock**.
-- Each track is 6-8 short steps built from what Bolo already has: role-play scenarios (`/scenario/:id`), companion talks (`/live?companion=..&topic=..`) and, for IELTS, a new 3-part speaking mock with an **estimated band**.
+- Each track is 5-7 short steps (Interview 7, English for work 7, IELTS 5 ending with the mock) built from what Bolo already has: role-play scenarios (`/scenario/:id`), companion talks (`/live?companion=..&topic=..`) and, for IELTS, a new 3-part speaking mock with an **estimated band**.
 - A track page shows the steps, a progress ring and the next step. Steps tick on their own when the talk really happened (30 seconds or more, the same rule the server uses for XP).
 
 ## 2. The problem today
@@ -26,7 +26,7 @@
 ## 4. How it works (explained simply)
 **Analogy:** a gym programme card. The gym (Bolo) already has the machines (scenarios, companions); the card says which machine today and ticks it off.
 - Static catalogue `src/lib/growth/tracks.ts` (steps point to existing scenario ids and companion topics; unit-checked so a step never points at a missing id).
-- Progress is read from the learner's own talk history (`store.sessions`, already cloud-saved): a step is done when a session with the step's topic (or scenario) lasted at least 30 s. No new storage, works offline and after a phone change.
+- Progress is read from the learner's own talk history (`store.sessions`, already cloud-saved): a step is done when a session with the step's topic (or scenario) lasted at least 30 s. Ticks are also remembered on the phone per account (the history keeps only the newest 60 talks). No new server storage.
 - IELTS mock: `src/screens/growth/IeltsMock.tsx` uses the existing voice loop (`useConversation`, examiner brief per part). At the end the transcript goes to `POST /api/track/band` (`server/growth/tracks.js`); the AI returns the four criteria (0-9 in halves); **the server** rounds the overall band (mean of four, IELTS-style rounding to the nearest half) and refuses to estimate when the learner said fewer than 60 words (`TOO_SHORT`). A failed AI call says so; it never invents a band.
 - The mock is saved as a session (kind `scenario`, topic `IELTS speaking mock`) so XP and streak work as usual (the normal progress report).
 
@@ -34,7 +34,7 @@
 |---|---|
 | Routes | `POST /api/track/band` (guarded like `/api/assess`: sign-in, minor consent, daily AI allowance `other`) |
 | Limits | 20 band estimates per hour per account |
-| Switch | `VITE_TRACKS=0` hides tracks in the app; `TRACKS=0` turns the band route off |
+| Switch | Off by default. `TRACKS=1` (server) turns it on; the app reads `GET /api/growth` and hides the tracks and the mock when off (no separate app build flag) |
 
 ## 5. Decisions the OWNER must make (recommended answer built)
 1. **"IELTS" in the app**: the name is used only to describe what is practised ("IELTS speaking mock"), with "not linked to IELTS" on the result. Ask a lawyer before using it in Play Store text or ads. Recommended: "IELTS-style speaking practice" in marketing.
@@ -61,7 +61,7 @@ M1 + M3 (done), then M2, M4 (done).
 ## 9. Risks and how to undo
 - Band is wrong and a learner relies on it: range + honest note; calibrate with real samples before marketing it.
 - Trademark complaint: rename to "IELTS-style" in one file (`tracks.ts`, phrase book).
-- Undo: `VITE_TRACKS=0` / `TRACKS=0`.
+- Undo: remove `TRACKS=1` (or set `TRACKS=0`).
 
 ## 10. Production checklist
 - Security: band route needs sign-in, AI allowance; transcript capped (200 turns, 2000 chars each) like `/api/assess`; nothing stored on the server.
@@ -69,7 +69,7 @@ M1 + M3 (done), then M2, M4 (done).
 - Cost: one AI call per mock (similar to `/api/analyze`).
 
 ## 11. How we will know it worked
-- Track starts, steps done per week, track completion, D7 retention of track users vs others (FEAT-003 events `track_step_done`, `mock_band`).
+- Track starts, steps done per week, track completion, D7 retention of track users vs others (events `track_step_done` and `mock_band` are NOT built in this first release; until then, watch talk topics in the session history).
 
 ## 12. Dependencies
 - None to start. Better with FEAT-008 (real pronunciation scoring) for the pronunciation criterion.

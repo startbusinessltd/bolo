@@ -65,6 +65,7 @@ Entry: `src/main.tsx` loads `src/native.ts` (Capacitor setup) and `src/App.tsx` 
 | Community calls | `CallLobby` (`/community`, match), `CallRoom` (`/community/call`, the live call), `IncomingCall` (`/call`, call preview) |
 | You | `Profile` (`/profile`, settings, sign-out, delete account), `Privacy` (`/privacy`), `Membership` (`/membership`, hidden when `PLAY_BUILD`) |
 | Age gate (FEAT-007) | `AgeCheck` (`/age`, birth month and year, tap only), `ParentConsent` (`/consent`, parent's code for 13-17). Only shown when the server has the gate on. |
+| Growth (Phase 4, `src/screens/growth/`) | `Certificate` (`/certificate`), `Tracks` (`/tracks`), `Track` (`/track/:id`), `IeltsMock` (`/track/ielts/mock`), `Friends` (`/friends`), `FriendInvite` (`/f/:code`, no Gate), `GrowthCards` (tiles dropped into Home, Explore, LearningDna). Logic in `src/lib/growth/` (api, tracks, qr, certImage, share, links, text); text in `src/locales/growth.ts`. Each shows only when the server switch is on. |
 | Overlay | `Celebration` (drawn by `App.tsx` on top of every screen) |
 
 Larger screens keep their pieces in `src/screens/parts/` (for example `QuizKit.tsx`, `QuizRounds.tsx`, `QuizVoice.tsx`, `QuizResult.tsx`, `CallParts.tsx`, `ExploreParts.tsx`, `OnboardParts.tsx`, `ProgressCharts.tsx`, `TutorParts.tsx`). Routes marked `Authed` need sign-in; routes marked `Gate` also need setup finished.
@@ -89,6 +90,7 @@ Start: `node server/index.js` (API on port 8787). It listens on `127.0.0.1` only
 | `moderation.js` | Admin review queue and actions: dismiss, pause, ban, lift (`/api/admin/mod/*`). |
 | `modcore.js` | Shared moderation pieces: `moderation.json`, the audit log, ban-evasion fingerprint, webhook alert. |
 | `moderate.js` | A light check of what the AI wrote, before a learner sees it. |
+| `growth/` | Phase 4 (`index.js` mounts it): `cert.js` (level certificate, `/api/cert*`, `/c/:id`), `tracks.js` (`/api/track/band`), `friends.js` (`/api/friends*`, `/f/:code`, shared streak and quest via `onXpCredited`), `common.js` (switches `CERTS`/`TRACKS`/`FRIENDS`, `GET /api/growth`). |
 | `admin.js` | Admin gate (key, wrong-key limit), sign-in log, growth numbers (`/api/admin/growth`), serves the admin page. |
 | `adminui.js` | The whole admin page as one string (HTML, CSS, JS). No libraries. |
 | `age.js` | Age gate rules (FEAT-007): the `AGE_GATE` switch and `AGE_*` settings, the age band, `isMinor()`, the guard reason, admin counts and reset. |
@@ -140,6 +142,8 @@ It is turn-based, not streaming (see `Bolo-Verification/REPORT.md`, Part C). Hum
 | `usage.json` | Today's AI counters. |
 | `calls.json` | The call log. |
 | `moderation.json` | Moderation decisions and ban-evasion records. |
+| `certs.json` | FEAT-030: the last level check per account and the certificates made from it. |
+| `friends.json` | FEAT-032: open invites, friend pairs with shared streak, finished weekly quests. |
 | `activity.json` | Sign-ins and "used the app" days (90 days kept) for admin growth. |
 | `*.bak` | Copy made at each server start. |
 | `reports.jsonl`, `moderation-actions.jsonl`, `admin-access.jsonl`, `client-errors.jsonl` | Append-only logs (reports, admin audit, admin sign-ins, crash reports). The first two are named in `DEPLOY.md`; only `admin-access.jsonl` and `client-errors.jsonl` were seen in the dev `data/` folder. |
@@ -159,6 +163,7 @@ Run from the app folder: `node qa/<name>.mjs`. Read the top comment first; some 
 | `v7-age.mjs`, `v7-consent.mjs`, `v7-minors.mjs` | Age gate on the server: bands, guard, under-13 erase, parent OTP, minor safe mode (ports 8875-8877). |
 | `v7-age-app.mjs`, `v7-age-ui.mjs`, `v7-minor-ui.mjs` | Age gate in the app, headless Edge (ports 8878-8881). |
 | `v7-age-admin.mjs` | The Age gate card in the admin page: counts, reset with confirm, no full numbers, switch off (port 8890, headless Edge). |
+| `v8-growth-api.mjs`, `v8-growth-ui.mjs`, `v8-growth-unit.mjs` | Phase 4 growth: certificate, tracks/IELTS band, friends API (ports 8953/8954); the screens in headless Edge at 360 px (8951/8952); QR maker vs python `qrcode` and the track catalogue. |
 | `v5-backend-crash.mjs` | Hostile input never kills the server. |
 | `v5-backend-authz.mjs` | One account cannot read or change another's data; privacy leaks; OTP abuse. |
 | `v5-backend-xp.mjs` | Game tickets, XP cheating, idempotency. |

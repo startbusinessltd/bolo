@@ -19,7 +19,7 @@
 ## 3. What the user will see
 1. `/friends`: my friends with shared-streak flames, the weekly quest per friend, buttons **Invite** (share sheet) and **My QR**.
 2. Opening an invite (`/f/<code>`, from the link or QR): "Ravi wants to practise with you" + avatar, **Accept** / **Not now**.
-3. Friend row actions: **Remove**, **Block** (the existing block list: a block also ends the friendship).
+3. Friend row action: **Remove** (with a confirm step). There is no Block button on this screen in the first release; a block made in Community still ends the friendship and stops new invites.
 4. Home card: "Shared streak with Ravi: 5 days. Practise today to keep it."
 
 ## 4. How it works (explained simply)
@@ -43,7 +43,7 @@
 |---|---|
 | Routes | `POST /api/friends/invite`, `GET /api/friends/invite/:code`, `POST /api/friends/accept`, `GET /api/friends`, `POST /api/friends/remove` |
 | Limits | 100 friends; 5 open invites; invite 20/day; accept 20/hour; preview 60/hour |
-| Switch | `FRIENDS=0` (server, 404) and the app hides the screens |
+| Switch | Off by default. `FRIENDS=1` turns it on; unset or `0` = every route 404 and the app hides the screens |
 | Deletion | eraser in `server/erase.js`: pairs and invites of the account go |
 
 ## 5. Decisions the OWNER must make (recommended answer built)
@@ -69,7 +69,7 @@
 ## 9. Risks and how to undo
 - Adults contacting minors: no messaging exists; minor rules on the server; reports still go to moderation.
 - Spam invites: limits above; invites expire.
-- Undo: `FRIENDS=0`; data kept.
+- Undo: remove `FRIENDS=1` (or set `FRIENDS=0`); data kept.
 
 ## 10. Production checklist
 - No phone numbers, real names or last-seen times are ever returned. Codes: 10 random characters.
