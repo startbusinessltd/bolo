@@ -344,11 +344,11 @@ async function main() {
   {
     const { ctx, page } = await phone(seedFor(T));
     await open(page, '/community');
-    const ok = await waitFor(async () => /Three quick things first|Start matching|Talk to a learner/.test((await mainText(page)) || ''), 30000);
+    const ok = await waitFor(async () => /Three quick things first|Start matching|Talk to a learner|पहले तीन छोटी चीज़ें|मैच ढूँढना शुरू करें/.test((await mainText(page)) || ''), 30000);
     const s = await store(page);
     check('store: the gate is off (no age from the server)', s.ageGate === false && s.ageBand === '', { g: s.ageGate, b: s.ageBand });
     check('call lobby: today\'s setup screen, no safe-mode card', ok && !(await has(page, '[data-testid=minor-calls]')), await mainText(page));
-    check('call lobby: the old "Confirm you are 18 or older" step is back', /Confirm you are 18 or older/.test(await mainText(page)));
+    check('call lobby: the old "Confirm you are 18 or older" step is back', /Confirm you are 18 or older|पक्का करें कि आप 18 साल या उससे बड़े हैं/.test(await mainText(page)));
     await open(page, '/leaderboard');
     await waitFor(async () => /Top learners/.test((await mainText(page)) || ''));
     check('leaderboard: the list, no safe-mode card', /Top learners/.test(await mainText(page)) && !(await has(page, '[data-testid=minor-board]')));
