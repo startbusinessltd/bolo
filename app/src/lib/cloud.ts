@@ -2,7 +2,7 @@
 // Safety rules: nothing is ever uploaded before this phone has first read the server's copy (`ready`), and two copies are
 // always merged, never overwritten. Every failure stays silent and keeps the local data.
 import { ApiError, api } from './api';
-import { useStore } from './store';
+import { cleanFixes, useStore } from './store';
 import { cleanCourse, mergeCourse } from './course/progress';
 
 export type Doc = Record<string, unknown>;
@@ -29,7 +29,11 @@ function betterSession(a: Obj, b: Obj): Obj {
   else if ((a.credited !== undefined) !== (b.credited !== undefined)) { if (b.credited !== undefined) { win = b; lose = a; } }
   return win.credited === undefined && lose.credited !== undefined ? { ...win, credited: lose.credited, ...(lose.xpCapped ? { xpCapped: true } : {}) } : win;
 }
+/** When a card or fix was last reviewed (FEAT-022 FSRS card), 0 = never / an old box card. */
+const lastOf = (c: unknown) => (isObj(c) ? num(c.last) : 0);
 function betterCard(a: Obj, b: Obj): Obj {
+  // FEAT-022: the copy reviewed last wins (its FSRS card is the newest); old box cards as before
+  if (lastOf(a.srs) !== lastOf(b.srs)) return lastOf(b.srs) > lastOf(a.srs) ? b : a;
   if (num(a.box) !== num(b.box)) return num(b.box) > num(a.box) ? b : a;
   return num(b.due) > num(a.due) ? b : a;
 }
@@ -74,6 +78,8 @@ export function mergeDocs(local: Doc, remote: Doc, opt: { localAt?: number; remo
   out.memory = uniq([...strs(R.memory), ...strs(L.memory)]).slice(0, MAX_MEMORY);
   out.sessions = unionById(arr(R.sessions), arr(L.sessions), betterSession).sort((a, b) => num(b.date) - num(a.date)).slice(0, MAX_SESSIONS);
   out.vocab = unionById(arr(R.vocab), arr(L.vocab), betterCard).sort((a, b) => num(b.added) - num(a.added)).slice(0, MAX_VOCAB);
+  // FEAT-022: corrections to review; a fix removed on one phone (well learned) may come back from the other until both sync: harmless
+  if (Array.isArray(L.fixes) || Array.isArray(R.fixes)) out.fixes = cleanFixes(unionById(arr(R.fixes), arr(L.fixes), (a, b) => (Math.max(num(b.at), lastOf(b.c)) > Math.max(num(a.at), lastOf(a.c)) ? b : a)));
   // FEAT-021: best stars, newest times, misses combined. A copy without `course` (an old server drops it) leaves the other intact.
   if (isObj(L.course) || isObj(R.course)) out.course = mergeCourse(L.course, R.course);
   return out;
@@ -103,6 +109,7 @@ function sanitize(d: unknown): Doc {
     out.sessions = o.sessions.filter((x) => isObj(x) && typeof x.id === 'string' && x.id).map((x) => ({ ...(x as Obj), transcript: arr((x as Obj).transcript) })).slice(0, MAX_SESSIONS);
   }
   if (isObj(o.course)) out.course = cleanCourse(o.course);
+  if (Array.isArray(o.fixes)) out.fixes = cleanFixes(o.fixes);
   return out;
 }
 
@@ -121,7 +128,7 @@ export function snapshotFromStore(keepTranscripts = KEEP_TRANSCRIPTS): Doc {
   return trimDoc({
     onboarded: s.onboarded, name: s.name, learnLang: s.learnLang, explainLang: s.explainLang, goals: s.goals, intensity: s.intensity, dailyGoal: s.dailyGoal,
     companionId: s.companionId, tutorVoice: s.tutorVoice, storyProgress: s.storyProgress, mastered: s.mastered, memory: s.memory, slots: s.slots, settings,
-    dna: s.dna, vocab: s.vocab, sessions: s.sessions, course: s.course,
+    dna: s.dna, vocab: s.vocab, sessions: s.sessions, course: s.course, fixes: s.fixes,
   }, keepTranscripts);
 }
 
@@ -134,7 +141,7 @@ export function applyToStore(doc: Doc): void {
   const d = sanitize(doc);
   const st = useStore.getState();
   const p: Obj = {};
-  for (const k of ['onboarded', 'name', 'learnLang', 'explainLang', 'companionId', 'tutorVoice', 'intensity', 'dailyGoal', 'storyProgress', 'goals', 'mastered', 'memory', 'slots', 'dna', 'vocab', 'sessions', 'course'] as const) {
+  for (const k of ['onboarded', 'name', 'learnLang', 'explainLang', 'companionId', 'tutorVoice', 'intensity', 'dailyGoal', 'storyProgress', 'goals', 'mastered', 'memory', 'slots', 'dna', 'vocab', 'sessions', 'course', 'fixes'] as const) {
     if (d[k] !== undefined) p[k] = d[k];
   }
   if (p.onboarded === false && st.onboarded) delete p.onboarded;        // a finished setup is never undone
@@ -155,7 +162,7 @@ const sameDoc = (a: Doc, b: Doc) => stable(trimDoc(sanitize(a), KEEP_TRANSCRIPTS
 
 function worthSaving(): boolean {
   const s = useStore.getState();
-  return s.sessions.length > 0 || s.vocab.length > 0 || s.memory.length > 0 || !!s.dna || s.onboarded || s.course.chosen || Object.keys(s.course.done).length > 0;
+  return s.sessions.length > 0 || s.vocab.length > 0 || s.fixes.length > 0 || s.memory.length > 0 || !!s.dna || s.onboarded || s.course.chosen || Object.keys(s.course.done).length > 0;
 }
 
 // ---------------------------------------------------------------- per-account state
