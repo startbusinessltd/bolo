@@ -50,6 +50,7 @@ In `/etc/bolo.env` (see `.env.example`, section "database"):
 | `MYSQL_URL` | `mysql://bolo_app:PASSWORD@127.0.0.1:3306/bolo` (or the parts below) | - |
 | `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_DATABASE` | the parts, used when `MYSQL_URL` is empty | `127.0.0.1`, `3306`, `bolo_app`, -, `bolo` |
 | `MYSQL_SSL` / `MYSQL_SSL_CA` | TLS: `on` (system CA list) / path to the provider's CA file | off |
+| `MYSQL_SERVER_PUBLIC_KEY` | path to the MySQL server's RSA public key file; needed without TLS, or the first login after every MySQL restart fails with `PUBLIC_KEY_RETRIEVAL_NOT_ALLOWED` (get it with `SHOW STATUS LIKE 'Caching_sha2_password_rsa_public_key'` or copy `public_key.pem` from the data folder) | none |
 | `MYSQL_POOL_MAX`, `MYSQL_QUEUE_LIMIT` | connections per process / waiting requests | `10`, `100` |
 | `MYSQL_CONNECT_TIMEOUT_MS`, `MYSQL_QUERY_TIMEOUT_MS` | timeouts | `5000`, `10000` |
 | `DB_MIGRATE` | `1` only for one migration run in production | unset |

@@ -1,5 +1,6 @@
 // Built-in English question bank for the /quiz/:id games, plus a loader that asks the tutor model for fresh
-// items (target language or extra variety) and silently falls back to this bank. Everything here is pure
+// items (target language or extra variety). Only English learners fall back to this bank; other languages
+// get an honest "could not load" result instead of English rounds. Everything here is pure
 // except `loadItems`, which calls `api.generate`.
 import { api, type Difficulty } from './api';
 import { SCENARIOS } from './data';
@@ -684,10 +685,15 @@ export interface LoadOpts {
   explainName: string;
   /** ask the model even for English (extra variety on a replay) */
   fresh?: boolean;
-  /** hard limit before the built-in bank is used */
+  /** time limit for one try of the model (a non-English game tries twice) */
   timeoutMs?: number;
 }
-export interface Loaded { items: QuizItem[]; source: 'ai' | 'bank'; /** language the round content is written in */ lang: string; }
+/**
+ * `source`: 'ai' = written by the model, 'bank' = the built-in set, 'none' = nothing could be loaded (items is empty).
+ * The built-in set is English, so it is only used for an English learner, and for the speaking games whose task is
+ * a topic or a photo and whose answer is spoken and judged in the learner's own target language.
+ */
+export interface Loaded { items: QuizItem[]; source: 'ai' | 'bank' | 'none'; /** language the round content is written in */ lang: string; }
 
 const LATIN = new Set(['en', 'es', 'fr', 'de']);
 const timeout = <T,>(p: Promise<T>, ms: number): Promise<T | null> => new Promise((resolve) => {
@@ -695,18 +701,8 @@ const timeout = <T,>(p: Promise<T>, ms: number): Promise<T | null> => new Promis
   p.then((v) => { clearTimeout(t); resolve(v); }, () => { clearTimeout(t); resolve(null); });
 });
 
-/**
- * Rounds for one game. Tries the tutor model when the target language is not English (or `fresh` is set); every
- * item is validated, and on a null / invalid / slow answer the built-in English bank is used instead. Never
- * rejects and never waits longer than `timeoutMs`.
- */
-export async function loadItems(gameId: string, difficulty: Difficulty, n: number, opts: LoadOpts): Promise<Loaded> {
-  const fam = familyOf(gameId);
-  const bank = (): Loaded => ({ items: pickItems(gameId, difficulty, n), source: 'bank', lang: 'en' });
-  if (!fam) return { items: [], source: 'bank', lang: 'en' };
-  const english = opts.lang === 'en';
-  // The picture game is tied to the built-in photos; the daily topic stays the same all day for English.
-  if (gameId === 'picture' || (english && (!opts.fresh || gameId === 'daily'))) return bank();
+/** One try at the model: exactly `n` valid, distinct items, or as many as came back valid. Never rejects. */
+async function askModel(gameId: string, fam: Family, difficulty: Difficulty, n: number, opts: LoadOpts): Promise<QuizItem[]> {
   try {
     const system = brief(gameId, fam, difficulty, n + 2, opts.langName, opts.explainName);
     const data = await timeout(api.generate<{ items?: unknown }>(system, `Write the ${n + 2} items now. Seed: ${Math.random().toString(36).slice(2, 8)}.`, 0.9), opts.timeoutMs ?? 9000);
@@ -719,12 +715,38 @@ export async function loadItems(gameId: string, difficulty: Difficulty, n: numbe
       seen.add(key); items.push(it);
       if (items.length === n) break;
     }
-    if (items.length === n) return { items, source: 'ai', lang: opts.lang };
-    // English can be topped up from the bank; another language cannot be mixed with English rounds.
-    if (english && items.length) {
+    return items;
+  } catch { return []; }
+}
+
+/**
+ * Rounds for one game. Tries the tutor model when the target language is not English (or `fresh` is set); every
+ * item is validated. English: a null / invalid / slow answer is topped up or replaced from the built-in English bank.
+ * Any other language: the model is tried twice, and if both fail the result is `source: 'none'` with no items, so the
+ * screen can say so honestly. A non-English learner never gets English written rounds (the speaking games, whose
+ * answer is in the target language, are the one exception). Never rejects.
+ */
+export async function loadItems(gameId: string, difficulty: Difficulty, n: number, opts: LoadOpts): Promise<Loaded> {
+  const fam = familyOf(gameId);
+  const bank = (): Loaded => ({ items: pickItems(gameId, difficulty, n), source: 'bank', lang: 'en' });
+  if (!fam) return { items: [], source: 'none', lang: opts.lang };
+  const english = opts.lang === 'en';
+  // The picture game is tied to the built-in photos; the daily topic stays the same all day for English.
+  if (gameId === 'picture' || (english && (!opts.fresh || gameId === 'daily'))) return bank();
+  let items = await askModel(gameId, fam, difficulty, n, opts);
+  if (items.length === n) return { items, source: 'ai', lang: opts.lang };
+  if (english) {
+    // English can be topped up from the bank.
+    if (items.length) {
       const rest = pickItems(gameId, difficulty, n).filter((b) => !items.some((a) => JSON.stringify(a) === JSON.stringify(b))).slice(0, n - items.length);
       if (items.length + rest.length === n) return { items: shuffle([...items, ...rest]), source: 'ai', lang: 'en' };
     }
-  } catch { /* fall back below */ }
-  return bank();
+    return bank();
+  }
+  // Another language cannot be mixed with English rounds: try the model once more.
+  items = await askModel(gameId, fam, difficulty, n, opts);
+  if (items.length === n) return { items, source: 'ai', lang: opts.lang };
+  // Speaking games: the task is a topic, the answer is spoken and judged in the target language.
+  if (fam === 'speak') return bank();
+  return { items: [], source: 'none', lang: opts.lang };
 }

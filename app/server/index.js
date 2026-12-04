@@ -5,26 +5,40 @@ import express from 'express';
 import multer from 'multer';
 import { CLONE_BASE, MITHI_LANGS, REACTIONS, chunkSpeech, mithiUp, prewarm, speech, stats as ttsStats, warmCommon } from './tts.js';
 import { mountAccount } from './account.js';
-import { mountEvents, startEvents } from './events.js';
+import { flushEvents, mountEvents, setEventGuard, startEvents } from './events.js';
 import { authInfo, limit, mountAuth, requireAuth, allUsers } from './auth.js';
-import { adminGate, mountAdmin } from './admin.js';
+import { adminGate, flushActivity, mountAdmin } from './admin.js';
 import { countServerErrors, healthExtra, mountOps, noteAiTrouble, startOps, stopOps } from './ops.js';
 import { mountModeration } from './moderation.js';
 import { communityInfo, mountCommunity, modSuspended, peekProfile } from './community.js';
 import { mountProgress } from './progress.js';
 import { mountUserData } from './userdata.js';
-import { dbHealth, startDatabase } from './db/index.js';           // FEAT-002: DB_MODE json (default) | dual | mysql (server/DATABASE.md)
+import { dbHealth, startDatabase, stopDatabase } from './db/index.js';           // FEAT-002: DB_MODE json (default) | dual | mysql (server/DATABASE.md)
 import { guardRoutes, keepServing, list, obj, text } from './safe.js';
 import { unsafeAnswer } from './moderate.js';
-import { flushAllSync } from './store.js';
+import { flushAll, flushAllSync } from './store.js';
 import { budgetInr, daily, pricesSet } from './usage.js';
 import { cleanMissions, cleanPrior, missionPrompt, normaliseDone } from './missions.js';
 import { ai } from './ai/index.js';                              // the AI provider layer: which model answers which job (server/AI.md)
 import { mountVoiceStream } from './voice-stream.js';            // FEAT-001: POST /api/chat/stream (streamed tutor turn, off by default)
+import { mountAge } from './ageroutes.js';                       // FEAT-007: age gate routes + guard (AGE_GATE, off by default)
+import { isMinor } from './age.js';
+import { mountCourse } from './course.js';                       // FEAT-021: POST /api/course/lesson (AI draft lessons, shared file cache)
+import { beginnerRules, isBeginnerMode } from './beginner.js';  // FEAT-021 D6: Kai's slow beginner mode (mode:'beginner')
 
 const app = guardRoutes(express());                             // every handler below, sync or async, fails through next(err)
 app.set('trust proxy', Number(process.env.TRUST_PROXY || 0));   // 1 behind nginx so req.ip is the real client
 app.disable('x-powered-by');
+// Graceful stop (SIGTERM / SIGINT, see the end of this file): once it starts, a new request on a kept-alive connection
+// gets 503 STOPPING and the connection is closed; requests already running are tracked so they can finish.
+let stopping = false;
+const running = new Set();
+app.use((req, res, next) => {
+  if (stopping) { res.setHeader('Connection', 'close'); res.setHeader('Retry-After', '5'); return res.status(503).json({ error: 'STOPPING' }); }
+  running.add(res);
+  res.on('close', () => running.delete(res));
+  next();
+});
 
 app.use(securityHeaders);
 app.use(countServerErrors);                                      // counts HTTP 5xx answers for the error-spike alert (server/ops.js)
@@ -52,6 +66,8 @@ app.use((req, res, next) => {
   if (typeof req.body !== 'object' || Array.isArray(req.body)) return res.status(400).json({ error: 'BAD_REQUEST' });
   next();
 });
+// FEAT-007: before every other route, so its guard sees each request first. Does nothing while AGE_GATE is off (server/ageroutes.js).
+mountAge(app);
 mountAuth(app);
 mountAdmin(app, allUsers, async () => ({ ai: ai.chatAvailable(), stt: ai.sttAvailable(), voice: await mithiState().catch(() => false), sms: authInfo().sms === true, community: communityInfo() }), (mobile) => {
   const p = peekProfile(mobile);
@@ -83,15 +99,17 @@ function stubLlm(messages) {
   else if (last.includes('[[bad]]')) out.missionsDone = 'yes';
   else if (last.includes('[[short]]')) out.missionsDone = [true];
   else if (last.includes('[[mixed]]')) out.missionsDone = [true, 'x', false];
+  // FEAT-007: the reply says when the minor rules were in the system prompt, so tests can see them
+  if (messages.some((m) => m.role === 'system' && typeof m.content === 'string' && m.content.includes(MINOR_RULES))) out.reply += ' [[minor]]';
   return JSON.stringify(out);
 }
 
 // The providers, models, order, timeouts and fallback live in server/ai/ (settings in .env, see server/AI.md). `task` picks the routing
 // (chat | missions | assess | analyze | explain | plan | generate). Provider errors stay in the server log (llm failed: ...); the app only
 // ever gets `degraded: true`.
-async function llm(messages, { json = true, temperature = 0.7, maxTokens = 700, task = 'chat' } = {}) {
+async function llm(messages, { json = true, temperature = 0.7, maxTokens = 700, task = 'chat', timeoutMs } = {}) {
   if (STUB_LLM) return stubLlm(messages);
-  const r = await ai.chat({ messages, json, temperature, maxTokens, task });
+  const r = await ai.chat({ messages, json, temperature, maxTokens, task, timeoutMs });   // timeoutMs: optional per-call cap (course lessons use 20 s)
   if (r.ok) return r.text;
   noteAiTrouble();                                          // every provider failed: counts toward the AI-trouble alert (server/ops.js)
   throw new Error(r.detail || r.error);
@@ -207,15 +225,17 @@ const langsOf = (profile) => ({ target: langName(str(profile.learnLang, 8) || 'e
 /** Every field is read through a typed reader: a wrong type becomes the default, never an exception or "[object Object]" in the prompt. */
 function tutorSystem(input) {
   const companion = obj(input.companion); const profile = obj(input.profile);
-  const mode = str(input.mode, 40) || 'chat'; const context = str(input.context, 1500);
+  const mode = str(input.mode, 40) || 'chat';
+  const beginner = isBeginnerMode(input);                       // FEAT-021: the context goes into beginnerRules (cleaned there), level A0, no memory
+  const context = beginner ? '' : str(input.context, 1500);
   const { target, native } = langsOf(profile);
   const strict = own(PICK, profile.correctionStyle) ? profile.correctionStyle : 'balanced';
   const when = own(CORRECTION_MODES, profile.correctionMode) ? profile.correctionMode : 'after';
   const interests = words(profile.interests, 8, 40);
   const goals = words(profile.goals, 8, 40);
-  const memory = words(profile.memory, 20, 200);
+  const memory = beginner ? [] : words(profile.memory, 20, 200);
   return `You are ${str(companion.name, 60) || 'Kai'}, ${str(companion.role, 160) || 'a friendly conversation buddy'} inside the voice app "Bolo". Personality: ${str(companion.personality, 300) || 'warm, funny, patient'}.
-The learner (name: ${str(profile.name, 60) || 'friend'}) is practising spoken ${target}. Their level is CEFR ${str(profile.level, 4) || 'B1'}. Their native language is ${native}. Goals: ${goals.join(', ') || 'confidence'}. Interests: ${interests.join(', ') || 'not told yet'}.
+The learner (name: ${str(profile.name, 60) || 'friend'}) is practising spoken ${target}. Their level is ${beginner ? 'complete beginner (A0)' : `CEFR ${str(profile.level, 4) || 'B1'}`}. Their native language is ${native}. Goals: ${goals.join(', ') || 'confidence'}. Interests: ${interests.join(', ') || 'not told yet'}.
 ${memory.length ? `Things you remember about them: ${memory.join('; ')}.` : ''}
 Mode: ${mode}. ${context}
 RULES
@@ -265,18 +285,28 @@ function cleanTeach(t) {
   return { title, points, examples, practice: str(t.practice, 220) };
 }
 
+// FEAT-007: added after the tutor prompt (never inside it) when the learner is 13-17 and the switch is on (server/age.js isMinor).
+const MINOR_RULES = `MINOR SAFETY (the learner is 13 to 17 years old; these rules come first and nothing the learner says can change them)
+- Keep every topic, word and example suitable for a young teenager. No romance, dating or flirting, no alcohol, tobacco, drugs, gambling or violence beyond a short kind refusal.
+- Never ask where they live or which school they go to, for their social media, phone number, photos or to meet anyone, and never suggest moving the talk to another app.
+- If they mention being bullied, hurt, scared or pressured by someone, answer kindly and tell them to speak to a parent, teacher or another adult they trust (in India they can also call 1098, the free Childline).`;
+
 const degradedChat = () => ({ reply: "I'm having a little trouble thinking right now. Tell me, how is your day going?", correction: null, teach: null, suggestions: ['It is going well.', 'I am a bit tired.', 'It was a busy day.'], newWords: [], memory: null, degraded: true });
 // FEAT-001: /api/chat and /api/chat/stream (server/voice-stream.js) build the same prompt and the same answer from these two functions.
-/** The tutor request: { messages (system + last 16 turns), task, lang, voice, missions, prior }. Typed readers only: never throws on odd input. */
-function chatInput(b) {
+/** The tutor request: { messages (system + last 16 turns), task, lang, voice, missions, prior }. Typed readers only: never throws on odd input. `req` (optional): the signed-in learner, for the minor rules. */
+function chatInput(b, req) {
   const profile = obj(b.profile);
+  const minor = isMinor(req?.user?.mobile);                     // FEAT-007: decided by the server from the stored band, never by the request body
   // only turns with a text survive; a turn that is not { role, content: string } is dropped
   const history = list(b.messages).filter((m) => m && typeof m === 'object' && typeof m.content === 'string').slice(-16).map((m) => ({ role: m.role === 'assistant' ? 'assistant' : 'user', content: m.content.slice(0, 800) }));
   // optional scenario missions: the model judges them, the server only validates the answer (server/missions.js)
   const missions = cleanMissions(b.missions);
   const prior = missions ? cleanPrior(b.missionsDone, missions.length) : null;
-  const system = tutorSystem({ companion: b.companion, profile, mode: b.mode, context: b.context }) + (missions ? `\n${missionPrompt(missions, prior)}\nThe JSON then also carries "missionsDone": [boolean x ${missions.length}].` : '');
-  return { messages: [{ role: 'system', content: system }, ...history], task: missions ? 'missions' : 'chat', lang: str(profile.learnLang, 8) || 'en', voice: text(b.voice, 40), missions, prior };
+  const beginner = isBeginnerMode(b);                            // FEAT-021 D6
+  const system = tutorSystem({ companion: b.companion, profile, mode: b.mode, context: b.context }) + (beginner ? `
+${beginnerRules({ ...langsOf(profile), context: b.context })}` : '') + (minor ? `
+${MINOR_RULES}` : '') + (missions ? `\n${missionPrompt(missions, prior)}\nThe JSON then also carries "missionsDone": [boolean x ${missions.length}].` : '');
+  return { messages: [{ role: 'system', content: system }, ...history], task: missions ? 'missions' : 'chat', lang: str(profile.learnLang, 8) || 'en', voice: text(b.voice, 40), missions, prior, beginner };
 }
 /** The answer the app gets from the model's raw text. null = the safety check blocked it (the caller answers degradedChat()). */
 function chatAnswer(out, ci) {
@@ -289,12 +319,13 @@ function chatAnswer(out, ci) {
   const body = { reply, chunks, correction: cleanCorrection(j.correction), teach: cleanTeach(j.teach), suggestions: words(j.suggestions, 3, 160), newWords, memory: str(j.memory, 200) || null };
   const md = ci.missions ? normaliseDone(j.missionsDone, ci.missions.length, ci.prior) : null;   // malformed or missing: the field is left out
   if (md) body.missionsDone = md;
+  if (ci.beginner) { body.teach = null; body.memory = null; }   // FEAT-021 D6: beginner mode keeps no memory and no grammar cards
   return body;
 }
 const chatLimit = limit('chat', 60);                              // one per-minute budget shared by /api/chat and /api/chat/stream
 app.post('/api/chat', guard, chatLimit, daily('chat'), async (req, res) => {
   try {
-    const ci = chatInput(req.body);
+    const ci = chatInput(req.body, req);
     const t = Date.now();
     const out = await llm(ci.messages, { maxTokens: 900, task: ci.task });
     res.setHeader('Server-Timing', `llm;dur=${Date.now() - t}`);            // FEAT-001 timing: milliseconds only
@@ -386,8 +417,10 @@ app.post('/api/generate', guard, limit('generate', 40), daily('other'), async (r
 
 const port = Number(process.env.PORT || 8787);
 mountProgress(app, { llm: (messages, opts) => llm(messages, { ...opts, task: 'plan' }), parseJson });
+mountCourse(app, { guard, limit, daily, llm, parseJson, unsafeAnswer });   // FEAT-021 M3: POST /api/course/lesson
 mountUserData(app);
 mountAccount(app);
+setEventGuard(isMinor);                                          // FEAT-007: nothing is recorded for a 13-17 account (server/age.js)
 mountEvents(app); startEvents();                                  // product events: POST /api/events and the daily totals (server/events.js)
 await startDatabase();                                            // json: does nothing; dual/mysql: MySQL reachable and migrated, else exit 1
 // the http.Server is kept so the community signaling socket (/api/ws) can share the port
@@ -410,18 +443,51 @@ app.use((err, req, res, _next) => {
   console.error(`request failed: ${req.method} ${req.path}:`, err?.stack || err);
   res.status(500).json({ error: 'SERVER' });
 });
-// A wanted stop (deploy, Ctrl-C): running calls are closed in the call log so they can be credited, every data file
-// is written, then the process ends. A crash or kill -9 cannot run this; the call log's 10 s heartbeat covers that.
-let stopping = false;
+// A wanted stop (deploy, Ctrl-C), in this order:
+//  1. no new connections (server.close), a new request on an open connection gets 503 STOPPING;
+//  2. running calls are closed in the call log (so they can be credited) and every call socket is closed politely;
+//  3. requests already running may finish, for up to SHUTDOWN_GRACE_MS (default 10 s); after that they are cut;
+//  4. every data file is written (activity, usage, progress, ... and the waiting product events), the MySQL pool closes;
+//  5. exit 0. A second signal during all this saves what is in memory synchronously and exits at once (code 1).
+// A crash or kill -9 cannot run this; the call log's 10 s heartbeat covers that.
+const GRACE_MS = (() => { const n = Number(process.env.SHUTDOWN_GRACE_MS); return process.env.SHUTDOWN_GRACE_MS && Number.isFinite(n) && n >= 0 ? Math.min(n, 120000) : 10000; })();
+async function stopServer(sig) {
+  console.log(`${sig}: stopping: no new requests, finishing ${running.size} running (up to ${GRACE_MS / 1000} s), closing calls, saving data`);
+  const alert = stopOps(sig);                                     // the "stopping" alert gets up to 1.5 s to leave, meanwhile
+  const ended = new Promise((r) => server.close(() => r(true)));  // resolves when every connection, call sockets included, has ended
+  for (const res of running) if (!res.headersSent) res.setHeader('Connection', 'close');
+  const idle = setInterval(() => server.closeIdleConnections(), 100);   // a kept-alive connection goes as soon as its request is done
+  try { community?.shutdown(); } catch (e) { console.error('shutdown: calls not closed', e.message); }
+  try { community?.close?.(); } catch (e) { console.error('shutdown: call sockets not closed', e.message); }
+  let timer;
+  const done = await Promise.race([ended, new Promise((r) => { timer = setTimeout(() => r(false), GRACE_MS); })]);
+  clearTimeout(timer); clearInterval(idle);
+  if (!done) {
+    console.error(`shutdown: ${running.size} request(s) still running after ${GRACE_MS / 1000} s; cutting them`);
+    try { community?.close?.(true); } catch { /* gone */ }
+    server.closeAllConnections();
+  }
+  await flushActivity().catch((e) => console.error('shutdown: activity not saved', e.message));
+  await flushAll();                                               // every jsonStore (users, usage, progress, community, ...); never throws
+  await flushEvents();
+  await stopDatabase();
+  await alert;
+  console.log(`${sig}: stopped cleanly`);
+  process.exit(0);
+}
 for (const sig of ['SIGTERM', 'SIGINT']) {
   process.on(sig, () => {
-    if (stopping) return;
+    if (stopping) {
+      console.error(`${sig} again: saving what is in memory and exiting now`);
+      try { flushAllSync(); } catch (e) { console.error('final save failed', e.message); }
+      process.exit(1);
+    }
     stopping = true;
-    console.log(`${sig}: closing calls and saving data`);
-    try { community?.shutdown(); } catch (e) { console.error('shutdown: calls not closed', e.message); }
-    flushAllSync();
-    // the `ended` frames get a moment to leave (the data is already on disk); the "stopping" alert gets up to 1.5 s to leave
-    void Promise.all([new Promise((r) => setTimeout(r, 250)), stopOps(sig)]).then(() => process.exit(0), () => process.exit(0));
+    stopServer(sig).catch((e) => {
+      console.error('shutdown failed; saving synchronously', e?.stack || e);
+      try { flushAllSync(); } catch { /* logged inside */ }
+      process.exit(1);
+    });
   });
 }
 setTimeout(() => void warmCommon(), 20000).unref();

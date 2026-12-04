@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ChevronsRight, CloudOff, Languages, Mic, RotateCcw, Timer, Turtle } from 'lucide-react';
+import { ChevronsRight, CloudOff, Languages, Mic, RotateCcw, Sprout, Timer, Turtle } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Orb, type OrbState } from '@/components/Orb';
@@ -7,6 +7,8 @@ import { Aurora, Button, Chip, Screen, Sheet, Skeleton, Wave, item, stagger } fr
 import { api, type Explain } from '@/lib/api';
 import { ASSESS_OPENERS, companionById, langByCode } from '@/lib/data';
 import { haptic, useStore, type Dna, type Turn } from '@/lib/store';
+import { BEGINNER_PATH } from '@/lib/config';
+import { useT } from '@/lib/i18n';
 import { speak, stopSpeaking, useConversation } from '@/lib/voice';
 import { DEFAULT_DNA, StepBar } from './parts/OnboardParts';
 
@@ -97,6 +99,18 @@ export default function Assessment() {
     useStore.getState().set({ dna });
     navigate('/dna', { replace: true });
   }, [navigate]);
+  const t = useT();   // FEAT-021 "Start from zero" strings: path.newBtn / path.newSub in src/locales
+  /**
+   * "I'm completely new" (FEAT-021): no level check, no level stored; the learner starts the beginner path. A learner who
+   * has finished setup goes straight to the path; during setup the remaining steps come first (the path needs a finished
+   * setup) and Home then shows the "Continue your course" card.
+   */
+  const beginner = () => {
+    if (done.current) return; done.current = true;
+    stop(); stopSpeaking();
+    useStore.getState().chooseBeginner();
+    navigate(useStore.getState().onboarded ? '/learn' : '/account', { replace: true });
+  };
   /** Go on without a level (none is saved; an earlier measured level stays as it is). */
   const later = () => navigate(useStore.getState().onboarded ? '/home' : '/account', { replace: true });
 
@@ -145,7 +159,16 @@ export default function Assessment() {
     <Screen back
       right={stage === 'intro' || live ? <button onClick={skip} className="min-h-[44px] px-2 text-[13px] font-display font-extrabold text-muted">Skip</button> : undefined}
       footer={
-        stage === 'intro' ? <Button icon={<Mic size={20} />} onClick={begin}>Start level check</Button>
+        stage === 'intro' ? (
+          <div className="flex flex-col gap-2.5">
+            <Button icon={<Mic size={20} />} onClick={begin}>Start level check</Button>
+            {BEGINNER_PATH && (
+              <Button variant="ghost" icon={<Sprout size={20} className="text-mint shrink-0" />} onClick={beginner} data-act="beginner" aria-describedby="beginner-sub" className="!h-auto py-2">
+                <span className="flex flex-col items-start text-left leading-tight"><span>{t('path.newBtn')}</span><span id="beginner-sub" className="text-[12px] font-sans font-semibold text-muted">{t('path.newSub')}</span></span>
+              </Button>
+            )}
+          </div>
+        )
           : live ? (
             <div className="flex gap-2">
               <Tile icon={<Turtle size={20} className="text-cyan" />} label="Slower" onClick={() => void c.replay()} />

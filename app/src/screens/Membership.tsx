@@ -8,9 +8,10 @@ import { COMPANIONS, PLANS } from '@/lib/data';
 import { haptic, useStore } from '@/lib/store';
 
 type PlanId = (typeof PLANS)[number]['id'];
-// Only things that exist in the app today (checked in the code): every language and companion, scenarios, stories, pronunciation heatmaps.
-const FEATURES = ['All languages and companions', 'Role-play scenarios', 'Stories and pronunciation heatmaps'];
-const LINES: Record<string, string> = { free: 'Voice practice with Bolo', pro: 'All languages · all companions · scenarios · stories · heatmaps', family: 'Same as Pro (shared seats are not built yet)' };
+// Only things that exist in the app today (checked in the code): every language and companion, scenarios, stories, and
+// pronunciation tips. The tips are a guess from the words the speech-to-text heard, not a sound analysis, so never sell them as more.
+const FEATURES = ['All languages and companions', 'Role-play scenarios', 'Stories and pronunciation tips'];
+const LINES: Record<string, string> = { free: 'Voice practice with Bolo', pro: 'All languages · all companions · scenarios · stories · pronunciation tips', family: 'Same as Pro (shared seats are not built yet)' };
 const TAG: Record<string, { text: string; cls: string }> = {
   pro: { text: 'Best', cls: 'text-amber' },
   };
@@ -111,7 +112,7 @@ export default function Membership() {
               <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 300, damping: 18, delay: 0.1 }} className="w-16 h-16 rounded-full grid place-items-center bg-mint/15 text-mint"><Check size={32} strokeWidth={2.5} /></motion.div>
               <h2 className="font-display font-extrabold text-2xl">{plan.name} demo is active</h2>
               <p className="text-muted max-w-[280px]">Everything is unlocked on this device. No money was charged.</p>
-              <Button className="mt-2" onClick={() => { setSheet(false); navigate(-1); }}>Continue</Button>
+              <Button className="mt-2" onClick={() => { setSheet(false); goBack(navigate); }}>Continue</Button>
             </motion.div>
           ) : (
             <motion.div key="ask" exit={{ opacity: 0 }} className="flex flex-col gap-4 pb-1">

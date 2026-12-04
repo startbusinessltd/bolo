@@ -245,7 +245,7 @@ async function main() {
     await clickText(page, '[role="dialog"] button', '^ठीक है$'); await sleep(800);
     const row = await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find((x) => /^(App language|ऐप की भाषा)/.test(x.textContent.trim())); return b ? { t: b.textContent.trim(), lang: b.querySelector('[lang]')?.lang } : null; });
     check('the row now reads "ऐप की भाषा · हिन्दी" (marked lang=hi)', !!row && row.t.startsWith('ऐप की भाषा') && row.t.endsWith('हिन्दी') && row.lang === 'hi', row);
-    const chips = await page.evaluate(() => [...document.querySelectorAll('[aria-label="Explanation language"] button[aria-pressed="true"]')].map((b) => b.textContent.trim()));
+    const chips = await page.evaluate(() => [...document.querySelectorAll('[aria-label="Explanation language"] button[aria-pressed="true"], [aria-label="समझाने की भाषा"] button[aria-pressed="true"]')].map((b) => b.textContent.trim()));
     check('the Profile "Explain in" chips follow (only हिन्दी pressed)', chips.length === 1 && chips[0] === 'हिन्दी', chips);
     // the change is saved to the account (synced field)
     let saved = null;

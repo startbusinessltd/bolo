@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **ID** | FEAT-007 |
-| **Status** | Not started |
+| **Status** | Built, but switched off (`AGE_GATE=0`). Waiting for the lawyer and the DLT consent template. Plan: [FEAT-007-PLAN.md](FEAT-007-PLAN.md) |
 | **Effort** | M (about 4-7 working days of engineering) plus legal advice time you cannot shorten |
 | **Priority** | Before public launch. The report lists "minors and DPDP" as risk #3 and a Play launch blocker. Decide the policy now even if you build later. |
 

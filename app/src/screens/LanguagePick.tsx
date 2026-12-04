@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Check, Mic, Play, Square, Users, Volume2 } from 'lucide-react';
+import { ArrowRight, Check, Mic, Play, Square, Volume2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Flag } from '@/components/Flag';
@@ -84,6 +84,9 @@ export default function LanguagePick() {
 
   const micLabel = { idle: '', listening: t('language.mic.listening'), thinking: t('language.mic.thinking'), miss: t('language.mic.miss'), denied: t('language.mic.denied') }[mic];
 
+  // A true fact about each language instead of a learner count: which voice reads it aloud.
+  const voiceTag = (l: Language) => t(l.mithi ? 'language.tag.mithi' : noPhoneVoice(l.code) ? 'language.tag.missing' : 'language.tag.phone');
+
   const tabs: { value: Tab; label: string }[] = [{ value: 'popular', label: t('language.tab.popular') }, { value: 'indian', label: t('language.tab.indian') }, { value: 'all', label: t('language.tab.all') }];
 
   return (
@@ -113,7 +116,7 @@ export default function LanguagePick() {
               <>
                 <span className="shrink-0 rounded-full ring-[5px] ring-white/25 shadow-[0_10px_24px_rgb(0_0_0/0.25)]"><Flag code={chosen.code} tag={chosen.tag} size={76} className="!ring-0" /></span>
                 <div className="min-w-0 flex-1 flex flex-col items-start gap-1.5">
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/20 text-white text-[11px] font-extrabold tracking-[0.06em] uppercase [html[lang=hi]_&]:text-[13px] [html[lang=hi]_&]:tracking-normal"><Users size={12} />{t('language.learners', { n: chosen.learners })}</span>
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/20 text-white text-[11px] font-extrabold tracking-[0.06em] uppercase [html[lang=hi]_&]:text-[13px] [html[lang=hi]_&]:tracking-normal"><Volume2 size={12} aria-hidden />{voiceTag(chosen)}</span>
                   <div className="font-display font-extrabold text-[24px] leading-tight text-white truncate max-w-full">{chosen.native}</div>
                   <button onClick={() => { haptic(); void speak(chosen.hello, { lang: chosen.code }); }} aria-label={t('language.hear', { hello: chosen.hello })}
                     className="max-w-full inline-flex items-center gap-2 min-h-[40px] pl-1 pr-3 rounded-full bg-black/25 text-white">
@@ -147,7 +150,7 @@ export default function LanguagePick() {
           {list.map((l) => {
             const on = l.code === sel;
             return (
-              <motion.button key={l.code} variants={item} whileTap={{ scale: 0.98 }} onClick={() => { haptic(); pick(l); }} aria-pressed={on} aria-label={t('language.rowAria', { name: nm(l), n: l.learners })}
+              <motion.button key={l.code} variants={item} whileTap={{ scale: 0.98 }} onClick={() => { haptic(); pick(l); }} aria-pressed={on} aria-label={t('language.rowAria', { name: nm(l), voice: voiceTag(l) })}
                 className={`w-full min-h-[64px] flex items-center gap-3.5 pl-2.5 pr-3.5 py-2.5 rounded-[20px] text-left border-2 transition-colors ${on ? 'bg-cyan/10 border-cyan' : 'glass !border-transparent'}`}>
                 <Flag code={l.code} tag={l.tag} size={40} />
                 <span className="flex-1 min-w-0 flex flex-col">

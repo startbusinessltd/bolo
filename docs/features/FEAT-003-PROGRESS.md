@@ -1,6 +1,6 @@
 # FEAT-003 progress: event and analytics pipeline (first release)
 
-Status: first release built and tested. Not yet switched on in the app (one line in `App.tsx` is waiting, see section 6).
+Status: done and switched on in the app (`useRouteEvents()` is in `App.tsx`), with the "Help improve Bolo" consent switch (2026-12-04).
 
 ## 1. The brief in 8 lines
 1. The owner cannot answer simple questions today: how many new people really talked, how many minutes were spoken, what AI costs per person.
@@ -41,5 +41,5 @@ Status: first release built and tested. Not yet switched on in the app (one line
 Real traffic, a real phone or Android build sending events, the `VITE_EVENTS=off` build itself (checked in the source only), real AI price lists, many days of real history (activation needs accounts older than 24 hours).
 
 ## 6. Still to do (small)
-- Add to `app/src/App.tsx` (inside the component that calls `useLocation()`): `import { useRouteEvents } from '@/lib/events';` and the line `useRouteEvents();`.
+- Done: added to `app/src/App.tsx` (inside the component that calls `useLocation()`): `import { useRouteEvents } from '@/lib/events';` and the line `useRouteEvents();`.
 - Owner decisions: see the report (definition of "activated", retention days, own tool or third party, a Privacy toggle).

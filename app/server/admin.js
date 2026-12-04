@@ -12,14 +12,19 @@ import { healthExtra, opsConfigured } from './ops.js';
 import { usageHistory } from './usage.js';
 import { productSummary } from './events.js';
 import { voiceSpeed } from './voice-stream.js';
+import { DATA, jsonStore } from './store.js';
 
-const DATA = process.env.DATA_DIR || path.resolve('data');
 const FILE = path.join(DATA, 'activity.json');
 const KEEP_DAYS = 90;
 const ADMIN_KEY = (process.env.ADMIN_KEY || '').trim();
 
-let act = { logins: [], days: {} };
-try { act = { logins: [], days: {}, ...JSON.parse(fs.readFileSync(FILE, 'utf8')) }; } catch { /* first run */ }
+// activity.json is a jsonStore like every other data file (store.js): a file that exists but cannot be read or parsed
+// stops the start (a copy is kept, nothing is overwritten), a good file is copied to activity.json.bak at start, and a
+// wanted stop (SIGTERM / SIGINT) writes it like the rest. Writes are atomic and one after the other.
+const actStore = jsonStore('activity.json', { logins: [], days: {} });
+const act = actStore.data;
+if (!Array.isArray(act.logins)) act.logins = [];
+if (!act.days || typeof act.days !== 'object' || Array.isArray(act.days)) act.days = {};
 
 /** India date of a moment, e.g. 2026-11-30. */
 export const istDay = (t = Date.now()) => new Date(t + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
@@ -31,7 +36,7 @@ function prune() {
   const cutDay = istDay(cut);
   for (const d of Object.keys(act.days)) if (d < cutDay) delete act.days[d];
 }
-/** tmp + fsync + rename, like store.js; Windows: a reader (backup, virus scanner) may hold the old file for a moment. */
+/** tmp + fsync + rename, like store.js (used for the leftover copies eraseActivity cleans). */
 async function writeAtomic(file, text) {
   const tmp = `${file}.tmp`;
   const fh = await fs.promises.open(tmp, 'w', 0o600);
@@ -43,18 +48,19 @@ async function writeAtomic(file, text) {
     }
   }
 }
-// Every write of activity.json goes through this chain, one after the other (the 30 s timer and an account deletion never
-// write the same .tmp at once). The text is taken when the write starts, so it always holds the latest memory.
-let actChain = Promise.resolve();
-function saveAct() {
-  const run = actChain.then(() => { prune(); return writeAtomic(FILE, JSON.stringify(act)); });
-  actChain = run.catch(() => {});
-  return run;
+/**
+ * Writes activity.json now (old entries pruned first). Throws when the write failed. The 30 s timer, an account deletion
+ * and the shutdown all go through the store's one write chain, so two writes never overlap; the text is taken when the
+ * write starts, so it always holds the latest memory.
+ */
+export async function flushActivity() {
+  dirty = false;
+  prune();
+  try { await actStore.flush(); } catch (e) { dirty = true; throw e; }
 }
 setInterval(() => {
   if (!dirty) return;
-  dirty = false;
-  saveAct().catch((e) => { dirty = true; console.error('activity save failed', e.message); });
+  flushActivity().catch((e) => console.error('activity save failed', e.message));
 }, 30000).unref();
 
 const caches = [];          // the admin page caches (filled by mountAdmin): emptied when an account is erased
@@ -76,7 +82,7 @@ export async function eraseActivity(mobile) {
     act.days[d] = list.filter((m) => m !== mobile); days++;
   }
   for (const c of caches) c.clear();
-  await saveAct();
+  await flushActivity();
   // copies of the file that may exist next to it: a copy made by hand or by a tool (.bak), a temp left by a crash (.tmp, .tmp-exit)
   for (const ext of ['.bak', '.tmp-exit']) {
     const f = `${FILE}${ext}`;

@@ -1,7 +1,9 @@
 import type { Correction, Dna, Gender, HeatWord, Medal, Privacy, Progress, Turn } from './store';
 import { soundProgress, tutorProfile, useStore, voiceOf } from './store';
 import type { Companion } from './data';
+import type { LessonFill } from './course/types';
 import { NEW_API, apiUrl, authHeaders, noteServer, sessionExpired } from './config';
+import { AGE_BLOCKS, CONSENT_VERSION, ageOff, applyAge, applyAgeBlock, applyRefused, tidyAge, type AgeInfo } from './age';
 
 /** 401 for the session that is still current = it expired. A late 401 for a session that was already replaced is ignored. */
 const expiredIf = (sent: Record<string, string>) => { if (sent.Authorization && sent.Authorization === authHeaders().Authorization) sessionExpired(); };
@@ -20,11 +22,20 @@ export async function timedFetch(url: string, init: RequestInit, ms = SLOW.test(
   catch { throw new ApiError(url, 0, { error: ac.signal.aborted ? 'TIMEOUT' : 'NETWORK' }); }
   finally { clearTimeout(t); }
 }
-async function answer<T>(url: string, r: Response): Promise<T> {
+/** The age and consent routes (FEAT-007). Their 404 means "the age gate is off", never "an older server". */
+const AGE_API = /^\/api\/me\/(age|consent\/)/;
+/**
+ * Read an answer. `sent` = the auth headers the request went out with. A 403 that names an age code (CONSENT_REQUIRED,
+ * AGE_REQUIRED, AGE_BLOCKED) is noted in the store (the app then moves to the age or consent screen) when it is for
+ * the session that is still current; it is an ordinary failure otherwise and never signs anyone out.
+ */
+async function answer<T>(url: string, r: Response, sent: Record<string, string> = authHeaders()): Promise<T> {
   const body = await r.json().catch(() => undefined) as unknown;
   // an older server answers the newer endpoints with its "no such page" 404 (not JSON)
-  if (NEW_API.test(url)) noteServer(r.status === 404 && body === undefined);
-  if (!r.ok) throw new ApiError(url, r.status, (body && typeof body === 'object' ? body : null) as { error?: string; retryIn?: number } | null);
+  if (NEW_API.test(url) && !AGE_API.test(url)) noteServer(r.status === 404 && body === undefined);
+  const err = (body && typeof body === 'object' ? body : null) as { error?: string; retryIn?: number } | null;
+  if (r.status === 403 && err && (AGE_BLOCKS as readonly string[]).includes(String(err.error)) && sent.Authorization && sent.Authorization === authHeaders().Authorization) applyAgeBlock(String(err.error));
+  if (!r.ok) throw new ApiError(url, r.status, err);
   if (body === undefined) throw new ApiError(url, r.status, { error: 'BAD_ANSWER' });
   return body as T;
 }
@@ -33,15 +44,30 @@ async function get<T>(url: string): Promise<T> {
   const auth = authHeaders();
   const r = await timedFetch(url, { headers: auth });
   if (r.status === 401) expiredIf(auth);
-  return answer<T>(url, r);
+  return answer<T>(url, r, auth);
 }
 
 async function post<T>(url: string, body: unknown): Promise<T> {
   const auth = authHeaders();
   const r = await timedFetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', ...auth }, body: JSON.stringify(body) });
   if (r.status === 401 && !url.startsWith('/api/auth/')) expiredIf(auth);
-  return answer<T>(url, r);
+  return answer<T>(url, r, auth);
 }
+
+/** POST to an age or consent route. A 404 there means the server's age gate is off: the store is told so and the call throws ApiError 404 'GATE_OFF'. */
+async function agePost<T>(url: string, body: unknown): Promise<T> {
+  const auth = authHeaders();
+  const r = await timedFetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', ...auth }, body: JSON.stringify(body) });
+  if (r.status === 401) expiredIf(auth);
+  if (r.status === 404) { if (auth.Authorization && auth.Authorization === authHeaders().Authorization) ageOff(); throw new ApiError(url, 404, { error: 'GATE_OFF' }); }
+  try { return await answer<T>(url, r, auth); } catch (e) {
+    // the server already has the answer (age set before, consent not needed any more): bring the store in step
+    if (e instanceof ApiError && e.status === 409 && (e.code === 'ALREADY_SET' || e.code === 'NOT_NEEDED')) void api.me().catch(() => null);
+    throw e;
+  }
+}
+/** True while the account that sent a request is still the one signed in. */
+const stillSignedIn = (auth: Record<string, string>) => !!auth.Authorization && auth.Authorization === authHeaders().Authorization;
 
 /** A failed API call. `code` is the server's short reason, e.g. 'BAD_NUMBER', 'WRONG_CODE', 'TOO_MANY', 'EXPIRED', 'SMS_FAILED'. `status` 0 = no answer arrived (code 'TIMEOUT' / 'NETWORK'). */
 export class ApiError extends Error {
@@ -66,8 +92,8 @@ const isResult = (v: unknown) => isObj(v) && isProgress(v.progress);
 const fin = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : 0);
 const text = (v: unknown) => (typeof v === 'string' ? v : '');
 /** A `Me` that passed `isMe`, with every other field forced to its promised type: an odd value reads as "not set", never as a crash. */
-const tidyMe = (me: Me): Me => ({
-  ...me, username: text(me.username), gender: (['male', 'female', 'other', 'na'] as string[]).includes(me.gender) ? me.gender : '', adult: me.adult === true, avatar: text(me.avatar),
+const tidyMe = ({ age, ...me }: Me): Me => ({
+  ...me, ...(tidyAge(age) ? { age: tidyAge(age) as AgeInfo } : {}), username: text(me.username), gender: (['male', 'female', 'other', 'na'] as string[]).includes(me.gender) ? me.gender : '', adult: me.adult === true, avatar: text(me.avatar),
   level: text(me.level), learnLang: text(me.learnLang), interests: Array.isArray(me.interests) ? me.interests.filter((x) => typeof x === 'string') : [],
   callReady: me.callReady === true, needsUsername: me.needsUsername === true, suspendedUntil: fin(me.suspendedUntil), ...(me.banned === true ? { banned: true } : {}),
 });
@@ -92,7 +118,9 @@ export interface Analysis { degraded?: boolean; tooShort?: boolean; fluency?: nu
 export interface Explain { title: string; rule: string; examples: string[]; tryThis: string; }
 
 // ---- v4: community identity, rewards, voices (shapes are fixed by CONTRACT-V4.md) ----
-export interface Me { /** present (true) only on an account that moderation has turned calls off for */ banned?: boolean; uid: string; username: string; gender: Gender; adult: boolean; avatar: string; level: string; learnLang: string; interests: string[]; privacy: Privacy; callReady: boolean; /** the username now gives the real name away: a new one must be chosen before calls work */ needsUsername?: boolean; suspendedUntil: number; }
+export interface Me { /** present (true) only on an account that moderation has turned calls off for */ banned?: boolean; uid: string; username: string; gender: Gender; adult: boolean; avatar: string; level: string; learnLang: string; interests: string[]; privacy: Privacy; callReady: boolean; /** the username now gives the real name away: a new one must be chosen before calls work */ needsUsername?: boolean; suspendedUntil: number;
+  /** FEAT-007: present only when the server's age gate is on. Absent = no age gate, the app behaves as before. */
+  age?: AgeInfo; }
 export interface PublicUser { uid: string; username: string; avatar: string; }
 export type ReportReason = 'harassment' | 'inappropriate' | 'spam' | 'underage' | 'personal_info' | 'other';
 export type Skill = 'vocabulary' | 'grammar' | 'pronunciation' | 'listening' | 'speaking' | 'conversation';
@@ -146,7 +174,36 @@ function sameAccount<T>(keep: (v: T) => T): (v: T) => T { const t = useStore.get
 
 export const api = {
   // -- community identity --
-  me: () => get<Me>('/api/me').then(must('/api/me', isMe)).then(tidyMe).then(sameAccount(keepMe)),
+  /** Also copies the age-gate state (`age`, FEAT-007) into the store; an answer without `age` turns the gate off. */
+  me: () => get<Me>('/api/me').then(must('/api/me', isMe)).then(tidyMe).then(sameAccount((me) => { applyAge(me.age); return keepMe(me); })),
+
+  // -- age gate and parent consent (FEAT-007). Each throws ApiError; 404 'GATE_OFF' = the server's gate is off (the store already says so). --
+  /**
+   * Send the birth month (1-12) and year. `{ age }` = saved (the store is updated: the app moves on, or to /consent).
+   * `{ erased: true }` = under 13: the server refused and erased the account (the store's `ageBand` is 'under13').
+   * Errors: 400 BAD_DATE, 409 ALREADY_SET, 429, 500 SERVER (send again to retry).
+   */
+  ageSubmit: async (year: number, month: number): Promise<{ age: AgeInfo; erased: false } | { age: null; erased: true }> => {
+    const url = '/api/me/age'; const auth = authHeaders();
+    const j = await agePost<{ age?: unknown; band?: unknown; erased?: unknown }>(url, { year, month });
+    if (isObj(j) && (j.erased === true || j.band === 'under13')) { if (stillSignedIn(auth)) applyRefused(); return { age: null, erased: true }; }
+    const a = isObj(j) ? tidyAge(j.age) : null;
+    if (!a) throw new ApiError(url, 200, { error: 'BAD_ANSWER' });
+    if (stillSignedIn(auth)) applyAge(a);
+    return { age: a, erased: false };
+  },
+  /** Send the consent code to the parent's 10-digit mobile. Errors: 400 BAD_NUMBER / SAME_NUMBER, 409 NOT_NEEDED / PARENT_LIMIT, 429 TOO_MANY (retryIn), 502/503 SMS_FAILED. `devCode` only on a dev server. */
+  consentSend: (parentMobile: string) => agePost<{ ok: true; resendIn: number; devCode?: string }>('/api/me/consent/send', { parentMobile })
+    .then((j) => ({ ok: true as const, resendIn: fin(isObj(j) ? j.resendIn : 0), ...(isObj(j) && typeof j.devCode === 'string' && j.devCode ? { devCode: j.devCode } : {}) })),
+  /** Check the parent's code. `textVersion` = the consent wording shown (CONSENT_VERSION). Success updates the store (consent given: the app moves on). Errors: 400 EXPIRED / WRONG_CODE, 429, 409 NOT_NEEDED / CONSENT_TEXT_OLD. */
+  consentVerify: async (code: string, textVersion: string = CONSENT_VERSION): Promise<AgeInfo> => {
+    const url = '/api/me/consent/verify'; const auth = authHeaders();
+    const j = await agePost<{ age?: unknown }>(url, { code, textVersion });
+    const a = isObj(j) ? tidyAge(j.age) : null;
+    if (!a) throw new ApiError(url, 200, { error: 'BAD_ANSWER' });
+    if (stillSignedIn(auth)) applyAge(a);
+    return a;
+  },
   /** Save identity fields. Throws ApiError with code BAD_USERNAME / USERNAME_TAKEN. */
   saveMe: (p: Partial<Pick<Me, 'username' | 'gender' | 'adult' | 'avatar' | 'level' | 'learnLang' | 'interests' | 'privacy'>>) => post<Me>('/api/me', p).then(must('/api/me', isMe)).then(tidyMe).then(sameAccount((me) => { if (p.username !== undefined) useStore.getState().set({ pendingIdentity: false }); return keepMe(me); })),
   suggestUsernames: () => get<{ names: string[] }>('/api/username/suggest').then((j) => (Array.isArray(j?.names) ? j.names.filter((n) => typeof n === 'string') : [])).catch(() => [] as string[]),
@@ -195,7 +252,7 @@ export const api = {
       if (!isObj(b) || typeof b.rev !== 'number') throw new ApiError(url, 409, { error: 'BAD_ANSWER' });
       return { conflict: true, rev: b.rev, updatedAt: fin(b.updatedAt), data: isObj(b.data) ? b.data : null };
     }
-    const j = await answer<{ rev?: unknown; updatedAt?: unknown }>(url, r);
+    const j = await answer<{ rev?: unknown; updatedAt?: unknown }>(url, r, auth);
     if (!isObj(j) || typeof j.rev !== 'number') throw new ApiError(url, 200, { error: 'BAD_ANSWER' });
     return { ok: true, rev: j.rev, updatedAt: fin(j.updatedAt) };
   },
@@ -208,6 +265,26 @@ export const api = {
     const r = await timedFetch('/api/account/delete', { method: 'POST', headers: auth });
     if (r.status === 401) expiredIf(auth);
     if (r.status !== 200) throw new ApiError('/api/account/delete', r.status, null);
+  },
+
+  /**
+   * FEAT-021: one AI-written beginner lesson (`POST /api/course/lesson`, `ms` default 25 s). Never throws. `lesson` is NOT checked
+   * here (course/loader.ts runs validateFill). reason: the server's AI_FAILED / REFUSED / OFF, or LIMIT (429),
+   * OFFLINE (no answer), BAD_ANSWER, HTTP_<status>; OLD_SERVER = the server has no such route (404).
+   */
+  courseLesson: async (lang: string, explain: string, lessonId: string, ms = 25000): Promise<{ ok: true; lesson: LessonFill; cached: boolean } | { ok: false; reason: string }> => {
+    const url = '/api/course/lesson'; const auth = authHeaders();
+    let r: Response;
+    try { r = await timedFetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', ...auth }, body: JSON.stringify({ lang, explain, lessonId }) }, ms); }
+    catch { return { ok: false, reason: 'OFFLINE' }; }
+    if (r.status === 401) expiredIf(auth);
+    if (r.status === 404) return { ok: false, reason: 'OLD_SERVER' };
+    if (r.status === 429) return { ok: false, reason: 'LIMIT' };
+    if (!r.ok) return { ok: false, reason: `HTTP_${r.status}` };
+    const j = await r.json().catch(() => null) as unknown;
+    if (!isObj(j)) return { ok: false, reason: 'BAD_ANSWER' };
+    if (j.ok === true && isObj(j.lesson)) return { ok: true, lesson: j.lesson as unknown as LessonFill, cached: j.cached === true };
+    return { ok: false, reason: typeof j.reason === 'string' && /^[A-Z_]{1,24}$/.test(j.reason) ? j.reason : 'BAD_ANSWER' };
   },
 
   health: () => timedFetch('/api/health', {}).then((r) => r.json() as Promise<{ ok: boolean; llm: boolean; stt: boolean; mithi: boolean }>).catch(() => ({ ok: false, llm: false, stt: false, mithi: false })),

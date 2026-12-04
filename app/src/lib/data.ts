@@ -8,28 +8,27 @@ export interface Language {
   native: string;    // native script name
   hello: string;     // greeting spoken on tap
   tag: string;       // 2-letter badge
-  learners: string;
   group: 'popular' | 'indian';
   mithi: boolean;    // true = Mithi v2 Flash voice available
 }
 
 export const LANGUAGES: Language[] = [
-  { code: 'en', name: 'English', native: 'English', hello: 'Hello! Nice to meet you.', tag: 'EN', learners: '2.1M', group: 'popular', mithi: true },
-  { code: 'hi', name: 'Hindi', native: 'हिन्दी', hello: 'नमस्ते! आपसे मिलकर अच्छा लगा।', tag: 'HI', learners: '180K', group: 'indian', mithi: true },
-  { code: 'es', name: 'Spanish', native: 'Español', hello: '¡Hola! Mucho gusto.', tag: 'ES', learners: '840K', group: 'popular', mithi: false },
-  { code: 'fr', name: 'French', native: 'Français', hello: 'Bonjour ! Enchanté.', tag: 'FR', learners: '530K', group: 'popular', mithi: false },
-  { code: 'de', name: 'German', native: 'Deutsch', hello: 'Hallo! Schön, dich kennenzulernen.', tag: 'DE', learners: '390K', group: 'popular', mithi: false },
-  { code: 'ja', name: 'Japanese', native: '日本語', hello: 'こんにちは！はじめまして。', tag: 'JA', learners: '610K', group: 'popular', mithi: false },
-  { code: 'ko', name: 'Korean', native: '한국어', hello: '안녕하세요! 반갑습니다.', tag: 'KO', learners: '350K', group: 'popular', mithi: false },
-  { code: 'ar', name: 'Arabic', native: 'العربية', hello: 'مرحبا! تشرفت بلقائك.', tag: 'AR', learners: '220K', group: 'popular', mithi: false },
-  { code: 'ta', name: 'Tamil', native: 'தமிழ்', hello: 'வணக்கம்! உங்களை சந்தித்ததில் மகிழ்ச்சி.', tag: 'TA', learners: '95K', group: 'indian', mithi: true },
-  { code: 'te', name: 'Telugu', native: 'తెలుగు', hello: 'నమస్కారం! మిమ్మల్ని కలవడం ఆనందంగా ఉంది.', tag: 'TE', learners: '88K', group: 'indian', mithi: true },
-  { code: 'bn', name: 'Bengali', native: 'বাংলা', hello: 'নমস্কার! আপনার সাথে দেখা হয়ে ভালো লাগলো।', tag: 'BN', learners: '76K', group: 'indian', mithi: true },
-  { code: 'mr', name: 'Marathi', native: 'मराठी', hello: 'नमस्कार! तुम्हाला भेटून आनंद झाला.', tag: 'MR', learners: '64K', group: 'indian', mithi: true },
-  { code: 'kn', name: 'Kannada', native: 'ಕನ್ನಡ', hello: 'ನಮಸ್ಕಾರ! ನಿಮ್ಮನ್ನು ಭೇಟಿಯಾಗಿ ಸಂತೋಷವಾಯಿತು.', tag: 'KN', learners: '52K', group: 'indian', mithi: true },
-  { code: 'gu', name: 'Gujarati', native: 'ગુજરાતી', hello: 'નમસ્તે! તમને મળીને આનંદ થયો.', tag: 'GU', learners: '48K', group: 'indian', mithi: true },
-  { code: 'ml', name: 'Malayalam', native: 'മലയാളം', hello: 'നമസ്കാരം! കണ്ടതിൽ സന്തോഷം.', tag: 'ML', learners: '41K', group: 'indian', mithi: true },
-  { code: 'pa', name: 'Punjabi', native: 'ਪੰਜਾਬੀ', hello: 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ! ਤੁਹਾਨੂੰ ਮਿਲ ਕੇ ਖੁਸ਼ੀ ਹੋਈ।', tag: 'PA', learners: '37K', group: 'indian', mithi: true },
+  { code: 'en', name: 'English', native: 'English', hello: 'Hello! Nice to meet you.', tag: 'EN', group: 'popular', mithi: true },
+  { code: 'hi', name: 'Hindi', native: 'हिन्दी', hello: 'नमस्ते! आपसे मिलकर अच्छा लगा।', tag: 'HI', group: 'indian', mithi: true },
+  { code: 'es', name: 'Spanish', native: 'Español', hello: '¡Hola! Mucho gusto.', tag: 'ES', group: 'popular', mithi: false },
+  { code: 'fr', name: 'French', native: 'Français', hello: 'Bonjour ! Enchanté.', tag: 'FR', group: 'popular', mithi: false },
+  { code: 'de', name: 'German', native: 'Deutsch', hello: 'Hallo! Schön, dich kennenzulernen.', tag: 'DE', group: 'popular', mithi: false },
+  { code: 'ja', name: 'Japanese', native: '日本語', hello: 'こんにちは！はじめまして。', tag: 'JA', group: 'popular', mithi: false },
+  { code: 'ko', name: 'Korean', native: '한국어', hello: '안녕하세요! 반갑습니다.', tag: 'KO', group: 'popular', mithi: false },
+  { code: 'ar', name: 'Arabic', native: 'العربية', hello: 'مرحبا! تشرفت بلقائك.', tag: 'AR', group: 'popular', mithi: false },
+  { code: 'ta', name: 'Tamil', native: 'தமிழ்', hello: 'வணக்கம்! உங்களை சந்தித்ததில் மகிழ்ச்சி.', tag: 'TA', group: 'indian', mithi: true },
+  { code: 'te', name: 'Telugu', native: 'తెలుగు', hello: 'నమస్కారం! మిమ్మల్ని కలవడం ఆనందంగా ఉంది.', tag: 'TE', group: 'indian', mithi: true },
+  { code: 'bn', name: 'Bengali', native: 'বাংলা', hello: 'নমস্কার! আপনার সাথে দেখা হয়ে ভালো লাগলো।', tag: 'BN', group: 'indian', mithi: true },
+  { code: 'mr', name: 'Marathi', native: 'मराठी', hello: 'नमस्कार! तुम्हाला भेटून आनंद झाला.', tag: 'MR', group: 'indian', mithi: true },
+  { code: 'kn', name: 'Kannada', native: 'ಕನ್ನಡ', hello: 'ನಮಸ್ಕಾರ! ನಿಮ್ಮನ್ನು ಭೇಟಿಯಾಗಿ ಸಂತೋಷವಾಯಿತು.', tag: 'KN', group: 'indian', mithi: true },
+  { code: 'gu', name: 'Gujarati', native: 'ગુજરાતી', hello: 'નમસ્તે! તમને મળીને આનંદ થયો.', tag: 'GU', group: 'indian', mithi: true },
+  { code: 'ml', name: 'Malayalam', native: 'മലയാളം', hello: 'നമസ്കാരം! കണ്ടതിൽ സന്തോഷം.', tag: 'ML', group: 'indian', mithi: true },
+  { code: 'pa', name: 'Punjabi', native: 'ਪੰਜਾਬੀ', hello: 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ! ਤੁਹਾਨੂੰ ਮਿਲ ਕੇ ਖੁਸ਼ੀ ਹੋਈ।', tag: 'PA', group: 'indian', mithi: true },
 ];
 export const langByCode = (c: string) => LANGUAGES.find((l) => l.code === c) ?? LANGUAGES[0];
 /** English name of any language code, also ones Bolo does not teach ("or" → "Odia"). Never shows a raw code when the device knows the name. */
@@ -136,7 +135,7 @@ export const CEFR = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
 
 export const PLANS = [
   { id: 'free', name: 'Free', month: 0, year: 0, line: '15 min a week of voice · 1 language · 2 companions' },
-  { id: 'pro', name: 'Pro', month: 349, year: 2499, line: 'All languages · all companions · scenarios · stories · heatmaps', recommended: true },
+  { id: 'pro', name: 'Pro', month: 349, year: 2499, line: 'All languages · all companions · scenarios · stories · pronunciation tips', recommended: true },
   { id: 'family', name: 'Family', month: 599, year: 4999, line: '4 seats · Kids mode · parent view' },
 ] as const;
 

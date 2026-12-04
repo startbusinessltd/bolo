@@ -27,6 +27,9 @@ export async function mysqlOptions(overrides = {}) {
   let ssl;
   if (c.sslCa) ssl = { ca: await fs.promises.readFile(c.sslCa, 'utf8'), rejectUnauthorized: true };
   else if (['1', 'on', 'true', 'yes', 'required'].includes(c.ssl)) ssl = { rejectUnauthorized: true };
+  // Without TLS, MySQL 8 (caching_sha2_password) needs its RSA public key for the first login after each MySQL restart.
+  // mysql2 never fetches it over plain TCP (a fake key could steal the password), so we read the trusted key from disk.
+  if (c.serverPublicKey) base.serverPublicKey = await fs.promises.readFile(c.serverPublicKey, 'utf8');
   return { ...base, ...where, ...(ssl ? { ssl } : {}), ...overrides };
 }
 

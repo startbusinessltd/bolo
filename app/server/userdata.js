@@ -36,12 +36,22 @@ function flat(v, len = 300) {
   return out;
 }
 
+/** The reminder time: '' (no choice, the phone learns one) or 'HH:MM' with hours 00-23 and minutes 00/15/30/45; else undefined. */
+const cleanRemindTime = (v) => {
+  if (typeof v !== 'string') return undefined;
+  const m = /^(\d{2}):(\d{2})$|^$/.exec(v);
+  if (!m) return undefined;
+  if (v === '') return '';
+  return Number(m[1]) <= 23 && ['00', '15', '30', '45'].includes(m[2]) ? v : undefined;
+};
+
 const cleanSettings = (s) => {
   const o = obj(s); const out = {};
   put(out, 'correctionStyle', oneOf(o.correctionStyle, ['gentle', 'balanced', 'strict']));
   if (typeof o.correctionMode === 'string') out.correctionMode = text(o.correctionMode, 20);
   put(out, 'speed', num(o.speed, 0.5, 1.5));
-  for (const k of ['subtitles', 'emotionAdaptive', 'smartReminders']) if (typeof o[k] === 'boolean') out[k] = o[k];
+  for (const k of ['subtitles', 'emotionAdaptive', 'smartReminders', 'streakReminder']) if (typeof o[k] === 'boolean') out[k] = o[k];
+  put(out, 'remindTime', cleanRemindTime(o.remindTime));     // FEAT-005 v2: '' (learned time) or a real 'HH:MM'
   return out;                                                // no theme, no haptics: those belong to the phone
 };
 
@@ -97,6 +107,37 @@ function cleanSession(x, keepTranscript) {
   return s;
 }
 
+// FEAT-021 course progress: the same rules as cleanCourse in src/lib/course/progress.ts. Worst case about 6 KB.
+const LESSON_ID = /^u\d\dl\d$/, UNIT_ID = /^u\d\d$/, ITEM_ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+const COURSE_DONE_CAP = 60, COURSE_TALKS_CAP = 20, MISSES_CAP = 40, LESSON_SECS_MAX = 1800;
+/** { v:1, chosen, done: {lessonId: {stars 0-3, perfect, at, secs 0-1800}}, talks: {unitId: at}, misses: [{l,i,at}] newest 40 } */
+export function cleanCourse(c) {
+  const o = obj(c);
+  const out = { v: 1, chosen: o.chosen === true, done: {}, talks: {}, misses: [] };
+  let n = 0;
+  for (const [id, d] of Object.entries(obj(o.done))) {
+    if (n >= COURSE_DONE_CAP) break;
+    if (!LESSON_ID.test(id) || d === null || typeof d !== 'object' || Array.isArray(d)) continue;
+    out.done[id] = { stars: isNum(d.stars) ? clamp(Math.floor(d.stars), 0, 3) : 0, perfect: d.perfect === true,
+      at: num(d.at, 0) ?? 0, secs: isNum(d.secs) ? clamp(Math.round(d.secs), 0, LESSON_SECS_MAX) : 0 };
+    n++;
+  }
+  n = 0;
+  for (const [id, at] of Object.entries(obj(o.talks))) {
+    if (n >= COURSE_TALKS_CAP) break;
+    if (UNIT_ID.test(id) && isNum(at)) { out.talks[id] = num(at, 0); n++; }
+  }
+  const best = new Map();
+  for (const m of list(o.misses).slice(0, 400)) {
+    const p = obj(m);
+    if (typeof p.l !== 'string' || !LESSON_ID.test(p.l) || typeof p.i !== 'string' || p.i.length > 40 || !ITEM_ID.test(p.i) || !isNum(p.at)) continue;
+    const k = `${p.l}|${p.i}`; const at = num(p.at, 0);
+    if (!best.has(k) || at > best.get(k).at) best.set(k, { l: p.l, i: p.i, at });
+  }
+  out.misses = [...best.values()].sort((a, b) => b.at - a.at).slice(0, MISSES_CAP);
+  return out;
+}
+
 /** Everything the app may store, cut to type and size. Unknown keys are gone; a missing key stays missing. */
 export function cleanUserData(d) {
   const o = obj(d); const out = { v: 1 };
@@ -119,6 +160,7 @@ export function cleanUserData(d) {
     const newest = new Set(raw.map((s, i) => [i, num(obj(s).date, 0) ?? 0]).sort((a, b) => b[1] - a[1] || a[0] - b[0]).slice(0, TRANSCRIPT_SESSIONS).map((p) => p[0]));
     out.sessions = raw.flatMap((s, i) => { const c = cleanSession(s, newest.has(i)); return c ? [c] : []; });
   }
+  if (o.course !== undefined && o.course !== null && typeof o.course === 'object' && !Array.isArray(o.course)) out.course = cleanCourse(o.course);
   return out;
 }
 

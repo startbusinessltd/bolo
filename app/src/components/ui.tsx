@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useIsPresent, useSpring, useTransform, type HT
 import { ChevronLeft, Compass, Gamepad2, Home, Mic, Minus, PhoneCall, Plus, User } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useLocation, useNavigate, type NavigateFunction } from 'react-router-dom';
 import { micLevel } from '@/lib/voice';
 import { haptic } from '@/lib/store';
@@ -61,7 +62,7 @@ export function Screen({ children, footer, nav = false, back = false, title, rig
       {/* With the floating nav, the content keeps 86 px + the safe area free at the bottom so nothing sits behind it. */}
       <div className={`flex-1 min-h-0 ${scroll ? 'overflow-y-auto no-scrollbar' : 'overflow-hidden'} ${pad ? 'px-5' : ''} ${back || title || right ? '' : 'pt-[max(20px,env(safe-area-inset-top))]'} ${nav && !footer ? 'pb-[calc(96px+env(safe-area-inset-bottom))]' : ''}`}>{children}</div>
       {footer && <div className={`shrink-0 px-5 pt-3 ${nav ? 'pb-[calc(92px+env(safe-area-inset-bottom))]' : 'pb-[max(18px,env(safe-area-inset-bottom))]'}`}>{footer}</div>}
-      {nav && <BottomNav />}
+      {/* `nav` only keeps room at the bottom: the nav itself is drawn once by App, outside the page transition, so it never blinks or moves between tabs. */}
     </motion.main>
   );
 }
@@ -175,13 +176,25 @@ export function Slider({ value, min, max, step = 0.1, onChange, label }: { value
   return <input type="range" aria-label={label} min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} className="w-full h-11 accent-[rgb(var(--cyan))]" />;
 }
 
-/** Bottom sheet with drag-to-dismiss. */
+/**
+ * Bottom sheet with drag-to-dismiss. Drawn on the app stage (a portal), above the shared bottom nav; it slides away by
+ * itself when its screen is leaving, so it never stays over the next screen.
+ */
 export function Sheet({ open, onClose, children, title }: { open: boolean; onClose: () => void; children: ReactNode; title?: string }) {
-  return (
+  const routePresent = useIsPresent();
+  const stage = typeof document !== 'undefined' ? document.getElementById('stage') : null;
+  // Escape (a keyboard, a TV remote, a screen reader) closes the sheet too, like a tap on the dimmed backdrop
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
+  const sheet = (
     <AnimatePresence>
-      {open && (
+      {open && routePresent && (
         <>
-          <motion.div className="absolute inset-0 z-40 bg-black/55" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
+          <motion.div aria-hidden className="absolute inset-0 z-40 bg-black/55" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
           <motion.div role="dialog" aria-modal="true" aria-label={title} className="absolute left-0 right-0 bottom-0 z-50 rounded-t-[28px] bg-surface border-t border-ink/10 px-5 pt-3 pb-[max(20px,env(safe-area-inset-bottom))] max-h-[86%] overflow-y-auto no-scrollbar shadow-[0_-20px_60px_rgb(0_0_0/0.5)]"
             initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }} transition={{ type: 'spring', stiffness: 320, damping: 34 }} drag="y" dragConstraints={{ top: 0, bottom: 0 }} dragElastic={{ top: 0, bottom: 0.6 }} onDragEnd={(_, i) => { if (i.offset.y > 120 || i.velocity.y > 600) onClose(); }}>
             <div className="w-10 h-1.5 rounded-full bg-ink/20 mx-auto mb-4" />
@@ -192,6 +205,7 @@ export function Sheet({ open, onClose, children, title }: { open: boolean; onClo
       )}
     </AnimatePresence>
   );
+  return stage ? createPortal(sheet, stage) : sheet;
 }
 
 /** Live waveform bars. Pass a 0..1 MotionValue (defaults to the mic level). */
@@ -230,7 +244,7 @@ export function EmptyState({ icon, title, action, onAction }: { icon: ReactNode;
 export const TABS = [{ to: '/home', label: 'Home', Icon: Home }, { to: '/explore', label: 'Explore', Icon: Compass }, { to: '/tutor', label: 'Tutor', Icon: Mic }, { to: '/community', label: 'Call', Icon: PhoneCall }, { to: '/games', label: 'Games', Icon: Gamepad2 }, { to: '/profile', label: 'Profile', Icon: User }];
 /** The tab each route belongs to (first path segment → tab), so a sub-screen keeps its parent tab lit. */
 const TAB_OF: Record<string, string> = {
-  home: '/home', explore: '/explore', plan: '/home', progress: '/home', vocab: '/home', timeline: '/home', galaxy: '/home',
+  home: '/home', learn: '/home', explore: '/explore', plan: '/home', progress: '/home', vocab: '/home', timeline: '/home', galaxy: '/home',
   tutor: '/tutor', live: '/tutor', recap: '/tutor', voices: '/tutor', companion: '/tutor', scenario: '/tutor', story: '/tutor',
   community: '/community',
   games: '/games', quiz: '/games', game: '/games', leaderboard: '/games', rewards: '/games',

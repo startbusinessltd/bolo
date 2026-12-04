@@ -1,6 +1,6 @@
 // /quiz/:id — one screen for the six tap / voice engines: pick a difficulty, play the rounds, see the result.
 import { motion } from 'framer-motion';
-import { Gamepad2, Info, Play, RotateCcw, X } from 'lucide-react';
+import { Gamepad2, Info, Play, RotateCcw, WifiOff, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Aurora, Bar, Button, EmptyState, IconBadge, IconButton, Pill, Screen, Segmented, Sheet, Skeleton, Title, item as itemV, stagger } from '@/components/ui';
@@ -15,7 +15,7 @@ import { McqRound, OrderRound, SpellRound } from './parts/QuizRounds';
 import { SAY_PASS, SPEAK_PASS, SayRound, SpeakRound } from './parts/QuizVoice';
 import { QuizResult, type SaveState } from './parts/QuizResult';
 
-type Stage = 'setup' | 'loading' | 'playing' | 'result';
+type Stage = 'setup' | 'loading' | 'failed' | 'playing' | 'result';
 
 function rulesFor(game: QuizGame): string[] {
   const n = `${game.rounds} ${game.rounds === 1 ? 'round' : 'rounds'}`;
@@ -77,7 +77,8 @@ export default function Quiz() {
     setStage('loading'); setConfirm(false);
     const got = await loadItems(game.id, difficulty, game.rounds, { lang: learnLang, langName: language.name, explainName: langByCode(explainLang).name, fresh, timeoutMs: 9000 });
     if (!r.alive || my !== r.load) return;
-    if (!got.items.length) { setStage('setup'); return; }
+    // nothing could be written in the learner's language (and English rounds are never swapped in): say so honestly
+    if (!got.items.length) { setStage('failed'); return; }
     r.plays += 1; r.outcomes = []; r.runId = `quiz-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
     // the server only rewards a result that carries the ticket of this start; play goes on while it is fetched ('' = offline)
     r.ticket = api.startGame(game.id, difficulty);
@@ -143,7 +144,7 @@ export default function Quiz() {
   };
 
   const inGame = stage === 'playing' || stage === 'loading';
-  const back = () => { if (inGame) setConfirm(true); else navigate(-1); };
+  const back = () => { if (inGame) setConfirm(true); else if (stage === 'failed') setStage('setup'); else if ((window.history.state as { idx?: number } | null)?.idx) navigate(-1); else navigate('/games', { replace: true }); };
   const quit = () => { r.load++; stopListening(false); stopSpeaking(); setConfirm(false); navigate('/games', { replace: true }); };
 
   const current = items[index];
@@ -151,6 +152,8 @@ export default function Quiz() {
   const common = { lang: contentLang, voice, last, onDone };
   const footer = stage === 'setup'
     ? <Button icon={<Play size={18} />} onClick={start}>Start</Button>
+    : stage === 'failed'
+      ? <div className="space-y-3"><Button icon={<RotateCcw size={18} />} onClick={start}>Try again</Button><Button variant="ghost" onClick={() => navigate('/games', { replace: true })}>Back to games</Button></div>
     : stage === 'result'
       ? <div className="space-y-3"><ToneButton tone="mint" onClick={() => navigate('/games', { replace: true })}>Continue</ToneButton><Button variant="ghost" icon={<RotateCcw size={18} />} onClick={start} disabled={save.state === 'saving'}>Play again</Button></div>
       : undefined;
@@ -183,7 +186,7 @@ export default function Quiz() {
             </ol>
           </motion.div>
           {learnLang !== 'en' && game.id !== 'picture' && (
-            <motion.p variants={itemV} className="text-[13px] text-muted leading-snug flex items-start gap-2"><Info size={15} className="shrink-0 mt-0.5" />Rounds are written fresh in {language.name} when your coach is reachable. If not, this game uses its built-in English set.</motion.p>
+            <motion.p variants={itemV} className="text-[13px] text-muted leading-snug flex items-start gap-2"><Info size={15} className="shrink-0 mt-0.5" />{fam === 'speak' ? <>Topics are written fresh in {language.name} when your coach is reachable. If not, the topic is shown in English and you still answer in {language.name}.</> : <>Rounds are written fresh in {language.name} by your coach, so this game needs the internet.</>}</motion.p>
           )}
         </motion.div>
       )}
@@ -196,9 +199,16 @@ export default function Quiz() {
         </div>
       )}
 
+      {stage === 'failed' && (
+        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="pt-10 flex flex-col items-center text-center gap-4" role="alert">
+          <div className="w-16 h-16 rounded-full grid place-items-center bg-amber/10 text-amber hairline"><WifiOff size={26} /></div>
+          <div className="font-display font-extrabold text-[20px] leading-tight">Your {language.name} rounds did not load</div>
+          <p className="text-[15px] text-muted leading-snug max-w-[290px]">Your coach writes these rounds fresh in {language.name}, and it did not answer this time. Check your internet, then tap Try again. Nothing was lost.</p>
+        </motion.div>
+      )}
+
       {stage === 'playing' && current && (
         <div className="min-h-full flex flex-col pt-2">
-          {fellBack && index === 0 && fam !== 'speak' && <p className="text-[13px] text-amber leading-snug mb-3 flex items-start gap-2"><Info size={15} className="shrink-0 mt-0.5" />Fresh {language.name} rounds are not available right now, so this game is in English.</p>}
           {fellBack && index === 0 && fam === 'speak' && <p className="text-[13px] text-muted leading-snug mb-3 flex items-start gap-2"><Info size={15} className="shrink-0 mt-0.5" />The task is shown in English. Answer in {language.name}.</p>}
           {/* one round at a time: the keyed wrapper remounts the round, so its audio, mic and timers always stop first */}
           <motion.div key={`${run}-${index}`} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.22 }} className="flex-1 flex flex-col">

@@ -1397,7 +1397,8 @@ function pageActivity(root) {
 /* ---------- System ---------- */
 function pageSystem(root) {
   var tiles = h('div', { class: 'tiles' }), ai = h('section', { class: 'card', style: 'margin-top:18px' }), al = h('section', { class: 'card', style: 'margin-top:18px' }), files = h('section', { class: 'card', style: 'margin-top:18px' }), vs = h('section', { class: 'card', style: 'margin-top:18px' });
-  root.appendChild(tiles); root.appendChild(ai); root.appendChild(vs); root.appendChild(al); root.appendChild(files);
+  var ag = h('section', { class: 'card', style: 'margin-top:18px', id: 'agecard' });
+  root.appendChild(tiles); root.appendChild(ai); root.appendChild(vs); root.appendChild(ag); root.appendChild(al); root.appendChild(files);
   function tile(title, ok, value, fix, optional) {
     return h('div', { class: 'card tile' }, [h('div', { class: 'hd' }, [h('span', { class: 'sdot ' + (ok ? 'ok' : 'warn'), role: 'img', 'aria-label': ok ? 'Working' : 'Needs attention' }), title]), h('div', { class: 'st' }, value),
       !ok && fix ? h('div', { class: 'fix' }, [optional ? 'Optional. ' : 'How to fix: ', fix]) : null]);
@@ -1437,6 +1438,51 @@ function pageSystem(root) {
       var p = v.phases[r[0]]; vs.appendChild(h('div', { class: 'frow' }, h('div', null, [h('span', null, r[1]), h('span', { class: 'mut num' }, p.n ? 'p50 ' + ms(p.p50) + ' · p95 ' + ms(p.p95) : 'not measured')])));
     });
   }
+  /* FEAT-007 age gate: counts only, never a list of people. GET /api/admin/age answers 404 when AGE_GATE is off. */
+  function mask10(d) { return d.length >= 7 ? d.slice(0, 2) + 'xxxx' + d.slice(-4) : 'xxxx'; }
+  function tenDigits(v) { var d = String(v || '').replace(/\D/g, ''); if (d.length === 12 && d.slice(0, 2) === '91') d = d.slice(2); if (d.length === 11 && d.charAt(0) === '0') d = d.slice(1); return /^[6-9]\d{9}$/.test(d) ? d : ''; }
+  function optNum(v, sub) { return typeof v === 'number' && isFinite(v) ? [num(v), sub] : ['–', 'Not counted yet']; }
+  function drawAge(a) {
+    clear(ag);
+    if (!a) { ag.appendChild(h('h2', null, 'Age gate')); ag.appendChild(h('p', { class: 'mut', style: 'margin-top:10px' }, 'The age gate numbers could not be loaded.')); return; }
+    var on = a.gate === true;
+    ag.appendChild(h('div', { class: 'chead' }, [h('div', null, [h('h2', null, 'Age gate'), h('p', { class: 'sub' }, 'Counts only. Nobody is listed here.')]),
+      h('span', { class: 'badge ' + (on ? 'ok' : 'mute'), 'data-age': 'switch', style: 'margin-left:auto' }, on ? 'Switch: on' : 'Switch: off')]));
+    if (!on) {
+      ag.appendChild(h('p', { class: 'mut' }, ['The age gate is off. Everyone uses the app as before. To switch it on, set ', code('AGE_GATE=1'), ' in .env and restart. See DEPLOY.md.']));
+      return;
+    }
+    var c = a.counts || {}, k = a.consent || {};
+    var u13 = optNum(a.under13Erased, 'Under 13: account erased'), sms = optNum(a.consentSmsToday, 'Parent codes sent today'), drop = optNum(a.minorEventsDropped, 'Not recorded for minors');
+    ag.appendChild(h('div', { class: 'astats', 'data-age': 'counts' }, [
+      stat('18 and over', num(c['18+']), 'Use the app as before'),
+      stat('13-17 with consent', num(k.given), 'Minor safe mode'),
+      stat('13-17 waiting', num(k.pending), 'Waiting for a parent'),
+      stat('Not answered yet', num(c.unknown), 'Asked at next app open'),
+      stat('Under 13', u13[0], u13[1]),
+      stat('Consent SMS today', sms[0], sms[1]),
+      stat('Minors’ events dropped', drop[0], drop[1])]));
+    var inp = h('input', { class: 'field', id: 'agemob', type: 'tel', inputmode: 'numeric', autocomplete: 'off', maxlength: 14, placeholder: '10-digit mobile number', style: 'max-width:260px' });
+    var err = h('p', { role: 'alert', style: 'font-size:13px;margin-top:6px;color:var(--bad)' });
+    var go = h('button', { class: 'btn bad', type: 'submit' }, 'Reset age');
+    var form = h('form', { novalidate: true, 'data-age': 'reset', onsubmit: function (e) {
+      e.preventDefault(); err.textContent = '';
+      var d = tenDigits(inp.value);
+      if (!d) { err.textContent = 'Enter a 10-digit mobile number.'; inp.focus(); return; }
+      var m = mask10(d);
+      confirmBox('Reset the age for ' + m + '?', 'Their age answer and any parent consent are removed. The app asks their age again at the next open. This is written to the audit log.', 'Reset age', true).then(function (yes) {
+        if (!yes) return;
+        go.disabled = true; go.classList.add('busy');
+        call('/api/admin/age/reset', { mobile: d }).then(function (r) {
+          if (r.status === 200 && r.json.ok) { inp.value = ''; toast('Age reset for ' + m + '. The app will ask again.'); return refresh(); }
+          err.textContent = r.status === 404 && r.json.error === 'NO_USER' ? 'No account has that number.' : r.status === 404 ? 'The age gate is off.' : r.status === 400 ? 'Enter a 10-digit mobile number.' : 'The reset did not work. Try again.';
+        }, failed()).then(function () { go.classList.remove('busy'); go.disabled = false; });
+      });
+    } }, [h('label', { class: 'lbl', for: 'agemob' }, 'Fix a wrong age tap'), h('div', { style: 'display:flex;gap:10px;flex-wrap:wrap' }, [inp, go]), err]);
+    ag.appendChild(h('h3', { class: 'sec', style: 'margin-top:8px' }, 'Reset an account’s age'));
+    ag.appendChild(form);
+  }
+  function ageInfo() { return call('/api/admin/age').then(function (r) { return r.status === 200 ? r.json : r.status === 404 ? { gate: false } : null; }, function (e) { if (e && e.handled) throw e; return null; }); }
   var KINDS = [['started', 'Server started'], ['stopping', 'Server shutting down'], ['disk', 'Disk almost full'], ['errorSpike', 'Error spike'], ['aiTrouble', 'AI trouble'], ['uncaught', 'Unexpected error'], ['budget', 'Daily AI budget']];
   function drawAl(o) {
     clear(al);
@@ -1457,8 +1503,8 @@ function pageSystem(root) {
   }
   function opt(path) { return call(path).then(function (r) { return r.status === 200 ? r.json : null; }, function (e) { if (e && e.handled) throw e; return null; }); }
   function refresh() {
-    return Promise.all([call('/api/admin/system'), opt('/api/admin/ai-usage?days=30'), opt('/api/admin/ops'), opt('/api/admin/voice-speed?days=7')]).then(function (all) {
-      var s = all[0].json; clear(tiles); drawAi(all[1]); drawAl(all[2]); drawVs(all[3]);
+    return Promise.all([call('/api/admin/system'), opt('/api/admin/ai-usage?days=30'), opt('/api/admin/ops'), opt('/api/admin/voice-speed?days=7'), ageInfo()]).then(function (all) {
+      var s = all[0].json; clear(tiles); drawAi(all[1]); drawAl(all[2]); drawVs(all[3]); drawAge(all[4]);
       var D = s.disk, bk = s.lastBackupAt ? Date.parse(s.lastBackupAt) : NaN, bkOk = !isNaN(bk) && Date.now() - bk <= 36 * 3600000;
       [tile('AI chat', s.ai, s.ai ? 'On' : 'Off', ['Set ', code('GROQ_API_KEY'), ' or ', code('OPENROUTER_API_KEY'), ' in .env.']),
         tile('Speech to text', s.stt, s.stt ? 'On' : 'Off', ['Set ', code('GROQ_API_KEY'), ' in .env.']),

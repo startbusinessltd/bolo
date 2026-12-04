@@ -89,7 +89,7 @@ export function mountVoiceStream(app, { guard, chatLimit, chatInput, chatAnswer,
 
   app.post('/api/chat/stream', guard, on, chatLimit, daily('chat'), async (req, res) => {
     let ci;
-    try { ci = chatInput(req.body); } catch { return res.json(degradedChat()); }
+    try { ci = chatInput(req.body, req); } catch { return res.json(degradedChat()); }
     res.status(200);
     res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
     res.setHeader('Cache-Control', 'no-cache, no-transform');

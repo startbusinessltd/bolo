@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **ID** | FEAT-005 |
-| **Status** | Not started |
+| **Status** | In progress — local reminders built; v2 smart reminders planned (section 14); push (M5) later (2026-12-04) |
 | **Effort** | M (about 5-7 working days: local notifications 3 days, push 3-4 days) |
 | **Priority** | Do soon. The verification report calls the missing reminders the main retention gap (defect D4, major). Start with local notifications: no server needed. |
 
@@ -105,3 +105,55 @@ After:
 ## 13. Open questions
 - Does the Capacitor 8 local-notifications plugin need extra Gradle setup? (not verified here.)
 - Should the Rhythm "smart timing" claim be reworded until it is real?
+
+## 14. v2 plan: smart reminders (owner request 2026-12-04, "like Duolingo as a reference")
+
+We take the proven mechanics but keep Bolo's own tone: Kai is kind and never guilt-trips, and there are no mascot memes. Everything is **local** (no push server yet). Push (M5) stays a later step, because it needs a Firebase project from the owner.
+
+**What the learner gets**
+
+1. **Daily reminder at their time.** This exists today. When no slot is chosen, the time is learned from their last 14 days (the median hour of practice).
+2. **Streak at risk, 20:00.** It goes out only if they have not practised today and their streak is above 0, for example: "Your 6-day streak is safe with 2 minutes. Kai is ready." It is cancelled as soon as they practise.
+3. **Re-engagement ladder.** If they stop, reminders come 1, 2, 3, 5, 7 and 14 days after the last practice, **then they stop completely** (no spam). Any practice resets the ladder. The messages get gentler, ending with: "Whenever you're ready, Kai is here."
+4. **Personal, varied messages.**
+   - About 12 messages per kind, in English and Hindi, never the same message twice in a row.
+   - They are filled with the tutor's name, the streak, and the next beginner lesson ("Chai and food, lesson 2 is ready").
+   - They contain no personal data, because lock screens show them.
+5. **Streak freeze.**
+   - The learner earns 1 freeze for every 7-day streak and can hold at most 2.
+   - A freeze is used automatically on one missed day.
+   - The next app open shows "Your streak was saved by a freeze".
+   - Kept on the server side in `progress.js` (the streak's source of truth), with the phone showing it.
+6. **Celebrations.** Streak milestones (3, 7, 14, 30, 50, 100) are celebrated in the app, which exists today, and the next day's reminder mentions them.
+
+**Limits**
+
+- **Per day:** at most 2 notifications.
+- **Quiet hours:** 22:00-07:00.
+- **Minors (FEAT-007 band 13-17):** nothing after 20:30, and no streak-pressure wording.
+
+**Settings in Profile**
+
+- Reminders on/off.
+- Streak reminder on/off.
+- Time.
+- Ask for permission again if it was denied.
+
+**Measuring**
+
+- Events: `reminder_scheduled` (counts only), and `reminder_opened` with its kind.
+- The analytics opt-out applies.
+
+**Files (sequenced after FEAT-021 M4 frees `store.ts`):**
+
+- `src/lib/notify.ts` and the new `src/lib/reminderText.ts`
+- `server/progress.js` (freeze)
+- `src/lib/store.ts` (freeze display)
+- `src/screens/Profile.tsx` (after FEAT-007 M6)
+- `src/locales/*`
+- `qa/v7-reminders.mjs` (a pure scheduling test with a fake clock: ladder, cancel-on-practice, quiet hours, minors, max 2/day, freeze)
+
+**Cannot be verified here**
+
+- Delivery on Xiaomi, Vivo and Oppo phones, which kill background alarms (we will document a "battery: no restrictions" tip).
+- Real open rates.

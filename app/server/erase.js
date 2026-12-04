@@ -5,28 +5,41 @@
 // person's number, uid, username or event hash is still anywhere, so a forgotten store is caught by the test.
 //
 // Each eraser: async (mobile) => anything. Its in-memory part must run before its first await (so nothing can bring the
-// account back while the files are written), and it must be safe to call twice. The users file is NOT here: account.js
-// removes the account record first (every token dies) and writes users.json last, so a crash in between leaves the
-// account in place and the deletion can simply be repeated.
+// account back while the files are written), and it must be safe to call twice: when one store fails, the whole deletion
+// is run again later (by the app's retry), including the stores that already succeeded. The users file is NOT here:
+// account.js locks the account (its tokens are refused) while the erasers run, puts it back if any of them fails (the app
+// stays signed in and can retry), and writes users.json last, so a crash in between leaves the account in place and the
+// deletion can simply be repeated.
 //
 // Kept on purpose (not erased): the anonymous totals (events-daily.json, usage-history.json), the call log rows with the
 // person replaced by "deleted" (community.js), and for a banned person a keyed hash of the number (ban evasion, modcore.js).
 import { eraseActivity } from './admin.js';
 import { eraseCommunity } from './community.js';
+import { eraseConsent } from './consent.js';
 import { eraseEvents } from './events.js';
 import { eraseProgress } from './progress.js';
 import { eraseUsage } from './usage.js';
 import { eraseUserData } from './userdata.js';
 
-/** In this order. Add new stores at the end (before users.json, which account.js writes last). */
+/** In this order. Add new stores at the end, but before 'events', which must stay last (users.json is written by account.js, after all of them). */
 export const ERASERS = [
   ['community', eraseCommunity],   // community.json (+.bak), calls.json (+.bak), reports.jsonl, moderation.json, live sockets
   ['progress', eraseProgress],     // progress.json (+.bak)
   ['usage', eraseUsage],           // usage.json (+.bak): today's AI counters
   ['userdata', eraseUserData],     // userdata.json (+.bak): the saved learner document
-  ['events', eraseEvents],         // events/YYYY-MM-DD.jsonl: raw product events, by keyed hash
   ['activity', eraseActivity],     // activity.json (+.bak/.tmp copies): admin sign-in log and "used the app" days
+  ['consent', eraseConsent],       // FEAT-007 parent consent: pending codes and send counters (memory); the consent record itself is in users.json
+  ['events', eraseEvents],         // events/YYYY-MM-DD.jsonl: raw product events, by keyed hash  (runs last of the erasers above: it also clears the analytics opt-out, so a failed delete before it keeps that choice)
 ];
+
+// TEST HOOK, never active in production: with BOLO_TEST_ERASE_FAIL=<store name> and NODE_ENV not "production", that
+// eraser runs normally and then fails, the first time only (qa/v6-shutdown.mjs checks a failed deletion can be retried).
+let testFail = process.env.NODE_ENV !== 'production' ? String(process.env.BOLO_TEST_ERASE_FAIL || '') : '';
+const run = (store, fn, mobile) => {
+  if (store !== testFail) return fn(mobile);
+  testFail = '';
+  return Promise.resolve(fn(mobile)).then(() => { throw new Error('test hook: forced failure'); });
+};
 
 /**
  * Erases one account from every store. All erasers are started in the order above, one call after the other, so all of
@@ -35,7 +48,7 @@ export const ERASERS = [
  */
 export async function eraseAccount(mobile) {
   const started = ERASERS.map(([store, fn]) => {
-    try { return [store, Promise.resolve(fn(mobile))]; } catch (e) { return [store, Promise.reject(e)]; }
+    try { return [store, Promise.resolve(run(store, fn, mobile))]; } catch (e) { return [store, Promise.reject(e)]; }
   });
   const done = await Promise.allSettled(started.map(([, p]) => p));
   const results = done.map((d, i) => (d.status === 'fulfilled' ? { store: started[i][0], ok: true } : { store: started[i][0], ok: false, error: d.reason?.message || String(d.reason) }));

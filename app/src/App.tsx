@@ -1,8 +1,9 @@
-import { AnimatePresence, MotionConfig, PresenceContext, useIsPresent, usePresence } from 'framer-motion';
+import { AnimatePresence, MotionConfig, PresenceContext, motion, useIsPresent, usePresence } from 'framer-motion';
 import { Suspense, lazy, useContext, useEffect, useLayoutEffect, useMemo, useRef, type ReactNode } from 'react';
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
-import { PLAY_BUILD, onSessionExpired } from '@/lib/config';
+import { BEGINNER_PATH, PLAY_BUILD, onSessionExpired } from '@/lib/config';
 import { useStore } from '@/lib/store';
+import { ageRoute } from '@/lib/age';
 
 import Splash from '@/screens/Splash';
 import Welcome from '@/screens/Welcome';
@@ -16,11 +17,11 @@ const LearningDna = lazy(() => import('@/screens/LearningDna'));
 const Account = lazy(() => import('@/screens/Account'));
 const CompanionSelect = lazy(() => import('@/screens/CompanionSelect'));
 const Rhythm = lazy(() => import('@/screens/Rhythm'));
-const Home = lazy(() => import('@/screens/Home'));
+const loadHome = () => import('@/screens/Home'); const Home = lazy(loadHome);
 const Live = lazy(() => import('@/screens/Live'));
 const Recap = lazy(() => import('@/screens/Recap'));
 const Vocab = lazy(() => import('@/screens/Vocab'));
-const Explore = lazy(() => import('@/screens/Explore'));
+const loadExplore = () => import('@/screens/Explore'); const Explore = lazy(loadExplore);
 const CompanionProfile = lazy(() => import('@/screens/CompanionProfile'));
 const ScenarioBrief = lazy(() => import('@/screens/ScenarioBrief'));
 const GameArena = lazy(() => import('@/screens/GameArena'));
@@ -28,28 +29,40 @@ const Story = lazy(() => import('@/screens/Story'));
 const Progress = lazy(() => import('@/screens/Progress'));
 const Timeline = lazy(() => import('@/screens/Timeline'));
 const Galaxy = lazy(() => import('@/screens/Galaxy'));
-const Profile = lazy(() => import('@/screens/Profile'));
+const loadProfile = () => import('@/screens/Profile'); const Profile = lazy(loadProfile);
 const Membership = lazy(() => import('@/screens/Membership'));
 const IncomingCall = lazy(() => import('@/screens/IncomingCall'));
 const Celebration = lazy(() => import('@/screens/Celebration'));
 const Identity = lazy(() => import('@/screens/Identity'));
 const VoiceSelect = lazy(() => import('@/screens/VoiceSelect'));
 const Privacy = lazy(() => import('@/screens/Privacy'));
-const Tutor = lazy(() => import('@/screens/Tutor'));
+const loadTutor = () => import('@/screens/Tutor'); const Tutor = lazy(loadTutor);
 const Plan = lazy(() => import('@/screens/Plan'));
-const CallLobby = lazy(() => import('@/screens/CallLobby'));
+const loadCallLobby = () => import('@/screens/CallLobby'); const CallLobby = lazy(loadCallLobby);
 const CallRoom = lazy(() => import('@/screens/CallRoom'));
-const Games = lazy(() => import('@/screens/Games'));
+const loadGames = () => import('@/screens/Games'); const Games = lazy(loadGames);
 const Quiz = lazy(() => import('@/screens/Quiz'));
 const Leaderboard = lazy(() => import('@/screens/Leaderboard'));
 const Rewards = lazy(() => import('@/screens/Rewards'));
+/* Age gate (FEAT-007): shown only while the server's age gate asks for them. */
+const AgeCheck = lazy(() => import('@/screens/AgeCheck'));
+const ParentConsent = lazy(() => import('@/screens/ParentConsent'));
+/* "Start from zero" beginner path (FEAT-021): only when the VITE_BEGINNER_PATH switch is on. */
+const loadLearnPath = () => import('@/screens/LearnPath'); const LearnPath = lazy(loadLearnPath);
+const Lesson = lazy(() => import('@/screens/Lesson'));
+const UnitTalk = lazy(() => import('@/screens/UnitTalk'));
 
 import { clearAccount, useServerSync } from '@/lib/sync';
 import { ErrorBoundary } from '@/components/Safety';
 import { applyNativeTheme } from '@/lib/nativeTheme';
 import { startReminders } from '@/lib/notify';
 import { useRouteEvents } from '@/lib/events';
-import { ONBOARD_ROUTES, goToLogin } from '@/components/ui';
+import { BottomNav, ONBOARD_ROUTES, TABS, goToLogin } from '@/components/ui';
+
+/** The tab screens' code, fetched in the background after sign-in so the first tap on a tab never flashes an empty screen. */
+const TAB_LOADERS = [loadHome, loadExplore, loadTutor, loadCallLobby, loadGames, loadProfile, ...(BEGINNER_PATH ? [loadLearnPath] : [])];
+/** Routes that show the bottom nav (the tab screens themselves, and the beginner path; a lesson and a unit talk have none). */
+const NAV_ROUTES = new Set([...TABS.map((t) => t.to), ...(BEGINNER_PATH ? ['/learn'] : [])]);
 
 function useTheme() {
   const theme = useStore((s) => s.settings.theme);
@@ -105,18 +118,34 @@ function useWhilePresent<T>(value: T): T {
   return kept.current;
 }
 
-/** Screens that need a signed-in user AND a finished onboarding. */
+/** Screens that need a signed-in user AND a finished onboarding. The age gate (FEAT-007) comes first; it is always null while the server's gate is off. */
 function Gate({ children }: { children: JSX.Element }) {
   const onboarded = useStore((s) => s.onboarded);
   const token = useStore((s) => s.token);
-  const to = useWhilePresent(!token ? '/login' : onboarded ? '' : '/welcome');
+  const age = useStore(ageRoute);
+  const to = useWhilePresent(!token ? '/login' : age || (onboarded ? '' : '/welcome'));
   return to ? <Navigate to={to} replace /> : children;
 }
 
-/** Onboarding steps after sign-in: need a session token only. */
+/** Onboarding steps after sign-in: need a session token only (and the age gate's leave, when it is on). */
 function Authed({ children }: { children: JSX.Element }) {
   const token = useStore((s) => s.token);
-  return useWhilePresent(!!token) ? children : <Navigate to="/login" replace />;
+  const age = useStore(ageRoute);
+  const to = useWhilePresent(!token ? '/login' : age || '');
+  return to ? <Navigate to={to} replace /> : children;
+}
+
+/**
+ * The age and consent screens: only for a signed-in learner the age gate sends there. Anyone else moves on: to the
+ * other age screen when that is the one needed, otherwise to where the app would have gone (home, or the setup step reached).
+ */
+function AgeOnly({ path, children }: { path: '/age' | '/consent'; children: JSX.Element }) {
+  const token = useStore((s) => s.token);
+  const age = useStore(ageRoute);
+  const onboarded = useStore((s) => s.onboarded);
+  const onboardAt = useStore((s) => s.onboardAt);
+  const to = useWhilePresent(!token ? '/login' : age === path ? '' : age || (onboarded ? '/home' : onboardAt || '/language'));
+  return to ? <Navigate to={to} replace /> : children;
 }
 
 export default function App() {
@@ -130,8 +159,17 @@ export default function App() {
   useEffect(() => onSessionExpired(() => { if (!useStore.getState().token) return; clearAccount(); goToLogin(navigate); }), [navigate]);
   // Remember the setup step a signed-in learner has reached, so closing the app does not send them back to step 1.
   const token = useStore((s) => s.token); const onboarded = useStore((s) => s.onboarded);
+  const ageTo = useStore(ageRoute);
   useEffect(() => { if (token && !onboarded && ONBOARD_ROUTES.includes(location.pathname) && useStore.getState().onboardAt !== location.pathname) useStore.getState().set({ onboardAt: location.pathname }); }, [token, onboarded, location.pathname]);
   const visitKey = useVisitKey(location.pathname);
+  // Once signed in, fetch the tab screens' code while the phone is idle.
+  useEffect(() => {
+    if (!token || !onboarded) return;
+    const t = window.setTimeout(() => { for (const load of TAB_LOADERS) load().catch(() => { /* offline: loads on first tap instead */ }); }, 800);
+    return () => window.clearTimeout(t);
+  }, [token, onboarded]);
+  // One bottom nav for all tab screens, outside the page transition: switching tabs changes only the page, the nav stays still.
+  const showNav = !!token && onboarded && !ageTo && NAV_ROUTES.has(location.pathname);
   return (
     <MotionConfig reducedMotion="user">
       <div className="h-full w-full grid place-items-center bg-[radial-gradient(circle_at_50%_0%,rgb(var(--surface2)/0.6),transparent_60%)]">
@@ -145,6 +183,8 @@ export default function App() {
               <Route path="/" element={<Splash />} />
               <Route path="/welcome" element={<Welcome />} />
               <Route path="/login" element={<Login />} />
+              <Route path="/age" element={<AgeOnly path="/age"><AgeCheck /></AgeOnly>} />
+              <Route path="/consent" element={<AgeOnly path="/consent"><ParentConsent /></AgeOnly>} />
               <Route path="/language" element={<Authed><LanguagePick /></Authed>} />
               <Route path="/goal" element={<Authed><Goal /></Authed>} />
               <Route path="/permission" element={<Authed><Permission /></Authed>} />
@@ -179,11 +219,21 @@ export default function App() {
               <Route path="/quiz/:id" element={<Gate><Quiz /></Gate>} />
               <Route path="/leaderboard" element={<Gate><Leaderboard /></Gate>} />
               <Route path="/rewards" element={<Gate><Rewards /></Gate>} />
+              {BEGINNER_PATH && <Route path="/learn" element={<Gate><LearnPath /></Gate>} />}
+              {BEGINNER_PATH && <Route path="/learn/talk/:unitId" element={<Gate><UnitTalk /></Gate>} />}
+              {BEGINNER_PATH && <Route path="/learn/:lessonId" element={<Gate><Lesson /></Gate>} />}
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
             </Suspense>
             </ErrorBoundary>
             </RouteLayer>
+          </AnimatePresence>
+          <AnimatePresence initial={false}>
+            {showNav && (
+              <motion.div key="nav" className="absolute inset-0 z-30 pointer-events-none" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
+                <BottomNav />
+              </motion.div>
+            )}
           </AnimatePresence>
           <ErrorBoundary onHome={() => useStore.getState().celebrate(null)}><Celebration /></ErrorBoundary>
         </div>

@@ -1,4 +1,11 @@
-// Daily "Kai is calling" reminders (FEAT-005, first release). LOCAL ONLY: the phone's own alarm clock rings, nothing is sent to any server.
+// Smart reminders (FEAT-005 v2, docs/features/FEAT-005-notifications.md section 14). LOCAL ONLY: the phone's own alarm clock rings,
+// nothing is sent to any server.
+//
+// What is scheduled (all one-off notifications, rebuilt on app start, resume, pause and every practice):
+//  - a reminder at the learner's time (chosen in Profile, else learned from recent practice, else 19:00) on the days
+//    1, 2, 3, 5, 7 and 14 after the last practice, then NOTHING until they practise again (the re-engagement ladder);
+//  - "streak at risk" at 20:00 on the day after a practice, if the streak is above 0 and the streak reminder is on;
+//  - at most 2 a day, never in quiet hours (22:00-07:00), and for a minor (13-17) nothing after 20:30 and no streak wording.
 //
 // Safety rules of this file:
 //  - nothing here runs at import time; every function is a safe no-op on the web and NEVER throws into the UI;
@@ -8,6 +15,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { companionById } from '@/lib/data';
 import { useStore, type Slot } from '@/lib/store';
+import { KIND_VARS, fillLine, pickLine, reminderLang, type ReminderKind, type ReminderLang } from '@/lib/reminderText';
 
 /** ALL notification and permission wording lives here, in one place, so the Hindi UI work (FEAT-004) can translate it. `{name}` = companion, `{slot}` = the slot word. */
 export const NOTIFY_TEXT = {
@@ -17,12 +25,14 @@ export const NOTIFY_TEXT = {
   /** the word that fills `{slot}` */
   slot: { morning: 'morning', lunch: 'lunch', night: 'night' } as Record<Slot['id'], string>,
   /** one calm line shown on our own screen BEFORE the phone's permission box */
-  why: 'Bolo will ask once to show notifications, so {name} can call at the times you choose. Reminders stay on your phone.',
+  why: 'Bolo will ask once to show notifications, so {name} can send a short nudge at your practice time. Reminders stay on your phone.',
   /** shown inline when the phone has notifications blocked for Bolo (no nagging, the choice stays saved) */
   denied: 'Reminders are off in your phone settings. Your choice is saved here.',
   /** Profile rows */
-  smartSub: 'A nudge at the times you chose',
-  smartSubRhythm: 'Notify me at these times',
+  smartSub: 'A short nudge at your practice time',
+  /** Rhythm (onboarding): the call slots above do NOT set the reminder time (FEAT-005 v2): Profile does, or it is learned */
+  smartRhythm: 'Reminders: a nudge at your practice time',
+  smartSubRhythm: 'Set the time in Profile, or Bolo learns it from when you practise',
   /** Android notification channel is created by the plugin with its own default name */
 } as const;
 
@@ -43,7 +53,14 @@ export interface Reminder {
 
 const ID: Record<Slot['id'], number> = { morning: 5101, lunch: 5102, night: 5103 };
 const SNOOZE_ID = 5110;
-const ALL_IDS = [ID.morning, ID.lunch, ID.night, SNOOZE_ID];
+/** v2 one-off reminders use 5200 + n (at most PLAN_MAX of them); 5101-5103 are the v1 repeating alarms, cancelled on every sync. */
+const PLAN_BASE = 5200;
+const PLAN_MAX = 16;
+const PLAN_IDS = Array.from({ length: PLAN_MAX }, (_, i) => PLAN_BASE + i);
+const OURS = [ID.morning, ID.lunch, ID.night, ...PLAN_IDS];
+const ALL_IDS = [...OURS, SNOOZE_ID];
+const ANCHOR_KEY = 'bolo-remind-anchor';
+const SENT_KEY = 'bolo-remind-sent';
 const ASKED_KEY = 'bolo-notify-asked';
 
 export type ReminderPermission = 'granted' | 'denied' | 'prompt' | 'unsupported';
@@ -119,37 +136,190 @@ export async function requestReminderPermission(): Promise<ReminderPermission> {
   } catch { return 'unsupported'; }
 }
 
+/* ---------- v2 plan: pure rules (exported for tests; `now` is a parameter so a fake clock can drive them) ---------- */
+
+/** Days after the last practice that get a reminder. After the last one: nothing, until they practise again. */
+export const LADDER = [1, 2, 3, 5, 7, 14] as const;
+export const DEFAULT_TIME = '19:00';
+export const RISK_TIME = '20:00';
+export const MAX_PER_DAY = 2;
+/** Quiet hours 22:00-07:00: the earliest and the latest minute of the day a reminder may ring. A minor: nothing after 20:30. */
+export const EARLIEST = 7 * 60;
+export const LATEST = 21 * 60 + 30;
+export const LATEST_MINOR = 20 * 60 + 30;
+
+export interface PlanInput {
+  /** the fake-able clock (ms) */
+  now: number;
+  /** signed in and the reminders switch is on */
+  on: boolean;
+  /** the 20:00 streak reminder switch */
+  streakOn: boolean;
+  /** last practice day on this phone, the store's "Y-M-D" key ('' = never practised) */
+  lastActiveDay: string;
+  /** used instead of lastActiveDay when the learner never practised (the day reminders were first set up) */
+  anchorDay?: string;
+  /** the real streak the app shows */
+  streak: number;
+  /** chosen "HH:MM" ('' = learn it) */
+  time: string;
+  /** recent practice start times (ms) */
+  practiceTimes: number[];
+  minor: boolean;
+  name: string;
+  lang: ReminderLang;
+  /** id of the message shown last (never repeated straight after) */
+  prevTextId?: string;
+}
+export interface Planned { id: number; at: Date; kind: ReminderKind; day: number; textId: string; title: string; body: string; }
+
+const keyOf = (d: Date) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+/** The store's "Y-M-D" day key as a local midnight, or null. */
+export function dayStart(key: string): Date | null {
+  const m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(key || '');
+  if (!m) return null;
+  const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+const midnight = (t: number) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d; };
+/** Whole calendar days from a to b (local midnights; daylight-saving safe). */
+const daysBetween = (a: Date, b: Date) => Math.round((b.getTime() - a.getTime()) / 86400000);
+const toMin = (t: string) => { const p = parseTime(t); return p ? p.hour * 60 + p.minute : null; };
+const toHHMM = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+
+/** A time moved out of quiet hours (and after 20:30 for a minor): earlier than 07:00 -> 07:00, later than the latest -> the latest. */
+export function clampTime(time: string, minor: boolean): string {
+  const m = toMin(time);
+  if (m === null) return clampTime(DEFAULT_TIME, minor);
+  return toHHMM(Math.min(minor ? LATEST_MINOR : LATEST, Math.max(EARLIEST, m)));
+}
+
+/**
+ * The learner's usual practice time: the median start time of their practice in the last 14 days, rounded down to the
+ * quarter hour. Needs at least 3 practices, else null (the caller uses 19:00).
+ */
+export function learnedTime(times: number[], now: number): string | null {
+  const recent = (Array.isArray(times) ? times : []).filter((t) => typeof t === 'number' && Number.isFinite(t) && t <= now && now - t <= 14 * 86400000);
+  if (recent.length < 3) return null;
+  const mins = recent.map((t) => { const d = new Date(t); return d.getHours() * 60 + d.getMinutes(); }).sort((a, b) => a - b);
+  const mid = mins.length % 2 ? mins[(mins.length - 1) / 2] : Math.floor((mins[mins.length / 2 - 1] + mins[mins.length / 2]) / 2);
+  return toHHMM(Math.floor(mid / 15) * 15);
+}
+
+/** The time the daily reminder rings: chosen, else learned, else 19:00; always outside quiet hours. */
+export function reminderTime(input: Pick<PlanInput, 'time' | 'practiceTimes' | 'now' | 'minor'>): string {
+  const chosen = parseTime(input.time) ? input.time.trim() : '';
+  return clampTime(chosen || learnedTime(input.practiceTimes, input.now) || DEFAULT_TIME, input.minor);
+}
+
+/** True when the Date's local time is allowed (outside quiet hours; a minor: not after 20:30). */
+export function allowedAt(d: Date, minor: boolean): boolean {
+  const m = d.getHours() * 60 + d.getMinutes();
+  return m >= EARLIEST && m <= (minor ? LATEST_MINOR : LATEST);
+}
+
+/**
+ * Every reminder to schedule from `now` on (sorted by time, ids 5200+). Empty when reminders are off.
+ * The ladder counts from the last practice day; a learner who practised today gets nothing more today.
+ */
+export function planReminders(input: PlanInput): Planned[] {
+  if (!input.on) return [];
+  const now = input.now;
+  const last = dayStart(input.lastActiveDay) || dayStart(input.anchorDay || '') || midnight(now);
+  const time = reminderTime(input);
+  const [dh, dm] = time.split(':').map(Number);
+  const [rh, rm] = RISK_TIME.split(':').map(Number);
+  const streak = Math.max(0, Math.floor(Number(input.streak) || 0));
+  const raw: { at: Date; kind: ReminderKind; day: number }[] = [];
+  for (const k of LADDER) {
+    const day = new Date(last.getFullYear(), last.getMonth(), last.getDate() + k);
+    const at = new Date(day.getFullYear(), day.getMonth(), day.getDate(), dh, dm, 0, 0);
+    const risk = k === 1 && streak > 0 && input.streakOn ? new Date(day.getFullYear(), day.getMonth(), day.getDate(), rh, rm, 0, 0) : null;
+    // the daily one is dropped when the 20:00 one is within the hour: one nudge, not two in a row
+    const keepDaily = !risk || Math.abs(at.getTime() - risk.getTime()) >= 3600000;
+    if (keepDaily) raw.push({ at, kind: k === 1 ? 'daily' : k === 14 ? 'last' : 'comeback', day: k });
+    // a minor gets the evening nudge without streak wording (FEAT-007: no streak pressure)
+    if (risk) raw.push({ at: risk, kind: input.minor ? 'daily' : 'risk', day: k });
+  }
+  const perDay = new Map<string, number>();
+  const kept = raw
+    .filter((r) => r.at.getTime() > now && allowedAt(r.at, input.minor))
+    .sort((a, b) => a.at.getTime() - b.at.getTime())
+    .filter((r) => { const k = keyOf(r.at); const n = perDay.get(k) || 0; if (n >= MAX_PER_DAY) return false; perDay.set(k, n + 1); return true; })
+    .slice(0, PLAN_MAX);
+  let prev = input.prevTextId || '';
+  return kept.map((r, i) => {
+    const seed = Math.floor(midnight(r.at.getTime()).getTime() / 86400000) + i;
+    const line = pickLine(r.kind, input.lang, seed, prev);
+    prev = line.id;
+    const all: Record<string, string | number> = { name: input.name, streak, next: streak + 1, days: r.day };
+    const vars = Object.fromEntries(KIND_VARS[r.kind].map((k) => [k, all[k]]));
+    const { title, body } = fillLine(line, vars);
+    return { id: PLAN_BASE + i, at: r.at, kind: r.kind, day: r.day, textId: line.id, title, body };
+  });
+}
+
 /* ---------- scheduling ---------- */
 
-/** Cancel our reminders (the three slot ones and a snooze). Safe on the web. */
+/** Cancel ALL our reminders (the plan, the old v1 alarms and a snooze). Safe on the web. Used when reminders are switched off or the learner signs out. */
 export async function cancelAllReminders(): Promise<void> {
   const p = (await plugin())?.p;
   if (!p) return;
   try { await p.cancel({ notifications: ALL_IDS.map((id) => ({ id })) }); } catch { /* nothing to cancel */ }
 }
 
-/**
- * Replace our scheduled reminders with one repeating daily notification per ON slot, at the slot time on the phone's local clock.
- * Inexact on purpose (Android `setAndAllowWhileIdle`): no SCHEDULE_EXACT_ALARM permission is needed, and Android may deliver a few minutes late
- * (in battery saver, up to ~10 minutes). Does nothing (returns false) if the permission is not granted: it never asks by itself.
- */
-export async function scheduleDailyReminders(slots: Slot[], companionName: string, text: typeof NOTIFY_TEXT = NOTIFY_TEXT): Promise<boolean> {
+const readJson = <T>(k: string, d: T): T => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v ?? d; } catch { return d; } };
+const writeJson = (k: string, v: unknown) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } };
+
+/** The message most recently delivered by an earlier schedule (the one with the latest time already past), so it is not repeated next. */
+function lastSentText(now: number): string {
+  const sent = readJson<[number, string][]>(SENT_KEY, []);
+  let best: [number, string] | null = null;
+  for (const x of Array.isArray(sent) ? sent : []) if (Array.isArray(x) && typeof x[0] === 'number' && x[0] <= now && (!best || x[0] > best[0])) best = [x[0], String(x[1])];
+  return best ? best[1] : '';
+}
+
+/** The plan for the store as it is now (`now` can be faked by tests). */
+export function planFromStore(now = Date.now()): Planned[] {
+  const s = useStore.getState();
+  const on = !!s.token && !!s.settings.smartReminders;
+  if (!on) return [];
+  let anchor = '';
+  if (!s.lastActiveDay) {
+    anchor = readJson<string>(ANCHOR_KEY, '');
+    if (!dayStart(anchor)) { anchor = keyOf(new Date(now)); writeJson(ANCHOR_KEY, anchor); }
+  }
+  return planReminders({
+    now, on, streakOn: s.settings.streakReminder !== false, lastActiveDay: s.lastActiveDay, anchorDay: anchor,
+    streak: s.streak, time: typeof s.settings.remindTime === 'string' ? s.settings.remindTime : '', practiceTimes: s.practiceTimes,
+    minor: s.ageGate && s.ageBand === '13-17', name: companionById(s.companionId).name, lang: reminderLang(s.explainLang), prevTextId: lastSentText(now),
+  });
+}
+
+async function schedulePlan(list: Planned[]): Promise<boolean> {
   const p = (await plugin())?.p;
   if (!p) return false;
   try {
     if (mapPermission((await p.checkPermissions()).display) !== 'granted') return false;
-    await cancelAllReminders();
-    const list = buildReminders(slots, companionName, text);
-    if (!list.length) return true;
-    await p.schedule({
-      notifications: list.map((r) => ({
-        id: r.id, title: r.title, body: r.body,
-        schedule: { on: { hour: r.hour, minute: r.minute }, allowWhileIdle: true },   // every day at HH:MM local time
-        extra: { route: r.route, slot: r.slot },
-      })),
-    });
+    await p.cancel({ notifications: OURS.map((id) => ({ id })) });            // the snooze the learner asked for stays
+    if (list.length) {
+      await p.schedule({
+        notifications: list.map((r) => ({
+          id: r.id, title: r.title, body: r.body,
+          schedule: { at: r.at, allowWhileIdle: true },                       // inexact on purpose: no exact-alarm permission
+          extra: { route: '/call', kind: r.kind },
+        })),
+      });
+    }
+    writeJson(SENT_KEY, list.map((r) => [r.at.getTime(), r.textId]));
     return true;
   } catch { return false; }
+}
+
+/** Legacy name (v1): now rebuilds the v2 plan from the store. false on the web or without permission. */
+export async function scheduleDailyReminders(_slots?: Slot[], _companionName?: string, _text?: typeof NOTIFY_TEXT): Promise<boolean> {
+  if (!(await plugin())) return false;
+  return schedulePlan(planFromStore());
 }
 
 /** "Call me in 15 minutes": one one-off reminder. No-op on the web or without permission. */
@@ -169,30 +339,33 @@ let lastSig = '';
 let chain: Promise<void> = Promise.resolve();
 let started = false;
 
-function snapshot() {
-  const s = useStore.getState();
-  const on = !!s.token && !!s.settings.smartReminders;   // signed in + the reminders switch
-  return { on, name: companionById(s.companionId).name, slots: on ? s.slots : ([] as Slot[]) };
-}
-
-/** Make the phone's alarms match the store right now (slots, the smart-reminders switch, sign-in, companion). Never asks for permission. */
+/**
+ * Make the phone's alarms match the store right now: the reminders switch, sign-in, practice, streak, time, companion,
+ * language and age. Off or signed out = everything of ours is cancelled. Never asks for permission.
+ */
 export function syncReminders(force = false): Promise<void> {
   if (!isNative()) return Promise.resolve();
   chain = chain.then(async () => {
     try {
-      const { name, slots } = snapshot();
-      const sig = JSON.stringify([name, buildReminders(slots, name).map((r) => [r.id, r.time])]);
+      const s = useStore.getState();
+      if (!s.token || !s.settings.smartReminders) {
+        if (force || lastSig !== 'off') { await cancelAllReminders(); if (!s.token) writeJson(ANCHOR_KEY, null); }
+        lastSig = 'off';
+        return;
+      }
+      const list = planFromStore();
+      const sig = JSON.stringify(list.map((r) => [r.id, r.at.getTime(), r.title, r.body]));
       if (!force && sig === lastSig) return;
-      if (!buildReminders(slots, name).length) { await cancelAllReminders(); lastSig = sig; return; }
-      lastSig = (await scheduleDailyReminders(slots, name)) ? sig : '';   // not granted yet: try again next time
+      lastSig = (await schedulePlan(list)) ? sig : '';                          // not granted yet: try again next time
     } catch { /* never reaches the UI */ }
   });
   return chain;
 }
 
 /**
- * Call ONCE at app start (App.tsx / sync). Reschedules, then keeps the alarms in step whenever slots, the reminders switch,
- * the companion or the sign-in change, and handles taps on a notification. Idempotent, never throws, does not block start-up.
+ * Call ONCE at app start (App.tsx). Reschedules, then keeps the alarms in step whenever the store changes (practice,
+ * settings, sign-in) and when the app comes back to the front or goes to the background (a new day), and handles taps
+ * on a notification. Idempotent, never throws, does not block start-up.
  */
 export function startReminders(): void {
   if (started || !isNative()) return;
@@ -202,6 +375,10 @@ export function startReminders(): void {
       const p = (await plugin())?.p;
       await p?.addListener('localNotificationActionPerformed', (a) => openFromNotification(a?.notification?.extra?.route));
     } catch { /* tap handling is optional */ }
+    try {
+      const { App } = await import('@capacitor/app');
+      await App.addListener('appStateChange', () => void syncReminders(true));   // open or close: the day may have changed
+    } catch { /* optional */ }
   })();
   let timer: number | undefined;
   try { useStore.subscribe(() => { window.clearTimeout(timer); timer = window.setTimeout(() => void syncReminders(), 400); }); } catch { /* ignore */ }

@@ -1,7 +1,8 @@
 // Account deletion and data export (Google Play data-deletion rule, India's DPDP Act), and the crash-report intake.
 import fs from 'node:fs';
 import path from 'node:path';
-import { exportUser, flushUsers, hasUser, limit, removeUser, requireAuth } from './auth.js';
+import { allUsers, exportUser, flushUsers, hasUser, limit, removeUser, requireAuth } from './auth.js';
+import { exportAge, exportConsent } from './age.js';
 import { exportCommunity } from './community.js';
 import { eraseAccount } from './erase.js';
 import { exportProgress } from './progress.js';
@@ -10,23 +11,48 @@ import { exportUserData } from './userdata.js';
 import { usageOf } from './usage.js';
 import { track } from './events.js';
 
+/**
+ * Permanently removes the account and everything stored for it. Used by POST /api/account/delete and by the under-13 path of the
+ * age gate (server/ageroutes.js). Never throws. Returns { ok: true } | { ok: false, error: 'SIGN_IN' (no such account, or a parallel
+ * deletion got there first) | 'SERVER' (a file was not written; the account is back exactly as it was, so the caller can simply retry) }.
+ *
+ * Safe to retry: while the erasers run, the account is only locked (its record is out of the users list in memory, so every token is
+ * refused and nothing can write new data for it, but users.json is not touched). If any store fails, the record is put back exactly as
+ * it was. Only when every store is written does the account go for good, and users.json is written last, so a crash at any point leaves
+ * the account on disk and the deletion can be repeated after the restart.
+ */
+export async function deleteAccount(mobile) {
+  if (!hasUser(mobile)) return { ok: false, error: 'SIGN_IN' };
+  const users = allUsers();
+  const record = users[mobile];
+  const unlock = () => { if (!hasUser(mobile)) users[mobile] = record; };
+  delete users[mobile];                                                            // locked: from here every token of the account is refused
+  // every store (erase.js) changes memory immediately (no await before it), then writes its file
+  const done = await eraseAccount(mobile);
+  if (!done.ok) {
+    unlock();
+    console.error('account delete: a file was not written, account kept so the app can retry:', done.results.filter((r) => !r.ok).map((r) => `${r.store}: ${r.error}`).join('; '));
+    return { ok: false, error: 'SERVER' };
+  }
+  removeUser(mobile);                                                              // also out of users.json.bak
+  try { await flushUsers(); } catch (e) {
+    unlock();
+    console.error('account delete: users.json was not written, account kept so the app can retry:', e.message);
+    return { ok: false, error: 'SERVER' };
+  }
+  track('account_deleted');                                                        // anonymous: no account id, so it is not erased with the rest
+  console.log('account deleted');                                                  // never the number
+  return { ok: true };
+}
+
 export function mountAccount(app) {
   const auth = requireAuth(true);
 
-  // Permanently removes the account and everything stored for it. A second call has a dead token and gets the usual 401.
+  // A second call has a dead token and gets the usual 401. A failed deletion answers 500 and the app, still signed in, calls again.
   app.post('/api/account/delete', auth, limit('accdelete', 5, 3600000), async (req, res) => {
-    const mobile = req.user.mobile;
-    if (!hasUser(mobile)) return res.status(401).json({ error: 'SIGN_IN' });         // a parallel call got here first
-    removeUser(mobile);                                                              // from this line every token of the account is dead
-    // every store (erase.js) changes memory immediately (no await before it), then writes its file; the users file goes
-    // last so a crash in between leaves the account in place and the call can simply be repeated
-    const job = eraseAccount(mobile);
-    track('account_deleted');                                                        // anonymous: no account id, so it is not erased with the rest
-    const done = await job;
-    if (!done.ok) { console.error('account delete: a file was not written:', done.results.filter((r) => !r.ok).map((r) => `${r.store}: ${r.error}`).join('; ')); return res.status(500).json({ error: 'SERVER' }); }
-    await flushUsers();
-    console.log('account deleted');                                                  // never the number
-    res.json({ ok: true });
+    const r = await deleteAccount(req.user.mobile);
+    if (r.ok) return res.json({ ok: true });
+    return r.error === 'SIGN_IN' ? res.status(401).json({ error: 'SIGN_IN' }) : res.status(500).json({ error: 'SERVER' });
   });
 
   // A file with everything the server keeps about this account. Nobody else's data, no secrets.
@@ -46,6 +72,10 @@ export function mountAccount(app) {
       savedData: await Promise.resolve(exportUserData(mobile)).catch(() => undefined),
       aiUsageToday: usageOf(mobile),
     };
+    // FEAT-007: the age answer and a parent's consent, only when there is one (the parent's number is never kept, only its fingerprint)
+    const age = exportAge(mobile); const parentConsent = exportConsent(mobile);
+    if (age) out.age = age;
+    if (parentConsent) out.parentConsent = parentConsent;
     if (out.savedData === undefined) return res.status(503).json({ error: 'DB_DOWN' });
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     res.setHeader('Content-Disposition', 'attachment; filename="bolo-data.json"');

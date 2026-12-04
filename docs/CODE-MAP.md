@@ -50,6 +50,7 @@ Entry: `src/main.tsx` loads `src/native.ts` (Capacitor setup) and `src/App.tsx` 
 | `quizbank.ts` | The quiz questions (loaded lazily). |
 | `autofill.ts` | Android phone-number picker and SMS code reader (absent on the web). |
 | `report.ts` | Anonymous crash reports sent to the server. |
+| `age.ts` | Age gate (FEAT-007), app side: keeps what the server says about age, and picks the age or consent screen. The server decides; no `age` from the server = gate off. |
 
 ### Screens (`src/screens/`, one file per route in `src/App.tsx`)
 
@@ -63,6 +64,7 @@ Entry: `src/main.tsx` loads `src/native.ts` (Capacitor setup) and `src/App.tsx` 
 | Progress | `Progress` (`/progress`), `Timeline` (`/timeline`), `Galaxy` (`/galaxy`, skills) |
 | Community calls | `CallLobby` (`/community`, match), `CallRoom` (`/community/call`, the live call), `IncomingCall` (`/call`, call preview) |
 | You | `Profile` (`/profile`, settings, sign-out, delete account), `Privacy` (`/privacy`), `Membership` (`/membership`, hidden when `PLAY_BUILD`) |
+| Age gate (FEAT-007) | `AgeCheck` (`/age`, birth month and year, tap only), `ParentConsent` (`/consent`, parent's code for 13-17). Only shown when the server has the gate on. |
 | Overlay | `Celebration` (drawn by `App.tsx` on top of every screen) |
 
 Larger screens keep their pieces in `src/screens/parts/` (for example `QuizKit.tsx`, `QuizRounds.tsx`, `QuizVoice.tsx`, `QuizResult.tsx`, `CallParts.tsx`, `ExploreParts.tsx`, `OnboardParts.tsx`, `ProgressCharts.tsx`, `TutorParts.tsx`). Routes marked `Authed` need sign-in; routes marked `Gate` also need setup finished.
@@ -89,6 +91,9 @@ Start: `node server/index.js` (API on port 8787). It listens on `127.0.0.1` only
 | `moderate.js` | A light check of what the AI wrote, before a learner sees it. |
 | `admin.js` | Admin gate (key, wrong-key limit), sign-in log, growth numbers (`/api/admin/growth`), serves the admin page. |
 | `adminui.js` | The whole admin page as one string (HTML, CSS, JS). No libraries. |
+| `age.js` | Age gate rules (FEAT-007): the `AGE_GATE` switch and `AGE_*` settings, the age band, `isMinor()`, the guard reason, admin counts and reset. |
+| `ageroutes.js` | Age routes (`POST /api/me/age`, `GET /api/admin/age`, `POST /api/admin/age/reset`) and the guard that blocks a 13-17 account until a parent says yes. |
+| `consent.js` | Parent consent by OTP (`/api/me/consent/send`, `/verify`). Codes in memory only; the parent's number only as a fingerprint. |
 | `account.js` | Delete account (`/api/account/delete`), data export (`/api/account/export`), crash-report intake (`/api/log`). |
 | `usage.js` | Daily AI allowance per account (cost protection), resets at midnight India time. |
 | `security.js` | Production start checks (refuses to start with missing secrets), security headers, allowed origins. |
@@ -97,6 +102,20 @@ Start: `node server/index.js` (API on port 8787). It listens on `127.0.0.1` only
 | `tts.js` | Speech: Mithi voice server behind a cache; cuts replies into speakable pieces. |
 | `mithi/mithi_server.py` | The optional local Python voice engine. |
 | `DEPLOY.md`, `README-V4.md` | Deploy guide and v4 server notes. |
+
+### Minor safe mode (FEAT-007): where it is enforced
+
+Only with `AGE_GATE=1`, for a 13-17 account. The server enforces; the screens only explain.
+
+| Spot | What happens |
+|---|---|
+| `server/ageroutes.js` `ageGuard` | 13-17 without consent: tutor, speech, plan, progress, calls config, saving answer 403 `CONSENT_REQUIRED`. |
+| `server/index.js` (`isMinor`, `MINOR_RULES`) | Safer tutor rules added after the tutor prompt. |
+| `server/index.js` `setEventGuard(isMinor)` + `server/events.js` | No analytics events kept for minors (counted as `minor` in `eventStats`). |
+| `server/community.js` (`onAgeSet`, `hideMinor`, call check) | No public username, off the leaderboard, no calls with strangers. |
+| `server/progress.js` leaderboard | A minor is never listed. |
+| `src/screens/Identity.tsx`, `CallLobby.tsx`, `Leaderboard.tsx`, `Profile.tsx`, `Privacy.tsx` | Explain what is off and why (look for `minor`). |
+| `server/adminui.js` System page, Age gate card | Counts only, and a reset for a wrong age tap. |
 
 ## 5. The voice loop (talk with the tutor)
 
@@ -137,6 +156,9 @@ Run from the app folder: `node qa/<name>.mjs`. Read the top comment first; some 
 | `v6-moderation.mjs` | Moderation: strikes, under-age fast track, admin actions, alerts, ban record. |
 | `v6-growth.mjs` | `GET /api/admin/growth` numbers vs numbers recomputed from seed files. Starts its own servers. |
 | `v6-growth-ui.mjs` | The growth card in the real admin page (headless browser). |
+| `v7-age.mjs`, `v7-consent.mjs`, `v7-minors.mjs` | Age gate on the server: bands, guard, under-13 erase, parent OTP, minor safe mode (ports 8875-8877). |
+| `v7-age-app.mjs`, `v7-age-ui.mjs`, `v7-minor-ui.mjs` | Age gate in the app, headless Edge (ports 8878-8881). |
+| `v7-age-admin.mjs` | The Age gate card in the admin page: counts, reset with confirm, no full numbers, switch off (port 8890, headless Edge). |
 | `v5-backend-crash.mjs` | Hostile input never kills the server. |
 | `v5-backend-authz.mjs` | One account cannot read or change another's data; privacy leaks; OTP abuse. |
 | `v5-backend-xp.mjs` | Game tickets, XP cheating, idempotency. |

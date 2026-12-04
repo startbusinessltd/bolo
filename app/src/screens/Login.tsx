@@ -20,6 +20,8 @@ type Msg = { key: Key; params?: Params; tone: 'amber' | 'rose' } | null;
 const VALID = /^[6-9]\d{9}$/;
 /** Keep digits only; a pasted "+91 98765 43210" (or 0091...) becomes its last 10 digits. */
 const cleanPhone = (v: string) => { const d = v.replace(/\D/g, ''); return d.length > 10 ? d.slice(-10) : d; };
+/** Longest wait after sign-in for the account's profile (age-gate state) when nothing else needs it. */
+const ME_WAIT_MS = 3000;
 const groupPhone = (d: string) => (d.length > 5 ? `${d.slice(0, 5)} ${d.slice(5)}` : d);
 
 function messageFor(e: unknown): NonNullable<Msg> {
@@ -109,6 +111,8 @@ export default function Login() {
       const held = useStore.getState().phone;
       if (held && held !== user.mobile) clearAccount();
       useStore.getState().set({ token, phone: user.mobile, guest: false, ...(user.name ? { name: user.name } : {}) });
+      // The account's profile, asked for at once: it also carries the age-gate state (FEAT-007), which decides the first screen.
+      const meAsk = api.me().then((me) => ({ me, failed: false }), () => ({ me: null, failed: true }));
       // Bring back what this account saved (lessons, words, level, settings), waiting a few seconds at most; a failure changes nothing.
       if (alive.current) setRestoring(true);
       await restoreForLogin(4000);
@@ -119,9 +123,13 @@ export default function Login() {
       // name (the name step comes after the level check), or the server cannot say right now (an older server, no
       // connection): never make a returning learner walk ten screens again because one call failed.
       if (!useStore.getState().onboarded && !user.isNew) {
-        let unknown = false;
-        const me = await api.me().catch(() => { unknown = true; return null; });
+        const { me, failed: unknown } = await meAsk;
         if (useStore.getState().token === token && (me?.username || user.name || unknown)) useStore.getState().set({ onboarded: true, ...(me && LANGUAGES.some((l) => l.code === me.learnLang) ? { learnLang: me.learnLang as LangCode } : {}) });
+      } else {
+        // wait a little for the age-gate state; an older or slow server never holds sign-in up (the app re-checks in the background)
+        let timer = 0;
+        await Promise.race([meAsk, new Promise<void>((done) => { timer = window.setTimeout(done, ME_WAIT_MS); })]);
+        window.clearTimeout(timer);
       }
       const now = useStore.getState();
       navigate(now.onboarded ? '/home' : now.onboardAt || '/language', { replace: true });

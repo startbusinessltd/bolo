@@ -7,6 +7,7 @@ import { avatarOf, callFor, peekProfile } from './community.js';
 import { jsonStore } from './store.js';
 import { daily } from './usage.js';
 import { track } from './events.js';
+import { isMinor } from './age.js';
 
 const DAY = 86400000;
 const IST = 5.5 * 3600000;                                   // days are Indian calendar days (Asia/Kolkata, no DST)
@@ -25,6 +26,8 @@ const TICKET_MAX_MS = 2 * 3600000;
 const TICKET_MIN_MS = (() => { const v = Number(process.env.QUIZ_MIN_MS_PER_Q || NaN); return Number.isFinite(v) && v >= 0 ? v : 2000; })();   // per question
 const EARNED_DAYS = 30;                                      // how long an id that earned something is remembered
 const EARNED_MAX = 5000;
+const FREEZE_EVERY = 7;                                      // a streak freeze is earned for every 7 days of streak
+const FREEZE_MAX = 2;                                        // at most 2 held
 
 const db = jsonStore('progress.json', {});                   // mobile -> record
 
@@ -40,6 +43,7 @@ function rec(mobile) {
     ids: [], imported: false, pron80: 0, gram80: 0, plan: null, plans: 0, createdAt: Date.now() });
   r.earned ||= []; r.tickets ||= [];                         // records written before tickets existed
   r.playedUntil ||= 0;
+  r.freezes ??= 0; r.frozenDays ||= [];                      // streak freezes (FEAT-005 v2), records written before them start with none
   // calls of 60 s or more (the confidence badge). Older records only have the totals: the most such calls they can hold.
   r.longCalls ??= Math.min(r.stats.calls || 0, Math.floor((r.stats.callSeconds || 0) / CALL_MIN_S));
   return r;
@@ -149,13 +153,34 @@ function weekly(r, today) {
 
 const last7 = (r, today) => { let n = 0; for (let i = 0; i < 7; i++) n += r.daily[dayAdd(today, -i)]?.xp || 0; return n; };
 
+/**
+ * Streak freeze (FEAT-005 v2): when the streak would break because of missed days, and the learner holds at least as many
+ * freezes as days missed, the freezes are used (one per missed day) and the streak is kept: the last day moves to
+ * yesterday, so the next practice counts as the next day. Frozen days do not add to the streak. With more missed days than
+ * freezes the streak breaks as before and the freezes are kept. Returns true when it changed the record.
+ */
+export function settleFreeze(r, today) {
+  if (!r.lastDay || !(r.streak > 0) || !(r.freezes > 0)) return false;
+  const yesterday = dayAdd(today, -1);
+  if (r.lastDay >= yesterday) return false;
+  const missed = Math.round((Date.parse(`${yesterday}T00:00:00Z`) - Date.parse(`${r.lastDay}T00:00:00Z`)) / DAY);
+  if (!(missed >= 1) || missed > r.freezes) return false;
+  const days = Array.from({ length: missed }, (_, i) => dayAdd(r.lastDay, i + 1));
+  r.freezes -= missed;
+  r.frozenDays = [...(r.frozenDays || []), ...days].slice(-10);
+  r.lastDay = yesterday;
+  return true;
+}
+
 export function progressOf(mobile, now = Date.now()) {
   const r = rec(mobile);
   const today = dayOf(now);
+  if (settleFreeze(r, today)) db.save();
   const week = [];
   for (let i = 6; i >= 0; i--) week.push(r.daily[dayAdd(today, -i)]?.xp || 0);
   return { xp: r.xp, ...levelFromXp(r.xp), streak: r.lastDay === today || r.lastDay === dayAdd(today, -1) ? r.streak : 0, todayXp: r.daily[today]?.xp || 0,
-    badges: r.badges, medals: { ...r.medals }, stats: { ...r.stats, bySkill: { ...r.stats.bySkill } }, week, weekly: weekly(r, today) };
+    badges: r.badges, medals: { ...r.medals }, stats: { ...r.stats, bySkill: { ...r.stats.bySkill } }, week, weekly: weekly(r, today),
+    freezes: r.freezes, freezeSaved: r.frozenDays.length ? r.frozenDays[r.frozenDays.length - 1] : '' };
 }
 
 /** `lookup(callId, mobile)` answers { id, seconds } for a finished call the account took part in, else null. */
@@ -182,7 +207,12 @@ export function recordEvent(mobile, ev, now = Date.now(), lookup = callFor) {
   const gained = Math.max(0, Math.min(raw, DAILY_CAP - d.xp));
   d.xp += gained; r.xp += gained;
   if (gained < raw) capped.unshift('xp');                    // the daily XP limit took some or all of it
-  if (raw > 0 && r.lastDay !== today) { r.streak = r.lastDay === dayAdd(today, -1) ? r.streak + 1 : 1; r.lastDay = today; }
+  if (raw > 0 && r.lastDay !== today) {
+    settleFreeze(r, today);                                  // a missed day covered by a freeze keeps the streak
+    const before = r.streak;
+    r.streak = r.lastDay === dayAdd(today, -1) ? r.streak + 1 : 1; r.lastDay = today;
+    if (r.streak > before && r.streak % FREEZE_EVERY === 0) r.freezes = Math.min(FREEZE_MAX, (r.freezes || 0) + 1);
+  }
   const cutoff = dayAdd(today, -20);
   for (const k of Object.keys(r.daily)) if (k < cutoff) delete r.daily[k];
   const newBadges = badgesFor(r);
@@ -352,6 +382,7 @@ export function mountProgress(app, deps = {}) {
       const p = peekProfile(mobile);
       // a username under review gives the real name away: it is not shown to anyone until a new one is saved
       if (!p || !p.username || p.usernameReview || !p.privacy?.onLeaderboard) continue;
+      if (isMinor(mobile)) continue;                         // FEAT-007: a minor is never on the leaderboard, whatever the profile says
       rows.push({ mobile, uid: p.uid, username: p.username, avatar: avatarOf(p), xp: range === 'all' ? r.xp : last7(r, today), level: levelFromXp(r.xp).level });
     }
     rows.sort((a, b) => b.xp - a.xp || (a.username < b.username ? -1 : 1));

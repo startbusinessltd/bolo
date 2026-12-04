@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **ID** | FEAT-006 |
-| **Status** | Not started |
+| **Status** | In progress — Play build hides prices; billing M2-M6 not started (2026-12-04) |
 | **Effort** | S for the "free launch" option (1-2 days); L for paid plans (about 10-15 working days plus Play review time) |
 | **Priority** | The owner must decide the model first. A paid launch should come after events (FEAT-003) and a database (FEAT-002), so we can see what people use before charging. |
 

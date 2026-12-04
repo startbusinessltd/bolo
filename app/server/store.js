@@ -79,3 +79,12 @@ export function jsonStore(name, initial) {
 export function flushAllSync() {
   for (const s of stores) { try { s.flushSync(); } catch (e) { console.error(`${s.name} final save failed`, e.message); } }
 }
+
+/**
+ * A wanted stop, after the running requests have finished: waits for every store's pending write, then writes again,
+ * synchronously, any store whose write failed. Never throws.
+ */
+export async function flushAll() {
+  const ok = await Promise.all(stores.map((s) => s.save()));
+  stores.forEach((s, i) => { if (!ok[i]) { try { s.flushSync(); } catch (e) { console.error(`${s.name} final save failed`, e.message); } } });
+}

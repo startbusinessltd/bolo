@@ -1,12 +1,14 @@
 // /leaderboard — weekly and all-time ranking. Shows only avatar, username, level and XP (never a name or number).
 import { motion } from 'framer-motion';
-import { Crown, EyeOff, Trophy, UserRound } from 'lucide-react';
+import { Crown, EyeOff, Flame, ShieldCheck, Star, Trophy, UserRound, Zap } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Aurora, Bar, Button, EmptyState, Screen, Skeleton, Title, item, stagger } from '@/components/ui';
 import { FailBlock, useOldServer } from '@/components/Safety';
 import { api, whyFailed, type FailKind, type LeaderRow } from '@/lib/api';
-import { haptic, useStore } from '@/lib/store';
+import { haptic, levelFromXp, useStore } from '@/lib/store';
+import { translate, translateRich, uiLangFor, type Key, type Params } from '@/lib/i18n';
 import { Avatar } from './parts/QuizKit';
 
 type Range = 'week' | 'all';
@@ -63,7 +65,54 @@ function Podium({ rows, uid }: { rows: LeaderRow[]; uid: string }) {
   );
 }
 
+/** One number of the learner's own progress (the minor view). */
+function Stat({ icon, tint, value, label }: { icon: ReactNode; tint: string; value: string; label: string }) {
+  return (
+    <div className="glass rounded-xl2 px-3 py-3.5 flex flex-col items-center text-center min-w-0">
+      <span className={`w-10 h-10 rounded-full grid place-items-center ${tint}`}>{icon}</span>
+      <span className="font-display font-extrabold text-[22px] leading-tight tabular-nums mt-2">{value}</span>
+      <span className="text-[12px] text-muted font-semibold leading-tight mt-0.5">{label}</span>
+    </div>
+  );
+}
+
+/** Age gate (FEAT-007), 13-17 safe mode: no list of other learners, only the learner's own progress. */
+function MinorBoard() {
+  const navigate = useNavigate();
+  const appLang = useStore((s) => uiLangFor(s.explainLang));
+  const xp = useStore((s) => s.xp);
+  const streak = useStore((s) => s.streak);
+  const tm = (k: Key, p?: Params) => translate(appLang, k, p);
+  return (
+    <Screen back footer={<Button icon={<Trophy size={18} aria-hidden />} onClick={() => navigate('/games')}><span lang={appLang}>{tm('minor.board.cta')}</span></Button>}>
+      <Aurora />
+      <motion.div variants={stagger} initial="hidden" animate="show" className="space-y-3 pb-8" lang={appLang} data-testid="minor-board">
+        <motion.div variants={item}><Title lead={tm('minor.board.lead')} className="pt-1 pb-1">{translateRich(appLang, 'minor.board.title')}</Title></motion.div>
+        <motion.div variants={item}>
+          <div className="glass rounded-xl3 p-4 flex items-start gap-3">
+            <div className="w-11 h-11 rounded-full grid place-items-center bg-mint/15 text-mint shrink-0"><ShieldCheck size={20} aria-hidden /></div>
+            <div className="flex-1 min-w-0">
+              <div className="font-display font-bold text-[15px] leading-snug">{tm('minor.safe.badge')}</div>
+              <p className="text-[14px] text-muted leading-snug mt-0.5">{tm('minor.board.why')}</p>
+            </div>
+          </div>
+        </motion.div>
+        <motion.div variants={item} className="grid grid-cols-3 gap-2.5">
+          <Stat icon={<Zap size={19} aria-hidden />} tint="bg-cyan/10 text-cyan" value={xpText(xp)} label={tm('minor.board.xp')} />
+          <Stat icon={<Star size={19} aria-hidden />} tint="bg-violet/15 text-violet" value={String(levelFromXp(xp).level)} label={tm('minor.board.level')} />
+          <Stat icon={<Flame size={19} aria-hidden />} tint="bg-amber/15 text-amber" value={String(streak)} label={tm('minor.board.streak')} />
+        </motion.div>
+      </motion.div>
+    </Screen>
+  );
+}
+
 export default function Leaderboard() {
+  const minor = useStore((s) => s.ageGate && s.ageBand === '13-17');
+  return minor ? <MinorBoard /> : <Board />;
+}
+
+function Board() {
   const navigate = useNavigate();
   const uid = useStore((s) => s.uid);
   const username = useStore((s) => s.username);

@@ -1,19 +1,44 @@
 // Bolo v6 - FEAT-005 reminders: browser-side logic test with a FAKE Android notification bridge (headless Edge).
-// Run from the app folder (own servers, never 8787/5199):
-//   PORT=8851 DATA_DIR=<fresh temp dir> node server/index.js
-//   BOLO_API_TARGET=http://127.0.0.1:8851 npx vite --port 8852 --strictPort
-//   node qa/v6-notify.mjs            (env: WEB=http://127.0.0.1:8852  API=http://127.0.0.1:8851  EDGE=<path to msedge.exe>)
+//   node qa/v6-notify.mjs            (env: EDGE=<path to msedge.exe>)
+// Starts its OWN API on port 8851 (fresh temp DATA_DIR) and its own Vite dev server on 8852 (live reload off), stops only those.
+// Written for v1 (daily repeating alarms 5101-5103 from the Rhythm slots); updated for v2 (FEAT-005 section 14): one-off
+// notifications with ids 5200+, at the time chosen in Profile (else learned, else 19:00). The full v2 rules (ladder, streak at
+// risk, quiet hours, minors, max 2 a day, practice cancels, off / sign-out cancel, Profile UI) are tested in qa/v7-reminders.mjs;
+// this file keeps: [1] the pure time helpers, [2]-[5] the Rhythm / Profile permission flow on v2, [6] notification taps, [7] the manifest.
 // The fake plugin sits at Capacitor's bridge level (window.androidBridge + window.Capacitor.nativePromise/nativeCallback), so the REAL
 // @capacitor/local-notifications JS runs; only Android itself is replaced. It records every call.
+import { spawn } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
+import nodePath from 'node:path';
+import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer-core';
 
-const WEB = (process.env.WEB || 'http://127.0.0.1:8852').replace(/\/$/, '');
-const API = (process.env.API || 'http://127.0.0.1:8851').replace(/\/$/, '');
+const APP = nodePath.resolve(nodePath.dirname(fileURLToPath(import.meta.url)), '..');
+const API_PORT = 8851, WEB_PORT = 8852;
+const WEB = `http://127.0.0.1:${WEB_PORT}`;
+const API = `http://127.0.0.1:${API_PORT}`;
 const EDGE = process.env.EDGE || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let pass = 0, fail = 0;
 const ok = (name, cond, extra = '') => { if (cond) { pass++; console.log(`  ok    ${name}`); } else { fail++; console.log(`  FAIL  ${name} ${extra}`); } return !!cond; };
+
+// ---- our own servers (never 8787/5199) ----
+const tmp = fs.mkdtempSync(nodePath.join(os.tmpdir(), 'bolo-notify-'));
+const kids = [];
+let cfgFile = '';
+async function startAll() {
+  const dir = nodePath.join(tmp, 'data'); fs.mkdirSync(dir);
+  kids.push(spawn(process.execPath, ['server/index.js'], { cwd: APP, env: { ...process.env, PORT: String(API_PORT), DATA_DIR: dir, MOD_WEBHOOK_URL: '', GROQ_API_KEY: 'demo-not-real', FAST2SMS_API_KEY: '', AGE_GATE: '' }, stdio: 'ignore' }));
+  cfgFile = nodePath.join(APP, 'node_modules', '.bolo-notify-vite.config.mjs');
+  fs.writeFileSync(cfgFile, `import { defineConfig } from 'vite'; import react from '@vitejs/plugin-react';
+export default defineConfig({ root: ${JSON.stringify(APP)}, plugins: [react()], define: { __APP_VERSION__: '"0.0.0"' },
+  resolve: { alias: { '@': ${JSON.stringify(nodePath.join(APP, 'src'))} } }, server: { host: '127.0.0.1', hmr: false, proxy: { '/api': { target: ${JSON.stringify(API)}, ws: true } } } });`);
+  kids.push(spawn(process.execPath, [nodePath.join(APP, 'node_modules', 'vite', 'bin', 'vite.js'), '--config', cfgFile, '--port', String(WEB_PORT), '--strictPort'], { cwd: APP, stdio: 'ignore' }));
+  for (let i = 0; i < 120; i++) { try { if ((await fetch(`${API}/api/health`)).status < 500 && (await fetch(WEB)).ok) return; } catch { /* not yet */ } await sleep(500); }
+  throw new Error('servers did not start');
+}
+function stopAll() { for (const k of kids) { try { k.kill(); } catch { /* gone */ } } try { fs.unlinkSync(cfgFile); } catch { /* gone */ } }
 
 // ---- a real signed-in account on our own test server ----
 async function http(method, path, body, token) {
@@ -25,8 +50,8 @@ let seq = 0;
 async function newAccount() {
   const mobile = '9000' + String(Date.now() + (seq++)).slice(-6);
   const sent = await http('POST', '/api/auth/otp/send', { mobile });
-  const verified = await http('POST', '/api/auth/otp/verify', { mobile, code: sent.json.devCode });
-  if (!verified.json.token) { console.log('could not sign in on the test server', sent.status, verified.status); process.exit(2); }
+  const verified = await http('POST', '/api/auth/otp/verify', { mobile, code: sent.json.devCode, ...(sent.json.sid ? { sid: sent.json.sid } : {}) });
+  if (!verified.json.token) throw new Error(`could not sign in on the test server ${sent.status} ${verified.status}`);
   return { mobile, token: verified.json.token };
 }
 
@@ -69,10 +94,11 @@ function FAKE(cfg) {
   };
 }
 
-const browser = await puppeteer.launch({ executablePath: EDGE, headless: 'new', args: ['--no-first-run'] });
+let browser;
+async function launch() { browser = await puppeteer.launch({ executablePath: EDGE, headless: 'new', args: ['--no-first-run'] }); }
 const IGNORE = /Unimplemented|not implemented|BoloTheme|BoloAutofill|favicon|\[vite\]|DevTools|Download the React|Failed to load resource/i;
 
-async function open({ native = true, perm = 'prompt', willGrant = true, slots = SLOTS(true, true, false), smart = true, signedIn = true, to = '/home', tapAtStart = null, tz = 'Asia/Kolkata' } = {}) {
+async function open({ native = true, perm = 'prompt', willGrant = true, slots = SLOTS(true, true, false), smart = true, remindTime = '', signedIn = true, to = '/home', tapAtStart = null, tz = 'Asia/Kolkata' } = {}) {
   const acct = await newAccount();   // a fresh person every time: the cloud copy of an earlier run can never leak in
   const ctx = await browser.createBrowserContext();
   const page = await ctx.newPage();
@@ -83,7 +109,7 @@ async function open({ native = true, perm = 'prompt', willGrant = true, slots = 
   page.on('console', (m) => { if (m.type() === 'error' && !IGNORE.test(m.text())) page.errs.push('console ' + m.text().slice(0, 200)); });
   if (native) await page.evaluateOnNewDocument(FAKE, { perm, willGrant, tapAtStart });
   await page.goto(WEB + '/welcome', { waitUntil: 'domcontentloaded' });
-  const state = { token: signedIn ? acct.token : '', onboarded: signedIn, guest: !signedIn, name: 'Asha', phone: acct.mobile, micGranted: true, companionId: 'kai', slots, settings: { smartReminders: smart }, ...{} };
+  const state = { token: signedIn ? acct.token : '', onboarded: signedIn, guest: !signedIn, name: 'Asha', phone: acct.mobile, micGranted: true, companionId: 'kai', slots, settings: { smartReminders: smart, streakReminder: true, remindTime } };
   await page.evaluate((st) => localStorage.setItem('bolo-v1', JSON.stringify({ state: st, version: 0 })), state);
   await page.goto(WEB + to, { waitUntil: 'domcontentloaded' });
   // This is the one line the main assistant adds to App.tsx at start-up: startReminders(). Done here the same way, as early as the page allows.
@@ -102,11 +128,20 @@ const clickText = async (p, re, tag = 'button') => {
   const h = (await p.evaluateHandle((src, t) => { const r = new RegExp(src); return [...document.querySelectorAll(t)].find((x) => r.test((x.getAttribute('aria-label') || x.innerText || '').trim())) || null; }, re.source, tag)).asElement();
   if (!h) return false; await h.click(); return true;
 };
-const toggle = (p, label) => click(p, `button[role=switch][aria-label="${label}"]`);
+/** Tap a switch; waits (up to 8 s) for it to be on screen, so a slow first compile of a screen is not a false failure. */
+const toggle = async (p, label) => { const sel = `button[role=switch][aria-label="${label}"]`; await p.waitForSelector(sel, { visible: true, timeout: 8000 }).catch(() => {}); await sleep(250); return click(p, sel); };
 const pend = async (p) => { const l = await ln(p); return Object.values(l.pending).sort((a, b) => a.id - b.id); };
-const hm = (n) => `${n.schedule.on.hour}:${String(n.schedule.on.minute).padStart(2, '0')}`;
+/** local "H:MM" of a v2 one-off notification (schedule.at), in the page's time zone (India) */
+const hm = (n) => { const d = new Date(new Date(n.schedule.at).getTime() + 330 * 60e3); return `${d.getUTCHours()}:${String(d.getUTCMinutes()).padStart(2, '0')}`; };
+const RHYTHM_SWITCH = 'Reminders: a nudge at your practice time';
+/** the v2 plan as scheduled: one-off, ids 5200+, open /call, may fire while idle, no exact alarm */
+const isV2 = (list) => list.length > 0 && list.every((x) => x.id >= 5200 && x.id < 5216 && x.schedule && x.schedule.at && !x.schedule.on && !x.schedule.every && x.schedule.allowWhileIdle === true && !x.isExactNotification && x.extra && x.extra.route === '/call');
+const plan = async (p) => (await pend(p)).filter((x) => x.id !== 5110);
 
 // =====================================================================
+try {
+await startAll();
+await launch();
 console.log('\n[1] pure time logic (module imported in the page; same code as the app)');
 {
   const p = await open({ native: false, to: '/welcome' });
@@ -131,7 +166,7 @@ console.log('\n[1] pure time logic (module imported in the page; same code as th
   ok('India has no DST: 24 h between consecutive 08:00 fires all year', await run('Asia/Kolkata', async () => { const { nextFireAt } = await import('/src/lib/notify.ts'); let from = new Date('2026-01-01T00:00:00+05:30'); for (let i = 0; i < 365; i++) { const a = nextFireAt('08:00', from); const b = nextFireAt('08:00', new Date(a.getTime() + 1)); if (b - a !== 86400e3) return false; from = b; } return true; }));
   // reminders contract
   const rem = await p.evaluate(async () => { const { buildReminders } = await import('/src/lib/notify.ts'); return buildReminders([{ id: 'morning', on: true, time: '08:00' }, { id: 'lunch', on: false, time: '13:00' }, { id: 'night', on: true, time: '25:99' }, { id: 'night', on: true, time: '21:30' }, { id: 'night', on: true, time: '22:00' }], 'Kai'); });
-  ok('buildReminders: ON + valid only, one per slot (morning 5101, night 5103)', rem.length === 2 && rem[0].id === 5101 && rem[1].id === 5103 && rem[1].time === '21:30', JSON.stringify(rem));
+  ok('legacy v1 buildReminders (no longer scheduled): ON + valid only, one per slot (morning 5101, night 5103)', rem.length === 2 && rem[0].id === 5101 && rem[1].id === 5103 && rem[1].time === '21:30', JSON.stringify(rem));
   ok('buildReminders: text uses the companion name and slot word, route is /call?slot=', rem[0].title === 'Kai is ready to talk' && /morning chat is waiting/.test(rem[0].body) && rem[0].route === '/call?slot=morning');
   ok('notification text has no emoji and no digits (nothing personal on a lock screen)', !/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(rem[0].title + rem[0].body) && !/\d/.test(rem[0].title + rem[0].body));
   const w = await p.evaluate(async () => { const m = await import('/src/lib/notify.ts'); const r = {}; r.perm = await m.reminderPermission(); r.req = await m.requestReminderPermission(); r.sch = await m.scheduleDailyReminders([{ id: 'morning', on: true, time: '08:00' }], 'Kai'); r.snz = await m.snoozeReminder('Kai'); await m.cancelAllReminders(); await m.syncReminders(true); m.startReminders(); m.openFromNotification('/call'); return r; });
@@ -141,18 +176,20 @@ console.log('\n[1] pure time logic (module imported in the page; same code as th
   await p.close_();
 }
 
-console.log('\n[2] web build: the screens show no reminder claims');
+console.log('\n[2] web build: the screens show no reminder claims, and the wording is v2');
 {
   const p = await open({ native: false, to: '/home' });
   await spa(p, '/rhythm'); const t = await text(p);
   ok('Rhythm on the web: no permission line, no "phone settings" note', !/show notifications|phone settings/.test(t), t.slice(0, 160));
+  ok('Rhythm: honest switch ("a nudge at your practice time", time set in Profile), no "notify me at these times"', t.includes(RHYTHM_SWITCH) && /Set the time in Profile/.test(t) && !/notify me at these times/i.test(t), t.slice(-260));
+  ok('Rhythm switch has the same accessible name', !!(await p.$(`button[role=switch][aria-label="${RHYTHM_SWITCH}"]`)));
   await spa(p, '/profile'); const t2 = await text(p);
-  ok('Profile on the web: Smart reminders row present, plain subtitle', /Smart reminders/.test(t2) && /A nudge at the times you chose/.test(t2) && !/phone settings/.test(t2));
+  ok('Profile on the web: Smart reminders row present, practice-time subtitle', /Smart reminders/.test(t2) && /at your practice time/.test(t2) && !/phone settings/.test(t2));
   ok('web: no page errors', p.errs.length === 0, p.errs.join(' | '));
   await p.close_();
 }
 
-console.log('\n[3] phone (fake bridge): start-up never asks, never schedules without permission');
+console.log('\n[3] phone (fake bridge): start-up never asks; once allowed, the v2 plan is scheduled (not the slots)');
 {
   const p = await open({ perm: 'prompt', to: '/home' });
   await sleep(2500);
@@ -162,55 +199,47 @@ console.log('\n[3] phone (fake bridge): start-up never asks, never schedules wit
   ok('start-up registered the tap listener', await p.evaluate(() => typeof window.__ln.listeners.localNotificationActionPerformed === 'function'));
   await spa(p, '/rhythm'); await sleep(500);
   const t = await text(p);
-  ok('Rhythm shows the calm one-line reason BEFORE any box', /Bolo will ask once to show notifications, so Kai can call/.test(t), t.slice(0, 200));
+  ok('Rhythm shows the calm one-line reason BEFORE any box (practice-time wording)', /Bolo will ask once to show notifications, so Kai can send a short nudge at your practice time/.test(t), t.slice(0, 200));
   ok('still no permission request just by viewing the screen', (await ln(p)).requests === 0);
   // turn the night call ON (a tap): the phone is asked once, now
-  await toggle(p, 'Night call'); await sleep(1200);
+  await toggle(p, 'Night call'); await sleep(1500);
   let s = await ln(p);
-  ok('turning a call ON (a tap) asks the phone exactly once, inside the tap', s.requests === 1 && s.requestsInTap === 1, JSON.stringify({ r: s.requests, t: s.requestsInTap }));
-  ok('granted -> the SAVED slots (morning, lunch) are scheduled right away', (await pend(p)).map(hm).join() === '8:00,13:00', JSON.stringify(await pend(p)));
+  ok('a tap on the screen asks the phone exactly once, inside the tap', s.requests === 1 && s.requestsInTap === 1, JSON.stringify({ r: s.requests, t: s.requestsInTap }));
+  let n = await plan(p);
+  ok('granted -> the v2 plan is scheduled right away (one-off, ids 5200+, open /call)', isV2(n), JSON.stringify(n.slice(0, 2)));
+  ok('never practised, no time chosen: the ladder (6 reminders) from tomorrow at 19:00, nothing at the slot times', n.length === 6 && n.every((x) => hm(x) === '19:00'), n.map(hm).join());
+  ok('the v1 repeating alarms 5101-5103 are never scheduled', Object.keys((await ln(p)).pending).every((id) => id < 5101 || id > 5103));
   ok('reason line gone once granted', !/Bolo will ask once/.test(await text(p)));
-  await clickText(p, /^Continue$/); await sleep(1200);
-  const n = await pend(p);
-  ok('Continue: exactly one daily notification per ON slot (3), at 08:00, 13:00, 21:30', n.length === 3 && n.map(hm).join() === '8:00,13:00,21:30', n.map(hm).join());
-  ok('ids are 5101/5102/5103, repeating daily via {hour,minute}, no exact-alarm flag, may fire while idle', n.map((x) => x.id).join() === '5101,5102,5103' && n.every((x) => !x.schedule.at && !x.schedule.every && x.schedule.allowWhileIdle === true && !x.schedule.on.day) && n.every((x) => !x.isExactNotification));
-  ok('title and body use the companion name and slot', n.length === 3 && n[0].title === 'Kai is ready to talk' && n[0].body === 'Your morning chat is waiting. Two minutes is enough.' && /lunch/.test(n[1].body) && /night/.test(n[2].body), n[0].title + ' / ' + n[0].body);
+  await clickText(p, /^Continue$/); await sleep(1500);
+  n = await plan(p);
+  ok('Continue: still the same v2 plan (19:00), the night slot 21:30 did not add an alarm', isV2(n) && n.every((x) => hm(x) === '19:00'), n.map(hm).join());
+  ok('text uses the companion name, no emoji, no placeholder left', n.every((x) => /Kai/.test(x.title + x.body) && !/\{/.test(x.title + x.body) && !/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(x.title + x.body)), n[0] && n[0].title + ' / ' + n[0].body);
   ok('no schedule call without permission, ever', (await ln(p)).badSchedules === 0);
   ok('still only ONE permission request', (await ln(p)).requests === 1);
   ok('went on to the next step', (await path(p)) === '/identity', await path(p));
 
-  console.log('\n[4] change a time, turn a slot off, switch off, on again, sign out');
+  console.log('\n[4] the time comes from Profile, not from the Rhythm slots (rest of the v2 rules: qa/v7-reminders.mjs)');
   await spa(p, '/rhythm');
   await clickText(p, /^Morning call at 8:00 AM/); await sleep(600);
   await clickText(p, /^7:00 AM$/); await sleep(500);
-  await clickText(p, /^Continue$/); await sleep(1200);
-  let m = await pend(p);
-  ok('new morning time 07:00 replaces the old alarm (still 3, morning at 7:00)', m.length === 3 && m[0].id === 5101 && hm(m[0]) === '7:00', m.map(hm).join());
-  await spa(p, '/rhythm');
-  await toggle(p, 'Lunch call'); await sleep(300);
-  await clickText(p, /^Continue$/); await sleep(1200);
-  m = await pend(p);
-  ok('lunch OFF cancels its alarm (left: morning, night)', m.map((x) => x.id).join() === '5101,5103', m.map((x) => x.id).join());
-  await spa(p, '/profile');
-  await toggle(p, 'Smart reminders'); await sleep(1200);
-  ok('Profile: Smart reminders OFF cancels everything', (await pend(p)).length === 0, JSON.stringify((await pend(p)).map((x) => x.id)));
-  const before = (await ln(p)).requests;
-  await toggle(p, 'Smart reminders'); await sleep(1200);
-  m = await pend(p);
-  ok('Profile: Smart reminders ON again re-schedules the 2 ON slots', m.map((x) => x.id).join() === '5101,5103', m.map((x) => x.id).join());
-  ok('already allowed: no second permission request', (await ln(p)).requests === before);
-  // store changes from anywhere (cloud restore, other screens) are followed: edit the store directly
-  await p.evaluate(async () => { const { useStore } = await import('/src/lib/store.ts'); useStore.getState().set({ slots: [{ id: 'morning', on: true, time: '09:00' }, { id: 'lunch', on: false, time: '13:00' }, { id: 'night', on: false, time: '21:30' }] }); });
-  await sleep(1200);
-  m = await pend(p);
-  ok('slots changed in the store (e.g. restored from the cloud) -> alarms follow', m.length === 1 && hm(m[0]) === '9:00', m.map(hm).join());
+  await clickText(p, /^Continue$/); await sleep(1500);
+  let m = await plan(p);
+  ok('changing a slot time (morning 7:00) does NOT move the reminders (still 19:00)', isV2(m) && m.every((x) => hm(x) === '19:00'), m.map(hm).join());
+  await p.evaluate(async () => { const { useStore } = await import('/src/lib/store.ts'); useStore.getState().setSettings({ remindTime: '18:00' }); });
+  await sleep(1500);
+  m = await plan(p);
+  ok('remindTime 18:00 (the Profile choice) -> every reminder moves to 18:00', isV2(m) && m.length === 6 && m.every((x) => hm(x) === '18:00'), m.map(hm).join());
   await p.evaluate(async () => { const { useStore } = await import('/src/lib/store.ts'); useStore.getState().set({ companionId: 'ada' }); });
-  await sleep(1200);
-  m = await pend(p);
-  ok('companion changed -> the text follows (name in title)', m.length === 1 && /ready to talk/.test(m[0].title) && m[0].title === 'Ada is ready to talk', m[0] && m[0].title);
-  await p.evaluate(async () => { const { useStore } = await import('/src/lib/store.ts'); useStore.getState().set({ token: '' }); });
-  await sleep(1200);
-  ok('signing out cancels all reminders', (await pend(p)).length === 0);
+  await sleep(1500);
+  m = await plan(p);
+  ok('companion changed -> the text follows (Ada, not Kai)', m.length > 0 && m.every((x) => /Ada/.test(x.title + x.body) && !/Kai/.test(x.title + x.body)), m[0] && m[0].title);
+  const before = (await ln(p)).requests;
+  await spa(p, '/profile');
+  await toggle(p, 'Smart reminders'); await sleep(1500);
+  ok('Profile: Smart reminders OFF cancels everything', (await plan(p)).length === 0, JSON.stringify((await plan(p)).map((x) => x.id)));
+  await toggle(p, 'Smart reminders'); await sleep(1500);
+  ok('Profile: Smart reminders ON again re-schedules the plan', isV2(await plan(p)));
+  ok('already allowed: no second permission request', (await ln(p)).requests === before);
   ok('phone: no page errors', p.errs.length === 0, p.errs.join(' | '));
   await p.close_();
 }
@@ -224,13 +253,13 @@ console.log('\n[5] denied: honest note, choice kept, no nagging');
   const t = await text(p);
   ok('asked once, answer "no"', s.requests === 1 && s.perm === 'denied');
   ok('inline note "Reminders are off in your phone settings"', /Reminders are off in your phone settings/.test(t), t.slice(0, 220));
-  await toggle(p, 'Morning call'); await sleep(600); await toggle(p, 'Reminders: notify me at these times'); await sleep(300); await toggle(p, 'Reminders: notify me at these times'); await sleep(600);
+  await toggle(p, 'Morning call'); await sleep(600); await toggle(p, RHYTHM_SWITCH); await sleep(300); await toggle(p, RHYTHM_SWITCH); await sleep(600);
   s = await ln(p);
   ok('later taps do not ask again (still 1 request)', s.requests === 1, String(s.requests));
   await clickText(p, /^Continue$/); await sleep(1200);
   s = await ln(p);
-  const saved = await p.evaluate(() => JSON.parse(localStorage.getItem('bolo-v1')).state.slots);
-  ok('choice is kept: night and morning ON in the saved slots', saved.find((x) => x.id === 'night').on && saved.find((x) => x.id === 'morning').on, JSON.stringify(saved));
+  const saved = await p.evaluate(() => JSON.parse(localStorage.getItem('bolo-v1')).state);
+  ok('choice is kept: night and morning ON, reminders switch ON', saved.slots.find((x) => x.id === 'night').on && saved.slots.find((x) => x.id === 'morning').on && saved.settings.smartReminders === true, JSON.stringify(saved.slots));
   ok('nothing scheduled, no schedule call made', Object.keys(s.pending).length === 0 && s.badSchedules === 0 && s.schedules === 0);
   ok('the step still continued', (await path(p)) === '/identity');
   await spa(p, '/profile');
@@ -286,6 +315,11 @@ console.log('\n[7] Android manifest');
   ok('no SMS permission', !/SMS/i.test(mf));
 }
 
-await browser.close();
+} catch (e) {
+  fail++; console.log('CRASH', (e && e.stack) || e);
+} finally {
+  try { await browser?.close(); } catch { /* closed */ }
+  stopAll();
+}
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

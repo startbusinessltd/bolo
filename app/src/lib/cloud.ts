@@ -3,6 +3,7 @@
 // always merged, never overwritten. Every failure stays silent and keeps the local data.
 import { ApiError, api } from './api';
 import { useStore } from './store';
+import { cleanCourse, mergeCourse } from './course/progress';
 
 export type Doc = Record<string, unknown>;
 type Obj = Record<string, unknown>;
@@ -16,7 +17,7 @@ const real = (v: unknown) => v !== null && v !== undefined && v !== '';
 const uniq = (l: string[]) => Array.from(new Set(l));
 
 const SCALARS = ['name', 'learnLang', 'explainLang', 'intensity', 'dailyGoal', 'companionId', 'tutorVoice'] as const;
-const SETTING_KEYS = ['correctionStyle', 'correctionMode', 'speed', 'subtitles', 'emotionAdaptive', 'smartReminders'] as const;
+const SETTING_KEYS = ['correctionStyle', 'correctionMode', 'speed', 'subtitles', 'emotionAdaptive', 'smartReminders', 'streakReminder', 'remindTime'] as const;
 
 // ---------------------------------------------------------------- merge (pure)
 
@@ -73,6 +74,8 @@ export function mergeDocs(local: Doc, remote: Doc, opt: { localAt?: number; remo
   out.memory = uniq([...strs(R.memory), ...strs(L.memory)]).slice(0, MAX_MEMORY);
   out.sessions = unionById(arr(R.sessions), arr(L.sessions), betterSession).sort((a, b) => num(b.date) - num(a.date)).slice(0, MAX_SESSIONS);
   out.vocab = unionById(arr(R.vocab), arr(L.vocab), betterCard).sort((a, b) => num(b.added) - num(a.added)).slice(0, MAX_VOCAB);
+  // FEAT-021: best stars, newest times, misses combined. A copy without `course` (an old server drops it) leaves the other intact.
+  if (isObj(L.course) || isObj(R.course)) out.course = mergeCourse(L.course, R.course);
   return out;
 }
 
@@ -99,6 +102,7 @@ function sanitize(d: unknown): Doc {
   if (Array.isArray(o.sessions)) {
     out.sessions = o.sessions.filter((x) => isObj(x) && typeof x.id === 'string' && x.id).map((x) => ({ ...(x as Obj), transcript: arr((x as Obj).transcript) })).slice(0, MAX_SESSIONS);
   }
+  if (isObj(o.course)) out.course = cleanCourse(o.course);
   return out;
 }
 
@@ -109,7 +113,7 @@ function trimDoc(d: Doc, keep: number): Doc {
   return out;
 }
 
-/** The document for this phone's store (never includes theme, haptics, token, phone, identity, XP, streak, progress or the outbox). */
+/** The document for this phone's store (includes the FEAT-021 `course` progress; never includes theme, haptics, token, phone, identity, XP, streak, progress or the outbox). */
 export function snapshotFromStore(keepTranscripts = KEEP_TRANSCRIPTS): Doc {
   const s = useStore.getState();
   const settings: Obj = {};
@@ -117,7 +121,7 @@ export function snapshotFromStore(keepTranscripts = KEEP_TRANSCRIPTS): Doc {
   return trimDoc({
     onboarded: s.onboarded, name: s.name, learnLang: s.learnLang, explainLang: s.explainLang, goals: s.goals, intensity: s.intensity, dailyGoal: s.dailyGoal,
     companionId: s.companionId, tutorVoice: s.tutorVoice, storyProgress: s.storyProgress, mastered: s.mastered, memory: s.memory, slots: s.slots, settings,
-    dna: s.dna, vocab: s.vocab, sessions: s.sessions,
+    dna: s.dna, vocab: s.vocab, sessions: s.sessions, course: s.course,
   }, keepTranscripts);
 }
 
@@ -130,7 +134,7 @@ export function applyToStore(doc: Doc): void {
   const d = sanitize(doc);
   const st = useStore.getState();
   const p: Obj = {};
-  for (const k of ['onboarded', 'name', 'learnLang', 'explainLang', 'companionId', 'tutorVoice', 'intensity', 'dailyGoal', 'storyProgress', 'goals', 'mastered', 'memory', 'slots', 'dna', 'vocab', 'sessions'] as const) {
+  for (const k of ['onboarded', 'name', 'learnLang', 'explainLang', 'companionId', 'tutorVoice', 'intensity', 'dailyGoal', 'storyProgress', 'goals', 'mastered', 'memory', 'slots', 'dna', 'vocab', 'sessions', 'course'] as const) {
     if (d[k] !== undefined) p[k] = d[k];
   }
   if (p.onboarded === false && st.onboarded) delete p.onboarded;        // a finished setup is never undone
@@ -151,7 +155,7 @@ const sameDoc = (a: Doc, b: Doc) => stable(trimDoc(sanitize(a), KEEP_TRANSCRIPTS
 
 function worthSaving(): boolean {
   const s = useStore.getState();
-  return s.sessions.length > 0 || s.vocab.length > 0 || s.memory.length > 0 || !!s.dna || s.onboarded;
+  return s.sessions.length > 0 || s.vocab.length > 0 || s.memory.length > 0 || !!s.dna || s.onboarded || s.course.chosen || Object.keys(s.course.done).length > 0;
 }
 
 // ---------------------------------------------------------------- per-account state
@@ -349,7 +353,7 @@ export function startCloud() {
     const a = now, b = before;
     const changed = a.onboarded !== b.onboarded || a.name !== b.name || a.learnLang !== b.learnLang || a.explainLang !== b.explainLang || a.goals !== b.goals
       || a.intensity !== b.intensity || a.dailyGoal !== b.dailyGoal || a.companionId !== b.companionId || a.tutorVoice !== b.tutorVoice || a.storyProgress !== b.storyProgress
-      || a.mastered !== b.mastered || a.memory !== b.memory || a.slots !== b.slots || a.dna !== b.dna || a.vocab !== b.vocab || a.sessions !== b.sessions
+      || a.mastered !== b.mastered || a.memory !== b.memory || a.slots !== b.slots || a.dna !== b.dna || a.vocab !== b.vocab || a.sessions !== b.sessions || a.course !== b.course
       || SETTING_KEYS.some((k) => a.settings[k] !== b.settings[k]);
     if (changed) markDirty();
   });

@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **ID** | FEAT-002 |
-| **Status** | Not started (database choice decided: MySQL, see `docs/decisions/ADR-001-database-mysql.md`) |
+| **Status** | In progress — first release built, off by default (2026-12-04) (database choice decided: MySQL, see `docs/decisions/ADR-001-database-mysql.md`) |
 | **Effort** | L (about 10-15 working days; the first safe step, about 3 days) |
 | **Priority** | Do before public launch or before the app has a few thousand users. Not needed for a small closed beta. It unlocks events (FEAT-003), memory (FEAT-010), leagues (FEAT-017). |
 

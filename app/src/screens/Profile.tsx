@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { AudioLines, Award, Bell, Brain, Captions, Check, ChevronRight, Crown, ExternalLink, FileText, HeartPulse, LifeBuoy, Languages, UserX, Loader2, Lock, LogOut, MessageSquareText, Mic, Minus, PhoneIncoming, Plus, RotateCcw, ShieldCheck, Smartphone, Sparkles, Target, Trash2, TrendingUp, UserRound, Vibrate, Volume2 } from 'lucide-react';
+import { AudioLines, Award, Bell, Brain, Captions, Check, ChevronRight, Clock, Crown, ExternalLink, FileText, HeartPulse, LifeBuoy, Languages, UserX, Loader2, Lock, LogOut, MessageSquareText, Mic, Minus, Pencil, PhoneIncoming, Plus, RotateCcw, ShieldCheck, Smartphone, Snowflake, Sparkles, Target, Trash2, TrendingUp, UserRound, Vibrate, Volume2 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -11,13 +11,14 @@ import { api, whyFailed } from '@/lib/api';
 import { APP_VERSION, LEGAL, PLAY_BUILD, serverIsOld } from '@/lib/config';
 import { flushBeforeLeaving } from '@/lib/owed';
 import { EXPLAIN_LANGS, LANGUAGES, PLANS, companionById, langByCode } from '@/lib/data';
-import { callReady, haptic, levelFromXp, measuredLevel, useStore, type Settings } from '@/lib/store';
+import { callReady, haptic, levelFromXp, measuredLevel, useStore, type CorrectionMode, type Settings } from '@/lib/store';
 import { clearAccount } from '@/lib/sync';
 import { flushCloud, isCloudSaved } from '@/lib/cloud';
 import { speak } from '@/lib/voice';
-import { APP_LANGS, setAppLang, translate, uiLangFor } from '@/lib/i18n';
-import { NOTIFY_TEXT, syncReminders, useReminderPermission } from '@/lib/notify';
-import { Avatar, CorrectionList, correctionLabel } from './parts/IdentityParts';
+import { APP_LANGS, setAppLang, translate, useT, type Key } from '@/lib/i18n';
+import { DEFAULT_TIME, clampTime, learnedTime, syncReminders, useReminderPermission } from '@/lib/notify';
+import type { UiLang } from '@/lib/i18n';
+import { Avatar, CorrectionList } from './parts/IdentityParts';
 import { HoldButton } from './parts/ProgressHold';
 
 /** Section label above a group of setting cards. */
@@ -85,14 +86,36 @@ function Seg<T extends string>({ value, options, onChange, label, solid = 'grad-
   );
 }
 
-const STYLE_HINT: Record<Settings['correctionStyle'], string> = {
-  gentle: 'Only the big mistakes, kindly.',
-  balanced: 'The mistakes that matter most.',
-  strict: 'Every mistake, right away.',
+const STYLE_HINT: Record<Settings['correctionStyle'], Key> = {
+  gentle: 'profile.style.gentleHint',
+  balanced: 'profile.style.balancedHint',
+  strict: 'profile.style.strictHint',
+};
+/** Correction modes in the app language (the list itself lives in lib/data). */
+const CORR_TEXT: Record<CorrectionMode, [Key, Key]> = {
+  immediate: ['profile.corr.immediate', 'profile.corr.immediateSub'],
+  after: ['profile.corr.after', 'profile.corr.afterSub'],
+  important: ['profile.corr.important', 'profile.corr.importantSub'],
+  summary: ['profile.corr.summary', 'profile.corr.summarySub'],
 };
 
 /** `ok` = the API answered; the three flags say whether each service is configured / reachable from the server. */
 type Health = { ok: boolean; llm: boolean; stt: boolean; mithi: boolean };
+
+/** Reminder times offered in Profile (tap only). Quiet hours 22:00-07:00; a minor: nothing after 20:30. */
+const REMIND_TIMES = ['07:00', '08:00', '09:00', '12:00', '13:00', '17:00', '18:00', '19:00', '20:00', '21:00', '21:30'];
+const REMIND_TIMES_MINOR = ['07:00', '08:00', '09:00', '12:00', '13:00', '17:00', '18:00', '19:00', '20:00', '20:30'];
+/** "19:00" -> "7:00 PM" / "शाम 7:00". */
+function clockLabel(time: string, lang: UiLang): string {
+  const [h, m] = time.split(':').map(Number);
+  const t = `${h % 12 || 12}:${String(m).padStart(2, '0')}`;
+  return translate(lang, h < 12 ? 'reminders.am' : h < 17 ? 'reminders.noon' : 'reminders.pm', { t });
+}
+/** "2026-12-03" -> "3 Dec" in the app language (the day as written, no time-zone shift). */
+function dayLabel(day: string, lang: UiLang): string {
+  const d = new Date(`${day}T12:00:00Z`);
+  return Number.isNaN(d.getTime()) ? day : d.toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+}
 
 export default function Profile() {
   const navigate = useNavigate();
@@ -101,7 +124,12 @@ export default function Profile() {
   const [remindPerm, askRemind] = useReminderPermission();   // reminders: the phone's notification permission (web: nothing)
   const companion = companionById(s.companionId);
   const lv = levelFromXp(s.xp);
-  const planName = PLANS.find((p) => p.id === s.plan)?.name ?? 'Free';
+  // The whole screen uses the phrase book (useT also claims <html lang>); the reminder/app-language rows keep their `lang` marks.
+  const tl = useT();
+  const appLang = tl.lang;
+  const planRaw = PLANS.find((p) => p.id === s.plan)?.name ?? 'Free';
+  const planName = planRaw === 'Free' ? tl('profile.planFree') : planRaw === 'Family' ? tl('profile.planFamily') : planRaw;
+  const corrText = (id: CorrectionMode) => ({ label: tl(CORR_TEXT[id][0]), sub: tl(CORR_TEXT[id][1]) });
   const mobile = maskMobile(s.phone);
   // the server call is sent first (it needs the token), then nothing of this person stays on the phone
   // Before that, results that are saved on this phone but not confirmed yet get one last try (a few seconds at most,
@@ -116,6 +144,7 @@ export default function Profile() {
   };
   // Signing out removes this person's data from the phone, so it is asked first and says exactly what goes.
   const [outOpen, setOutOpen] = useState(false);
+  const [editOpen, setEditOpen] = useState(false);   // "Edit profile": name, avatar, community name, interests in one place
   const oldServer = useOldServer();
   // Is everything saved to the account? null = still checking. Checked (and saved, if needed) when the sheet opens.
   const [cloudOk, setCloudOk] = useState<boolean | null>(null);
@@ -139,7 +168,7 @@ export default function Profile() {
       await api.deleteAccount();
       useStore.getState().reset(); clearAccount(); goToLogin(navigate);
     } catch (e) {
-      setDelError(whyFailed(e) === 'offline' ? 'Your phone is offline. Connect and try again.' : 'Could not delete the account right now. Please try again.');
+      setDelError(whyFailed(e) === 'offline' ? tl('profile.del.offline') : tl('profile.del.failed'));
       setDeleting(false);
     }
   };
@@ -149,10 +178,9 @@ export default function Profile() {
   const [health, setHealth] = useState<Health | null>(null);
 
   const [corrOpen, setCorrOpen] = useState(false);
-  // App language: this screen is not translated yet, so only this row and its sheet use the phrase book (marked with `lang`).
   const [appLangOpen, setAppLangOpen] = useState(false);
-  const appLang = uiLangFor(s.explainLang);
-  const tl = (k: Parameters<typeof translate>[1], p?: Parameters<typeof translate>[2]) => translate(appLang, k, p);
+  // Age gate (FEAT-007): a 13-17 account is in safe mode (no public name, no calls with strangers, no leaderboard, no analytics)
+  const minor = s.ageGate && s.ageBand === '13-17';
   // name of the chosen tutor voice: undefined = loading, null = could not load (falls back to the id)
   const [voiceName, setVoiceName] = useState<string | null | undefined>(undefined);
   const tutorVoice = s.tutorVoice;
@@ -164,7 +192,7 @@ export default function Profile() {
     api.voices().then((all) => { if (live) setVoiceName(all.find((v) => v.id === tutorVoice)?.name ?? null); }).catch(() => { if (live) setVoiceName(null); });
     return () => { live = false; };
   }, [tutorVoice]);
-  const voiceLabel = !tutorVoice ? `${companion.name}'s own voice` : voiceName === undefined ? 'Loading' : voiceName ?? tutorVoice[0].toUpperCase() + tutorVoice.slice(1);
+  const voiceLabel = !tutorVoice ? tl('profile.voiceOwn', { name: companion.name }) : voiceName === undefined ? tl('profile.loading') : voiceName ?? tutorVoice[0].toUpperCase() + tutorVoice.slice(1);
 
   const test = async () => {
     if (testing) return;
@@ -173,13 +201,24 @@ export default function Profile() {
     setTesting(false);
   };
   const status = [
-    { label: 'Tutor brain', ok: health?.llm },
-    { label: 'Speech recognition', ok: health?.stt },
-    { label: 'Mithi v2 Flash voice', ok: health?.mithi },
+    { label: tl('profile.statusBrain'), ok: health?.llm },
+    { label: tl('profile.statusStt'), ok: health?.stt },
+    { label: tl('profile.statusVoice'), ok: health?.mithi },
   ];
   const setSpeed = (v: number) => setSettings({ speed: Math.round(Math.max(0.6, Math.min(1.2, v)) * 10) / 10 });
   const level = measuredLevel(s.dna);
-  const meta = [langByCode(s.learnLang).name, level || null, `Level ${lv.level}`, s.streak > 0 ? `${s.streak}-day streak` : null, PLAY_BUILD ? null : planName].filter(Boolean).join(' · ');
+  // reminders: the time shown (chosen, else learned, else 19:00; never in quiet hours) and the streak freezes from the server
+  const [timeOpen, setTimeOpen] = useState(false);
+  const chosenTime = /^\d{2}:\d{2}$/.test(settings.remindTime || '') ? settings.remindTime : '';
+  const learned = learnedTime(s.practiceTimes, Date.now());
+  const timeSub = chosenTime ? tl('reminders.timeChosen', { time: clockLabel(clampTime(chosenTime, minor), appLang) })
+    : learned ? `${tl('reminders.timeAuto', { time: clockLabel(clampTime(learned, minor), appLang) })} · ${tl('reminders.timeAutoSub')}`
+    : tl('reminders.timeAutoNew', { time: clockLabel(clampTime(DEFAULT_TIME, minor), appLang) });
+  const freezes = s.progress && typeof s.progress.freezes === 'number' ? Math.max(0, Math.min(2, s.progress.freezes)) : null;
+  const savedDay = s.progress?.freezeSaved || '';
+  const freezeSaved = savedDay && Date.now() - Date.parse(`${savedDay}T00:00:00Z`) <= 14 * 86400000 ? savedDay : '';
+  const pickTime = (v: string) => { haptic(); setSettings({ remindTime: v }); void syncReminders(true); };
+  const meta = [langByCode(s.learnLang).name, level || null, tl('profile.level', { n: lv.level }), s.streak > 0 ? tl('profile.streakDays', { n: s.streak }) : null, PLAY_BUILD ? null : planName].filter(Boolean).join(' · ');
 
   return (
     <Screen nav>
@@ -188,26 +227,41 @@ export default function Profile() {
         <motion.div variants={item}>
           <div className="grad-btn rounded-[26px] p-4">
             <div className="flex items-center gap-3.5">
-              <Avatar id={s.avatar} name={s.name || s.username || 'You'} size={56} ring />
+              <Avatar id={s.avatar} name={s.name || (minor ? '' : s.username) || tl('profile.you')} size={56} ring />
               <div className="flex-1 min-w-0">
-                <div className="font-display font-extrabold text-[20px] leading-tight truncate">{s.name || 'You'}</div>
-                <div className="text-[12px] text-white/75 mt-0.5 leading-snug break-words">{s.username ? `Community name: ${s.username}` : 'No community name'}</div>
+                <div className="font-display font-extrabold text-[20px] leading-tight truncate">{s.name || tl('profile.you')}</div>
+                {minor
+                  ? <div className="text-[12px] text-white/75 mt-0.5 leading-snug break-words" lang={appLang}>{tl('minor.profile.noName')}</div>
+                  : <div className="text-[12px] text-white/75 mt-0.5 leading-snug break-words">{s.username ? tl('profile.communityName', { name: s.username }) : tl('profile.noCommunityName')}</div>}
               </div>
               {PLAY_BUILD ? null : s.plan === 'free' ? (
-                <button onClick={() => navigate('/membership')} className="btn-mango shrink-0 whitespace-nowrap min-h-[44px] px-3.5 rounded-[14px] font-display font-extrabold text-[14px] inline-flex items-center gap-1.5"><Crown size={15} aria-hidden />Try Pro</button>
+                <button onClick={() => navigate('/membership')} className="btn-mango shrink-0 whitespace-nowrap min-h-[44px] px-3.5 rounded-[14px] font-display font-extrabold text-[14px] inline-flex items-center gap-1.5"><Crown size={15} aria-hidden />{tl('profile.tryPro')}</button>
               ) : (
                 <span className="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-white/20 text-[13px] font-bold"><Crown size={14} aria-hidden />{planName}</span>
               )}
             </div>
             <div className="text-[12px] text-white/80 mt-2.5 leading-snug">{meta}</div>
+            <button type="button" onClick={() => { haptic(); setEditOpen(true); }} data-testid="edit-profile"
+              className="mt-3 w-full min-h-[44px] rounded-[14px] bg-white/20 active:bg-white/30 inline-flex items-center justify-center gap-2 font-display font-extrabold text-[15px]">
+              <Pencil size={16} aria-hidden />{tl('profile.edit')}
+            </button>
+            {minor && (
+              <div className="mt-3 rounded-[16px] bg-white/15 px-3 py-2.5 flex items-start gap-2.5" lang={appLang} data-testid="minor-safe">
+                <ShieldCheck size={16} className="text-white shrink-0 mt-0.5" aria-hidden />
+                <div className="flex-1 min-w-0">
+                  <div className="text-[14px] font-bold leading-snug">{tl('minor.safe.badge')}</div>
+                  <div className="text-[12px] text-white/80 leading-snug mt-0.5">{tl('consent.safe.body')}</div>
+                </div>
+              </div>
+            )}
             <div className="mt-3.5 rounded-[16px] bg-white/15 px-3 py-2.5 flex items-center gap-2.5">
               <Lock size={16} className="text-white/80 shrink-0" aria-hidden />
               <div className="flex-1 min-w-0">
-                <div className="text-[14px] font-bold truncate">{s.name || 'Guest learner'}{mobile ? <span className="text-white/80 font-normal tabular-nums"> · {mobile}</span> : null}</div>
-                <div className="text-[12px] text-white/75">Only you see this</div>
+                <div className="text-[14px] font-bold truncate">{s.name || tl('profile.guest')}{mobile ? <span className="text-white/80 font-normal tabular-nums"> · {mobile}</span> : null}</div>
+                <div className="text-[12px] text-white/75">{tl('profile.onlyYou')}</div>
               </div>
             </div>
-            <div className="mt-3.5 h-2 rounded-full bg-white/25 overflow-hidden" role="progressbar" aria-label="XP to next level" aria-valuenow={Math.round((lv.into / lv.need) * 100)} aria-valuemin={0} aria-valuemax={100}>
+            <div className="mt-3.5 h-2 rounded-full bg-white/25 overflow-hidden" role="progressbar" aria-label={tl('profile.xpBar')} aria-valuenow={Math.round((lv.into / lv.need) * 100)} aria-valuemin={0} aria-valuemax={100}>
               <motion.div className="h-full rounded-full bg-white" initial={{ width: 0 }} animate={{ width: `${Math.min(100, (lv.into / lv.need) * 100)}%` }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} />
             </div>
             <div className="text-[12px] text-white/80 mt-1.5 tabular-nums"><span className="text-white font-bold">{lv.into}</span> / {lv.need} XP</div>
@@ -217,9 +271,9 @@ export default function Profile() {
         {/* correction style */}
         <motion.div variants={item}>
           <div className="glass rounded-[22px] p-4 flex flex-col gap-2.5">
-            <h2 className="eyebrow">How should {companion.name} correct you?</h2>
-            <Seg<Settings['correctionStyle']> label="Correction style" value={settings.correctionStyle} onChange={(v) => setSettings({ correctionStyle: v })} options={[{ value: 'gentle', label: 'Gentle' }, { value: 'balanced', label: 'Balanced' }, { value: 'strict', label: 'Strict' }]} />
-            <p className="text-[13px] text-muted">{STYLE_HINT[settings.correctionStyle]}</p>
+            <h2 className="eyebrow">{tl('profile.correctHow', { name: companion.name })}</h2>
+            <Seg<Settings['correctionStyle']> label={tl('profile.correctStyle')} value={settings.correctionStyle} onChange={(v) => setSettings({ correctionStyle: v })} options={[{ value: 'gentle', label: tl('profile.style.gentle') }, { value: 'balanced', label: tl('profile.style.balanced') }, { value: 'strict', label: tl('profile.style.strict') }]} />
+            <p className="text-[13px] text-muted">{tl(STYLE_HINT[settings.correctionStyle])}</p>
           </div>
         </motion.div>
 
@@ -227,49 +281,70 @@ export default function Profile() {
         <motion.div variants={item}>
           <div className="glass rounded-[22px] p-4 flex flex-col gap-2">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="eyebrow">Voice speed</h2>
+              <h2 className="eyebrow">{tl('profile.speed')}</h2>
               <span className="font-display font-extrabold text-[16px] text-amber tabular-nums">{settings.speed.toFixed(1)}×</span>
             </div>
             <div className="flex items-center gap-2.5">
-              <button onClick={() => { haptic(); setSpeed(settings.speed - 0.1); }} aria-label="Slower" className="w-11 h-11 rounded-[14px] bg-surface2 grid place-items-center shrink-0"><Minus size={18} /></button>
-              <div className="flex-1 min-w-0"><Slider label="Voice speed" min={0.6} max={1.2} step={0.1} value={settings.speed} onChange={(v) => setSpeed(v)} /></div>
-              <button onClick={() => { haptic(); setSpeed(settings.speed + 0.1); }} aria-label="Faster" className="w-11 h-11 rounded-[14px] bg-surface2 grid place-items-center shrink-0"><Plus size={18} /></button>
+              <button onClick={() => { haptic(); setSpeed(settings.speed - 0.1); }} aria-label={tl('profile.slower')} className="w-11 h-11 rounded-[14px] bg-surface2 grid place-items-center shrink-0"><Minus size={18} /></button>
+              <div className="flex-1 min-w-0"><Slider label={tl('profile.speed')} min={0.6} max={1.2} step={0.1} value={settings.speed} onChange={(v) => setSpeed(v)} /></div>
+              <button onClick={() => { haptic(); setSpeed(settings.speed + 0.1); }} aria-label={tl('profile.faster')} className="w-11 h-11 rounded-[14px] bg-surface2 grid place-items-center shrink-0"><Plus size={18} /></button>
             </div>
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[13px] text-muted">{settings.speed < 0.85 ? 'Slow and clear' : settings.speed > 1.05 ? 'Native pace' : 'Natural'}</span>
-              <Chip onClick={test} active={testing} icon={<Volume2 size={16} />}>{testing ? 'Playing' : 'Test'}</Chip>
+              <span className="text-[13px] text-muted">{settings.speed < 0.85 ? tl('profile.speedSlow') : settings.speed > 1.05 ? tl('profile.speedNative') : tl('profile.speedNatural')}</span>
+              <Chip onClick={test} active={testing} icon={<Volume2 size={16} />}>{testing ? tl('profile.playing') : tl('profile.test')}</Chip>
             </div>
           </div>
         </motion.div>
 
-        <Group>Experience</Group>
+        <Group>{tl('profile.experience')}</Group>
         <RowCard>
-          <SwitchRow icon={<Captions size={19} />} tint="bg-cyan/10 text-cyan" label="Live subtitles" sub="See words as they are spoken" on={settings.subtitles} onChange={(v) => setSettings({ subtitles: v })} />
-          <SwitchRow icon={<HeartPulse size={19} />} tint="bg-rose/10 text-rose" label="Emotion-adaptive tutor" sub="Slows down when you sound stuck" on={settings.emotionAdaptive} onChange={(v) => setSettings({ emotionAdaptive: v })} />
-          <SwitchRow icon={<Bell size={19} />} tint="bg-amber/15 text-amber" label="Smart reminders" sub={remindPerm === 'denied' && settings.smartReminders ? NOTIFY_TEXT.denied : NOTIFY_TEXT.smartSub} on={settings.smartReminders} onChange={(v) => { setSettings({ smartReminders: v }); if (v) void askRemind(); void syncReminders(true); }} />
-          <SwitchRow icon={<Vibrate size={19} />} tint="bg-mint/15 text-mint" label="Haptics" sub="Tiny taps on actions" on={settings.haptics} onChange={(v) => setSettings({ haptics: v })} />
+          <SwitchRow icon={<Captions size={19} />} tint="bg-cyan/10 text-cyan" label={tl('profile.subtitles')} sub={tl('profile.subtitlesSub')} on={settings.subtitles} onChange={(v) => setSettings({ subtitles: v })} />
+          <SwitchRow icon={<HeartPulse size={19} />} tint="bg-rose/10 text-rose" label={tl('profile.emotion')} sub={tl('profile.emotionSub')} on={settings.emotionAdaptive} onChange={(v) => setSettings({ emotionAdaptive: v })} />
+          <SwitchRow icon={<Vibrate size={19} />} tint="bg-mint/15 text-mint" label={tl('profile.haptics')} sub={tl('profile.hapticsSub')} on={settings.haptics} onChange={(v) => setSettings({ haptics: v })} />
         </RowCard>
 
-        <Group>Tutor</Group>
-        <Row icon={<MiniOrb image={companion.image} size={44}>{companion.name[0]}</MiniOrb>} tint="" title={`${companion.name} remembers ${s.memory.length} thing${s.memory.length === 1 ? '' : 's'}`} sub="You decide what stays" onClick={() => setMemOpen(true)} right={<span className="text-[14px] font-display font-extrabold text-amber shrink-0">Manage</span>} />
+        {/* reminders (FEAT-005 v2): on/off, the 20:00 streak one, the time (tap only) and the streak freezes */}
+        <Group>{tl('reminders.group')}</Group>
+        <div lang={appLang} data-testid="reminders" className="contents">
+          <RowCard>
+            <SwitchRow icon={<Bell size={19} />} tint="bg-amber/15 text-amber" label={tl('reminders.smart')} sub={remindPerm === 'denied' && settings.smartReminders ? tl('reminders.denied') : tl('reminders.smartSub', { name: companion.name })} on={settings.smartReminders} onChange={(v) => { setSettings({ smartReminders: v }); if (v) void askRemind(); void syncReminders(true); }} />
+            {settings.smartReminders && (
+              <>
+                <SwitchRow icon={<Sparkles size={19} />} tint="bg-rose/10 text-rose" label={minor ? tl('reminders.evening') : tl('reminders.streak')} sub={minor ? tl('reminders.eveningSub') : tl('reminders.streakSub')} on={settings.streakReminder !== false} onChange={(v) => { setSettings({ streakReminder: v }); void syncReminders(true); }} />
+                <Row flat icon={<Clock size={19} />} tint="bg-cyan/10 text-cyan" title={tl('reminders.time')} sub={<span data-testid="remind-time">{timeSub}</span>} onClick={() => setTimeOpen(true)} />
+              </>
+            )}
+            <Row flat icon={<Snowflake size={19} />} tint="bg-cyan/10 text-cyan" title={tl('reminders.freeze')}
+              sub={<span data-testid="freeze-sub">{freezes === null ? tl('reminders.freezeLater') : <>{tl('reminders.freezeHow')}{freezeSaved ? <><br />{tl('reminders.freezeSaved', { date: dayLabel(freezeSaved, appLang) })}</> : null}</>}</span>}
+              right={freezes === null ? undefined : (
+                <span className="shrink-0 flex flex-col items-end gap-1" data-testid="freeze-count" data-n={freezes}>
+                  <span className="flex gap-1" aria-hidden>{[0, 1].map((i) => <span key={i} className={`w-7 h-7 rounded-full grid place-items-center ${i < freezes ? 'bg-cyan/15 text-cyan' : 'bg-surface2 text-dim'}`}><Snowflake size={15} /></span>)}</span>
+                  <span className="text-[12px] font-bold text-muted whitespace-nowrap">{tl('reminders.freezeCount', { n: freezes })}</span>
+                </span>
+              )} />
+          </RowCard>
+        </div>
+
+        <Group>{tl('profile.tutor')}</Group>
+        <Row icon={<MiniOrb image={companion.image} size={44}>{companion.name[0]}</MiniOrb>} tint="" title={tl.plural('profile.remembers', s.memory.length, { name: companion.name })} sub={tl('profile.remembersSub')} onClick={() => setMemOpen(true)} right={<span className="text-[14px] font-display font-extrabold text-amber shrink-0">{tl('profile.manage')}</span>} />
         <RowCard>
           <Row flat icon={<Sparkles size={19} />} tint="bg-violet/15 text-violet" title={companion.name} sub={companion.role} onClick={() => navigate('/explore')} />
-          <Row flat icon={<AudioLines size={19} />} tint="bg-cyan/10 text-cyan" title="Tutor voice" sub={voiceLabel} onClick={() => navigate('/voices')} />
-          <Row flat icon={<MessageSquareText size={19} />} tint="bg-amber/15 text-amber" title="Correction preference" sub={correctionLabel(settings.correctionMode)} onClick={() => setCorrOpen(true)} />
-          <Row flat icon={<PhoneIncoming size={19} />} tint="bg-mint/15 text-mint" title="Preview a call" sub={`See how ${companion.name} rings you`} onClick={() => navigate('/call')} />
+          <Row flat icon={<AudioLines size={19} />} tint="bg-cyan/10 text-cyan" title={tl('profile.voice')} sub={voiceLabel} onClick={() => navigate('/voices')} />
+          <Row flat icon={<MessageSquareText size={19} />} tint="bg-amber/15 text-amber" title={tl('profile.corrPref')} sub={corrText(settings.correctionMode).label} onClick={() => setCorrOpen(true)} />
+          <Row flat icon={<PhoneIncoming size={19} />} tint="bg-mint/15 text-mint" title={tl('profile.callPreview')} sub={tl('profile.callPreviewSub', { name: companion.name })} onClick={() => navigate('/call')} />
         </RowCard>
 
-        <Group>Your learning</Group>
+        <Group>{tl('profile.learning')}</Group>
         <RowCard>
           <div className="px-4 py-3 flex flex-col gap-2">
             <div className="flex items-center gap-3.5">
               <span className="w-11 h-11 rounded-full grid place-items-center shrink-0 bg-rose/10 text-rose"><Target size={19} /></span>
-              <div className="min-w-0"><h2 className="font-display font-extrabold text-[15px] leading-tight">Daily goal</h2><p className="text-[13px] text-muted mt-0.5">Minutes of speaking each day</p></div>
+              <div className="min-w-0"><h2 className="font-display font-extrabold text-[15px] leading-tight">{tl('profile.goal')}</h2><p className="text-[13px] text-muted mt-0.5">{tl('profile.goalSub')}</p></div>
             </div>
-            <div className="flex justify-end"><Stepper value={s.dailyGoal} min={5} max={60} step={5} suffix=" min" onChange={(v) => s.set({ dailyGoal: v })} /></div>
+            <div className="flex justify-end"><Stepper value={s.dailyGoal} min={5} max={60} step={5} suffix={tl('profile.minSuffix')} onChange={(v) => s.set({ dailyGoal: v })} /></div>
           </div>
-          <Row flat icon={<TrendingUp size={19} />} tint="bg-cyan/10 text-cyan" title="Progress" sub="Scores, streak and speaking time" onClick={() => navigate('/progress')} />
-          <Row flat icon={<Award size={19} />} tint="bg-amber/15 text-amber" title="Achievements" sub="Badges and medals" onClick={() => navigate('/rewards')} />
+          <Row flat icon={<TrendingUp size={19} />} tint="bg-cyan/10 text-cyan" title={tl('profile.progress')} sub={tl('profile.progressSub')} onClick={() => navigate('/progress')} />
+          <Row flat icon={<Award size={19} />} tint="bg-amber/15 text-amber" title={tl('profile.rewards')} sub={tl('profile.rewardsSub')} onClick={() => navigate('/rewards')} />
         </RowCard>
         <Row icon={<Languages size={19} />} tint="bg-cyan/10 text-cyan" title={<span lang={appLang}>{tl('app.language')}</span>}
           sub={<span lang={appLang}>{APP_LANGS.find((l) => l.code === appLang)?.native}</span>} onClick={() => setAppLangOpen(true)} />
@@ -277,14 +352,14 @@ export default function Profile() {
           <div className="glass rounded-[22px] p-4 flex flex-col gap-2.5">
             <div className="flex items-center gap-3.5">
               <span className="w-11 h-11 rounded-full grid place-items-center shrink-0 bg-violet/15 text-violet"><Languages size={19} /></span>
-              <div className="min-w-0"><h2 className="font-display font-extrabold text-[15px]">Languages</h2><p className="text-[13px] text-muted">What you learn, and how it is explained</p></div>
+              <div className="min-w-0"><h2 className="font-display font-extrabold text-[15px]">{tl('profile.langs')}</h2><p className="text-[13px] text-muted">{tl('profile.langsSub')}</p></div>
             </div>
-            <div className="text-[12px] font-bold text-muted mt-1">I am learning</div>
-            <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4" role="group" aria-label="Learning language">
+            <div className="text-[12px] font-bold text-muted mt-1">{tl('profile.learningLang')}</div>
+            <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4" role="group" aria-label={tl('profile.learningLangAria')}>
               {LANGUAGES.map((l) => <Chip key={l.code} active={s.learnLang === l.code} onClick={() => s.set({ learnLang: l.code })} className="shrink-0">{l.name}</Chip>)}
             </div>
-            <div className="text-[12px] font-bold text-muted mt-1">Explain in</div>
-            <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4" role="group" aria-label="Explanation language">
+            <div className="text-[12px] font-bold text-muted mt-1">{tl('profile.explainIn')}</div>
+            <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4" role="group" aria-label={tl('profile.explainAria')}>
               {EXPLAIN_LANGS.map((c) => <Chip key={c} active={s.explainLang === c} onClick={() => s.set({ explainLang: c })} className="shrink-0">{langByCode(c).native}</Chip>)}
             </div>
           </div>
@@ -293,42 +368,42 @@ export default function Profile() {
         {/* theme */}
         <motion.div variants={item} className="mt-3">
           <div className="glass rounded-[22px] p-4 flex flex-col gap-2.5">
-            <h2 className="eyebrow">Theme</h2>
-            <Seg<Settings['theme']> label="Theme" solid="bg-ink text-bg" value={settings.theme} onChange={(v) => setSettings({ theme: v })} options={[{ value: 'dark', label: 'Dark' }, { value: 'light', label: 'Light' }, { value: 'auto', label: 'Auto' }]} />
+            <h2 className="eyebrow">{tl('profile.theme')}</h2>
+            <Seg<Settings['theme']> label={tl('profile.theme')} solid="bg-ink text-bg" value={settings.theme} onChange={(v) => setSettings({ theme: v })} options={[{ value: 'dark', label: tl('profile.themeDark') }, { value: 'light', label: tl('profile.themeLight') }, { value: 'auto', label: tl('profile.themeAuto') }]} />
           </div>
         </motion.div>
 
-        <Group>Community</Group>
+        <Group>{tl('profile.community')}</Group>
         <RowCard>
-          <Row flat icon={<UserRound size={19} />} tint="bg-cyan/10 text-cyan" title="Community identity" sub={s.username ? (callReady(s) ? 'Name, avatar and interests' : 'Finish setup to unlock calls') : 'Choose a name and avatar'} onClick={() => navigate('/identity?from=profile')} />
-          <Row flat icon={<ShieldCheck size={19} />} tint="bg-mint/15 text-mint" title="Privacy and blocked users" sub="What other learners can see" onClick={() => navigate('/privacy')} />
+          <Row flat icon={<UserRound size={19} />} tint="bg-cyan/10 text-cyan" title={tl('profile.identity')} sub={minor ? <span lang={appLang}>{tl('minor.profile.identitySub')}</span> : s.username ? (callReady(s) ? tl('profile.identityReady') : tl('profile.identityFinish')) : tl('profile.identityNew')} onClick={() => navigate('/identity?from=profile')} />
+          <Row flat icon={<ShieldCheck size={19} />} tint="bg-mint/15 text-mint" title={tl('profile.privacy')} sub={tl('profile.privacySub')} onClick={() => navigate('/privacy')} />
         </RowCard>
 
-        <Group>Account</Group>
+        <Group>{tl('profile.account')}</Group>
         <RowCard>
-          {!PLAY_BUILD && <Row flat icon={<Crown size={19} />} tint="bg-amber/15 text-amber" title={`${planName} plan`} sub={s.plan === 'free' ? 'Pro preview, free for now' : 'Manage your plan'} onClick={() => navigate('/membership')} />}
-          <Row flat icon={<Smartphone size={19} />} tint="bg-violet/15 text-violet" title={<span className="tabular-nums">{mobile || 'Mobile number'}</span>} sub={oldServer ? "Your talks, words and settings stay on this device" : "Your talks, words and settings are saved to your account"} />
-          <Row flat icon={<Mic size={19} />} tint="bg-cyan/10 text-cyan" title={s.name ? `Your name: ${s.name}` : 'Add your name'} sub={s.name ? 'Say it again to change it' : 'Say it once, no typing'} onClick={() => navigate('/account?from=profile')} />
+          {!PLAY_BUILD && <Row flat icon={<Crown size={19} />} tint="bg-amber/15 text-amber" title={tl('profile.planTitle', { plan: planName })} sub={s.plan === 'free' ? tl('profile.planFreeSub') : tl('profile.planManage')} onClick={() => navigate('/membership')} />}
+          <Row flat icon={<Smartphone size={19} />} tint="bg-violet/15 text-violet" title={<span className="tabular-nums">{mobile || tl('profile.mobile')}</span>} sub={oldServer ? tl('profile.mobileLocal') : tl('profile.mobileCloud')} />
+          <Row flat icon={<Mic size={19} />} tint="bg-cyan/10 text-cyan" title={s.name ? tl('profile.nameIs', { name: s.name }) : tl('profile.nameAdd')} sub={s.name ? tl('profile.nameChange') : tl('profile.nameOnce')} onClick={() => navigate('/account?from=profile')} />
         </RowCard>
-        <Row icon={<LogOut size={19} />} tint="bg-rose/10 text-rose" title="Sign out" sub="Removes your data from this phone" onClick={() => setOutOpen(true)} />
+        <Row icon={<LogOut size={19} />} tint="bg-rose/10 text-rose" title={tl('profile.signOut')} sub={tl('profile.signOutSub')} onClick={() => setOutOpen(true)} />
 
-        <Group>Your data</Group>
+        <Group>{tl('profile.data')}</Group>
         <motion.div variants={item} className="flex flex-col gap-2.5">
-          <HoldButton icon={<Trash2 size={18} />} done={cleared} doneLabel="Conversation history deleted" onConfirm={() => { s.set({ sessions: [] }); setCleared(true); }}>Delete conversation history</HoldButton>
-          <HoldButton icon={<RotateCcw size={18} />} onConfirm={() => { s.reset(); navigate('/', { replace: true }); }}>Reset everything</HoldButton>
+          <HoldButton icon={<Trash2 size={18} />} done={cleared} doneLabel={tl('profile.historyDeleted')} hint={tl('profile.holdHint')} holdingHint={tl('profile.holdKeep')} onConfirm={() => { s.set({ sessions: [] }); setCleared(true); }}>{tl('profile.historyDelete')}</HoldButton>
+          <HoldButton icon={<RotateCcw size={18} />} hint={tl('profile.holdHint')} holdingHint={tl('profile.holdKeep')} onConfirm={() => { s.reset(); navigate('/', { replace: true }); }}>{tl('profile.resetAll')}</HoldButton>
         </motion.div>
         <motion.div variants={item} className="mt-2">
           <button type="button" onClick={() => { haptic(); setDelError(''); setDelOpen(true); }} className="w-full min-h-[72px] rounded-[22px] px-4 py-3 flex items-center gap-3.5 text-left border-[1.5px] border-rose/40 bg-rose/5">
             <span className="w-11 h-11 rounded-full grid place-items-center shrink-0 bg-rose/10 text-rose"><UserX size={19} aria-hidden /></span>
             <span className="flex-1 min-w-0">
-              <span className="block font-display font-extrabold text-[15px] leading-tight text-rose">Delete my account</span>
-              <span className="block text-[13px] text-muted leading-snug mt-0.5">Removes your account and everything saved on our server. This cannot be undone.</span>
+              <span className="block font-display font-extrabold text-[15px] leading-tight text-rose">{tl('profile.deleteAccount')}</span>
+              <span className="block text-[13px] text-muted leading-snug mt-0.5">{tl('profile.deleteAccountSub')}</span>
             </span>
             <ChevronRight size={20} className="text-rose shrink-0" aria-hidden />
           </button>
         </motion.div>
 
-        <Group>System status</Group>
+        <Group>{tl('profile.status')}</Group>
         <motion.div variants={item}>
           <div className="glass rounded-[22px] px-4 py-2">
             {status.map((r, i) => (
@@ -336,7 +411,7 @@ export default function Profile() {
                 <span className="flex-1 text-[14px] font-semibold">{r.label}</span>
                 {health === null ? <Skeleton className="w-16 h-4" /> : (
                   <span className={`inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full text-[12px] font-bold ${r.ok ? 'bg-mint/15 text-mint' : health.ok ? 'bg-amber/15 text-amber' : 'bg-rose/10 text-rose'}`}>
-                    <span className={`w-2 h-2 rounded-full ${r.ok ? 'bg-mint' : health.ok ? 'bg-amber' : 'bg-rose'}`} aria-hidden />{r.ok ? 'Online' : health.ok ? 'Not available' : 'Offline'}
+                    <span className={`w-2 h-2 rounded-full ${r.ok ? 'bg-mint' : health.ok ? 'bg-amber' : 'bg-rose'}`} aria-hidden />{r.ok ? tl('profile.online') : health.ok ? tl('profile.notAvailable') : tl('profile.offline')}
                   </span>
                 )}
               </div>
@@ -344,62 +419,81 @@ export default function Profile() {
           </div>
         </motion.div>
 
-        <Group>About Bolo</Group>
+        <Group>{tl('profile.about')}</Group>
         <RowCard>
-          <LinkRow icon={<ShieldCheck size={19} />} tint="bg-mint/15 text-mint" title="Privacy policy" sub="How we treat your information" href={LEGAL.privacy} />
-          <LinkRow icon={<FileText size={19} />} tint="bg-cyan/10 text-cyan" title="Terms of use" sub="The rules for using Bolo" href={LEGAL.terms} />
-          <LinkRow icon={<LifeBuoy size={19} />} tint="bg-amber/15 text-amber" title="Help and support" sub="Ask us anything" href={LEGAL.support} />
-          <LinkRow icon={<UserX size={19} />} tint="bg-rose/10 text-rose" title="Delete account on the web" sub="Ask for deletion without this app" href={LEGAL.deleteAccount} />
+          <LinkRow icon={<ShieldCheck size={19} />} tint="bg-mint/15 text-mint" title={tl('profile.privacyPolicy')} sub={tl('profile.privacyPolicySub')} href={LEGAL.privacy} />
+          <LinkRow icon={<FileText size={19} />} tint="bg-cyan/10 text-cyan" title={tl('profile.terms')} sub={tl('profile.termsSub')} href={LEGAL.terms} />
+          <LinkRow icon={<LifeBuoy size={19} />} tint="bg-amber/15 text-amber" title={tl('profile.help')} sub={tl('profile.helpSub')} href={LEGAL.support} />
+          <LinkRow icon={<UserX size={19} />} tint="bg-rose/10 text-rose" title={tl('profile.deleteWeb')} sub={tl('profile.deleteWebSub')} href={LEGAL.deleteAccount} />
         </RowCard>
 
-        <motion.div variants={item} className="pt-3"><BrandLine /><p className="text-center text-[12px] leading-4 text-muted mt-1">Version {APP_VERSION}</p></motion.div>
+        <motion.div variants={item} className="pt-3"><BrandLine /><p className="text-center text-[12px] leading-4 text-muted mt-1">{tl('profile.version', { v: APP_VERSION })}</p></motion.div>
       </motion.div>
 
-      <Sheet open={outOpen} onClose={() => setOutOpen(false)} title="Sign out">
+      <Sheet open={outOpen} onClose={() => setOutOpen(false)} title={tl('profile.signOut')}>
         <div className="flex flex-col gap-3 pb-1">
-          <h2 className="font-display font-extrabold text-[22px] leading-tight">Sign out of this phone?</h2>
+          <h2 className="font-display font-extrabold text-[22px] leading-tight">{tl('profile.out.title')}</h2>
           <div>
-            <div className="text-[13px] font-semibold text-muted mb-1.5">{cloudOk === true ? "Removed from this phone" : "Removed from this phone for good"}</div>
+            <div className="text-[13px] font-semibold text-muted mb-1.5">{cloudOk === true ? tl('profile.out.removed') : tl('profile.out.removedForGood')}</div>
             <ul className="flex flex-col gap-1.5 text-[14px] text-ink">
-              <li className="flex items-start gap-2"><Trash2 size={15} className="text-rose shrink-0 mt-[3px]" aria-hidden /><span>Your {s.sessions.length} {s.sessions.length === 1 ? 'talk' : 'talks'} and their recaps</span></li>
-              <li className="flex items-start gap-2"><Trash2 size={15} className="text-rose shrink-0 mt-[3px]" aria-hidden /><span>Your {s.vocab.length} word {s.vocab.length === 1 ? 'card' : 'cards'} and what {companion.name} remembers</span></li>
-              <li className="flex items-start gap-2"><Trash2 size={15} className="text-rose shrink-0 mt-[3px]" aria-hidden /><span>Your level check result, goals, reminders and settings</span></li>
+              <li className="flex items-start gap-2"><Trash2 size={15} className="text-rose shrink-0 mt-[3px]" aria-hidden /><span>{tl.plural('profile.out.talks', s.sessions.length)}</span></li>
+              <li className="flex items-start gap-2"><Trash2 size={15} className="text-rose shrink-0 mt-[3px]" aria-hidden /><span>{tl.plural('profile.out.cards', s.vocab.length, { name: companion.name })}</span></li>
+              <li className="flex items-start gap-2"><Trash2 size={15} className="text-rose shrink-0 mt-[3px]" aria-hidden /><span>{tl('profile.out.rest')}</span></li>
             </ul>
           </div>
           {oldServer || xpOnPhoneOnly ? (
-            <p role="alert" className="text-[13px] text-amber leading-snug">Your {s.xp} XP and {s.streak}-day streak are only on this phone right now ({oldServer ? 'our server cannot store them yet' : 'they are not synced yet'}). Signing out deletes them too.</p>
+            <p role="alert" className="text-[13px] text-amber leading-snug">{tl('profile.out.phoneOnly', { xp: s.xp, n: s.streak, why: oldServer ? tl('profile.out.whyOld') : tl('profile.out.whySync') })}</p>
           ) : (
-            <p className="text-[13px] text-muted leading-snug">{cloudOk === true ? "Kept on your account: your XP, streak, badges, community name, talks, word cards, memory and settings. They all come back when you sign in with the same number." : "Kept on your account: your XP, streak, badges and community name. They come back when you sign in with the same number."}</p>
+            <p className="text-[13px] text-muted leading-snug">{cloudOk === true ? tl(minor ? 'profile.out.keptAllMinor' : 'profile.out.keptAll') : tl(minor ? 'profile.out.keptSomeMinor' : 'profile.out.keptSome')}</p>
           )}
           {!oldServer && (cloudOk === false
-            ? <p role="alert" className="text-[13px] text-amber leading-snug">Some changes could not be saved yet and will be lost on this phone.</p>
-            : cloudOk === true ? <p className="text-[13px] text-muted leading-snug">Your progress is saved to your account. You can sign in again on any phone to get it back.</p>
-            : <p className="text-[13px] text-muted leading-snug">Checking that your progress is saved…</p>)}
-          {waiting > 0 && !oldServer && !xpOnPhoneOnly && <p role="alert" className="text-[13px] text-amber leading-snug">{waiting} {waiting === 1 ? 'result has' : 'results have'} not reached the server yet. We try to send {waiting === 1 ? 'it' : 'them'} once more as you sign out; what cannot be sent then is lost with its XP.</p>}
+            ? <p role="alert" className="text-[13px] text-amber leading-snug">{tl('profile.out.unsaved')}</p>
+            : cloudOk === true ? <p className="text-[13px] text-muted leading-snug">{tl('profile.out.saved')}</p>
+            : <p className="text-[13px] text-muted leading-snug">{tl('profile.out.checking')}</p>)}
+          {waiting > 0 && !oldServer && !xpOnPhoneOnly && <p role="alert" className="text-[13px] text-amber leading-snug">{tl.plural('profile.out.waiting', waiting)}</p>}
           <div className="flex gap-3 mt-1">
-            <Button variant="ghost" className="flex-1 !px-3" disabled={leaving} onClick={() => setOutOpen(false)}>Stay</Button>
-            <Button variant="danger" className="flex-1 !px-3" disabled={leaving} icon={leaving ? <Loader2 size={18} className="animate-spin" aria-hidden /> : <LogOut size={18} />} onClick={() => void signOut()}>{leaving ? 'Signing out' : 'Sign out'}</Button>
+            <Button variant="ghost" className="flex-1 !px-3" disabled={leaving} onClick={() => setOutOpen(false)}>{tl('profile.out.stay')}</Button>
+            <Button variant="danger" className="flex-1 !px-3" disabled={leaving} icon={leaving ? <Loader2 size={18} className="animate-spin" aria-hidden /> : <LogOut size={18} />} onClick={() => void signOut()}>{leaving ? tl('profile.out.leaving') : tl('profile.signOut')}</Button>
           </div>
         </div>
       </Sheet>
 
-      <Sheet open={delOpen} onClose={() => { if (!deleting) setDelOpen(false); }} title="Delete my account">
+      <Sheet open={delOpen} onClose={() => { if (!deleting) setDelOpen(false); }} title={tl('profile.deleteAccount')}>
         <div className="flex flex-col gap-3 pb-1">
-          <h2 className="font-display font-extrabold text-[22px] leading-tight">Delete your Bolo account?</h2>
+          <h2 className="font-display font-extrabold text-[22px] leading-tight">{tl('profile.del.title')}</h2>
           <div>
-            <div className="text-[13px] font-semibold text-muted mb-1.5">Deleted for good</div>
+            <div className="text-[13px] font-semibold text-muted mb-1.5">{tl('profile.del.forGood')}</div>
             <ul className="flex flex-col gap-1.5 text-[14px] text-ink">
-              {['Your account and mobile number', 'Your XP, streak and badges', 'Your place on the leaderboard', 'Your blocked list and call profile', 'Everything saved on this phone'].map((t) => (
+              {[tl('profile.del.account'), tl('profile.del.xp'), ...(minor ? [] : [tl('profile.del.board')]), tl('profile.del.blocked'), tl('profile.del.phone')].map((t) => (
                 <li key={t} className="flex items-start gap-2"><Trash2 size={15} className="text-rose shrink-0 mt-[3px]" aria-hidden /><span>{t}</span></li>
               ))}
             </ul>
           </div>
-          <p className="text-[13px] text-muted leading-snug">Nothing else is kept. Payments are not connected yet, so there is nothing to refund or cancel. This cannot be undone.</p>
+          <p className="text-[13px] text-muted leading-snug">{tl('profile.del.note')}</p>
           {delError && <p role="alert" className="text-[13px] text-rose leading-snug">{delError}</p>}
           <div className={deleting ? 'pointer-events-none opacity-60' : ''}>
-            <HoldButton icon={deleting ? <Loader2 size={18} className="animate-spin" aria-hidden /> : <UserX size={18} />} onConfirm={() => void deleteAccount()}>{deleting ? 'Deleting your account' : 'Hold to delete my account'}</HoldButton>
+            <HoldButton icon={deleting ? <Loader2 size={18} className="animate-spin" aria-hidden /> : <UserX size={18} />} hint={tl('profile.holdHint')} holdingHint={tl('profile.holdKeep')} onConfirm={() => void deleteAccount()}>{deleting ? tl('profile.del.deleting') : tl('profile.del.hold')}</HoldButton>
           </div>
-          <Button variant="ghost" className="!min-h-[48px]" disabled={deleting} onClick={() => setDelOpen(false)}>Cancel</Button>
+          <Button variant="ghost" className="!min-h-[48px]" disabled={deleting} onClick={() => setDelOpen(false)}>{tl('profile.del.cancel')}</Button>
+        </div>
+      </Sheet>
+
+      <Sheet open={timeOpen} onClose={() => setTimeOpen(false)} title={tl('reminders.time')}>
+        <div lang={appLang} className="flex flex-col gap-3 pb-2">
+          <h2 className="font-display font-extrabold text-[20px] leading-tight">{tl('reminders.timeTitle', { name: companion.name })}</h2>
+          <div role="radiogroup" aria-label={tl('reminders.time')} className="grid grid-cols-3 gap-2">
+            <button role="radio" aria-checked={!chosenTime} onClick={() => pickTime('')} data-time=""
+              className={`col-span-3 min-h-[48px] px-3 rounded-[14px] border-2 font-display font-extrabold text-[15px] ${!chosenTime ? 'border-amber bg-amber/10 text-ink' : 'border-ink/10 text-ink'}`}>{tl('reminders.timeAutoOption')}</button>
+            {(minor ? REMIND_TIMES_MINOR : REMIND_TIMES).map((t) => {
+              const on = chosenTime === t;
+              return (
+                <button key={t} role="radio" aria-checked={on} onClick={() => pickTime(t)} data-time={t}
+                  className={`min-h-[48px] px-1 rounded-[14px] border-2 font-display font-extrabold text-[14px] tabular-nums whitespace-nowrap ${on ? 'border-amber bg-amber/10 text-ink' : 'border-ink/10 text-ink'}`}>{clockLabel(t, appLang)}</button>
+              );
+            })}
+          </div>
+          <p className="text-[13px] text-muted leading-snug">{minor ? tl('reminders.timeNoteMinor') : tl('reminders.timeNote')}</p>
+          <Button variant="ghost" className="mt-1 !min-h-[48px] !text-[15px]" onClick={() => setTimeOpen(false)}>{tl('reminders.timeDone')}</Button>
         </div>
       </Sheet>
 
@@ -422,23 +516,34 @@ export default function Profile() {
         </div>
       </Sheet>
 
-      <Sheet open={corrOpen} onClose={() => setCorrOpen(false)} title="Correction preference">
+      <Sheet open={editOpen} onClose={() => setEditOpen(false)} title={tl('profile.edit')}>
         <div className="flex flex-col gap-3 pb-2">
-          <p className="text-[14px] text-muted">When should {companion.name} bring up a mistake?</p>
-          <CorrectionList value={settings.correctionMode} onChange={(v) => setSettings({ correctionMode: v })} />
-          <Button variant="ghost" className="mt-1 !min-h-[48px] !text-[15px]" onClick={() => setCorrOpen(false)}>Done</Button>
+          <p className="text-[14px] text-muted">{tl('profile.editSub')}</p>
+          <RowCard>
+            <Row flat icon={<Mic size={19} />} tint="bg-cyan/10 text-cyan" title={s.name ? tl('profile.nameIs', { name: s.name }) : tl('profile.nameAdd')} sub={s.name ? tl('profile.nameChange') : tl('profile.nameOnce')} onClick={() => { setEditOpen(false); navigate('/account?from=profile'); }} />
+            <Row flat icon={<UserRound size={19} />} tint="bg-violet/15 text-violet" title={tl('profile.editLook')} sub={minor ? <span lang={appLang}>{tl('minor.profile.identitySub')}</span> : tl('profile.editLookSub')} onClick={() => { setEditOpen(false); navigate('/identity?from=profile'); }} />
+          </RowCard>
+          <Button variant="ghost" className="mt-1 !min-h-[48px] !text-[15px]" onClick={() => setEditOpen(false)}>{tl('profile.done')}</Button>
         </div>
       </Sheet>
 
-      <Sheet open={memOpen} onClose={() => setMemOpen(false)} title={`${companion.name} remembers`}>
+      <Sheet open={corrOpen} onClose={() => setCorrOpen(false)} title={tl('profile.corrPref')}>
+        <div className="flex flex-col gap-3 pb-2">
+          <p className="text-[14px] text-muted">{tl('profile.corrWhen', { name: companion.name })}</p>
+          <CorrectionList label={tl('profile.corrPref')} text={corrText} value={settings.correctionMode} onChange={(v) => setSettings({ correctionMode: v })} />
+          <Button variant="ghost" className="mt-1 !min-h-[48px] !text-[15px]" onClick={() => setCorrOpen(false)}>{tl('profile.done')}</Button>
+        </div>
+      </Sheet>
+
+      <Sheet open={memOpen} onClose={() => setMemOpen(false)} title={tl('profile.memTitle', { name: companion.name })}>
         {s.memory.length === 0 ? (
-          <EmptyState icon={<Brain size={26} />} title={`Nothing yet. ${companion.name} picks things up as you chat.`} />
+          <EmptyState icon={<Brain size={26} />} title={tl('profile.memEmpty', { name: companion.name })} />
         ) : (
           <ul className="flex flex-col gap-2 pb-2">
             {s.memory.map((m, i) => (
               <li key={m} className="flex items-center gap-3 rounded-[16px] bg-surface2 pl-4 pr-2 py-2">
                 <span className="flex-1 min-w-0 text-[14px]">{m}</span>
-                <IconButton label={`Forget: ${m}`} onClick={() => s.removeMemory(i)}><Trash2 size={18} /></IconButton>
+                <IconButton label={tl('profile.memForget', { m })} onClick={() => s.removeMemory(i)}><Trash2 size={18} /></IconButton>
               </li>
             ))}
           </ul>

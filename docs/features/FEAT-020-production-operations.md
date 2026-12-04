@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **ID** | FEAT-020 |
-| **Status** | Not started |
+| **Status** | In progress — tooling built (deploy, backup, restore drill, check-live, TURN kit, CI); TURN not installed and not yet deployed on server (2026-12-04) |
 | **Effort** | M (about 5-8 working days; the beta-blocking part, deploy check + TURN + backup test, about 2-4 days) |
 | **Priority** | **Do first.** The verification report lists these as conditions for even the closed beta (B5a) and as launch blockers (B5b). Nothing else matters if the app is down or a call cannot connect. |
 

@@ -1,6 +1,6 @@
 // Global overlay rendered by App on top of every screen. Shows store.pendingCelebration.
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Check, Flame, Share2, Target, Trophy } from 'lucide-react';
+import { Check, Flame, Share2, Star, Target, Trophy } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { Button, CountUp } from '@/components/ui';
 import { MiniOrb } from '@/components/Orb';
@@ -8,7 +8,9 @@ import { companionById } from '@/lib/data';
 import { haptic, useStore } from '@/lib/store';
 
 const COLORS = ['var(--cyan)', 'var(--violet)', 'var(--amber)', 'var(--mint)', 'var(--rose)'];
-const ICONS = { streak: Flame, level: Trophy, game: Trophy, mission: Target } as const;
+/** Every kind the overlay can show ('lesson' = a FEAT-021 course lesson, with its stars). */
+type Kind = NonNullable<ReturnType<typeof useStore.getState>['pendingCelebration']>['kind'];
+const ICONS: Record<Kind, typeof Trophy> = { streak: Flame, level: Trophy, game: Trophy, mission: Target, lesson: Star };
 const INITIALS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 /** The companion's word of praise: generic on purpose, it never quotes a number the app did not measure. */
 const PRAISE = {
@@ -16,7 +18,14 @@ const PRAISE = {
   level: 'Look at you go! Every talk is making you sharper.',
   game: 'Nice work! Bring that energy to our next chat.',
   mission: 'Mission done. That is real practice, well done!',
-} as const;
+  lesson: 'Lesson done! Say your new words out loud today and they will stick.',
+} satisfies Record<Kind, string>;
+
+/** A lesson's stars (0-3): the `stars` field when given, else the ★ marks the lesson player puts at the start of `sub`. */
+function lessonStars(c: { sub: string } & { stars?: unknown }): number {
+  if (typeof c.stars === 'number' && Number.isFinite(c.stars)) return Math.max(0, Math.min(3, Math.round(c.stars)));
+  return Math.min(3, (/^★*/.exec(c.sub)?.[0].length ?? 0));
+}
 
 /** One burst of colourful pieces; it falls once and is gone. */
 function Confetti() {
@@ -73,13 +82,16 @@ export default function Celebration() {
       await navigator.clipboard.writeText(text); setCopied(true);
     } catch { /* share cancelled or clipboard blocked */ }
   };
-  const Icon = c ? ICONS[c.kind] : Trophy;
-  const isStreak = c?.kind === 'streak' && streak > 0;
+  const kind: Kind = c && (c.kind as Kind) in ICONS ? (c.kind as Kind) : 'game';
+  const Icon = c ? ICONS[kind] : Trophy;
+  const isStreak = kind === 'streak' && streak > 0;
+  const isLesson = !!c && kind === 'lesson';
+  const stars = isLesson && c ? lessonStars(c) : 0;
 
   return (
     <AnimatePresence>
       {c && (
-        <motion.div key="celebration" role="dialog" aria-modal="true" aria-label={c.title} className="absolute inset-0 z-[60] flex flex-col items-center px-5 pt-[max(48px,env(safe-area-inset-top))] pb-[max(24px,env(safe-area-inset-bottom))] text-center bg-bg/95 overflow-y-auto no-scrollbar"
+        <motion.div key="celebration" role="dialog" aria-modal="true" aria-label={c.title} data-kind={kind} className="absolute inset-0 z-[60] flex flex-col items-center px-5 pt-[max(48px,env(safe-area-inset-top))] pb-[max(24px,env(safe-area-inset-bottom))] text-center bg-bg/95 overflow-y-auto no-scrollbar"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
           {!reduce && <Confetti />}
 
@@ -88,7 +100,16 @@ export default function Celebration() {
           {/* the badge: a big 3D mango squircle */}
           <motion.div className="relative btn-mango w-[150px] h-[150px] rounded-[46px] flex flex-col items-center justify-center gap-1"
             initial={reduce ? false : { scale: 0.6, rotate: -10 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 14, delay: 0.1 }}>
-            <Icon size={isStreak ? 40 : 56} strokeWidth={2.2} fill={isStreak ? 'currentColor' : 'none'} aria-hidden />
+            {isLesson ? (
+              <span className="flex items-end gap-1" role="img" aria-label={`${stars} of 3 stars`} data-celebration-stars={stars}>
+                {[1, 2, 3].map((n) => (
+                  <motion.span key={n} initial={reduce ? false : { scale: 0, rotate: -30 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 300, damping: 14, delay: reduce ? 0 : 0.2 + 0.15 * n }}
+                    className={n <= stars ? '' : 'opacity-30'} style={{ marginBottom: n === 2 ? 10 : 0 }}>
+                    <Star size={n === 2 ? 46 : 36} fill="currentColor" strokeWidth={1.5} aria-hidden />
+                  </motion.span>
+                ))}
+              </span>
+            ) : <Icon size={isStreak ? 40 : 56} strokeWidth={2.2} fill={isStreak ? 'currentColor' : 'none'} aria-hidden />}
             {isStreak && <span className="font-display font-extrabold text-[38px] leading-none tabular-nums">{streak}</span>}
           </motion.div>
 
@@ -108,7 +129,7 @@ export default function Celebration() {
           <motion.figure className="relative w-full mt-3 glass rounded-[22px] p-3.5 flex items-center gap-3 text-left" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.58 }}>
             <MiniOrb image={companion.image} size={48}>{companion.name[0]}</MiniOrb>
             <div className="flex-1 min-w-0">
-              <blockquote className="font-display font-bold text-[15px] leading-snug">&ldquo;{PRAISE[c.kind]}&rdquo;</blockquote>
+              <blockquote className="font-display font-bold text-[15px] leading-snug">&ldquo;{PRAISE[kind]}&rdquo;</blockquote>
               <figcaption className="text-[12px] text-muted mt-0.5">{companion.name}</figcaption>
             </div>
           </motion.figure>

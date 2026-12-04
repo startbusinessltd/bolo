@@ -4,6 +4,8 @@ export const API_BASE: string = ((import.meta as unknown as { env: Record<string
 export const apiUrl = (path: string) => `${API_BASE}${path}`;
 /** Google Play build (VITE_PLAY_BUILD=true): no paid plans or prices anywhere (Play Billing policy); everyone gets the full app. */
 export const PLAY_BUILD = ((import.meta as unknown as { env: Record<string, string | undefined> }).env.VITE_PLAY_BUILD || '') === 'true';
+/** FEAT-021 "Start from zero" beginner path. ON by default; a build with VITE_BEGINNER_PATH=0 or =false hides all of it. */
+export const BEGINNER_PATH = !['0', 'false'].includes(((import.meta as unknown as { env: Record<string, string | undefined> }).env.VITE_BEGINNER_PATH || '').trim().toLowerCase());
 
 /** Session token of the signed-in user (kept in the persisted store, mirrored here so non-React code can read it). */
 let token = '';

@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Ban, BarChart3, ChevronLeft, ChevronRight, ExternalLink, Eye, HeartHandshake, Loader2, Mic, PhoneCall, RotateCcw, ShieldCheck, Trophy, UserRoundPen } from 'lucide-react';
+import { Ban, BarChart3, ChevronLeft, ChevronRight, ExternalLink, Eye, HeartHandshake, LifeBuoy, Loader2, Lock, Mic, PhoneCall, RotateCcw, ShieldCheck, Trophy, UserRoundPen } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -8,6 +8,7 @@ import { api, type PublicUser } from '@/lib/api';
 import { LEGAL } from '@/lib/config';
 import { eventsBuildOff, eventsEnabled, setEventsConsent, syncEventsConsent } from '@/lib/events';
 import { haptic, measuredLevel, useStore, type Privacy as PrivacyPrefs } from '@/lib/store';
+import { translate, uiLangFor, type Key, type Params } from '@/lib/i18n';
 import { Avatar } from './parts/IdentityParts';
 
 const ROWS: { key: keyof PrivacyPrefs; label: string; on: string; off: string; icon: ReactNode; tint: string }[] = [
@@ -15,6 +16,20 @@ const ROWS: { key: keyof PrivacyPrefs; label: string; on: string; off: string; i
   { key: 'allowCalls', label: 'Allow community calls', on: 'You can be matched with learners', off: 'Nobody can be matched with you', icon: <PhoneCall size={19} />, tint: 'bg-mint/15 text-mint' },
   { key: 'onLeaderboard', label: 'Appear on the leaderboard', on: 'Your name and XP are listed', off: 'You are not listed', icon: <Trophy size={19} />, tint: 'bg-amber/15 text-amber' },
 ];
+
+/** Age gate (FEAT-007) safe mode: these switches are fixed off for a 13-17 account (the server enforces it). */
+const MINOR_LOCKED: (keyof PrivacyPrefs)[] = ['allowCalls', 'onLeaderboard'];
+
+/** A switch drawn off and greyed out: it cannot be changed, and the line next to it says why. */
+function LockedSwitch({ label }: { label: string }) {
+  return (
+    <button role="switch" aria-checked={false} aria-disabled="true" disabled aria-label={label} className="w-[52px] h-[44px] shrink-0 grid place-items-center opacity-50 cursor-not-allowed">
+      <span className="relative block w-[52px] h-[32px] rounded-full bg-ink/15">
+        <span className="absolute top-[3px] left-[3px] w-[26px] h-[26px] rounded-full bg-white shadow grid place-items-center text-dim"><Lock size={13} aria-hidden /></span>
+      </span>
+    </button>
+  );
+}
 
 /** The server keeps at most this many blocked learners per account; a block beyond it is refused with BLOCK_LIST_FULL. */
 const BLOCK_LIMIT = 500;
@@ -25,6 +40,10 @@ export default function Privacy() {
   const username = useStore((s) => s.username);
   const avatar = useStore((s) => s.avatar);
   const level = useStore((s) => measuredLevel(s.dna));   // '' = never measured: nothing is shown as a level then
+  // Age gate (FEAT-007): a 13-17 account is in safe mode. Gate off (or 18+) = exactly as before.
+  const minor = useStore((s) => s.ageGate && s.ageBand === '13-17');
+  const appLang = useStore((s) => uiLangFor(s.explainLang));
+  const tm = (k: Key, p?: Params) => translate(appLang, k, p);
   const [message, setMessage] = useState('');
   const [blocked, setBlocked] = useState<PublicUser[] | null>(null);   // null = loading
   const [busy, setBusy] = useState<string | null>(null);
@@ -103,7 +122,9 @@ export default function Privacy() {
         <motion.div variants={item}>
           <div className="grad-btn rounded-[26px] p-4">
             <div className="flex items-center gap-2 text-[12px] font-extrabold tracking-[0.08em] uppercase text-white/80"><Eye size={15} aria-hidden />What others can see</div>
-            {username ? (
+            {minor ? (
+              <p className="text-[15px] font-semibold mt-3" lang={appLang} data-testid="minor-seen">{tm('minor.privacy.seen')}</p>
+            ) : username ? (
               <div className="flex items-center gap-3 mt-3">
                 <Avatar id={avatar} name={username} size={52} />
                 <div className="flex-1 min-w-0">
@@ -114,7 +135,7 @@ export default function Privacy() {
             ) : (
               <p className="text-[15px] font-semibold mt-3">You have no community name yet, so other learners cannot see you at all.</p>
             )}
-            <p className="text-[12px] text-white/85 mt-3 rounded-[14px] bg-white/15 px-3 py-2.5 flex items-start gap-2"><ShieldCheck size={15} className="shrink-0 mt-px" aria-hidden /><span>That is all. Your real name and mobile number are never shown to anyone.</span></p>
+            {!minor && <p className="text-[12px] text-white/85 mt-3 rounded-[14px] bg-white/15 px-3 py-2.5 flex items-start gap-2"><ShieldCheck size={15} className="shrink-0 mt-px" aria-hidden /><span>That is all. Your real name and mobile number are never shown to anyone.</span></p>}
           </div>
         </motion.div>
 
@@ -141,30 +162,40 @@ export default function Privacy() {
               <span className="w-11 h-11 rounded-full grid place-items-center shrink-0 bg-violet/15 text-violet"><HeartHandshake size={19} aria-hidden /></span>
               <div className="flex-1 min-w-0">
                 <h2 id="improve-title" className="font-display font-extrabold text-[15px] leading-tight">Help improve Bolo</h2>
-                <div className="text-[13px] text-muted mt-0.5">{improveBusy ? 'Saving' : eventsBuildOff() ? 'Off in this version of the app' : improve ? 'On: simple usage is counted' : 'Off: nothing is counted'}</div>
+                {minor
+                  ? <div className="text-[13px] text-muted mt-0.5" lang={appLang} data-testid="minor-improve">{tm('minor.privacy.improveOff')}</div>
+                  : <div className="text-[13px] text-muted mt-0.5">{improveBusy ? 'Saving' : eventsBuildOff() ? 'Off in this version of the app' : improve ? 'On: simple usage is counted' : 'Off: nothing is counted'}</div>}
               </div>
-              {eventsBuildOff() ? null : <Toggle on={improve} onChange={(v) => { if (!improveBusy) void changeImprove(v); }} label="Help improve Bolo" />}
+              {minor ? <LockedSwitch label="Help improve Bolo" /> : eventsBuildOff() ? null : <Toggle on={improve} onChange={(v) => { if (!improveBusy) void changeImprove(v); }} label="Help improve Bolo" />}
             </div>
-            <p className="text-[14px] leading-snug">We count which screens you reach, how long your talks and calls last, and the app version. Never your voice, words, name or number.</p>
-            <p className="text-[14px] leading-snug text-muted">Kept 90 days. You can turn this off any time, and turning it off also deletes what was already counted about you.</p>
-            {improveMsg && <p role="status" className="text-[13px] text-muted leading-snug">{improveMsg}</p>}
+            {!minor && <p className="text-[14px] leading-snug">We count which screens you reach, how long your talks and calls last, and the app version. Never your voice, words, name or number.</p>}
+            {!minor && <p className="text-[14px] leading-snug text-muted">Kept 90 days. You can turn this off any time, and turning it off also deletes what was already counted about you.</p>}
+            {improveMsg && !minor && <p role="status" className="text-[13px] text-muted leading-snug">{improveMsg}</p>}
+            {minor && (
+              <div className="rounded-[16px] bg-surface2 px-3.5 py-3 flex flex-col gap-1" lang={appLang} data-testid="minor-parent">
+                <p className="text-[14px] leading-snug flex items-start gap-2"><ShieldCheck size={16} className="text-mint shrink-0 mt-[2px]" aria-hidden /><span>{tm('minor.privacy.parent')}</span></p>
+                <a href={LEGAL.support} target="_blank" rel="noopener noreferrer" className="min-h-[44px] inline-flex items-center gap-1.5 text-[14px] font-bold text-cyan self-start"><LifeBuoy size={15} aria-hidden />{tm('minor.privacy.support')}<ExternalLink size={15} aria-hidden /></a>
+              </div>
+            )}
             <a href={LEGAL.privacy} target="_blank" rel="noopener noreferrer" className="min-h-[44px] inline-flex items-center gap-1.5 text-[14px] font-bold text-cyan self-start">Privacy policy<ExternalLink size={15} aria-hidden /></a>
           </section>
         </motion.div>
 
         <motion.h2 variants={item} className="eyebrow px-1 mt-3">Sharing</motion.h2>
-        {ROWS.map((r) => (
+        {ROWS.map((r) => { const locked = minor && MINOR_LOCKED.includes(r.key); return (
           <motion.div key={r.key} variants={item}>
             <div className="glass rounded-[22px] min-h-[72px] px-4 py-3 flex items-center gap-3.5">
               <span className={`w-11 h-11 rounded-full grid place-items-center shrink-0 ${r.tint}`}>{r.icon}</span>
               <div className="flex-1 min-w-0">
                 <div className="font-display font-extrabold text-[15px] leading-tight">{r.label}</div>
-                <div className="text-[13px] text-muted mt-0.5">{saving.includes(r.key) ? 'Saving' : privacy[r.key] ? r.on : r.off}</div>
+                {locked
+                  ? <div className="text-[13px] text-muted mt-0.5" lang={appLang} data-testid={`minor-locked-${r.key}`}>{tm('minor.privacy.locked')}</div>
+                  : <div className="text-[13px] text-muted mt-0.5">{saving.includes(r.key) ? 'Saving' : privacy[r.key] ? r.on : r.off}</div>}
               </div>
-              <Toggle on={privacy[r.key]} onChange={(v) => change(r.key, v)} label={r.label} />
+              {locked ? <LockedSwitch label={r.label} /> : <Toggle on={privacy[r.key]} onChange={(v) => change(r.key, v)} label={r.label} />}
             </div>
           </motion.div>
-        ))}
+        ); })}
         <AnimatePresence>
           {message && <motion.p role="alert" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="text-[13px] text-rose px-1">{message}</motion.p>}
         </AnimatePresence>
@@ -173,7 +204,7 @@ export default function Privacy() {
         <motion.div variants={item}>
           <motion.button whileTap={{ scale: 0.98 }} onClick={() => navigate('/identity?from=profile')} className="glass rounded-[22px] w-full min-h-[72px] px-4 py-3 flex items-center gap-3.5 text-left">
             <span className="w-11 h-11 rounded-full grid place-items-center shrink-0 bg-violet/15 text-violet"><UserRoundPen size={19} /></span>
-            <span className="flex-1 min-w-0"><span className="block font-display font-extrabold text-[15px] leading-tight">{username ? 'Change name or avatar' : 'Choose a name and avatar'}</span><span className="block text-[13px] text-muted mt-0.5">Your community identity</span></span>
+            <span className="flex-1 min-w-0"><span className="block font-display font-extrabold text-[15px] leading-tight">{minor ? <span lang={appLang}>{tm('minor.privacy.identity')}</span> : username ? 'Change name or avatar' : 'Choose a name and avatar'}</span><span className="block text-[13px] text-muted mt-0.5">Your community identity</span></span>
             <ChevronRight size={20} className="text-dim shrink-0" />
           </motion.button>
         </motion.div>

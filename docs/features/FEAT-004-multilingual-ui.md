@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **ID** | FEAT-004 |
-| **Status** | Not started |
+| **Status** | In progress — milestones 1-2 built (5 screens, AI draft); milestone 3 and native review left (2026-12-04) |
 | **Effort** | M (about 5-8 working days for Hindi; each extra language about 1-2 days plus translator time) |
 | **Priority** | Early. A Hindi-first learner who must read an English app to learn English is a barrier. Easy to start on today's code, and every new screen after it must follow the rule. |
 

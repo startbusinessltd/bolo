@@ -32,7 +32,7 @@ if (argOf('--env-file')) {
   }
 }
 const setting = (k, d = '') => fileEnv[k] ?? process.env[k] ?? d;
-const MY = { host: setting('MYSQL_HOST', '127.0.0.1'), port: Number(setting('MYSQL_PORT', '3306')), user: setting('MYSQL_USER', ''), password: setting('MYSQL_PASSWORD', ''), prefix: setting('MYSQL_DATABASE_PREFIX', 'bolo_test') };
+const MY = { host: setting('MYSQL_HOST', '127.0.0.1'), port: Number(setting('MYSQL_PORT', '3306')), user: setting('MYSQL_USER', ''), password: setting('MYSQL_PASSWORD', ''), prefix: setting('MYSQL_DATABASE_PREFIX', 'bolo_test'), publicKey: setting('MYSQL_SERVER_PUBLIC_KEY', '') };
 const SECRET = MY.password;
 const hide = (s) => (SECRET ? String(s).split(SECRET).join('***') : String(s));
 
@@ -48,7 +48,7 @@ async function connectAdmin() {
   if (!MY.user) return 'no MySQL settings (MYSQL_USER is empty)';
   try {
     mysql = (await import('mysql2/promise')).default;
-    admin = await mysql.createConnection({ host: MY.host, port: MY.port, user: MY.user, password: MY.password, charset: 'utf8mb4_unicode_ci', timezone: 'Z', dateStrings: ['DATE'] });
+    admin = await mysql.createConnection({ host: MY.host, port: MY.port, user: MY.user, password: MY.password, charset: 'utf8mb4_unicode_ci', timezone: 'Z', dateStrings: ['DATE'], ...(MY.publicKey ? { serverPublicKey: fs.readFileSync(MY.publicKey, 'utf8') } : {}) });
     await admin.query('SELECT 1');
     return '';
   } catch (e) { return `cannot connect: ${e.code || ''} ${hide(e.message).split('\n')[0]}`; }
@@ -61,7 +61,7 @@ async function newDb() {
   return name;
 }
 const q = async (db, sql, params = []) => (await admin.query(`/* ${db} */ ${sql.replace(/\bDB\./g, `\`${db}\`.`)}`, params))[0];
-const myEnv = (db) => ({ MYSQL_URL: '', MYSQL_HOST: MY.host, MYSQL_PORT: String(MY.port), MYSQL_USER: MY.user, MYSQL_PASSWORD: MY.password, MYSQL_DATABASE: db });
+const myEnv = (db) => ({ MYSQL_URL: '', MYSQL_HOST: MY.host, MYSQL_PORT: String(MY.port), MYSQL_USER: MY.user, MYSQL_PASSWORD: MY.password, MYSQL_DATABASE: db, MYSQL_SERVER_PUBLIC_KEY: MY.publicKey });
 
 // ---------------------------------------------------------------- child processes
 const CLEAN = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(DB_|MYSQL_)/.test(k)));

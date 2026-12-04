@@ -15,6 +15,7 @@ The scripts live in the `deploy/` folder at the root of the repository (paths be
 | Back up / restore / prove the restore works | `deploy/backup.sh`, `deploy/RESTORE.md`, `node deploy/restore-drill.mjs` (section 5) |
 | Set up the call relay (TURN) | `deploy/turn/README.md` (section 4 below is the short version) |
 | Alerts, uptime, disk, AI cost card | `app/server/OPS.md` |
+| Switch on the age gate (minors) | Section 10 below; mis-taps and parent requests: `app/server/OPS.md` |
 | Automatic checks on every change | `.github/workflows/ci.yml` |
 
 **Two environments (recommended):** the current dev server is **staging** (try every version there first); a separate **production** server
@@ -60,7 +61,7 @@ RestartSec=3
 StartLimitIntervalSec=60
 StartLimitBurst=5
 KillSignal=SIGTERM
-TimeoutStopSec=15
+TimeoutStopSec=30   # must stay above SHUTDOWN_GRACE_MS (10 s) plus time to save the data files
 NoNewPrivileges=true
 ProtectSystem=full
 ReadWritePaths=/var/lib/bolo
@@ -246,7 +247,7 @@ The pages are Overview, Reports, People, Activity and System. The same page work
 - Reports: the cases (people who were reported). Filters Open, Needs review, Paused, Banned, All with counts; search by username. Click a case for the timeline of reports and the buttons Dismiss, Pause 24 h, Pause 7 days, Ban, Lift (described in section 9). Ban and Lift ask "are you sure". After an action a message appears and the list updates.
 - People: every account (name, masked number, joined, last sign-in, last used, sign-ins in the chosen 7/30/90 days, a badge if paused or banned). Read-only. Searchable (name or number) and sortable.
 - Activity: tab "Moderation actions" (the audit log, newest first) and tab "Sign-ins to admin" (admin sign-ins and wrong keys).
-- System: green or amber tiles for AI chat, speech to text, the studio voice server, SMS, the alert webhook, plus uptime, people waiting, live calls, accounts and the size of the data files. An amber tile says which setting to change (`GROQ_API_KEY`, `OPENROUTER_API_KEY`, `MITHI_URL`, `FAST2SMS_API_KEY`, `MOD_WEBHOOK_URL`). It never shows a key, number or name.
+- System: green or amber tiles for AI chat, speech to text, the studio voice server, SMS, the alert webhook, plus uptime, people waiting, live calls, accounts and the size of the data files. An amber tile says which setting to change (`GROQ_API_KEY`, `OPENROUTER_API_KEY`, `MITHI_URL`, `FAST2SMS_API_KEY`, `MOD_WEBHOOK_URL`). It never shows a key, number or name. It also has the **Age gate** card (counts per age group and a reset for a wrong age tap; section 10).
 
 **The App growth card (Overview)**
 Six tabs, a range (14, 30 or 90 days) and a chart type (Bars, Line, Area, Table). Everything is in India time and made only from numbers the server already keeps; nothing is estimated. Days before activity was first recorded are left empty (never drawn as zero).
@@ -328,3 +329,54 @@ again (they sign in and the new account shows up), then Lift that new account. T
 `reports.jsonl` (every report; newest 5000 lines are shown) and `moderation-actions.jsonl` (an audit log of every admin
 action: time, action, uid, username, note, report ids, never a number; about 2 MB then rotated to `.1`). Include all of
 them in the nightly backup (section 5).
+
+## 10. Age gate and minors (FEAT-007)
+
+The age gate is **built but off**. With it off, the app works as before.
+Read `docs/features/FEAT-007-PLAN.md` for the full rules. Get the lawyer's OK first.
+
+**What it does when on**
+- Every account is asked its birth month and year once (tap only).
+- The server works out the age group. The phone never decides it.
+- Under 13: a kind "ask a parent" screen, then the account is erased.
+- 13 to 17: locked until a parent says yes with a code sent to the parent's phone.
+  Then minor safe mode: no calls with strangers, no leaderboard, no public name,
+  no analytics, a safer tutor.
+- 18 and over: as today.
+
+**Settings** (in the env file; all are in `app/.env.example`)
+
+| Setting | Default | What it does |
+|---|---|---|
+| `AGE_GATE` | `0` | `1` = on. `0` = off (every age route answers 404). Answers are kept while off. |
+| `AGE_MIN_YEARS` | `13` | Under this age: refused and erased. |
+| `AGE_ADULT_YEARS` | `18` | From this age: adult. In between: parent consent, then safe mode. |
+| `AGE_REQUIRE_KNOWN` | `0` | `1` = no tutor until the age is answered. Only after a forced app update (old apps never ask). |
+| `AGE_CONSENT_VERSION` | `2026-12-v1` | Change it when the consent text changes. The app must show the same version. |
+| `AGE_PARENT_MAX_CHILDREN` | `5` | One parent number can say yes for at most this many children. |
+| `FAST2SMS_CONSENT_MESSAGE_ID` | empty | The DLT template id for the parent code. Empty = the sign-in template. |
+
+**The SMS template (owner's job, before switching on)**
+1. In the Fast2SMS / DLT portal, ask for a new template for the parent code.
+   It must have the same variables, in the same order, as the sign-in template
+   (`FAST2SMS_VARIABLES`: the code, then the minutes). Suggested words:
+   "{#var#} is the code to allow your child to use Bolo. Share it only if you agree. Valid {#var#} min. - BSOFT"
+2. Wait for approval. Put the new id in `FAST2SMS_CONSENT_MESSAGE_ID`.
+3. Until then the parent gets the normal sign-in text. It works, but it does not say "consent".
+
+**How to switch on**
+1. Deploy the version that has the age screens to the phones first (the app must know the question).
+2. On staging: set `AGE_GATE=1` (and `FAST2SMS_CONSENT_MESSAGE_ID` if approved). Restart.
+3. Test there with test numbers, then do the same on production.
+
+**What to check after switching on**
+- Admin, **System** page, **Age gate** card says "Switch: on".
+- Open the app on a test account: it asks the birth month and year.
+- A 13-17 test account: the app is locked until the parent code is typed.
+  After that: no calls, no leaderboard.
+- The card counts move. "Not answered yet" falls as people open the app.
+- The **Consent SMS today** tile (when the server counts it) tells you the SMS cost.
+- `curl -H "X-Admin-Key: <key>" https://<host>/api/admin/age` answers counts (404 = still off).
+
+**To switch off:** set `AGE_GATE=0` and restart. Nothing is deleted.
+Mis-taps and parent requests: see `app/server/OPS.md`, "Age gate".

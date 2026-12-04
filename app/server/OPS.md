@@ -100,6 +100,9 @@ The examples are only illustrations. Work out your real numbers from the provide
 4. Restart: `sudo systemctl restart bolo`. If a deploy caused it, roll back with the deploy script.
 5. An **Error spike** alert while the API still answers usually means one feature is failing (a broken route or an overloaded server). The log lines start with `request failed:`.
 
+### Stopping or restarting safely
+On `systemctl stop/restart` (SIGTERM) the server stops taking new connections, lets running requests finish for up to `SHUTDOWN_GRACE_MS` (default 10 s), closes call sockets politely (calls drop; learners reconnect), saves every data file including the admin sign-in log, closes the MySQL pool, then exits 0. A second signal exits at once. Keep systemd `TimeoutStopSec` above `SHUTDOWN_GRACE_MS` (e.g. 30 s).
+
 ### AI provider down
 1. Symptom: the **AI trouble** alert; learners see "I'm having a little trouble thinking right now" and no scores.
 2. Check the provider's status page (Groq, OpenRouter) and that the account still has credit and the key is valid. The log lines start with `llm failed:` and show the reason (for example a 401 or 429 code).
@@ -116,6 +119,39 @@ The examples are only illustrations. Work out your real numbers from the provide
 2. Open System, **AI use and cost**. Is today's number really higher than usual (look at the bars)? Remember it is an estimate.
 3. If it is real growth: fine, maybe raise the budget. If it is abuse or a loop: the per-person daily limits (`DAILY_CHAT`, `DAILY_STT`, `DAILY_TTS`, `DAILY_OTHER`) already stop one account; lower them, or pause the person from the Reports page.
 4. Compare with the provider's dashboard and correct the `AI_COST_*_INR` prices if the estimate is off.
+
+### Age gate (FEAT-007)
+Only when `AGE_GATE=1`. How to switch it on: `DEPLOY.md`, section 10.
+
+**The Age gate card (System page)**
+- Counts only: 18 and over, 13-17 with consent, 13-17 waiting for a parent, not answered yet.
+- Under 13 is erased, so it is only a count (when the server counts it).
+- Consent SMS today = parent codes sent today (the SMS cost).
+- Minors' events dropped = analytics not kept for minors.
+- "Not counted yet" on a tile = this server version does not count it.
+- It never lists people or numbers.
+
+**Someone tapped the wrong age**
+1. Check who is asking. It must be the account owner (or their parent), from that number.
+2. System page, Age gate card, "Reset an account's age". Type the 10-digit number.
+3. Press **Reset age**. Check the masked number in the question, then confirm.
+4. Their age answer and any parent consent are removed. The app asks again at the next open.
+5. It is written to Activity (moderation actions) with the number masked.
+- Under 13 by mistake: the account is already erased. They just sign up again.
+
+**A parent wants to withdraw consent**
+1. Check it is the parent: the request should come from the parent's number that got the code.
+   (We keep only a fingerprint of that number, so you cannot look it up. Ask for the child's number too.)
+2. Reset the child's age (steps above). The consent is removed.
+3. The app asks the age again. A 13-17 answer locks the app until a parent says yes again.
+4. If the parent wants the account gone, see the next point.
+- Note: after a reset the child could answer a false age. If you think so, ask for deletion instead.
+
+**A parent wants the account deleted**
+1. Easiest: the child opens the app, Profile, Delete my account. Everything goes at once.
+2. If that is not possible, there is no admin delete button yet. Ask the developer
+   to run the normal delete for that number (`deleteAccount` in `server/account.js`). Do not edit files by hand.
+3. Reply to the parent when it is done. Keep no copy of the number in your notes.
 
 ---
 

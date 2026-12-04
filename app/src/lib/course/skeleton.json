@@ -1,0 +1,428 @@
+{
+  "v": 1,
+  "units": [
+    {
+      "id": "u01", "emoji": "👋", "titleGloss": "Hello!", "canDoGloss": "I can say hello, thank you and goodbye.",
+      "lessons": [
+        { "id": "u01l1", "titleGloss": "Say hello",
+          "concepts": [
+            { "id": "hello", "emoji": "👋", "gloss": "hello", "kind": "word" },
+            { "id": "good-morning", "emoji": "🌅", "gloss": "good morning", "kind": "word" },
+            { "id": "good-night", "emoji": "🌙", "gloss": "good night", "kind": "word" }
+          ],
+          "phrases": [ { "id": "p-hello-my-friend", "gloss": "Hello, my friend!", "tiles": 2 } ] },
+        { "id": "u01l2", "titleGloss": "Thank you",
+          "concepts": [
+            { "id": "thank-you", "emoji": "🙏", "gloss": "thank you", "kind": "word" },
+            { "id": "please", "emoji": "🤲", "gloss": "please", "kind": "word" },
+            { "id": "sorry", "emoji": "😔", "gloss": "sorry", "kind": "word" }
+          ],
+          "phrases": [ { "id": "p-thank-you-very-much", "gloss": "Thank you very much.", "tiles": 3 } ] },
+        { "id": "u01l3", "titleGloss": "Goodbye",
+          "concepts": [
+            { "id": "goodbye", "emoji": "🚶", "gloss": "goodbye (when you leave)", "kind": "word" },
+            { "id": "good-afternoon", "emoji": "☀️", "gloss": "good afternoon", "kind": "word" },
+            { "id": "good-evening", "emoji": "🌆", "gloss": "good evening", "kind": "word" }
+          ],
+          "phrases": [ { "id": "p-see-you-tomorrow", "gloss": "See you tomorrow.", "tiles": 2 } ] },
+        { "id": "u01l4", "titleGloss": "Yes and no",
+          "concepts": [
+            { "id": "yes", "emoji": "✅", "gloss": "yes", "kind": "word" },
+            { "id": "no", "emoji": "❌", "gloss": "no", "kind": "word" },
+            { "id": "okay", "emoji": "👌", "gloss": "okay", "kind": "word" },
+            { "id": "friend", "emoji": "🤝", "gloss": "friend", "kind": "word" }
+          ],
+          "phrases": [
+            { "id": "p-yes-please", "gloss": "Yes, please.", "tiles": 2 },
+            { "id": "p-no-thank-you", "gloss": "No, thank you.", "tiles": 2 }
+          ] }
+      ],
+      "talk": { "goalGloss": "Greet Kai, say thank you and say goodbye.", "conceptIds": ["hello", "good-morning", "thank-you", "please", "goodbye", "yes"] }
+    },
+    {
+      "id": "u02", "emoji": "🙂", "titleGloss": "About me", "canDoGloss": "I can say my name, my age and my city.",
+      "lessons": [
+        { "id": "u02l1", "titleGloss": "My name",
+          "concepts": [
+            { "id": "name", "emoji": "🏷️", "gloss": "name", "kind": "word" },
+            { "id": "me", "emoji": "🙋", "gloss": "me / I", "kind": "word" },
+            { "id": "you", "emoji": "👉", "gloss": "you", "kind": "word" }
+          ],
+          "phrases": [
+            { "id": "p-my-name-is", "gloss": "My name is ... (then say your name)", "tiles": 2 },
+            { "id": "p-what-is-your-name", "gloss": "What is your name?", "tiles": 3 }
+          ] },
+        { "id": "u02l2", "titleGloss": "My age",
+          "concepts": [
+            { "id": "birthday", "emoji": "🎂", "gloss": "birthday", "kind": "word" },
+            { "id": "child", "emoji": "🧒", "gloss": "child", "kind": "word" },
+            { "id": "grown-up", "emoji": "🧑", "gloss": "grown-up (adult)", "kind": "word" }
+          ],
+          "phrases": [
+            { "id": "p-how-old-are-you", "gloss": "How old are you?", "tiles": 3 },
+            { "id": "p-i-am-ten-years-old", "gloss": "I am ten years old. (an example age)", "tiles": 3 }
+          ] },
+        { "id": "u02l3", "titleGloss": "My city",
+          "concepts": [
+            { "id": "city", "emoji": "🏙️", "gloss": "city", "kind": "word" },
+            { "id": "village", "emoji": "🌾", "gloss": "village", "kind": "word" },
+            { "id": "country", "emoji": "🗺️", "gloss": "country", "kind": "word" }
+          ],
+          "phrases": [
+            { "id": "p-i-live-in-delhi", "gloss": "I live in Delhi. (an example city)", "tiles": 3 },
+            { "id": "p-i-am-from-india", "gloss": "I am from India.", "tiles": 3 }
+          ] },
+        { "id": "u02l4", "titleGloss": "I speak",
+          "concepts": [
+            { "id": "language", "emoji": "🌐", "gloss": "language", "kind": "word" },
+            { "id": "speak", "emoji": "🗣️", "gloss": "speak", "kind": "word" },
+            { "id": "english", "emoji": "🔤", "gloss": "English (the language)", "kind": "word" },
+            { "id": "school", "emoji": "🏫", "gloss": "school", "kind": "word" }
+          ],
+          "phrases": [
+            { "id": "p-i-speak-hindi", "gloss": "I speak Hindi.", "tiles": 2 },
+            { "id": "p-i-am-learning-english", "gloss": "I am learning English.", "tiles": 3 }
+          ] }
+      ],
+      "talk": { "goalGloss": "Tell Kai a name, an age and a city (an example is fine).", "conceptIds": ["name", "you", "birthday", "city", "speak", "english"] }
+    },
+    {
+      "id": "u03", "emoji": "🔢", "titleGloss": "Numbers 1-20", "canDoGloss": "I can count to 20 and say how many rupees.",
+      "lessons": [
+        { "id": "u03l1", "titleGloss": "One to five",
+          "concepts": [
+            { "id": "one", "emoji": "1️⃣", "gloss": "one (1)", "kind": "word" },
+            { "id": "two", "emoji": "2️⃣", "gloss": "two (2)", "kind": "word" },
+            { "id": "three", "emoji": "3️⃣", "gloss": "three (3)", "kind": "word" },
+            { "id": "four", "emoji": "4️⃣", "gloss": "four (4)", "kind": "word" },
+            { "id": "five", "emoji": "5️⃣", "gloss": "five (5)", "kind": "word" }
+          ],
+          "phrases": [
+            { "id": "p-one-two-three", "gloss": "One, two, three!", "tiles": 3 },
+            { "id": "p-five-rupees", "gloss": "Five rupees.", "tiles": 2 }
+          ] },
+        { "id": "u03l2", "titleGloss": "Six to ten",
+          "concepts": [
+            { "id": "six", "emoji": "6️⃣", "gloss": "six (6)", "kind": "word" },
+            { "id": "seven", "emoji": "7️⃣", "gloss": "seven (7)", "kind": "word" },
+            { "id": "eight", "emoji": "8️⃣", "gloss": "eight (8)", "kind": "word" },
+            { "id": "nine", "emoji": "9️⃣", "gloss": "nine (9)", "kind": "word" },
+            { "id": "ten", "emoji": "🔟", "gloss": "ten (10)", "kind": "word" }
+          ],
+          "phrases": [ { "id": "p-ten-rupees", "gloss": "Ten rupees.", "tiles": 2 } ] },
+        { "id": "u03l3", "titleGloss": "Eleven to fifteen",
+          "concepts": [
+            { "id": "eleven", "emoji": "1️⃣1️⃣", "gloss": "eleven (11)", "kind": "word" },
+            { "id": "twelve", "emoji": "1️⃣2️⃣", "gloss": "twelve (12)", "kind": "word" },
+            { "id": "thirteen", "emoji": "1️⃣3️⃣", "gloss": "thirteen (13)", "kind": "word" },
+            { "id": "fourteen", "emoji": "1️⃣4️⃣", "gloss": "fourteen (14)", "kind": "word" },
+            { "id": "fifteen", "emoji": "1️⃣5️⃣", "gloss": "fifteen (15)", "kind": "word" }
+          ],
+          "phrases": [ { "id": "p-fifteen-rupees", "gloss": "Fifteen rupees.", "tiles": 2 } ] },
+        { "id": "u03l4", "titleGloss": "Sixteen to twenty",
+          "concepts": [
+            { "id": "sixteen", "emoji": "1️⃣6️⃣", "gloss": "sixteen (16)", "kind": "word" },
+            { "id": "seventeen", "emoji": "1️⃣7️⃣", "gloss": "seventeen (17)", "kind": "word" },
+            { "id": "eighteen", "emoji": "1️⃣8️⃣", "gloss": "eighteen (18)", "kind": "word" },
+            { "id": "nineteen", "emoji": "1️⃣9️⃣", "gloss": "nineteen (19)", "kind": "word" },
+            { "id": "twenty", "emoji": "2️⃣0️⃣", "gloss": "twenty (20)", "kind": "word" }
+          ],
+          "phrases": [
+            { "id": "p-twenty-rupees", "gloss": "Twenty rupees.", "tiles": 2 },
+            { "id": "p-how-many-rupees", "gloss": "How many rupees?", "tiles": 2 }
+          ] }
+      ],
+      "talk": { "goalGloss": "Count with Kai and say how many rupees something costs.", "conceptIds": ["one", "five", "ten", "fifteen", "twenty"] }
+    },
+    {
+      "id": "u04", "emoji": "👪", "titleGloss": "My family", "canDoGloss": "I can name the people in my family.",
+      "lessons": [
+        { "id": "u04l1", "titleGloss": "Mother and father",
+          "concepts": [
+            { "id": "mother", "emoji": "👩", "gloss": "mother", "kind": "word" },
+            { "id": "father", "emoji": "👨", "gloss": "father", "kind": "word" },
+            { "id": "family", "emoji": "👪", "gloss": "family", "kind": "word" }
+          ],
+          "phrases": [ { "id": "p-this-is-my-mother", "gloss": "This is my mother.", "tiles": 3 } ] },
+        { "id": "u04l2", "titleGloss": "Brother and sister",
+          "concepts": [
+            { "id": "brother", "emoji": "👦", "gloss": "brother", "kind": "word" },
+            { "id": "sister", "emoji": "👧", "gloss": "sister", "kind": "word" },
+            { "id": "baby", "emoji": "👶", "gloss": "baby", "kind": "word" }
+          ],
+          "phrases": [ { "id": "p-i-have-a-sister", "gloss": "I have a sister.", "tiles": 3 } ] },
+        { "id": "u04l3", "titleGloss": "Grandparents",
+          "concepts": [
+            { "id": "grandmother", "emoji": "👵", "gloss": "grandmother", "kind": "word" },
+            { "id": "grandfather", "emoji": "👴", "gloss": "grandfather", "kind": "word" },
+            { "id": "uncle", "emoji": "🧔", "gloss": "uncle", "kind": "word" }
+          ],
+          "phrases": [ { "id": "p-i-have-one-uncle", "gloss": "I have one uncle.", "tiles": 3 } ] },
+        { "id": "u04l4", "titleGloss": "Love and pets",
+          "concepts": [
+            { "id": "love", "emoji": "❤️", "gloss": "love", "kind": "word" },
+            { "id": "dog", "emoji": "🐕", "gloss": "dog", "kind": "word" },
+            { "id": "cat", "emoji": "🐈", "gloss": "cat", "kind": "word" }
+          ],
+          "phrases": [ { "id": "p-i-love-my-family", "gloss": "I love my family.", "tiles": 3 } ] }
+      ],
+      "talk": { "goalGloss": "Tell Kai who is in a family.", "conceptIds": ["mother", "father", "brother", "sister", "grandmother", "family"] }
+    },
+    {
+      "id": "u05", "emoji": "☕", "titleGloss": "Chai and food", "canDoGloss": "I can ask for chai, roti and water.",
+      "lessons": [
+        { "id": "u05l1", "titleGloss": "Chai time",
+          "concepts": [
+            { "id": "chai", "emoji": "☕", "gloss": "chai (tea)", "kind": "word" },
+            { "id": "milk", "emoji": "🥛", "gloss": "milk", "kind": "word" },
+            { "id": "biscuit", "emoji": "🍪", "gloss": "biscuit", "kind": "word" },
+            { "id": "water", "emoji": "💧", "gloss": "water", "kind": "word" }
+          ],
+          "phrases": [ { "id": "p-one-chai-please", "gloss": "One chai, please.", "tiles": 3 } ] },
+        { "id": "u05l2", "titleGloss": "Roti and rice",
+          "concepts": [
+            { "id": "roti", "emoji": "🍞", "gloss": "roti (Indian flatbread)", "kind": "word" },
+            { "id": "rice", "emoji": "🍚", "gloss": "rice", "kind": "word" },
+            { "id": "dal", "emoji": "🍲", "gloss": "dal (lentil curry)", "kind": "word" },
+            { "id": "vegetables", "emoji": "🥦", "gloss": "vegetables", "kind": "word" }
+          ],
+          "phrases": [
+            { "id": "p-roti-and-dal", "gloss": "Roti and dal.", "tiles": 3 },
+            { "id": "p-i-want-rice", "gloss": "I want rice.", "tiles": 2 }
+          ] },
+        { "id": "u05l3", "titleGloss": "Fruit",
+          "concepts": [
+            { "id": "banana", "emoji": "🍌", "gloss": "banana", "kind": "word" },
+            { "id": "mango", "emoji": "🥭", "gloss": "mango", "kind": "word" },
+            { "id": "apple", "emoji": "🍎", "gloss": "apple", "kind": "word" },
+            { "id": "orange", "emoji": "🍊", "gloss": "orange (the fruit)", "kind": "word" }
+          ],
+          "phrases": [ { "id": "p-i-like-mangoes", "gloss": "I like mangoes.", "tiles": 2 } ] },
+        { "id": "u05l4", "titleGloss": "Eat and drink",
+          "concepts": [
+            { "id": "food", "emoji": "🍛", "gloss": "food", "kind": "word" },
+            { "id": "eat", "emoji": "😋", "gloss": "eat", "kind": "word" },
+            { "id": "drink", "emoji": "🥤", "gloss": "drink", "kind": "word" },
+            { "id": "hot", "emoji": "🔥", "gloss": "hot", "kind": "word" },
+            { "id": "cold", "emoji": "🧊", "gloss": "cold", "kind": "word" }
+          ],
+          "phrases": [
+            { "id": "p-can-i-have-water", "gloss": "Can I have water, please?", "tiles": 4 },
+            { "id": "p-the-chai-is-hot", "gloss": "The chai is hot.", "tiles": 3 }
+          ] }
+      ],
+      "talk": { "goalGloss": "Ask Kai for chai, roti and water.", "conceptIds": ["chai", "water", "roti", "rice", "milk", "eat"] }
+    },
+    {
+      "id": "u06", "emoji": "🏠", "titleGloss": "My home", "canDoGloss": "I can name things in my home.",
+      "lessons": [
+        { "id": "u06l1", "titleGloss": "My house",
+          "concepts": [
+            { "id": "house", "emoji": "🏠", "gloss": "house", "kind": "word" },
+            { "id": "door", "emoji": "🚪", "gloss": "door", "kind": "word" },
+            { "id": "bed", "emoji": "🛏️", "gloss": "bed", "kind": "word" },
+            { "id": "chair", "emoji": "🪑", "gloss": "chair", "kind": "word" }
+          ],
+          "phrases": [ { "id": "p-this-is-my-house", "gloss": "This is my house.", "tiles": 3 } ] },
+        { "id": "u06l2", "titleGloss": "Things that switch on",
+          "concepts": [
+            { "id": "tv", "emoji": "📺", "gloss": "TV (television)", "kind": "word" },
+            { "id": "phone", "emoji": "📱", "gloss": "phone", "kind": "word" },
+            { "id": "light", "emoji": "💡", "gloss": "light (lamp)", "kind": "word" },
+            { "id": "computer", "emoji": "💻", "gloss": "computer", "kind": "word" }
+          ],
+          "phrases": [ { "id": "p-turn-on-the-light", "gloss": "Turn on the light.", "tiles": 3 } ] },
+        { "id": "u06l3", "titleGloss": "Kitchen",
+          "concepts": [
+            { "id": "kitchen", "emoji": "🍳", "gloss": "kitchen", "kind": "word" },
+            { "id": "plate", "emoji": "🍽️", "gloss": "plate", "kind": "word" },
+            { "id": "spoon", "emoji": "🥄", "gloss": "spoon", "kind": "word" },
+            { "id": "soap", "emoji": "🧼", "gloss": "soap", "kind": "word" }
+          ],
+          "phrases": [ { "id": "p-wash-your-hands", "gloss": "Wash your hands.", "tiles": 3 } ] },
+        { "id": "u06l4", "titleGloss": "My things",
+          "concepts": [
+            { "id": "book", "emoji": "📖", "gloss": "book", "kind": "word" },
+            { "id": "bag", "emoji": "🎒", "gloss": "bag (school bag)", "kind": "word" },
+            { "id": "key", "emoji": "🔑", "gloss": "key", "kind": "word" },
+            { "id": "pen", "emoji": "🖊️", "gloss": "pen", "kind": "word" },
+            { "id": "umbrella", "emoji": "☂️", "gloss": "umbrella", "kind": "word" }
+          ],
+          "phrases": [
+            { "id": "p-i-have-a-pen", "gloss": "I have a pen.", "tiles": 3 },
+            { "id": "p-my-bag-is-here", "gloss": "My bag is here.", "tiles": 3 }
+          ] }
+      ],
+      "talk": { "goalGloss": "Tell Kai about things in a home.", "conceptIds": ["house", "door", "bed", "phone", "kitchen", "book"] }
+    },
+    {
+      "id": "u07", "emoji": "🌞", "titleGloss": "My day", "canDoGloss": "I can say what I do every day.",
+      "lessons": [
+        { "id": "u07l1", "titleGloss": "Morning",
+          "concepts": [
+            { "id": "wake-up", "emoji": "⏰", "gloss": "wake up", "kind": "word" },
+            { "id": "bath", "emoji": "🛁", "gloss": "bath", "kind": "word" },
+            { "id": "breakfast", "emoji": "🥣", "gloss": "breakfast", "kind": "word" }
+          ],
+          "phrases": [ { "id": "p-i-wake-up-at-seven", "gloss": "I wake up at seven.", "tiles": 3 } ] },
+        { "id": "u07l2", "titleGloss": "Study and play",
+          "concepts": [
+            { "id": "study", "emoji": "✏️", "gloss": "study", "kind": "word" },
+            { "id": "work", "emoji": "💼", "gloss": "work", "kind": "word" },
+            { "id": "play", "emoji": "⚽", "gloss": "play", "kind": "word" },
+            { "id": "cricket", "emoji": "🏏", "gloss": "cricket (the game)", "kind": "word" }
+          ],
+          "phrases": [
+            { "id": "p-i-play-cricket", "gloss": "I play cricket.", "tiles": 2 },
+            { "id": "p-i-go-to-school", "gloss": "I go to school.", "tiles": 3 }
+          ] },
+        { "id": "u07l3", "titleGloss": "Evening",
+          "concepts": [
+            { "id": "walk", "emoji": "👟", "gloss": "walk", "kind": "word" },
+            { "id": "dinner", "emoji": "🥘", "gloss": "dinner", "kind": "word" },
+            { "id": "music", "emoji": "🎵", "gloss": "music", "kind": "word" },
+            { "id": "sleep", "emoji": "😴", "gloss": "sleep", "kind": "word" }
+          ],
+          "phrases": [ { "id": "p-i-sleep-at-ten", "gloss": "I sleep at ten.", "tiles": 3 } ] },
+        { "id": "u07l4", "titleGloss": "Early or late",
+          "concepts": [
+            { "id": "time", "emoji": "🕒", "gloss": "time", "kind": "word" },
+            { "id": "early", "emoji": "🐓", "gloss": "early", "kind": "word" },
+            { "id": "late", "emoji": "🐌", "gloss": "late", "kind": "word" }
+          ],
+          "phrases": [ { "id": "p-i-am-late-today", "gloss": "I am late today.", "tiles": 3 } ] }
+      ],
+      "talk": { "goalGloss": "Tell Kai what you do in a day.", "conceptIds": ["wake-up", "breakfast", "study", "play", "dinner", "sleep"] }
+    },
+    {
+      "id": "u08", "emoji": "🛺", "titleGloss": "Going out", "canDoGloss": "I can take an auto, go left or right, and pay.",
+      "lessons": [
+        { "id": "u08l1", "titleGloss": "Auto and bus",
+          "concepts": [
+            { "id": "auto", "emoji": "🛺", "gloss": "auto-rickshaw", "kind": "word" },
+            { "id": "bus", "emoji": "🚌", "gloss": "bus", "kind": "word" },
+            { "id": "train", "emoji": "🚆", "gloss": "train", "kind": "word" },
+            { "id": "cycle", "emoji": "🚲", "gloss": "cycle (bicycle)", "kind": "word" }
+          ],
+          "phrases": [ { "id": "p-i-go-by-bus", "gloss": "I go by bus.", "tiles": 3 } ] },
+        { "id": "u08l2", "titleGloss": "Places",
+          "concepts": [
+            { "id": "station", "emoji": "🚉", "gloss": "station", "kind": "word" },
+            { "id": "market", "emoji": "🛒", "gloss": "market", "kind": "word" },
+            { "id": "hospital", "emoji": "🏥", "gloss": "hospital", "kind": "word" },
+            { "id": "park", "emoji": "🌳", "gloss": "park", "kind": "word" }
+          ],
+          "phrases": [ { "id": "p-go-to-the-station", "gloss": "Go to the station, please.", "tiles": 3 } ] },
+        { "id": "u08l3", "titleGloss": "Left and right",
+          "concepts": [
+            { "id": "left", "emoji": "⬅️", "gloss": "left", "kind": "word" },
+            { "id": "right", "emoji": "➡️", "gloss": "right (direction)", "kind": "word" },
+            { "id": "straight", "emoji": "⬆️", "gloss": "straight on", "kind": "word" },
+            { "id": "stop", "emoji": "🛑", "gloss": "stop", "kind": "word" }
+          ],
+          "phrases": [
+            { "id": "p-turn-left", "gloss": "Turn left.", "tiles": 2 },
+            { "id": "p-stop-here-please", "gloss": "Stop here, please.", "tiles": 3 }
+          ] },
+        { "id": "u08l4", "titleGloss": "Pay",
+          "concepts": [
+            { "id": "money", "emoji": "💵", "gloss": "money", "kind": "word" },
+            { "id": "ticket", "emoji": "🎫", "gloss": "ticket", "kind": "word" },
+            { "id": "road", "emoji": "🛣️", "gloss": "road", "kind": "word" }
+          ],
+          "phrases": [
+            { "id": "p-one-ticket-please", "gloss": "One ticket, please.", "tiles": 3 },
+            { "id": "p-here-is-the-money", "gloss": "Here is the money.", "tiles": 3 }
+          ] }
+      ],
+      "talk": { "goalGloss": "Take an auto with Kai: say where to go, left or right, and pay.", "conceptIds": ["auto", "station", "left", "right", "stop", "money"] }
+    },
+    {
+      "id": "u09", "emoji": "❓", "titleGloss": "Simple questions", "canDoGloss": "I can ask what, where, how much and when.",
+      "lessons": [
+        { "id": "u09l1", "titleGloss": "What and who",
+          "concepts": [
+            { "id": "what", "emoji": "❓", "gloss": "what", "kind": "word" },
+            { "id": "who", "emoji": "👤", "gloss": "who", "kind": "word" },
+            { "id": "why", "emoji": "🤔", "gloss": "why", "kind": "word" }
+          ],
+          "phrases": [
+            { "id": "p-what-is-this", "gloss": "What is this?", "tiles": 3 },
+            { "id": "p-who-is-she", "gloss": "Who is she?", "tiles": 3 }
+          ] },
+        { "id": "u09l2", "titleGloss": "Where",
+          "concepts": [
+            { "id": "where", "emoji": "📍", "gloss": "where", "kind": "word" },
+            { "id": "here", "emoji": "👇", "gloss": "here", "kind": "word" },
+            { "id": "there", "emoji": "↗️", "gloss": "there", "kind": "word" }
+          ],
+          "phrases": [ { "id": "p-where-is-the-market", "gloss": "Where is the market?", "tiles": 3 } ] },
+        { "id": "u09l3", "titleGloss": "How much",
+          "concepts": [
+            { "id": "how-much", "emoji": "💰", "gloss": "how much (price)", "kind": "word" },
+            { "id": "how-many", "emoji": "🧮", "gloss": "how many (count)", "kind": "word" },
+            { "id": "expensive", "emoji": "💎", "gloss": "expensive", "kind": "word" }
+          ],
+          "phrases": [
+            { "id": "p-how-much-is-this", "gloss": "How much is this?", "tiles": 3 },
+            { "id": "p-it-is-too-expensive", "gloss": "It is too expensive.", "tiles": 3 }
+          ] },
+        { "id": "u09l4", "titleGloss": "When",
+          "concepts": [
+            { "id": "when", "emoji": "⏳", "gloss": "when", "kind": "word" },
+            { "id": "now", "emoji": "⌚", "gloss": "now", "kind": "word" },
+            { "id": "tomorrow", "emoji": "📅", "gloss": "tomorrow", "kind": "word" },
+            { "id": "yesterday", "emoji": "⏪", "gloss": "yesterday", "kind": "word" }
+          ],
+          "phrases": [
+            { "id": "p-what-time-is-it", "gloss": "What time is it?", "tiles": 3 },
+            { "id": "p-when-is-diwali", "gloss": "When is Diwali?", "tiles": 3 }
+          ] }
+      ],
+      "talk": { "goalGloss": "Ask Kai what, where, how much and when.", "conceptIds": ["what", "where", "how-much", "when", "now", "here"] }
+    },
+    {
+      "id": "u10", "emoji": "🎉", "titleGloss": "Festivals and feelings", "canDoGloss": "I can say how I feel and talk about Diwali, Eid or Holi.",
+      "lessons": [
+        { "id": "u10l1", "titleGloss": "How I feel",
+          "concepts": [
+            { "id": "happy", "emoji": "😀", "gloss": "happy", "kind": "word" },
+            { "id": "sad", "emoji": "😢", "gloss": "sad", "kind": "word" },
+            { "id": "angry", "emoji": "😠", "gloss": "angry", "kind": "word" },
+            { "id": "tired", "emoji": "😫", "gloss": "tired", "kind": "word" }
+          ],
+          "phrases": [
+            { "id": "p-how-are-you", "gloss": "How are you?", "tiles": 2 },
+            { "id": "p-i-am-happy", "gloss": "I am happy.", "tiles": 2 }
+          ] },
+        { "id": "u10l2", "titleGloss": "Fine or sick",
+          "concepts": [
+            { "id": "fine", "emoji": "🙂", "gloss": "fine (well)", "kind": "word" },
+            { "id": "sick", "emoji": "🤒", "gloss": "sick (ill)", "kind": "word" },
+            { "id": "scared", "emoji": "😨", "gloss": "scared", "kind": "word" }
+          ],
+          "phrases": [ { "id": "p-i-am-fine-thank-you", "gloss": "I am fine, thank you.", "tiles": 3 } ] },
+        { "id": "u10l3", "titleGloss": "Diwali",
+          "concepts": [
+            { "id": "diwali", "emoji": "🪔", "gloss": "Diwali (festival of lights)", "kind": "word" },
+            { "id": "sweets", "emoji": "🍬", "gloss": "sweets (mithai)", "kind": "word" },
+            { "id": "fireworks", "emoji": "🎆", "gloss": "fireworks", "kind": "word" },
+            { "id": "gift", "emoji": "🎁", "gloss": "gift", "kind": "word" }
+          ],
+          "phrases": [ { "id": "p-happy-diwali", "gloss": "Happy Diwali!", "tiles": 2 } ] },
+        { "id": "u10l4", "titleGloss": "Eid and Holi",
+          "concepts": [
+            { "id": "eid", "emoji": "🕌", "gloss": "Eid (festival)", "kind": "word" },
+            { "id": "holi", "emoji": "🎨", "gloss": "Holi (festival of colours)", "kind": "word" },
+            { "id": "colour", "emoji": "🌈", "gloss": "colour", "kind": "word" },
+            { "id": "festival", "emoji": "🎉", "gloss": "festival", "kind": "word" }
+          ],
+          "phrases": [
+            { "id": "p-eid-mubarak", "gloss": "Eid Mubarak! (happy Eid)", "tiles": 2 },
+            { "id": "p-happy-holi", "gloss": "Happy Holi!", "tiles": 2 }
+          ] }
+      ],
+      "talk": { "goalGloss": "Tell Kai how you feel and about a festival you like.", "conceptIds": ["happy", "sad", "fine", "diwali", "eid", "holi"] }
+    }
+  ]
+}

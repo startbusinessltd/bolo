@@ -53,8 +53,9 @@ export default function Rhythm() {
 
   // The community-identity step comes next; it sets `onboarded` when it finishes.
   const onSlots = SLOTS.filter((d) => slots.find((s) => s.id === d.id)?.on);
-  const wantsReminders = onSlots.length > 0 && smart;
-  // Reminders are real: Continue saves the times, asks the phone once (if it has not been asked) and sets the alarms. A "no" never blocks the step.
+  // FEAT-005 v2: reminders follow the switch only (one nudge at the Profile or learned time), not the call slots above.
+  const wantsReminders = smart;
+  // Reminders are real: Continue saves the choices, asks the phone once (if it has not been asked) and sets the alarms. A "no" never blocks the step.
   const enter = async () => {
     set({ slots, dailyGoal });
     if (wantsReminders && perm === 'prompt') await askPermission();
@@ -135,10 +136,10 @@ export default function Rhythm() {
 
         <motion.div variants={item} className="glass rounded-[24px] pl-4 pr-2 py-2 flex items-center gap-3">
           <div className="flex-1 min-w-0">
-            <div className="font-display font-extrabold text-[15px] text-ink">Reminders</div>
+            <div className="font-display font-extrabold text-[15px] text-ink">{NOTIFY_TEXT.smartRhythm}</div>
             <div className="text-[12px] text-muted">{NOTIFY_TEXT.smartSubRhythm}</div>
           </div>
-          <Toggle on={smart} onChange={(v) => { setSettings({ smartReminders: v }); if (v) turnedOn(); }} label="Reminders: notify me at these times" />
+          <Toggle on={smart} onChange={(v) => { setSettings({ smartReminders: v }); if (v) turnedOn(); }} label={NOTIFY_TEXT.smartRhythm} />
         </motion.div>
       </motion.div>
 

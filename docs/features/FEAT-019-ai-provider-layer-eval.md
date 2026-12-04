@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **ID** | FEAT-019 |
-| **Status** | Not started |
+| **Status** | In progress — built with fake providers; M2 and M4-M6 left; not run with real keys (2026-12-04) |
 | **Effort** | M (about 6-10 working days: the provider layer 3-4 days, the evaluation set 3-6 days) |
 | **Priority** | High and early. It is small, it protects against an outage and price changes, and it is the safety net for every later AI feature (voice, memory, plan, camera). |
 

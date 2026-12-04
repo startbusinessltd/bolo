@@ -37,7 +37,7 @@ function readLocale(file) {
   return { map, bad, src };
 }
 const holes = (s) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(',') + (s.includes('<em>') ? '|em' : '') + (s.includes('\n') ? '|br' : '');
-const SAME_IN_HI = new Set(['welcome.s1.chip', 'login.hello']); // strings that are the same in both languages on purpose
+const SAME_IN_HI = new Set(['welcome.s1.chip', 'login.hello', 'lesson.xpGained', 'path.xp']); // strings that are the same in both languages on purpose
 
 function staticChecks() {
   section('phrase books: en.ts and hi.ts');

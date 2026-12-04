@@ -6,6 +6,7 @@ import { Aurora, Button, Card, Chip, Dots, Pill, Screen, Skeleton, Title, Toggle
 import { ApiError, api } from '@/lib/api';
 import { AVATARS, GENDERS, INTERESTS } from '@/lib/data';
 import { haptic, measuredLevel, useStore, type Gender } from '@/lib/store';
+import { translate, translateRich, uiLangFor, type Key, type Params } from '@/lib/i18n';
 import { SectionLabel } from './parts/OnboardParts';
 import { Avatar, CorrectionList } from './parts/IdentityParts';
 
@@ -36,10 +37,16 @@ export default function Identity() {
   const realName = useStore((s) => s.name);
   const correctionMode = useStore((s) => s.settings.correctionMode);
   const setSettings = useStore((s) => s.setSettings);
+  // Age gate (FEAT-007): with the server's gate on, the band decides calls (no "I am 18+" tick), and a 13-17 account
+  // has no username (the server drops it): only the avatar and interests are asked. Gate off = exactly as before.
+  const gate = useStore((s) => s.ageGate);
+  const minor = useStore((s) => s.ageGate && s.ageBand === '13-17');
+  const appLang = useStore((s) => uiLangFor(s.explainLang));
+  const tm = (k: Key, p?: Params) => translate(appLang, k, p);
 
   // a username the server no longer accepts (it now contains the real name) is not offered again
-  const [mustRename] = useState(() => useStore.getState().needsUsername);
-  const [current] = useState(() => (mustRename ? '' : useStore.getState().username));
+  const [mustRename] = useState(() => useStore.getState().needsUsername && !minor);
+  const [current] = useState(() => (mustRename || minor ? '' : useStore.getState().username));
   const [picked, setPicked] = useState(kept?.picked ?? current);
   const [avatar, setAvatar] = useState(() => kept?.avatar ?? (useStore.getState().avatar || 'a1'));
   const [gender, setGender] = useState<Gender>(() => kept?.gender ?? useStore.getState().gender);
@@ -50,7 +57,8 @@ export default function Identity() {
   // Each of the three steps is its own history entry (`?step=1`, `?step=2`), so the phone's Back button goes one
   // step back inside this screen, exactly like the arrow at the top, and never drops the choices.
   const urlStep = Math.max(0, Math.min(2, Math.floor(Number(params.get('step')) || 0)));
-  const step = !picked ? 0 : urlStep === 2 && !gender ? 1 : urlStep;
+  // a minor has two steps (avatar, interests): the gender step only serves call matching, which is off for them
+  const step = minor ? (urlStep >= 1 ? 2 : 0) : !picked ? 0 : urlStep === 2 && !gender ? 1 : urlStep;
   const searchFor = (n: number) => { const p = new URLSearchParams(params); if (n > 0) p.set('step', String(n)); else p.delete('step'); const q = p.toString(); return q ? `?${q}` : ''; };
   const setStep = (n: number, replace = false) => navigate({ search: searchFor(n) }, { replace });
   const [names, setNames] = useState<string[] | null>(null);   // null = loading
@@ -66,7 +74,7 @@ export default function Identity() {
     if (!alive.current) return;
     if (got.length) { setNames(got); setLocal(false); } else { setNames(localNames(useStore.getState().name)); setLocal(true); }
   }, []);
-  useEffect(() => { alive.current = true; void loadNames(); return () => { alive.current = false; }; }, [loadNames]);
+  useEffect(() => { alive.current = true; if (!minor) void loadNames(); return () => { alive.current = false; }; }, [loadNames, minor]);
 
   const finish = () => {
     draft = null;
@@ -75,7 +83,7 @@ export default function Identity() {
     else if (from === 'community') navigate('/community', { replace: true });
     else if (from === 'profile') {
       // back to where the profile was left: past this screen's own step entries, but never out of the app
-      const n = 1 + urlStep; const idx = (window.history.state as { idx?: number } | null)?.idx ?? 0;
+      const n = 1 + (minor ? (urlStep ? 1 : 0) : urlStep); const idx = (window.history.state as { idx?: number } | null)?.idx ?? 0;
       if (idx >= n) navigate(-n); else navigate('/profile', { replace: true });
     }
     else navigate('/home', { replace: true });
@@ -88,7 +96,7 @@ export default function Identity() {
     try {
       // the level is sent only when it was really measured (the server keeps what it has otherwise)
       const level = measuredLevel(st.dna);
-      await api.saveMe({ username: picked, avatar, adult, interests, learnLang: st.learnLang, ...(level ? { level } : {}), ...(gender ? { gender } : {}) });
+      await api.saveMe({ ...(minor ? {} : { username: picked }), avatar, adult, interests, learnLang: st.learnLang, ...(level ? { level } : {}), ...(gender ? { gender } : {}) });
       if (alive.current) finish();
     } catch (e) {
       if (!alive.current) return;
@@ -101,7 +109,7 @@ export default function Identity() {
         void loadNames();
       } else {
         // offline or server trouble: keep the choices on this device so nothing is lost
-        st.set({ username: picked, avatar, gender, adult, interests, pendingIdentity: true });
+        st.set({ ...(minor ? {} : { username: picked }), avatar, gender, adult, interests, pendingIdentity: true });
         setFailed(true);
       }
     } finally { if (alive.current) setSaving(false); }
@@ -110,16 +118,20 @@ export default function Identity() {
   const toggleInterest = (name: string) => setInterests((all) => (all.includes(name) ? all.filter((x) => x !== name) : all.length >= MAX_INTERESTS ? all : [...all, name]));
   const back = () => {
     if (saving) return;
-    if (step === 0) return goBack(navigate);
+    if (step === 0) {
+      // opened straight onto this screen (no history): go back to the screen that sent the learner here, not an onboarding step
+      if (!(window.history.state as { idx?: number } | null)?.idx && from) return navigate(from === 'community' ? '/community' : from === 'profile' ? '/profile' : '/home', { replace: true });
+      return goBack(navigate);
+    }
     setFailed(false);
     // normally this step was reached with Continue, so one step back in the history is the step before
-    if (urlStep === step && (window.history.state as { idx?: number } | null)?.idx) navigate(-1); else setStep(step - 1, true);
+    if (urlStep === step && (window.history.state as { idx?: number } | null)?.idx) navigate(-1); else setStep(minor && step === 2 ? 0 : step - 1, true);
   };
   // the name already chosen (saved, or picked before leaving this screen) is always among the choices
   const mine = picked || current;
   const shown = names ? (mine && !names.includes(mine) ? [mine, ...names] : names) : [];
 
-  const footer = step === 0 ? <Button disabled={!picked} icon={<ArrowRight size={20} />} onClick={() => { setNotice(''); setStep(1); }}>Continue</Button>
+  const footer = step === 0 ? <Button disabled={!picked && !minor} icon={<ArrowRight size={20} />} onClick={() => { setNotice(''); setStep(minor ? 2 : 1); }}>{minor ? <span lang={appLang}>{tm('age.continue')}</span> : 'Continue'}</Button>
     : step === 1 ? <Button disabled={!gender} icon={<ArrowRight size={20} />} onClick={() => setStep(2)}>Continue</Button>
       : failed ? (
         <div className="flex gap-3">
@@ -129,9 +141,35 @@ export default function Identity() {
       ) : <Button disabled={saving} icon={<Check size={20} />} onClick={() => void save()}>{saving ? 'Saving' : 'Save and finish'}</Button>;
 
   return (
-    <Screen back={back} right={<div className="pr-2"><Dots count={3} active={step} /></div>} footer={footer}>
+    <Screen back={back} right={<div className="pr-2"><Dots count={minor ? 2 : 3} active={minor ? (step === 2 ? 1 : 0) : step} /></div>} footer={footer}>
       <Aurora />
-      {step === 0 && (
+      {step === 0 && minor && (
+        <motion.div key="s0m" variants={stagger} initial="hidden" animate="show" className="pb-6" lang={appLang} data-testid="minor-identity">
+          <motion.div variants={item} className="mb-4"><Title lead={tm('minor.identity.lead')}>{translateRich(appLang, 'minor.identity.title')}</Title></motion.div>
+
+          <motion.div variants={item}>
+            <Card className="!p-5 flex items-center gap-4">
+              <Avatar id={avatar} name={realName} size={60} ring />
+              <div className="flex-1 min-w-0">
+                <div className="font-display font-bold text-[16px] text-ink leading-snug">{tm('minor.identity.noName')}</div>
+                <div className="text-[13px] text-muted mt-1 flex items-start gap-1.5"><ShieldCheck size={14} className="shrink-0 mt-[3px] text-mint" aria-hidden /><span>{tm('minor.identity.noNameWhy')}</span></div>
+              </div>
+            </Card>
+          </motion.div>
+
+          <motion.div variants={item} className="mt-6">
+            <SectionLabel>{tm('minor.identity.avatar')}</SectionLabel>
+            <div className="grid grid-cols-4 gap-y-3 justify-items-center" role="radiogroup" aria-label={tm('minor.identity.avatar')}>
+              {AVATARS.map((a, i) => (
+                <motion.button key={a.id} role="radio" aria-checked={avatar === a.id} aria-label={tm('minor.identity.avatarN', { n: i + 1 })} whileTap={{ scale: 0.92 }} transition={spring} onClick={() => { haptic(); setAvatar(a.id); }} className="w-[68px] h-[68px] grid place-items-center rounded-full">
+                  <Avatar id={a.id} name={realName} size={56} ring={avatar === a.id} />
+                </motion.button>
+              ))}
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+      {step === 0 && !minor && (
         <motion.div key="s0" variants={stagger} initial="hidden" animate="show" className="pb-6">
           <motion.div variants={item} className="mb-4"><Title lead="How other learners see you">Your <em>identity</em></Title></motion.div>
 
@@ -188,6 +226,20 @@ export default function Identity() {
             <p className="text-[12px] text-muted mt-2.5">Never shown on your profile.</p>
           </motion.div>
 
+          {gate ? (
+            <motion.div variants={item} className="mt-6" lang={appLang} data-testid="age-confirmed">
+              <Card className="!p-5">
+                <div className="flex items-center gap-3">
+                  <span className="w-12 h-12 rounded-[14px] grid place-items-center shrink-0 bg-mint/15 text-mint"><ShieldCheck size={22} aria-hidden /></span>
+                  <div className="flex-1 min-w-0">
+                    <div className="font-display font-bold text-[16px] text-ink">{tm('minor.adult.title')}</div>
+                    <div className="text-[13px] text-muted">{tm('minor.adult.body')}</div>
+                  </div>
+                </div>
+                <div className="mt-3"><Pill tone="mint" icon={<PhoneCall size={14} />}>{tm('minor.adult.pill')}</Pill></div>
+              </Card>
+            </motion.div>
+          ) : (
           <motion.div variants={item} className="mt-6">
             <Card glow={adult} className="!p-5">
               <div className="flex items-center gap-3">
@@ -204,6 +256,7 @@ export default function Identity() {
               </div>
             </Card>
           </motion.div>
+          )}
         </motion.div>
       )}
 

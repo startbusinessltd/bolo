@@ -50,6 +50,7 @@ export function dbConfig() {
     database: str('MYSQL_DATABASE', 'bolo'),
     ssl: str('MYSQL_SSL').toLowerCase(),               // '' / off | on (system CAs) | path given in MYSQL_SSL_CA
     sslCa: str('MYSQL_SSL_CA'),
+    serverPublicKey: str('MYSQL_SERVER_PUBLIC_KEY'),   // path to the MySQL server's RSA public key (caching_sha2_password without TLS)
     poolMax: int('MYSQL_POOL_MAX', 10, 1, 200),
     queueLimit: int('MYSQL_QUEUE_LIMIT', 100, 0, 100000),
     connectTimeoutMs: int('MYSQL_CONNECT_TIMEOUT_MS', 5000, 500, 120000),

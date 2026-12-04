@@ -218,7 +218,7 @@ function GridTile({ image, tag, tone, icon, title, meta, pro, highlight, imgClas
         {icon ?? <span aria-hidden className={`w-1.5 h-1.5 rounded-full shrink-0 ${highlight ? 'bg-black/70' : DOT[tone]}`} />}<span className="truncate">{tag}</span>
       </span>
       {pro && <span className="absolute top-3 right-3"><ProBadge /></span>}
-      <span className="block font-display font-extrabold text-[16px] leading-tight line-clamp-2">{title}</span>
+      <span className="block font-display font-extrabold text-[16px] leading-tight line-clamp-2">{title.replace(/-/g, '‑')}</span>{/* non-breaking hyphen: "check-in" never splits over two lines */}
       {meta && <span className="block mt-1 text-[12px] font-semibold text-white/85 leading-snug line-clamp-2">{meta}</span>}
     </motion.button>
   );

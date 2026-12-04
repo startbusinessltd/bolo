@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **ID** | FEAT-003 |
-| **Status** | Not started |
+| **Status** | Done — first release built and tested, plus consent switch (2026-12-04) |
 | **Effort** | M (about 6-8 working days) |
 | **Priority** | Start now. Every other decision (pricing, what to build next, whether voice got faster) needs numbers we do not have. |
 

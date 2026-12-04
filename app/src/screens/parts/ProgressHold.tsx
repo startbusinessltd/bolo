@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { haptic } from '@/lib/store';
 
-export function HoldButton({ children, icon, onConfirm, ms = 1200, done = false, doneLabel = 'Done' }: { children: ReactNode; icon?: ReactNode; onConfirm: () => void; ms?: number; done?: boolean; doneLabel?: string }) {
+export function HoldButton({ children, icon, onConfirm, ms = 1200, done = false, doneLabel = 'Done', hint = 'Press and hold to confirm', holdingHint = 'Keep holding…' }: { children: ReactNode; icon?: ReactNode; onConfirm: () => void; ms?: number; done?: boolean; doneLabel?: string; hint?: string; holdingHint?: string }) {
   const [holding, setHolding] = useState(false);
   const timer = useRef<number | null>(null);
   const cb = useRef(onConfirm); cb.current = onConfirm;
@@ -29,7 +29,7 @@ export function HoldButton({ children, icon, onConfirm, ms = 1200, done = false,
       <span className="relative shrink-0">{icon}</span>
       <span className="relative flex-1 min-w-0">
         <span className="block font-display text-[15px] font-extrabold">{done ? doneLabel : children}</span>
-        {!done && <span className="block text-[12px] opacity-80">{holding ? 'Keep holding…' : 'Press and hold to confirm'}</span>}
+        {!done && <span className="block text-[12px] opacity-80">{holding ? holdingHint : hint}</span>}
       </span>
     </button>
   );

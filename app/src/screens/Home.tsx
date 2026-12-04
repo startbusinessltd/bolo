@@ -1,15 +1,79 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { BookOpen, CalendarCheck, Check, ChevronDown, ChevronRight, Flame, Gamepad2, MessagesSquare, Phone, Route, Search, Users, Zap } from 'lucide-react';
+import { BookOpen, CalendarCheck, Check, ChevronDown, ChevronRight, Flame, Gamepad2, MessagesSquare, Phone, Route, Search, Snowflake, Star, Users, X, Zap } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { MiniOrb } from '@/components/Orb';
-import { Aurora, Bar, Img, Pill, Ring, Screen, Sheet, Skeleton, item, spring, stagger } from '@/components/ui';
+import { Aurora, Bar, IconButton, Img, Pill, Ring, Screen, Sheet, Skeleton, item, spring, stagger } from '@/components/ui';
 import { useOldServer } from '@/components/Safety';
 import { api, whyFailed, type FailKind, type Plan } from '@/lib/api';
 import { COMPANIONS, SCENARIOS, STORY, companionById } from '@/lib/data';
-import { PLAY_BUILD } from '@/lib/config';
+import { BEGINNER_PATH, PLAY_BUILD } from '@/lib/config';
+import { useT } from '@/lib/i18n';
+import skeletonJson from '@/lib/course/skeleton.json';
+import { currentUnit, nextLesson, totalStars } from '@/lib/course/progress';
+import type { CourseProgress, Skeleton as CourseSkeleton } from '@/lib/course/types';
 import { dueVocab, haptic, levelFromXp, minutesTodayOf, useStore, weekMinutes } from '@/lib/store';
 import { PLAN_KIND, isPlan, nextPlanDay } from './parts/TutorParts';
+import WeekCard from './parts/WeekCard';
+
+const SKELETON = skeletonJson as unknown as CourseSkeleton;
+// The "Continue your course" card strings live in src/locales (course.*), in the app language.
+/** FEAT-021: the beginner's "Continue your course" card (current unit, next lesson, stars so far); opens /learn. */
+function CourseCard({ course, onOpen }: { course: CourseProgress; onOpen: () => void }) {
+  const t = useT();
+  const next = nextLesson(course, SKELETON);
+  const unit = next?.unit ?? currentUnit(course, SKELETON);
+  if (!unit) return null;
+  const u = SKELETON.units.indexOf(unit) + 1;
+  const li = next ? unit.lessons.indexOf(next.lesson) + 1 : unit.lessons.length;
+  const doneInUnit = unit.lessons.filter((l) => course.done[l.id]).length;
+  const stars = totalStars(course);
+  const started = Object.keys(course.done).length > 0;
+  const title = t(started ? 'course.cont' : 'course.start');
+  return (
+    <motion.button whileTap={{ scale: 0.98 }} transition={spring} onClick={onOpen} data-course-card aria-label={`${title}. ${t('course.eyebrow', { u })}. ${t('course.stars', { n: stars })}`}
+      className="relative overflow-hidden w-full rounded-[26px] p-3.5 flex items-center gap-3 text-left hairline shadow-[var(--card-shadow)]"
+      style={{ background: 'linear-gradient(135deg, rgb(var(--cyan) / 0.18), rgb(var(--surface)) 70%)' }}>
+      <span aria-hidden className="shrink-0 w-[56px] h-[56px] rounded-[18px] bg-surface grid place-items-center text-[30px] shadow-[var(--card-shadow)]">{unit.emoji}</span>
+      <span className="flex-1 min-w-0">
+        <span className="block text-[11px] font-extrabold tracking-[0.08em] uppercase text-cyan truncate">{t('course.eyebrow', { u })}</span>
+        <span className="block font-display font-extrabold text-[17px] leading-tight">{title}</span>
+        <span className="block mt-0.5 text-[13px] text-muted truncate">{next ? t('course.lesson', { n: li, t: unit.lessons.length, title: next.lesson.titleGloss }) : t('course.finished')}</span>
+        <span className="mt-2 flex items-center gap-2">
+          <Bar value={(doneInUnit / unit.lessons.length) * 100} color="rgb(var(--mint))" className="flex-1 !h-2" />
+          <span className="shrink-0 inline-flex items-center gap-1 text-[12px] font-extrabold text-amber tabular-nums" data-course-stars={stars}><Star size={13} fill="currentColor" aria-hidden />{t('course.stars', { n: stars })}</span>
+        </span>
+      </span>
+      <ChevronRight size={20} className="text-dim shrink-0" aria-hidden />
+    </motion.button>
+  );
+}
+
+/** The newest freeze-saved day the learner closed the notice for ('YYYY-MM-DD'; this phone only). */
+const FREEZE_SEEN_KEY = 'bolo-freeze-saved-seen';
+const readFreezeSeen = () => { try { return localStorage.getItem(FREEZE_SEEN_KEY) || ''; } catch { return ''; } };
+/** "2026-12-03" -> "3 Dec" in the app language (the day as written, no time-zone shift; same as Profile). */
+function dayLabel(day: string, lang: string): string {
+  const d = new Date(`${day}T12:00:00Z`);
+  return Number.isNaN(d.getTime()) ? day : d.toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+}
+
+/** FEAT-005 v2: "A streak freeze saved your streak on <date>", once per saved day (from /api/progress), until the learner closes it. */
+function FreezeNotice() {
+  const t = useT();
+  const saved = useStore((s) => s.progress?.freezeSaved || '');
+  const [seen, setSeen] = useState(readFreezeSeen);
+  if (!saved || saved <= seen) return null;   // 'YYYY-MM-DD' strings compare like dates
+  const hide = () => { haptic(); setSeen(saved); try { localStorage.setItem(FREEZE_SEEN_KEY, saved); } catch { /* storage off: hidden until the app restarts */ } };
+  return (
+    <motion.div variants={item} initial="hidden" animate="show" role="status" data-testid="freeze-notice" data-day={saved}
+      className="glass rounded-[22px] pl-3.5 pr-1.5 py-1.5 flex items-center gap-3">
+      <span aria-hidden className="w-9 h-9 rounded-full grid place-items-center bg-cyan/10 text-cyan shrink-0"><Snowflake size={18} /></span>
+      <p className="flex-1 min-w-0 text-[15px] font-display font-bold leading-snug">{t('reminders.freezeSavedNotice', { date: dayLabel(saved, t.lang) })}</p>
+      <IconButton label={t('reminders.freezeSavedHide')} onClick={hide}><X size={18} strokeWidth={2.6} /></IconButton>
+    </motion.div>
+  );
+}
 
 function greeting() {
   const h = new Date().getHours();
@@ -32,6 +96,8 @@ export default function Home() {
   const sessionCount = useStore((s) => s.sessions.length);
   const slotsOn = useStore((s) => s.slots.some((x) => x.on));
   const setStore = useStore((s) => s.set);
+  const course = useStore((s) => s.course);
+  const showCourse = BEGINNER_PATH && (course.chosen || Object.keys(course.done).length > 0);
 
   const companion = companionById(companionId);
   const [switchOpen, setSwitchOpen] = useState(false);
@@ -109,6 +175,22 @@ export default function Home() {
             )}
           </div>
         </motion.div>
+
+        {/* FEAT-005 v2: a streak freeze saved the streak (once per saved day, closable) */}
+        <FreezeNotice />
+
+        {/* FEAT-021: the beginner's course, first thing on Home */}
+        {showCourse && (
+          <motion.div variants={item}>
+            <CourseCard course={course} onOpen={() => go('/learn')} />
+          </motion.div>
+        )}
+        {/* FEAT-021 M8: this week's real numbers (lessons, new words, minutes), readable by a parent too */}
+        {showCourse && (
+          <motion.div variants={item}>
+            <WeekCard />
+          </motion.div>
+        )}
 
         {/* Explore entry: a search-style bar straight under the header */}
         {!firstDay && (

@@ -5,6 +5,7 @@
 //                    dual / mysql mode: checks MySQL is reachable and every migration is applied, then fills the
 //                    repositories' caches. Any problem: a clear message and exit 1 (like the production secret checks),
 //                    so the server never runs half-connected.
+//   stopDatabase()   a wanted stop (SIGTERM / SIGINT): closes the MySQL pool.
 //   dbHealth()       the `db` part of the keyed /api/health answer (never in the public one).
 import { dbConfig, needsMysql, storeMode, KNOWN_STORES } from './config.js';
 import { dbStats } from './mirror.js';
@@ -58,6 +59,14 @@ export async function dbHealth() {
     } catch (e) { lastPing = { at: Date.now(), ok: false, ms: null, error: String(e?.code || 'ERROR') }; }
   }
   return { ...out, ok: lastPing.ok === true, pingMs: lastPing.ms, ...(lastPing.error ? { error: lastPing.error } : {}), jsonShadow: cfg.mode === 'mysql' ? cfg.jsonShadow : undefined, ...dbStats };
+}
+
+/** A wanted stop: closes the MySQL pool after the last query (json mode: nothing to do, the driver is never loaded). Never throws. */
+export async function stopDatabase() {
+  try {
+    if (!needsMysql()) return;
+    const { closePool } = await import('./pool.js'); await closePool();
+  } catch (e) { console.error('database pool not closed', e?.code || e?.message); }
 }
 
 /** True when a repository error means "the database is not available" (the route answers 503 DB_DOWN). */

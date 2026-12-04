@@ -3,13 +3,14 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { AtSign, Check, Clock, CloudOff, Languages, Lightbulb, Loader2, Lock, MessageCircle, PhoneCall, PhoneOff, RotateCcw, ShieldCheck, ShieldOff, SkipForward, Swords, TriangleAlert, UserRound, Users, WifiOff } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { Button, Card, Chip, Img, Pill, Screen, Segmented, Title, fadeUp, item, stagger } from '@/components/ui';
 import { useOldServer, useOnline } from '@/components/Safety';
 import { api, whyFailed, type FailKind } from '@/lib/api';
 import { CEFR, LANGUAGES, companionById, langByCode } from '@/lib/data';
 import { lastFindOptions, useCall, type FindOptions, type MatchPref } from '@/lib/rtc';
 import { callReady, haptic, measuredLevel, useStore } from '@/lib/store';
+import { translate, translateRich, uiLangFor, type Key, type Params } from '@/lib/i18n';
 import { CallBlocked, CountdownRing, ERROR_COPY, PeerAvatar, PrefPicker, Radar, RulesSheet, mmss, startersFor } from './parts/CallParts';
 
 type Level = (typeof CEFR)[number];
@@ -31,6 +32,13 @@ export default function CallLobby() {
   const learnLang = useStore((s) => s.learnLang);
   const dnaLevel = useStore((s) => measuredLevel(s.dna));   // '' = never measured: no level is assumed for the learner
   const needsUsername = useStore((s) => s.needsUsername);
+  // Age gate (FEAT-007): with it on, the server's band decides (only 18+ can be matched); gate off = exactly as before.
+  const grown = useStore((s) => (s.ageGate ? s.ageBand === '18+' : s.adult));
+  const minor = useStore((s) => s.ageGate && s.ageBand === '13-17');
+  const ageNeeded = useStore((s) => s.ageGate && s.ageNeeded);
+  const companionId = useStore((s) => s.companionId);
+  const appLang = useStore((s) => uiLangFor(s.explainLang));
+  const tm = (k: Key, p?: Params) => translate(appLang, k, p);
   const ready = callReady({ username, adult, gender, needsUsername });
   const canOpposite = gender === 'male' || gender === 'female';
 
@@ -127,6 +135,37 @@ export default function CallLobby() {
     : <Title lead="Real people, real practice">Talk to a <em>learner</em></Title>;
   const setMode = (m: FindOptions['mode']) => navigate({ search: m === 'challenge' ? '?mode=challenge' : '' }, { replace: true });
 
+  // ---------- age gate: the age is still needed (the age screen asks it) ----------
+  if (ageNeeded) return <Navigate to="/age" replace />;
+
+  // ---------- age gate: 13-17 (safe mode): no calls with strangers, the tutor instead ----------
+  if (minor) {
+    const tutor = companionById(companionId);
+    return (
+      <Screen nav footer={<Button icon={<MessageCircle size={18} aria-hidden />} onClick={() => navigate('/tutor')}><span lang={appLang}>{tm('minor.calls.kaiCta', { name: tutor.name })}</span></Button>}>
+        <motion.div variants={stagger} initial="hidden" animate="show" className="pt-4 pb-4" lang={appLang} data-testid="minor-calls">
+          <motion.div variants={item}><Title lead={tm('minor.calls.lead')}>{translateRich(appLang, 'minor.calls.title')}</Title></motion.div>
+          <motion.div variants={item}>
+            <Card className="mt-6 !p-5" role="status">
+              <div className="flex items-center gap-3 mb-3"><Tile tone="mint"><ShieldCheck size={22} aria-hidden /></Tile><div className="font-display font-bold text-[17px] leading-snug">{tm('minor.safe.badge')}</div></div>
+              <p className="text-[14px] text-muted leading-relaxed">{tm('minor.calls.body')}</p>
+              <p className="text-[13px] text-dim leading-snug mt-2">{tm('minor.calls.later')}</p>
+            </Card>
+          </motion.div>
+          <motion.div variants={item}>
+            <Card className="mt-3 flex items-center gap-3.5" onClick={() => navigate('/tutor')}>
+              <span className="w-14 h-14 rounded-full overflow-hidden shrink-0 bg-amber/30 ring-[3px] ring-amber"><Img src={tutor.image} className="w-full h-full object-cover" /></span>
+              <div className="min-w-0">
+                <div className="font-display font-bold text-[16px] leading-snug">{tm('minor.calls.kaiTitle', { name: tutor.name })}</div>
+                <p className="text-[13px] text-muted leading-snug mt-0.5">{tm('minor.calls.kaiBody', { name: tutor.name })}</p>
+              </div>
+            </Card>
+          </motion.div>
+        </motion.div>
+      </Screen>
+    );
+  }
+
   // ---------- an older server: no community calls there, so no search is offered ----------
   if (oldServer && !searching && status !== 'joining' && status !== 'live') {
     return (
@@ -163,7 +202,7 @@ export default function CallLobby() {
   if (!ready) {
     const needs = [
       { ok: !!username && !needsUsername, t: needsUsername ? 'A new username (yours now contains your real name)' : 'A username (your real name is never shown)', icon: <AtSign size={22} aria-hidden />, tone: 'cyan' as const },
-      { ok: adult, t: 'Confirm you are 18 or older', icon: <ShieldCheck size={22} aria-hidden />, tone: 'violet' as const },
+      { ok: grown, t: 'Confirm you are 18 or older', icon: <ShieldCheck size={22} aria-hidden />, tone: 'violet' as const },
       { ok: !!gender, t: 'Your gender, for matching preferences', icon: <Users size={22} aria-hidden />, tone: 'amber' as const },
     ];
     return (

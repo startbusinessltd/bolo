@@ -102,16 +102,34 @@ setInterval(() => {
   for (const [k, a] of ipSends) if (a.every((t) => now - t > IP_WINDOW_MS)) ipSends.delete(k);
 }, 60000).unref();
 
-async function sendSms(mobile, code) {
-  const q = new URLSearchParams({ authorization: SMS.key, flash: '0', numbers: mobile, route: 'dlt', sender_id: SMS.sender, message: SMS.message, variables_values: SMS.variables.replace('{otp}', code).replace('{minutes}', '5') });
+async function sendSms(mobile, code, kind = 'login') {
+  // FEAT-007: a parent-consent code may use its own DLT template (FAST2SMS_CONSENT_MESSAGE_ID); until it is approved, the sign-in one
+  const message = kind === 'consent' ? ((process.env.FAST2SMS_CONSENT_MESSAGE_ID || '').trim() || SMS.message) : SMS.message;
+  const q = new URLSearchParams({ authorization: SMS.key, flash: '0', numbers: mobile, route: 'dlt', sender_id: SMS.sender, message, variables_values: SMS.variables.replace('{otp}', code).replace('{minutes}', '5') });
   try {
     // the key travels in the query string (Fast2SMS has no header form on this route), so the URL is never logged
     const r = await fetch(`${SMS.url}?${q}`, { headers: { 'cache-control': 'no-cache', Accept: 'application/json' }, signal: AbortSignal.timeout(10000) });
     const body = (await r.text()).replace(/\s/g, '');
     const ok = r.ok && body.includes('"return":true');
-    console.log(`otp sms ${ok ? 'sent' : 'FAILED'} to=${mask(mobile)} status=${r.status}${ok ? '' : ` body=${body.slice(0, 120)}`}`);
+    console.log(`${kind === 'login' ? 'otp' : kind} sms ${ok ? 'sent' : 'FAILED'} to=${mask(mobile)} status=${r.status}${ok ? '' : ` body=${body.slice(0, 120)}`}`);
     return ok;
-  } catch (e) { console.log(`otp sms FAILED to=${mask(mobile)} ${e.name}`); return false; }
+  } catch (e) { console.log(`${kind === 'login' ? 'otp' : kind} sms FAILED to=${mask(mobile)} ${e.name}`); return false; }
+}
+
+/** The fixed code of the one demo number (OTP_TEST_MOBILE + OTP_TEST_CODE), or '' for any other number. Nothing is ever sent to it. */
+export const otpTestCode = (mobile) => (TEST_MOBILE && TEST_CODE && mobile === TEST_MOBILE ? TEST_CODE : '');
+
+/**
+ * Sends a 6-digit code by SMS, the one way every code leaves this server. `kind`: 'login' (sign-in) | 'consent' (FEAT-007 parent consent).
+ * The demo number with its own fixed code: nothing is sent. With FAST2SMS_API_KEY: a real SMS. Without it, outside production: nothing is
+ * sent and the code comes back as `devCode` (and is logged). In production without a key: refused.
+ * Returns { ok: true, devCode? } | { ok: false, status: 502 | 503, error: 'SMS_FAILED' }.
+ */
+export async function deliverCode(mobile, code, kind = 'login') {
+  if (otpTestCode(mobile) && code === otpTestCode(mobile)) return { ok: true };              // fixed code, nothing is sent
+  if (SMS.key) return (await sendSms(mobile, code, kind)) ? { ok: true } : { ok: false, status: 502, error: 'SMS_FAILED' };
+  if (!PROD) { console.log(`${kind === 'login' ? 'otp' : `${kind} code`} DEV code for ${mask(mobile)}: ${code}`); return { ok: true, devCode: code }; }
+  return { ok: false, status: 503, error: 'SMS_FAILED' };
 }
 
 /** Express guard. `always` = even when AUTH_REQUIRED is off (the account endpoints themselves). */
@@ -152,13 +170,10 @@ export function mountAuth(app) {
     const ips = (ipSends.get(ip) || []).filter((t) => now - t < IP_WINDOW_MS);
     if (ips.length >= IP_MAX) return res.status(429).json({ error: 'TOO_MANY', retryIn: 600 });
 
-    const isTest = !!TEST_MOBILE && !!TEST_CODE && mobile === TEST_MOBILE;
-    const code = isTest ? TEST_CODE : String(crypto.randomInt(0, 1000000)).padStart(6, '0');
-    let devCode;
-    if (isTest) { /* fixed code, nothing is sent */ }
-    else if (SMS.key) { if (!(await sendSms(mobile, code))) return res.status(502).json({ error: 'SMS_FAILED' }); }
-    else if (!PROD) { devCode = code; console.log(`otp DEV code for ${mask(mobile)}: ${code}`); }
-    else return res.status(503).json({ error: 'SMS_FAILED' });
+    const code = otpTestCode(mobile) || String(crypto.randomInt(0, 1000000)).padStart(6, '0');
+    const sent = await deliverCode(mobile, code, 'login');
+    if (!sent.ok) return res.status(sent.status).json({ error: sent.error });
+    const devCode = sent.devCode;
 
     const sid = req.body.bind === true ? crypto.randomBytes(12).toString('base64url') : '';
     // bound codes stay valid next to each other until they expire (at most MAX_SENDS exist); an unbound one replaces the unbound one before it
@@ -223,5 +238,7 @@ export function exportUser(mobile) {
   return u ? { mobile, name: u.name || '', createdAt: u.createdAt || null, lastLoginAt: u.lastLoginAt || null } : null;
 }
 
+/** The live account record (the same object users.json is written from), or null. Change it, then `await flushUsers()`. */
+export const userRecord = (mobile) => (typeof mobile === 'string' && Object.hasOwn(users, mobile) ? users[mobile] : null);
 export const allUsers = () => users;
 export const authInfo = () => ({ required: AUTH_REQUIRED, sms: !!SMS.key, users: Object.keys(users).length });

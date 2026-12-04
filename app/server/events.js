@@ -5,6 +5,8 @@
 //   totals    DATA_DIR/events-daily.json, counts per India day (no ids), kept 730 days; a closed day is never changed again
 //   never     transcripts, audio, names, phone numbers, user names, free text, IP addresses (props are an allow-list, see SPEC)
 //   consent   opt-out: POST /api/events/optout { optOut } (the Privacy switch); an opted-out account gets nothing recorded and its raw events are deleted
+//   minors    FEAT-007: index.js plugs in setEventGuard(fn); an account the guard names (a minor, or one waiting for a parent's consent) gets
+//             nothing recorded, and forgetEvents(mobile) deletes its earlier raw events when it becomes a minor. Not plugged in = no change.
 // Nothing here may break a request: every failure is swallowed and counted (eventStats()).
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -52,6 +54,7 @@ export const SPEC = {
   quiz_finished: { from: 'server', props: { id: word(/^[A-Za-z0-9_-]{1,40}$/), score: int(0, 100) } },
   reminder_enabled: { from: 'client', props: {} },
   account_deleted: { from: 'server', props: {} },
+  consent_sms: { from: 'server', props: { ok: bool } },                         // FEAT-007: one parent consent code sent (anonymous, for the SMS cost)
   ai_call: { from: 'server', props: { task: word(/^[a-z_]{1,16}$/), provider: word(/^[a-z0-9_.-]{1,24}$/), model: word(/^[A-Za-z0-9_.:/-]{1,48}$/), latencyMs: int(0, 600000), ok: bool, degraded: bool, tokensIn: int(0, 1e7), tokensOut: int(0, 1e7) } },
   // FEAT-001: one spoken tutor turn, milliseconds per phase only (never text or audio). firstAudioMs = end of the learner's speech -> Kai's first sound.
   voice_turn: { from: 'client', props: { stream: bool, silenceMs: int(0, 60000), sttMs: int(0, 120000), replyMs: int(0, 120000), ttftMs: int(0, 120000), llmMs: int(0, 120000), ttsMs: int(0, 120000), firstAudioMs: int(0, 180000), provider: word(/^[a-z0-9_.-]{1,24}$/), model: word(/^[A-Za-z0-9_.:/-]{1,48}$/), degraded: bool, cut: bool }, need: ['stream'] },
@@ -66,7 +69,7 @@ const cleanProps = (spec, props) => {
 };
 
 // ---------------------------------------------------------------- counters (counts only: what was swallowed)
-const stats = { accepted: 0, written: 0, dropped: 0, duplicates: 0, queueFull: 0, writeErrors: 0, rollupErrors: 0, rejected: 0, optedOut: 0 };
+const stats = { accepted: 0, written: 0, dropped: 0, duplicates: 0, queueFull: 0, writeErrors: 0, rollupErrors: 0, rejected: 0, optedOut: 0, minor: 0 };
 /** Counts since the server started: for the admin page and the tests. Never any event content. */
 export const eventStats = () => ({ ...stats, queued: queue.length, enabled: eventsEnabled() });
 
@@ -94,6 +97,14 @@ const saveOptOuts = () => {           // small file, written at once (tmp + rena
 };
 /** True when this account (by mobile or by hash) switched product events off. */
 export const isOptedOut = (who) => { const h = /^[0-9a-f]{16}$/.test(String(who)) ? String(who) : uidHashOf(who); return !!h && loadOptOuts().has(h); };
+
+// ---------------------------------------------------------------- FEAT-007: accounts that get no events at all (minors)
+// events.js does not import age.js (D10): index.js plugs the rule in with setEventGuard(mobile => true when nothing may be recorded).
+let eventGuard = null;
+/** Plugs in (or, with anything but a function, removes) the rule that says an account gets no events. */
+export const setEventGuard = (fn) => { eventGuard = typeof fn === 'function' ? fn : null; };
+/** true when the guard says this account gets nothing recorded. A guard that throws counts as yes (privacy first). */
+const noEvents = (mobile) => { if (!eventGuard || !mobile) return false; try { return !!eventGuard(mobile); } catch { return true; } };
 
 // ---------------------------------------------------------------- writing: a bounded queue, one background writer
 let queue = [];                       // { day, line, hash }
@@ -159,6 +170,7 @@ export function track(name, props = {}, ctx = {}) {
     if (!p) { stats.rejected++; return false; }
     const hash = ctx?.mobile ? uidHashOf(ctx.mobile) : '';
     if (hash && loadOptOuts().has(hash)) { stats.optedOut++; return false; }               // the person said no (Privacy, "Help improve Bolo")
+    if (hash && noEvents(ctx.mobile)) { stats.minor++; return false; }                     // FEAT-007: a minor, or consent still pending
     return push(name, p, hash, { session: '', app: '', platform: 'server' });
   } catch (e) { stats.writeErrors++; return false; }
 }
@@ -192,6 +204,7 @@ export function mountEvents(app) {
     };
     const hash = uidHashOf(req.user.mobile);
     if (loadOptOuts().has(hash)) { stats.optedOut += list.length; return res.json({ ok: true, dropped: true, optedOut: true }); }   // an old app that did not stop: nothing is kept
+    if (noEvents(req.user.mobile)) { stats.minor += list.length; return res.json({ ok: true, dropped: true }); }                   // FEAT-007: a minor: nothing is kept
     const today = istDay();
     if (capDay !== today) { capDay = today; capCount.clear(); }
     let accepted = 0;
@@ -339,6 +352,9 @@ export async function eraseEvents(mobile) {
   if (set.has(hash)) { set.delete(hash); try { saveOptOuts(); } catch (e) { stats.writeErrors++; console.error('events opt-out not saved', e.code || e.message); } }
   return dropRaw(hash);
 }
+
+/** FEAT-007: an account that became a minor: every raw event of it goes (the opt-out list is not touched). Returns how many went. */
+export const forgetEvents = (mobile) => dropRaw(uidHashOf(mobile));
 
 /** Deletes every raw event (waiting or on disk) with this hash. Used by account deletion and by switching "Help improve Bolo" off. */
 async function dropRaw(hash) {

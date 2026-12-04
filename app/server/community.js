@@ -10,7 +10,8 @@ import { wsOriginOk } from './security.js';
 import { DATA, jsonStore } from './store.js';
 import { alertMod, alertName, modDb, safetyFlags, safetyKey } from './modcore.js';
 import { usageOf } from './usage.js';
-import { track } from './events.js';
+import { forgetEvents, track } from './events.js';
+import { bandOf, gateOn, isMinor } from './age.js';
 
 const num = (name, def) => { const v = Number(process.env[name]); return Number.isFinite(v) && v > 0 ? v : def; };
 
@@ -46,13 +47,18 @@ export function profileOf(mobile) {
   }
   return p;
 }
-const callReady = (p) => !!p.username && !p.usernameReview && p.adult === true && GENDERS.includes(p.gender);
+/**
+ * Old enough to meet strangers. FEAT-007 (D6-D8), with AGE_GATE on: only the server's stored band '18+' counts; a minor, and an
+ * account that has not answered the age question yet, may not (the tick a client sends is never looked at). Off: the old tick.
+ */
+const adultOk = (p, mobile) => (gateOn() ? !!mobile && bandOf(mobile) === '18+' : p.adult === true);
+const callReady = (p, mobile) => !!p.username && !p.usernameReview && adultOk(p, mobile) && GENDERS.includes(p.gender);
 const suspended = (p, now = Date.now()) => (p.suspendedUntil || 0) > now;
 /** Why this account may not search or be matched right now (an error code), or null. */
-const gate = (p, now = Date.now()) => (!callReady(p) ? 'PROFILE_INCOMPLETE' : p.banned === true ? 'BANNED' : suspended(p, now) ? 'SUSPENDED' : !p.privacy.allowCalls ? 'CALLS_OFF' : null);
+const gate = (p, mobile, now = Date.now()) => (!callReady(p, mobile) ? 'PROFILE_INCOMPLETE' : p.banned === true ? 'BANNED' : suspended(p, now) ? 'SUSPENDED' : !p.privacy.allowCalls ? 'CALLS_OFF' : null);
 export function meOf(mobile) {
   const p = profileOf(mobile);
-  return { uid: p.uid, username: p.username, gender: p.gender, adult: p.adult === true, avatar: avatarOf(p), level: levelOf(p), learnLang: p.learnLang, interests: p.interests, privacy: { ...p.privacy }, callReady: callReady(p) && p.banned !== true && !suspended(p), needsUsername: p.usernameReview === true, suspendedUntil: suspended(p) ? p.suspendedUntil : 0, ...(p.banned === true ? { banned: true } : {}) };
+  return { uid: p.uid, username: p.username, gender: p.gender, adult: p.adult === true, avatar: avatarOf(p), level: levelOf(p), learnLang: p.learnLang, interests: p.interests, privacy: { ...p.privacy }, callReady: callReady(p, mobile) && p.banned !== true && !suspended(p), needsUsername: p.usernameReview === true, suspendedUntil: suspended(p) ? p.suspendedUntil : 0, ...(p.banned === true ? { banned: true } : {}) };
 }
 /** The CEFR level saved on the profile, or '' when it was never measured (a new profile has none; nothing is guessed). */
 const levelOf = (p) => (LEVELS.includes(p.level) ? p.level : '');
@@ -344,7 +350,7 @@ function find(conn, f, now = Date.now()) {
     return undefined;
   }
   const p = profileOf(conn.mobile);
-  const why = gate(p, now);
+  const why = gate(p, conn.mobile, now);
   if (why) return fail(conn, why);
   if (pref === 'opposite' && p.gender !== 'male' && p.gender !== 'female') return fail(conn, 'PREF_NEEDS_GENDER');
   const hits = (finds.get(conn.mobile) || []).filter((t) => now - t < FIND_WINDOW_MS);
@@ -482,6 +488,29 @@ onAuth('name', (mobile, name) => {
   if (review) dropFromQueue(mobile, 'PROFILE_INCOMPLETE');
 });
 
+// ---------------------------------------------------------------- FEAT-007: minor safe mode
+/** A minor's public identity goes: the username is released (held 14 days, like any rename) and the leaderboard is off. true when something changed. */
+function hideMinor(mobile, p, now = Date.now()) {
+  let changed = false;
+  if (p.username) { releaseName(mobile, p, now); p.username = ''; delete p.usernameReview; changed = true; }
+  if (!p.privacy || p.privacy.onLeaderboard !== false) { p.privacy = { showLevel: true, allowCalls: true, ...(p.privacy || {}), onLeaderboard: false }; changed = true; }
+  return changed;
+}
+/**
+ * Called by ageroutes.js once an age answer is stored. When the account is now a minor (13-17, AGE_GATE on): its username is released,
+ * the leaderboard is switched off, it leaves the call queue (a pending match or running call ends), and its earlier raw product events
+ * are deleted (the same "stop and forget" as the events opt-out). Any other band: nothing. Never throws.
+ */
+export async function onAgeSet(mobile, band) {
+  if (!gateOn() || band !== '13-17' || !mobile) return;
+  try {
+    const p = profiles[mobile];
+    if (p && hideMinor(mobile, p)) await db.flush();
+    stopActivity(mobile, 'PROFILE_INCOMPLETE');
+  } catch (e) { console.error('age: the minor profile was not cleaned', e.message); }
+  try { await forgetEvents(mobile); } catch (e) { console.error('age: the earlier events of a minor were not deleted', e.message); }
+}
+
 // ---------------------------------------------------------------- account deletion / export
 const REPORTS = path.join(DATA, 'reports.jsonl');
 let reportsBusy = Promise.resolve();
@@ -591,6 +620,9 @@ export function mountCommunity(app, server) {
     const p = profileOf(mobile);
     const now = Date.now();
     const next = {};
+    // FEAT-007: a minor (13-17, AGE_GATE on) has no public name and is never on the leaderboard. Dropped, not refused: the app's sync retries.
+    const minor = isMinor(mobile);
+    if (minor) b.username = undefined;
     // the name the account already has (and that is not under review) is not a change: the app sends it with every profile save
     if (b.username !== undefined && !(b.username === p.username && p.username && !p.usernameReview)) {
       if (!usernameOk(b.username, req.user.name)) return bad(res, 'BAD_USERNAME');
@@ -612,13 +644,15 @@ export function mountCommunity(app, server) {
       next.privacy = { ...p.privacy };
       for (const k of ['showLevel', 'allowCalls', 'onLeaderboard']) if (b.privacy[k] !== undefined) { if (typeof b.privacy[k] !== 'boolean') return bad(res); next.privacy[k] = b.privacy[k]; }
     }
+    if (minor && next.privacy) next.privacy.onLeaderboard = false;
     if (next.username !== undefined && next.username !== p.username) {
       if (p.username) releaseName(mobile, p, now);
       byName.set(nameKey(next.username), mobile);
     }
     Object.assign(p, next);
     if (next.username !== undefined) delete p.usernameReview;          // it was just checked against the real name
-    const why = gate(p);
+    if (minor) hideMinor(mobile, p, now);                              // a name or leaderboard place kept from before goes too
+    const why = gate(p, mobile);
     if (why) dropFromQueue(mobile, why);                               // no longer call-ready: out of the queue / pending match
     // searching for the opposite gender needs a gender of male or female: a search that was valid when it started is not any more
     else if (live.get(mobile)?.entry?.pref === 'opposite' && p.gender !== 'male' && p.gender !== 'female') dropFromQueue(mobile, 'PREF_NEEDS_GENDER');
@@ -722,6 +756,7 @@ export function mountCommunity(app, server) {
   if (!server) return { shutdown };
   const wss = new WebSocketServer({ noServer: true, maxPayload: MAX_FRAME, perMessageDeflate: false });
   const waitingAuth = new Map();          // ip -> sockets that have not signed in yet
+  let closing = false;                    // the server is stopping: no new sockets
   server.on('upgrade', (req, socket, head) => {
     socket.on('error', () => { /* a client that went away mid-handshake */ });
     let pathname = ''; let ip = 'x';
@@ -731,7 +766,7 @@ export function mountCommunity(app, server) {
       ip = fwd || socket.remoteAddress || 'x';
     } catch { /* not ours */ }
     if (pathname === '/api/ws' && !wsOriginOk(req)) { try { socket.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n'); } catch { /* gone */ } return socket.destroy(); }
-    if (pathname !== '/api/ws' || wss.clients.size >= 5000 || (waitingAuth.get(ip) || 0) >= 20) return socket.destroy();
+    if (closing || pathname !== '/api/ws' || wss.clients.size >= 5000 || (waitingAuth.get(ip) || 0) >= 20) return socket.destroy();
     wss.handleUpgrade(req, socket, head, (ws) => {
       waitingAuth.set(ip, (waitingAuth.get(ip) || 0) + 1);
       let counted = true;
@@ -750,5 +785,10 @@ export function mountCommunity(app, server) {
   // the waiting-time relaxations need the queue to be looked at again even when nobody new arrives
   setInterval(() => { if (queue.length > 1) tryMatch(); }, 1000).unref();
   setInterval(() => { const now = Date.now(); for (const [k, a] of finds) if (a.every((t) => now - t > FIND_WINDOW_MS)) finds.delete(k); for (const [k, a] of recent) if (a.every((r) => now - r.at > MATCH.recentWindowMs)) recent.delete(k); for (const [k, h] of held) if (h.until <= now) held.delete(k); }, 60000).unref();
-  return { shutdown };
+  /** A wanted stop, after shutdown(): no new sockets; every open one is closed politely (1001, the app reconnects). force: cut the ones still open. */
+  const close = (force = false) => {
+    closing = true;
+    for (const ws of wss.clients) { try { if (force) ws.terminate(); else ws.close(1001, 'server stopping'); } catch { /* already closing */ } }
+  };
+  return { shutdown, close };
 }

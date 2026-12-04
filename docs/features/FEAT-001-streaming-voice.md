@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **ID** | FEAT-001 |
-| **Status** | Not started |
+| **Status** | In progress — M1 (measure) and M2 (streamed reply) built, streaming off by default (2026-12-04) |
 | **Effort** | L (about 15-25 working days for one developer; the first usable version in about 8-10 days) |
 | **Priority** | Highest product priority, but start it only after real-key latency is measured (see "The first small step"). It is the biggest gap between Bolo today and the "futuristic" goal. |
 
