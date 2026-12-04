@@ -9,6 +9,7 @@ import { haptic, useStore } from '@/lib/store';
 import { api } from '@/lib/api';
 import { ensureMic, listenOnce, stopListening } from '@/lib/voice';
 import { LessonCard, PhotoTile, ProBadge, SectionTitle, TagChip, iconFor } from './parts/ExploreParts';
+import { GrowthExplore } from './growth/GrowthCards';
 
 type Filter = 'foryou' | 'scenarios' | 'games' | 'stories' | 'companions';
 const FILTERS: { id: Filter; label: string }[] = [{ id: 'foryou', label: 'For you' }, { id: 'scenarios', label: 'Scenarios' }, { id: 'games', label: 'Games' }, { id: 'stories', label: 'Stories' }, { id: 'companions', label: 'Companions' }];
@@ -89,6 +90,9 @@ export default function Explore() {
         )}
         <span aria-hidden className="w-[46px] h-[46px] rounded-full grad-btn grid place-items-center shrink-0">{search === 'listening' ? <Square size={16} /> : <Mic size={20} />}</span>
       </motion.button>
+
+      {/* Phase 4 (FEAT-031): goal tracks banner, when the server has tracks on */}
+      <GrowthExplore />
 
       <AnimatePresence initial={false}>
         {query && search === 'idle' && (

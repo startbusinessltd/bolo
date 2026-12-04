@@ -5,6 +5,7 @@ import { Navigate, useNavigate } from 'react-router-dom';
 import { Aurora, Button, CountUp, Ring, Screen, item, stagger } from '@/components/ui';
 import { haptic, measuredLevel, useStore } from '@/lib/store';
 import { StepBar } from './parts/OnboardParts';
+import { CertButton } from './growth/GrowthCards';
 
 const SKILLS = [
   ['speaking', 'Speaking', 'Speak', 'cyan'],
@@ -131,6 +132,9 @@ export default function LearningDna() {
             <b className="font-display">First goal:</b> {dna.milestone} <span className="text-muted">· about {weeks} {weeks === 1 ? 'week' : 'weeks'} at {dailyGoal} min/day</span>
           </p>
         </motion.div>
+
+        {/* Phase 4 (FEAT-030): shareable certificate, after setup only, when the server has it on */}
+        <motion.div variants={item}><CertButton /></motion.div>
       </motion.div>
     </Screen>
   );
