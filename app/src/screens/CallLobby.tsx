@@ -39,6 +39,7 @@ export default function CallLobby() {
   const companionId = useStore((s) => s.companionId);
   const appLang = useStore((s) => uiLangFor(s.explainLang));
   const tm = (k: Key, p?: Params) => translate(appLang, k, p);
+  const tr = (k: Key, p?: Record<string, ReactNode>) => translateRich(appLang, k, p);
   const ready = callReady({ username, adult, gender, needsUsername });
   const canOpposite = gender === 'male' || gender === 'female';
 
@@ -113,9 +114,9 @@ export default function CallLobby() {
 
   // A proposed match that fell through (they skipped or did not answer) puts us back in the queue: say so.
   const prev = useRef(status); const skipped = useRef(false);
-  const [note, setNote] = useState('');
+  const [note, setNote] = useState<Key | ''>('');
   useEffect(() => {
-    if (prev.current === 'matched' && status === 'queued') setNote(skipped.current ? '' : 'That match did not go ahead. Still looking.');
+    if (prev.current === 'matched' && status === 'queued') setNote(skipped.current ? '' : 'lobby.noteFellThrough');
     else if (status === 'matched' || !searching) setNote('');
     if (status !== 'matched') skipped.current = false;
     prev.current = status;
@@ -131,8 +132,8 @@ export default function CallLobby() {
   const toIdentity = () => navigate('/identity?from=community');
 
   const heading = mode === 'challenge'
-    ? <Title lead="Same topic, two speakers">Speaking <em>challenge</em></Title>
-    : <Title lead="Real people, real practice">Talk to a <em>learner</em></Title>;
+    ? <Title lead={tm('lobby.challenge.lead')}>{tr('lobby.challenge.title')}</Title>
+    : <Title lead={tm('lobby.talk.lead')}>{tr('lobby.title')}</Title>;
   const setMode = (m: FindOptions['mode']) => navigate({ search: m === 'challenge' ? '?mode=challenge' : '' }, { replace: true });
 
   // ---------- age gate: the age is still needed (the age screen asks it) ----------
@@ -172,16 +173,16 @@ export default function CallLobby() {
   // ---------- an older server: no community calls there, so no search is offered ----------
   if (oldServer && !searching && status !== 'joining' && status !== 'live') {
     return (
-      <Screen nav footer={<Button icon={<MessageCircle size={18} aria-hidden />} onClick={() => navigate('/tutor')}>Talk to your tutor</Button>}>
+      <Screen nav footer={<Button icon={<MessageCircle size={18} aria-hidden />} onClick={() => navigate('/tutor')}>{tm('lobby.old.tutorCta')}</Button>}>
         <motion.div {...fadeUp} className="pt-4">
           {heading}
           <Card className="mt-6 !p-5" role="status">
-            <div className="flex items-center gap-3 mb-3"><Tile tone="cyan"><CloudOff size={22} aria-hidden /></Tile><div className="font-display font-bold text-[17px]">Calls are not available yet</div></div>
-            <p className="text-[14px] text-muted leading-relaxed">Calls with other learners need a newer Bolo server than the one this app is connected to. Your internet is fine, and nothing is wrong with your phone or your profile. Your tutor still works.</p>
+            <div className="flex items-center gap-3 mb-3"><Tile tone="cyan"><CloudOff size={22} aria-hidden /></Tile><div className="font-display font-bold text-[17px]">{tm('lobby.old.title')}</div></div>
+            <p className="text-[14px] text-muted leading-relaxed">{tm('lobby.old.body')}</p>
           </Card>
           <div className="mt-4 flex flex-wrap items-center gap-2">
-            <Chip icon={me === 'loading' ? <Loader2 size={16} className="animate-spin" aria-hidden /> : <RotateCcw size={16} aria-hidden />} onClick={() => { if (me !== 'loading') { setRechecked(true); checkMe(); } }}>Check again</Chip>
-            {rechecked && me === 'fail' && <span className="text-[12px] text-dim" aria-live="polite">Still not available.</span>}
+            <Chip icon={me === 'loading' ? <Loader2 size={16} className="animate-spin" aria-hidden /> : <RotateCcw size={16} aria-hidden />} onClick={() => { if (me !== 'loading') { setRechecked(true); checkMe(); } }}>{tm('lobby.old.checkAgain')}</Chip>
+            {rechecked && me === 'fail' && <span className="text-[12px] text-dim" aria-live="polite">{tm('lobby.old.still')}</span>}
           </div>
         </motion.div>
       </Screen>
@@ -204,12 +205,12 @@ export default function CallLobby() {
   // ---------- locked: profile not ready (the safety intro) ----------
   if (!ready) {
     const needs = [
-      { ok: !!username && !needsUsername, t: needsUsername ? 'A new username (yours now contains your real name)' : 'A username (your real name is never shown)', icon: <AtSign size={22} aria-hidden />, tone: 'cyan' as const },
-      { ok: grown, t: 'Confirm you are 18 or older', icon: <ShieldCheck size={22} aria-hidden />, tone: 'violet' as const },
-      { ok: !!gender, t: 'Your gender, for matching preferences', icon: <Users size={22} aria-hidden />, tone: 'amber' as const },
+      { ok: !!username && !needsUsername, t: needsUsername ? tm('lobby.needs.newUsername') : tm('lobby.needs.username'), icon: <AtSign size={22} aria-hidden />, tone: 'cyan' as const },
+      { ok: grown, t: tm('lobby.needs.adult'), icon: <ShieldCheck size={22} aria-hidden />, tone: 'violet' as const },
+      { ok: !!gender, t: tm('lobby.needs.gender'), icon: <Users size={22} aria-hidden />, tone: 'amber' as const },
     ];
     return (
-      <Screen nav footer={<div className="pb-3"><Button icon={<ShieldCheck size={18} aria-hidden />} onClick={toIdentity}>Set up my call profile</Button></div>}>
+      <Screen nav footer={<div className="pb-3"><Button icon={<ShieldCheck size={18} aria-hidden />} onClick={toIdentity}>{tm('lobby.setupCta')}</Button></div>}>
         <motion.div variants={stagger} initial="hidden" animate="show" className="pt-2 pb-4">
           <motion.div variants={item} className="relative h-[200px] rounded-xl3 overflow-hidden bg-cyan/10">
             <Img src="/img/scenes/cafe.jpg" className="absolute inset-0 w-full h-full object-cover" />
@@ -222,23 +223,23 @@ export default function CallLobby() {
             </div>
             <div className="absolute left-4 right-4 bottom-4 flex items-center gap-2 text-white">
               <span className="w-10 h-10 rounded-full bg-white/20 backdrop-blur grid place-items-center"><Lock size={18} aria-hidden /></span>
-              <span className="text-[14px] font-semibold">Voice only, usernames only</span>
+              <span className="text-[14px] font-semibold">{tm('lobby.voiceOnly')}</span>
             </div>
           </motion.div>
           <motion.div variants={item} className="mt-6 text-center">
-            <h1 className="font-display font-extrabold text-[28px] leading-tight tracking-tight">Three quick things first</h1>
-            <p className="text-[15px] text-muted mt-2 leading-relaxed">Voice calls connect you with other registered learners. To keep them safe we need:</p>
+            <h1 className="font-display font-extrabold text-[28px] leading-tight tracking-tight">{tm('lobby.locked.title')}</h1>
+            <p className="text-[15px] text-muted mt-2 leading-relaxed">{tm('lobby.locked.body')}</p>
           </motion.div>
           <motion.ul variants={item} className="mt-6 space-y-4">
             {needs.map((n) => (
               <li key={n.t} className="flex items-center gap-3.5">
-                <Tile tone={n.ok ? 'mint' : n.tone}>{n.ok ? <Check size={22} aria-label="Done" /> : <span aria-label="Missing" role="img">{n.icon}</span>}</Tile>
+                <Tile tone={n.ok ? 'mint' : n.tone}>{n.ok ? <Check size={22} aria-label={tm('lobby.done')} /> : <span aria-label={tm('lobby.missing')} role="img">{n.icon}</span>}</Tile>
                 <span className={`flex-1 text-[15px] font-semibold leading-snug ${n.ok ? 'text-muted' : 'text-ink'}`}>{n.t}</span>
-                {n.ok && <span className="text-[12px] font-semibold text-mint">Done</span>}
+                {n.ok && <span className="text-[12px] font-semibold text-mint">{tm('lobby.done')}</span>}
               </li>
             ))}
           </motion.ul>
-          <motion.p variants={item} className="text-[13px] text-dim mt-6 text-center">It takes a few taps. No typing.</motion.p>
+          <motion.p variants={item} className="text-[13px] text-dim mt-6 text-center">{tm('lobby.locked.noTyping')}</motion.p>
         </motion.div>
       </Screen>
     );
@@ -247,12 +248,12 @@ export default function CallLobby() {
   // ---------- calls switched off in Privacy ----------
   if (!allowCalls && !searching && status !== 'joining' && status !== 'live') {
     return (
-      <Screen nav footer={<Button onClick={() => navigate('/privacy')}>Open Privacy</Button>}>
+      <Screen nav footer={<Button onClick={() => navigate('/privacy')}>{tm('lobby.openPrivacy')}</Button>}>
         <motion.div {...fadeUp} className="pt-4">
           {heading}
           <Card className="mt-6 !p-5">
-            <div className="flex items-center gap-3 mb-3"><Tile tone="rose"><ShieldOff size={22} aria-hidden /></Tile><div className="font-display font-bold text-[17px]">Calls are switched off</div></div>
-            <p className="text-[14px] text-muted leading-relaxed">You turned community calls off. Switch them back on in Privacy to find a speaking partner.</p>
+            <div className="flex items-center gap-3 mb-3"><Tile tone="rose"><ShieldOff size={22} aria-hidden /></Tile><div className="font-display font-bold text-[17px]">{tm('lobby.off.title')}</div></div>
+            <p className="text-[14px] text-muted leading-relaxed">{tm('lobby.off.body')}</p>
           </Card>
         </motion.div>
       </Screen>
@@ -263,12 +264,12 @@ export default function CallLobby() {
   if (status === 'error') {
     const code = error || 'BAD_STATE';
     const copy = ERROR_COPY[code] ?? ERROR_COPY.BAD_STATE;
-    const primary = code === 'PROFILE_INCOMPLETE' ? <Button onClick={toIdentity}>Finish profile</Button>
-      : code === 'CALLS_OFF' ? <Button onClick={() => navigate('/privacy')}>Open Privacy</Button>
-      : code === 'PREF_NEEDS_GENDER' ? <Button onClick={() => { setPref('any'); start({ ...(lastFindOptions() ?? options), pref: 'any' }); }}>Try with Anyone</Button>
-      : <Button onClick={retry}>Try again</Button>;
+    const primary = code === 'PROFILE_INCOMPLETE' ? <Button onClick={toIdentity}>{tm('lobby.err.finish')}</Button>
+      : code === 'CALLS_OFF' ? <Button onClick={() => navigate('/privacy')}>{tm('lobby.openPrivacy')}</Button>
+      : code === 'PREF_NEEDS_GENDER' ? <Button onClick={() => { setPref('any'); start({ ...(lastFindOptions() ?? options), pref: 'any' }); }}>{tm('lobby.err.tryAnyone')}</Button>
+      : <Button onClick={retry}>{tm('lobby.err.tryAgain')}</Button>;
     return (
-      <Screen nav footer={<div className="flex gap-3"><Button variant="ghost" onClick={() => useCall.getState().reset()}>Back</Button>{primary}</div>}>
+      <Screen nav footer={<div className="flex gap-3"><Button variant="ghost" onClick={() => useCall.getState().reset()}>{tm('lobby.back')}</Button>{primary}</div>}>
         <motion.div {...fadeUp} className="h-full flex flex-col items-center justify-center text-center gap-4 pb-6" role="alert">
           <div className="w-20 h-20 rounded-[26px] grid place-items-center bg-rose/10 text-rose"><TriangleAlert size={32} aria-hidden /></div>
           <h1 className="font-display font-extrabold text-[26px] leading-tight tracking-tight">{copy.title}</h1>
@@ -285,32 +286,32 @@ export default function CallLobby() {
     return (
       <Screen nav footer={
         <div className="flex gap-3">
-          <Button variant="ghost" className="flex-1" icon={<SkipForward size={18} aria-hidden />} onClick={() => { skipped.current = true; useCall.getState().reject(); }}>Skip</Button>
+          <Button variant="ghost" className="flex-1" icon={<SkipForward size={18} aria-hidden />} onClick={() => { skipped.current = true; useCall.getState().reject(); }}>{tm('lobby.skip')}</Button>
           <motion.button disabled={accepted} onPointerDown={() => haptic()} onClick={() => useCall.getState().accept()}
             className={`flex-[2] min-h-[56px] rounded-full px-6 flex items-center justify-center gap-2 font-display font-bold text-[16px] btn-mint ${accepted ? 'opacity-60 cursor-not-allowed' : ''}`}>
-            {accepted ? <Loader2 size={18} className="animate-spin" aria-hidden /> : <PhoneCall size={18} aria-hidden />}{accepted ? 'Waiting' : 'Accept'}
+            {accepted ? <Loader2 size={18} className="animate-spin" aria-hidden /> : <PhoneCall size={18} aria-hidden />}{accepted ? tm('lobby.waiting') : tm('lobby.accept')}
           </motion.button>
         </div>}>
         <motion.div {...fadeUp} key={callId} className="min-h-full flex flex-col gap-5 pt-4 pb-4">
           <div className="flex flex-col items-center text-center gap-3">
-            <span className="eyebrow">Partner found</span>
+            <span className="eyebrow">{tm('lobby.found')}</span>
             <CountdownRing left={expires} total={total}><PeerAvatar avatar={peer.avatar} username={peer.username} size={108} /></CountdownRing>
             <h1 className="font-display font-extrabold text-[30px] leading-tight tracking-tight break-all">{peer.username}</h1>
             <div className="flex flex-wrap justify-center gap-2">
               <Pill icon={<Languages size={14} className="text-cyan" aria-hidden />}>{langByCode(peerLang).name}</Pill>
-              {peer.level && <Pill>Level {peer.level}</Pill>}
-              {mode === 'challenge' && <Pill tone="amber" icon={<Swords size={14} aria-hidden />}>Challenge</Pill>}
+              {peer.level && <Pill>{tm('lobby.level', { level: peer.level })}</Pill>}
+              {mode === 'challenge' && <Pill tone="amber" icon={<Swords size={14} aria-hidden />}>{tm('lobby.challengePill')}</Pill>}
             </div>
           </div>
 
           <Card className="!p-5 flex items-center gap-3">
             <Tile tone={accepted ? 'mint' : expires > 0 && expires <= 5 ? 'amber' : 'cyan'}>{accepted ? <Loader2 size={22} className="animate-spin" aria-hidden /> : <Clock size={22} aria-hidden />}</Tile>
             <p className="flex-1 text-[14px] text-muted leading-snug" aria-live="polite">
-              {accepted ? 'Waiting for them…' : expires > 0 ? <>Answer in <span className="text-ink font-semibold tabular-nums">{expires} s</span>. Voice only, usernames only.</> : 'Time is up. Finding someone else…'}
+              {accepted ? tm('lobby.waitingThem') : expires > 0 ? <>{tr('lobby.answerIn', { time: <span className="text-ink font-semibold tabular-nums">{expires} s</span> })}</> : tm('lobby.timeUp')}
             </p>
           </Card>
 
-          <TipCard label={native ? 'Tip · Say first' : `Tip · Say it in ${langByCode(peerLang).name}`} line={topics[0].lines[0]} lang={native ? peerLang : 'en'} />
+          <TipCard label={native ? tm('lobby.tip.sayFirst') : tm('lobby.tip.sayIn', { lang: langByCode(peerLang).name })} line={topics[0].lines[0]} lang={native ? peerLang : 'en'} />
         </motion.div>
       </Screen>
     );
@@ -327,32 +328,32 @@ export default function CallLobby() {
           <div className="min-h-[44px]">
             {!starting && (
               <motion.button whileTap={{ scale: 0.95 }} onClick={() => { haptic(); useCall.getState().cancel(); }} className="min-h-[44px] px-4 rounded-full glass inline-flex items-center gap-2 font-display font-bold text-[15px] text-ink">
-                <PhoneOff size={16} className="text-rose" aria-hidden />Cancel
+                <PhoneOff size={16} className="text-rose" aria-hidden />{tm('lobby.cancel')}
               </motion.button>
             )}
           </div>
           <div className="flex-1 flex flex-col items-center justify-center text-center gap-4">
             <Radar />
-            <h1 className="font-display font-extrabold text-[26px] leading-tight tracking-tight" aria-live="polite">{starting ? 'Starting your call…' : status === 'connecting' ? 'Getting ready…' : 'Looking for a partner…'}</h1>
+            <h1 className="font-display font-extrabold text-[26px] leading-tight tracking-tight" aria-live="polite">{starting ? tm('lobby.starting') : status === 'connecting' ? tm('lobby.gettingReady') : tm('lobby.looking')}</h1>
             <div className="flex flex-wrap justify-center gap-2">
-              <Pill icon={<Languages size={14} className="text-cyan" aria-hidden />}>{langByCode(o.lang).name} · {o.level || 'Any level'}</Pill>
+              <Pill icon={<Languages size={14} className="text-cyan" aria-hidden />}>{langByCode(o.lang).name} · {o.level || tm('lobby.anyLevel')}</Pill>
               {!starting && <Pill icon={<Clock size={14} className="text-cyan" aria-hidden />}><span className="tabular-nums">{mmss(elapsed)}</span></Pill>}
-              {!starting && waiting > 0 && <Pill tone="mint" icon={<Users size={14} aria-hidden />}>{waiting} waiting</Pill>}
+              {!starting && waiting > 0 && <Pill tone="mint" icon={<Users size={14} aria-hidden />}>{tm('lobby.waitingCount', { n: waiting })}</Pill>}
             </div>
             <div className="min-h-[72px] flex flex-col items-center gap-3 max-w-[300px]" aria-live="polite">
-              {status === 'connecting' && <p className="text-[14px] text-muted">Allow the microphone if your phone asks.</p>}
-              {note && <p className="text-[14px] text-muted">{note}</p>}
+              {status === 'connecting' && <p className="text-[14px] text-muted">{tm('lobby.allowMic')}</p>}
+              {note && <p className="text-[14px] text-muted">{tm(note)}</p>}
               <AnimatePresence>
                 {status === 'queued' && elapsed >= 20 && (
                   <motion.div {...fadeUp} exit={{ opacity: 0 }} className="flex flex-col items-center gap-3">
-                    <p className="text-[14px] text-muted">Few learners online right now. Keep waiting{o.pref !== 'any' ? ' or try Anyone' : ''}.</p>
-                    {o.pref !== 'any' && <Chip icon={<Users size={16} aria-hidden />} onClick={widen}>Search Anyone</Chip>}
+                    <p className="text-[14px] text-muted">{o.pref !== 'any' ? tm('lobby.fewOnlineAnyone') : tm('lobby.fewOnline')}</p>
+                    {o.pref !== 'any' && <Chip icon={<Users size={16} aria-hidden />} onClick={widen}>{tm('lobby.searchAnyone')}</Chip>}
                   </motion.div>
                 )}
               </AnimatePresence>
             </div>
           </div>
-          {!starting && <TipCard label={native ? 'Tip · Start with' : `Tip · Say it in ${langByCode(o.lang).name}`} line={topics[0].lines[0]} lang={native ? o.lang : 'en'} />}
+          {!starting && <TipCard label={native ? tm('lobby.tip.startWith') : tm('lobby.tip.sayIn', { lang: langByCode(o.lang).name })} line={topics[0].lines[0]} lang={native ? o.lang : 'en'} />}
         </div>
       </Screen>
     );
@@ -360,23 +361,23 @@ export default function CallLobby() {
 
   // ---------- setup (idle; also after a finished call) ----------
   const modes = [
-    { id: 'talk' as const, title: 'Talk to a learner', desc: 'A free voice conversation with another learner.', icon: <Users size={24} aria-hidden />, tone: 'cyan' as const },
-    { id: 'challenge' as const, title: 'Speaking challenge', desc: 'You and a partner get the same topic and talk it through.', icon: <Swords size={24} aria-hidden />, tone: 'amber' as const },
+    { id: 'talk' as const, title: tm('lobby.mode.talk'), desc: tm('lobby.mode.talkDesc'), icon: <Users size={24} aria-hidden />, tone: 'cyan' as const },
+    { id: 'challenge' as const, title: tm('lobby.mode.challenge'), desc: tm('lobby.mode.challengeDesc'), icon: <Swords size={24} aria-hidden />, tone: 'amber' as const },
   ];
   const steps = [
-    { n: 1, t: 'Pick a language and level', tone: 'cyan' as const },
-    { n: 2, t: 'Voice only, usernames only', tone: 'amber' as const },
-    { n: 3, t: 'Report or block in one tap', tone: 'mint' as const },
+    { n: 1, t: tm('lobby.step.pick'), tone: 'cyan' as const },
+    { n: 2, t: tm('lobby.voiceOnly'), tone: 'amber' as const },
+    { n: 3, t: tm('lobby.step.report'), tone: 'mint' as const },
   ];
   return (
-    <Screen nav footer={<Button disabled={suspended || !online} icon={mode === 'challenge' ? <Swords size={18} aria-hidden /> : <PhoneCall size={18} aria-hidden />} onClick={() => start()}>Start matching</Button>}>
+    <Screen nav footer={<Button disabled={suspended || !online} icon={mode === 'challenge' ? <Swords size={18} aria-hidden /> : <PhoneCall size={18} aria-hidden />} onClick={() => start()}>{tm('lobby.startMatching')}</Button>}>
       <motion.div variants={stagger} initial="hidden" animate="show" className="pb-4">
         <motion.div variants={item} className="pt-4">
-          <h1 className="font-display font-extrabold text-[30px] leading-[1.1] tracking-tight">How do you want to practise?</h1>
-          <p className="text-[15px] text-muted mt-2 flex items-center gap-2"><ShieldCheck size={16} className="text-mint shrink-0" aria-hidden />Real people, real practice</p>
+          <h1 className="font-display font-extrabold text-[30px] leading-[1.1] tracking-tight">{tm('lobby.setup.title')}</h1>
+          <p className="text-[15px] text-muted mt-2 flex items-center gap-2"><ShieldCheck size={16} className="text-mint shrink-0" aria-hidden />{tm('lobby.talk.lead')}</p>
         </motion.div>
 
-        <motion.div variants={item} className="mt-5 flex flex-col gap-3" role="radiogroup" aria-label="Kind of call">
+        <motion.div variants={item} className="mt-5 flex flex-col gap-3" role="radiogroup" aria-label={tm('lobby.kindAria')}>
           {modes.map((m) => {
             const on = mode === m.id;
             return (
@@ -397,44 +398,44 @@ export default function CallLobby() {
 
         {missed && (
           <motion.div variants={item} initial="hidden" animate="show" className="mt-4" role="alert">
-            <Notice tone="amber" icon={<Clock size={20} aria-hidden />} title="You did not answer in time">That match was passed on to someone else. Start matching to look again.</Notice>
+            <Notice tone="amber" icon={<Clock size={20} aria-hidden />} title={tm('lobby.missed.title')}>{tm('lobby.missed.body')}</Notice>
           </motion.div>
         )}
 
         {!online && (
           <motion.div variants={item} initial="hidden" animate="show" className="mt-4" role="alert">
-            <Notice tone="amber" icon={<WifiOff size={20} aria-hidden />} title="Your phone is offline">Calls need the internet. Start matching works again as soon as you are connected.</Notice>
+            <Notice tone="amber" icon={<WifiOff size={20} aria-hidden />} title={tm('lobby.offline.title')}>{tm('lobby.offline.body')}</Notice>
           </motion.div>
         )}
 
         <motion.div variants={item} className="mt-5">
           <Card className="!p-5 space-y-5">
-            <section aria-label="Language to practise">
-              <h2 className="eyebrow mb-2.5">Language to practise</h2>
+            <section aria-label={tm('lobby.langLabel')}>
+              <h2 className="eyebrow mb-2.5">{tm('lobby.langLabel')}</h2>
               <div className="-mx-5 px-5 flex gap-2 overflow-x-auto no-scrollbar">
                 {languages.map((l) => <Chip key={l.code} active={l.code === lang} onClick={() => setLang(l.code)} className="shrink-0">{l.name}</Chip>)}
               </div>
             </section>
 
-            <section aria-label="Your speaking level">
-              <h2 className="eyebrow mb-2.5">Your speaking level</h2>
+            <section aria-label={tm('lobby.levelLabel')}>
+              <h2 className="eyebrow mb-2.5">{tm('lobby.levelLabel')}</h2>
               <Segmented<Level | ''> id="call-level" value={level} onChange={setLevel} options={CEFR.map((c) => ({ value: c, label: c }))} />
               <div className="mt-2 flex items-center gap-3">
-                <Chip active={level === ''} onClick={() => setLevel('')} className="shrink-0">Any level</Chip>
-                {level === '' && <p className="text-[12px] text-muted leading-snug">{dnaLevel ? 'You are matched with learners of every level, and no level is shown for you.' : 'Your level is not measured yet, so none is shown. You are matched with learners of every level.'}</p>}
+                <Chip active={level === ''} onClick={() => setLevel('')} className="shrink-0">{tm('lobby.anyLevel')}</Chip>
+                {level === '' && <p className="text-[12px] text-muted leading-snug">{dnaLevel ? tm('lobby.anyLevel.measured') : tm('lobby.anyLevel.unmeasured')}</p>}
               </div>
             </section>
 
-            <section aria-label="Who to match with">
-              <h2 className="eyebrow mb-2.5">Match me with</h2>
+            <section aria-label={tm('lobby.matchAria')}>
+              <h2 className="eyebrow mb-2.5">{tm('lobby.matchLabel')}</h2>
               <PrefPicker value={pref} onChange={setPref} canOpposite={canOpposite} />
-              {!canOpposite && <p className="text-[12px] text-dim mt-2">Opposite gender needs Man or Woman set in your profile.</p>}
+              {!canOpposite && <p className="text-[12px] text-dim mt-2">{tm('lobby.oppositeNeeds')}</p>}
             </section>
           </Card>
         </motion.div>
 
-        <motion.section variants={item} className="mt-6" aria-label="How it works">
-          <h2 className="eyebrow mb-2.5">How it works</h2>
+        <motion.section variants={item} className="mt-6" aria-label={tm('lobby.howItWorks')}>
+          <h2 className="eyebrow mb-2.5">{tm('lobby.howItWorks')}</h2>
           <div className="grid grid-cols-3 gap-2">
             {steps.map((s) => (
               <div key={s.n} className="glass rounded-[20px] px-2 py-4 flex flex-col items-center gap-2 text-center">
@@ -447,12 +448,12 @@ export default function CallLobby() {
 
         <motion.div variants={item} className="mt-5 flex items-start gap-3">
           <ShieldCheck size={18} className="text-mint shrink-0 mt-0.5" aria-hidden />
-          <p className="text-[13px] text-muted">Only registered Bolo learners. Only usernames are shown. Be kind.</p>
+          <p className="text-[13px] text-muted">{tm('lobby.safety')}</p>
         </motion.div>
         <motion.div variants={item} className="mt-3 flex flex-wrap items-center gap-2">
-          <Chip icon={<ShieldCheck size={16} aria-hidden />} onClick={() => setRules(true)}>Community rules</Chip>
-          {me === 'loading' && <span className="inline-flex items-center gap-1.5 text-[12px] text-dim"><Loader2 size={14} className="animate-spin" aria-hidden />Checking your profile</span>}
-          {me === 'fail' && online && <span className="text-[12px] text-dim">{meWhy === 'unreachable' ? 'No answer from Bolo just now. You can still try.' : 'Your profile could not be refreshed just now. Your internet is fine; you can still try.'}</span>}
+          <Chip icon={<ShieldCheck size={16} aria-hidden />} onClick={() => setRules(true)}>{tm('lobby.rules')}</Chip>
+          {me === 'loading' && <span className="inline-flex items-center gap-1.5 text-[12px] text-dim"><Loader2 size={14} className="animate-spin" aria-hidden />{tm('lobby.checkingProfile')}</span>}
+          {me === 'fail' && online && <span className="text-[12px] text-dim">{meWhy === 'unreachable' ? tm('lobby.meFail.unreachable') : tm('lobby.meFail.other')}</span>}
         </motion.div>
       </motion.div>
       <RulesSheet open={rules} onClose={() => setRules(false)} />

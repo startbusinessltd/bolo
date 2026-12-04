@@ -161,19 +161,35 @@ try {
     check('teen Connect tab: Kai call card, never strangers', !!(await q.$('[data-testid=minor-kai-call]')) && /Never with strangers/.test(tx), tx.slice(0, 300));
     await q.click('[data-testid=minor-kai-call]'); await sleep(1500);
     check('teen: tapping the Kai card opens the call (/live)', (await q.evaluate(() => location.pathname)) === '/live');
+    await openApp(q, { ...base, token: teen.token, phone: teen.mobile, ageGate: true, ageBand: '13-17', explainLang: 'en' }, '/home');
+    const navTeen = await q.evaluate(() => document.querySelector('nav')?.innerText || '');
+    check('teen nav: the tab says "Call Kai" (only the tutor call), not "Connect"', /Call Kai/.test(navTeen) && !/Connect/.test(navTeen), navTeen);
     await q.close_();
   }
 
   if (!only.length || only.includes('/permission')) {
     section('Shorter setup: language, goal, mic, then the first talk with Kai');
     const p = await page(false);
-    await openApp(p, { ...baseEn, onboarded: false, dna: undefined, sessions: [], explainLang: 'en' }, '/permission');
-    const bar = await p.evaluate(() => document.querySelector('[aria-label^="Step "]')?.getAttribute('aria-label') || '');
-    check('Permission is step 3 of 3', bar === 'Step 3 of 3', bar);
-    await p.evaluate(() => [...document.querySelectorAll('button')].find((b) => /Turn on microphone/.test(b.textContent))?.click());
+    const newbie = await account('9000058105');                    // a new account: the server knows nothing set up yet
+    check('new account: age set (18+)', [200, 204].includes(await setAge(newbie.token, 1995)));
+    await openApp(p, { ...base, token: newbie.token, phone: newbie.mobile, onboarded: false, dna: undefined, sessions: [], explainLang: 'en' }, '/goal');
+    await p.goto(WEB + '/permission', { waitUntil: 'domcontentloaded' });   // the goal step stays behind it in the history, as after a tap
+    await p.waitForFunction(() => [...document.querySelectorAll('span[aria-hidden]')].some((e) => /^\d\/\d$/.test(e.textContent)), { timeout: 30000 }).catch(() => {});
+    const bar = await p.evaluate(() => [...document.querySelectorAll('span[aria-hidden]')].map((e) => e.textContent).find((x) => /^\d\/\d$/.test(x)) || '');   // the app may open in Hindi for a new account
+    if (process.env.QA_DEBUG) console.log('DEBUG2', await p.evaluate(() => location.pathname + ' :: ' + document.body.innerText.slice(0, 400)), p.errs);
+    check('Permission is step 3 of 3', bar === '3/3', bar);
+    await p.evaluate(() => [...document.querySelectorAll('button')].find((b) => /Turn on microphone|माइक चालू करें/.test(b.textContent))?.click());
     await sleep(2500);
     const after = await p.evaluate(() => ({ path: location.pathname, onboarded: JSON.parse(localStorage.getItem('bolo-v1') || '{}').state?.onboarded }));
     check('mic on: straight into the first talk (/live), set up done (no level check, tutor, times, identity first)', after.path === '/live' && after.onboarded === true, after);
+    await p.goBack().catch(() => {}); await sleep(2000);
+    check('Back from the first talk does not reopen setup (lands on Home)', (await p.evaluate(() => location.pathname)) === '/home', await p.evaluate(() => location.pathname));
+    for (const r of ['/language', '/goal', '/permission']) {
+      await p.goto(WEB + r, { waitUntil: 'domcontentloaded' }); await sleep(2500);
+      check(`set up: ${r} sends to Home`, (await p.evaluate(() => location.pathname)) === '/home', await p.evaluate(() => location.pathname));
+    }
+    await p.goto(WEB + '/goal?later=1', { waitUntil: 'domcontentloaded' }); await sleep(2500);
+    check('set up: /goal?later=1 still opens on purpose', (await p.evaluate(() => location.pathname)) === '/goal');
     await p.close_();
 
     const r = await page(false);

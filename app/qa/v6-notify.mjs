@@ -137,6 +137,19 @@ const RHYTHM_SWITCH = 'Reminders: a nudge at your practice time';
 /** the v2 plan as scheduled: one-off, ids 5200+, open /call, may fire while idle, no exact alarm */
 const isV2 = (list) => list.length > 0 && list.every((x) => x.id >= 5200 && x.id < 5216 && x.schedule && x.schedule.at && !x.schedule.on && !x.schedule.every && x.schedule.allowWhileIdle === true && !x.isExactNotification && x.extra && x.extra.route === '/call');
 const plan = async (p) => (await pend(p)).filter((x) => x.id !== 5110);
+/** Date-proof name check: some reminder lines have no {name} at all (the line is picked by date). Each reminder must
+ *  hold `name` unless it was made from one of those lines; never the `other` name; no {placeholder} left. */
+const namesOk = (p, list, name, other) => p.evaluate(async (list, name, other) => {
+  const { REMINDER_TEXT } = await import('/src/lib/reminderText.ts');
+  const esc = (x) => x.replace(/[.*+?^$()|[\]\\]/g, '\\$&');
+  const noName = Object.values(REMINDER_TEXT).flatMap((kinds) => Object.values(kinds).flat()).filter((l) => !/\{name\}/.test(l.t + l.b))
+    .map((l) => new RegExp('^' + esc(l.t).replace(/\\?\{\w+\\?\}/g, '.+') + '$'));
+  return list.length > 0 && list.every((x) => {
+    const all = x.title + x.body;
+    if (/\{/.test(all) || all.includes(other)) return false;
+    return all.includes(name) || noName.some((re) => re.test(x.title));
+  });
+}, list, name, other);
 
 // =====================================================================
 try {
@@ -213,7 +226,7 @@ console.log('\n[3] phone (fake bridge): start-up never asks; once allowed, the v
   await clickText(p, /^Continue$/); await sleep(1500);
   n = await plan(p);
   ok('Continue: still the same v2 plan (19:00), the night slot 21:30 did not add an alarm', isV2(n) && n.every((x) => hm(x) === '19:00'), n.map(hm).join());
-  ok('text uses the companion name, no emoji, no placeholder left', n.every((x) => /Kai/.test(x.title + x.body) && !/\{/.test(x.title + x.body) && !/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(x.title + x.body)), n[0] && n[0].title + ' / ' + n[0].body);
+  ok('text uses the companion name, no emoji, no placeholder left', (await namesOk(p, n, 'Kai', 'Ada')) && n.every((x) => !/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(x.title + x.body)), n[0] && n[0].title + ' / ' + n[0].body);
   ok('no schedule call without permission, ever', (await ln(p)).badSchedules === 0);
   ok('still only ONE permission request', (await ln(p)).requests === 1);
   ok('went on to the next step (set up already: back to Home)', (await path(p)) === '/home', await path(p));
@@ -232,7 +245,7 @@ console.log('\n[3] phone (fake bridge): start-up never asks; once allowed, the v
   await p.evaluate(async () => { const { useStore } = await import('/src/lib/store.ts'); useStore.getState().set({ companionId: 'ada' }); });
   await sleep(1500);
   m = await plan(p);
-  ok('companion changed -> the text follows (Ada, not Kai)', m.length > 0 && m.every((x) => /Ada/.test(x.title + x.body) && !/Kai/.test(x.title + x.body)), m[0] && m[0].title);
+  ok('companion changed -> the text follows (Ada, not Kai)', await namesOk(p, m, 'Ada', 'Kai'), m[0] && m[0].title);
   const before = (await ln(p)).requests;
   await spa(p, '/settings');
   await toggle(p, 'Smart reminders'); await sleep(1500);

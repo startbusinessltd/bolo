@@ -1,5 +1,5 @@
 import { AnimatePresence, MotionConfig, PresenceContext, motion, useIsPresent, usePresence } from 'framer-motion';
-import { Suspense, lazy, useContext, useEffect, useLayoutEffect, useMemo, useRef, type ReactNode } from 'react';
+import { Suspense, lazy, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { BEGINNER_PATH, PLAY_BUILD, onSessionExpired } from '@/lib/config';
 import { useStore } from '@/lib/store';
@@ -144,6 +144,18 @@ function Authed({ children }: { children: JSX.Element }) {
   return to ? <Navigate to={to} replace /> : children;
 }
 
+/** The three setup steps (language, goal, microphone). Once set up, they are not a place to land again (Back from the
+ *  first talk, an old link): go Home. `?later=1` opens one on purpose after setup. */
+function SetupOnly({ children }: { children: JSX.Element }) {
+  const token = useStore((s) => s.token);
+  const age = useStore(ageRoute);
+  // set up when the screen opened: finishing setup ON this screen (the mic step) is not a reason to leave it for Home
+  const [wasSetUp] = useState(() => useStore.getState().onboarded);
+  const later = new URLSearchParams(useLocation().search).has('later');
+  const to = useWhilePresent(!token ? '/login' : age || (wasSetUp && !later ? '/home' : ''));
+  return to ? <Navigate to={to} replace /> : children;
+}
+
 /**
  * The age and consent screens: only for a signed-in learner the age gate sends there. Anyone else moves on: to the
  * other age screen when that is the one needed, otherwise to where the app would have gone (home, or the setup step reached).
@@ -195,9 +207,9 @@ export default function App() {
               <Route path="/login" element={<Login />} />
               <Route path="/age" element={<AgeOnly path="/age"><AgeCheck /></AgeOnly>} />
               <Route path="/consent" element={<AgeOnly path="/consent"><ParentConsent /></AgeOnly>} />
-              <Route path="/language" element={<Authed><LanguagePick /></Authed>} />
-              <Route path="/goal" element={<Authed><Goal /></Authed>} />
-              <Route path="/permission" element={<Authed><Permission /></Authed>} />
+              <Route path="/language" element={<SetupOnly><LanguagePick /></SetupOnly>} />
+              <Route path="/goal" element={<SetupOnly><Goal /></SetupOnly>} />
+              <Route path="/permission" element={<SetupOnly><Permission /></SetupOnly>} />
               <Route path="/assessment" element={<Authed><Assessment /></Authed>} />
               <Route path="/dna" element={<Authed><LearningDna /></Authed>} />
               <Route path="/account" element={<Authed><Account /></Authed>} />

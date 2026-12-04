@@ -272,6 +272,7 @@ export function BottomNav() {
   const onTutor = current === '/tutor';
   const tc = useChromeT();
   const tutorName = companionById(useStore((st) => st.companionId)).name;
+  const minor = useStore((st) => st.ageGate && st.ageBand === '13-17');   // a 13-17 account: that tab only holds the call with the tutor
   return (
     <nav className="absolute inset-x-0 bottom-0 z-30 flex items-center gap-[10px] px-[14px] pt-[6px] pb-[max(18px,env(safe-area-inset-bottom))] pointer-events-none" aria-label={tc('nav.main')}>
       <div className="pointer-events-auto flex-1 h-[62px] p-[5px] rounded-[31px] bg-surface border border-ink/10 flex" style={{ boxShadow: NAV_SHADOW }}>
@@ -281,7 +282,7 @@ export function BottomNav() {
             <button key={to} onClick={() => { haptic(); navigate(to); }} aria-current={on ? 'page' : undefined}
               className={`flex-1 h-full rounded-[26px] flex flex-col items-center justify-center gap-[3px] transition-colors duration-200 ${on ? 'bg-cyan/15 text-[rgb(var(--nav-on))]' : 'bg-transparent text-dim'}`}>
               <Icon size={22} strokeWidth={on ? 2.4 : 2} fill={on ? 'currentColor' : 'none'} fillOpacity={on ? 0.25 : undefined} />
-              <span className="text-[11px] font-bold leading-none whitespace-nowrap">{tc(label)}</span>
+              <span className="text-[11px] font-bold leading-none whitespace-nowrap">{minor && to === '/community' ? tc('nav.connectTeen', { name: tutorName }) : tc(label)}</span>
             </button>
           );
         })}
