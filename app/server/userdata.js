@@ -5,6 +5,7 @@
 import { limit, requireAuth } from './auth.js';
 import { list, obj, text } from './safe.js';
 import { jsonStore } from './store.js';
+import { isMinor } from './age.js';
 import { registerRepo, isDbUnavailable } from './db/index.js';
 import { createUserdataRepo, EMPTY_DOC } from './db/repos/userdata.js';
 
@@ -227,6 +228,7 @@ export function mountUserData(app) {
       return res.status(400).json({ error: 'BAD_REQUEST' });
     }
     const data = cleanUserData(b.data);
+    if (isMinor(mobile)) delete data.memory;                     // FEAT-022 Part 4: nothing Kai learned about a 13-17 learner is kept
     if (Buffer.byteLength(JSON.stringify(data)) > MAX_BYTES) return res.status(413).json({ error: 'TOO_BIG' });
     // the revision check and the write are one step in the repository (JSON: no await in between; MySQL: UPDATE ... WHERE rev = ?)
     let r;

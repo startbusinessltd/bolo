@@ -27,6 +27,7 @@ import { mountCourse } from './course.js';                       // FEAT-021: PO
 import { beginnerRules, isBeginnerMode } from './beginner.js';  // FEAT-021 D6: Kai's slow beginner mode (mode:'beginner')
 import { clarityOf, scoreTarget, wordsFromStt } from './pron.js';     // FEAT-022: pronunciation from what the speech service heard
 import { assessSounds, mergeSounds } from './pron/index.js';     // FEAT-022 step 2: optional per-sound provider (PRON_PROVIDER, off)
+import { loadMemory, memoryForTalk, mountMemory, rememberAfterTurn } from './memory.js';   // FEAT-022 Part 4: learner memory per account (MEMORY_SERVER, on)
 
 const app = guardRoutes(express());                             // every handler below, sync or async, fails through next(err)
 app.set('trust proxy', Number(process.env.TRUST_PROXY || 0));   // 1 behind nginx so req.ip is the real client
@@ -96,6 +97,9 @@ const STUB_LLM = process.env.BOLO_TEST_LLM === 'stub' && process.env.NODE_ENV !=
 function stubLlm(messages) {
   const last = [...messages].reverse().find((m) => m.role === 'user')?.content || '';
   const out = { reply: 'Okay. What would you like to say next?', correction: null, teach: null, suggestions: ['[[done:1,0,0]] One coffee, please.', '[[done:1,1,0]] How much is it?', '[[done:1,1,1]] The bill, please.'], newWords: [], memory: null };
+  // FEAT-022 Part 4: [[memory:some fact]] = the model remembers that fact; the memory-summary prompt gets one merged fact
+  const mem = last.match(/\[\[memory:([^\]]{1,200})\]\]/); if (mem) out.memory = mem[1];
+  if (messages.some((m) => m.role === 'system' && typeof m.content === 'string' && m.content.startsWith('You keep short notes'))) return JSON.stringify({ facts: [`Summary of ${last.split(String.fromCharCode(10)).length} older notes`] });
   const d = last.match(/\[\[done:([01,]*)\]\]/);
   if (d) out.missionsDone = d[1].split(',').filter(Boolean).map((x) => x === '1');
   else if (last.includes('[[bad]]')) out.missionsDone = 'yes';
@@ -319,10 +323,16 @@ function chatInput(b, req) {
   const missions = cleanMissions(b.missions);
   const prior = missions ? cleanPrior(b.missionsDone, missions.length) : null;
   const beginner = isBeginnerMode(b);                            // FEAT-021 D6
-  const system = tutorSystem({ companion: b.companion, profile, mode: b.mode, context: b.context }) + (beginner ? `
+  // FEAT-022 Part 4: the facts Kai remembers come from the account (only those relevant to this talk); a 13-17 account gets none.
+  // Memory switched off or not readable: the phone's own list, as before.
+  const topic = [str(b.context, 600), ...history.filter((m) => m.role === 'user').slice(-3).map((m) => m.content)].join(' ');
+  const kept = minor || beginner ? [] : memoryForTalk(req, topic);
+  const prof = kept ? { ...profile, memory: kept } : profile;
+  const system = tutorSystem({ companion: b.companion, profile: prof, mode: b.mode, context: b.context }) + (beginner ? `
 ${beginnerRules({ ...langsOf(profile), context: b.context })}` : '') + (minor ? `
 ${MINOR_RULES}` : '') + (missions ? `\n${missionPrompt(missions, prior)}\nThe JSON then also carries "missionsDone": [boolean x ${missions.length}].` : '');
-  return { messages: [{ role: 'system', content: system }, ...history], task: missions ? 'missions' : 'chat', lang: str(profile.learnLang, 8) || 'en', voice: text(b.voice, 40), missions, prior, beginner };
+  return { messages: [{ role: 'system', content: system }, ...history], task: missions ? 'missions' : 'chat', lang: str(profile.learnLang, 8) || 'en', voice: text(b.voice, 40), missions, prior, beginner,
+    minor, mobile: req?.user?.mobile || '', topic: str(b.context, 60), used: minor || beginner ? [] : (req?.memoryPicked || []) };
 }
 /** The answer the app gets from the model's raw text. null = the safety check blocked it (the caller answers degradedChat()). */
 function chatAnswer(out, ci) {
@@ -336,10 +346,12 @@ function chatAnswer(out, ci) {
   const md = ci.missions ? normaliseDone(j.missionsDone, ci.missions.length, ci.prior) : null;   // malformed or missing: the field is left out
   if (md) body.missionsDone = md;
   if (ci.beginner) { body.teach = null; body.memory = null; }   // FEAT-021 D6: beginner mode keeps no memory and no grammar cards
+  if (ci.minor) body.memory = null;                               // FEAT-022 Part 4: nothing personal is kept for a 13-17 account
+  if (!ci.beginner && ci.mobile) rememberAfterTurn(ci.mobile, body.memory, { topic: ci.topic, used: ci.used });
   return body;
 }
 const chatLimit = limit('chat', 60);                              // one per-minute budget shared by /api/chat and /api/chat/stream
-app.post('/api/chat', guard, chatLimit, daily('chat'), async (req, res) => {
+app.post('/api/chat', guard, chatLimit, daily('chat'), loadMemory, async (req, res) => {
   try {
     const ci = chatInput(req.body, req);
     const t = Date.now();
@@ -352,7 +364,7 @@ app.post('/api/chat', guard, chatLimit, daily('chat'), async (req, res) => {
   }
 });
 // FEAT-001: the same tutor turn streamed piece by piece (server-sent events). Off unless VOICE_STREAMING=1. See server/voice-stream.js.
-mountVoiceStream(app, { guard, chatLimit, chatInput, chatAnswer, degradedChat,
+mountVoiceStream(app, { guard: [guard, loadMemory], chatLimit, chatInput, chatAnswer, degradedChat,
   llmStream: async (messages, o) => {
     if (STUB_LLM) { const t = stubLlm(messages); o.onDelta(t); return { ok: true, text: t, provider: 'stub', model: 'stub', ttftMs: 0, totalMs: 0 }; }
     const r = await ai.chatStream({ messages, json: true, ...o });
@@ -438,6 +450,7 @@ const port = Number(process.env.PORT || 8787);
 mountProgress(app, { llm: (messages, opts) => llm(messages, { ...opts, task: 'plan' }), parseJson });
 mountCourse(app, { guard, limit, daily, llm, parseJson, unsafeAnswer });   // FEAT-021 M3: POST /api/course/lesson
 mountUserData(app);
+mountMemory(app, { guard, llm, parseJson });                     // FEAT-022 Part 4: GET /api/memory, POST /api/memory/forget, DELETE /api/memory
 mountAccount(app);
 setEventGuard(isMinor);                                          // FEAT-007: nothing is recorded for a 13-17 account (server/age.js)
 mountEvents(app); startEvents();                                  // product events: POST /api/events and the daily totals (server/events.js)

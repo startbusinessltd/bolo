@@ -8,6 +8,7 @@ import { eraseAccount } from './erase.js';
 import { exportProgress } from './progress.js';
 import { DATA } from './store.js';
 import { exportUserData } from './userdata.js';
+import { exportMemory } from './memory.js';
 import { usageOf } from './usage.js';
 import { track } from './events.js';
 
@@ -71,12 +72,14 @@ export function mountAccount(app) {
       // await: in DB_MODE=mysql this is a promise; Express 4 does not catch async errors, so answer 503 ourselves.
       savedData: await Promise.resolve(exportUserData(mobile)).catch(() => undefined),
       aiUsageToday: usageOf(mobile),
+      // FEAT-022 Part 4: what Kai remembers (null when nothing)
+      tutorMemory: await exportMemory(mobile).catch(() => undefined),
     };
     // FEAT-007: the age answer and a parent's consent, only when there is one (the parent's number is never kept, only its fingerprint)
     const age = exportAge(mobile); const parentConsent = exportConsent(mobile);
     if (age) out.age = age;
     if (parentConsent) out.parentConsent = parentConsent;
-    if (out.savedData === undefined) return res.status(503).json({ error: 'DB_DOWN' });
+    if (out.savedData === undefined || out.tutorMemory === undefined) return res.status(503).json({ error: 'DB_DOWN' });
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     res.setHeader('Content-Disposition', 'attachment; filename="bolo-data.json"');
     res.setHeader('Cache-Control', 'no-store');

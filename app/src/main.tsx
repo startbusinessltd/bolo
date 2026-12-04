@@ -6,6 +6,7 @@ import App from './App';
 import { ErrorBoundary } from './components/Safety';
 import './index.css';
 import { reportError } from './lib/report';
+import './lib/memorySync';                                   // FEAT-022 Part 4: removed memory facts reach the server
 
 window.addEventListener('error', (e) => reportError('error', e.error ?? e.message));
 window.addEventListener('unhandledrejection', (e) => reportError('rejection', e.reason));

@@ -108,6 +108,10 @@ interface State {
   onboardAt: string;
   /** progress events waiting for the server's answer: written before they are sent, removed only when it confirms (lib/owed.ts) */
   outbox: OutboxItem[];
+  /** FEAT-022 Part 4: facts the learner told Kai to forget that the server has not confirmed yet (lib/memorySync.ts sends them) */
+  forgetQ: string[];
+  /** the last 50 facts the learner removed: a cloud copy from another phone cannot bring them back (lib/cloud.ts applyToStore) */
+  forgotten: string[];
   learnLang: LangCode; explainLang: LangCode;
   goals: string[]; intensity: 5 | 10 | 20;
   micGranted: boolean;
@@ -216,7 +220,7 @@ const initial = {
   onboarded: false, guest: true, name: '', phone: '', token: '',
   uid: '', username: '', avatar: 'a1', gender: '' as Gender, adult: false, interests: [] as string[],
   privacy: { showLevel: true, allowCalls: true, onLeaderboard: false } as Privacy, pendingIdentity: false, needsUsername: false,
-  tutorVoice: '', ageGate: false, ageBand: '' as AgeBand, ageNeeded: false, consentNeeded: false, progress: null as Progress | null, xpImported: false, xpCredited: 0, onboardAt: '', outbox: [] as OutboxItem[],
+  tutorVoice: '', ageGate: false, ageBand: '' as AgeBand, ageNeeded: false, consentNeeded: false, progress: null as Progress | null, xpImported: false, xpCredited: 0, onboardAt: '', outbox: [] as OutboxItem[], forgetQ: [] as string[], forgotten: [] as string[],
   learnLang: 'en' as LangCode, explainLang: phoneLang(),
   goals: [] as string[], intensity: 10 as 5 | 10 | 20, micGranted: false, dna: null as Dna | null,
   companionId: 'kai',
@@ -351,7 +355,8 @@ export const useStore = create<State>()(
         return { ...v, srs, due: srs.due, box: boxOf(srs.s, srs.state) };
       }) })),
       addMemory: (m) => set((s) => (m && !s.memory.includes(m) ? { memory: [m, ...s.memory].slice(0, 30) } : {})),
-      removeMemory: (i) => set((s) => ({ memory: s.memory.filter((_, k) => k !== i) })),
+      // FEAT-022 Part 4: also queued for the server (lib/memorySync.ts), so Kai forgets it on every phone
+      removeMemory: (i) => set((s) => { const m = s.memory[i]; return { memory: s.memory.filter((_, k) => k !== i), forgetQ: m ? [...s.forgetQ.filter((x) => x !== m), m].slice(-30) : s.forgetQ, forgotten: m ? [...s.forgotten.filter((x) => x !== m), m].slice(-50) : s.forgotten }; }),
       addXp: (n) => set((s) => ({ xp: s.xp + n })),
       celebrate: (c) => set({ pendingCelebration: c }),
       reset: (keepDevice = false) => {

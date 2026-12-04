@@ -145,6 +145,7 @@ export function applyToStore(doc: Doc): void {
     if (d[k] !== undefined) p[k] = d[k];
   }
   if (p.onboarded === false && st.onboarded) delete p.onboarded;        // a finished setup is never undone
+  if (Array.isArray(p.memory) && st.forgotten.length) p.memory = (p.memory as string[]).filter((m) => !st.forgotten.includes(m));   // FEAT-022: a removed fact stays removed
   applying = true;
   try {
     if (Object.keys(p).length) st.set(p as Partial<ReturnType<typeof useStore.getState>>);

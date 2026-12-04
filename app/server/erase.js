@@ -17,6 +17,7 @@ import { eraseActivity } from './admin.js';
 import { eraseCommunity } from './community.js';
 import { eraseConsent } from './consent.js';
 import { eraseEvents } from './events.js';
+import { eraseMemory } from './memory.js';
 import { eraseProgress } from './progress.js';
 import { eraseUsage } from './usage.js';
 import { eraseUserData } from './userdata.js';
@@ -29,6 +30,7 @@ export const ERASERS = [
   ['userdata', eraseUserData],     // userdata.json (+.bak): the saved learner document
   ['activity', eraseActivity],     // activity.json (+.bak/.tmp copies): admin sign-in log and "used the app" days
   ['consent', eraseConsent],       // FEAT-007 parent consent: pending codes and send counters (memory); the consent record itself is in users.json
+  ['memory', eraseMemory],         // FEAT-022 Part 4: memory.json (+.bak) / learner_memory: what Kai remembers
   ['events', eraseEvents],         // events/YYYY-MM-DD.jsonl: raw product events, by keyed hash  (runs last of the erasers above: it also clears the analytics opt-out, so a failed delete before it keeps that choice)
 ];
 
