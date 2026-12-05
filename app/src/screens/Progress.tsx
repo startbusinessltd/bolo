@@ -10,6 +10,7 @@ import { useT, type Key, type TFn } from '@/lib/i18n';
 import { CEFR } from '@/lib/data';
 import { levelFromXp, measuredLevel, useStore, weekMinutes, type Dna, type Progress as ServerProgress, type Session } from '@/lib/store';
 import { MinutesBars, SkillRadar } from './parts/ProgressCharts';
+import { IntelligenceCard } from './parts/IntelligenceCard';
 import { TrendLine } from './parts/TutorParts';
 
 const DAY = 86400000;
@@ -231,6 +232,9 @@ export default function Progress() {
             <p className="text-[12px] font-semibold text-white/80 mt-1.5 tabular-nums">{lv.into} / {lv.need} XP</p>
           </div>
         </motion.div>
+
+        {/* A8: My Language Intelligence (only once there is a real talk to measure) */}
+        {!empty && <motion.div variants={item}><IntelligenceCard /></motion.div>}
 
         {empty ? (
           <motion.div variants={item}>

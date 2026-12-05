@@ -14,8 +14,14 @@ import { userRecord, flushUsers, allUsers } from './auth.js';
 const truthy = (v) => ['1', 'on', 'true', 'yes'].includes(String(v ?? '').trim().toLowerCase());
 const envInt = (n, def, lo, hi) => { const raw = String(process.env[n] ?? '').trim(); const v = Number(raw); return raw !== '' && Number.isInteger(v) ? Math.min(hi, Math.max(lo, v)) : def; };
 
-/** The switch: AGE_GATE=1 (default off: the app behaves as before, every age route answers 404). */
-export const gateOn = () => truthy(process.env.AGE_GATE);
+/**
+ * The switch. AGE_GATE=1 on, AGE_GATE=0 off. Not set: ON in production (NODE_ENV=production), because a single
+ * "I am 18 or older" tick proves nothing; off in development and tests (the app then behaves as before, age routes 404).
+ */
+export const gateOn = () => {
+  const v = String(process.env.AGE_GATE ?? '').trim();
+  return v ? truthy(v) : process.env.NODE_ENV === 'production';
+};
 /** All FEAT-007 settings, with their defaults and sane bounds. */
 export function ageSettings() {
   const minYears = envInt('AGE_MIN_YEARS', 13, 1, 30);

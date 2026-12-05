@@ -51,6 +51,20 @@ export const GOALS = [
   { id: 'relationships', label: 'Relationships', icon: 'Heart' },
 ] as const;
 
+/** Who the learner is (picked on the goal screen). Stored inside `goals` with the goal ids, so it syncs and reaches the tutor prompt
+ *  without new plumbing; Home and Explore use it to put that learner's role-plays and next step first. */
+export type LearnerType = 'student' | 'jobseeker' | 'professional' | 'daily';
+export const LEARNER_TYPES: { id: LearnerType; icon: string; goals: string[]; companionId: string }[] = [
+  { id: 'student', icon: 'GraduationCap', goals: ['exams', 'confidence'], companionId: 'rahul' },
+  { id: 'jobseeker', icon: 'Briefcase', goals: ['career', 'confidence'], companionId: 'abhijeet' },
+  { id: 'professional', icon: 'Presentation', goals: ['career'], companionId: 'sandeep' },
+  { id: 'daily', icon: 'ShoppingBag', goals: ['travel', 'confidence'], companionId: 'ammu' },
+];
+const TYPE_IDS: string[] = LEARNER_TYPES.map((t) => t.id);
+export const isLearnerType = (g: string): g is LearnerType => TYPE_IDS.includes(g);
+/** The learner type saved in goals ('' when none was picked, e.g. older accounts). */
+export const learnerTypeOf = (goals: readonly string[]): LearnerType | '' => (goals.find(isLearnerType) as LearnerType | undefined) ?? '';
+
 export interface Companion {
   id: string;
   name: string;
@@ -88,16 +102,28 @@ export interface Scenario {
   id: string; title: string; place: string; icon: string; level: string; minutes: number;
   you: string; ai: string; companionId: string; hue: [string, string];
   missions: string[]; goal: string; pro?: boolean; image: string;
+  /** learner types this role-play is made for (first on their Home and Explore) */
+  for?: LearnerType[];
 }
 export const SCENARIOS: Scenario[] = [
-  { id: 'interview', image: '/img/scenes/interview.jpg', title: 'Job interview', place: 'TechCorp office', icon: 'Briefcase', level: 'B1', minutes: 8, you: 'Candidate for a product role', ai: 'Hiring manager', companionId: 'ada', hue: ['#8B74FF', '#B8A4FF'], missions: ['Introduce yourself in 30 seconds', 'Explain one achievement', 'Ask about the team'], goal: 'career' },
-  { id: 'airport', image: '/img/scenes/airport.jpg', title: 'Airport check-in', place: 'International terminal', icon: 'Plane', level: 'A2', minutes: 5, you: 'Passenger with one bag', ai: 'Check-in staff', companionId: 'lumi', hue: ['#8B74FF', '#B8A4FF'], missions: ['Ask for a window seat', 'Ask about baggage weight', 'Ask where the gate is'], goal: 'travel' },
-  { id: 'doctor', image: '/img/scenes/doctor.jpg', title: 'Doctor visit', place: 'City clinic', icon: 'Stethoscope', level: 'B1', minutes: 6, you: 'Patient with a headache', ai: 'Doctor', companionId: 'kaka', hue: ['#8B74FF', '#B8A4FF'], missions: ['Describe your symptoms', 'Say how long it has lasted', 'Ask how to take the medicine'], goal: 'confidence' },
-  { id: 'salary', image: '/img/scenes/salary.jpg', title: 'Salary negotiation', place: 'Manager cabin', icon: 'Handshake', level: 'B2', minutes: 10, you: 'Employee asking for a raise', ai: 'Your manager', companionId: 'veer', hue: ['#8B74FF', '#B8A4FF'], missions: ['State your request clearly', 'Give two reasons', 'Respond to a counter-offer'], goal: 'career', pro: true },
-  { id: 'cafe', image: '/img/scenes/cafe.jpg', title: 'Ordering at a café', place: 'Corner café', icon: 'Coffee', level: 'A1', minutes: 4, you: 'Customer', ai: 'Barista', companionId: 'kai', hue: ['#8B74FF', '#B8A4FF'], missions: ['Order a drink', 'Ask the price', 'Ask for the bill'], goal: 'travel' },
+  { id: 'interview', image: '/img/scenes/interview.jpg', title: 'Job interview', place: 'TechCorp office', icon: 'Briefcase', level: 'B1', minutes: 8, you: 'Candidate for a product role', ai: 'Hiring manager', companionId: 'ada', hue: ['#8B74FF', '#B8A4FF'], missions: ['Introduce yourself in 30 seconds', 'Explain one achievement', 'Ask about the team'], goal: 'career', for: ['jobseeker', 'student'] },
+  { id: 'airport', image: '/img/scenes/airport.jpg', title: 'Airport check-in', place: 'International terminal', icon: 'Plane', level: 'A2', minutes: 5, you: 'Passenger with one bag', ai: 'Check-in staff', companionId: 'lumi', hue: ['#8B74FF', '#B8A4FF'], missions: ['Ask for a window seat', 'Ask about baggage weight', 'Ask where the gate is'], goal: 'travel', for: ['daily'] },
+  { id: 'doctor', image: '/img/scenes/doctor.jpg', title: 'Doctor visit', place: 'City clinic', icon: 'Stethoscope', level: 'B1', minutes: 6, you: 'Patient with a headache', ai: 'Doctor', companionId: 'kaka', hue: ['#8B74FF', '#B8A4FF'], missions: ['Describe your symptoms', 'Say how long it has lasted', 'Ask how to take the medicine'], goal: 'confidence', for: ['daily'] },
+  { id: 'salary', image: '/img/scenes/salary.jpg', title: 'Salary negotiation', place: 'Manager cabin', icon: 'Handshake', level: 'B2', minutes: 10, you: 'Employee asking for a raise', ai: 'Your manager', companionId: 'veer', hue: ['#8B74FF', '#B8A4FF'], missions: ['State your request clearly', 'Give two reasons', 'Respond to a counter-offer'], goal: 'career', for: ['professional'], pro: true },
+  { id: 'cafe', image: '/img/scenes/cafe.jpg', title: 'Ordering at a café', place: 'Corner café', icon: 'Coffee', level: 'A1', minutes: 4, you: 'Customer', ai: 'Barista', companionId: 'kai', hue: ['#8B74FF', '#B8A4FF'], missions: ['Order a drink', 'Ask the price', 'Ask for the bill'], goal: 'travel', for: ['daily'] },
   { id: 'hotel', image: '/img/scenes/hotel.jpg', title: 'Hotel check-in', place: 'Hotel lobby', icon: 'BedDouble', level: 'A2', minutes: 5, you: 'Guest with a booking', ai: 'Receptionist', companionId: 'lumi', hue: ['#8B74FF', '#B8A4FF'], missions: ['Give your booking name', 'Ask about breakfast time', 'Request a late checkout'], goal: 'travel' },
-  { id: 'client', image: '/img/scenes/client.jpg', title: 'Client call', place: 'Video meeting', icon: 'Presentation', level: 'B2', minutes: 8, you: 'Account manager', ai: 'Unhappy client', companionId: 'veer', hue: ['#8B74FF', '#B8A4FF'], missions: ['Apologise for the delay', 'Explain the new timeline', 'Agree next steps'], goal: 'career', pro: true },
+  { id: 'client', image: '/img/scenes/client.jpg', title: 'Client call', place: 'Video meeting', icon: 'Presentation', level: 'B2', minutes: 8, you: 'Account manager', ai: 'Unhappy client', companionId: 'veer', hue: ['#8B74FF', '#B8A4FF'], missions: ['Apologise for the delay', 'Explain the new timeline', 'Agree next steps'], goal: 'career', for: ['professional'], pro: true },
   { id: 'date', image: '/img/scenes/date.jpg', title: 'First coffee date', place: 'Rooftop café', icon: 'Heart', level: 'B1', minutes: 6, you: 'Yourself', ai: 'Your date', companionId: 'kai', hue: ['#8B74FF', '#B8A4FF'], missions: ['Ask about their hobbies', 'Share a funny story', 'Suggest meeting again'], goal: 'relationships' },
+  // Students and job seekers first (owner's focus, 2026-12-05); the photos reuse the closest existing scene.
+  { id: 'hr', image: '/img/scenes/interview.jpg', title: 'HR round: tell me about yourself', place: 'Company HR room', icon: 'Briefcase', level: 'A2', minutes: 6, you: 'Fresher applying for a first job', ai: 'Friendly HR manager', companionId: 'abhijeet', hue: ['#8B74FF', '#B8A4FF'], missions: ['Introduce yourself in 30 seconds', 'Say why you want this job', 'Give one strength with an example'], goal: 'career', for: ['jobseeker', 'student'] },
+  { id: 'phonescreen', image: '/img/scenes/client.jpg', title: 'Phone screening call', place: 'Phone call from a recruiter', icon: 'Phone', level: 'A2', minutes: 5, you: 'Job seeker who applied online', ai: 'Recruiter', companionId: 'ada', hue: ['#8B74FF', '#B8A4FF'], missions: ['Confirm your name and the role', 'Say when you can join', 'Ask about the next round'], goal: 'career', for: ['jobseeker'] },
+  { id: 'gd', image: '/img/scenes/client.jpg', title: 'Group discussion', place: 'Placement GD round', icon: 'Users', level: 'B1', minutes: 8, you: 'Candidate in a group of five', ai: 'Moderator and other candidates', companionId: 'rahul', hue: ['#8B74FF', '#B8A4FF'], missions: ['Give your opinion on the topic', 'Agree or disagree politely', 'Sum up the main points'], goal: 'career', for: ['jobseeker', 'student'] },
+  { id: 'college', image: '/img/scenes/cafe.jpg', title: 'First day in college', place: 'College canteen', icon: 'GraduationCap', level: 'A1', minutes: 5, you: 'New student', ai: 'A friendly classmate', companionId: 'rahul', hue: ['#8B74FF', '#B8A4FF'], missions: ['Introduce yourself to a classmate', 'Ask about their subjects', 'Plan to study together'], goal: 'confidence', for: ['student'] },
+  { id: 'ielts', image: '/img/scenes/interview.jpg', title: 'IELTS speaking: cue card', place: 'Speaking test room', icon: 'GraduationCap', level: 'B1', minutes: 6, you: 'Test taker', ai: 'IELTS examiner', companionId: 'savita', hue: ['#8B74FF', '#B8A4FF'], missions: ['Speak for one minute on the cue card', 'Use one example from your life', 'Answer the follow-up question'], goal: 'exams', for: ['student'] },
+  { id: 'standup', image: '/img/scenes/client.jpg', title: 'Team stand-up meeting', place: 'Morning team call', icon: 'Users', level: 'B1', minutes: 5, you: 'Team member', ai: 'Team lead', companionId: 'sandeep', hue: ['#8B74FF', '#B8A4FF'], missions: ['Say what you did yesterday', 'Say what you will do today', 'Mention one problem and ask for help'], goal: 'career', for: ['professional'] },
+  { id: 'present', image: '/img/scenes/client.jpg', title: 'Presenting your project', place: 'Meeting room', icon: 'Presentation', level: 'B2', minutes: 8, you: 'Presenter', ai: 'Senior manager', companionId: 'sandeep', hue: ['#8B74FF', '#B8A4FF'], missions: ['Open with a one-line summary', 'Explain one number or result', 'Answer one question calmly'], goal: 'career', for: ['professional', 'student'] },
+  { id: 'shopping', image: '/img/scenes/cafe.jpg', title: 'Shopping at a store', place: 'Clothes shop', icon: 'ShoppingBag', level: 'A1', minutes: 4, you: 'Customer', ai: 'Shopkeeper', companionId: 'anil', hue: ['#8B74FF', '#B8A4FF'], missions: ['Ask the price', 'Ask for another size or colour', 'Pay and say thank you'], goal: 'travel', for: ['daily'] },
+  { id: 'directions', image: '/img/scenes/airport.jpg', title: 'Asking for directions', place: 'Busy street', icon: 'Signpost', level: 'A1', minutes: 4, you: 'Visitor in a new city', ai: 'Helpful local', companionId: 'ammu', hue: ['#8B74FF', '#B8A4FF'], missions: ['Say where you want to go', 'Ask how far it is', 'Repeat the directions back'], goal: 'travel', for: ['daily'] },
 ];
 export const scenarioById = (id: string) => SCENARIOS.find((s) => s.id === id) ?? SCENARIOS[0];
 
@@ -154,11 +180,11 @@ export const HERO = {
 
 // ------------------------------------------------------------------ v4 catalogues (see CONTRACT-V4.md)
 
-/** Avatars for community calls and the leaderboard: an id plus two colours (drawn as initials on a gradient, never a photo). */
+/** Avatars for community calls and the leaderboard: an id, two colours and an animal face (drawn on the gradient, never a photo). */
 export const AVATARS = [
-  { id: 'a1', from: '#8B74FF', to: '#B8A4FF' }, { id: 'a2', from: '#22D3EE', to: '#8B74FF' }, { id: 'a3', from: '#34D399', to: '#22D3EE' },
-  { id: 'a4', from: '#FBBF24', to: '#FB7185' }, { id: 'a5', from: '#FB7185', to: '#8B74FF' }, { id: 'a6', from: '#60A5FA', to: '#34D399' },
-  { id: 'a7', from: '#F472B6', to: '#FBBF24' }, { id: 'a8', from: '#A78BFA', to: '#22D3EE' },
+  { id: 'a1', from: '#8B74FF', to: '#B8A4FF', face: '🐯' }, { id: 'a2', from: '#22D3EE', to: '#8B74FF', face: '🐼' }, { id: 'a3', from: '#34D399', to: '#22D3EE', face: '🦉' },
+  { id: 'a4', from: '#FBBF24', to: '#FB7185', face: '🦊' }, { id: 'a5', from: '#FB7185', to: '#8B74FF', face: '🐰' }, { id: 'a6', from: '#60A5FA', to: '#34D399', face: '🐢' },
+  { id: 'a7', from: '#F472B6', to: '#FBBF24', face: '🦁' }, { id: 'a8', from: '#A78BFA', to: '#22D3EE', face: '🐨' },
 ] as const;
 export const avatarById = (id: string) => AVATARS.find((a) => a.id === id) ?? AVATARS[0];
 
@@ -226,3 +252,20 @@ export const MEDALS = [
   { id: 'gold', title: 'Gold', how: '90% or more', color: '#F5C542' },
   { id: 'platinum', title: 'Platinum', how: 'Perfect score on Hard', color: '#9FE8F0' },
 ] as const;
+
+/** Role-plays in the order this learner should see them: made for their type, then their goals, then the rest; easier ones first within each group. */
+export function scenariosFor(goals: readonly string[]): Scenario[] {
+  const type = learnerTypeOf(goals);
+  const score = (s: Scenario) => (type && s.for?.includes(type) ? 2 : 0) + (goals.includes(s.goal) ? 1 : 0);
+  return SCENARIOS.map((s, i) => ({ s, i, k: score(s) })).sort((a, b) => b.k - a.k || a.s.level.localeCompare(b.s.level) || a.i - b.i).map((x) => x.s);
+}
+
+/** Tutor modes: the same tutor, a different job for this call (Tutor screen, /live?coach=<id>). The brief goes into the call context. */
+export type CoachId = 'speaking' | 'ielts' | 'interview' | 'grammar';
+export const COACH_MODES: { id: CoachId; title: string; icon: string; brief: string }[] = [
+  { id: 'speaking', title: 'Speaking coach', icon: 'AudioLines', brief: 'Mode: speaking coach. Get the learner talking as much as possible: ask open questions, ask them to say more, and praise longer answers. After each answer give one quick tip on fluency or pronunciation (a sound, stress or a filler word), then a new question.' },
+  { id: 'ielts', title: 'IELTS exam coach', icon: 'GraduationCap', brief: 'Mode: IELTS speaking examiner and coach. Run a short mock test: Part 1 (three everyday questions), Part 2 (give one cue card topic and ask them to speak for one to two minutes), Part 3 (two discussion questions). Stay in examiner style during each part. At the end give an estimated band (4.0-9.0) for fluency, vocabulary, grammar and pronunciation with one tip for each; say clearly it is only an estimate.' },
+  { id: 'interview', title: 'Interview coach', icon: 'Briefcase', brief: 'Mode: job interview coach. Ask one common interview question at a time (tell me about yourself, strengths, weaknesses, why this job, a difficult situation, salary expectations). After each answer give short feedback: what was good, one thing to improve, and a better sample sentence. Keep a friendly, professional tone.' },
+  { id: 'grammar', title: 'Grammar expert', icon: 'SpellCheck', brief: 'Mode: grammar expert. Keep a normal conversation going, but after each answer point out the most important grammar mistake, give the correct sentence and a one-line simple rule (in the learner\'s explain language if they are a beginner). If there was no mistake, say so and praise it.' },
+];
+export const coachById = (id: string | null) => COACH_MODES.find((c) => c.id === id) ?? null;

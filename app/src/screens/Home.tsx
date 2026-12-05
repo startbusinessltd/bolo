@@ -6,7 +6,7 @@ import { MiniOrb } from '@/components/Orb';
 import { Aurora, Bar, IconButton, Img, Pill, Ring, Screen, Sheet, Skeleton, item, spring, stagger } from '@/components/ui';
 import { useOldServer } from '@/components/Safety';
 import { api, whyFailed, type FailKind, type Plan } from '@/lib/api';
-import { COMPANIONS, SCENARIOS, STORY, companionById } from '@/lib/data';
+import { COMPANIONS, STORY, companionById, scenariosFor } from '@/lib/data';
 import { BEGINNER_PATH, PLAY_BUILD } from '@/lib/config';
 import { useT } from '@/lib/i18n';
 import skeletonJson from '@/lib/course/skeleton.json';
@@ -15,6 +15,7 @@ import type { CourseProgress, Skeleton as CourseSkeleton } from '@/lib/course/ty
 import { dueVocab, haptic, levelFromXp, minutesTodayOf, useStore, weekMinutes } from '@/lib/store';
 import { PLAN_KIND, isPlan, nextPlanDay } from './parts/TutorParts';
 import WeekCard from './parts/WeekCard';
+import { LoopCard } from './parts/LoopCard';
 import { GrowthHome } from './growth/GrowthCards';
 
 const SKELETON = skeletonJson as unknown as CourseSkeleton;
@@ -100,6 +101,8 @@ export default function Home() {
   const showCourse = BEGINNER_PATH && (course.chosen || Object.keys(course.done).length > 0);
 
   const companion = companionById(companionId);
+  // people step only for adults the age gate allows (13-17 stay AI-only) and when the server has community calls
+  const adult = useStore((s) => !s.ageGate || s.ageBand === '18+');
   const [switchOpen, setSwitchOpen] = useState(false);
   const reduce = useReducedMotion();
   // Day 1: nothing has been said yet, so Home shows the first-day checklist instead of the daily plan.
@@ -121,8 +124,7 @@ export default function Home() {
   const due = useMemo(() => dueVocab(vocab), [vocab]);
   const episode = STORY.episodes[Math.min(Math.max(0, storyProgress), STORY.episodes.length - 1)];
   const quick = useMemo(() => {
-    const mine = SCENARIOS.filter((s) => goals.includes(s.goal));
-    return [...mine, ...SCENARIOS.filter((s) => !mine.includes(s))].slice(0, 5);
+    return scenariosFor(goals).slice(0, 5);
   }, [goals]);
   const featured = quick[0];
 
@@ -187,6 +189,13 @@ export default function Home() {
         {showCourse && (
           <motion.div variants={item}>
             <WeekCard />
+          </motion.div>
+        )}
+
+        {/* the Bolo Learning Loop: learn -> practise with AI -> real person -> report, tuned to who the learner is */}
+        {!firstDay && (
+          <motion.div variants={item}>
+            <LoopCard go={go} course={showCourse} people={adult && !oldServer} />
           </motion.div>
         )}
 
@@ -275,7 +284,7 @@ export default function Home() {
             <div className="grid grid-cols-4 gap-2.5">
               {([
                 { label: 'Role-plays', to: '/explore', tone: 'cyan' as Tone, Icon: MessagesSquare },
-                { label: 'Stories', to: '/story', tone: 'rose' as Tone, Icon: BookOpen },
+                { label: 'Studio', to: '/studio', tone: 'rose' as Tone, Icon: BookOpen },
                 { label: 'Games', to: '/games', tone: 'amber' as Tone, Icon: Gamepad2 },
                 { label: 'People', to: oldServer ? '/explore' : '/community', tone: 'mint' as Tone, Icon: Users },
               ]).map(({ label, to, tone, Icon }) => (

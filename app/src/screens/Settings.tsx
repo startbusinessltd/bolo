@@ -108,6 +108,8 @@ export default function Settings() {
           <div className="glass rounded-[22px] p-4 flex flex-col gap-2.5">
             <h2 className="eyebrow">{tl('profile.theme')}</h2>
             <Seg<SettingsT['theme']> label={tl('profile.theme')} solid="bg-ink text-bg" value={settings.theme} onChange={(v) => setSettings({ theme: v })} options={[{ value: 'dark', label: tl('profile.themeDark') }, { value: 'light', label: tl('profile.themeLight') }, { value: 'auto', label: tl('profile.themeAuto') }]} />
+            <h2 className="eyebrow mt-2">{tl('profile.textSize')}</h2>
+            <Seg<SettingsT['textSize']> label={tl('profile.textSize')} solid="bg-ink text-bg" value={settings.textSize ?? 'normal'} onChange={(v) => setSettings({ textSize: v })} options={[{ value: 'normal', label: tl('profile.textNormal') }, { value: 'large', label: tl('profile.textLarge') }, { value: 'xl', label: tl('profile.textXl') }]} />
           </div>
         </motion.div>
 
@@ -190,7 +192,7 @@ export default function Settings() {
         <RowCard>
           <LinkRow icon={<ShieldCheck size={19} />} tint="bg-mint/15 text-mint" title={tl('profile.privacyPolicy')} sub={tl('profile.privacyPolicySub')} href={LEGAL.privacy} />
           <LinkRow icon={<FileText size={19} />} tint="bg-cyan/10 text-cyan" title={tl('profile.terms')} sub={tl('profile.termsSub')} href={LEGAL.terms} />
-          <LinkRow icon={<LifeBuoy size={19} />} tint="bg-amber/15 text-amber" title={tl('profile.help')} sub={tl('profile.helpSub')} href={LEGAL.support} />
+          <Row flat icon={<LifeBuoy size={19} />} tint="bg-amber/15 text-amber" title={tl('profile.help')} sub={tl('help.rowSub')} onClick={() => navigate('/help')} />
           <LinkRow icon={<UserX size={19} />} tint="bg-rose/10 text-rose" title={tl('profile.deleteWeb')} sub={tl('profile.deleteWebSub')} href={LEGAL.deleteAccount} />
         </RowCard>
 

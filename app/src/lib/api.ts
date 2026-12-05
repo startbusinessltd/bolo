@@ -206,7 +206,11 @@ export interface MemoryFact { id: string; text: string; at: number; }
 export const api = {
   // -- learner memory (FEAT-022 Part 4) --
   /** What Kai remembers about this account (empty for a 13-17 account or when the server keeps none). */
-  memory: () => get<{ on: boolean; facts: MemoryFact[] }>('/api/memory'),
+  memory: () => get<{ on: boolean; off?: boolean; facts: MemoryFact[] }>('/api/memory'),
+  /** A8 "Kai remembers me": off deletes every fact on the server and keeps nothing new until switched on. */
+  memorySwitch: (on: boolean) => post<{ ok: true; off: boolean }>('/api/memory/switch', { on }),
+  /** A8 "Download my data": a one-time link (5 minutes) to the account's data file. */
+  exportLink: () => post<{ path: string }>('/api/account/export-link', {}),
   /** Kai forgets this fact (by its text, as the phone shows it). Safe to repeat. */
   forgetMemory: (text: string) => post<{ ok: true; left: number }>('/api/memory/forget', { text }),
   /** Kai forgets one fact by its server id (the Profile memory sheet). */
@@ -251,8 +255,9 @@ export const api = {
     return a;
   },
   /** Save identity fields. Throws ApiError with code BAD_USERNAME / USERNAME_TAKEN. */
-  saveMe: (p: Partial<Pick<Me, 'username' | 'gender' | 'adult' | 'avatar' | 'level' | 'learnLang' | 'interests' | 'privacy'>>) => post<Me>('/api/me', p).then(must('/api/me', isMe)).then(tidyMe).then(sameAccount((me) => { if (p.username !== undefined) useStore.getState().set({ pendingIdentity: false }); return keepMe(me); })),
-  suggestUsernames: () => get<{ names: string[] }>('/api/username/suggest').then((j) => (Array.isArray(j?.names) ? j.names.filter((n) => typeof n === 'string') : [])).catch(() => [] as string[]),
+  saveMe: (p: Partial<Pick<Me, 'username' | 'gender' | 'adult' | 'avatar' | 'level' | 'learnLang' | 'interests' | 'privacy'>> & { ownName?: boolean }) => post<Me>('/api/me', p).then(must('/api/me', isMe)).then(tidyMe).then(sameAccount((me) => { if (p.username !== undefined) useStore.getState().set({ pendingIdentity: false }); return keepMe(me); })),
+  /** Short free names (Tiger21). `base`: a nickname the learner said; `own`: made from their own first name (adults). */
+  suggestUsernames: (o: { base?: string; own?: boolean } = {}) => get<{ names: string[] }>(`/api/username/suggest${o.own ? '?own=1' : o.base ? `?base=${encodeURIComponent(o.base.slice(0, 40))}` : ''}`).then((j) => (Array.isArray(j?.names) ? j.names.filter((n) => typeof n === 'string') : [])).catch(() => [] as string[]),
   blocks: () => get<{ blocked: PublicUser[] }>('/api/blocks').then((j) => (Array.isArray(j?.blocked) ? (j.blocked as unknown[]).filter((u): u is Record<string, unknown> => isObj(u) && typeof u.uid === 'string' && !!u.uid && typeof u.username === 'string').map((u): PublicUser => ({ uid: u.uid as string, username: u.username as string, avatar: text(u.avatar) })) : [])).catch(() => [] as PublicUser[]),
   block: (uid: string) => post<{ ok: true }>('/api/blocks', { uid }),
   unblock: (uid: string) => post<{ ok: true }>('/api/blocks/remove', { uid }),

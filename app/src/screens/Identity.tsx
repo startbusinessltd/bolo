@@ -11,16 +11,15 @@ import { SectionLabel } from './parts/OnboardParts';
 import { Avatar, CorrectionList } from './parts/IdentityParts';
 
 const MAX_INTERESTS = 6;
-const FIRST = ['Talk', 'Fluent', 'Chatty', 'Bright', 'Word', 'Speak', 'Lingo', 'Happy', 'Clever', 'Swift'];
-const SECOND = ['Star', 'Soul', 'Fox', 'Wave', 'Spark', 'Owl', 'Pilot', 'Sage', 'Tiger', 'Echo'];
+const WORDS = ['Tiger', 'Panda', 'Mango', 'Lotus', 'Kite', 'Owl', 'Lion', 'Wave', 'Star', 'Comet', 'River', 'Spark', 'Sunny', 'Lucky', 'Swift', 'Pearl'];
 const pick = (list: string[]) => list[Math.floor(Math.random() * list.length)];
 
-/** Offline candidates such as TalkStar27. The server still validates the chosen one on save. */
+/** Offline candidates such as Tiger27 (at most 5 letters, then a number). The server still validates the chosen one on save. */
 function localNames(realName: string, count = 6): string[] {
   const avoid = realName.toLowerCase().split(/\s+/).filter((w) => w.length >= 3);
   const out: string[] = [];
   for (let tries = 0; out.length < count && tries < 80; tries++) {
-    const name = `${pick(FIRST)}${pick(SECOND)}${10 + Math.floor(Math.random() * 90)}`;
+    const name = `${pick(WORDS)}${1 + Math.floor(Math.random() * 999)}`;
     if (!out.includes(name) && !avoid.some((w) => name.toLowerCase().includes(w))) out.push(name);
   }
   return out;

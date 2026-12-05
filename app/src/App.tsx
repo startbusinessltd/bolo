@@ -11,6 +11,14 @@ import Login from '@/screens/Login';
 /* Route screens load on demand; Splash, Welcome and Login stay in the first bundle so the first screen is instant. */
 const LanguagePick = lazy(() => import('@/screens/LanguagePick'));
 const Goal = lazy(() => import('@/screens/Goal'));
+const Help = lazy(() => import('@/screens/Help'));
+const Studio = lazy(() => import('@/screens/studio/Studio'));
+const PathHome = lazy(() => import('@/screens/path/PathHome'));
+const PathUnitScreen = lazy(() => import('@/screens/path/PathUnitScreen'));
+const GrammarLab = lazy(() => import('@/screens/studio/GrammarLab'));
+const ReadingLab = lazy(() => import('@/screens/studio/ReadingLab'));
+const WritingCoach = lazy(() => import('@/screens/studio/WritingCoach'));
+const Dictionary = lazy(() => import('@/screens/studio/Dictionary'));
 const Permission = lazy(() => import('@/screens/Permission'));
 const Assessment = lazy(() => import('@/screens/Assessment'));
 const LearningDna = lazy(() => import('@/screens/LearningDna'));
@@ -75,6 +83,12 @@ const NAV_ROUTES = new Set([...TABS.map((t) => t.to), ...(BEGINNER_PATH ? ['/lea
 
 function useTheme() {
   const theme = useStore((s) => s.settings.theme);
+  // A8 text size: the whole app is scaled, so every screen (sized in px) grows the same way
+  const textSize = useStore((s) => s.settings.textSize);
+  useLayoutEffect(() => {
+    const z = textSize === 'xl' ? '1.2' : textSize === 'large' ? '1.1' : '';
+    (document.documentElement.style as CSSStyleDeclaration & { zoom: string }).zoom = z;
+  }, [textSize]);
   useLayoutEffect(() => {
     const mq = window.matchMedia('(prefers-color-scheme: light)');
     const apply = () => {
@@ -233,6 +247,16 @@ export default function App() {
               <Route path="/identity" element={<Authed><Identity /></Authed>} />
               <Route path="/voices" element={<Authed><VoiceSelect /></Authed>} />
               <Route path="/privacy" element={<Gate><Privacy /></Gate>} />
+              <Route path="/help" element={<Gate><Help /></Gate>} />
+              <Route path="/studio" element={<Gate><Studio /></Gate>} />
+              <Route path="/path" element={<Gate><PathHome /></Gate>} />
+              <Route path="/path/:id" element={<Gate><PathUnitScreen /></Gate>} />
+              <Route path="/studio/grammar" element={<Gate><GrammarLab /></Gate>} />
+              <Route path="/studio/grammar/:id" element={<Gate><GrammarLab /></Gate>} />
+              <Route path="/studio/reading" element={<Gate><ReadingLab /></Gate>} />
+              <Route path="/studio/reading/:id" element={<Gate><ReadingLab /></Gate>} />
+              <Route path="/studio/writing" element={<Gate><WritingCoach /></Gate>} />
+              <Route path="/studio/dictionary" element={<Gate><Dictionary /></Gate>} />
               <Route path="/settings" element={<Gate><Settings /></Gate>} />
               <Route path="/tutor" element={<Gate><Tutor /></Gate>} />
               <Route path="/plan" element={<Gate><Plan /></Gate>} />

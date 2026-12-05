@@ -10,6 +10,7 @@ import { api, whyFailed, type FailKind } from '@/lib/api';
 import { CEFR, LANGUAGES, companionById, langByCode } from '@/lib/data';
 import { lastFindOptions, useCall, type FindOptions, type MatchPref } from '@/lib/rtc';
 import { callReady, haptic, measuredLevel, useStore } from '@/lib/store';
+import { NameSheet } from './parts/NameSheet';
 import { translate, translateRich, uiLangFor, type Key, type Params } from '@/lib/i18n';
 import { CallBlocked, CountdownRing, ERROR_COPY, PeerAvatar, PrefPicker, Radar, RulesSheet, mmss, startersFor } from './parts/CallParts';
 
@@ -129,7 +130,12 @@ export default function CallLobby() {
   const start = (o: FindOptions = options) => { void useCall.getState().find(o); };
   const retry = () => start(lastFindOptions() ?? options);
   const widen = () => { setPref('any'); const c = useCall.getState(); const o: FindOptions = { ...(lastFindOptions() ?? options), pref: 'any' }; c.cancel(); void c.find(o); };
-  const toIdentity = () => navigate('/identity?from=community');
+  // the name is already set by the sheet below: the identity screen opens at its next step (gender, 18+)
+  const toIdentity = () => (username && !needsUsername ? navigate('/identity?from=community&step=1') : setNameOpen(true));
+  // first visit without a public name: Bolo offers one (one tap to keep it). Not for a minor (no public name under 18).
+  // With the age check on, only a confirmed 18+ gets a public name (the band may not be known yet on the first paint).
+  const nameAllowed = useStore((s) => !s.ageGate || s.ageBand === '18+');
+  const [nameOpen, setNameOpen] = useState(() => !username && !minor && nameAllowed);
 
   const heading = mode === 'challenge'
     ? <Title lead={tm('lobby.challenge.lead')}>{tr('lobby.challenge.title')}</Title>
@@ -211,6 +217,7 @@ export default function CallLobby() {
     ];
     return (
       <Screen nav footer={<div className="pb-3"><Button icon={<ShieldCheck size={18} aria-hidden />} onClick={toIdentity}>{tm('lobby.setupCta')}</Button></div>}>
+        <NameSheet open={nameOpen && nameAllowed && !minor} onClose={() => setNameOpen(false)} grown={grown} tm={tm} />
         <motion.div variants={stagger} initial="hidden" animate="show" className="pt-2 pb-4">
           <motion.div variants={item} className="relative h-[200px] rounded-xl3 overflow-hidden bg-cyan/10">
             <Img src="/img/scenes/cafe.jpg" className="absolute inset-0 w-full h-full object-cover" />

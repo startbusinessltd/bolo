@@ -86,7 +86,9 @@ export const nameKey = (name) => flat(name).replace(/[i1]/g, 'l').replace(/0/g, 
 // suggestions (none of which contain these), so being strict costs honest users nothing.
 const RESERVED = ['admin', 'moderator', 'support', 'official', 'bolo', 'bsoft', 'staff', 'system', 'helpdesk', 'helpline', 'customercare', 'security', 'police'];
 // Left out on purpose because they sit inside ordinary names and words: "shit" (Harshit, Akshita, Kshitij), "rape" (grape), "cock" (peacock), "randi" (Brandi).
-const RUDE = ['fuck', 'bitch', 'cunt', 'dick', 'pussy', 'porn', 'sex', 'nude', 'rapist', 'slut', 'whore', 'bastard', 'asshole', 'nigger', 'nigga', 'faggot', 'penis', 'vagina', 'boobs', 'horny', 'madarchod', 'madarchot', 'behenchod', 'bhenchod', 'benchod', 'bhosdi', 'bhosad', 'chutiya', 'chutia', 'gandu', 'gaand', 'lauda', 'lavda', 'lawda', 'harami', 'kutiya'];
+const RUDE = ['fuck', 'bitch', 'cunt', 'dick', 'pussy', 'porn', 'sex', 'nude', 'rapist', 'slut', 'whore', 'bastard', 'asshole', 'nigger', 'nigga', 'faggot', 'penis', 'vagina', 'boobs', 'horny', 'madarchod', 'madarchot', 'behenchod', 'bhenchod', 'benchod', 'bhosdi', 'bhosad', 'chutiya', 'chutia', 'gandu', 'gaand', 'lauda', 'lavda', 'lawda', 'harami', 'kutiya',
+  // 5-letter cuts of the words above (public names keep at most 5 letters)
+  'chuti', 'bhosd', 'madarc', 'bhenc', 'nigg', 'haram', 'kutiy', 'rapis', 'basta', 'whor', 'faggo', 'vagin'];
 const BANNED = [...RESERVED, ...RUDE];
 /** true when the name obeys the format rules, is not a staff or abusive name, and does not give away the real name. */
 export function usernameOk(name, real = '') {
@@ -121,14 +123,25 @@ for (const [m, p] of Object.entries(profiles)) {
   if (p.username && !byName.has(nameKey(p.username))) byName.set(nameKey(p.username), m);
   for (const h of p.oldNames || []) if (h.until > Date.now()) held.set(h.k, { mobile: m, until: h.until });
 }
-const ADJ = ['Talk', 'Chat', 'Sunny', 'Brave', 'Happy', 'Calm', 'Swift', 'Bright', 'Lucky', 'Kind', 'Bold', 'Cool', 'Smart', 'Jolly', 'Merry', 'Witty', 'Eager', 'Fresh'];
-const NOUN = ['Star', 'Tiger', 'Panda', 'Falcon', 'River', 'Comet', 'Mango', 'Lotus', 'Kite', 'Rider', 'Voice', 'Spark', 'Owl', 'Lion', 'Wave', 'Peak', 'Robin', 'Maple'];
+// Public names are short: at most 5 letters, then a number (Tiger21, Mango7). Older, longer names stay valid.
+const WORDS = ['Tiger', 'Panda', 'Mango', 'Lotus', 'Kite', 'Owl', 'Lion', 'Wave', 'Peak', 'Robin', 'Star', 'Comet', 'River', 'Spark', 'Sunny',
+  'Brave', 'Happy', 'Lucky', 'Swift', 'Cloud', 'Coral', 'Pearl', 'Ruby', 'Zebra', 'Koala', 'Otter', 'Hawk', 'Eagle', 'Bunny', 'Moon', 'Leaf',
+  'Rose', 'Jazz', 'Ninja', 'Rocky', 'Maple', 'Cedar', 'Daisy', 'Ember', 'Frost', 'Honey', 'Jolly', 'Kiwi', 'Lemon', 'Melon', 'Olive', 'Pixel',
+  'Quill', 'Rain', 'Sky', 'Teal', 'Vivid', 'Wren', 'Zest', 'Bolt', 'Chirp', 'Dash', 'Echo', 'Fern', 'Glow'];
 const pick = (a) => a[crypto.randomInt(a.length)];
-export function suggestNames(real = '', n = 6, mobile = '') {
+export const SHORT_NAME = /^[A-Za-z]{2,5}[0-9]{1,3}$/;
+/** "tiger cub" -> "Tiger"; letters only, at most 5. '' when nothing usable is left. */
+export const shortBase = (w) => { const l = String(w || '').replace(/[^A-Za-z]/g, '').slice(0, 5); return l.length >= 2 ? l[0].toUpperCase() + l.slice(1).toLowerCase() : ''; };
+/**
+ * Free short names. `base` (a word the learner said or their own first name) gives Base + number; without it, a word from WORDS.
+ * `ownName` = the learner asked for their own first name: the real-name check is skipped for it (adults only, see the save route).
+ */
+export function suggestNames(real = '', n = 6, mobile = '', { base = '', ownName = false } = {}) {
   const out = new Set();
+  const b = shortBase(base);
   for (let i = 0; i < 400 && out.size < n; i++) {
-    const name = `${pick(ADJ)}${pick(NOUN)}${crypto.randomInt(10, 100)}`;
-    if (usernameOk(name, real) && nameFree(name, mobile)) out.add(name);
+    const name = `${b || pick(WORDS)}${crypto.randomInt(1, 1000)}`;
+    if (SHORT_NAME.test(name) && usernameOk(name, ownName ? '' : real) && nameFree(name, mobile)) out.add(name);
   }
   return [...out];
 }
@@ -481,7 +494,7 @@ onAuth('signout', (mobile) => { for (const c of [...(socks.get(mobile) || [])]) 
 onAuth('name', (mobile, name) => {
   const p = profiles[mobile];
   if (!p || !p.username) return;
-  const review = !usernameOk(p.username, name);
+  const review = !usernameOk(p.username, p.ownName ? '' : name);   // a name the learner built from their own first name on purpose stays
   if (review === (p.usernameReview === true)) return;
   if (review) p.usernameReview = true; else delete p.usernameReview;
   db.save();
@@ -625,10 +638,13 @@ export function mountCommunity(app, server) {
     if (minor) b.username = undefined;
     // the name the account already has (and that is not under review) is not a change: the app sends it with every profile save
     if (b.username !== undefined && !(b.username === p.username && p.username && !p.usernameReview)) {
-      if (!usernameOk(b.username, req.user.name)) return bad(res, 'BAD_USERNAME');
+      // ownName: an adult chose a name made from their own first name (offered as an option, never the default)
+      const own = b.ownName === true && !minor;
+      if (!usernameOk(b.username, own ? '' : req.user.name)) return bad(res, 'BAD_USERNAME');
       // taken = somebody else has it or a look-alike of it (TaIkStar / Ta1kStar / Talk_Star), or left it under 14 days ago
       if (!nameFree(b.username, mobile, now)) return bad(res, 'USERNAME_TAKEN', 409);
       next.username = b.username;
+      next.ownName = own;
     }
     if (b.gender !== undefined) { if (!GENDERS.includes(b.gender)) return bad(res); next.gender = b.gender; }
     if (b.adult !== undefined) { if (typeof b.adult !== 'boolean') return bad(res); next.adult = b.adult; }
@@ -660,7 +676,16 @@ export function mountCommunity(app, server) {
     res.json(meOf(mobile));
   });
 
-  app.get('/api/username/suggest', auth, limit('suggest', 30), (req, res) => res.json({ names: suggestNames(req.user.name, 6, req.user.mobile) }));
+  // ?base=Tiger -> Tiger + numbers (a nickname the learner said); ?own=1 -> their own first name + numbers (not for a minor)
+  app.get('/api/username/suggest', auth, limit('suggest', 30), (req, res) => {
+    const own = req.query.own === '1' && !isMinor(req.user.mobile);
+    const base = own ? String(req.user.name || '').trim().split(/\s+/)[0] : typeof req.query.base === 'string' ? req.query.base.slice(0, 40) : '';
+    if ((own || req.query.base) && !shortBase(base)) return res.json({ names: [] });
+    // the whole word is checked before it is cut to 5 letters ("chutiya" must not slip through as "Chuti")
+    const whole = String(base).replace(/[^A-Za-z]/g, '');
+    if (whole && !usernameOk(`${whole.slice(0, 15)}1`.padStart(3, 'X'), own ? '' : req.user.name)) return res.json({ names: [] });
+    res.json({ names: suggestNames(req.user.name, 6, req.user.mobile, { base, ownName: own }) });
+  });
 
   app.get('/api/blocks', auth, limit('blocksget', 60), (req, res) => {
     const p = profileOf(req.user.mobile);

@@ -70,7 +70,7 @@ export function cleanDoc(d) {
     return [{ id, text, topic: typeof f.topic === 'string' ? f.topic.slice(0, 60) : '', at: num(f.at), uses: Math.max(0, Math.floor(num(f.uses))) }];
   }).slice(0, MAX_FACTS);
   const forgotten = (Array.isArray(o.forgotten) ? o.forgotten : []).filter((x) => typeof x === 'string' && /^[0-9a-f]{16}$/.test(x)).slice(-FORGOTTEN_MAX);
-  return { updatedAt: num(o.updatedAt), facts, forgotten, migrated: o.migrated === true };
+  return { updatedAt: num(o.updatedAt), facts, forgotten, migrated: o.migrated === true, off: o.off === true };
 }
 
 /**
@@ -135,7 +135,7 @@ function change(mobile, fn) {
   const run = prev.catch(() => {}).then(async () => {
     const doc = cleanDoc(await repo.get(mobile));
     const next = await fn(doc);
-    if (next) await repo.put(mobile, { updatedAt: Date.now(), facts: next.facts, forgotten: next.forgotten ?? doc.forgotten, migrated: next.migrated ?? doc.migrated });
+    if (next) await repo.put(mobile, { updatedAt: Date.now(), facts: next.facts, forgotten: next.forgotten ?? doc.forgotten, migrated: next.migrated ?? doc.migrated, off: next.off ?? doc.off });
     return next || doc;
   });
   const tail = run.finally(() => { if (chains.get(mobile) === tail) chains.delete(mobile); });
@@ -189,6 +189,8 @@ export async function loadMemory(req, _res, next) {
     }
     const phone = Array.isArray(req.body?.profile?.memory) ? req.body.profile.memory.filter((x) => typeof x === 'string').slice(0, 30) : [];
     let doc = cleanDoc(await repo.get(mobile));
+    // the learner switched memory off (Privacy): no facts in the prompt, not even the phone's own list
+    if (doc.off) { req.learnerMemory = []; return next(); }
     if (!doc.migrated) {
       doc = await change(mobile, (d) => {
         if (d.migrated) return null;
@@ -217,6 +219,7 @@ export function rememberAfterTurn(mobile, fact, { topic = '', used = [] } = {}) 
   if (!text && !used.length) return;
   const usedSet = new Set(used);
   change(mobile, (doc) => {
+    if (doc.off) return null;                                    // memory switched off: nothing new is kept
     let facts = doc.facts.map((f) => (usedSet.has(f.id) ? { ...f, uses: f.uses + 1 } : f));
     let changed = used.length > 0 && facts.some((f, i) => f !== doc.facts[i]);
     if (text) { const r = addFacts({ ...doc, facts }, [text], { topic }); facts = r.facts; changed = changed || r.changed; }
@@ -253,7 +256,7 @@ export function mountMemory(app, { guard, llm, parseJson }) {
     res.setHeader('Cache-Control', 'no-store');
     const mobile = req.user.mobile;
     if (!memoryOn() || isMinor(mobile)) return res.json({ on: memoryOn(), facts: [] });
-    try { const d = cleanDoc(await repo.get(mobile)); res.json({ on: true, facts: d.facts.map(({ id, text, at }) => ({ id, text, at })) }); } catch (e) { fail(res, e, 'not read'); }
+    try { const d = cleanDoc(await repo.get(mobile)); res.json({ on: true, off: d.off, facts: d.facts.map(({ id, text, at }) => ({ id, text, at })) }); } catch (e) { fail(res, e, 'not read'); }
   });
   app.post('/api/memory/forget', guard, write, async (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
@@ -270,6 +273,18 @@ export function mountMemory(app, { guard, llm, parseJson }) {
       });
       res.json({ ok: true, left: d.facts.length });
     } catch (e) { fail(res, e, 'not forgotten'); }
+  });
+  // Privacy switch "Kai remembers me": off deletes every fact and keeps nothing new until it is switched on again
+  app.post('/api/memory/switch', guard, write, async (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    const on = req.body?.on;
+    if (typeof on !== 'boolean') return res.status(400).json({ error: 'BAD_REQUEST' });
+    if (!memoryOn() || isMinor(req.user.mobile)) return res.json({ ok: true, off: !on });
+    try {
+      const d = await change(req.user.mobile, (doc) => (on ? { facts: doc.facts, off: false }
+        : { facts: [], off: true, forgotten: [...doc.forgotten, ...doc.facts.map((f) => fingerprint(f.text))].slice(-FORGOTTEN_MAX) }));
+      res.json({ ok: true, off: d.off === true });
+    } catch (e) { fail(res, e, 'not switched'); }
   });
   app.delete('/api/memory', guard, write, async (req, res) => {
     res.setHeader('Cache-Control', 'no-store');

@@ -57,7 +57,7 @@ reset({ GROQ_API_KEY: KEY_G, OPENROUTER_API_KEY: KEY_O });
   check('default chat order is groq then openrouter with today\'s models', c.length === 2 && c[0].name === 'groq' && c[0].model === 'openai/gpt-oss-120b' && c[1].name === 'openrouter' && c[1].model === 'google/gemma-4-31b-it:free', c.map((x) => x.model));
   check('default URLs are the real Groq and OpenRouter ones', c[0].baseUrl === 'https://api.groq.com/openai/v1' && c[1].baseUrl === 'https://openrouter.ai/api/v1', c.map((x) => x.baseUrl));
   const s = slotsFor('stt', 'stt');
-  check('default speech-to-text is Groq whisper-large-v3-turbo only', s.length === 1 && s[0].name === 'groq' && s[0].model === 'whisper-large-v3-turbo' && s[0].baseUrl === 'https://api.groq.com/openai/v1', s);
+  check('default speech-to-text is Groq whisper-large-v3 only', s.length === 1 && s[0].name === 'groq' && s[0].model === 'whisper-large-v3' && s[0].baseUrl === 'https://api.groq.com/openai/v1', s);
   check('every task uses the same default list', ['assess', 'analyze', 'explain', 'plan', 'generate', 'missions'].every((t) => JSON.stringify(slotsFor(t, 'chat').map((x) => x.id)) === JSON.stringify(c.map((x) => x.id))));
   setEnv({ GROQ_API_KEY: KEY_G });
   check('only a Groq key: one provider; no key at all: none and "not available"', slotsFor('chat', 'chat').length === 1 && (setEnv({}), slotsFor('chat', 'chat').length === 0 && !ai.chatAvailable() && !ai.sttAvailable()));
@@ -264,7 +264,7 @@ reset({ ...BOTH, AI_STT_PROVIDERS: 'groq,third', AI_PROVIDER_THIRD_BASE_URL: W, 
   let r = await ai.transcribe({ audioBuffer: audio, mime: 'audio/webm', language: 'hi', prompt: 'cricket', task: 'stt' });
   const q = gq.requests.find((x) => x.path.endsWith('/audio/transcriptions'));
   check('transcription works and returns text, latency and usage', r.ok && r.text === 'hello from the stub provider' && r.provider === 'groq' && r.latencyMs >= 0 && r.usage.inputTokens === 0, r);
-  check('the Whisper request is what the old code sent (model, json, temperature 0, language, prompt, file, bearer)', q.auth === `Bearer ${KEY_G}` && /name="model"\r\n\r\nwhisper-large-v3-turbo/.test(q.multipart) && /name="response_format"\r\n\r\njson/.test(q.multipart) && /name="temperature"\r\n\r\n0/.test(q.multipart) && /name="language"\r\n\r\nhi/.test(q.multipart) && /name="prompt"\r\n\r\ncricket/.test(q.multipart) && /name="file"; filename="speech.webm"/.test(q.multipart), q.multipart.slice(0, 600));
+  check('the Whisper request is what the old code sent (model, json, temperature 0, language, prompt, file, bearer)', q.auth === `Bearer ${KEY_G}` && /name="model"\r\n\r\nwhisper-large-v3\r\n/.test(q.multipart) && /name="response_format"\r\n\r\njson/.test(q.multipart) && /name="temperature"\r\n\r\n0/.test(q.multipart) && /name="language"\r\n\r\nhi/.test(q.multipart) && /name="prompt"\r\n\r\ncricket/.test(q.multipart) && /name="file"; filename="speech.webm"/.test(q.multipart), q.multipart.slice(0, 600));
   gq.behaviour.status = 500;
   r = await ai.transcribe({ audioBuffer: audio, mime: 'audio/webm', language: 'xx-bad', task: 'stt' });
   const q2 = w2.requests.find((x) => x.path.endsWith('/audio/transcriptions'));

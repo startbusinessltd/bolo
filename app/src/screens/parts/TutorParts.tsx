@@ -142,7 +142,7 @@ export const PLAN_KIND: Record<PlanDay['kind'], { label: string; Icon: LucideIco
 };
 
 /** Scenario slugs the server's plan template sends (server/progress.js) → ids in SCENARIOS. */
-const SCENARIO_SLUGS: Record<string, string> = { 'job-interview': 'interview', 'airport-check-in': 'airport', 'ordering-food': 'cafe' };
+const SCENARIO_SLUGS: Record<string, string> = { 'job-interview': 'interview', 'airport-check-in': 'airport', 'ordering-food': 'cafe', 'speaking-test': 'ielts', 'group-discussion': 'gd', 'hr-round': 'hr', 'team-standup': 'standup', 'shopping-trip': 'shopping' };
 /** The role-play a plan slug means: an id, a known slug, or a slug that names one ("hotel-check-in" → hotel). Null when there is none. */
 function scenarioFor(ref: string): string | null {
   const slug = (ref || '').trim().toLowerCase();

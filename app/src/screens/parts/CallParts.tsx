@@ -18,8 +18,8 @@ export const mmss = (s: number) => `${String(Math.floor(Math.max(0, s) / 60)).pa
 export function PeerAvatar({ avatar, username, size = 72 }: { avatar: string; username: string; size?: number }) {
   const a = avatarById(avatar);
   return (
-    <div aria-hidden className="rounded-full grid place-items-center shrink-0 font-display font-extrabold text-white" style={{ width: size, height: size, fontSize: size * 0.4, background: `linear-gradient(145deg, ${a.from}, ${a.to})` }}>
-      {(username[0] || '?').toUpperCase()}
+    <div aria-hidden className="rounded-full grid place-items-center shrink-0 font-display font-extrabold text-white" style={{ width: size, height: size, fontSize: size * 0.55, lineHeight: 1, background: `linear-gradient(145deg, ${a.from}, ${a.to})` }} data-name={username}>
+      {a.face}
     </div>
   );
 }

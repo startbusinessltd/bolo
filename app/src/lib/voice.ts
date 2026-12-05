@@ -556,7 +556,7 @@ export function useConversation(opts: ConversationOptions) {
   /** The tutor's answer arrived: correction, memory, the turn itself, suggestions. */
   const take = useCallback((reply: ChatReply) => {
     if (reply.correction) { const last = turnsRef.current[turnsRef.current.length - 1]; if (last?.role === 'user') last.correction = reply.correction; setCorrection(reply.correction); }
-    if (reply.memory) useStore.getState().addMemory(reply.memory);
+    if (reply.memory && useStore.getState().settings.remember !== false) useStore.getState().addMemory(reply.memory);
     push({ role: 'assistant', content: reply.reply }); setSuggestions(Array.isArray(reply.suggestions) ? reply.suggestions : []);
     o.current.onReply?.(reply, turnsRef.current);
   }, []);

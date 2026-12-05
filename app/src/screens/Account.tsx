@@ -8,6 +8,7 @@ import { api } from '@/lib/api';
 import { haptic, measuredLevel, useStore } from '@/lib/store';
 import { ensureMic, listenOnce, stopListening } from '@/lib/voice';
 import { useT } from '@/lib/i18n';
+import { NAME_PROMPT, snapName } from '@/lib/names';
 import { IS_APP } from '@/native';
 import { StepBar } from './parts/OnboardParts';
 
@@ -34,6 +35,7 @@ export default function Account() {
   const dna = useStore((s) => s.dna);
   const [name, setName] = useState(saved);
   const [mic, setMic] = useState<MicState>('idle');
+  const [options, setOptions] = useState<string[]>([]);   // "did you mean" picks for the last try, best first
   const [weekly, setWeekly] = useState(() => { try { return localStorage.getItem(WEEKLY_KEY) !== '0'; } catch { return true; } });
   const alive = useRef(true);
   useEffect(() => { alive.current = true; return () => { alive.current = false; stopListening(false); }; }, []);
@@ -48,11 +50,12 @@ export default function Account() {
     if (!r.blob) { setMic('miss'); return; }
     setMic('thinking');
     let heard: string;
-    try { heard = await api.sttStrict(r.blob, 'auto'); } catch { if (alive.current) setMic('down'); return; }
+    try { heard = await api.sttStrict(r.blob, 'auto', NAME_PROMPT); } catch { if (alive.current) setMic('down'); return; }
     const got = extractName(heard);
     if (!alive.current) return;
     if (!got) { setMic('miss'); return; }
-    haptic(20); setName(got); setMic('idle');
+    const snap = snapName(got);
+    haptic(20); setName(snap.best); setOptions(snap.options.length > 1 ? snap.options : []); setMic('idle');
   };
   const saveWeekly = (v: boolean) => { setWeekly(v); try { localStorage.setItem(WEEKLY_KEY, v ? '1' : '0'); } catch { /* storage unavailable */ } };
 
@@ -113,6 +116,16 @@ export default function Account() {
             </AnimatePresence>
           </div>
           <p className={`text-[14px] mt-1 max-w-[270px] ${stuck ? 'text-amber' : 'text-muted'}`} aria-live="polite">{hint}</p>
+          {options.length > 1 && mic !== 'listening' && mic !== 'thinking' && (
+            <div className="mt-3 flex flex-col items-center gap-2" data-testid="name-options">
+              <span className="text-[13px] text-muted">{t('account.pickName')}</span>
+              <div className="flex flex-wrap justify-center gap-2">
+                {options.map((o) => (
+                  <Chip key={o} active={o === name} onClick={() => { haptic(); setName(o); }}>{o}</Chip>
+                ))}
+              </div>
+            </div>
+          )}
           {(name || stuck) && mic !== 'listening' && mic !== 'thinking' && <Chip className="mt-4 !bg-cyan/10 !border-cyan/30 !text-cyan font-display !font-extrabold" icon={<RotateCcw size={15} />} onClick={() => void listen()}>{t('permission.retry')}</Chip>}
           {!name && !fromProfile && mic !== 'listening' && mic !== 'thinking' && (
             <button onClick={() => { haptic(); go(false); }} className={`min-h-[48px] mt-1 px-4 text-[14px] underline underline-offset-4 decoration-ink/20 ${stuck ? 'text-ink font-semibold' : 'text-muted'}`}>{t('account.noName')}</button>

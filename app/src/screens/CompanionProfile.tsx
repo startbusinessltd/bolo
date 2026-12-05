@@ -25,7 +25,7 @@ export default function CompanionProfile() {
 
   const shared = c.bestFor.filter((g) => goals.includes(g));
   const match = shared.length ? 92 : 74;
-  const goalId = GOALS.find((g) => g.id === (shared[0] ?? goals[0]))?.id;
+  const goalId = GOALS.find((g) => g.id === (shared[0] ?? goals.find((x) => GOALS.some((y) => y.id === x))))?.id;
   const matchLabel = goalId ? t('companion.matchFor', { goal: t(`goal.${goalId}` as Key).toLowerCase() }) : t('companion.matchForYou');
 
   const sample = async () => {

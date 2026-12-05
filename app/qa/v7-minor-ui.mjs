@@ -286,10 +286,11 @@ async function main() {
     await sleep(500);
     check('privacy: tapping a locked switch changes and sends nothing', seen.filter((r) => r.url === '/api/me' && r.method === 'POST').length === sends && (await switches(page)).filter((x) => x.disabled).every((x) => !x.checked));
 
+    const seenBeforeId = seen.length;   // only what the minor's identity screen asks counts (the adult part above may load names)
     await open(page, '/identity?from=profile');
     await waitFor(() => has(page, '[data-testid=minor-identity]'));
     const id0 = await mainText(page);
-    check('identity: no username field ("No username under 18"), avatars only', /No username under 18/.test(id0) && !(await has(page, '[aria-label="Name suggestions"]')) && !seen.some((r) => r.url === '/api/username/suggest'), id0.slice(0, 300));
+    check('identity: no username field ("No username under 18"), avatars only', /No username under 18/.test(id0) && !(await has(page, '[aria-label="Name suggestions"]')) && !seen.slice(seenBeforeId).some((r) => r.url === '/api/username/suggest'), id0.slice(0, 300));
     const dots = await page.evaluate(() => { const h = [...document.querySelectorAll('main header')].filter((x) => !x.closest('[aria-hidden="true"]')).pop(); return h ? h.querySelectorAll('div[aria-hidden] > span').length : -1; });
     check('identity: two step dots (no gender step, calls are off)', dots === 2, dots);
     const cont = await page.evaluate(() => { const b = [...document.querySelectorAll('main button')].filter((x) => !x.closest('[aria-hidden="true"]')).find((x) => x.textContent.trim() === 'Continue'); return b ? !b.disabled : null; });

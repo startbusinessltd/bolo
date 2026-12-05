@@ -1,12 +1,13 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, CloudOff, CloudUpload, Flame, Layers, Loader2, Play, Plus, RotateCcw, SearchX, Volume2, X } from 'lucide-react';
+import { ArrowRight, Check, CloudOff, CloudUpload, Drama, Flame, Layers, Loader2, Play, Plus, RotateCcw, SearchX, Volume2, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Orb } from '@/components/Orb';
 import { useOldServer, useOnline } from '@/components/Safety';
 import { Aurora, Button, Card, Chip, CountUp, EmptyState, IconButton, Img, Ring, Screen, item, stagger } from '@/components/ui';
 import { api } from '@/lib/api';
-import { companionById } from '@/lib/data';
+import { companionById, scenariosFor } from '@/lib/data';
+import { findScenario } from '@/lib/course/path';
 import { onOwedSettled, owedEvents, settle } from '@/lib/owed';
 import { haptic, useStore, type Turn } from '@/lib/store';
 import { speak, stopSpeaking } from '@/lib/voice';
@@ -324,10 +325,61 @@ export default function Recap() {
                 </div>
               </motion.div>
             )}
+            <RolePlayReport session={session} />
             <LaterNudge />
           </motion.div>
         )}
       </AnimatePresence>
     </Screen>
+  );
+}
+
+/** Role-play report and the Learning Loop's "next step": which missions were done in this role-play, then one button
+ *  to the best next thing (the same role-play again when a mission was missed, otherwise the next role-play for this learner). */
+function RolePlayReport({ session }: { session: { id: string; kind: string; scenario?: string; missions?: boolean[] } }) {
+  const tl = useT();
+  const navigate = useNavigate();
+  const goals = useStore((s) => s.goals);
+  const played = useStore((s) => s.sessions);
+  const scene = findScenario(session.scenario);
+  const marks = scene ? scene.missions.map((_, i) => session.missions?.[i] === true) : [];
+  const got = marks.filter(Boolean).length;
+  const retry = !!scene && got < marks.length;
+  const playedIds = new Set(played.map((p) => p.scenario).filter(Boolean));
+  const next = retry ? scene : scenariosFor(goals).find((x) => x.id !== scene?.id && !playedIds.has(x.id)) ?? scenariosFor(goals).find((x) => x.id !== scene?.id);
+  if (session.kind !== 'chat' && session.kind !== 'scenario') return null;
+  return (
+    <>
+      {scene && (
+        <motion.div variants={item} className="mt-1" data-testid="roleplay-report">
+          <div className="flex items-baseline justify-between gap-2">
+            <span className="font-display font-extrabold text-[16px]">{tl('recap.report')}</span>
+            <span className={`text-[13px] font-extrabold tabular-nums ${got === marks.length ? 'text-mint' : 'text-amber'}`}>{tl('recap.missionsDone', { n: got, t: marks.length })}</span>
+          </div>
+          <div className="mt-2 glass rounded-[20px] p-3 space-y-2">
+            {scene.missions.map((m, i) => (
+              <div key={m} className="flex items-center gap-2.5">
+                <span className={`w-7 h-7 shrink-0 rounded-full grid place-items-center ${marks[i] ? 'bg-mint/15 text-mint' : 'bg-ink/5 text-dim'}`}>{marks[i] ? <Check size={15} strokeWidth={3} /> : <X size={14} strokeWidth={3} />}</span>
+                <span className={`text-[14px] leading-snug ${marks[i] ? 'text-ink' : 'text-muted'}`}>{m}</span>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+      )}
+      {next && (
+        <motion.div variants={item} className="mt-1">
+          <button onClick={() => { haptic(); navigate(`/scenario/${next.id}`); }} data-testid="next-step"
+            className="w-full rounded-[22px] p-3.5 flex items-center gap-3 text-left bg-cyan/10 hairline">
+            <span className="w-11 h-11 shrink-0 rounded-2xl bg-cyan text-white grid place-items-center">{retry ? <RotateCcw size={20} /> : <Drama size={20} />}</span>
+            <span className="flex-1 min-w-0">
+              <span className="block text-[11px] font-extrabold tracking-[0.08em] uppercase text-cyan">{tl('recap.nextStep')}</span>
+              <span className="block font-display font-extrabold text-[15px] leading-tight">{retry ? tl('recap.again') : next.title}</span>
+              <span className="block text-[12.5px] text-muted truncate [html[lang=hi]_&]:text-[13px]">{retry ? tl('recap.tryAgainSub', { n: marks.length - got }) : `${next.level} · ${tl('goal.minutes', { n: next.minutes })}`}</span>
+            </span>
+            <ArrowRight size={20} className="text-cyan shrink-0" />
+          </button>
+        </motion.div>
+      )}
+    </>
   );
 }

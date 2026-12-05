@@ -1,16 +1,18 @@
 import { motion } from 'framer-motion';
-import { ArrowLeftRight, AudioLines, Check, ChevronRight, History, Languages, Mic, SlidersHorizontal } from 'lucide-react';
+import { ArrowLeftRight, AudioLines, Briefcase, Check, ChevronRight, GraduationCap, History, Languages, Mic, SlidersHorizontal, SpellCheck, type LucideIcon } from 'lucide-react';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Flag } from '@/components/Flag';
 import { MiniOrb } from '@/components/Orb';
 import { Aurora, Card, Chip, EmptyState, Img, Pill, Screen, Sheet, item, spring, stagger } from '@/components/ui';
 import { api } from '@/lib/api';
-import { COMPANIONS, LANGUAGES, companionById, langByCode, type LangCode } from '@/lib/data';
+import { COACH_MODES, COMPANIONS, LANGUAGES, companionById, langByCode, type LangCode } from '@/lib/data';
 import { PLAY_BUILD } from '@/lib/config';
 import { haptic, useStore } from '@/lib/store';
 import { CorrectionModeSheet, correctionModeLabel } from './parts/TutorParts';
-import { useT, type TFn } from '@/lib/i18n';
+import { useT, type Key, type TFn } from '@/lib/i18n';
+
+const COACH_ICON: Record<string, LucideIcon> = { AudioLines, GraduationCap, Briefcase, SpellCheck };
 
 /** Easy topics for "I don't know what to talk about" when no interests are saved. One per day. */
 const EASY_TOPICS = ['My favourite food', 'A place I want to visit', 'My daily routine', 'A movie I enjoyed', 'My best friend', 'What I do on weekends', 'My home town'];
@@ -127,6 +129,26 @@ export default function Tutor() {
           <div className="font-display font-extrabold text-[16px] mb-3">{t('tutor.whatToDo')}</div>
           <div className="grid grid-cols-2 gap-2">
             {starters.map((s) => <Chip key={s.label} className="w-full min-w-0 justify-center text-center !px-3 !rounded-[18px] leading-tight !bg-surface !border-transparent shadow-[var(--card-shadow)] font-semibold" onClick={() => navigate(s.to)}>{s.label}</Chip>)}
+          </div>
+        </motion.div>
+
+        {/* tutor modes: same tutor, a different job for this call */}
+        <motion.div variants={item} className="mt-2" data-testid="coach-modes">
+          <div className="font-display font-extrabold text-[16px] mb-3">{t('coach.title')}</div>
+          <div className="grid grid-cols-2 gap-2">
+            {COACH_MODES.map((m) => {
+              const Icon = COACH_ICON[m.icon] ?? Mic;
+              return (
+                <motion.button key={m.id} whileTap={{ scale: 0.97 }} transition={spring} onClick={() => { haptic(); navigate(`/live?mode=chat&coach=${m.id}`); }} data-coach={m.id}
+                  className="min-h-[68px] rounded-[18px] bg-surface shadow-[var(--card-shadow)] px-3 py-2.5 flex items-center gap-2.5 text-left">
+                  <span className="w-9 h-9 shrink-0 rounded-xl bg-cyan/10 text-cyan grid place-items-center"><Icon size={18} /></span>
+                  <span className="min-w-0">
+                    <span className="block font-display font-extrabold text-[14px] leading-tight">{t(`coach.${m.id}` as Key)}</span>
+                    <span className="block text-[12px] text-muted leading-snug [html[lang=hi]_&]:text-[13px]">{t(`coach.${m.id}Sub` as Key)}</span>
+                  </span>
+                </motion.button>
+              );
+            })}
           </div>
         </motion.div>
 

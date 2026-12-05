@@ -5,6 +5,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { Button, Screen, goBack, item, stagger } from '@/components/ui';
 import { MiniOrb } from '@/components/Orb';
 import { companionById, scenarioById } from '@/lib/data';
+import { findScenario } from '@/lib/course/path';
 import { PLAY_BUILD } from '@/lib/config';
 import { haptic, useStore } from '@/lib/store';
 import { useT } from '@/lib/i18n';
@@ -32,7 +33,7 @@ export default function ScenarioBrief() {
   const { id = '' } = useParams();
   const navigate = useNavigate();
   const t = useT();
-  const s = scenarioById(id);
+  const s = findScenario(id) ?? scenarioById(id);
   const companion = companionById(s.companionId);
   const plan = useStore((st) => st.plan);
   const showPro = !PLAY_BUILD && !!s.pro && plan === 'free';

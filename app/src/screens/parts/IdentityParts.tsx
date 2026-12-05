@@ -5,13 +5,13 @@ import { spring } from '@/components/ui';
 import { CORRECTION_MODES, avatarById } from '@/lib/data';
 import { haptic, type CorrectionMode } from '@/lib/store';
 
-/** Community avatar: the username's first letter on the avatar's gradient (colours come from AVATARS, never a photo). */
+/** Community avatar: the avatar's animal face on its gradient (from AVATARS, never a photo). */
 export function Avatar({ id, name, size = 48, ring = false }: { id: string; name: string; size?: number; ring?: boolean }) {
   const a = avatarById(id);
-  const letter = (name.trim()[0] || '?').toUpperCase();
+  void name;
   return (
     <span aria-hidden className={`inline-grid place-items-center rounded-full shrink-0 border-2 p-[2px] ${ring ? 'border-cyan' : 'border-transparent'}`}>
-      <span className="rounded-full grid place-items-center font-display font-extrabold text-white" style={{ width: size, height: size, fontSize: Math.round(size * 0.42), background: `linear-gradient(135deg, ${a.from}, ${a.to})` }}>{letter}</span>
+      <span className="rounded-full grid place-items-center font-display font-extrabold text-white" style={{ width: size, height: size, fontSize: Math.round(size * 0.55), lineHeight: 1, background: `linear-gradient(135deg, ${a.from}, ${a.to})` }}>{a.face}</span>
     </span>
   );
 }

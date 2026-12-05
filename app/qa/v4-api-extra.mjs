@@ -367,6 +367,8 @@ try {
     info(`import abuse on a new account: xp=${imp.xp} level=${imp.level} streak=${imp.streak} badges=${imp.badges.map((b) => b.id)}`);
     check('import is capped at 5000 XP / streak 30 and works once', imp.xp === 5000 && imp.streak === 30 && (await post(Z.token, '/api/progress/import', { xp: 5, streak: 1 })).json.xp === 5000, [imp.xp, imp.streak]);
     const fab = []; for (let i = 0; i < 2; i++) fab.push((await post(Z.token, '/api/progress/event', { id: 'z' + i, kind: 'quiz', correct: 50, total: 50, difficulty: 'hard' })).status, (await post(Z.token, '/api/progress/event', { id: 'y' + i, kind: 'quiz', correct: 30, total: 30, difficulty: 'hard' })).json.reason);
+    // the leaderboard is opt-in (privacy.onLeaderboard starts false since fd1014c): both accounts switch it on
+    await post(Z.token, '/api/me', { privacy: { onLeaderboard: true } }); await post(M.token, '/api/me', { privacy: { onLeaderboard: true } });
     const zp = (await get(Z.token, '/api/progress')).json; const lbAll = (await get(Z.token, '/api/leaderboard?range=all')).json; const lbW = (await get(Z.token, '/api/leaderboard?range=week')).json;
     info(`abuse result: 3 requests -> xp ${zp.xp}, todayXp ${zp.todayXp}, all-time rank ${lbAll.me?.rank}, weekly rank ${lbW.me?.rank} (weekly xp ${lbW.me?.xp})`);
     check('fabricated quiz results earn nothing: 50 of 50 is 400, 30 of 30 without a ticket is NO_TICKET, todayXp stays 0', fab.join() === '400,NO_TICKET,400,NO_TICKET' && zp.todayXp === 0 && zp.xp === 5000, [fab, zp.todayXp, zp.xp]);

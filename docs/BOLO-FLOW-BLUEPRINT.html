@@ -1,0 +1,291 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bolo Flow Blueprint</title><style>body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:980px;margin:0 auto;padding:28px 20px;color:#1a1d29;line-height:1.55;background:#f7f8fb}
+h1{font-size:28px;margin:0 0 8px}h2{margin-top:36px;padding-top:12px;border-top:2px solid #e3e6ee;font-size:22px}h3{margin-top:24px;font-size:18px;color:#2f54eb}
+table{border-collapse:collapse;width:100%;margin:12px 0;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.06);font-size:14px}
+th,td{border-bottom:1px solid #eceef4;padding:8px 10px;text-align:left;vertical-align:top}th{background:#eef1fb}
+pre{background:#11142a;color:#e8ebff;padding:16px;border-radius:12px;overflow-x:auto;font-size:12.5px;line-height:1.45}
+code{font-family:Consolas,monospace}li{margin:4px 0}strong{color:#11142a}</style></head><body><h1>Bolo: Flow Blueprint and Gap Plan (5 Dec 2026)</h1>
+<p>This compares the owner's PDF, "Bolo Complete Feature &amp; Purpose Blueprint" (154 features), with the current code on <code>main</code>.
+Four agents read the code; nothing in the app was changed for this report.</p>
+<p><strong>Legend:</strong> ✅ Done, keep as it is · 🟡 Partial, extend the existing code · ❌ Missing, build it new (where and how is given below)
+<strong>Rule:</strong> working modules are not rewritten. Each item is built on top of the code that already exists (blueprint principle "Preserve working implementation").</p>
+<hr />
+<h2>1. Scorecard</h2>
+<table>
+<thead>
+<tr>
+<th>Blueprint section</th>
+<th>✅</th>
+<th>🟡</th>
+<th>❌</th>
+<th>One-line state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2. AI Tutor &amp; Conversation (16)</td>
+<td>6</td>
+<td>10</td>
+<td>0</td>
+<td>Strong voice core; summary, memory and modes are thin</td>
+</tr>
+<tr>
+<td>3. Human-to-Human (17)</td>
+<td>1</td>
+<td>5</td>
+<td>11</td>
+<td>Only a random 1:1 voice call</td>
+</tr>
+<tr>
+<td>4. Learning Intelligence (14)</td>
+<td>2</td>
+<td>11</td>
+<td>1</td>
+<td>Data is collected but not turned into insights</td>
+</tr>
+<tr>
+<td>5. Learning Studio (15)</td>
+<td>2</td>
+<td>8</td>
+<td>5</td>
+<td>No grammar, reading or writing labs; A1 course only</td>
+</tr>
+<tr>
+<td>6. Scenario Simulator (10)</td>
+<td>1</td>
+<td>7</td>
+<td>2</td>
+<td>8 scenarios; no scenario report</td>
+</tr>
+<tr>
+<td>7. Advanced / Future (10)</td>
+<td>1</td>
+<td>5</td>
+<td>4</td>
+<td>Camera, AR, voice journal and accents missing</td>
+</tr>
+<tr>
+<td>8. Motivation (9)</td>
+<td>4</td>
+<td>4</td>
+<td>1</td>
+<td>XP, streaks, badges and reminders are good</td>
+</tr>
+<tr>
+<td>9. Screens &amp; UX (13)</td>
+<td>6</td>
+<td>6</td>
+<td>1</td>
+<td>No Studio hub, Help or accessibility settings</td>
+</tr>
+<tr>
+<td>10. Admin &amp; Ops (15)</td>
+<td>0</td>
+<td>9</td>
+<td>6</td>
+<td>One shared admin key, no CMS or roles</td>
+</tr>
+<tr>
+<td>11. Backend (17)</td>
+<td>4</td>
+<td>11</td>
+<td>2</td>
+<td>Core data still in JSON, not MySQL</td>
+</tr>
+<tr>
+<td>12. Monetization (8)</td>
+<td>0</td>
+<td>3</td>
+<td>5</td>
+<td>Payments are a demo; Pro is set on the phone</td>
+</tr>
+<tr>
+<td>13. Trust &amp; Safety (10)</td>
+<td>3</td>
+<td>7</td>
+<td>0</td>
+<td>Good age gate and moderation; no appeals or export button</td>
+</tr>
+<tr>
+<td><strong>Total (154)</strong></td>
+<td><strong>30</strong></td>
+<td><strong>86</strong></td>
+<td><strong>38</strong></td>
+<td>About 20% done, 56% partial, 24% missing</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>2. Target app flow (tab by tab)</h2>
+<p>Legend in the flow: <strong>[✅]</strong> exists · <strong>[🟡+]</strong> extend · <strong>[❌ NEW]</strong> build</p>
+<pre><code>Welcome → Login (OTP) → Age check [✅ on in production] → Language (learn + explain) [✅] → Goal [✅] → Mic [✅]
+   → First talk with Kai (/live) [✅] → Home
+          (level check = optional, later [✅]; public name asked only on the Call tab [✅ new])
+
+┌─ HOME ─────────────────────────────────────────────────────────────────────────────┐
+│ &quot;Aaj ka plan&quot; one button: Lesson → Talk → Review   [🟡+ link Recap → next step]    │
+│ Continue lesson [✅] · Words due [✅] · Daily quiz [✅] · Weekly insight card [🟡+]  │
+│ Learning Loop: Learn → Practise with AI → Talk to people → Feedback → Next [🟡+]  │
+└───────────────────────────────────────────────────────────────────────────────────┘
+┌─ LEARN (becomes &quot;Studio&quot;) ─────────────────────────────────────────────────────────┐
+│ Course path A1 [✅] → A2 / B1 / B2 units [❌ NEW]                                   │
+│ Studio hub [❌ NEW]: Grammar Lab [❌] · Listening Lab [🟡+] · Reading Lab [❌]       │
+│   Writing Coach [❌] · Pronunciation Lab [🟡+] · Vocabulary + Flashcards [✅]        │
+│   Dictionary [❌] · Stories [🟡+] · Picture / Camera words [❌]                      │
+│ Unit tests + level re-check [❌ NEW] · CEFR &quot;can-do&quot; map [🟡+]                        │
+└───────────────────────────────────────────────────────────────────────────────────┘
+┌─ KAI (AI tutor) ───────────────────────────────────────────────────────────────────┐
+│ Tutor pick (13) [✅] + Exam coach &amp; Speaking coach [❌]                              │
+│ Modes: Free [✅] · Scenario [✅] · Guided / Q&amp;A / Debate / Interview [🟡+ mode picker]│
+│ Live talk: barge-in [✅] · explain in Hindi [✅] · new-word chips [🟡+ show them]    │
+│ Recap: summary [✅] + topics · strengths · missions done · next lesson [🟡+]        │
+│ Memory: view/forget [✅] + on/off consent switch [🟡+]                               │
+└───────────────────────────────────────────────────────────────────────────────────┘
+┌─ CALL / PEOPLE ────────────────────────────────────────────────────────────────────┐
+│ Public name sheet [✅] · Random voice match [✅] · Block / report [✅]               │
+│ + Native language &amp; mutual exchange (Hindi⇄English) [❌]                             │
+│ + Partner cards, filters, recommendations [❌] · Topic cards by level [🟡+]          │
+│ + Text chat with translate [❌] · Post-call AI feedback (both agree) [❌]            │
+│ + Group rooms (audio) [❌] · Video (later) [❌] · Friends: call a friend [🟡+]       │
+└───────────────────────────────────────────────────────────────────────────────────┘
+┌─ GAMES ───────────────────────────────────────────────────────────────────────────┐
+│ Quizzes, leaderboard, rewards [✅] · Leagues by activity [🟡+] · Events [❌]        │
+└───────────────────────────────────────────────────────────────────────────────────┘
+┌─ PROFILE ─────────────────────────────────────────────────────────────────────────┐
+│ Edit profile [✅] · Settings [✅] · Privacy [✅] · Download my data [🟡+ button]     │
+│ Text size &amp; contrast [❌] · Help &amp; FAQ &amp; report a problem [❌] · Membership [🟡+ real]│
+└───────────────────────────────────────────────────────────────────────────────────┘
+ADMIN (web): dashboard [🟡] · moderation [✅] · roles [❌] · lesson CMS [❌] · plans [❌] · push [❌] · tickets [❌]
+</code></pre>
+<hr />
+<h2>3. Module by module: what stays, what gets built, and how</h2>
+<h3>3.1 AI Tutor (section 2): ✅ keep the voice core</h3>
+<ul>
+<li>✅ <strong>Keep:</strong> voice loop, barge-in, pause/replay, voices and speed, explain-my-mistake, Hindi explanation, call-style reminder.</li>
+<li>🟡 <strong>Session summary + scenario report:</strong> save <code>scenarioId</code>, <code>missionsDone</code> and the turn <code>newWords</code> in the session record. Recap adds "Missions 3/4 ✓", "Words you used", "Strong at …", and a <strong>Next step</strong> button (next lesson, scenario or review).</li>
+<li>🟡 <strong>New-word chips in Live:</strong> the server already sends <code>newWords</code> each turn. Show a chip ("💡 <em>appointment</em>") that saves to Vocab with one tap.</li>
+<li>🟡 <strong>Mode picker:</strong> on the tutor screen offer Free · Guided · Q&amp;A · Debate · Interview. These are only different system prompts over the same <code>/api/chat</code>.</li>
+<li>🟡 <strong>Memory consent:</strong> add a "Kai remembers me" switch in Privacy. When it is off, no new facts are saved. Also add recurring mistakes and saved words to the tutor context.</li>
+<li>🟡 <strong>Adaptive difficulty:</strong> tie the TTS speed and word list to the CEFR level, and nudge the level after every 5 talks using the recap scores.</li>
+<li>❌→ <strong>New personas:</strong> "Exam coach" (IELTS/Spoken English test practice) and "Speaking coach" (fluency drills), as two new entries in <code>data.ts</code>.</li>
+<li>Switches: <code>VOICE_STREAMING=1</code> should be on in production (already built). <code>PRON_PROVIDER</code> is the owner's choice (paid).</li>
+</ul>
+<h3>3.2 Scenarios (section 6): 🟡 more scenes, one report</h3>
+<ul>
+<li>Add 8 Indian, everyday scenes: <strong>shopping and bargaining, taxi/auto and directions, restaurant menu and diet, bank/ATM, college class, office meeting, presentation, doctor appointment booking</strong>. Each is a data entry (missions + level), no new screen.</li>
+<li>Public speaking: a "60-second speech" scene with a structure checklist (opening, 3 points, close) scored in the Recap.</li>
+<li>The scenario report is the Recap upgrade from 3.1.</li>
+</ul>
+<h3>3.3 Human-to-Human (section 3): the biggest gap</h3>
+<ol>
+<li><strong>Native language + mutual exchange</strong> (most valuable): profile gets <code>nativeLang</code>, and matching pairs A (Hindi→English) with B (English→Hindi). The match card shows "🇮🇳 Hindi native · learning English". Reuses the queue, safety and age gate.</li>
+<li><strong>Partner discovery:</strong> "People" list cards (avatar, name, languages, level, interests, "usually online evenings") with filters, plus a <strong>Request to talk</strong> button that sends an in-app invite. Only 18+ and safe accounts.</li>
+<li><strong>Text chat</strong> (between matched partners or friends only): saved messages, a <strong>Translate</strong> tap and <strong>Correct me</strong> (AI). Stored in MySQL; report/block from the chat.</li>
+<li><strong>Post-call AI feedback:</strong> off by default. Only if <strong>both</strong> tick "Help me improve" before the call is on-device captioning used, and after the call each person gets their own fixes and words. Nothing is stored except the summary.</li>
+<li><strong>Topic cards:</strong> a daily rotating deck by level (A1 "Your favourite food", B2 "Should college be free?").</li>
+<li><strong>Partner feedback:</strong> the stars already saved feed a private "good partner" score used in matching. Add a "Thanked by 12 learners" badge.</li>
+<li><strong>Group rooms</strong> (audio, max 6, a host, topic and level): phase C, needs a media server (LiveKit open source) or a mesh for ≤4.</li>
+<li><strong>Video:</strong> later; needs a TURN server and extra moderation.</li>
+<li><strong>Tutor marketplace / community posts:</strong> phase E, after payments.</li>
+</ol>
+<h3>3.4 Learning Intelligence (section 4)</h3>
+<ul>
+<li>🟡 <strong>Mistake patterns:</strong> tag each correction (tense, article, preposition, word choice, pronunciation) on the server, and show "Your top 3 mistakes" plus a fix lesson.</li>
+<li>🟡 <strong>Weekly insight:</strong> "Improved: past tense ✓ · Practise: articles · Next: 2 lessons + 1 call", made from existing data.</li>
+<li>❌ <strong>Progress comparison:</strong> the same 2-minute check every 4 weeks, shown as baseline vs now on one rubric (fluency, grammar, words, clarity).</li>
+<li>🟡 <strong>Placement:</strong> add 6 quick taps (listen and choose, read and choose) to the spoken check, so it measures 4 skills.</li>
+<li>🟡 <strong>CEFR map:</strong> a can-do list per level linked to units ("A2: I can order food ✓").</li>
+<li>🟡 <strong>Daily plan:</strong> use available minutes and the weakest skill (both already known).</li>
+</ul>
+<h3>3.5 Learning Studio (section 5)</h3>
+<ul>
+<li>❌ <strong>Studio hub screen</strong> (Learn tab): a grid of 8 labs with progress rings.</li>
+<li>❌ <strong>Grammar Lab:</strong> 30 core topics (tenses, articles, prepositions…), each with a 3-line rule in Hindi/English, 5 examples, 8 exercises (the quiz engine already has <code>mcq</code>) and a remedial loop to FSRS.</li>
+<li>🟡 <strong>Listening Lab:</strong> clips from the TTS voices at 3 speeds, questions, and a <strong>Show transcript</strong> button.</li>
+<li>❌ <strong>Reading Lab:</strong> graded passages A1–B2 (AI-generated, then reviewed), tap a word for its meaning and to save it, plus 3 questions.</li>
+<li>❌ <strong>Writing Coach (voice-first):</strong> speak or type a few lines; AI returns corrections, a better version, and a "rewrite it" step. Zero typing stays possible by dictating.</li>
+<li>❌ <strong>Dictionary:</strong> search box plus voice search, meaning in the explain language, audio, examples and save. An AI lookup cached on the server.</li>
+<li>🟡 <strong>Course A2–B2:</strong> extend <code>skeleton.json</code> with 30 more units (AI draft and review), same lesson engine.</li>
+<li>❌ <strong>Unit tests and re-check:</strong> a 10-question test at the end of each unit; a level re-check every 5 units.</li>
+<li>❌ <strong>Picture/Camera words:</strong> phase E (camera plugin plus a vision model).</li>
+</ul>
+<h3>3.6 Motivation (section 8): ✅ mostly good</h3>
+<ul>
+<li>🟡 <strong>Leagues:</strong> weekly groups of 30 with similar XP, top 5 move up. Opt-in, 18+ only.</li>
+<li>🟡 <strong>User weekly goal:</strong> "Speak 60 min this week" picker.</li>
+<li>❌ <strong>Community events:</strong> "Sunday Speaking Club" scheduled group rooms (needs 3.3 rooms).</li>
+</ul>
+<h3>3.7 Screens &amp; UX (section 9)</h3>
+<ul>
+<li>❌ <strong>Help &amp; Support</strong> in-app: FAQ (10 questions, en/hi), "Report a problem" form (text or voice, with app logs), and a contact line.</li>
+<li>❌ <strong>Accessibility:</strong> text size (S/M/L/XL), high contrast, reduce motion (already respected), captions always on.</li>
+<li>🟡 <strong>Progress screen:</strong> add a "Mistakes" tab and a "Milestones" tab in one place.</li>
+</ul>
+<h3>3.8 Admin, Backend, Money (sections 10–12)</h3>
+<ul>
+<li><strong>Money (first in this group):</strong> server-side plans (<code>free / pro / family</code>), <strong>Google Play Billing</strong> (UPI works through Play), daily AI caps per plan, and a revenue tile in admin. Stops "Pro is set on the phone".</li>
+<li><strong>MySQL for core data:</strong> move users, progress, community and moderation from JSON to MySQL (owner decision: MySQL). The DB layer already exists for 3 stores; reuse it. Add a MySQL dump to backups.</li>
+<li><strong>Admin roles:</strong> staff accounts with roles (owner, admin, moderator, content, support) instead of one shared key, plus a per-staff audit log.</li>
+<li><strong>Lesson CMS:</strong> an admin page to edit, review and publish units and lessons (today they are AI-filled JSON).</li>
+<li><strong>Push notifications (FCM):</strong> streak, partner request, chat message, events. Firebase is free.</li>
+<li><strong>Support tickets:</strong> from "Report a problem" into an admin queue.</li>
+<li><strong>Object storage:</strong> S3-compatible (e.g. Cloudflare R2) for TTS cache and future media.</li>
+<li><strong>Appeals:</strong> "Appeal this decision" on a suspension screen, which goes to the moderation queue.</li>
+</ul>
+<hr />
+<h2>4. "Best version" ideas (beyond the PDF, made for Indian learners)</h2>
+<ol>
+<li><strong>One-tap daily 10 minutes:</strong> Home has one big button that runs Lesson (3 min) → Talk with Kai (5 min) → Review (2 min). This is the core loop, without making the learner choose.</li>
+<li><strong>Hindi⇄English exchange as the hero feature:</strong> Indian learners help each other (a Hindi speaker practising English with an English-fluent learner of Hindi, also Tamil/Telugu⇄Hindi). Free for both, and no other app makes this its centre.</li>
+<li><strong>Voice notes with partners</strong> (async, like WhatsApp): less scary than a live call for shy beginners. The AI can review your own note.</li>
+<li><strong>Job-ready tracks with proof:</strong> Interview, BPO/customer support, Office English, each ending in a shareable certificate (CERTS is already built).</li>
+<li><strong>Hinglish-aware tutor:</strong> accept Hinglish answers, then show the full-English version, instead of marking them wrong.</li>
+<li><strong>Low-data mode:</strong> text-first lessons, compressed MP3 voice (done), offline units (done), for 2G/3G users.</li>
+<li><strong>Parent view for teens (family plan):</strong> weekly email/SMS of the teen's progress (needs consent).</li>
+<li><strong>Confidence meter (self-rated, not claimed as a test):</strong> after each talk, "How did that feel? 😟🙂😄", charted over weeks.</li>
+</ol>
+<hr />
+<h2>5. Build order (phases)</h2>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>What (all reuse existing code)</th>
+<th>Needs owner</th>
+<th>Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A – Quick wins</strong></td>
+<td>Recap upgrade + scenario report + Next step; new-word chips in Live; 8 new scenarios + public speaking; memory on/off; Download-my-data button; report from chat/profile + appeal; Help &amp; FAQ; text size; weekly insight card; mistake tags</td>
+<td>nothing</td>
+<td>~1–2 days</td>
+</tr>
+<tr>
+<td><strong>B – Learning Studio</strong></td>
+<td>Studio hub; Grammar Lab; Listening Lab with transcript; Reading Lab; Writing Coach; Dictionary; unit tests; level re-check + comparison; CEFR can-do map; A2 units</td>
+<td>content review (AI draft)</td>
+<td>~4–6 days</td>
+</tr>
+<tr>
+<td><strong>C – People</strong></td>
+<td>native language + mutual exchange; partner cards + filters + request; text chat + translate; topic cards; partner score; post-call AI feedback (opt-in); friends can call</td>
+<td>TURN server for reliable calls</td>
+<td>~5–7 days</td>
+</tr>
+<tr>
+<td><strong>D – Platform &amp; money</strong></td>
+<td>server plans + Play Billing + plan quotas; MySQL for core data + backups; admin roles + audit; lesson CMS; FCM push; support tickets; object storage</td>
+<td>prices, Play Console, Firebase, MySQL server</td>
+<td>~6–8 days</td>
+</tr>
+<tr>
+<td><strong>E – Advanced</strong></td>
+<td>group rooms + Speaking Club events; leagues; camera words; voice journal (consent); accent library; video; tutor marketplace; school/corporate plans; AR</td>
+<td>budget, legal</td>
+<td>later</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Decisions the owner must make before D/E:</strong> prices (₹199/₹1,499 proposed), Play Billing on, Firebase project, which MySQL server, TURN provider, whether to allow video, and the paid pronunciation/STT providers.</p>
+<p><strong>Success metrics to add on the way:</strong> D30 retention, lesson start→complete, weekly speaking minutes per learner, mistake recurrence, repeat partner calls, AI cost per active learner, free→paid, and report response time.</p></body></html>

@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Check, Minus, MoonStar, Plus, Sunrise, UtensilsCrossed, type LucideIcon } from 'lucide-react';
+import { Check, Clock, Minus, MoonStar, Plus, Sunrise, UtensilsCrossed, type LucideIcon } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { MiniOrb } from '@/components/Orb';
@@ -9,6 +9,7 @@ import { translate, useT, type Key, type UiLang } from '@/lib/i18n';
 import { haptic, useStore, type Slot } from '@/lib/store';
 import { syncReminders, useReminderPermission } from '@/lib/notify';
 import { StepBar } from './parts/OnboardParts';
+import { TimePicker } from './parts/TimePicker';
 
 type Tone = 'amber' | 'cyan' | 'violet';
 const SLOTS: { id: Slot['id']; title: Key; sub: Key; Icon: LucideIcon; times: string[]; tone: Tone }[] = [
@@ -56,11 +57,11 @@ export default function Rhythm() {
   });
   const [dailyGoal, setDailyGoal] = useState(() => useStore.getState().dailyGoal);
   const [picking, setPicking] = useState<Slot['id'] | null>(null);   // slot whose time sheet is open
+  const [custom, setCustom] = useState(false);                          // the sheet shows Bolo's own time picker
   const pickDef = SLOTS.find((d) => d.id === picking);
   const pickSlot = slots.find((s) => s.id === picking);
   const patch = (id: Slot['id'], p: Partial<Slot>) => setSlots((all) => all.map((s) => (s.id === id ? { ...s, ...p } : s)));
 
-  // The community-identity step comes next; it sets `onboarded` when it finishes.
   const onSlots = SLOTS.filter((d) => slots.find((s) => s.id === d.id)?.on);
   // FEAT-005 v2: reminders follow the switch only (one nudge at the Profile or learned time), not the call slots above.
   const wantsReminders = smart;
@@ -69,7 +70,9 @@ export default function Rhythm() {
     set({ slots, dailyGoal });
     if (wantsReminders && perm === 'prompt') await askPermission();
     void syncReminders(true);
-    if (useStore.getState().onboarded) navigate('/home', { replace: true }); else navigate('/identity');
+    // the community name is asked on the Connect tab when it is first needed, not during setup
+    if (!useStore.getState().onboarded) set({ onboarded: true });
+    navigate('/home', { replace: true });
   };
   // Turning a call on, or the switch on, is a tap: the phone's box appears once, under the one-line reason shown below.
   const turnedOn = () => { if (perm === 'prompt') void askPermission(); };
@@ -109,8 +112,9 @@ export default function Rhythm() {
           {SLOTS.map((d) => {
             const s = slots.find((x) => x.id === d.id)!;
             return (
-              <motion.div key={d.id} variants={item}
-                className={`rounded-[22px] border-2 px-3.5 py-3 transition-colors ${s.on ? `bg-surface shadow-[var(--card-shadow)] ${TONE[d.tone].border}` : 'bg-ink/[0.04] border-transparent'}`}>
+              <motion.div key={d.id} variants={item} data-testid={`slot-${d.id}`}
+                onClick={() => { haptic(); if (!s.on) { patch(d.id, { on: true }); turnedOn(); } setPicking(d.id); setCustom(true); }}
+                className={`cursor-pointer rounded-[22px] border-2 px-3.5 py-3 transition-colors ${s.on ? `bg-surface shadow-[var(--card-shadow)] ${TONE[d.tone].border}` : 'bg-ink/[0.04] border-transparent'}`}>
                 <div className="flex items-center gap-3">
                   <span className={`w-[42px] h-[42px] rounded-[14px] grid place-items-center shrink-0 ${TONE[d.tone].tile}`}><d.Icon size={21} aria-hidden /></span>
                   <div className="flex-1 min-w-0">
@@ -118,10 +122,10 @@ export default function Rhythm() {
                     <div className="text-[12px] text-muted truncate">{tr(d.sub)}</div>
                   </div>
                   {s.on
-                    ? <motion.button whileTap={{ scale: 0.94 }} onClick={() => { haptic(); setPicking(d.id); }} aria-label={tr('rhythm.callAt', { slot: tr(d.title), time: at(s.time) })} aria-haspopup="dialog"
+                    ? <motion.button whileTap={{ scale: 0.94 }} onClick={(e) => { e.stopPropagation(); haptic(); setPicking(d.id); setCustom(true); }} aria-label={tr('rhythm.callAt', { slot: tr(d.title), time: at(s.time) })} aria-haspopup="dialog"
                         className="shrink-0 min-h-[44px] px-3 rounded-[13px] bg-cyan/10 text-cyan font-display font-extrabold text-[14px] tabular-nums">{at(s.time)}</motion.button>
                     : <span className="shrink-0 px-2.5 py-1.5 rounded-[11px] bg-ink/5 font-display font-extrabold text-[13px] text-muted">{tr('rhythm.off')}</span>}
-                  <Toggle on={s.on} onChange={(v) => { patch(d.id, { on: v }); if (v) turnedOn(); }} label={tr('rhythm.call', { slot: tr(d.title) })} />
+                  <span onClick={(e) => e.stopPropagation()} className="shrink-0"><Toggle on={s.on} onChange={(v) => { patch(d.id, { on: v }); if (v) turnedOn(); }} label={tr('rhythm.call', { slot: tr(d.title) })} /></span>
                 </div>
               </motion.div>
             );
@@ -152,8 +156,22 @@ export default function Rhythm() {
         </motion.div>
       </motion.div>
 
-      <Sheet open={!!picking} onClose={() => setPicking(null)} title={pickDef ? tr('rhythm.callTime', { slot: tr(pickDef.title) }) : undefined}>
-        {pickDef && pickSlot && (
+      <Sheet open={!!picking} onClose={() => { setPicking(null); setCustom(false); }} title={pickDef ? tr('rhythm.callTime', { slot: tr(pickDef.title) }) : undefined}>
+        {pickDef && pickSlot && custom && (
+          <div className="flex justify-center gap-2 mb-4" role="group" aria-label={tr('rhythm.callTime', { slot: tr(pickDef.title) })}>
+            {pickDef.times.map((t) => (
+              <button key={t} onClick={() => { haptic(); patch(pickDef.id, { time: t }); setPicking(null); setCustom(false); turnedOn(); }}
+                className={`min-h-[40px] px-3.5 rounded-full border-2 font-display font-extrabold text-[14px] tabular-nums ${pickSlot.time === t ? 'bg-cyan/10 border-cyan text-cyan' : 'border-ink/10 text-ink'}`}>{at(t)}</button>
+            ))}
+          </div>
+        )}
+        {pickDef && pickSlot && custom && (
+          <TimePicker key={pickDef.id} value={pickSlot.time}
+            labels={{ am: tr('rhythm.am'), pm: tr('rhythm.pm'), hour: tr('rhythm.hour'), minute: tr('rhythm.minute'), done: tr('rhythm.keepTime'), cancel: tr('rhythm.cancel') }}
+            onDone={(v) => { patch(pickDef.id, { time: v }); setPicking(null); setCustom(false); turnedOn(); }}
+            onCancel={() => { setPicking(null); setCustom(false); }} />
+        )}
+        {pickDef && pickSlot && !custom && (
           <div className="flex flex-col gap-2 pb-2" role="radiogroup" aria-label={tr('rhythm.callTime', { slot: tr(pickDef.title) })}>
             {pickDef.times.map((t) => {
               const on = pickSlot.time === t;
@@ -165,6 +183,18 @@ export default function Rhythm() {
                 </button>
               );
             })}
+            {/* Custom time: opens Bolo's own picker (no typing). A time that is not one of the presets shows here, ticked. */}
+            {(() => {
+              const own = !pickDef.times.includes(pickSlot.time);
+              return (
+                <button data-testid="rhythm-custom" onClick={() => { haptic(); setCustom(true); }}
+                  className={`min-h-[52px] px-4 rounded-[18px] flex items-center justify-between gap-3 border-2 font-display font-extrabold text-[16px] transition-colors ${own ? 'bg-cyan/10 border-cyan text-ink' : 'glass !border-transparent text-ink'}`}>
+                  <span className="flex items-center gap-2.5 tabular-nums"><Clock size={18} className="text-cyan" />{own ? at(pickSlot.time) : tr('rhythm.customTime')}</span>
+                  {own ? <span className="w-7 h-7 rounded-full bg-mint text-bg grid place-items-center"><Check size={15} strokeWidth={3.2} /></span>
+                    : <span className="text-[13px] text-muted font-sans font-semibold">{tr('rhythm.customHint')}</span>}
+                </button>
+              );
+            })()}
           </div>
         )}
       </Sheet>

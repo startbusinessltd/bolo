@@ -87,6 +87,8 @@ function cleanSession(x, keepTranscript) {
   if (typeof o.xpCapped === 'boolean') s.xpCapped = o.xpCapped;
   if (typeof o.measured === 'boolean') s.measured = o.measured;     // FEAT-022: pronunciation and heat were measured from the speech service
   if (typeof o.summary === 'string') s.summary = text(o.summary, 800);
+  if (typeof o.scenario === 'string' && o.scenario) s.scenario = text(o.scenario, 40);      // which role-play (Recap shows its missions)
+  if (Array.isArray(o.missions)) s.missions = o.missions.slice(0, 6).map((m) => m === true);
   put(s, 'wpm', num(o.wpm, 0, 1000));
   if (o.scores !== undefined) { const sc = obj(o.scores); const out = {}; for (const k of ['fluency', 'grammar', 'pronunciation']) put(out, k, num(sc[k])); s.scores = out; }
   if (o.words !== undefined) {
@@ -160,6 +162,18 @@ export function cleanCourse(c) {
   return out;
 }
 
+// B7 Learning Studio progress: the same rules as cleanStudio in src/lib/studio/book.ts. Worst case about 100 KB.
+const STUDIO_LABS = ['grammar', 'reading', 'writing', 'dictionary', 'path'], STUDIO_ITEMS_CAP = 300;
+/** { lab: { itemId (1-60 chars, no control chars): best score 0-100 } }, at most 300 newest items per lab */
+export function cleanStudio(v) {
+  const o = obj(v); const out = {};
+  for (const lab of STUDIO_LABS) {
+    const items = Object.entries(obj(o[lab])).filter(([k, n]) => k.length > 0 && k.length <= 60 && !/[\u0000-\u001f]/.test(k) && isNum(n)).slice(-STUDIO_ITEMS_CAP);
+    if (items.length) out[lab] = Object.fromEntries(items.map(([k, n]) => [k, clamp(Math.round(n), 0, 100)]));
+  }
+  return out;
+}
+
 /** Everything the app may store, cut to type and size. Unknown keys are gone; a missing key stays missing. */
 export function cleanUserData(d) {
   const o = obj(d); const out = { v: 1 };
@@ -184,6 +198,7 @@ export function cleanUserData(d) {
     out.sessions = raw.flatMap((s, i) => { const c = cleanSession(s, newest.has(i)); return c ? [c] : []; });
   }
   if (o.course !== undefined && o.course !== null && typeof o.course === 'object' && !Array.isArray(o.course)) out.course = cleanCourse(o.course);
+  if (o.studio !== undefined && o.studio !== null && typeof o.studio === 'object' && !Array.isArray(o.studio)) out.studio = cleanStudio(o.studio);
   return out;
 }
 

@@ -161,6 +161,18 @@ const audioUpload = (req, res, next) => upload.single('audio')(req, res, (err) =
   if (err.code === 'LIMIT_FILE_SIZE') return res.status(413).json({ error: 'TOO_LARGE' });
   res.status(400).json({ error: 'BAD_REQUEST' });
 });
+// Speech hints (Whisper-style prompt): the service copies the spelling and style it sees. Never sent as a "target".
+const STT_HINTS = {
+  hi: 'नमस्ते, मेरा नाम अंकित है। मैं दिल्ली से हूँ और अंग्रेज़ी सीख रहा हूँ।',
+  en: 'Hello, I am Ankit from Delhi. Main English seekh raha hoon. Priya, Rahul, Sneha, Mumbai, Bengaluru, Chennai.',
+};
+const sttHint = (lang) => STT_HINTS[lang] || (!lang || lang === 'auto' ? STT_HINTS.en : '');
+/** On silence or noise a Whisper model can "hear" its own prompt: such a transcript is dropped. */
+function echoOfPrompt(said, prompt) {
+  const norm = (x) => String(x || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const a = norm(said); const p = norm(prompt);
+  return !!a && !!p && a.split(' ').length >= 3 && p.includes(a);
+}
 app.post('/api/stt', guard, limit('stt', 60), sttReady, daily('stt'), audioUpload, async (req, res) => {
   if (!req.file) return res.status(400).json({ error: 'NO_AUDIO' });
   const body = obj(req.body);                                 // multipart fields: strings, but a client can also send lang[x]=1
@@ -169,10 +181,12 @@ app.post('/api/stt', guard, limit('stt', 60), sttReady, daily('stt'), audioUploa
   // say -> also { pron } graded word by word (server/pron.js). The target is never given to the provider as a prompt.
   const target = text(body.target, 300).trim(); const detail = body.detail === '1' || !!target;
   // providers, order and fallback: server/ai/ (AI_STT_PROVIDERS); the reason for a failure is in the server log (stt failed: ...)
-  const r = await ai.transcribe({ audioBuffer: req.file.buffer, mime: req.file.mimetype || 'audio/webm', language: lang, prompt, detail, task: 'stt' });
+  // No prompt from the app: a short Indian English / Hinglish example, so names, places and mixed Hindi-English are spelled right.
+  const usedPrompt = prompt || (target ? '' : sttHint(lang));   // a pronunciation check gets no hint: the grade must show what was really said
+  const r = await ai.transcribe({ audioBuffer: req.file.buffer, mime: req.file.mimetype || 'audio/webm', language: lang, prompt: usedPrompt, detail, task: 'stt' });
   if (!r.ok) { noteAiTrouble(); return res.status(502).json({ error: 'STT_FAILED' }); }
   res.setHeader('Server-Timing', `stt;dur=${r.totalMs}`);      // FEAT-001 timing: provider time only, never text
-  const out = { text: text(r.text, 20000).trim() };
+  const out = { text: echoOfPrompt(r.text, usedPrompt) ? '' : text(r.text, 20000).trim() };
   if (detail) {
     const heard = wordsFromStt(r.json || { text: out.text });
     out.words = heard.map((h) => ({ w: h.w, p: h.p }));

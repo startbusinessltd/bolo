@@ -1,11 +1,12 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Ban, BarChart3, ChevronLeft, ChevronRight, ExternalLink, Eye, HeartHandshake, LifeBuoy, Loader2, Lock, Mic, PhoneCall, RotateCcw, ShieldCheck, Trophy, UserRoundPen } from 'lucide-react';
+import { Ban, BarChart3, Brain, ChevronLeft, Download, ChevronRight, ExternalLink, Eye, HeartHandshake, LifeBuoy, Loader2, Lock, Mic, PhoneCall, RotateCcw, ShieldCheck, Trophy, UserRoundPen } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button, Pill, Screen, Skeleton, Toggle, goBack, item, stagger } from '@/components/ui';
 import { api, type PublicUser } from '@/lib/api';
-import { LEGAL } from '@/lib/config';
+import { Capacitor } from '@capacitor/core';
+import { LEGAL, apiUrl } from '@/lib/config';
 import { eventsBuildOff, eventsEnabled, setEventsConsent, syncEventsConsent } from '@/lib/events';
 import { haptic, measuredLevel, useStore, type Privacy as PrivacyPrefs } from '@/lib/store';
 import { translate, uiLangFor, type Key, type Params } from '@/lib/i18n';
@@ -61,6 +62,37 @@ export default function Privacy() {
     setImproveBusy(false);
     setImprove(eventsEnabled());
     setImproveMsg(!ok ? 'Saved on this phone. Bolo will tell its server next time you are online.' : v ? 'Thank you. Usage counting is on again.' : 'Turned off. What Bolo had counted about you is deleted.');
+  };
+
+  // A8 "Kai remembers me": the server's switch is the truth (read on open); off also clears this phone's list
+  const remember = useStore((s) => s.settings.remember !== false);
+  const [memBusy, setMemBusy] = useState(false);
+  const [memMsg, setMemMsg] = useState('');
+  useEffect(() => { if (!minor) api.memory().then((r) => { if (alive.current && typeof r.off === 'boolean') useStore.getState().setSettings({ remember: !r.off }); }).catch(() => {}); }, [minor]);
+  const changeRemember = async (v: boolean) => {
+    setMemBusy(true); setMemMsg('');
+    try {
+      await api.memorySwitch(v);
+      const st = useStore.getState();
+      st.setSettings({ remember: v });
+      if (!v) st.set({ memory: [], forgotten: [...st.forgotten, ...st.memory].slice(-50) });
+      if (alive.current) setMemMsg(v ? 'Kai will remember helpful things from your talks again.' : 'Done. Kai forgot everything and will not remember anything new.');
+    } catch { if (alive.current) setMemMsg('Could not change this. Please check your internet and try again.'); }
+    if (alive.current) setMemBusy(false);
+  };
+  // A8 "Download my data": the server's file. In the phone app it opens in the phone's browser through a one-time link.
+  const [dlBusy, setDlBusy] = useState(false);
+  const [dlMsg, setDlMsg] = useState('');
+  const download = async () => {
+    haptic(); setDlBusy(true); setDlMsg('');
+    try {
+      const { path } = await api.exportLink();
+      const url = apiUrl(path);
+      if (Capacitor.isNativePlatform()) window.open(url, '_blank');
+      else { const a = document.createElement('a'); a.href = url; a.download = 'bolo-data.json'; document.body.appendChild(a); a.click(); a.remove(); }
+      if (alive.current) setDlMsg('Your file bolo-data.json is downloading. The link works once, for 5 minutes.');
+    } catch { if (alive.current) setDlMsg('Could not get your file. Please check your internet and try again.'); }
+    if (alive.current) setDlBusy(false);
   };
 
   const loadBlocks = useCallback(async () => {
@@ -179,6 +211,31 @@ export default function Privacy() {
             )}
             <a href={LEGAL.privacy} target="_blank" rel="noopener noreferrer" className="min-h-[44px] inline-flex items-center gap-1.5 text-[14px] font-bold text-cyan self-start">Privacy policy<ExternalLink size={15} aria-hidden /></a>
           </section>
+        </motion.div>
+
+        {/* A8: memory consent and a copy of your data */}
+        <motion.h2 variants={item} className="eyebrow px-1 mt-3">Your data</motion.h2>
+        <motion.div variants={item}>
+          <div className="glass rounded-[22px] min-h-[72px] px-4 py-3 flex items-center gap-3.5" data-testid="memory-switch">
+            <span className="w-11 h-11 rounded-full grid place-items-center shrink-0 bg-violet/15 text-violet"><Brain size={19} aria-hidden /></span>
+            <div className="flex-1 min-w-0">
+              <div className="font-display font-extrabold text-[15px] leading-tight">Kai remembers me</div>
+              <div className="text-[13px] text-muted mt-0.5">{minor ? 'Off in safe mode: nothing is remembered' : memBusy ? 'Saving' : remember ? 'Your tutor remembers helpful things you said (never phone numbers or addresses)' : 'Your tutor remembers nothing between talks'}</div>
+            </div>
+            {minor ? <LockedSwitch label="Kai remembers me" /> : <Toggle on={remember} onChange={(v) => { if (!memBusy) void changeRemember(v); }} label="Kai remembers me" />}
+          </div>
+          {memMsg && <p role="status" className="text-[13px] text-muted px-1 mt-1.5">{memMsg}</p>}
+        </motion.div>
+        <motion.div variants={item}>
+          <button onClick={() => { if (!dlBusy) void download(); }} data-testid="download-data" className="glass w-full rounded-[22px] min-h-[72px] px-4 py-3 flex items-center gap-3.5 text-left">
+            <span className="w-11 h-11 rounded-full grid place-items-center shrink-0 bg-cyan/10 text-cyan">{dlBusy ? <Loader2 size={19} className="animate-spin" aria-hidden /> : <Download size={19} aria-hidden />}</span>
+            <span className="flex-1 min-w-0">
+              <span className="block font-display font-extrabold text-[15px] leading-tight">Download my data</span>
+              <span className="block text-[13px] text-muted mt-0.5">One file with everything Bolo keeps about you</span>
+            </span>
+            <ChevronRight size={18} className="text-dim shrink-0" aria-hidden />
+          </button>
+          {dlMsg && <p role="status" className="text-[13px] text-muted px-1 mt-1.5">{dlMsg}</p>}
         </motion.div>
 
         <motion.h2 variants={item} className="eyebrow px-1 mt-3">Sharing</motion.h2>

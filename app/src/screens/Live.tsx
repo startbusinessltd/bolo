@@ -5,13 +5,14 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { MiniOrb, Orb } from '@/components/Orb';
 import { Button, Chip, IconButton, Img, Pill, Screen, Sheet, Title, Wave, spring } from '@/components/ui';
 import type { Teach } from '@/lib/api';
-import { SCENARIOS, companionById, langByCode, scenarioById } from '@/lib/data';
+import { findScenario } from '@/lib/course/path';
+import { SCENARIOS, coachById, companionById, langByCode } from '@/lib/data';
 import { logEvent } from '@/lib/events';
 import { haptic, useStore, type Correction, type Session, type Turn } from '@/lib/store';
 import { micLevel, micProblem, releaseMic, useConversation } from '@/lib/voice';
 import { ExplainSheet, NATIVE_FONT } from './parts/CoreExplainSheet';
 import { CorrectionCard, CorrectionModeSheet, TeachCard, cleanTeach } from './parts/TutorParts';
-import { useT } from '@/lib/i18n';
+import { useT, type Key } from '@/lib/i18n';
 
 const mmss = (s: number) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 /** A talk counts once the tutor has answered the learner at least once (a line that never got an answer is not a talk). */
@@ -33,13 +34,14 @@ export default function Live() {
 
   const mode: 'chat' | 'scenario' = params.get('mode') === 'scenario' ? 'scenario' : 'chat';
   const scenarioId = params.get('scenario') || '';
-  const scenario = mode === 'scenario' ? (SCENARIOS.some((s) => s.id === scenarioId) ? scenarioById(scenarioId) : SCENARIOS[0]) : null;
+  const scenario = mode === 'scenario' ? (findScenario(scenarioId) ?? SCENARIOS[0]) : null;
   const topic = (params.get('topic') || '').trim();
   const difficulty = params.get('difficulty') || 'normal';
   const mood = params.get('mood') || 'friendly';
   const companion = companionById(params.get('companion') || scenario?.companionId || storeCompanionId);
-  const topicLabel = scenario ? scenario.title : topic || 'Free talk';   // stored with the talk (English); shown translated below
-  const shownTopic = scenario ? scenario.title : topic || tl('live.freeTalk');
+  const coach = mode === 'chat' ? coachById(params.get('coach')) : null;   // tutor mode for this call (Tutor screen)
+  const topicLabel = scenario ? scenario.title : coach ? coach.title : topic || 'Free talk';   // stored with the talk (English); shown translated below
+  const shownTopic = scenario ? scenario.title : coach ? tl(`coach.${coach.id}` as Key) : topic || tl('live.freeTalk');
 
   // Built once per call so the tutor brief does not shift mid-conversation.
   const context = useMemo(() => {
@@ -47,8 +49,8 @@ export default function Live() {
       return `Roleplay. Setting: ${scenario.place}. You play: ${scenario.ai}. The learner plays: ${scenario.you}. Their missions: ${scenario.missions.join('; ')}. Difficulty: ${difficulty}. Your mood: ${mood}. Stay in the roleplay; open the scene yourself.`;
     }
     const mem = useStore.getState().memory[0];
-    return [topic ? `Topic: ${topic}.` : '', mem ? `You remember this about the learner: ${mem}. You may bring it up naturally.` : ''].filter(Boolean).join(' ');
-  }, [scenario, topic, difficulty, mood]);
+    return [coach ? coach.brief : '', topic ? `Topic: ${topic}.` : '', mem ? `You remember this about the learner: ${mem}. You may bring it up naturally.` : ''].filter(Boolean).join(' ');
+  }, [scenario, topic, difficulty, mood, coach]);
 
   // A reply can carry a short lesson when the learner asked a language question.
   const [teach, setTeach] = useState<Teach | null>(null);
@@ -96,7 +98,7 @@ export default function Live() {
   /** Keep a finished talk: the recap, "Recent talks" and the XP event (lib/sync.ts) all start from this. */
   const keep = (turns: Turn[], seconds: number): string => {
     const id = String(Date.now());
-    const session: Session = { id, date: Date.now(), seconds, companionId: companion.id, topic: topicLabel, kind: mode, transcript: turns, xp: seconds >= 30 ? Math.round((seconds / 60) * 5) + 10 : 0 };   // this phone's estimate only (the server gives nothing under 30 s)
+    const session: Session = { id, date: Date.now(), seconds, companionId: companion.id, topic: topicLabel, kind: mode, ...(scenario ? { scenario: scenario.id, missions: scenario.missions.map((_, i) => missionsDone[i] === true) } : {}), transcript: turns, xp: seconds >= 30 ? Math.round((seconds / 60) * 5) + 10 : 0 };   // this phone's estimate only (the server gives nothing under 30 s)
     addSession(session);
     return id;
   };

@@ -235,7 +235,7 @@ export function recordEvent(mobile, ev, now = Date.now(), lookup = callFor) {
 }
 
 // ---------------------------------------------------------------- 7-day plan
-const SCENARIO = { career: ['job-interview', 'Job interview practice'], travel: ['airport-check-in', 'At the airport'], exams: ['speaking-test', 'Speaking test warm-up'], relationships: ['meeting-new-people', 'Meeting new people'], culture: ['festival-chat', 'Talking about festivals'] };
+const SCENARIO = { student: ['group-discussion', 'Group discussion practice'], jobseeker: ['hr-round', 'HR round: tell me about yourself'], professional: ['team-standup', 'Team stand-up meeting'], daily: ['shopping-trip', 'Shopping at a store'], career: ['job-interview', 'Job interview practice'], travel: ['airport-check-in', 'At the airport'], exams: ['speaking-test', 'IELTS speaking warm-up'], relationships: ['meeting-new-people', 'Meeting new people'], culture: ['festival-chat', 'Talking about festivals'] };
 const FOCUS_WORDS = { vocabulary: 'vocabulary', grammar: 'grammar', pronunciation: 'pronunciation', listening: 'listening', speaking: 'speaking', conversation: 'conversation' };
 
 /** The skill with the lowest accuracy so far (needs at least 3 answers), or null. */

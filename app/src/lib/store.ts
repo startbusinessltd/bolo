@@ -5,6 +5,7 @@ import { EXPLAIN_LANGS, type LangCode } from './data';
 import type { ProgressEvent } from './api';
 import { LESSON_ID_RE, UNIT_ID_RE, ITEM_ID_RE, MISSES_CAP, type CourseProgress, type LessonDone } from './course/types';
 import { cleanCourse, emptyCourse, LESSON_SECS_MAX } from './course/progress';
+import { cleanStudio, type Book } from './studio/book';
 import { boxOf, cleanCard, fromBox, graduated, newCard, review, type Grade, type SrsCard } from './srs';
 
 export interface Correction { wrong: string; right: string; note: string; /** a more natural alternative */ better?: string; /** pronunciation tip */ say?: string; }
@@ -54,6 +55,8 @@ export interface Session {
   credited?: number;
   /** the server said today's XP limit held back some or all of this talk's XP (`capped` in its answer) */
   xpCapped?: boolean;
+  /** role-plays: the scenario id and which of its missions were done in the call (Recap shows them) */
+  scenario?: string; missions?: boolean[];
 }
 export interface Dna {
   level: string; rangeLow: string; rangeHigh: string; confidence: number;
@@ -72,6 +75,10 @@ export interface Settings {
   /** FEAT-005 v2: reminder time "HH:MM" chosen in Profile; '' = learned from when the learner usually practises (default 19:00) */
   remindTime: string;
   theme: 'dark' | 'light' | 'auto';
+  /** A8: bigger text for easier reading (this phone only, like the theme) */
+  textSize: 'normal' | 'large' | 'xl';
+  /** A8: "Kai remembers me" (Privacy). Off = nothing new is remembered on this phone; the server keeps nothing either. */
+  remember: boolean;
 }
 
 interface State {
@@ -129,6 +136,8 @@ interface State {
   pendingCelebration: null | { kind: 'streak' | 'level' | 'mission' | 'game' | 'lesson'; title: string; sub: string; xp: number; /** a course lesson's stars (0-3), kind 'lesson' only */ stars?: number };
   /** FEAT-021 course progress (synced in the cloud document; cleaned by course/progress.ts cleanCourse and the server's cleanCourse) */
   course: CourseProgress;
+  /** B7 Learning Studio progress: lab -> item -> best score (synced in the cloud document; cleaned by studio/book.ts cleanStudio and the server's cleanStudio) */
+  studio: Book;
   /** FEAT-005 v2: start times (ms) of recent practice, newest first, at most 40, on this phone only: the reminder time is learned from them */
   practiceTimes: number[];
   // actions
@@ -226,12 +235,13 @@ const initial = {
   companionId: 'kai',
   slots: [{ id: 'morning', on: true, time: '08:00' }, { id: 'lunch', on: true, time: '13:00' }, { id: 'night', on: false, time: '21:30' }] as Slot[],
   dailyGoal: 10,
-  settings: { correctionStyle: 'balanced', correctionMode: 'after', speed: 1, subtitles: true, emotionAdaptive: true, haptics: true, smartReminders: true, streakReminder: true, remindTime: '', theme: 'light' } as Settings,
+  settings: { correctionStyle: 'balanced', correctionMode: 'after', speed: 1, subtitles: true, emotionAdaptive: true, haptics: true, smartReminders: true, streakReminder: true, remindTime: '', theme: 'light', textSize: 'normal', remember: true } as Settings,
   plan: (PLAY_BUILD ? 'pro' : 'free') as 'free' | 'pro' | 'family',
   xp: 0, streak: 0, lastActiveDay: '', minutesToday: 0, todayKey: dayKey(),
   sessions: [] as Session[], vocab: [] as VocabCard[], memory: [] as string[], mastered: [] as string[], fixes: [] as FixCard[],
   storyProgress: 0, pendingCelebration: null as State['pendingCelebration'],
   course: emptyCourse(),
+  studio: {} as Book,
   practiceTimes: [] as number[],
 };
 
@@ -278,6 +288,7 @@ function sane(p: Partial<State>): Partial<State> {
   if (Array.isArray(out.vocab)) out.vocab = (out.vocab as VocabCard[]).filter((x) => x && typeof x.word === 'string').map(withSrs);
   if (Array.isArray(out.fixes)) out.fixes = cleanFixes(out.fixes);
   if ('course' in out) out.course = cleanCourse(out.course);
+  if ('studio' in out) out.studio = cleanStudio(out.studio);
   return out as Partial<State>;
 }
 
@@ -362,7 +373,7 @@ export const useStore = create<State>()(
       reset: (keepDevice = false) => {
         const s = get();
         setAuthToken('');
-        set({ ...initial, course: emptyCourse(), todayKey: dayKey(), ...(keepDevice ? { micGranted: s.micGranted, settings: { ...initial.settings, theme: s.settings.theme, haptics: s.settings.haptics } } : {}) });
+        set({ ...initial, course: emptyCourse(), studio: {}, todayKey: dayKey(), ...(keepDevice ? { micGranted: s.micGranted, settings: { ...initial.settings, theme: s.settings.theme, haptics: s.settings.haptics, textSize: s.settings.textSize } } : {}) });
       },
     }),
     { name: 'bolo-v1', merge: (saved, cur) => { const p = sane((saved || {}) as Partial<State>); return { ...cur, ...p, settings: { ...cur.settings, ...(p.settings || {}) }, privacy: { ...cur.privacy, ...(p.privacy || {}) }, ...(PLAY_BUILD ? { plan: 'pro' as const } : {}) }; } },

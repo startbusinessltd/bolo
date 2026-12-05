@@ -1,12 +1,12 @@
 // Shared bits for the Explore / Play screens: icon lookup and small token-based building blocks.
 import { motion } from 'framer-motion';
-import { BedDouble, Briefcase, ChevronLeft, CircleHelp, Coffee, Crown, Handshake, Heart, Link2, Plane, Presentation, Sparkles, Stethoscope, Swords, Wind, type LucideIcon } from 'lucide-react';
+import { BedDouble, Briefcase, ChevronLeft, CircleHelp, Coffee, Crown, GraduationCap, Handshake, Heart, Link2, MessagesSquare, Phone, Plane, Presentation, ShoppingBag, Signpost, Sparkles, Stethoscope, Swords, Users, Wind, type LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Img, Pill, spring } from '@/components/ui';
 import { PLAY_BUILD } from '@/lib/config';
 import { haptic } from '@/lib/store';
 
-const ICONS: Record<string, LucideIcon> = { Briefcase, Plane, Stethoscope, Handshake, Coffee, BedDouble, Presentation, Heart, Link2, HelpCircle: CircleHelp, Wind, Swords };
+const ICONS: Record<string, LucideIcon> = { Briefcase, Plane, Stethoscope, Handshake, Coffee, BedDouble, Presentation, Heart, Link2, HelpCircle: CircleHelp, Wind, Swords, GraduationCap, Phone, ShoppingBag, Signpost, Users, MessagesSquare };
 /** lucide icon for a catalogue `icon` string (falls back to Sparkles). */
 export const iconFor = (name: string): LucideIcon => ICONS[name] ?? Sparkles;
 

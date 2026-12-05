@@ -6,7 +6,9 @@
 export const TASKS = ['chat', 'assess', 'analyze', 'explain', 'plan', 'generate', 'missions'];
 
 const BUILTIN = {
-  groq: { baseUrl: 'https://api.groq.com/openai/v1', keyEnv: 'GROQ_API_KEY', model: 'openai/gpt-oss-120b', sttModel: 'whisper-large-v3-turbo', jsonMode: 'response_format', extra: { reasoning_effort: 'low' }, extraOnlyFor: /gpt-oss/i },
+  groq: { baseUrl: 'https://api.groq.com/openai/v1', keyEnv: 'GROQ_API_KEY', model: 'openai/gpt-oss-120b', sttModel: 'whisper-large-v3', jsonMode: 'response_format', extra: { reasoning_effort: 'low' }, extraOnlyFor: /gpt-oss/i },
+  // speech only (paid key): gpt-4o-transcribe hears accents and Hinglish best. Used only when listed in AI_STT_PROVIDERS and OPENAI_API_KEY is set.
+  openai: { baseUrl: 'https://api.openai.com/v1', keyEnv: 'OPENAI_API_KEY', model: 'gpt-4o-mini', sttModel: 'gpt-4o-transcribe', jsonMode: 'response_format', extra: {} },
   openrouter: { baseUrl: 'https://openrouter.ai/api/v1', keyEnv: 'OPENROUTER_API_KEY', model: 'google/gemma-4-31b-it:free', sttModel: '', jsonMode: 'none', extra: {} },
 };
 export const DEFAULT_CHAT = 'groq,openrouter';

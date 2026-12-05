@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Aurora, Chip, EmptyState, Img, Screen, Wave, item, spring, stagger } from '@/components/ui';
 import { useOldServer } from '@/components/Safety';
-import { COMPANIONS, GAMES, GOALS, HERO, SCENARIOS, STORY, type Scenario } from '@/lib/data';
+import { COMPANIONS, GAMES, GOALS, HERO, SCENARIOS, STORY, scenariosFor, type Scenario } from '@/lib/data';
 import { haptic, useStore } from '@/lib/store';
 import { api } from '@/lib/api';
 import { ensureMic, listenOnce, stopListening } from '@/lib/voice';
@@ -56,9 +56,9 @@ export default function Explore() {
   const companions = COMPANIONS.filter((c) => hit(c.name, c.role, 'companion tutor', ...c.tags, ...c.topics));
   const storyOn = hit(STORY.title, STORY.blurb, 'story stories drama episode', ...STORY.episodes.map((e) => e.title));
 
+  const best = scenariosFor(goals)[0];
   const goalMatches = SCENARIOS.filter((s) => goals.includes(s.goal));
-  const best = (goalMatches.length ? goalMatches : SCENARIOS)[0];
-  const goalLabel = GOALS.find((g) => g.id === goals[0])?.label;
+  const goalLabel = GOALS.find((g) => goals.includes(g.id))?.label;
   // For you: the best match first (unless searching), then the other scenarios
   const searching = words.length > 0;
   const ordered = searching ? scenarios : [best, ...scenarios.filter((s) => s.id !== best.id)];

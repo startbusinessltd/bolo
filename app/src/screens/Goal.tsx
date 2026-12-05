@@ -1,14 +1,20 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Briefcase, Check, Clapperboard, GraduationCap, Heart, MessageCircle, Plane, Target, type LucideIcon } from 'lucide-react';
+import { ArrowRight, Briefcase, Check, Clapperboard, GraduationCap, Heart, MessageCircle, Plane, Presentation, ShoppingBag, Target, type LucideIcon } from 'lucide-react';
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Aurora, Button, Screen, item, spring, stagger } from '@/components/ui';
-import { EXPLAIN_LANGS, GOALS, langByCode, type LangCode } from '@/lib/data';
+import { EXPLAIN_LANGS, GOALS, LEARNER_TYPES, isLearnerType, langByCode, learnerTypeOf, type LangCode, type LearnerType } from '@/lib/data';
 import { haptic, useStore } from '@/lib/store';
 import { useT, type Key } from '@/lib/i18n';
 import { Heading, SectionLabel, StepBar } from './parts/OnboardParts';
 
-const ICONS: Record<string, LucideIcon> = { Briefcase, Plane, GraduationCap, MessageCircle, Clapperboard, Heart };
+const ICONS: Record<string, LucideIcon> = { Briefcase, Plane, GraduationCap, MessageCircle, Clapperboard, Heart, Presentation, ShoppingBag };
+const TYPE_LABEL: Record<LearnerType, { title: Key; sub: Key }> = {
+  student: { title: 'goal.who.student', sub: 'goal.who.studentSub' },
+  jobseeker: { title: 'goal.who.jobseeker', sub: 'goal.who.jobseekerSub' },
+  professional: { title: 'goal.who.professional', sub: 'goal.who.professionalSub' },
+  daily: { title: 'goal.who.daily', sub: 'goal.who.dailySub' },
+};
 // One tint per goal, from the theme accents.
 const TONE: Record<string, { text: string; tile: string; border: string }> = {
   career: { text: 'text-cyan', tile: 'bg-cyan/15 text-cyan', border: 'border-cyan' },
@@ -40,6 +46,14 @@ export default function Goal() {
   // Show what is already saved: the explain language (or the same fallback the language step uses when it clashes) and the saved minutes.
   const explainShown: LangCode = explainLang !== learnLang ? explainLang : (learnLang === 'hi' ? 'en' : 'hi');
   useEffect(() => { if (explainLang === learnLang && explainOptions.includes(explainShown)) set({ explainLang: explainShown }); }, [explainLang, learnLang]); // eslint-disable-line react-hooks/exhaustive-deps
+  // "I am a ...": one choice; it also ticks that learner's usual goals (they can still change the goal tiles below)
+  const type = learnerTypeOf(goals);
+  const pickType = (id: LearnerType) => {
+    haptic();
+    const def = LEARNER_TYPES.find((x) => x.id === id)?.goals ?? [];
+    const rest = goals.filter((g) => !isLearnerType(g));
+    set({ goals: [id, ...rest, ...def.filter((g) => !rest.includes(g))] });
+  };
   const minutes = INTENSITY.some((o) => o.value === dailyGoal) ? dailyGoal : intensity;
 
   return (
@@ -48,6 +62,26 @@ export default function Goal() {
       <motion.div variants={stagger} initial="hidden" animate="show" className="pb-6">
         <StepBar step={2} />
         <Heading lead={t('goal.lead')}>{t.rich('goal.title', { name: learnName })}</Heading>
+
+        <motion.div variants={item} className="mb-5">
+          <SectionLabel>{t('goal.whoTitle')}</SectionLabel>
+          <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label={t('goal.whoTitle')} data-testid="learner-type">
+            {LEARNER_TYPES.map((x) => {
+              const Icon = ICONS[x.icon] ?? Target;
+              const on = type === x.id;
+              return (
+                <motion.button key={x.id} whileTap={{ scale: 0.96 }} transition={spring} role="radio" aria-checked={on} onClick={() => pickType(x.id)} data-type={x.id}
+                  className={`min-h-[64px] px-3 py-2.5 rounded-[18px] border-2 flex items-center gap-2.5 text-left transition-colors ${on ? 'bg-surface border-cyan shadow-[var(--card-shadow)]' : 'glass !border-transparent'}`}>
+                  <span className={`w-9 h-9 shrink-0 rounded-xl grid place-items-center ${on ? 'bg-cyan text-white' : 'bg-cyan/10 text-cyan'}`}><Icon size={19} strokeWidth={2.3} /></span>
+                  <span className="min-w-0">
+                    <span className="block font-display font-extrabold text-[14px] text-ink leading-tight">{t(TYPE_LABEL[x.id].title)}</span>
+                    <span className="block text-[11.5px] text-muted leading-snug [html[lang=hi]_&]:text-[13px]">{t(TYPE_LABEL[x.id].sub)}</span>
+                  </span>
+                </motion.button>
+              );
+            })}
+          </div>
+        </motion.div>
 
         <motion.div variants={item} className="grid grid-cols-3 gap-2">
           {GOALS.map((g) => {

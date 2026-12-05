@@ -1,4 +1,5 @@
 // Account deletion and data export (Google Play data-deletion rule, India's DPDP Act), and the crash-report intake.
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { allUsers, exportUser, flushUsers, hasUser, limit, removeUser, requireAuth } from './auth.js';
@@ -48,6 +49,9 @@ export async function deleteAccount(mobile) {
   return { ok: true };
 }
 
+/** One-time export links: code -> { mobile, until } (memory only; a restart simply expires them). */
+const exportLinks = new Map();
+
 export function mountAccount(app) {
   const auth = requireAuth(true);
 
@@ -59,8 +63,25 @@ export function mountAccount(app) {
   });
 
   // A file with everything the server keeps about this account. Nobody else's data, no secrets.
-  app.get('/api/account/export', auth, limit('accexport', 5, 3600000), async (req, res) => {
-    const mobile = req.user.mobile;
+  app.get('/api/account/export', auth, limit('accexport', 5, 3600000), (req, res) => sendExport(req.user.mobile, res));
+  // The phone app cannot save a file from its own WebView: it asks for a one-time link (5 minutes, used once) and opens it
+  // in the phone's browser, which downloads the same file. The link holds a random code only, never the sign-in token.
+  app.post('/api/account/export-link', auth, limit('accexport', 5, 3600000), (req, res) => {
+    const now = Date.now();
+    for (const [k, v] of exportLinks) if (v.until < now) exportLinks.delete(k);
+    const code = crypto.randomBytes(18).toString('base64url');
+    exportLinks.set(code, { mobile: req.user.mobile, until: now + 5 * 60000 });
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({ path: `/api/account/export/file/${code}` });
+  });
+  app.get('/api/account/export/file/:code', limit('accexportfile', 20, 3600000), (req, res) => {
+    const hit = exportLinks.get(String(req.params.code || ''));
+    exportLinks.delete(String(req.params.code || ''));
+    if (!hit || hit.until < Date.now()) return res.status(410).send('This download link has expired. Open Bolo and tap "Download my data" again.');
+    return sendExport(hit.mobile, res);
+  });
+
+  async function sendExport(mobile, res) {
     const community = exportCommunity(mobile);
     const out = {
       exportedAt: new Date().toISOString(),
@@ -90,7 +111,7 @@ export function mountAccount(app) {
     res.setHeader('Content-Disposition', 'attachment; filename="bolo-data.json"');
     res.setHeader('Cache-Control', 'no-store');
     res.send(JSON.stringify(out, null, 2));
-  });
+  }
 
   // ---- crash reports from the app (no sign-in: the app may crash before it has one) ----
   const LOG = path.join(DATA, 'client-errors.jsonl');
