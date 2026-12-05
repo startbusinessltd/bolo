@@ -608,6 +608,10 @@ async function main() {
 
   section('leaderboard, import');
   await ev(B, { kind: 'session', seconds: 600 });
+  // the leaderboard is opt-in (privacy.onLeaderboard starts false): a new account is not listed until it switches it on
+  const lb0 = (await get(A, '/api/leaderboard?range=week')).json;
+  check('a new account is not on the leaderboard until it opts in', !lb0.top.some((r) => r.uid === A.uid) && lb0.me === null, lb0);
+  await post(A, '/api/me', { privacy: { onLeaderboard: true } });
   const lbA = (await get(A, '/api/leaderboard?range=week')).json;
   const rowKeys = ['avatar', 'level', 'rank', 'uid', 'username', 'xp'];
   check('leaderboard rows are exactly {rank, uid, username, avatar, xp, level}', lbA.top.length >= 1 && lbA.top.every((r) => same(Object.keys(r).sort(), rowKeys)), lbA.top[0]);
