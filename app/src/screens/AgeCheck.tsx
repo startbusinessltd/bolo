@@ -2,7 +2,7 @@
 // Tap only, three short steps: the age group (under 13 / 13 to 17 / 18 or older), then a short year list for that group
 // (18 or older picks the decade first), then a month grid. Then the same neutral "Is this right?" check for every answer,
 // so nothing on the screen hints which answer unlocks what. The server works out the age group; this screen never does.
-// Under 13 the server erases the account and the app keeps the band 'under13': this screen then shows a kind refusal,
+// Under the server's minimum age (MIN_AGE, 13 by default, up to 18) the server erases the account and the app keeps the band 'under13': this screen then shows a kind refusal,
 // and the only way on is to clear the account from the phone. For the rest of this browser session the question is not
 // asked again on this device (a new sign-in lands on the refusal too).
 import { motion } from 'framer-motion';
@@ -11,6 +11,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Aurora, Button, Screen, Sheet, item, spring, stagger } from '@/components/ui';
 import { api, ApiError } from '@/lib/api';
+import { minAge } from '@/lib/age';
 import { LEGAL } from '@/lib/config';
 import { haptic, useStore } from '@/lib/store';
 import { clearAccount } from '@/lib/sync';
@@ -112,7 +113,8 @@ function Refused({ erased }: { erased: boolean }) {
       <Aurora />
       <motion.div variants={stagger} initial="hidden" animate="show" className="min-h-full flex flex-col pt-6 pb-6" data-screen="age-refused">
         <motion.div variants={item} className="w-[72px] h-[72px] rounded-[24px] bg-amber/15 text-amber grid place-items-center mb-5" aria-hidden><HeartHandshake size={36} /></motion.div>
-        <Heading lead={t('age.no.lead')}>{t.rich('age.no.title')}</Heading>
+        {/* the server's MIN_AGE (13..18) as it said with the refusal: "Bolo is for ages 18 and up" on an adults-only server */}
+        <Heading lead={t('age.no.lead')}>{minAge() === 13 ? t.rich('age.no.title') : t.rich('ageMin.no.title', { n: minAge() })}</Heading>
         <motion.div variants={item} className="glass rounded-xl3 p-5 flex flex-col gap-3">
           <p className="flex items-start gap-3 text-[15px] text-ink leading-snug [html[lang=hi]_&]:leading-relaxed"><ShieldCheck size={20} className="shrink-0 text-mint mt-0.5" aria-hidden />{t('age.no.kept')}</p>
           <p className="text-[14px] text-muted leading-snug [html[lang=hi]_&]:leading-relaxed">{t('age.no.help')}</p>

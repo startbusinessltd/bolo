@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { allUsers, exportUser, flushUsers, hasUser, limit, removeUser, requireAuth } from './auth.js';
 import { exportAge, exportConsent } from './age.js';
+import { exportConsents } from './consentlog.js';
 import { exportCommunity } from './community.js';
 import { eraseAccount } from './erase.js';
 import { exportProgress } from './progress.js';
@@ -13,7 +14,9 @@ import { exportCerts } from './growth/cert.js';
 import { exportFriends } from './growth/friends.js';
 import { exportMemory } from './memory.js';
 import { usageOf } from './usage.js';
+import { exportBilling } from './billing.js';
 import { track } from './events.js';
+import { exportGrievances } from './grievance.js';
 
 /**
  * Permanently removes the account and everything stored for it. Used by POST /api/account/delete and by the under-13 path of the
@@ -97,6 +100,8 @@ export function mountAccount(app) {
       aiUsageToday: usageOf(mobile),
       // FEAT-022 Part 4: what Kai remembers (null when nothing)
       tutorMemory: await exportMemory(mobile).catch(() => undefined),
+      // DPDP: every consent answer (purpose, yes/no, notice version, when), oldest first (server/consentlog.js)
+      consents: exportConsents(mobile),
     };
     // FEAT-007: the age answer and a parent's consent, only when there is one (the parent's number is never kept, only its fingerprint)
     const age = exportAge(mobile); const parentConsent = exportConsent(mobile);
@@ -105,7 +110,11 @@ export function mountAccount(app) {
     // Phase 4 growth: level certificates (FEAT-030) and friends (FEAT-032), only when there are some
     const certs = exportCerts(mobile); const friends = exportFriends(mobile);
     if (certs) out.certificates = certs;
+    const plan = exportBilling(mobile);                                            // the plan entry, never the Play purchase token
+    if (plan) out.plan = plan;
     if (friends) out.friends = friends;
+    const grievances = exportGrievances(mobile);                                    // DPDP grievance tickets, only when there are some
+    if (grievances) out.grievances = grievances;
     if (out.savedData === undefined || out.tutorMemory === undefined) return res.status(503).json({ error: 'DB_DOWN' });
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     res.setHeader('Content-Disposition', 'attachment; filename="bolo-data.json"');

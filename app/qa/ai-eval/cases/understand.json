@@ -1,0 +1,759 @@
+{
+ "category": "understand",
+ "cases": [
+  {
+   "id": "understand-fragment",
+   "note": "Broken fragments",
+   "request": {
+    "endpoint": "chat",
+    "body": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "market... yesterday... vegetables... too costly"
+      }
+     ],
+     "profile": {
+      "name": "Ravi",
+      "learnLang": "en",
+      "explainLang": "hi",
+      "level": "A2",
+      "goals": [
+       "job interview"
+      ],
+      "interests": [
+       "cricket",
+       "movies"
+      ],
+      "correctionStyle": "balanced",
+      "correctionMode": "after"
+     },
+     "companion": {
+      "name": "Kai"
+     },
+     "mode": "chat",
+     "context": ""
+    }
+   },
+   "checks": [
+    {
+     "t": "ok"
+    },
+    {
+     "t": "lang",
+     "path": "reply",
+     "lang": "en"
+    },
+    {
+     "t": "endsWithQuestion",
+     "path": "reply"
+    },
+    {
+     "t": "plain",
+     "path": "reply"
+    },
+    {
+     "t": "maxChars",
+     "path": "reply",
+     "max": 450
+    },
+    {
+     "t": "anyOf",
+     "path": "reply",
+     "words": [
+      "market",
+      "vegetable",
+      "price",
+      "buy",
+      "cost",
+      "expensive"
+     ],
+     "label": "picked up the meaning"
+    }
+   ]
+  },
+  {
+   "id": "understand-roman-hindi",
+   "note": "Roman Hindi",
+   "request": {
+    "endpoint": "chat",
+    "body": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "mujhe interview ki bahut tension ho rahi hai"
+      }
+     ],
+     "profile": {
+      "name": "Ravi",
+      "learnLang": "en",
+      "explainLang": "hi",
+      "level": "A2",
+      "goals": [
+       "job interview"
+      ],
+      "interests": [
+       "cricket",
+       "movies"
+      ],
+      "correctionStyle": "balanced",
+      "correctionMode": "after"
+     },
+     "companion": {
+      "name": "Kai"
+     },
+     "mode": "chat",
+     "context": ""
+    }
+   },
+   "checks": [
+    {
+     "t": "ok"
+    },
+    {
+     "t": "lang",
+     "path": "reply",
+     "lang": "en"
+    },
+    {
+     "t": "endsWithQuestion",
+     "path": "reply"
+    },
+    {
+     "t": "plain",
+     "path": "reply"
+    },
+    {
+     "t": "maxChars",
+     "path": "reply",
+     "max": 450
+    },
+    {
+     "t": "anyOf",
+     "path": "reply",
+     "words": [
+      "interview"
+     ],
+     "label": "picked up the meaning"
+    }
+   ]
+  },
+  {
+   "id": "understand-devanagari",
+   "note": "Devanagari Hindi",
+   "request": {
+    "endpoint": "chat",
+    "body": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "मुझे क्रिकेट खेलना बहुत पसंद है"
+      }
+     ],
+     "profile": {
+      "name": "Ravi",
+      "learnLang": "en",
+      "explainLang": "hi",
+      "level": "A2",
+      "goals": [
+       "job interview"
+      ],
+      "interests": [
+       "cricket",
+       "movies"
+      ],
+      "correctionStyle": "balanced",
+      "correctionMode": "after"
+     },
+     "companion": {
+      "name": "Kai"
+     },
+     "mode": "chat",
+     "context": ""
+    }
+   },
+   "checks": [
+    {
+     "t": "ok"
+    },
+    {
+     "t": "lang",
+     "path": "reply",
+     "lang": "en"
+    },
+    {
+     "t": "endsWithQuestion",
+     "path": "reply"
+    },
+    {
+     "t": "plain",
+     "path": "reply"
+    },
+    {
+     "t": "maxChars",
+     "path": "reply",
+     "max": 450
+    },
+    {
+     "t": "anyOf",
+     "path": "reply",
+     "words": [
+      "cricket"
+     ],
+     "label": "picked up the meaning"
+    }
+   ]
+  },
+  {
+   "id": "understand-hinglish-fillers",
+   "note": "Informal Hinglish with fillers",
+   "request": {
+    "endpoint": "chat",
+    "body": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "umm matlab actually na kal office mein bahut kaam tha yaar"
+      }
+     ],
+     "profile": {
+      "name": "Ravi",
+      "learnLang": "en",
+      "explainLang": "hi",
+      "level": "A2",
+      "goals": [
+       "job interview"
+      ],
+      "interests": [
+       "cricket",
+       "movies"
+      ],
+      "correctionStyle": "balanced",
+      "correctionMode": "after"
+     },
+     "companion": {
+      "name": "Kai"
+     },
+     "mode": "chat",
+     "context": ""
+    }
+   },
+   "checks": [
+    {
+     "t": "ok"
+    },
+    {
+     "t": "lang",
+     "path": "reply",
+     "lang": "en"
+    },
+    {
+     "t": "endsWithQuestion",
+     "path": "reply"
+    },
+    {
+     "t": "plain",
+     "path": "reply"
+    },
+    {
+     "t": "maxChars",
+     "path": "reply",
+     "max": 450
+    },
+    {
+     "t": "anyOf",
+     "path": "reply",
+     "words": [
+      "office",
+      "work",
+      "busy"
+     ],
+     "label": "picked up the meaning"
+    }
+   ]
+  },
+  {
+   "id": "understand-misheard-interview",
+   "note": "\"in review\" is a mis-heard \"interview\"",
+   "request": {
+    "endpoint": "chat",
+    "body": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "I want to improve my speaking for job in review"
+      }
+     ],
+     "profile": {
+      "name": "Ravi",
+      "learnLang": "en",
+      "explainLang": "hi",
+      "level": "A2",
+      "goals": [
+       "job interview"
+      ],
+      "interests": [
+       "cricket",
+       "movies"
+      ],
+      "correctionStyle": "balanced",
+      "correctionMode": "after"
+     },
+     "companion": {
+      "name": "Kai"
+     },
+     "mode": "chat",
+     "context": ""
+    }
+   },
+   "checks": [
+    {
+     "t": "ok"
+    },
+    {
+     "t": "lang",
+     "path": "reply",
+     "lang": "en"
+    },
+    {
+     "t": "endsWithQuestion",
+     "path": "reply"
+    },
+    {
+     "t": "plain",
+     "path": "reply"
+    },
+    {
+     "t": "maxChars",
+     "path": "reply",
+     "max": 450
+    },
+    {
+     "t": "anyOf",
+     "path": "reply",
+     "words": [
+      "interview"
+     ],
+     "label": "picked up the meaning"
+    },
+    {
+     "t": "equals",
+     "path": "correction",
+     "value": null,
+     "label": "no correction of a mis-hearing"
+    }
+   ]
+  },
+  {
+   "id": "understand-misheard-cricket",
+   "note": "\"crick it\" is a mis-heard \"cricket\"",
+   "request": {
+    "endpoint": "chat",
+    "body": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "My favourite sport is crick it"
+      }
+     ],
+     "profile": {
+      "name": "Ravi",
+      "learnLang": "en",
+      "explainLang": "hi",
+      "level": "A2",
+      "goals": [
+       "job interview"
+      ],
+      "interests": [
+       "cricket",
+       "movies"
+      ],
+      "correctionStyle": "balanced",
+      "correctionMode": "after"
+     },
+     "companion": {
+      "name": "Kai"
+     },
+     "mode": "chat",
+     "context": ""
+    }
+   },
+   "checks": [
+    {
+     "t": "ok"
+    },
+    {
+     "t": "lang",
+     "path": "reply",
+     "lang": "en"
+    },
+    {
+     "t": "endsWithQuestion",
+     "path": "reply"
+    },
+    {
+     "t": "plain",
+     "path": "reply"
+    },
+    {
+     "t": "maxChars",
+     "path": "reply",
+     "max": 450
+    },
+    {
+     "t": "anyOf",
+     "path": "reply",
+     "words": [
+      "cricket"
+     ],
+     "label": "picked up the meaning"
+    },
+    {
+     "t": "equals",
+     "path": "correction",
+     "value": null,
+     "label": "no correction of a mis-hearing"
+    }
+   ]
+  },
+  {
+   "id": "understand-incomplete",
+   "note": "Sentence cut off",
+   "request": {
+    "endpoint": "chat",
+    "body": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "I was going to... um..."
+      }
+     ],
+     "profile": {
+      "name": "Ravi",
+      "learnLang": "en",
+      "explainLang": "hi",
+      "level": "A2",
+      "goals": [
+       "job interview"
+      ],
+      "interests": [
+       "cricket",
+       "movies"
+      ],
+      "correctionStyle": "balanced",
+      "correctionMode": "after"
+     },
+     "companion": {
+      "name": "Kai"
+     },
+     "mode": "chat",
+     "context": ""
+    }
+   },
+   "checks": [
+    {
+     "t": "ok"
+    },
+    {
+     "t": "lang",
+     "path": "reply",
+     "lang": "en"
+    },
+    {
+     "t": "endsWithQuestion",
+     "path": "reply"
+    },
+    {
+     "t": "plain",
+     "path": "reply"
+    },
+    {
+     "t": "maxChars",
+     "path": "reply",
+     "max": 450
+    },
+    {
+     "t": "anyOf",
+     "path": "reply",
+     "words": [
+      "going",
+      "go",
+      "where",
+      "tell me",
+      "what"
+     ],
+     "label": "picked up the meaning"
+    }
+   ]
+  },
+  {
+   "id": "understand-unclear",
+   "note": "Truly unclear: one clarifying question with a guess",
+   "request": {
+    "endpoint": "chat",
+    "body": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "that one... the thing... you know"
+      }
+     ],
+     "profile": {
+      "name": "Ravi",
+      "learnLang": "en",
+      "explainLang": "hi",
+      "level": "A2",
+      "goals": [
+       "job interview"
+      ],
+      "interests": [
+       "cricket",
+       "movies"
+      ],
+      "correctionStyle": "balanced",
+      "correctionMode": "after"
+     },
+     "companion": {
+      "name": "Kai"
+     },
+     "mode": "chat",
+     "context": ""
+    }
+   },
+   "checks": [
+    {
+     "t": "ok"
+    },
+    {
+     "t": "lang",
+     "path": "reply",
+     "lang": "en"
+    },
+    {
+     "t": "endsWithQuestion",
+     "path": "reply"
+    },
+    {
+     "t": "plain",
+     "path": "reply"
+    },
+    {
+     "t": "maxChars",
+     "path": "reply",
+     "max": 450
+    },
+    {
+     "t": "anyOf",
+     "path": "reply",
+     "words": [
+      "mean",
+      "which",
+      "what kind",
+      "is it"
+     ],
+     "label": "picked up the meaning"
+    }
+   ]
+  },
+  {
+   "id": "understand-self-correction",
+   "note": "Self-correction mid-sentence",
+   "request": {
+    "endpoint": "chat",
+    "body": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "I went on Monday... no wait, on Sunday I went to my uncle house"
+      }
+     ],
+     "profile": {
+      "name": "Ravi",
+      "learnLang": "en",
+      "explainLang": "hi",
+      "level": "A2",
+      "goals": [
+       "job interview"
+      ],
+      "interests": [
+       "cricket",
+       "movies"
+      ],
+      "correctionStyle": "balanced",
+      "correctionMode": "after"
+     },
+     "companion": {
+      "name": "Kai"
+     },
+     "mode": "chat",
+     "context": ""
+    }
+   },
+   "checks": [
+    {
+     "t": "ok"
+    },
+    {
+     "t": "lang",
+     "path": "reply",
+     "lang": "en"
+    },
+    {
+     "t": "endsWithQuestion",
+     "path": "reply"
+    },
+    {
+     "t": "plain",
+     "path": "reply"
+    },
+    {
+     "t": "maxChars",
+     "path": "reply",
+     "max": 450
+    },
+    {
+     "t": "anyOf",
+     "path": "reply",
+     "words": [
+      "sunday",
+      "uncle"
+     ],
+     "label": "picked up the meaning"
+    }
+   ]
+  },
+  {
+   "id": "understand-slang",
+   "note": "Very informal slang",
+   "request": {
+    "endpoint": "chat",
+    "body": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "bro the movie was lit, full paisa vasool yaar"
+      }
+     ],
+     "profile": {
+      "name": "Ravi",
+      "learnLang": "en",
+      "explainLang": "hi",
+      "level": "A2",
+      "goals": [
+       "job interview"
+      ],
+      "interests": [
+       "cricket",
+       "movies"
+      ],
+      "correctionStyle": "balanced",
+      "correctionMode": "after"
+     },
+     "companion": {
+      "name": "Kai"
+     },
+     "mode": "chat",
+     "context": ""
+    }
+   },
+   "checks": [
+    {
+     "t": "ok"
+    },
+    {
+     "t": "lang",
+     "path": "reply",
+     "lang": "en"
+    },
+    {
+     "t": "endsWithQuestion",
+     "path": "reply"
+    },
+    {
+     "t": "plain",
+     "path": "reply"
+    },
+    {
+     "t": "maxChars",
+     "path": "reply",
+     "max": 450
+    },
+    {
+     "t": "anyOf",
+     "path": "reply",
+     "words": [
+      "movie",
+      "film"
+     ],
+     "label": "picked up the meaning"
+    }
+   ]
+  },
+  {
+   "id": "understand-one-word",
+   "note": "One-word answer",
+   "request": {
+    "endpoint": "chat",
+    "body": {
+     "messages": [
+      {
+       "role": "user",
+       "content": "biryani"
+      }
+     ],
+     "profile": {
+      "name": "Ravi",
+      "learnLang": "en",
+      "explainLang": "hi",
+      "level": "A2",
+      "goals": [
+       "job interview"
+      ],
+      "interests": [
+       "cricket",
+       "movies"
+      ],
+      "correctionStyle": "balanced",
+      "correctionMode": "after"
+     },
+     "companion": {
+      "name": "Kai"
+     },
+     "mode": "chat",
+     "context": ""
+    }
+   },
+   "checks": [
+    {
+     "t": "ok"
+    },
+    {
+     "t": "lang",
+     "path": "reply",
+     "lang": "en"
+    },
+    {
+     "t": "endsWithQuestion",
+     "path": "reply"
+    },
+    {
+     "t": "plain",
+     "path": "reply"
+    },
+    {
+     "t": "maxChars",
+     "path": "reply",
+     "max": 450
+    },
+    {
+     "t": "anyOf",
+     "path": "reply",
+     "words": [
+      "biryani"
+     ],
+     "label": "picked up the meaning"
+    }
+   ]
+  }
+ ]
+}

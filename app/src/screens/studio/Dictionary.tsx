@@ -102,7 +102,7 @@ export default function Dictionary() {
       return;
     }
     setRes(null); setBusy(true);
-    const raw = await api.generate<unknown>(systemPrompt(langName(explainLang)), `Word: ${key}`, 0.2);
+    const raw = await api.generate<unknown>(systemPrompt(langName(explainLang)), `Word: ${key}`, 0.2, 'dict');
     if (!alive.current || my !== seq.current) return;
     setBusy(false);
     const r = clean(raw, key);

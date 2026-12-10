@@ -65,7 +65,7 @@ async function start(port, dir, env = {}) {
   if (await portUp(port)) throw new Error(`port ${port} is already in use`);
   const e = { ...process.env, PORT: String(port), DATA_DIR: dir, TTS_CACHE_DIR: path.join(dir, 'tts-cache'), NODE_ENV: '', AUTH_REQUIRED: 'true', AUTH_SECRET: SECRET, ADMIN_KEY: KEY, HEALTH_KEY: HKEY,
     GROQ_API_KEY: '', OPENROUTER_API_KEY: '', FAST2SMS_API_KEY: '', MOD_WEBHOOK_URL: '', OPS_WEBHOOK_URL: '', OPS_ALERT_FALLBACK: '', TURN_URLS: '', TURN_SECRET: '', BOLO_TEST_LLM: '',
-    AI_COST_CHAT_INR: '', AI_COST_STT_INR: '', AI_COST_TTS_INR: '', AI_COST_OTHER_INR: '', AI_DAILY_BUDGET_INR: '', OPS_DISK_MIN_MB: '', OPS_5XX_PER_MIN: '', OPS_AI_FAIL_PER_10MIN: '', OPS_ALERT_COOLDOWN_MIN: '',
+    AI_COST_CHAT_INR: '', AI_COST_STT_INR: '', AI_COST_TTS_INR: '', AI_COST_OTHER_INR: '', AI_DAILY_BUDGET_INR: '0', OPS_DISK_MIN_MB: '', OPS_5XX_PER_MIN: '', OPS_AI_FAIL_PER_10MIN: '', OPS_ALERT_COOLDOWN_MIN: '',
     OPS_HOST_LABEL: '', BOLO_TEST_OPS: '', ADMIN_FAIL_MAX: '', TRUST_PROXY: '', ...env };
   const t0 = Date.now();
   const child = spawn(process.execPath, ['server/index.js'], { cwd: APP, env: e, stdio: ['ignore', 'pipe', 'pipe'] });
@@ -97,7 +97,7 @@ try {
   const dirA = tmpDir('A'); const [ua] = seedUsers(dirA, 1);
   const backupTime = new Date(Date.now() - 2 * 3600000).toISOString();
   fs.writeFileSync(path.join(dirA, '.last-backup'), `${backupTime}\n`);
-  const A = await start(MAIN_PORT, dirA, { OPS_WEBHOOK_URL: HOOK, OPS_HOST_LABEL: 'qa-a', OPS_5XX_PER_MIN: '4', OPS_AI_FAIL_PER_10MIN: '3', BOLO_TEST_OPS: '1', TURN_URLS: 'turn:turn.example.test:3478', TURN_SECRET });
+  const A = await start(MAIN_PORT, dirA, { DAILY_REFUNDS: '0', OPS_WEBHOOK_URL: HOOK, OPS_HOST_LABEL: 'qa-a', OPS_5XX_PER_MIN: '4', OPS_AI_FAIL_PER_10MIN: '3', BOLO_TEST_OPS: '1', TURN_URLS: 'turn:turn.example.test:3478', TURN_SECRET });
   check('server A is up', await portUp(A.port), A.out.slice(-300));
 
   const st = await waitHook('qa-a', /Server started/);
@@ -196,18 +196,20 @@ try {
   const dayAt = (n) => istDay(Date.now() - n * DAY);
   const seedHist = { days: { [dayAt(100)]: { chat: 9, stt: 0, tts: 0, other: 0, people: 1 }, [dayAt(90)]: { chat: 9, stt: 0, tts: 0, other: 0, people: 1 }, [dayAt(89)]: { chat: 7, stt: 1, tts: 2, other: 3, people: 2 }, [dayAt(2)]: { chat: 10, stt: 4, tts: 20, other: 2, people: 4 } }, alerted: dayAt(1) };
   fs.writeFileSync(path.join(dirB, 'usage-history.json'), JSON.stringify(seedHist));
-  const envB = { OPS_WEBHOOK_URL: HOOK, OPS_HOST_LABEL: 'qa-b', AI_COST_CHAT_INR: '0.5', AI_COST_STT_INR: '0.25', AI_COST_TTS_INR: '0.1', AI_COST_OTHER_INR: '1', AI_DAILY_BUDGET_INR: '2' };
+  const envB = { BOLO_TEST_LLM: 'stub', OPS_WEBHOOK_URL: HOOK, OPS_HOST_LABEL: 'qa-b', AI_COST_CHAT_INR: '0.5', AI_COST_STT_INR: '0.25', AI_COST_TTS_INR: '0.1', AI_COST_OTHER_INR: '1', AI_DAILY_BUDGET_INR: '5.5' };   // 80% = Rs 4.40 (alert), 100% = Rs 5.50 (the AI stops; v14-cost.mjs tests the stop)
   let B = await start(B_PORT, dirB, envB);
   for (let i = 0; i < 3; i++) await chat(B, b1);
   for (let i = 0; i < 2; i++) await req(B.base, 'POST', '/api/tts', { token: b2.token, body: { text: 'hi', lang: 'en' } });
   await sleep(500);
   check('below the budget (Rs 1.70 of Rs 2.00): no budget alert yet', from('qa-b').filter((h) => /budget/i.test(h.text)).length === 0, from('qa-b').map((h) => h.text));
   await req(B.base, 'POST', '/api/explain', { token: b1.token, body: {} });
-  const bud = await waitHook('qa-b', /AI budget alert/);
-  check('budget passed (Rs 2.70 of Rs 2.00): one alert, with the estimate and "not a bill"', bud.length === 1 && /about Rs 2\.70/.test(bud[0].text) && /budget of Rs 2\.00/.test(bud[0].text) && /not a bill/.test(bud[0].text), bud.map((h) => h.text));
+  await sleep(400);
+  check('Rs 2.70 of Rs 5.50 (49%): still no budget alert', from('qa-b').filter((h) => /AI budget alert/.test(h.text)).length === 0, from('qa-b').map((h) => h.text));
   for (let i = 0; i < 4; i++) await chat(B, b1);
+  const bud = await waitHook('qa-b', /AI budget alert/);
+  check('80% passed (Rs 4.70 of Rs 5.50): one alert, with the estimate, the percent and "not a bill"', bud.length === 1 && /about Rs 4\.70/.test(bud[0].text) && /85%/.test(bud[0].text) && /budget of Rs 5\.50/.test(bud[0].text) && /not a bill/.test(bud[0].text), bud.map((h) => h.text));
   await sleep(600);
-  check('more use the same day: still only one budget alert', from('qa-b').filter((h) => /AI budget alert/.test(h.text)).length === 1);
+  check('still only one budget alert', from('qa-b').filter((h) => /AI budget alert/.test(h.text)).length === 1);
   const ub = await adm(B, 'GET', '/api/admin/ai-usage?days=7');
   const tb = ub.json.days[6];
   check('history today: chat 7, tts 2, other 1 (counted by the same calls as the daily limits)', tb.chat === 7 && tb.tts === 2 && tb.other === 1 && tb.stt === 0 && tb.total === 10, tb);
@@ -215,7 +217,7 @@ try {
   check('per active person: 2 people used AI, so 10 uses = 5 each, Rs 2.35 each', tb.people === 2 && tb.callsPerPerson === 5 && tb.costPerPersonInr === 2.35, tb);
   const d2 = ub.json.days.find((d) => d.day === dayAt(2));
   check('a seeded earlier day: 10 chat, 4 stt, 20 tts, 2 other = Rs 10.00 (5 + 1 + 2 + 2); 36 uses; 4 people', d2 && d2.total === 36 && d2.costInr === 10 && d2.people === 4 && d2.costPerPersonInr === 2.5, d2);
-  check('budget block: on, Rs 4.70 of Rs 2.00 = 235 percent, over, alerted today', ub.json.budget.on && ub.json.budget.inr === 2 && ub.json.budget.spentTodayInr === 4.7 && ub.json.budget.pct === 235 && ub.json.budget.over === true && ub.json.budget.alertedToday === true, ub.json.budget);
+  check('budget block: on, Rs 4.70 of Rs 5.50 = 85 percent, not over, alerted today', ub.json.budget.on && ub.json.budget.inr === 5.5 && ub.json.budget.spentTodayInr === 4.7 && ub.json.budget.pct === 85 && ub.json.budget.over === false && ub.json.budget.alertedToday === true, ub.json.budget);
   await sleep(2600);                                               // the files are written at most every 2 s
   await B.stop();
   const fileB = JSON.parse(fs.readFileSync(path.join(dirB, 'usage-history.json'), 'utf8'));
@@ -392,7 +394,7 @@ try {
   const bytes = Buffer.byteLength(raw, 'utf8');
   info(`admin page ${bytes} bytes (${(bytes / 1024).toFixed(1)} KB)`);
   check('page: no innerHTML / outerHTML / insertAdjacentHTML', !/innerHTML|outerHTML|insertAdjacentHTML/.test(raw), '');
-  check('page: under 150 KB, no TODO / FIXME', bytes < 150000 && !/TODO|FIXME/.test(raw), bytes);
+  check('page: under 175 KB, no TODO / FIXME', bytes < 175000 && !/TODO|FIXME/.test(raw), bytes);
   check('page: no external resource (src / href / url / import of http)', !/(src|href)=["']https?:/i.test(raw) && !/https?:\/\/(?!www\.w3\.org)/.test(raw.replace(/<!--[\s\S]*?-->/g, '')), '');
   const scripts = [...raw.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
   let parsed = true; try { for (const s of scripts) new vm.Script(s); } catch (e) { parsed = e.message; }

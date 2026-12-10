@@ -11,6 +11,8 @@
 //   - The learner can see the list (GET /api/memory) and forget one fact or all of them. A forgotten fact is remembered
 //     only as a short keyed fingerprint, so an older phone cannot bring it back.
 //   - Account deletion erases it (server/erase.js), the data export includes it (server/account.js).
+//   - DPDP opt-IN: nothing is kept or used until the account has a 'memory' yes in the consent log (server/consentlog.js: the sign-up
+//     tick-box, the consent sheet or the Privacy switch). No answer = off. Withdrawing deletes every fact (like the switch off).
 //   - Switch: MEMORY_SERVER=0 turns it off (the talk then uses the phone's list, as before). Default on.
 //
 // Store "memory": memory.json, or the MySQL table learner_memory (DB_MODE / DB_STORES, migration 004).
@@ -20,6 +22,7 @@ import { registerRepo, isDbUnavailable } from './db/index.js';
 import { createMemoryRepo } from './db/repos/memory.js';
 import { isMinor } from './age.js';
 import { limit } from './auth.js';
+import { consented, onConsentChange, recordConsents } from './consentlog.js';
 
 export const MAX_FACTS = 60;
 export const SUMMARY_AT = 40;
@@ -189,8 +192,8 @@ export async function loadMemory(req, _res, next) {
     }
     const phone = Array.isArray(req.body?.profile?.memory) ? req.body.profile.memory.filter((x) => typeof x === 'string').slice(0, 30) : [];
     let doc = cleanDoc(await repo.get(mobile));
-    // the learner switched memory off (Privacy): no facts in the prompt, not even the phone's own list
-    if (doc.off) { req.learnerMemory = []; return next(); }
+    // the learner switched memory off (Privacy), or never said yes: no facts in the prompt, not even the phone's own list
+    if (doc.off || !consented(mobile, 'memory')) { req.learnerMemory = []; return next(); }
     if (!doc.migrated) {
       doc = await change(mobile, (d) => {
         if (d.migrated) return null;
@@ -214,7 +217,7 @@ export function memoryForTalk(req, topic) {
 
 /** After a talk turn: keep the model's new fact (if any) and count the facts that were used. Background; never throws. */
 export function rememberAfterTurn(mobile, fact, { topic = '', used = [] } = {}) {
-  if (!memoryOn() || !mobile || isMinor(mobile)) return;
+  if (!memoryOn() || !mobile || isMinor(mobile) || !consented(mobile, 'memory')) return;
   const text = cleanText(fact);
   if (!text && !used.length) return;
   const usedSet = new Set(used);
@@ -248,6 +251,14 @@ const fail = (res, e, what) => {
   res.status(isDbUnavailable(e) ? 503 : 500).json({ error: isDbUnavailable(e) ? 'DB_DOWN' : 'SERVER' });
 };
 
+/** On: memory may be kept again. Off: every fact goes (remembered only as fingerprints, so an old phone cannot bring it back). */
+function switchMemory(mobile, on) {
+  return change(mobile, (doc) => (on ? { facts: doc.facts, off: false }
+    : { facts: [], off: true, forgotten: [...doc.forgotten, ...doc.facts.map((f) => fingerprint(f.text))].slice(-FORGOTTEN_MAX) }));
+}
+// a change made through POST /api/consents (or the sign-in boxes): the stored switch follows it
+onConsentChange(async (mobile, purpose, granted) => { if (purpose === 'memory' && memoryOn() && !isMinor(mobile)) await switchMemory(mobile, granted); });
+
 /** Routes: GET /api/memory, POST /api/memory/forget { id? , text? }, DELETE /api/memory (everything). */
 export function mountMemory(app, { guard, llm, parseJson }) {
   llmFn = llm; parseFn = parseJson;
@@ -256,7 +267,7 @@ export function mountMemory(app, { guard, llm, parseJson }) {
     res.setHeader('Cache-Control', 'no-store');
     const mobile = req.user.mobile;
     if (!memoryOn() || isMinor(mobile)) return res.json({ on: memoryOn(), facts: [] });
-    try { const d = cleanDoc(await repo.get(mobile)); res.json({ on: true, off: d.off, facts: d.facts.map(({ id, text, at }) => ({ id, text, at })) }); } catch (e) { fail(res, e, 'not read'); }
+    try { const d = cleanDoc(await repo.get(mobile)); res.json({ on: true, off: d.off || !consented(mobile, 'memory'), facts: d.facts.map(({ id, text, at }) => ({ id, text, at })) }); } catch (e) { fail(res, e, 'not read'); }
   });
   app.post('/api/memory/forget', guard, write, async (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
@@ -281,8 +292,9 @@ export function mountMemory(app, { guard, llm, parseJson }) {
     if (typeof on !== 'boolean') return res.status(400).json({ error: 'BAD_REQUEST' });
     if (!memoryOn() || isMinor(req.user.mobile)) return res.json({ ok: true, off: !on });
     try {
-      const d = await change(req.user.mobile, (doc) => (on ? { facts: doc.facts, off: false }
-        : { facts: [], off: true, forgotten: [...doc.forgotten, ...doc.facts.map((f) => fingerprint(f.text))].slice(-FORGOTTEN_MAX) }));
+      // the switch is also the consent: on = a 'memory' yes in the consent log, off = a no
+      await recordConsents(req.user.mobile, [{ purpose: 'memory', granted: on }], { source: 'settings', effects: false });
+      const d = await switchMemory(req.user.mobile, on);
       res.json({ ok: true, off: d.off === true });
     } catch (e) { fail(res, e, 'not switched'); }
   });

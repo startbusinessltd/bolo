@@ -80,9 +80,9 @@ let nextParent = 9123410001;
 /** A 13-17 account with a parent's consent, through the real consent routes (devCode, no SMS). */
 async function teenWithConsent() {
   const a = await signIn(); await setAge(a, 15);
-  const s = await authed(a.token, '/api/me/consent/send', { method: 'POST', body: JSON.stringify({ parentMobile: String(nextParent++) }) }).then(json);
+  const s = await authed(a.token, '/api/me/consent/send', { method: 'POST', body: JSON.stringify({ parentMobile: String(nextParent++), declared: true, parentBirthYear: 1980 }) }).then(json);
   if (!s.devCode) throw new Error('no consent devCode: ' + JSON.stringify(s));
-  const v = await authed(a.token, '/api/me/consent/verify', { method: 'POST', body: JSON.stringify({ code: s.devCode, textVersion: '2026-12-v1' }) }).then(json);
+  const v = await authed(a.token, '/api/me/consent/verify', { method: 'POST', body: JSON.stringify({ code: s.devCode, textVersion: '2026-12-v2' }) }).then(json);
   if (v.age?.consent !== 'given') throw new Error('consent not given: ' + JSON.stringify(v));
   return a;
 }
@@ -227,7 +227,7 @@ async function main() {
     await waitFor(async () => /Your privacy/.test((await mainText(page)) || ''));
     await sleep(800);
     const sw = await switches(page);
-    check('18+ privacy: 4 working switches, no safe-mode lines', sw.length === 4 && sw.every((x) => !x.disabled) && !(await has(page, '[data-testid^=minor]')), sw);
+    check('18+ privacy: 5 working switches (incl. Kai remembers me), no safe-mode lines', sw.length === 5 && sw.every((x) => !x.disabled) && !(await has(page, '[data-testid^=minor]')), sw);
     await open(page, '/identity?from=profile&step=1');
     await waitFor(() => has(page, '[data-testid=age-confirmed]'));
     const idt = await mainText(page);
@@ -275,7 +275,8 @@ async function main() {
     const sw = await switches(page);
     const locked = sw.filter((x) => x.disabled);
     check('privacy: analytics shown off ("under-18 accounts are never counted")', /Off: under-18 accounts are never counted/.test(pv));
-    check('privacy: 3 locked switches (analytics, calls, leaderboard), all off', locked.length === 3 && locked.every((x) => !x.checked) && ['Help improve Bolo', 'Allow community calls', 'Appear on the leaderboard'].every((l) => locked.some((x) => x.label === l)), sw);
+    // the A8 'Kai remembers me' switch (v9) is locked off in safe mode too
+    check('privacy: 4 locked switches (analytics, AI memory, calls, leaderboard), all off', locked.length === 4 && locked.every((x) => !x.checked) && ['Help improve Bolo', 'Kai remembers me', 'Allow community calls', 'Appear on the leaderboard'].every((l) => locked.some((x) => x.label === l)), sw);
     check('privacy: "Show my level" still works', sw.some((x) => x.label === 'Show my level' && !x.disabled));
     check('privacy: each locked row says why ("Off in safe mode")', (pv.match(/Off in safe mode \(under 18\)/g) || []).length === 2);
     const link = await page.evaluate(() => { const a = document.querySelector('[data-testid=minor-parent] a'); return a ? { href: a.href, text: a.textContent.trim() } : null; });
@@ -360,7 +361,7 @@ async function main() {
     await waitFor(async () => /Your privacy/.test((await mainText(page)) || ''));
     await sleep(800);
     const sw = await switches(page);
-    check('privacy: 4 working switches, no safe-mode lines', sw.length === 4 && sw.every((x) => !x.disabled) && !(await has(page, '[data-testid^=minor]')), sw);
+    check('privacy: 5 working switches (incl. Kai remembers me), no safe-mode lines', sw.length === 5 && sw.every((x) => !x.disabled) && !(await has(page, '[data-testid^=minor]')), sw);
     await open(page, '/identity?from=profile');
     await waitFor(async () => /Your identity|Choose a name|आपकी पहचान|नाम चुनें/.test((await mainText(page)) || ''));
     check('identity: today\'s name step ("Choose a name"), no safe-mode card', /Choose a name|नाम चुनें/.test(await mainText(page)) && !(await has(page, '[data-testid=minor-identity]')));

@@ -6,6 +6,8 @@ import path from 'node:path';
 import { DATA, jsonStore } from './store.js';
 import { recordLogin, recordUse } from './admin.js';
 import { track } from './events.js';
+import { consentFlags, recordConsents, signInEntries } from './consentlog.js';
+import { opsAlert } from './ops.js';
 
 const PROD = process.env.NODE_ENV === 'production';
 const SECRET_FILE = path.join(DATA, '.secret');
@@ -116,6 +118,29 @@ async function sendSms(mobile, code, kind = 'login') {
   } catch (e) { console.log(`${kind === 'login' ? 'otp' : kind} sms FAILED to=${mask(mobile)} ${e.name}`); return false; }
 }
 
+// Global SMS cap (cost protection): at most SMS_DAILY_CAP real OTP / consent texts per India day for the whole app (default 500, 0 = off).
+// Counted in sms-usage.json (so a restart does not reset it). The dev mode (no Fast2SMS key) and the fixed-code demo number send nothing and are not counted.
+// At 80% and at 100% one ops alert per day. The per-number and per-IP limits stay as they are.
+const smsDb = jsonStore('sms-usage.json', {});                // { day, n, a80, a100 }
+const smsDay = () => new Date(Date.now() + 5.5 * 3600000).toISOString().slice(0, 10);
+export const smsCap = () => { const raw = String(process.env.SMS_DAILY_CAP ?? '').trim(); const v = Number(raw); return raw !== '' && Number.isFinite(v) && v >= 0 ? Math.floor(v) : 500; };
+/** Today's count against the cap (for tests and the admin). */
+export function smsToday() { const d = smsDay(); if (smsDb.data.day !== d) return { day: d, n: 0, cap: smsCap() }; return { day: d, n: smsDb.data.n || 0, cap: smsCap() }; }
+/** Reserves one SMS of today's cap. false = the cap is reached (nothing reserved). */
+function takeSms() {
+  const cap = smsCap(); const d = smsDay();
+  if (smsDb.data.day !== d) { smsDb.data.day = d; smsDb.data.n = 0; smsDb.data.a80 = false; smsDb.data.a100 = false; }
+  if (!cap) return true;
+  const n = smsDb.data.n || 0;
+  if (n >= cap) {
+    if (!smsDb.data.a100) { smsDb.data.a100 = true; smsDb.save(); void opsAlert('sms-cap', `SMS cap reached: ${cap} sign-in texts were sent today (SMS_DAILY_CAP). New sign-in codes are refused until midnight India time.`, { bypassCap: true }); }
+    return false;
+  }
+  smsDb.data.n = n + 1; smsDb.save();
+  if (smsDb.data.n >= Math.ceil(cap * 0.8) && !smsDb.data.a80) { smsDb.data.a80 = true; void opsAlert('sms-cap-80', `SMS cap warning: ${smsDb.data.n} of ${cap} sign-in texts used today (80%). At the cap new codes are refused until midnight India time.`, { bypassCap: true }); }
+  return true;
+}
+
 /** The fixed code of the one demo number (OTP_TEST_MOBILE + OTP_TEST_CODE), or '' for any other number. Nothing is ever sent to it. */
 export const otpTestCode = (mobile) => (TEST_MOBILE && TEST_CODE && mobile === TEST_MOBILE ? TEST_CODE : '');
 
@@ -123,10 +148,11 @@ export const otpTestCode = (mobile) => (TEST_MOBILE && TEST_CODE && mobile === T
  * Sends a 6-digit code by SMS, the one way every code leaves this server. `kind`: 'login' (sign-in) | 'consent' (FEAT-007 parent consent).
  * The demo number with its own fixed code: nothing is sent. With FAST2SMS_API_KEY: a real SMS. Without it, outside production: nothing is
  * sent and the code comes back as `devCode` (and is logged). In production without a key: refused.
- * Returns { ok: true, devCode? } | { ok: false, status: 502 | 503, error: 'SMS_FAILED' }.
+ * Returns { ok: true, devCode? } | { ok: false, status: 502 | 503, error: 'SMS_FAILED' } | { ok: false, status: 429, error: 'SMS_BUSY' } (the global daily cap).
  */
 export async function deliverCode(mobile, code, kind = 'login') {
   if (otpTestCode(mobile) && code === otpTestCode(mobile)) return { ok: true };              // fixed code, nothing is sent
+  if (SMS.key && !takeSms()) return { ok: false, status: 429, error: 'SMS_BUSY' };
   if (SMS.key) return (await sendSms(mobile, code, kind)) ? { ok: true } : { ok: false, status: 502, error: 'SMS_FAILED' };
   if (!PROD) { console.log(`${kind === 'login' ? 'otp' : `${kind} code`} DEV code for ${mask(mobile)}: ${code}`); return { ok: true, devCode: code }; }
   return { ok: false, status: 503, error: 'SMS_FAILED' };
@@ -200,11 +226,18 @@ export function mountAuth(app) {
     const isNew = !users[mobile];
     const now = new Date().toISOString();
     users[mobile] = { name: '', v: 0, createdAt: now, ...users[mobile], lastLoginAt: now };
+    // DPDP: the tick-boxes of the sign-in screen ({ consents: { service, memory, analytics } }), saved with the account (consentlog.js)
+    // (a returning account that ticked an optional box gets memory / analytics switched on by the hooks there)
+    const choices = signInEntries(req.body.consents, isNew);
+    if (choices) {
+      try { await recordConsents(mobile, choices, { source: isNew ? 'signup' : 'login' }); }
+      catch (e) { console.error('sign-in: consent not saved', e.message); }
+    }
     await saveUsers();
     recordLogin(mobile, isNew);
     if (isNew) track('signup', {}, { mobile });
     console.log(`sign-in ${mask(mobile)}${isNew ? ' (new)' : ''}`);
-    res.json({ token: sign(mobile), user: { mobile, name: users[mobile].name || '', isNew } });
+    res.json({ token: sign(mobile), user: { mobile, name: users[mobile].name || '', isNew }, consents: consentFlags(mobile) });
   });
 
   app.post('/api/auth/profile', requireAuth(true), limit('authprofile', 10), async (req, res) => {

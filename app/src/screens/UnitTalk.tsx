@@ -12,11 +12,11 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Button, IconButton, Screen, Sheet, Skeleton } from '@/components/ui';
 import { MiniOrb } from '@/components/Orb';
-import { ApiError, api, isDailyLimit, whyFailed, type ChatReply } from '@/lib/api';
+import { ApiError, api, isBudget, isDailyLimit, whyFailed, type ChatReply } from '@/lib/api';
 import { companionById } from '@/lib/data';
 import { useUiLang } from '@/lib/i18n';
 import { useStore, type Turn } from '@/lib/store';
-import { audioCtx, ensureMic, listenOnce, speak, stopListening, stopSpeaking } from '@/lib/voice';
+import { audioCtx, ensureMic, listenOnce, speak, stopListening, stopSpeaking, talkSttLang } from '@/lib/voice';
 import { SKELETON, getLesson } from '@/lib/course/loader';
 import { feedback, POP, praise } from '@/lib/course/feedback';
 import type { SkelUnit } from '@/lib/course/types';
@@ -32,7 +32,7 @@ export const TALK_RATE = 0.8;
 const OPENER = '(The unit talk just started. Greet me in one short sentence and teach me the first word of this unit.)';
 
 type Stage = 'loading' | 'intro' | 'talk' | 'done' | 'down' | 'missing';
-type Down = 'offline' | 'unreachable' | 'unavailable' | 'limit' | 'busy' | 'old';
+type Down = 'offline' | 'unreachable' | 'unavailable' | 'limit' | 'budget' | 'busy' | 'old';
 type Busy = null | 'thinking' | 'listening' | 'checking';
 /** One tap reply: the target-language text and its meaning in the explain language (or English when that was all there was). */
 type Item = { text: string; meaning: string };
@@ -69,6 +69,7 @@ export default function UnitTalk() {
   const navigate = useNavigate();
   const ui = useUiLang();
   const S: Strings = useMemo(() => localeGroup(ui, 'unitTalk'), [ui]);
+  const B = useMemo(() => localeGroup(ui, 'budget'), [ui]);
   const learnLang = useStore((s) => s.learnLang);
   const explainLang = useStore((s) => s.explainLang);
   const reduce = useReducedMotion();
@@ -126,7 +127,7 @@ export default function UnitTalk() {
     } catch (e) {
       if (!r.alive || my !== r.seq) return;
       setBusy(null);
-      setDown(isDailyLimit(e) ? 'limit' : e instanceof ApiError && e.status === 429 ? 'busy' : e instanceof ApiError && e.status === 404 ? 'old' : e instanceof ApiError ? whyFailed(e) : 'unavailable');
+      setDown(isBudget(e) ? 'budget' : isDailyLimit(e) ? 'limit' : e instanceof ApiError && e.status === 429 ? 'busy' : e instanceof ApiError && e.status === 404 ? 'old' : e instanceof ApiError ? whyFailed(e) : 'unavailable');
       setStage('down');
       return;
     }
@@ -170,7 +171,7 @@ export default function UnitTalk() {
     if (!res.blob) { setBusy(null); if (res.reason !== 'cancel') setNote(S.silent); return; }
     setBusy('checking');
     let got = '';
-    try { got = (await api.sttStrict(res.blob, learnLang)).trim(); } catch { if (ok()) { setBusy(null); setTapOnly(true); setNote(S.sttDown); } return; }
+    try { got = (await api.sttStrict(res.blob, talkSttLang(learnLang))).trim(); } catch { if (ok()) { setBusy(null); setTapOnly(true); setNote(S.sttDown); } return; }
     if (!ok()) return;
     setBusy(null);
     if (!got) { setNote(S.silent); return; }
@@ -227,9 +228,9 @@ export default function UnitTalk() {
 
   const downText: Record<Down, [string, string]> = {
     offline: [S.offlineTitle, S.offlineBody], unreachable: [S.unreachableTitle, S.unreachableBody], unavailable: [S.downTitle, S.downBody],
-    limit: [S.limitTitle, S.limitBody], busy: [S.busyTitle, S.busyBody], old: [S.oldTitle, S.oldBody],
+    limit: [S.limitTitle, S.limitBody], budget: [B.title, B.body], busy: [S.busyTitle, S.busyBody], old: [S.oldTitle, S.oldBody],
   };
-  const canRetry = down !== 'old' && down !== 'limit';
+  const canRetry = down !== 'old' && down !== 'limit' && down !== 'budget';
   const micShown = canMic && !tapOnly;
   const talkOver = learnerTurns >= TALK_TURNS;
 

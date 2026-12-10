@@ -202,8 +202,7 @@
       "type": "object",
       "required": [
        "fluency",
-       "grammar",
-       "pronunciation"
+       "grammar"
       ],
       "properties": {
        "fluency": {

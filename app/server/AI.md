@@ -37,7 +37,8 @@ After `AI_BREAKER_FAILS` (3) failures in a row, a provider is skipped for `AI_BR
 |---|---|---|
 | `AI_CHAT_PROVIDERS` | order for every text job | `groq,openrouter` |
 | `AI_<JOB>_PROVIDERS` | order for one job (`CHAT MISSIONS ASSESS ANALYZE EXPLAIN PLAN GENERATE`) | `AI_PLAN_PROVIDERS=openrouter` |
-| `AI_STT_PROVIDERS` | speech to text order | `groq` |
+| built-in defaults (free launch) | `explain`, `generate` and `plan` (also the memory summary) go to `groq:openai/gpt-oss-20b,openrouter` first, because they are small, simple jobs. `chat`, `analyze`, `assess`, `missions` stay on `groq` (gpt-oss-120b), then `openrouter`. If you set `AI_CHAT_PROVIDERS` it applies to every job without its own `AI_<JOB>_PROVIDERS` (the built-in defaults are then not used). | `AI_EXPLAIN_PROVIDERS=groq,openrouter` puts explain back on the big model |
+| `AI_STT_PROVIDERS` | speech to text order. Model stays `whisper-large-v3` (the turbo model is not used by default: the same model also serves the pronunciation score, which needs word confidence). Override with `AI_PROVIDER_GROQ_STT_MODEL`. | `groq` |
 | `AI_PROVIDER_<NAME>_MODEL` / `_STT_MODEL` / `_BASE_URL` / `_KEY_ENV` / `_TIMEOUT_MS` / `_JSON_MODE` / `_EXTRA` | one provider | see above |
 | `AI_PROVIDER_<NAME>_STREAM` | `0` = this provider cannot stream; `chatStream` asks it for the whole answer (FEAT-001) | `AI_PROVIDER_OPENROUTER_STREAM=0` |
 | `AI_TIMEOUT_MS` | default timeout (ms) | `30000` |

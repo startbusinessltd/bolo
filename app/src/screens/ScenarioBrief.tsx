@@ -6,7 +6,6 @@ import { Button, Screen, goBack, item, stagger } from '@/components/ui';
 import { MiniOrb } from '@/components/Orb';
 import { companionById, scenarioById } from '@/lib/data';
 import { findScenario } from '@/lib/course/path';
-import { PLAY_BUILD } from '@/lib/config';
 import { haptic, useStore } from '@/lib/store';
 import { useT } from '@/lib/i18n';
 import { HeroPhoto, LockBadge } from './parts/ExploreParts';
@@ -36,7 +35,8 @@ export default function ScenarioBrief() {
   const s = findScenario(id) ?? scenarioById(id);
   const companion = companionById(s.companionId);
   const plan = useStore((st) => st.plan);
-  const showPro = !PLAY_BUILD && !!s.pro && plan === 'free';
+  const plansOn = useStore((st) => st.plansOn);
+  const showPro = plansOn && !!s.pro && plan === 'free';
   const [difficulty, setDifficulty] = useState<Difficulty>('normal');
   const [mood, setMood] = useState<Mood>('friendly');
 

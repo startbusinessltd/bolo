@@ -1,8 +1,10 @@
 // FEAT-007 milestone M2: a parent's consent for a 13-17 account, by an OTP sent to the parent's own phone
 // (docs/features/FEAT-007-PLAN.md, section 3).
 //
-//   POST /api/me/consent/send    signed in, 13-17, no consent yet. { parentMobile } -> { ok, resendIn, devCode? }
-//        400 BAD_NUMBER | SAME_NUMBER, 409 NOT_NEEDED | PARENT_LIMIT, 429 TOO_MANY { retryIn }, 502/503 SMS_FAILED (nothing is kept)
+//   POST /api/me/consent/send    signed in, 13-17, no consent yet. { parentMobile, declared: true, parentBirthYear } -> { ok, resendIn, devCode? }
+//        declared = the parent ticked "I am this child's parent or legal guardian and I am 18 or older"; parentBirthYear = their own
+//        birth year (4 digits; refused when that makes them under 18 this year)
+//        400 BAD_NUMBER | SAME_NUMBER | DECLARATION_REQUIRED | BAD_YEAR | PARENT_TOO_YOUNG, 409 NOT_NEEDED | PARENT_LIMIT, 429 TOO_MANY { retryIn }, 502/503 SMS_FAILED (nothing is kept)
 //        limits: per child 30 s between codes, 3 per 15 min, 6 per day; per parent number 5 per day; per IP 30 per hour
 //   POST /api/me/consent/verify  same. { code, textVersion } -> { age: AgeInfo }
 //        400 EXPIRED | WRONG_CODE, 409 NOT_NEEDED | CONSENT_TEXT_OLD | PARENT_LIMIT, 429 TOO_MANY (10 per 15 min, or 5 wrong tries)
@@ -15,7 +17,7 @@
 // BOLO_TEST_CONSENT_TTL_MS (tests only, ignored in production) shortens the 5 minutes.
 import crypto from 'node:crypto';
 import { deliverCode, fingerprint, national, otpTestCode, requireAuth } from './auth.js';
-import { ageSettings, gateOn, getAgeInfo, needsConsent, parentChildCount, recordConsent } from './age.js';
+import { ageSettings, gateOn, getAgeInfo, istMonth, needsConsent, parentChildCount, recordConsent } from './age.js';
 import { track } from './events.js';
 
 const PROD = process.env.NODE_ENV === 'production';
@@ -34,7 +36,7 @@ const VERIFY_MAX = 10;           // verify calls per child per 15 minutes
 const ttlMs = () => { const t = Number(process.env.BOLO_TEST_CONSENT_TTL_MS); return !PROD && Number.isInteger(t) && t > 0 ? t : 5 * MIN; };
 
 // ---------------------------------------------------------------- memory only
-const pending = new Map();       // child mobile -> { hash, parentHash, exp, tries }
+const pending = new Map();       // child mobile -> { hash, parentHash, exp, tries, parentBirthYear }
 const childSends = new Map();    // child mobile -> [timestamps] (last day)
 const parentSends = new Map();   // parent fingerprint -> [timestamps] (last day)
 const ipSends = new Map();       // ip -> [timestamps] (last hour)
@@ -46,6 +48,23 @@ setInterval(() => {
   prune(childSends, DAY_MS); prune(parentSends, DAY_MS); prune(ipSends, HOUR_MS); prune(verifies, WINDOW_MS);
 }, 60000).unref();
 
+/** The parent must be at least this old (their own birth year, India time). */
+const ADULT_PARENT = 18;
+/** A 4-digit birth year a living adult could have, else null. */
+const parentYear = (v) => { const y = typeof v === 'number' ? v : typeof v === 'string' && /^\d{4}$/.test(v.trim()) ? Number(v.trim()) : NaN; return Number.isInteger(y) && y >= istMonth().y - 120 && y <= istMonth().y ? y : null; };
+/**
+ * How the parent is checked: PARENT_VERIFY (age.js ageSettings().parentVerify). Only 'otp' exists: an SMS code to the parent's own phone
+ * plus the declaration and birth year above.
+ * HOOK for a verified-identity check (for example PARENT_VERIFY=digilocker, a DigiLocker age/identity token of the parent): it would be
+ * asked for in /send, checked in /verify before recordConsent, and its method name stored in the consent record. Not built: no vendor.
+ * Any other value is treated as 'otp' (with one warning in the log), so a typo can never switch parent consent off.
+ */
+let warned = false;
+function verifyMethod() {
+  const m = ageSettings().parentVerify;
+  if (m !== 'otp' && !warned) { warned = true; console.warn(`consent: PARENT_VERIFY=${m} is not built yet, using otp`); }
+  return 'otp';
+}
 const codeHash = (child, parentHash, code) => fingerprint(`consent-code:${child}:${parentHash}:${code}`);
 const safeEq = (a, b) => { const x = Buffer.from(String(a)); const y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); };
 const recent = (m, k, ms, now) => (m.get(k) || []).filter((t) => now - t < ms);
@@ -80,6 +99,12 @@ export function mountConsent(app) {
     const parent = national(req.body?.parentMobile);
     if (!parent) return res.status(400).json({ error: 'BAD_NUMBER' });
     if (parent === child) return res.status(400).json({ error: 'SAME_NUMBER' });
+    // the parent's own declaration, checked before any SMS is paid for
+    if (req.body?.declared !== true) return res.status(400).json({ error: 'DECLARATION_REQUIRED' });
+    const parentBirthYear = parentYear(req.body?.parentBirthYear);
+    if (parentBirthYear === null) return res.status(400).json({ error: 'BAD_YEAR' });
+    if (istMonth().y - parentBirthYear < ADULT_PARENT) return res.status(400).json({ error: 'PARENT_TOO_YOUNG' });
+    verifyMethod();
     const parentHash = fingerprint(`parent:${parent}`);
     if (parentChildCount(parentHash) >= ageSettings().parentMaxChildren) return res.status(409).json({ error: 'PARENT_LIMIT' });
 
@@ -106,7 +131,7 @@ export function mountConsent(app) {
       return res.status(sent.status || 502).json({ error: sent.error || 'SMS_FAILED' });
     }
     // one live code per child: a new code replaces the one before it (and its tries)
-    pending.set(child, { hash: codeHash(child, parentHash, code), parentHash, exp: now + ttlMs(), tries: 0 });
+    pending.set(child, { hash: codeHash(child, parentHash, code), parentHash, exp: now + ttlMs(), tries: 0, parentBirthYear });
     { const d = istToday(); if (d !== smsDay) { smsDay = d; smsToday = 0; } smsToday++; }
     track('consent_sms', { ok: true });                                 // anonymous: no person, no number (SMS cost)
     res.json({ ok: true, resendIn: RESEND_S, ...(sent.devCode ? { devCode: sent.devCode } : {}) });
@@ -135,7 +160,8 @@ export function mountConsent(app) {
     if (parentChildCount(e.parentHash) >= parentMaxChildren) { pending.delete(child); return res.status(409).json({ error: 'PARENT_LIMIT' }); }
     pending.delete(child);                                      // one use only
     try {
-      if (!(await recordConsent(child, e.parentHash, consentVersion))) return res.status(401).json({ error: 'SIGN_IN' });
+      const proof = { relation: 'parent_or_guardian', parentBirthYear: e.parentBirthYear, method: `${verifyMethod()}+declaration` };
+      if (!(await recordConsent(child, e.parentHash, consentVersion, Date.now(), proof))) return res.status(401).json({ error: 'SIGN_IN' });
     } catch (err) {
       console.error('consent: users.json was not written', err.message);
       if (!pending.has(child)) pending.set(child, e);           // the code stays usable for a retry

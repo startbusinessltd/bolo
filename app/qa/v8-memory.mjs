@@ -22,7 +22,7 @@ const PORT = 8958;
 const BASE = `http://127.0.0.1:${PORT}`;
 const SECRET = `mem-qa-${crypto.randomBytes(12).toString('hex')}`;
 const DATA = fs.mkdtempSync(path.join(os.tmpdir(), 'bolo-mem-'));
-const VERSION = '2026-12-v1';
+const VERSION = '2026-12-v2';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let passed = 0; let failed = 0; let skipped = 0; const fails = [];
 const check = (name, ok, detail = '') => { if (ok) { passed++; console.log(`PASS  ${name}`); } else { failed++; fails.push(name); console.log(`FAIL  ${name}  -> ${typeof detail === 'string' ? detail : JSON.stringify(detail).slice(0, 400)}`); } return !!ok; };
@@ -87,10 +87,12 @@ async function call(token, method, url, body) {
   const raw = await res.text(); let json = {}; try { json = JSON.parse(raw); } catch { /* not json */ }
   return { status: res.status, json, raw };
 }
+// DPDP opt-in (server/consentlog.js): these accounts ticked every sign-up box, so events and AI memory are on
+const CONSENTS = { service: true, memory: true, analytics: true };
 async function signIn(mobile) {
   const s = await call('', 'POST', '/api/auth/otp/send', { mobile });
   if (!s.json.devCode) throw new Error(`no devCode (status ${s.status})`);
-  const v = await call('', 'POST', '/api/auth/otp/verify', { mobile, code: s.json.devCode });
+  const v = await call('', 'POST', '/api/auth/otp/verify', { mobile, code: s.json.devCode, consents: CONSENTS });
   if (!v.json.token) throw new Error(`sign-in failed ${v.status}`);
   return v.json.token;
 }
@@ -101,7 +103,7 @@ async function teen(mobile, parent) {
   const t = await signIn(mobile);
   const a = await call(t, 'POST', '/api/me/age', ago(15));
   if (a.json.age?.band !== '13-17') throw new Error(`teen setup ${a.status} ${a.raw.slice(0, 120)}`);
-  const s = await call(t, 'POST', '/api/me/consent/send', { parentMobile: parent });
+  const s = await call(t, 'POST', '/api/me/consent/send', { parentMobile: parent, declared: true, parentBirthYear: 1980 });
   const v = await call(t, 'POST', '/api/me/consent/verify', { code: s.json.devCode, textVersion: VERSION });
   if (v.status !== 200) throw new Error(`consent ${v.status} ${v.raw.slice(0, 120)}`);
   return t;

@@ -23,6 +23,8 @@ import { eraseUsage } from './usage.js';
 import { eraseUserData } from './userdata.js';
 import { eraseCerts } from './growth/cert.js';
 import { eraseFriends } from './growth/friends.js';
+import { eraseBilling } from './billing.js';
+import { eraseGrievances } from './grievance.js';
 
 /** In this order. Add new stores at the end, but before 'events', which must stay last (users.json is written by account.js, after all of them). */
 export const ERASERS = [
@@ -32,9 +34,13 @@ export const ERASERS = [
   ['userdata', eraseUserData],     // userdata.json (+.bak): the saved learner document
   ['activity', eraseActivity],     // activity.json (+.bak/.tmp copies): admin sign-in log and "used the app" days
   ['consent', eraseConsent],       // FEAT-007 parent consent: pending codes and send counters (memory); the consent record itself is in users.json
+  // DPDP consent log (consentlog.js): no eraser needed, the rows live in the users record (users.json), which account.js removes last
+  // (and scrubs from users.json.bak). Same for the parent's consent record and the parent self-service page (parent.js keeps nothing else).
   ['certs', eraseCerts],           // FEAT-030 certs.json (+.bak): stored level check and certificates (their check links stop working)
   ['friends', eraseFriends],       // FEAT-032 friends.json (+.bak): friend pairs, open invites and removal records
   ['memory', eraseMemory],         // FEAT-022 Part 4: memory.json (+.bak) / learner_memory: what Kai remembers
+  ['billing', eraseBilling],       // plans.json (+.bak): the plan entry and its Play purchase token (purchases.json keeps no number, only the obfuscated id)
+  ['grievances', eraseGrievances], // grievances.json (+.bak): tickets become anonymous audit rows (id, category, dates, status; no number, no text), kept 1 year
   ['events', eraseEvents],         // events/YYYY-MM-DD.jsonl: raw product events, by keyed hash  (runs last of the erasers above: it also clears the analytics opt-out, so a failed delete before it keeps that choice)
 ];
 

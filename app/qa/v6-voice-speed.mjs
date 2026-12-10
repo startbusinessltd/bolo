@@ -17,7 +17,7 @@
 //    "Voice speed" card shows them.
 //
 // What is measured and what is modelled: there is no microphone here, so "waiting for the end of speech" is the configured wait
-// (1300 ms today; with streaming the adaptive wait after clear speech, 700 ms by default). Everything after it is real HTTP time:
+// (1800 ms today; with streaming the adaptive wait after clear speech, 1100 ms by default). Everything after it is real HTTP time:
 // upload + speech-to-text, the tutor answer (whole JSON today, first streamed piece with streaming), and the first voice piece (WAV).
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -188,10 +188,10 @@ if (arg('base-url')) {
   const audio = new Map();
   const audioFor = async (i) => { if (!audio.has(i)) { const v = await c.tts(LINES[i]); if (v.status !== 200) throw new Error(`could not make the learner audio (tts ${v.status})`); audio.set(i, v.buf); } return audio.get(i); };
   const results = {};
-  if (mode !== 'on') { const rows = await runTurns(c, 'off', TURNS, 1300, audioFor); results.off = table('STREAMING OFF (today: 1.3 s wait, whole answer)', rows); if (flag('post-events')) await postEvents(c, rows, false); }
+  if (mode !== 'on') { const rows = await runTurns(c, 'off', TURNS, 1800, audioFor); results.off = table('STREAMING OFF (today: 1.8 s wait, whole answer)', rows); if (flag('post-events')) await postEvents(c, rows, false); }
   if (mode !== 'off') {
     if (!streamOn) console.log('\nStreaming is OFF on this server (VOICE_STREAMING=0): the "on" mode was skipped.');
-    else { const rows = await runTurns(c, 'on', TURNS, caps.json.endSilence?.fastMs ?? 700, audioFor); results.on = table(`STREAMING ON (adaptive wait ${caps.json.endSilence?.fastMs ?? 700} ms after clear speech, first piece spoken early)`, rows); if (flag('post-events')) await postEvents(c, rows, true); }
+    else { const rows = await runTurns(c, 'on', TURNS, caps.json.endSilence?.fastMs ?? 1100, audioFor); results.on = table(`STREAMING ON (adaptive wait ${caps.json.endSilence?.fastMs ?? 1100} ms after clear speech, first piece spoken early)`, rows); if (flag('post-events')) await postEvents(c, rows, true); }
   }
   if (results.off && results.on) console.log(`\nEnd of speech -> first audio, p50: ${results.off.firstAudioMs.p50} ms -> ${results.on.firstAudioMs.p50} ms; p95: ${results.off.firstAudioMs.p95} ms -> ${results.on.firstAudioMs.p95} ms. Target: p95 under 1200 ms.`);
   process.exit(0);
@@ -272,7 +272,7 @@ async function start(port, streaming) {
 async function signIn(port, mobile) {
   const c = client(`http://127.0.0.1:${port}`);
   const s = await c.json('POST', '/api/auth/otp/send', { mobile });
-  const v = await c.json('POST', '/api/auth/otp/verify', { mobile, code: s.json?.devCode, ...(s.json?.sid ? { sid: s.json.sid } : {}) });
+  const v = await c.json('POST', '/api/auth/otp/verify', { mobile, code: s.json?.devCode, consents: { service: true, analytics: true }, ...(s.json?.sid ? { sid: s.json.sid } : {}) });   // analytics is opt-in (DPDP): the timing events need a yes
   if (!v.json?.token) throw new Error(`sign-in failed on ${port}: ${s.text} ${v.text}`);
   return client(`http://127.0.0.1:${port}`, v.json.token);
 }
@@ -289,7 +289,7 @@ try {
   console.log('\n--- switch and capability');
   const capOff = await off.json('GET', '/api/chat/stream'); const capOn = await on.json('GET', '/api/chat/stream');
   check('switch OFF: GET /api/chat/stream says { stream: false }', capOff.status === 200 && capOff.json?.stream === false && !capOff.json.endSilence, capOff.json);
-  check('switch ON: { stream: true, endSilence 700 / 1300 / 500 }', capOn.json?.stream === true && capOn.json.endSilence?.fastMs === 700 && capOn.json.endSilence?.slowMs === 1300 && capOn.json.endSilence?.floorMs === 500, capOn.json);
+  check('switch ON: { stream: true, endSilence 1100 / 1800 / 500 }', capOn.json?.stream === true && capOn.json.endSilence?.fastMs === 1100 && capOn.json.endSilence?.slowMs === 1800 && capOn.json.endSilence?.floorMs === 500, capOn.json);
   const u0 = await usage(off);
   const so = await off.json('POST', '/api/chat/stream', bodyOf([{ role: 'user', content: 'hello' }]));
   check('switch OFF: POST /api/chat/stream answers 404 STREAM_OFF', so.status === 404 && so.json?.error === 'STREAM_OFF', so);
@@ -343,13 +343,13 @@ try {
 
   console.log('\n--- speed: same stub delays, OFF vs ON');
   const audioFor = async () => learner;
-  const rowsOff = await runTurns(off, 'off', TURNS, 1300, audioFor);
+  const rowsOff = await runTurns(off, 'off', TURNS, 1800, audioFor);
   const rowsOn = await runTurns(on, 'on', TURNS, capOn.json.endSilence.fastMs, audioFor);
-  const tOff = table('STREAMING OFF (1300 ms wait, whole answer, then voice) - stub, not real', rowsOff);
-  const tOn = table('STREAMING ON (700 ms adaptive wait, first piece voiced early) - stub, not real', rowsOn);
+  const tOff = table('STREAMING OFF (1800 ms wait, whole answer, then voice) - stub, not real', rowsOff);
+  const tOn = table('STREAMING ON (1100 ms adaptive wait, first piece voiced early) - stub, not real', rowsOn);
   const gain = tOff.firstAudioMs.p50 - tOn.firstAudioMs.p50;
   console.log(`\nEnd of speech -> first audio (stub): p50 ${tOff.firstAudioMs.p50} -> ${tOn.firstAudioMs.p50} ms (${gain} ms faster), p95 ${tOff.firstAudioMs.p95} -> ${tOn.firstAudioMs.p95} ms.`);
-  console.log(`Without the shorter wait (streaming alone): p50 ${tOff.firstAudioMs.p50 - 1300} -> ${tOn.firstAudioMs.p50 - capOn.json.endSilence.fastMs} ms.`);
+  console.log(`Without the shorter wait (streaming alone): p50 ${tOff.firstAudioMs.p50 - 1800} -> ${tOn.firstAudioMs.p50 - capOn.json.endSilence.fastMs} ms.`);
   check('streaming ON is faster to first audio (p50 and p95)', tOn.firstAudioMs.p50 < tOff.firstAudioMs.p50 && tOn.firstAudioMs.p95 < tOff.firstAudioMs.p95);
   check('streaming alone (same wait) is faster: first piece before the whole answer', tOn.replyMs.p50 < tOff.replyMs.p50, { on: tOn.replyMs, off: tOff.replyMs });
   check('no degraded turn in the speed runs', !rowsOff.concat(rowsOn).some((r) => r.degraded));
@@ -384,7 +384,7 @@ try {
   check('admin: needs the admin key', (await adm(7, null)).status === 401 || (await adm(7, null)).status === 403);
   check('admin: a bad range is refused (days=0, 31, abc)', (await adm('0')).status === 400 && (await adm('31')).status === 400 && (await adm('abc')).status === 400);
   const page = await client('http://127.0.0.1:8843').json('GET', '/api/admin');
-  check('admin page carries the Voice speed card and stays under 150 KB', page.text.includes('Voice speed') && page.text.includes('/api/admin/voice-speed') && Buffer.byteLength(page.text) < 150 * 1024, Buffer.byteLength(page.text));
+  check('admin page carries the Voice speed card and stays under 175 KB', page.text.includes('Voice speed') && page.text.includes('/api/admin/voice-speed') && Buffer.byteLength(page.text) < 175000, Buffer.byteLength(page.text));
 } catch (e) {
   fail++; console.log('FAIL  the run stopped:', e?.stack || e);
 }

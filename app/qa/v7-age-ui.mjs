@@ -124,6 +124,12 @@ async function pickAge(page, year, month) {
   await tap(page, `#age-years [data-value="${year}"]`);
   await tap(page, `#age-months [data-value="${month}"]`);
 }
+/** DPDP consent v2: the parent's own birth year and the ticked declaration, needed before Send (src/screens/ParentConsent.tsx). */
+async function fillParent(page, year = String(YEAR - 42)) {
+  await typeInto(page, '#bolo-parent-year', year);
+  await page.evaluate(() => { const e = document.querySelector('[data-testid=consent-declare] input'); if (e && !e.checked) e.click(); });
+  await sleep(150);
+}
 async function typeInto(page, sel, value) {
   await page.waitForSelector(sel, { timeout: 15000 });
   await page.focus(sel);
@@ -147,8 +153,11 @@ async function layout(page) {
       if ((r.right > W + 1 || r.left < -1) && !inScroll && !e.closest('[data-aurora],.pointer-events-none')) out.wide.push(`${e.tagName}.${String(e.className).slice(0, 40)} ${Math.round(r.left)}-${Math.round(r.right)}`);
       if (e.matches('button, a[href], input:not([type=hidden])') && !(e.matches('input') && getComputedStyle(e).opacity === '0')) {
         const min = e.getAttribute('role') === 'radio' ? 56 : 44;
-        if (r.height < min - 0.5) out.small.push(`${name(e)} ${Math.round(r.height)}px`);
-        if (!name(e) && !(e.id && document.querySelector(`label[for="${e.id}"]`))) out.unlabeled.push(e.outerHTML.slice(0, 80));
+        // a visually hidden checkbox inside a <label> (the DPDP declaration box): the label is the tap target and its name
+        const t = e.matches('input') && r.width <= 1 && e.closest('label') ? e.closest('label') : e;
+        const tr = t.getBoundingClientRect();
+        if (tr.height < min - 0.5) out.small.push(`${name(t)} ${Math.round(tr.height)}px`);
+        if (!name(t) && !(e.id && document.querySelector(`label[for="${e.id}"]`))) out.unlabeled.push(e.outerHTML.slice(0, 80));
       }
       if (e.matches('[role=radio] span, button > span, h1, p') && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflow !== 'visible') out.clipped.push(`${name(e)} (${e.scrollWidth}>${e.clientWidth})`);
     }
@@ -165,7 +174,7 @@ async function main() {
   // Which consent mode: the real routes (M2 built) or faked in the page (they still answer 404).
   {
     const a = await teen();
-    const r = await authed(a.token, '/api/me/consent/send', { method: 'POST', body: JSON.stringify({ parentMobile: '9123400000' }) });
+    const r = await authed(a.token, '/api/me/consent/send', { method: 'POST', body: JSON.stringify({ parentMobile: '9123400000', declared: true, parentBirthYear: YEAR - 42 }) });
     MODE = r.status === 404 ? 'mock' : 'real';
     console.log(`consent mode: ${MODE} (POST /api/me/consent/send answered ${r.status})`);
   }
@@ -277,11 +286,22 @@ async function main() {
     check('13-17 answer moves to /consent', w === '/consent', w);
     await page.waitForSelector('#bolo-parent-phone', { timeout: 15000 });
     const body = await text(page, 'main [data-screen=consent]');
-    check('consent text: what Bolo does, what is kept, safe mode, parent rights', /AI tutor/.test(body) && /What we keep/.test(body) && /No calls with strangers/.test(body) && /no leaderboard/.test(body) && /no tracking/.test(body) && /withdraw this consent or delete the account/.test(body), body.slice(0, 300));
-    check('consent text shows its version', body.includes('2026-12-v1'));
+    check('consent text: what Bolo does, what is kept, safe mode, parent rights', /AI tutor/.test(body) && /What we keep/.test(body) && /No calls with strangers/.test(body) && /no leaderboard/.test(body) && /no tracking/.test(body) && /withdraw this consent/.test(body) && /\/parent/.test(body), body.slice(0, 300));
+    check('consent text v2 names lesson transcripts and the AI provider (Groq, USA)', /lesson transcripts/.test(body) && /Groq, in the USA/.test(body), body.slice(0, 600));
+    check('consent text shows its version', body.includes('2026-12-v2'));
     const inp = await page.$eval('#bolo-parent-phone', (e) => ({ type: e.type, mode: e.inputMode, label: e.getAttribute('aria-label') }));
     check('parent number: system tel keyboard, labelled', inp.type === 'tel' && inp.mode === 'numeric' && !!inp.label, inp);
     check('Send is off until 10 digits', await page.$eval('[data-testid=consent-send]', (b) => b.disabled));
+    // the parent's declaration and birth year come first: without them nothing is sent
+    await typeInto(page, '#bolo-parent-phone', '9123456789');
+    await tap(page, '[data-testid=consent-send]');
+    const noDecl = await text(page, '[data-testid=consent-msg]');
+    check('no declaration ticked: friendly line, nothing sent', /must tick the box/.test(noDecl || '') && !seen.some((s) => s.url === '/api/me/consent/send'), noDecl);
+    await fillParent(page, String(YEAR - 16));
+    await tap(page, '[data-testid=consent-send]');
+    const young = await text(page, '[data-testid=consent-msg]');
+    check('parent born 16 years ago: refused on the phone, nothing sent', /18 or older/.test(young || '') && !seen.some((s) => s.url === '/api/me/consent/send'), young);
+    await fillParent(page);
     // own number: caught on the phone, nothing sent
     await typeInto(page, '#bolo-parent-phone', a.mobile);
     await tap(page, '[data-testid=consent-send]');
@@ -309,7 +329,9 @@ async function main() {
     const w2 = await settle(page, '/language', 15000);
     check('right code: moves on to the setup (/language)', w2 === '/language', w2);
     const ver = seen.filter((s) => s.url === '/api/me/consent/verify').pop();
-    check('verify sent the consent text version', ver?.body?.textVersion === '2026-12-v1', ver);
+    check('verify sent the consent text version', ver?.body?.textVersion === '2026-12-v2', ver);
+    const sentBody = seen.filter((s) => s.url === '/api/me/consent/send').pop()?.body;
+    check('send carried the declaration and the parent birth year', sentBody?.declared === true && sentBody?.parentBirthYear === YEAR - 42, sentBody);
     const note = await waitFor(() => page.evaluate(() => document.querySelector('[data-notice=consent-given]')?.textContent || ''), 3000);
     check('a thank-you notice shows on the next screen', /Thank you/.test(note), note);
     const s = await store(page);
@@ -325,6 +347,7 @@ async function main() {
     const fake = (u, m) => (u === '/api/me/consent/send' && m === 'POST' ? { body: { ok: true, resendIn: 30, devCode: '111111' } } : null);
     const { ctx, page } = await phone(fake, seedFor(a));
     await open(page, '/consent');
+    await fillParent(page);
     await typeInto(page, '#bolo-parent-phone', '9123456700');
     await tap(page, '[data-testid=consent-send]');
     await page.waitForSelector('#bolo-consent-code', { timeout: 15000 });
@@ -349,6 +372,7 @@ async function main() {
     };
     const { ctx, page } = await phone(fake, seedFor(a));
     await open(page, '/consent');
+    await fillParent(page);
     await typeInto(page, '#bolo-parent-phone', '9123456701');
     const sendCases = [
       [{ status: 400, body: { error: 'SAME_NUMBER' } }, /your own number/],
@@ -496,6 +520,7 @@ async function main() {
           await open(page, '/consent'); await page.waitForSelector('#bolo-parent-phone', { timeout: 30000 });
           await setLook(page, { lang, dark });
           if (lang === 'hi') { const h = await text(page, 'h1'); check(`${tag} consent title in Hindi`, /माता-पिता/.test(h || ''), h); }
+          await fillParent(page);
           await typeInto(page, '#bolo-parent-phone', '9123456702');
           let l = await layout(page); check(`${tag} consent (number) fits`, layoutOk(l), l);
           await page.screenshot({ path: path.join(SHOTS, `consent-${tag}.png`), fullPage: true });

@@ -7,7 +7,7 @@ import { Aurora, Button, Chip, Pill, Screen, item, stagger } from '@/components/
 import { api, ApiError } from '@/lib/api';
 import { LANGUAGES, type LangCode } from '@/lib/data';
 import { haptic, useStore } from '@/lib/store';
-import { LEGAL } from '@/lib/config';
+import { ConsentBoxes, NO_CONSENT, applyConsents, type ConsentChoice } from '@/components/ConsentSheet';
 import { clearAccount } from '@/lib/sync';
 import { restoreForLogin } from '@/lib/cloud';
 import { autofillAvailable, lastPhoneIssue, pickPhoneNumber, stopSmsWatch, waitForSmsCode } from '@/lib/autofill';
@@ -23,6 +23,9 @@ const cleanPhone = (v: string) => { const d = v.replace(/\D/g, ''); return d.len
 /** Longest wait after sign-in for the account's profile (age-gate state) when nothing else needs it. */
 const ME_WAIT_MS = 3000;
 const groupPhone = (d: string) => (d.length > 5 ? `${d.slice(0, 5)} ${d.slice(5)}` : d);
+/** DPDP: the tick-boxes and the typed number survive a visit to the Privacy Notice and back (memory only, never stored). */
+let keptChoice: ConsentChoice = NO_CONSENT;
+let keptDigits = '';
 
 function messageFor(e: unknown): NonNullable<Msg> {
   const err = e instanceof ApiError ? e : null;
@@ -30,6 +33,7 @@ function messageFor(e: unknown): NonNullable<Msg> {
     case 'BAD_NUMBER': return { key: 'login.err.badNumber', tone: 'amber' };
     case 'TOO_MANY': return err.retryIn > 0 ? { key: 'login.err.tooManyWait', params: { n: err.retryIn }, tone: 'amber' } : { key: 'login.err.tooMany', tone: 'amber' };
     case 'SMS_FAILED': return { key: 'login.err.smsFailed', tone: 'amber' };
+    case 'SMS_BUSY': return { key: 'budget.smsBusy', tone: 'amber' };
     case 'WRONG_CODE': return { key: 'login.err.wrongCode', tone: 'rose' };
     case 'EXPIRED': return { key: 'login.err.expired', tone: 'amber' };
     case 'TIMEOUT': return { key: 'login.err.timeout', tone: 'amber' };
@@ -42,7 +46,9 @@ export default function Login() {
   const navigate = useNavigate();
   const t = useT();
   const [step, setStep] = useState<Step>('number');
-  const [digits, setDigits] = useState('');
+  const [digits, setDigits] = useState(keptDigits);
+  const [choice, setChoice] = useState<ConsentChoice>(keptChoice);
+  keptChoice = choice; keptDigits = digits;
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<Msg>(null);
@@ -83,6 +89,7 @@ export default function Login() {
 
   const send = async (num: string = digits) => {
     if (busyRef.current || !VALID.test(num)) return;
+    if (!keptChoice.service) { setMsg({ key: 'signupConsent.needRequired', tone: 'amber' }); return; }   // the required box comes before any SMS
     setWorking(true); setMsg(null);
     try {
       const r = await api.sendOtp(num);
@@ -105,12 +112,15 @@ export default function Login() {
     if (busyRef.current || c.length !== 6) return;
     setWorking(true); setMsg(null);
     try {
-      const { token, user } = await api.verifyOtp(digits, c, sid.current || undefined);
+      // the boxes go with the code: the server keeps them as the account's consent record (server/consentlog.js)
+      const { token, user, consents } = await api.verifyOtp(digits, c, sid.current || undefined, keptChoice);
       haptic(20);
       // a different number than the one this phone last held: the new person starts from a clean app
       const held = useStore.getState().phone;
       if (held && held !== user.mobile) clearAccount();
       useStore.getState().set({ token, phone: user.mobile, guest: false, ...(user.name ? { name: user.name } : {}) });
+      applyConsents(consents);                                  // AI memory and usage counting follow the account's answers
+      keptChoice = NO_CONSENT; keptDigits = '';
       // The account's profile, asked for at once: it also carries the age-gate state (FEAT-007), which decides the first screen.
       const meAsk = api.me().then((me) => ({ me, failed: false }), () => ({ me: null, failed: true }));
       // Bring back what this account saved (lessons, words, level, settings), waiting a few seconds at most; a failure changes nothing.
@@ -157,7 +167,7 @@ export default function Login() {
     if (auto && digitsRef.current !== '') return;
     if (busyRef.current) return;
     setDigits(n);
-    void send(n);
+    if (keptChoice.service) void send(n);                     // the required box first: the number waits until it is ticked
   };
 
   // Number step on Android: offer the phone's numbers once, shortly after the screen shows.
@@ -215,12 +225,8 @@ export default function Login() {
       footer={
         <div className="flex flex-col gap-3">
           {step === 'number'
-            ? <Button disabled={!valid || busy} aria-busy={busy} icon={busy ? spinner : <ArrowRight size={20} />} onClick={() => void send()}>{busy ? t('login.sending') : t('login.sendCode')}</Button>
+            ? <Button disabled={!valid || !choice.service || busy} aria-busy={busy} icon={busy ? spinner : <ArrowRight size={20} />} onClick={() => void send()}>{busy ? t('login.sending') : t('login.sendCode')}</Button>
             : <Button disabled={code.length !== 6 || busy} aria-busy={busy} icon={busy ? spinner : <ShieldCheck size={20} />} onClick={() => void verify(code)}>{busy ? t('login.checking') : t('login.verify')}</Button>}
-          <p className="text-center text-[12px] text-muted leading-snug [html[lang=hi]_&]:text-[13px] [html[lang=hi]_&]:leading-relaxed">{t.rich('login.legal', {
-            terms: <a href={LEGAL.terms} target="_blank" rel="noopener noreferrer" onClick={(e) => { e.preventDefault(); window.open(LEGAL.terms, '_blank', 'noopener'); }} className="underline text-ink font-semibold inline-block py-3">{t('login.terms')}</a>,
-            privacy: <a href={LEGAL.privacy} target="_blank" rel="noopener noreferrer" onClick={(e) => { e.preventDefault(); window.open(LEGAL.privacy, '_blank', 'noopener'); }} className="underline text-ink font-semibold inline-block py-3">{t('login.privacy')}</a>,
-          })}</p>
           <BrandLine />
         </div>
       }>
@@ -251,6 +257,11 @@ export default function Login() {
             </div>
             <p className="text-[13px] text-muted mt-3">{t('login.numberHint')}</p>
             {native && <div className="mt-3"><Chip icon={<Smartphone size={15} />} className="min-h-[44px]" onClick={() => { if (!busy) void usePhoneNumber(false); }}>{t('login.usePhone')}</Chip></div>}
+          </motion.div>
+        ) : null}
+        {step === 'number' ? (
+          <motion.div variants={item} className="glass rounded-xl3 p-4 mt-3">
+            <ConsentBoxes value={choice} disabled={busy} onChange={(v) => { setMsg(null); setChoice(v); }} onNotice={() => navigate('/privacy-notice')} />
           </motion.div>
         ) : (
           <motion.div variants={item} className="glass rounded-xl3 p-5">

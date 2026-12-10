@@ -5,7 +5,6 @@ import { useNavigate } from 'react-router-dom';
 import { MiniOrb } from '@/components/Orb';
 import { Aurora, Button, Img, Screen, item, spring, stagger } from '@/components/ui';
 import { COMPANIONS, type Companion } from '@/lib/data';
-import { PLAY_BUILD } from '@/lib/config';
 import { useT, type Key } from '@/lib/i18n';
 import { en } from '@/locales';
 import { haptic, useStore } from '@/lib/store';
@@ -24,6 +23,7 @@ export default function CompanionSelect() {
   const tagText = (tag: string) => { const k = t.lang === 'en' ? null : tagKey(tag); return k ? t(k) : tag; };
   const set = useStore((s) => s.set);
   const goals = useStore((s) => s.goals);
+  const plansOn = useStore((s) => s.plansOn);
   const [index, setIndex] = useState(() => Math.max(0, COMPANIONS.findIndex((c) => c.id === useStore.getState().companionId)));
   const [playing, setPlaying] = useState<string | null>(null);
   const [width, setWidth] = useState(372);
@@ -85,7 +85,7 @@ export default function CompanionSelect() {
                   <div aria-hidden className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgb(0 0 0 / 0) 36%, rgb(0 0 0 / 0.55) 62%, rgb(0 0 0 / 0.85) 100%)' }} />
                   <div className="absolute top-3.5 left-3.5 right-3.5 flex justify-between items-start gap-2">
                     {match ? <span className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-white text-cyan text-[12px] font-display font-extrabold"><Star size={13} aria-hidden />{t('companion.fits')}</span> : <span />}
-                    {c.pro && !PLAY_BUILD && <span title={t('companion.proTitle')} className="btn-mango inline-flex items-center gap-1.5 h-8 px-3 rounded-full text-[12px] font-display font-extrabold"><Crown size={13} aria-hidden />{t('companion.pro')}</span>}
+                    {c.pro && plansOn && <span title={t('companion.proTitle')} className="btn-mango inline-flex items-center gap-1.5 h-8 px-3 rounded-full text-[12px] font-display font-extrabold"><Crown size={13} aria-hidden />{t('companion.pro')}</span>}
                   </div>
                   <div className="absolute left-4 right-4 bottom-4 flex flex-col gap-2.5 text-white">
                     <div>

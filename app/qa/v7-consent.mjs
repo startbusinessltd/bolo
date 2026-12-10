@@ -22,7 +22,7 @@ const SECRET = `consent-qa-${crypto.randomBytes(12).toString('hex')}`;
 const KEY = 'consent-qa-admin-key-0123456789';
 const DATA = fs.mkdtempSync(path.join(os.tmpdir(), 'bolo-consent-'));
 const TTL = 3000;
-const VERSION = '2026-12-v1';
+const VERSION = '2026-12-v2';
 const TEST_CODE = '246810';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let passed = 0; let failed = 0; const fails = [];
@@ -87,7 +87,7 @@ async function teen(mobile) {
   if (r.json.age?.band !== '13-17') throw new Error(`teen setup failed ${r.status} ${r.raw.slice(0, 100)}`);
   return tok;
 }
-const send = (tok, parentMobile) => call(tok, 'POST', '/api/me/consent/send', { parentMobile });
+const send = (tok, parentMobile) => call(tok, 'POST', '/api/me/consent/send', { parentMobile, declared: true, parentBirthYear: 1980 });   // DPDP v2: the parent's declaration and birth year
 const verify = (tok, code, textVersion = VERSION) => call(tok, 'POST', '/api/me/consent/verify', { code, textVersion });
 const wrong = (c) => String((Number(c) + 1) % 1000000).padStart(6, '0');
 
@@ -191,7 +191,8 @@ try {
   section('stored consent and the export');
   const usersNow = readUsers();
   const cB = usersNow[M.b]?.consent;
-  check('users.json: B.consent = { parentMobileHash (64 hex), at, version }', cB && /^[0-9a-f]{64}$/.test(cB.parentMobileHash) && typeof cB.at === 'string' && cB.version === VERSION && Object.keys(cB).sort().join(',') === 'at,parentMobileHash,version', cB);
+  // consent v2 also keeps the proof: who said they are the parent, their birth year, and how it was checked
+  check('users.json: B.consent = { parentMobileHash (64 hex), at, version, relation, parentBirthYear, method }', cB && /^[0-9a-f]{64}$/.test(cB.parentMobileHash) && typeof cB.at === 'string' && cB.version === VERSION && cB.relation === 'parent_or_guardian' && cB.parentBirthYear === 1980 && cB.method === 'otp+declaration' && Object.keys(cB).sort().join(',') === 'at,method,parentBirthYear,parentMobileHash,relation,version', cB);
   const hashB = cB?.parentMobileHash || 'none';
   r = await call(T.b, 'GET', '/api/account/export');
   check('export: parentConsent { at, version, parentNumber: fingerprint note }', r.status === 200 && r.json.parentConsent?.version === VERSION && r.json.parentConsent.parentNumber === 'kept only as a one-way fingerprint', r.json.parentConsent);

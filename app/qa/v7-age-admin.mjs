@@ -71,7 +71,7 @@ async function signIn(mobile) {
 }
 const Y = new Date(Date.now() + 5.5 * 3600000).getUTCFullYear();
 const age = (tok, year) => call(tok, 'POST', '/api/me/age', { year, month: 1 });
-const VERSION = '2026-12-v1';
+const VERSION = '2026-12-v2';
 
 // ---------------------------------------------------------------- browser helpers
 let browser = null;
@@ -107,7 +107,7 @@ try {
   check('13-17 answer (to consent)', (await age(tOk, Y - 15)).status === 200);
   let r = await age(tKid, Y - 9);
   check('under 13 -> erased', r.status === 200 && r.json.erased === true, r.json);
-  r = await call(tOk, 'POST', '/api/me/consent/send', { parentMobile: PARENT });
+  r = await call(tOk, 'POST', '/api/me/consent/send', { parentMobile: PARENT, declared: true, parentBirthYear: 1980 });
   check('consent code sent (devCode, nothing texted)', r.status === 200 && /^\d{6}$/.test(r.json.devCode || ''), r.json);
   r = await call(tOk, 'POST', '/api/me/consent/verify', { code: r.json.devCode, textVersion: VERSION });
   check('consent given', r.status === 200 && r.json.age?.consent === 'given', r.json);

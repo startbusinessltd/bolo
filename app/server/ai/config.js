@@ -13,6 +13,10 @@ const BUILTIN = {
 };
 export const DEFAULT_CHAT = 'groq,openrouter';
 export const DEFAULT_STT = 'groq';
+// Free-launch cost control: the small, simple jobs go to the cheaper gpt-oss-20b first (then OpenRouter). 'plan' is also the weekly plan AND the memory
+// summary. Chat, assess, analyze and missions keep the big model. Any AI_<TASK>_PROVIDERS or AI_CHAT_PROVIDERS you set still wins over these.
+const SMALL = 'groq:openai/gpt-oss-20b,openrouter';
+export const TASK_DEFAULTS = Object.freeze({ explain: SMALL, generate: SMALL, plan: SMALL });
 
 const envStr = (n) => (process.env[n] ?? '').trim();
 const envNum = (n, def) => { const raw = envStr(n); const v = Number(raw); return raw !== '' && Number.isFinite(v) && v >= 0 ? v : def; };
@@ -60,13 +64,13 @@ function parseEntry(raw) {
 
 /**
  * The ordered list of usable providers for a task. `kind` is 'chat' or 'stt'. A provider without its key is left out (as before: no key, no call).
- * Chat order: AI_<TASK>_PROVIDERS, else AI_CHAT_PROVIDERS, else "groq,openrouter". STT: AI_STT_PROVIDERS, else "groq".
+ * Chat order: AI_<TASK>_PROVIDERS, else AI_CHAT_PROVIDERS, else the task default (TASK_DEFAULTS: explain / generate / plan go to gpt-oss-20b first), else "groq,openrouter". STT: AI_STT_PROVIDERS, else "groq".
  * Each item: { name, model, baseUrl, keyEnv, jsonMode, extra, timeoutMs, id }.
  */
 export function slotsFor(task, kind = 'chat') {
   let list;
   if (kind === 'stt') list = envStr('AI_STT_PROVIDERS') || DEFAULT_STT;
-  else { const t = TASKS.includes(task) ? task : 'chat'; list = envStr(`AI_${t.toUpperCase()}_PROVIDERS`) || envStr('AI_CHAT_PROVIDERS') || DEFAULT_CHAT; }
+  else { const t = TASKS.includes(task) ? task : 'chat'; list = envStr(`AI_${t.toUpperCase()}_PROVIDERS`) || envStr('AI_CHAT_PROVIDERS') || TASK_DEFAULTS[t] || DEFAULT_CHAT; }
   const out = []; const seen = new Set();
   for (const raw of list.split(',')) {
     const e = parseEntry(raw);

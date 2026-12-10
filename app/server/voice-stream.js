@@ -15,7 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { chunkSpeech, prewarm } from './tts.js';
 import { unsafeText } from './moderate.js';
-import { daily } from './usage.js';
+import { daily, refundUse } from './usage.js';
 import { limit } from './auth.js';
 
 const truthy = (v) => ['1', 'on', 'true', 'yes'].includes(String(v ?? '').trim().toLowerCase());
@@ -25,12 +25,12 @@ const envInt = (n, def, lo, hi) => { const raw = String(process.env[n] ?? '').tr
 
 /**
  * The adaptive end-of-speech wait the phone uses while streaming is on: `fastMs` after clear speech, `slowMs` after a hesitation
- * (a very short last sound, or only a word or two so far), never below `floorMs`. Defaults 700 / 1300 / 500.
+ * (a very short last sound, or only a word or two so far), never below `floorMs`. Defaults 1100 / 1800 / 500.
  */
 export function voiceSettings() {
   const floorMs = envInt('VOICE_END_SILENCE_FLOOR_MS', 500, 300, 3000);
-  const fastMs = Math.max(floorMs, envInt('VOICE_END_SILENCE_FAST_MS', 700, 300, 3000));
-  const slowMs = Math.max(fastMs, envInt('VOICE_END_SILENCE_SLOW_MS', 1300, 300, 4000));
+  const fastMs = Math.max(floorMs, envInt('VOICE_END_SILENCE_FAST_MS', 1100, 300, 3000));
+  const slowMs = Math.max(fastMs, envInt('VOICE_END_SILENCE_SLOW_MS', 1800, 300, 4000));
   return { fastMs, slowMs, floorMs };
 }
 export const capabilities = () => (streamingOn() ? { stream: true, endSilence: voiceSettings() } : { stream: false });
@@ -71,6 +71,18 @@ export function finishedPart(s) {
 }
 const wc = (x) => x.split(' ').length;
 /**
+ * What can still be said when the model's answer is not valid JSON (used by chatAnswer for both routes): the "reply" string of a cut-off
+ * answer (only its finished sentences when the string itself was cut), or the text itself when it is plain prose. '' = nothing safe to speak.
+ */
+export function salvageReply(raw) {
+  const s = String(raw ?? '').trim();
+  const rr = replyReader(); rr.push(s);
+  if (rr.closed) return rr.text.trim();
+  if (rr.text) return finishedPart(`${rr.text} `).trim();
+  if (!s || /^\[|[{}]|"\w+"\s*:|```/.test(s)) return '';
+  return s.length <= 300 ? s : finishedPart(`${s.slice(0, 300)} `) || s.slice(0, 300);
+}
+/**
  * The speakable pieces of `text` that can be sent now. Pieces are cut exactly like chunkSpeech(fullReply) would cut them (sentences never merge;
  * only the first piece may be split into a short reaction, and only when it is not followed by more pieces). So a lone first piece of 4 words or
  * fewer ("Nice!") goes out as soon as any further text has arrived (then the full reply surely has more pieces and keeps it whole), else it waits.
@@ -89,7 +101,7 @@ export function mountVoiceStream(app, { guard, chatLimit, chatInput, chatAnswer,
 
   app.post('/api/chat/stream', guard, on, chatLimit, daily('chat'), async (req, res) => {
     let ci;
-    try { ci = chatInput(req.body, req); } catch { return res.json(degradedChat()); }
+    try { ci = chatInput(req.body, req); } catch { await refundUse(req); return res.json(degradedChat()); }
     res.status(200);
     res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
     res.setHeader('Cache-Control', 'no-cache, no-transform');
@@ -118,7 +130,7 @@ export function mountVoiceStream(app, { guard, chatLimit, chatInput, chatAnswer,
     const t0 = Date.now();
     let r;
     try {
-      r = await llmStream(ci.messages, { maxTokens: 900, task: ci.task, signal: ac.signal, onDelta: (d) => { rr.push(d); flush(rr.closed); } });
+      r = await llmStream(ci.messages, { maxTokens: 1200, task: ci.task, signal: ac.signal, onDelta: (d) => { rr.push(d); flush(rr.closed); } });
     } catch { r = { ok: false }; }
     finished = true;
     if (res.writableEnded || res.destroyed) return;             // interrupted: nothing more to send
@@ -131,6 +143,8 @@ export function mountVoiceStream(app, { guard, chatLimit, chatInput, chatAnswer,
       const same = sent.every((p, k) => body.chunks[k] === p);
       if (same) for (let k = sent.length; k < body.chunks.length; k++) { sent.push(body.chunks[k]); send('piece', { i: k, text: body.chunks[k] }); }
     }
+    // a degraded turn is given back, except one the safety check stopped
+    if (body.degraded && !blocked && !ci.blocked) await refundUse(req, { billable: !!(r?.ok || r?.streamed) });
     send('meta', { ttftMs: Number.isFinite(r?.ttftMs) ? r.ttftMs : null, llmMs: Date.now() - t0, provider: r?.provider || null, model: r?.model || null, pieces: sent.length });
     send('done', body);
     res.end();

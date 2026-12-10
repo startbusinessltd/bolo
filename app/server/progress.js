@@ -403,7 +403,10 @@ export function mountProgress(app, deps = {}) {
     res.json({ top: out.filter((x) => x.xp > 0).slice(0, 50), me });
   });
 
-  app.get('/api/plan', auth, limit('plan', 30), async (req, res) => {
+  // Reading a saved plan costs nothing; making a new one is an AI call and is charged like every other AI route (daily('other')).
+  const chargeIfMaking = (req, res, next) => (rec(req.user.mobile).plan ? next() : chargeOther(req, res, next));
+  const chargeOther = daily('other');
+  app.get('/api/plan', auth, limit('plan', 30), chargeIfMaking, async (req, res) => {
     const r = rec(req.user.mobile);
     res.json({ plan: r.plan || await plan(req.user.mobile, null) });
   });

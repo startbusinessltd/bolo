@@ -7,7 +7,7 @@ import { MiniOrb } from '@/components/Orb';
 import { useOldServer } from '@/components/Safety';
 import { Button, Screen, Sheet, Stepper, goToLogin, item, stagger } from '@/components/ui';
 import { api } from '@/lib/api';
-import { PLAY_BUILD, serverIsOld } from '@/lib/config';
+import { serverIsOld } from '@/lib/config';
 import { flushBeforeLeaving } from '@/lib/owed';
 import { PLANS, companionById, langByCode } from '@/lib/data';
 import { callReady, haptic, levelFromXp, measuredLevel, useStore } from '@/lib/store';
@@ -73,7 +73,7 @@ export default function Profile() {
   const voiceLabel = !tutorVoice ? tl('profile.voiceOwn', { name: companion.name }) : voiceName === undefined ? tl('profile.loading') : voiceName ?? tutorVoice[0].toUpperCase() + tutorVoice.slice(1);
 
   const level = measuredLevel(s.dna);
-  const meta = [langByCode(s.learnLang).name, level || null, tl('profile.level', { n: lv.level }), s.streak > 0 ? tl('profile.streakDays', { n: s.streak }) : null, PLAY_BUILD ? null : planName].filter(Boolean).join(' · ');
+  const meta = [langByCode(s.learnLang).name, level || null, tl('profile.level', { n: lv.level }), s.streak > 0 ? tl('profile.streakDays', { n: s.streak }) : null, s.plansOn ? planName : null].filter(Boolean).join(' · ');
 
   return (
     <Screen nav>
@@ -89,7 +89,7 @@ export default function Profile() {
                   ? <div className="text-[12px] text-white/75 mt-0.5 leading-snug break-words" lang={appLang}>{tl('minor.profile.noName')}</div>
                   : <div className="text-[12px] text-white/75 mt-0.5 leading-snug break-words">{s.username ? tl('profile.communityName', { name: s.username }) : tl('profile.noCommunityName')}</div>}
               </div>
-              {PLAY_BUILD ? null : s.plan === 'free' ? (
+              {!s.plansOn ? null : s.plan === 'free' ? (
                 <button onClick={() => navigate('/membership')} className="btn-mango shrink-0 whitespace-nowrap min-h-[44px] px-3.5 rounded-[14px] font-display font-extrabold text-[14px] inline-flex items-center gap-1.5"><Crown size={15} aria-hidden />{tl('profile.tryPro')}</button>
               ) : (
                 <span className="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-white/20 text-[13px] font-bold"><Crown size={14} aria-hidden />{planName}</span>
@@ -151,7 +151,7 @@ export default function Profile() {
 
         <Group>{tl('profile.account')}</Group>
         <RowCard>
-          {!PLAY_BUILD && <Row flat icon={<Crown size={19} />} tint="bg-amber/15 text-amber" title={tl('profile.planTitle', { plan: planName })} sub={s.plan === 'free' ? tl('profile.planFreeSub') : tl('profile.planManage')} onClick={() => navigate('/membership')} />}
+          {s.plansOn && <Row flat icon={<Crown size={19} />} tint="bg-amber/15 text-amber" title={tl('profile.planTitle', { plan: planName })} sub={s.plan === 'free' ? tl('profile.planFreeSub') : tl('profile.planManage')} onClick={() => navigate('/membership')} />}
           <Row flat icon={<Smartphone size={19} />} tint="bg-violet/15 text-violet" title={<span className="tabular-nums">{mobile || tl('profile.mobile')}</span>} sub={oldServer ? tl('profile.mobileLocal') : tl('profile.mobileCloud')} />
           <Row flat icon={<Mic size={19} />} tint="bg-cyan/10 text-cyan" title={s.name ? tl('profile.nameIs', { name: s.name }) : tl('profile.nameAdd')} sub={s.name ? tl('profile.nameChange') : tl('profile.nameOnce')} onClick={() => navigate('/account?from=profile')} />
         </RowCard>

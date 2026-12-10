@@ -44,6 +44,8 @@ const Celebration = lazy(() => import('@/screens/Celebration'));
 const Identity = lazy(() => import('@/screens/Identity'));
 const VoiceSelect = lazy(() => import('@/screens/VoiceSelect'));
 const Privacy = lazy(() => import('@/screens/Privacy'));
+const PrivacyNotice = lazy(() => import('@/screens/PrivacyNotice'));   // DPDP notice: open without signing in
+const Grievance = lazy(() => import('@/screens/Grievance'));           // DPDP complaints: asks to sign in itself
 const Settings = lazy(() => import('@/screens/Settings'));
 const loadTutor = () => import('@/screens/Tutor'); const Tutor = lazy(loadTutor);
 const Plan = lazy(() => import('@/screens/Plan'));
@@ -73,7 +75,9 @@ import { ErrorBoundary } from '@/components/Safety';
 import { applyNativeTheme } from '@/lib/nativeTheme';
 import { startReminders } from '@/lib/notify';
 import { useRouteEvents } from '@/lib/events';
+import ConsentSheet from '@/components/ConsentSheet';
 import { listenForInviteLinks } from '@/lib/growth/links';
+import { loadBilling } from '@/lib/billing';
 import { BottomNav, ONBOARD_ROUTES, TABS, goToLogin } from '@/components/ui';
 
 /** The tab screens' code, fetched in the background after sign-in so the first tap on a tab never flashes an empty screen. */
@@ -196,6 +200,7 @@ export default function App() {
   // Remember the setup step a signed-in learner has reached, so closing the app does not send them back to step 1.
   const token = useStore((s) => s.token); const onboarded = useStore((s) => s.onboarded);
   const ageTo = useStore(ageRoute);
+  useEffect(() => { if (token) void loadBilling(); }, [token]);   // Part 1: the plan comes from the server (and Play prices in the Android app)
   useEffect(() => { if (token && !onboarded && ONBOARD_ROUTES.includes(location.pathname) && useStore.getState().onboardAt !== location.pathname) useStore.getState().set({ onboardAt: location.pathname }); }, [token, onboarded, location.pathname]);
   const visitKey = useVisitKey(location.pathname);
   // Once signed in, fetch the tab screens' code while the phone is idle.
@@ -242,11 +247,13 @@ export default function App() {
               <Route path="/timeline" element={<Gate><Timeline /></Gate>} />
               <Route path="/galaxy" element={<Gate><Galaxy /></Gate>} />
               <Route path="/profile" element={<Gate><Profile /></Gate>} />
-              <Route path="/membership" element={PLAY_BUILD ? <Navigate to="/home" replace /> : <Gate><Membership /></Gate>} />
+              <Route path="/membership" element={<Gate><Membership /></Gate>} />
               <Route path="/call" element={<Gate><IncomingCall /></Gate>} />
               <Route path="/identity" element={<Authed><Identity /></Authed>} />
               <Route path="/voices" element={<Authed><VoiceSelect /></Authed>} />
               <Route path="/privacy" element={<Gate><Privacy /></Gate>} />
+              <Route path="/privacy-notice" element={<PrivacyNotice />} />
+              <Route path="/grievance" element={<Grievance />} />
               <Route path="/help" element={<Gate><Help /></Gate>} />
               <Route path="/studio" element={<Gate><Studio /></Gate>} />
               <Route path="/path" element={<Gate><PathHome /></Gate>} />
@@ -289,6 +296,8 @@ export default function App() {
             )}
           </AnimatePresence>
           <ErrorBoundary onHome={() => useStore.getState().celebrate(null)}><Celebration /></ErrorBoundary>
+          {/* DPDP: an account from before the sign-in consent boxes is asked once, on a tab screen (src/components/ConsentSheet.tsx) */}
+          <ErrorBoundary onHome={() => undefined}><ConsentSheet show={showNav} /></ErrorBoundary>
         </div>
       </div>
     </MotionConfig>

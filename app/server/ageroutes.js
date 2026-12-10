@@ -13,12 +13,13 @@
 //   - GET and POST /api/me answer with an `age` field (AgeInfo), and their `adult` and `callReady` come from the band, not from the old tick;
 //   - an `adult` value a client sends to POST /api/me is replaced by the server's answer (18+ -> true, under 18 -> false, no band -> ignored).
 import { limit, requireAuth, verifyToken, national, userRecord } from './auth.js';
-import { ageCounts, bandOf, gateOn, getAgeInfo, guardCode, resetAge, setAge } from './age.js';
+import { ageCounts, ageSettings, bandOf, gateOn, getAgeInfo, guardCode, resetAge, setAge } from './age.js';
 import { deleteAccount } from './account.js';
 import { adminGate, maskMobile } from './admin.js';
 import { auditLog } from './modcore.js';
 import { GENDERS, onAgeSet } from './community.js';
 import { consentSmsToday, mountConsent } from './consent.js';
+import { mountParent } from './parent.js';
 import { eventStats } from './events.js';
 
 let under13Erased = 0;                                                         // since the server started: an erased account leaves nothing else to count
@@ -70,7 +71,7 @@ export function ageGuard(req, res, next) {
   const mobile = user.mobile;
   if (guarded(req.method, req.path)) {
     const why = guardCode(mobile);
-    if (why) return res.status(403).json({ error: why });
+    if (why) return res.status(403).json({ error: why, ...(why === 'AGE_BLOCKED' ? { minAge: ageSettings().minYears } : {}) });
   }
   if (isMe) {
     if (req.method === 'POST' && req.body && typeof req.body === 'object' && req.body.adult !== undefined) {
@@ -87,7 +88,7 @@ export function ageGuard(req, res, next) {
 /** Under 13: the account is erased through the normal delete path. On failure it stays stored as under 13 (AGE_BLOCKED) and the app sends again. */
 async function eraseUnder13(res, mobile) {
   const d = await deleteAccount(mobile);
-  if (d.ok) { under13Erased++; return res.json({ band: 'under13', erased: true }); }
+  if (d.ok) { under13Erased++; return res.json({ band: 'under13', erased: true, minAge: ageSettings().minYears }); }
   if (d.error === 'SIGN_IN') return res.status(401).json({ error: 'SIGN_IN' });
   return res.status(500).json({ error: 'SERVER' });
 }
@@ -129,4 +130,5 @@ export function mountAge(app) {
   });
 
   mountConsent(app);                                            // FEAT-007 M2 (server/consent.js); a 404 stub until then
+  mountParent(app);                                             // DPDP: GET /parent, the parent's own page to withdraw consent (server/parent.js), gate on or off
 }

@@ -414,7 +414,7 @@ var ICONS = {
   eyeoff: ['M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z', 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6', 'M3 3l18 18'], x: ['M18 6L6 18', 'M6 6l12 12'],
   search: ['M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14', 'M21 21l-4.3-4.3'], check: ['M5 12l5 5L20 7'],
   alert: ['M12 3l10 18H2z', 'M12 10v5', 'M12 18h.01'], up: ['M6 15l6-6 6 6'], down: ['M6 9l6 6 6-6'], left: ['M15 6l-6 6 6 6'], right: ['M9 6l6 6-6 6'],
-  lock: ['M5 11h14v10H5z', 'M8 11V8a4 4 0 0 1 8 0v3'],
+  lock: ['M5 11h14v10H5z', 'M8 11V8a4 4 0 0 1 8 0v3'], mail: ['M3 5h18v14H3z', 'M3 6l9 7 9-7'],
   expand: ['M4 9V4h5', 'M20 9V4h-5', 'M4 15v5h5', 'M20 15v5h-5'], download: ['M12 4v11', 'M7 10l5 5 5-5', 'M5 20h14'], sliders: ['M4 7h9', 'M17 7h3', 'M4 17h3', 'M11 17h9', 'M15 4v6', 'M9 14v6']
 };
 function icon(n, s) {
@@ -650,7 +650,7 @@ function boot() {
 }
 
 /* ---------- shell ---------- */
-var NAV = [['overview', 'Overview', 'home'], ['reports', 'Reports', 'flag'], ['people', 'People', 'users'], ['activity', 'Activity', 'clock'], ['product', 'Product', 'chart'], ['system', 'System', 'server']];
+var NAV = [['overview', 'Overview', 'home'], ['reports', 'Reports', 'flag'], ['people', 'People', 'users'], ['activity', 'Activity', 'clock'], ['product', 'Product', 'chart'], ['grievances', 'Grievances', 'mail'], ['system', 'System', 'server']];
 var current = null, curName = '', lastOk = 0;
 function buildShell() {
   var nav = $('#nav');
@@ -1157,12 +1157,70 @@ function growthCard() {
   return { el: el, refresh: function () { return load(false); }, destroy: function () { window.removeEventListener('resize', onResize); } };
 }
 
+/* ---------- Plans & revenue (Part 1 Paisa): GET /api/admin/billing, POST /api/admin/plan. Revenue is an ESTIMATE from our price table, before Google's fee ---------- */
+function billingCard() {
+  var el = h('section', { class: 'card', style: 'margin:18px 0', 'aria-labelledby': 'h-bl', id: 'billcard' });
+  var rs = function (n) { return '₹' + Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 }); };
+  var code = function (t) { return h('code', null, t); };
+  function stat(label, value, sub) { return h('div', null, [h('span', null, label), h('b', { class: 'num' }, value), h('span', null, sub)]); }
+  function tenDigits(v) { var d = String(v || '').replace(/\D/g, ''); if (d.length === 12 && d.slice(0, 2) === '91') d = d.slice(2); if (d.length === 11 && d.charAt(0) === '0') d = d.slice(1); return /^[6-9]\d{9}$/.test(d) ? d : ''; }
+  function mask10(d) { return d.slice(0, 2) + 'xxxx' + d.slice(-4); }
+  var PN = { pro: 'Pro', family: 'Family', free: 'Free' };
+  function draw(b) {
+    clear(el);
+    el.appendChild(h('div', { class: 'chead' }, [h('div', { style: 'flex:1;min-width:0' }, [h('h2', { id: 'h-bl' }, 'Plans & revenue'), h('p', { class: 'sub' }, 'Revenue is an estimate, before Google’s fee. Not a bill.')]),
+      b ? h('span', { class: 'badge ' + (b.plansOn ? 'ok' : 'mute'), 'data-bill': 'plans' }, b.plansOn ? 'Plans: on' : 'Plans: off') : null,
+      b ? h('span', { class: 'badge ' + (b.playReady ? 'ok' : 'warn'), 'data-bill': 'play' }, b.playReady ? 'Google Play: ready' : 'Google Play: not ready') : null]));
+    if (!b) { el.appendChild(h('p', { class: 'mut' }, 'The plan numbers could not be loaded.')); return; }
+    if (!b.plansOn) el.appendChild(h('p', { class: 'mut', style: 'font-size:13px' }, ['Plans are off: everyone gets the Pro limits. To switch them on, set ', code('PLANS_ON=1'), ' in .env and restart.']));
+    else if (!b.playReady) el.appendChild(h('div', { class: 'fix callout warn' }, ['How to fix: set ', code('PLAY_PACKAGE_NAME'), ' and ', code('PLAY_SERVICE_ACCOUNT_FILE'), ' in .env (see .env.example). Until then nothing can be bought.']));
+    var R = b.revenue || {};
+    el.appendChild(h('div', { class: 'astats', 'data-bill': 'numbers' }, [
+      stat('Pro now', num(b.active.pro), 'Active Pro plans'), stat('Family now', num(b.active.family), 'Active Family plans'),
+      stat('This month', '≈ ' + rs(R.monthInr), 'estimate, before Google’s fee'), stat('Last 30 days', '≈ ' + rs(R.last30Inr), 'estimate, before Google’s fee'),
+      stat('Total', '≈ ' + rs(R.totalInr), num(R.orders) + (R.orders === 1 ? ' order' : ' orders'))]));
+    el.appendChild(h('h3', { class: 'sec' }, 'Recent orders'));
+    var list = h('div', { class: 'rows' });
+    if (!b.recent.length) list.appendChild(h('p', { class: 'mut', style: 'padding:10px' }, 'No orders yet.'));
+    b.recent.forEach(function (o) {
+      list.appendChild(h('div', { class: 'row' }, [h('div', { class: 'grow' }, [h('div', { class: 't' }, (PN[o.plan] || o.plan) + ' · ' + (o.basePlan === 'yearly' ? 'yearly' : 'monthly')),
+        h('div', { class: 'm num' }, dt(o.at) + ' · account ' + String(o.who || '').slice(0, 8))]), h('span', { class: 'badge mute num' }, '≈ ' + rs(o.priceInr))]));
+    });
+    el.appendChild(list);
+    var mob = h('input', { class: 'field', id: 'billmob', type: 'tel', inputmode: 'numeric', autocomplete: 'off', maxlength: 14, placeholder: '10-digit mobile number', style: 'max-width:220px' });
+    var sel = h('select', { class: 'field', id: 'billplan', 'aria-label': 'Plan', style: 'max-width:150px' }, [h('option', { value: 'pro' }, 'Pro'), h('option', { value: 'family' }, 'Family'), h('option', { value: 'free' }, 'Free (take back)')]);
+    var days = h('input', { class: 'field', id: 'billdays', type: 'number', min: 1, max: 3650, value: 30, 'aria-label': 'Days', style: 'max-width:110px' });
+    var err = h('p', { role: 'alert', style: 'font-size:13px;margin-top:6px;color:var(--bad)' });
+    var go = h('button', { class: 'btn', type: 'submit' }, 'Save plan');
+    var form = h('form', { novalidate: true, 'data-bill': 'grant', onsubmit: function (e) {
+      e.preventDefault(); err.textContent = '';
+      var d = tenDigits(mob.value), plan = sel.value, n = parseInt(days.value, 10);
+      if (!d) { err.textContent = 'Enter a 10-digit mobile number.'; mob.focus(); return; }
+      if (plan !== 'free' && !(n >= 1 && n <= 3650)) { err.textContent = 'Days must be 1 to 3650.'; days.focus(); return; }
+      var m = mask10(d), free = plan === 'free';
+      confirmBox(free ? 'Take back the free gift for ' + m + '?' : 'Give ' + m + ' ' + PN[plan] + ' for ' + n + ' days?', free ? 'A plan you gave is removed. A Google Play subscription is never touched. This is written to the audit log.' : 'They get the ' + PN[plan] + ' limits at once, with no payment. This is written to the audit log.', free ? 'Take back' : 'Give plan', free).then(function (yes) {
+        if (!yes) return;
+        go.disabled = true; go.classList.add('busy');
+        call('/api/admin/plan', free ? { mobile: d, plan: plan } : { mobile: d, plan: plan, days: n }).then(function (r) {
+          if (r.status === 200) { mob.value = ''; toast(free ? 'Plan taken back for ' + m + '. Now: ' + (PN[r.json.plan] || r.json.plan) + '.' : PN[plan] + ' given to ' + m + ' until ' + dt(r.json.until) + '.'); return refresh(); }
+          err.textContent = r.json.error === 'NO_USER' ? 'No account has that number.' : r.json.error === 'PLAY_ACTIVE' ? 'This account pays through Google Play now. Nothing was changed.' : r.status === 400 ? 'Check the number, plan and days.' : 'That did not work. Try again.';
+        }, failed()).then(function () { go.classList.remove('busy'); go.disabled = false; });
+      });
+    } }, [h('label', { class: 'lbl', for: 'billmob' }, 'Give a plan (no payment)'), h('div', { style: 'display:flex;gap:10px;flex-wrap:wrap' }, [mob, sel, days, go]), err]);
+    el.appendChild(h('h3', { class: 'sec', style: 'margin-top:14px' }, 'Give or take back a plan'));
+    el.appendChild(form);
+  }
+  function refresh() { return call('/api/admin/billing').then(function (r) { draw(r.status === 200 ? r.json : null); }, function (e) { if (e && e.handled) throw e; draw(null); }); }
+  return { el: el, refresh: refresh };
+}
+
 function pageOverview(root) {
   var greet = h('p', { class: 'greet' }, greeting() + '. Here is how Bolo is doing.');
   var kpis = h('div', { class: 'kpis' }), growth = growthCard();
   var attn = h('div', { class: 'rows' }), recent = h('div', { class: 'rows' });
   root.appendChild(greet); root.appendChild(kpis);
   root.appendChild(growth.el);
+  var bill = billingCard(); root.appendChild(bill.el);
   root.appendChild(h('section', { class: 'card', 'aria-labelledby': 'h-at', style: 'margin:18px 0' }, [h('h2', { id: 'h-at' }, 'Needs attention'), h('p', { class: 'sub', style: 'margin-bottom:10px' }, 'Under-age reports and cases waiting for a person'), attn]));
   root.appendChild(h('section', { class: 'card', 'aria-labelledby': 'h-rc' }, [h('h2', { id: 'h-rc' }, 'Recent sign-ins'), h('p', { class: 'sub', style: 'margin-bottom:10px' }, 'The newest first'), recent]));
   function kpi(l, v, s, tone) { return h('div', { class: 'card kpi ' + (tone || ''), }, [h('div', { class: 'l' }, l), h('div', { class: 'v num' }, v), h('div', { class: 's' }, s)]); }
@@ -1178,7 +1236,7 @@ function pageOverview(root) {
         kpi('Open reports', num(C.open), C.attention ? num(C.attention) + ' need a person' : 'Nothing urgent', C.attention ? 'warn' : ''),
         kpi('Paused now', num(C.suspended), 'Pauses that have not ended'),
         kpi('Banned', num(C.banned), 'Until you lift them', C.banned ? 'bad' : '')].forEach(function (k) { kpis.appendChild(k); });
-      growth.refresh();
+      growth.refresh(); bill.refresh();
       clear(attn);
       if (!q.cases.length) attn.appendChild(h('div', { class: 'empty', style: 'padding:24px 8px' }, [h('span', { class: 'badge ok' }, [icon('check', 14), 'All clear']), h('p', null, 'Nobody is waiting for a decision.')]));
       q.cases.forEach(function (c) {
@@ -1425,6 +1483,8 @@ function pageSystem(root) {
     ai.appendChild(h('div', { class: 'axis', 'aria-hidden': 'true' }, [h('span', null, dShort(D[0].day)), h('span', null, 'Today')]));
     var b = u.budget;
     if (b.on) ai.appendChild(h('div', { class: 'frow' }, [h('div', null, [h('span', null, 'Today against the daily budget'), h('span', { class: 'mut num' }, rs(b.spentTodayInr) + ' of ' + rs(b.inr) + (b.over ? ' (over)' : ''))]), h('div', { class: 'fbar' + (b.over ? ' over' : b.pct >= 80 ? ' near' : ''), role: 'img', 'aria-label': b.pct + ' percent of the daily budget' }, h('i', { style: 'width:' + Math.min(100, b.pct) + '%' }))]));
+    var st = u.stop;
+    if (st && st.on) ai.appendChild(h('div', { class: 'frow' }, [h('div', null, [h('span', null, 'AI stop budget (all users, built-in prices if none set)'), h('span', { class: 'mut num' }, rs(st.spentInr) + ' used, ' + rs(st.leftInr) + ' left of ' + rs(st.budgetInr) + (st.active ? ' - AI IS PAUSED until midnight India time' : ''))]), h('div', { class: 'fbar' + (st.active ? ' over' : st.pct >= 80 ? ' near' : ''), role: 'img', 'aria-label': st.pct + ' percent of the AI stop budget' }, h('i', { style: 'width:' + Math.min(100, st.pct) + '%' }))]));
     ai.appendChild(h('p', { class: 'mut', style: 'font-size:13px;margin-top:10px' }, !k ? ['Set prices to see cost: put ', code('AI_COST_CHAT_INR'), ', ', code('AI_COST_STT_INR'), ', ', code('AI_COST_TTS_INR'), ' and ', code('AI_COST_OTHER_INR'), ' (rupees per use) in .env.'] : !b.on ? ['No daily budget set. Set ', code('AI_DAILY_BUDGET_INR'), ' to get one alert on the day it is passed.'] : null));
   }
   function drawVs(v) {
@@ -1624,7 +1684,63 @@ function pageProduct(root) {
   render(false);
   return { refresh: load, destroy: function () { window.removeEventListener('resize', onResize); } };
 }
-var PAGES = { overview: pageOverview, reports: pageReports, people: pagePeople, activity: pageActivity, product: pageProduct, system: pageSystem };
+/* ---------- Grievances (DPDP complaints: answer within the legal limit, aim for 7 days) ---------- */
+var GCAT = { privacy: 'Privacy', data_correction: 'Correct my data', data_erasure: 'Delete my data', consent: 'Consent', child: 'Child / parent', safety: 'Safety', billing: 'Billing', other: 'Other' };
+var GST = { open: 'Open', in_progress: 'In progress', resolved: 'Resolved', rejected: 'Rejected' };
+function pageGrievances(root) {
+  var want = 'active', seq = 0;
+  var seg = h('div', { class: 'seg', role: 'group', 'aria-label': 'Show' }, [['active', 'Open'], ['overdue', 'Overdue'], ['resolved', 'Resolved'], ['rejected', 'Rejected'], ['all', 'All']].map(function (x) {
+    return h('button', { type: 'button', 'data-s': x[0], 'aria-pressed': 'false', onclick: function () { want = x[0]; load(); } }, x[1]);
+  }));
+  var chips = h('div', { style: 'display:flex;flex-wrap:wrap;gap:8px;margin-top:10px' }), list = h('div', { style: 'display:grid;gap:12px;margin-top:14px' });
+  root.appendChild(h('section', { class: 'card', 'aria-labelledby': 'h-gv' }, [h('div', { class: 'chead' }, [h('div', { style: 'flex:1;min-width:0' }, [h('h2', { id: 'h-gv' }, 'Grievances'), h('p', { class: 'sub', id: 'gvsub' }, 'Complaints people sent from the app. The oldest due date comes first.')]), seg]), chips, list]));
+  function load() {
+    var my = ++seq;
+    [].forEach.call(seg.children, function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-s') === want)); });
+    return call('/api/admin/grievances?status=' + want).then(function (r) { if (my === seq) draw(r.json); });
+  }
+  function draw(j) {
+    clear(chips); clear(list);
+    var c = j.counts || {};
+    $('#gvsub').textContent = 'Complaints people sent from the app. Answer within ' + j.slaDays + ' days (the law); aim for ' + j.targetDays + '. The oldest due date comes first.';
+    chips.appendChild(h('span', { class: 'chip' }, ['Open ', h('b', null, num((c.open || 0) + (c.in_progress || 0)))]));
+    chips.appendChild(h('span', { class: 'chip' + (c.pastTarget ? ' warn' : '') }, ['Past 7-day target ', h('b', null, num(c.pastTarget))]));
+    chips.appendChild(h('span', { class: 'chip' + (c.overdue ? ' bad' : '') }, ['Overdue ', h('b', null, num(c.overdue))]));
+    chips.appendChild(h('span', { class: 'chip' }, ['Resolved ', h('b', null, num(c.resolved))]));
+    chips.appendChild(h('span', { class: 'chip' }, ['Anonymised (deleted accounts) ', h('b', null, num(c.anonymised))]));
+    if (!j.rows || !j.rows.length) { list.appendChild(emptyBox('Nothing here', want === 'active' ? 'No open complaints. Well done.' : 'No complaints in this list.')); return; }
+    j.rows.forEach(function (t) { list.appendChild(ticket(t)); });
+  }
+  function ticket(t) {
+    var open = t.status === 'open' || t.status === 'in_progress';
+    var st = h('span', { class: 'badge ' + (t.status === 'resolved' ? 'ok' : t.status === 'rejected' ? 'mute' : t.overdue ? 'bad' : t.pastTarget ? 'warn' : '') }, t.overdue ? 'Overdue' : GST[t.status] || t.status);
+    var box = h('div', { style: 'border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:8px' }, [
+      h('div', { style: 'display:flex;flex-wrap:wrap;gap:8px;align-items:center' }, [h('b', { class: 'num' }, t.id), h('span', { class: 'badge mute' }, GCAT[t.category] || t.category), st]),
+      h('div', { class: 'mut', style: 'font-size:13px' }, 'Account ' + t.account + ' · sent ' + fDT.format(new Date(t.createdAt)) + ' · due ' + fD.format(new Date(t.dueAt))),
+      h('p', { style: 'white-space:pre-wrap;margin:0' }, t.text)]);
+    if (t.reply) box.appendChild(h('div', { style: 'background:var(--field);border-radius:12px;padding:10px 12px;white-space:pre-wrap' }, [h('div', { class: 'mut', style: 'font-size:12px;font-weight:700;margin-bottom:4px' }, 'Your reply' + (t.repliedAt ? ' · ' + fDT.format(new Date(t.repliedAt)) : '')), t.reply]));
+    if (!open) return box;
+    var ta = h('textarea', { class: 'field', maxlength: 2000, 'aria-label': 'Reply to ' + t.id, placeholder: 'Reply to the person. They see it in the app.' });
+    function send(status) {
+      var r = ta.value.trim();
+      if (status !== 'in_progress' && !r && !t.reply) { toast('Write a reply first.', true); ta.focus(); return; }
+      var body = { status: status }; if (r) body.reply = r;
+      [].forEach.call(box.querySelectorAll('button'), function (b) { b.disabled = true; });
+      call('/api/admin/grievances/' + encodeURIComponent(t.id), body).then(function (res) {
+        if (res.status === 200) { toast(status === 'in_progress' ? 'Marked in progress' : 'Reply sent: ' + GST[status]); load(); }
+        else { toast('Could not save (' + (res.json.error || res.status) + ').', true); [].forEach.call(box.querySelectorAll('button'), function (b) { b.disabled = false; }); }
+      }, function (e) { if (!(e && e.handled)) toast('Cannot reach the server.', true); [].forEach.call(box.querySelectorAll('button'), function (b) { b.disabled = false; }); });
+    }
+    box.appendChild(ta);
+    box.appendChild(h('div', { style: 'display:flex;flex-wrap:wrap;gap:8px' }, [
+      t.status === 'open' ? h('button', { class: 'btn sm', type: 'button', onclick: function () { send('in_progress'); } }, 'Mark in progress') : null,
+      h('button', { class: 'btn sm pri', type: 'button', onclick: function () { send('resolved'); } }, 'Resolve with reply'),
+      h('button', { class: 'btn sm', type: 'button', onclick: function () { send('rejected'); } }, 'Reject with reason')]));
+    return box;
+  }
+  return { refresh: load };
+}
+var PAGES = { overview: pageOverview, reports: pageReports, people: pagePeople, activity: pageActivity, product: pageProduct, grievances: pageGrievances, system: pageSystem };
 boot();
 })();
 </script>

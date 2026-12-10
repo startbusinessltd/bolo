@@ -4,13 +4,14 @@
 // number". The code goes to the PARENT's phone, so there is no SMS autofill here, and a dev server's devCode is never filled in.
 // On success the store says consent is given and the route moves on by itself; a short notice on the next screen says thanks.
 import { motion, useAnimationControls } from 'framer-motion';
-import { BookOpen, Database, Loader2, LogOut, Pencil, RotateCcw, Send, ShieldCheck, Sparkles, UserCheck } from 'lucide-react';
+import { BookOpen, Bot, Check, Database, Loader2, LogOut, Pencil, RotateCcw, Send, ShieldCheck, Sparkles, UserCheck } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { maskMobile } from '@/components/BrandLine';
 import { Aurora, Button, Chip, Screen, Sheet, goToLogin, item, stagger } from '@/components/ui';
 import { api, ApiError } from '@/lib/api';
 import { CONSENT_VERSION } from '@/lib/age';
+import { LEGAL } from '@/lib/config';
 import { haptic, useStore } from '@/lib/store';
 import { clearAccount } from '@/lib/sync';
 import { useT, type Key, type Params } from '@/lib/i18n';
@@ -21,6 +22,11 @@ type Msg = { key: Key; params?: Params; tone: 'amber' | 'rose' } | null;
 const VALID = /^[6-9]\d{9}$/;
 const cleanPhone = (v: string) => { const d = v.replace(/\D/g, ''); return d.length > 10 ? d.slice(-10) : d; };
 const groupPhone = (d: string) => (d.length > 5 ? `${d.slice(0, 5)} ${d.slice(5)}` : d);
+/** The parent's withdrawal page as shown in the text (no https://). */
+const PARENT_PAGE = LEGAL.parent.replace(/^https?:\/\//, '');
+/** The parent must be at least this old by their birth year (the server checks the same). */
+const PARENT_MIN_AGE = 18;
+const yearProblem = (y: string): Key | null => { const n = Number(y); const now = new Date().getFullYear(); if (!/^\d{4}$/.test(y) || n < now - 120 || n > now) return 'parentConsent2.err.year'; return now - n < PARENT_MIN_AGE ? 'parentConsent2.err.tooYoung' : null; };
 
 function messageFor(e: unknown, step: Step): Msg {
   const err = e instanceof ApiError ? e : null;
@@ -31,9 +37,13 @@ function messageFor(e: unknown, step: Step): Msg {
     case 'SAME_NUMBER': return { key: 'consent.err.sameNumber', tone: 'amber' };
     case 'PARENT_LIMIT': return { key: 'consent.err.parentLimit', tone: 'amber' };
     case 'SMS_FAILED': return { key: 'consent.err.smsFailed', tone: 'amber' };
+    case 'SMS_BUSY': return { key: 'budget.smsBusy', tone: 'amber' };
     case 'EXPIRED': return { key: 'consent.err.expired', tone: 'amber' };
     case 'WRONG_CODE': return { key: 'consent.err.wrongCode', tone: 'rose' };
     case 'CONSENT_TEXT_OLD': return { key: 'consent.err.textOld', tone: 'amber' };
+    case 'DECLARATION_REQUIRED': return { key: 'parentConsent2.err.declare', tone: 'amber' };
+    case 'BAD_YEAR': return { key: 'parentConsent2.err.year', tone: 'amber' };
+    case 'PARENT_TOO_YOUNG': return { key: 'parentConsent2.err.tooYoung', tone: 'amber' };
     default: break;
   }
   if (err.status === 0) return { key: typeof navigator !== 'undefined' && navigator.onLine === false ? 'consent.err.offline' : 'consent.err.network', tone: 'amber' };
@@ -63,6 +73,7 @@ function ConsentText() {
   const rows: { icon: ReactNode; title: Key; body: Key }[] = [
     { icon: <Sparkles size={18} />, title: 'consent.what.title', body: 'consent.what.body' },
     { icon: <Database size={18} />, title: 'consent.data.title', body: 'consent.data.body' },
+    { icon: <Bot size={18} />, title: 'consent.ai.title', body: 'consent.ai.body' },
     { icon: <ShieldCheck size={18} />, title: 'consent.safe.title', body: 'consent.safe.body' },
     { icon: <UserCheck size={18} />, title: 'consent.rights.title', body: 'consent.rights.body' },
   ];
@@ -73,7 +84,7 @@ function ConsentText() {
           <span aria-hidden className="shrink-0 w-9 h-9 rounded-[12px] bg-cyan/10 text-cyan grid place-items-center">{r.icon}</span>
           <div className="min-w-0">
             <h2 className="font-display font-extrabold text-[15px] text-ink">{t(r.title)}</h2>
-            <p className="text-[14px] text-muted leading-snug mt-0.5 [html[lang=hi]_&]:leading-relaxed">{t(r.body)}</p>
+            <p className="text-[14px] text-muted leading-snug mt-0.5 [html[lang=hi]_&]:leading-relaxed">{t(r.body, { url: PARENT_PAGE })}</p>
           </div>
         </div>
       ))}
@@ -93,10 +104,12 @@ export default function ParentConsent() {
   const [resendLeft, setResendLeft] = useState(0);
   const [textOpen, setTextOpen] = useState(false);
   const [leaving, setLeaving] = useState(false);
+  const [declared, setDeclared] = useState(false);       // the parent's own tick: parent or legal guardian, 18 or older
+  const [year, setYear] = useState('');                  // the parent's birth year (4 digits)
   const busyRef = useRef(false);
   const alive = useRef(true);
   const shake = useAnimationControls();
-  const valid = VALID.test(digits);
+  const valid = VALID.test(digits);   // the declaration and the birth year are checked on Send, with a message for what is missing
   const ownPhone = useStore((s) => s.phone);
 
   useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
@@ -104,11 +117,14 @@ export default function ParentConsent() {
 
   const send = async () => {
     if (busyRef.current) return;
+    if (!declared) { setMsg({ key: 'parentConsent2.err.declare', tone: 'amber' }); return; }
+    const yp = yearProblem(year);
+    if (yp) { setMsg({ key: yp, tone: 'amber' }); return; }
     if (!VALID.test(digits)) { setMsg({ key: 'consent.err.badNumber', tone: 'amber' }); return; }
     if (ownPhone && cleanPhone(ownPhone) === digits) { setMsg({ key: 'consent.err.sameNumber', tone: 'amber' }); return; }
     setWorking(true); setMsg(null);
     try {
-      const r = await api.consentSend(digits);
+      const r = await api.consentSend(digits, Number(year), declared);
       if (!alive.current) return;
       setStep('code'); setCode('');
       setResendLeft(r.resendIn > 0 ? r.resendIn : 30);
@@ -193,6 +209,17 @@ export default function ParentConsent() {
                   className="no-focus-ring flex-1 min-w-0 h-full bg-transparent outline-none font-display font-extrabold text-[24px] tabular-nums tracking-wide text-ink placeholder:text-ink/25" />
               </div>
               <p id="bolo-parent-hint" className="text-[13px] text-muted mt-3 [html[lang=hi]_&]:leading-relaxed">{t('consent.numberHint')}</p>
+              <label htmlFor="bolo-parent-year" className="block font-display font-extrabold text-[15px] text-ink mt-5 mb-3">{t('parentConsent2.year')}</label>
+              <input id="bolo-parent-year" name="parent-year" type="text" inputMode="numeric" autoComplete="off" maxLength={4} placeholder="1985"
+                aria-label={t('parentConsent2.yearLabel')} aria-describedby="bolo-parent-year-hint" value={year} readOnly={busy}
+                onChange={(e) => { if (busyRef.current) return; setMsg(null); setYear(e.target.value.replace(/\D/g, '').slice(0, 4)); }}
+                className="w-full h-14 px-4 rounded-[18px] bg-ink/5 border-2 border-transparent focus:border-cyan/60 outline-none font-display font-extrabold text-[24px] tabular-nums tracking-wide text-ink placeholder:text-ink/25" />
+              <p id="bolo-parent-year-hint" className="text-[13px] text-muted mt-3 [html[lang=hi]_&]:leading-relaxed">{t('parentConsent2.yearHint')}</p>
+              <label className="mt-4 flex items-start gap-3 min-h-[44px] cursor-pointer" data-testid="consent-declare">
+                <input type="checkbox" className="peer sr-only" checked={declared} disabled={busy} onChange={(e) => { setMsg(null); setDeclared(e.target.checked); }} />
+                <span aria-hidden className={`mt-0.5 shrink-0 w-6 h-6 rounded-[8px] border-2 grid place-items-center peer-focus-visible:ring-2 ring-cyan ${declared ? 'bg-cyan border-cyan text-bg' : 'border-ink/30'}`}>{declared && <Check size={15} strokeWidth={3.5} />}</span>
+                <span className="text-[14px] text-ink font-semibold leading-snug [html[lang=hi]_&]:leading-relaxed">{t('parentConsent2.declare')}</span>
+              </label>
             </motion.div>
           </>
         ) : (
@@ -214,6 +241,7 @@ export default function ParentConsent() {
                 ))}
               </motion.div>
               <p className="text-[13px] text-muted mt-4 [html[lang=hi]_&]:leading-relaxed">{t('consent.agree')}</p>
+              <p className="text-[13px] text-muted mt-2 [html[lang=hi]_&]:leading-relaxed" data-testid="consent-withdraw-hint">{t('parentConsent2.withdraw', { url: PARENT_PAGE })}</p>
               <div className="flex flex-wrap items-center gap-2 mt-3">
                 <Chip icon={<RotateCcw size={15} />} className={resendLeft > 0 || busy ? 'opacity-50' : ''} onClick={() => { if (resendLeft <= 0) void send(); }}>
                   <span className="tabular-nums" data-testid="consent-resend">{resendLeft > 0 ? t('consent.resendIn', { n: resendLeft }) : t('consent.resend')}</span>

@@ -203,3 +203,13 @@ Decided by the owner after the ChatGPT vision chat:
 
 ### Phase C — People (partner exchange, rooms) · Phase D — platform and money
 Unchanged from the sections above; started only after Phase A.
+
+### Part 1 "Paisa" (D1, from the simple plan doc) — built (v9.3)
+| # | Item | Status |
+|---|------|--------|
+| P1 | Plans on the server (`PLANS_ON`, default off = everyone full app); `/api/billing`; `plan` in `/api/me` | ✅ built |
+| P2 | Daily AI limits per plan (`FREE_DAILY_*` for free, `DAILY_*` for Pro/Family) | ✅ built |
+| P3 | Google Play subscription check on the server (`/api/billing/play/verify`: account id, token reuse, acknowledge, renewal re-check) | ✅ built, tested with a mock Google (qa/v11-billing.mjs) |
+| P4 | Admin "Plans & revenue" card + grant/take-back form | ✅ built |
+| P5 | New plan screen (no demo unlock), "Get Pro" on the daily-limit screen | ✅ built |
+| P6 | Play Billing plugin in the Android app (`cordova-plugin-purchase`) | ⏳ needs owner OK to install; Play Console products `bolo_pro` / `bolo_family` (base plans `monthly`, `yearly`) + service account key |

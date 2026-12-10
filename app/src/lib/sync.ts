@@ -1,6 +1,7 @@
 // Keeps the local store and the server in step: identity, progress, and reporting finished activity for XP.
 import { useEffect } from 'react';
 import { ApiError, api, cappedBy } from './api';
+import { ownerKey, recoverDraft } from './callDraft';
 import { cloudPull, isRestoring, resetCloud, startCloud } from './cloud';
 import { flushOwed, onOwedSettled, owedEvents, queueProgress } from './owed';
 import { useCall } from './rtc';
@@ -107,7 +108,7 @@ export function useServerSync() {
     startCloud();
     void cloudPull();                                          // cloud saving: read the saved copy first (one read at a time, shared with sign-in)
     if (started !== token) { started = token; complete = false; wait = 60000; void pull(); }
-    return useStore.subscribe((now, before) => {
+    const stop = useStore.subscribe((now, before) => {
       if (!now.token || isRestoring()) return;                 // a saved copy being brought back is not new activity
       const sess = now.sessions[0];
       if (sess && sess.id !== before.sessions[0]?.id && sess.kind !== 'assessment') {
@@ -116,5 +117,9 @@ export function useServerSync() {
       const added = now.vocab.length - before.vocab.length;
       if (added > 0 && now.vocab[0] && now.vocab[0].id !== before.vocab[0]?.id) void queueProgress({ id: `v-${now.vocab[0].id}`, kind: 'vocab', words: added, skill: 'vocabulary' });
     });
+    // a call the app was killed in is saved now, after the watcher above, so it is reported like any ended call
+    const st = useStore.getState();
+    recoverDraft({ owner: ownerKey(st), sessions: st.sessions, add: st.addSession });
+    return stop;
   }, [token]);
 }

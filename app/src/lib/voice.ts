@@ -2,9 +2,11 @@
 // (browser speech synthesis as fallback), and a ready-made conversation loop hook.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { motionValue } from 'framer-motion';
-import { ApiError, api, isDailyLimit, timedFetch, whyFailed, type ChatReply, type FailKind } from './api';
+import { ApiError, api, timedFetch, type ChatReply } from './api';
 import { apiUrl, authHeaders, sessionExpired } from './config';
 import { audioGet, audioKeep } from './audioCache';
+import { createWaits } from './callTime';
+import { DegradedReply, END_WAIT_MIN, RetryStopped, patientWait, shouldAutoResume, troubleKind, withRetry, type Trouble } from './retry';
 import { logEvent, type EventProps } from './events';
 import { tutorProfile, useStore, voiceOf, type Correction, type Turn } from './store';
 import type { Companion } from './data';
@@ -29,8 +31,11 @@ const ttsCache = new Map<string, Promise<ArrayBuffer | null>>();
 
 let speakSeq = 0;
 let wakeQueue: (() => void) | null = null;        // a speech queue (streamed reply) waiting for its next piece
+/** Answers the learner is waiting for right now: a long dead wait does not count as call time (callTime.ts). */
+const waits = createWaits();
+const awaitSpeech = async <T,>(p: T): Promise<Awaited<T>> => { const done = waits.begin('tts'); try { return await p; } finally { done(); } };
 /** Stop whatever is being spoken right now. */
-export function stopSpeaking() { speakSeq++; currentStop?.(); currentStop = null; wakeQueue?.(); outLevel.set(0); }
+export function stopSpeaking() { waits.clear('tts'); speakSeq++; currentStop?.(); currentStop = null; wakeQueue?.(); outLevel.set(0); }
 
 /** Compressed voice (Phase 2): the server sends MP3 (~5 KB/s instead of ~48 KB/s WAV) when the app asks for it.
  *  The first MP3 is test-decoded once; a WebView that cannot decode it gets WAV from then on (and for that piece). */
@@ -131,7 +136,7 @@ export async function speak(text: string, opts: { lang?: string; voice?: string;
   let started = false;
   const onStart = () => { if (!started && my === speakSeq) { started = true; opts.onStart?.(); } };
   for (let i = 0; i < chunks.length; i++) {
-    const wav = await next;
+    const wav = await awaitSpeech(next);
     if (i === 0) opts.onTiming?.({ ttsMs: Math.round(performance.now() - asked0) });
     if (my !== speakSeq) return true;
     next = after; after = want(i + 2);
@@ -166,7 +171,7 @@ function speechQueue(opts: { lang: string; voice: string; rate?: number; onStart
       }
       if (my !== speakSeq) return true;
       at = i; want(i); want(i + 1);
-      const wav = await wavs[i];
+      const wav = await awaitSpeech(wavs[i]);
       if (i === 0) opts.onTiming?.({ ttsMs: Math.round(performance.now() - asked0) });
       if (my !== speakSeq) return true;
       want(i + 2);
@@ -317,11 +322,11 @@ let cancelListen: ((keep: boolean) => void) | null = null;
 export function stopListening(keep = true) { cancelListen?.(keep); }
 
 /**
- * Record one utterance. Ends automatically ~1.3 s after the speaker stops,
+ * Record one utterance. Ends automatically ~1.8 s after the speaker stops,
  * after `noSpeechMs` if nothing was said (reason 'silence'), or at `maxMs`.
  */
 export function listenOnce(opts: { noSpeechMs?: number; endSilenceMs?: number; maxMs?: number; adaptive?: AdaptiveSilence } = {}): Promise<ListenResult> {
-  const noSpeechMs = opts.noSpeechMs ?? 9000, endSilenceMs = opts.endSilenceMs ?? 1300, maxMs = opts.maxMs ?? 30000;
+  const noSpeechMs = opts.noSpeechMs ?? 9000, endSilenceMs = opts.endSilenceMs ?? END_WAIT_MIN.slowMs, maxMs = opts.maxMs ?? 30000;
   return new Promise((resolve) => {
     if (!stream) return resolve({ blob: null, reason: 'cancel' });
     // FEAT-022: the learner already started talking over Kai: carry on with that recording (it holds the first words)
@@ -360,12 +365,19 @@ export function listenOnce(opts: { noSpeechMs?: number; endSilenceMs?: number; m
 }
 
 // --------------------------------------------------------- conversation hook
-export type Trouble = FailKind | 'limit';
+export type { Trouble };
 export const DAILY_LIMIT_TEXT = 'You have used today’s free talk time. It comes back tomorrow.';
-const troubleOf = (e: unknown): Trouble => (isDailyLimit(e) ? 'limit' : whyFailed(e));
+const troubleOf = (e: unknown): Trouble => troubleKind(e, typeof navigator === 'undefined' || navigator.onLine !== false);
 /** The tutor answered, but only with its "I cannot think right now" stand-in line: that is a failure, not a turn. */
 const unusable = (r: ChatReply | null | undefined) => !r || typeof r.reply !== 'string' || !r.reply.trim() || r.degraded === true;
 export type Phase ='idle' | 'speaking' | 'listening' | 'thinking' | 'paused';
+/**
+ * The speech-to-text language for free talk. An English learner often answers in Hindi or Hinglish, so the language is not
+ * forced then ('auto'). Pronunciation checks and word drills do not use this: they name the language they expect.
+ */
+export const talkSttLang = (learn: string) => (learn === 'en' ? 'auto' : learn);
+/** A step that was waiting to be retried when the call was paused: done again on resume. */
+type Owed = { at: 'greet' } | { at: 'reply' } | { at: 'listen'; blob: Blob; marks: TurnMarks };
 
 // ------------------------------------------------- FEAT-001: streaming switch and timing of one voice turn
 /** What the server offers: streaming on/off and the adaptive end-of-speech wait. Older server or any failure = off (the old loop). */
@@ -386,7 +398,7 @@ export function voiceCaps(): Promise<VoiceCaps> {
       const j = await r.json() as { stream?: unknown; endSilence?: Partial<AdaptiveSilence> };
       const es = j.endSilence; const n = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v) && v >= 300 && v <= 4000;
       if (j.stream !== true) return OFF;
-      return es && n(es.fastMs) && n(es.slowMs) && n(es.floorMs) ? { stream: true, endSilence: { fastMs: es.fastMs, slowMs: es.slowMs, floorMs: es.floorMs } } : { stream: true };
+      return es && n(es.fastMs) && n(es.slowMs) && n(es.floorMs) ? { stream: true, endSilence: patientWait({ fastMs: es.fastMs, slowMs: es.slowMs, floorMs: es.floorMs }) } : { stream: true };
     })().catch(() => { capsP = null; return OFF; });
   }
   return capsP;
@@ -500,17 +512,42 @@ export function useConversation(opts: ConversationOptions) {
   // 'limit' = today's free AI allowance is used up: retrying cannot work, so the screen offers Close instead.
   const [trouble, setTrouble] = useState<Trouble | null>(null);
   const stuckAt = useRef<'greet' | 'reply' | 'listen' | null>(null);
+  // for the automatic retry when the connection comes back (see the effect after `retry`)
+  const stuckWhy = useRef<Trouble | null>(null); const userPaused = useRef(false); const autoUsed = useRef(false);
   const micRef = useRef(true);
   const turnsRef = useRef<Turn[]>([]); const alive = useRef(false); const paused = useRef(false); const busy = useRef(false);
   // FEAT-001: the streamed reply in flight; 'cut' = the learner tapped to interrupt (keep what was said), 'drop' = forget it quietly
   const streamAbort = useRef<AbortController | null>(null); const streamEnd = useRef<'cut' | 'drop' | null>(null);
   const endStream = (why: 'cut' | 'drop') => { if (streamAbort.current) { streamEnd.current = why; streamAbort.current.abort(); streamAbort.current = null; } };
+  // Automatic retry. `reconnecting` = a request failed and is being tried again. `epoch` moves on when the current step and
+  // loop are abandoned (a tapped reply, replay, end of call), so nothing old carries on beside the new one.
+  const [reconnecting, setReconnecting] = useState(false);
+  const epoch = useRef(0); const flight = useRef<symbol | null>(null); const wake = useRef<(() => void) | null>(null);
+  const owed = useRef<Owed | null>(null);
+  const attempt = async <T,>(fn: (answered: () => void) => Promise<T>, delivered?: () => boolean): Promise<T> => {
+    const ep = epoch.current; const me = Symbol(); flight.current = me;
+    try {
+      const value = await withRetry(async () => { const answered = waits.begin(); try { return await fn(answered); } finally { answered(); } }, {
+        delivered,
+        stop: () => !alive.current || paused.current || ep !== epoch.current,
+        onRetry: () => setReconnecting(true),
+        sleep: (ms) => new Promise<void>((done) => { const t = window.setTimeout(done, ms); wake.current = () => { clearTimeout(t); done(); }; }),
+      });
+      autoUsed.current = false;                                     // it works again: the next outage gets its own automatic retry
+      return value;
+    } finally { if (flight.current === me) { flight.current = null; wake.current = null; setReconnecting(false); } }
+  };
+  /** A step failed for good (the failure screen), or its retry was stopped by a pause (kept for resume). */
+  const failed = (step: Owed, why: unknown, ep: number) => {
+    if (!alive.current || ep !== epoch.current) return;
+    if (why instanceof RetryStopped) owed.current = step;
+    else if (step.at !== 'listen' || !paused.current) halt(step.at, why);
+  };
 
   const lang = () => o.current.lang || useStore.getState().learnLang;
   const push = (t: Turn) => { turnsRef.current = [...turnsRef.current, t]; setTurns(turnsRef.current); };
 
-  useEffect(() => { if (phase === 'idle' || phase === 'paused') return; const id = window.setInterval(() => setSeconds((s) => s + 1), 1000); return () => clearInterval(id); }, [phase]);
-  useEffect(() => () => { alive.current = false; endStream('drop'); stopSpeaking(); stopListening(false); stopVad(); }, []);
+  useEffect(() => () => { alive.current = false; wake.current?.(); endStream('drop'); stopSpeaking(); stopListening(false); stopVad(); }, []);
 
   const stopVad = () => { vad.current?.stop(); vad.current = null; setBargeIn(false); };
   /** FEAT-022: talking over Kai = what a tap does, then listening at once with the words already heard kept. */
@@ -550,27 +587,32 @@ export function useConversation(opts: ConversationOptions) {
 
   const halt = useCallback((at: 'greet' | 'reply' | 'listen', why: unknown) => {
     stuckAt.current = at; paused.current = true; stopListening(false); stopSpeaking();
-    setTrouble(troubleOf(why)); setPhase('paused');
+    stuckWhy.current = troubleOf(why); setTrouble(stuckWhy.current); setPhase('paused');
   }, []);
+  // the call time does not run while the talk is paused, reconnecting or in trouble, nor during a long wait for an answer
+  useEffect(() => { if (phase === 'idle' || phase === 'paused' || reconnecting || trouble) return; const id = window.setInterval(() => { if (!waits.stalled()) setSeconds((s) => s + 1); }, 1000); return () => clearInterval(id); }, [phase, reconnecting, trouble]);
 
   /** The tutor's answer arrived: correction, memory, the turn itself, suggestions. */
   const take = useCallback((reply: ChatReply) => {
     if (reply.correction) { const last = turnsRef.current[turnsRef.current.length - 1]; if (last?.role === 'user') last.correction = reply.correction; setCorrection(reply.correction); }
-    if (reply.memory && useStore.getState().settings.remember !== false) useStore.getState().addMemory(reply.memory);
+    if (reply.memory && useStore.getState().settings.remember === true) useStore.getState().addMemory(reply.memory);
     push({ role: 'assistant', content: reply.reply }); setSuggestions(Array.isArray(reply.suggestions) ? reply.suggestions : []);
     o.current.onReply?.(reply, turnsRef.current);
   }, []);
 
   /** The old loop (streaming off): one whole answer, then speech. */
   const askWhole = useCallback(async (m?: TurnMarks) => {
-    let reply: ChatReply;
+    let reply: ChatReply; const ep = epoch.current;
     try {
       if (m) m.askAt = performance.now();
-      reply = await api.chat(turnsRef.current, o.current.companion, { mode: o.current.mode, context: o.current.context, missions: o.current.missions, missionsDone: o.current.getMissionsDone?.() });
+      reply = await attempt(async () => {
+        const r = await api.chat(turnsRef.current, o.current.companion, { mode: o.current.mode, context: o.current.context, missions: o.current.missions, missionsDone: o.current.getMissionsDone?.() });
+        if (unusable(r)) throw new DegradedReply();
+        return r;
+      });
       if (m) m.replyAt = performance.now();
-      if (unusable(reply)) throw new Error('empty or degraded reply');
-    } catch (e) { if (m) m.degraded = true; if (alive.current) halt('reply', e); return; }
-    if (!alive.current) return;
+    } catch (e) { if (m) m.degraded = true; failed({ at: 'reply' }, e, ep); return; }
+    if (!alive.current || ep !== epoch.current) return;
     take(reply);
     await tutorSay(reply.reply, m);
   }, [tutorSay, halt, take]);
@@ -586,30 +628,35 @@ export function useConversation(opts: ConversationOptions) {
     const heard: string[] = [];
     let q: SpeechQueue | null = null;
     const queue = () => (q ||= speechQueue({ lang: lng, voice, onStart: () => { if (m && !m.audioAt) m.audioAt = performance.now(); if (alive.current && !paused.current) setPhase('speaking'); }, onTiming: (t) => { if (m) m.ttsMs = t.ttsMs; } }));
-    let reply: ChatReply;
+    let reply: ChatReply; const ep = epoch.current;
+    let got = false;                                  // a piece arrived: this turn is never asked again
     try {
       if (m) m.askAt = performance.now();
       const body = chatBody(turnsRef.current, o.current.companion, { mode: o.current.mode, context: o.current.context, missions: o.current.missions, missionsDone: o.current.getMissionsDone?.() });
-      const r = await chatStreamed(body, (piece) => {
-        if (m && !m.replyAt) m.replyAt = performance.now();
-        if (!alive.current || paused.current || ac.signal.aborted) return;
-        heard.push(piece); queue().push(piece);
-      }, ac.signal);
+      const r = await attempt(async (answered) => {
+        const a = await chatStreamed(body, (piece) => {
+          answered(); got = true; setReconnecting(false);
+          if (m && !m.replyAt) m.replyAt = performance.now();
+          if (!alive.current || paused.current || ac.signal.aborted || ep !== epoch.current) return;
+          heard.push(piece); queue().push(piece);
+        }, ac.signal);
+        if (unusable(a.reply)) throw new DegradedReply();
+        return a;
+      }, () => got);
       if (m) { m.meta = r.meta; if (!m.replyAt) m.replyAt = performance.now(); }
       reply = r.reply;
-      if (unusable(reply)) throw new Error('empty or degraded reply');
     } catch (e) {
       if (streamAbort.current === ac) streamAbort.current = null;
       (q as SpeechQueue | null)?.end();
       const why = streamEnd.current; streamEnd.current = null;
       if (why === 'cut') { if (m) m.cut = true; if (heard.length) push({ role: 'assistant', content: heard.join(' ') }); return; }
-      if (why === 'drop' || !alive.current) return;
+      if (why === 'drop' || !alive.current || ep !== epoch.current) return;
       if (e instanceof StreamOff && !heard.length) { streamOff(); if (m) m.stream = false; return askWhole(m); }
       if (m) m.degraded = true;
-      stopSpeaking(); halt('reply', e); return;
+      stopSpeaking(); failed({ at: 'reply' }, e, ep); return;
     }
     if (streamAbort.current === ac) streamAbort.current = null;
-    if (!alive.current) { (q as SpeechQueue | null)?.end(); return; }
+    if (!alive.current || ep !== epoch.current) { (q as SpeechQueue | null)?.end(); return; }
     take(reply);
     if (paused.current) { (q as SpeechQueue | null)?.end(); pendingSay.current = reply.reply; return; }      // paused while it arrived: said on resume
     if (!heard.length) { setPhase('thinking'); for (const c of reply.chunks?.length ? reply.chunks : chunkSpeech(reply.reply)) queue().push(c); }
@@ -632,42 +679,54 @@ export function useConversation(opts: ConversationOptions) {
     await ask(m);
   }, [ask]);
 
+  /** One recorded utterance: text, then the reply. The same recording is sent again on a retry. False = stop listening. */
+  const hear = useCallback(async (blob: Blob, marks: TurnMarks): Promise<boolean> => {
+    const ep = epoch.current; let text = '';
+    // a recording that could not be sent is not "we did not catch that": the learner did nothing wrong
+    try { text = await attempt(() => api.sttStrict(blob, talkSttLang(lang()))); } catch (e) { failed({ at: 'listen', blob, marks }, e, ep); return false; }
+    marks.sttDone = performance.now();
+    if (!alive.current || ep !== epoch.current) return false;
+    if (!text || text.length < 2) { setMisses((m) => m + 1); return true; }
+    await respond(text, marks);
+    return true;
+  }, [respond]);
+
   const loop = useCallback(async () => {
     if (busy.current) return; busy.current = true;
-    while (alive.current && !paused.current) {
+    const ep = epoch.current;
+    while (alive.current && !paused.current && ep === epoch.current) {
       if (!(await ensureMic())) { setMicOk(false); micRef.current = false; setPhase('idle'); break; }
       armVad();
       setPhase('listening');
       const caps = await voiceCaps();
-      // streaming on: the adaptive end-of-speech wait from the server; off: the fixed 1.3 s as always
+      // streaming on: the adaptive end-of-speech wait from the server; off: the fixed 1.8 s
       const res = await listenOnce(caps.stream && caps.endSilence ? { adaptive: caps.endSilence } : {});
-      if (!alive.current || paused.current) break;
+      if (!alive.current || paused.current || ep !== epoch.current) break;
       if (res.reason === 'cancel') continue;
       if (!res.blob) { setMisses((m) => m + 1); continue; }
       setPhase('thinking');
       const now = performance.now();
       const marks: TurnMarks = { stream: caps.stream, speechEndAt: res.speechEndAt || now, detectedAt: res.detectedAt || now, sttAt: now };
-      let text = '';
-      // a recording that could not be sent is not "we did not catch that": the learner did nothing wrong
-      try { text = await api.sttStrict(res.blob, lang()); } catch (e) { if (alive.current && !paused.current) halt('listen', e); break; }
-      marks.sttDone = performance.now();
-      if (!alive.current) break;
-      if (!text || text.length < 2) { setMisses((m) => m + 1); continue; }
-      await respond(text, marks);
+      if (!(await hear(res.blob, marks))) break;
     }
-    busy.current = false;
-  }, [respond, halt]);
+    if (ep === epoch.current) busy.current = false;
+  }, [hear]);
 
   /** The tutor's first line. False when the tutor could not be reached (nothing is said then). */
   const greet = useCallback(async (): Promise<boolean> => {
     let opener = o.current.opener;
     if (!opener) {
       setPhase('thinking');
+      const ep = epoch.current;
       try {
-        const r = await api.chat([{ role: 'user', content: '(The session just started. Greet me and ask your first question.)' }], o.current.companion, { mode: o.current.mode, context: o.current.context });
-        if (unusable(r)) throw new Error('empty or degraded reply');
+        const r = await attempt(async () => {
+          const a = await api.chat([{ role: 'user', content: '(The session just started. Greet me and ask your first question.)' }], o.current.companion, { mode: o.current.mode, context: o.current.context });
+          if (unusable(a)) throw new DegradedReply();
+          return a;
+        });
+        if (ep !== epoch.current) return false;
         opener = r.reply; setSuggestions(Array.isArray(r.suggestions) ? r.suggestions : []);
-      } catch (e) { if (alive.current) halt('greet', e); return false; }
+      } catch (e) { failed({ at: 'greet' }, e, ep); return false; }
     }
     if (!alive.current) return false;
     push({ role: 'assistant', content: opener }); await tutorSay(opener);
@@ -676,7 +735,7 @@ export function useConversation(opts: ConversationOptions) {
 
   /** Begin the session (call from a tap so audio is allowed). */
   const start = useCallback(async () => {
-    if (alive.current) return; alive.current = true; paused.current = false; audioCtx();
+    if (alive.current) return; alive.current = true; waits.clear(); paused.current = false; userPaused.current = false; autoUsed.current = false; audioCtx();
     void voiceCaps();                                             // FEAT-001: find out early whether this server streams
     const ok = await ensureMic(); setMicOk(ok); micRef.current = ok;
     if (ok) armVad();
@@ -687,17 +746,30 @@ export function useConversation(opts: ConversationOptions) {
   /** After `trouble`: try the step that failed once more (the greeting, the tutor's reply, or listening again). */
   const retry = useCallback(async () => {
     if (!alive.current || !stuckAt.current) return;
-    const at = stuckAt.current; stuckAt.current = null;
-    setTrouble(null); paused.current = false; busy.current = false;
+    const at = stuckAt.current; stuckAt.current = null; owed.current = null;
+    setTrouble(null); paused.current = false; userPaused.current = false; busy.current = false;
     if (at === 'greet') { if (!(await greet())) return; }
     else if (at === 'reply' && turnsRef.current[turnsRef.current.length - 1]?.role === 'user') await ask();
     if (!alive.current || paused.current) return;
     if (micRef.current) void loop(); else setPhase('idle');
   }, [greet, ask, loop]);
 
+  // Stuck for lack of a connection: when the phone is online again, or the app comes back to the screen, try once by itself.
+  // `retry()` clears `stuckAt` at once, so two events together cannot start two loops.
+  useEffect(() => {
+    const back = () => {
+      if (!shouldAutoResume({ trouble: stuckWhy.current, stuck: alive.current && !!stuckAt.current, userPaused: userPaused.current, online: navigator.onLine !== false, visible: document.visibilityState !== 'hidden', used: autoUsed.current })) return;
+      autoUsed.current = true; void retry();
+    };
+    const lost = () => { autoUsed.current = false; };             // a new outage
+    window.addEventListener('online', back); window.addEventListener('offline', lost); document.addEventListener('visibilitychange', back);
+    return () => { window.removeEventListener('online', back); window.removeEventListener('offline', lost); document.removeEventListener('visibilitychange', back); };
+  }, [retry]);
+
   /** Send a learner line without speaking (suggestion chip / tap mode). */
   const say = useCallback(async (text: string) => {
-    if (!alive.current) return; endStream('drop'); stopSpeaking(); paused.current = true; stopListening(false);
+    if (!alive.current) return; userPaused.current = false; endStream('drop'); stopSpeaking(); paused.current = true; stopListening(false);
+    epoch.current++; owed.current = null; flight.current = null; wake.current?.(); setReconnecting(false); waits.clear();
     stuckAt.current = null; setTrouble(null);
     // a line that never got its answer is not sent twice
     const last = turnsRef.current[turnsRef.current.length - 1];
@@ -709,23 +781,31 @@ export function useConversation(opts: ConversationOptions) {
   /** Tap while the companion talks to interrupt it; tap while listening to finish your turn now. */
   const interrupt = useCallback(() => { if (phase === 'speaking') { cutBy.current = 'tap'; endStream('cut'); stopSpeaking(); } else if (phase === 'listening') stopListening(true); }, [phase]);
 
-  const pause = useCallback(() => { paused.current = true; stopSpeaking(); stopListening(false); setPhase('paused'); }, []);
+  const pause = useCallback(() => { userPaused.current = true; paused.current = true; wake.current?.(); setReconnecting(false); stopSpeaking(); stopListening(false); setPhase('paused'); }, []);
   const resume = useCallback(async () => {
-    if (!alive.current || stuckAt.current) return; paused.current = false; busy.current = false;
-    const p = pendingSay.current; pendingSay.current = null;
-    if (p) await tutorSay(p);
+    userPaused.current = false;
+    if (!alive.current || stuckAt.current) return; paused.current = false;
+    // a request is still on its way: whoever sent it carries on (and listens again), so no second loop is started
+    if (flight.current) { setPhase('thinking'); return; }
+    busy.current = false;
+    const step = owed.current; owed.current = null;
+    if (step?.at === 'greet') { if (!(await greet())) return; }
+    else if (step?.at === 'reply') await ask();
+    else if (step?.at === 'listen') { setPhase('thinking'); if (!(await hear(step.blob, step.marks))) return; }
+    else { const p = pendingSay.current; pendingSay.current = null; if (p) await tutorSay(p); }
     if (alive.current && !paused.current) void loop();
-  }, [loop, tutorSay]);
-  const stop = useCallback(() => { alive.current = false; paused.current = false; busy.current = false; stuckAt.current = null; endStream('drop'); stopSpeaking(); stopListening(false); stopVad(); dropBarge(); setTrouble(null); setPhase('idle'); return turnsRef.current; }, []);
+  }, [loop, tutorSay, greet, ask, hear]);
+  const stop = useCallback(() => { alive.current = false; paused.current = false; busy.current = false; stuckAt.current = null; epoch.current++; owed.current = null; flight.current = null; wake.current?.(); setReconnecting(false); waits.clear(); endStream('drop'); stopSpeaking(); stopListening(false); stopVad(); dropBarge(); setTrouble(null); setPhase('idle'); return turnsRef.current; }, []);
   /** Repeat the companion's last line slowly; the mic waits until it finishes. */
   const replay = useCallback(async () => {
     const last = [...turnsRef.current].reverse().find((t) => t.role === 'assistant');
-    if (!last || !alive.current) return;
+    if (!last || !alive.current || flight.current) return;
+    epoch.current++; owed.current = null; waits.clear();
     paused.current = true; stopListening(false); setPhase('speaking');
     await speak(last.content, { lang: lang(), voice: voiceOf(o.current.companion), rate: 0.8 });
     if (!alive.current) return;
     paused.current = false; busy.current = false; void loop();
   }, [loop]);
 
-  return { phase, turns, suggestions, correction, clearCorrection: () => setCorrection(null), misses, seconds, micOk, bargeIn, trouble, retry, start, stop, say, interrupt, pause, resume, replay };
+  return { phase, turns, suggestions, correction, clearCorrection: () => setCorrection(null), misses, seconds, micOk, bargeIn, trouble, reconnecting, retry, start, stop, say, interrupt, pause, resume, replay };
 }

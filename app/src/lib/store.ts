@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { clearDraft } from './callDraft';
 import { PLAY_BUILD, setAuthToken } from './config';
 import { EXPLAIN_LANGS, type LangCode } from './data';
 import type { ProgressEvent } from './api';
@@ -127,6 +128,8 @@ interface State {
   slots: Slot[]; dailyGoal: number;
   settings: Settings;
   plan: 'free' | 'pro' | 'family';
+  /** Part 1: true when the server enforces plans (paid Pro, daily free limits). False = everyone has the full app. Set from GET /api/billing. */
+  plansOn: boolean;
   xp: number; streak: number; lastActiveDay: string; minutesToday: number; todayKey: string;
   sessions: Session[]; vocab: VocabCard[]; memory: string[];
   /** FEAT-022: corrections from talks, scheduled for review (newest first, at most FIXES_MAX; synced in the cloud document) */
@@ -235,8 +238,9 @@ const initial = {
   companionId: 'kai',
   slots: [{ id: 'morning', on: true, time: '08:00' }, { id: 'lunch', on: true, time: '13:00' }, { id: 'night', on: false, time: '21:30' }] as Slot[],
   dailyGoal: 10,
-  settings: { correctionStyle: 'balanced', correctionMode: 'after', speed: 1, subtitles: true, emotionAdaptive: true, haptics: true, smartReminders: true, streakReminder: true, remindTime: '', theme: 'light', textSize: 'normal', remember: true } as Settings,
+  settings: { correctionStyle: 'balanced', correctionMode: 'after', speed: 1, subtitles: true, emotionAdaptive: true, haptics: true, smartReminders: true, streakReminder: true, remindTime: '', theme: 'light', textSize: 'normal', remember: false } as Settings,   // remember: DPDP opt-in, on only after the 'memory' consent
   plan: (PLAY_BUILD ? 'pro' : 'free') as 'free' | 'pro' | 'family',
+  plansOn: false,
   xp: 0, streak: 0, lastActiveDay: '', minutesToday: 0, todayKey: dayKey(),
   sessions: [] as Session[], vocab: [] as VocabCard[], memory: [] as string[], mastered: [] as string[], fixes: [] as FixCard[],
   storyProgress: 0, pendingCelebration: null as State['pendingCelebration'],
@@ -373,10 +377,11 @@ export const useStore = create<State>()(
       reset: (keepDevice = false) => {
         const s = get();
         setAuthToken('');
+        clearDraft();                        // an unfinished call belongs to the person being forgotten
         set({ ...initial, course: emptyCourse(), studio: {}, todayKey: dayKey(), ...(keepDevice ? { micGranted: s.micGranted, settings: { ...initial.settings, theme: s.settings.theme, haptics: s.settings.haptics, textSize: s.settings.textSize } } : {}) });
       },
     }),
-    { name: 'bolo-v1', merge: (saved, cur) => { const p = sane((saved || {}) as Partial<State>); return { ...cur, ...p, settings: { ...cur.settings, ...(p.settings || {}) }, privacy: { ...cur.privacy, ...(p.privacy || {}) }, ...(PLAY_BUILD ? { plan: 'pro' as const } : {}) }; } },
+    { name: 'bolo-v1', merge: (saved, cur) => { const p = sane((saved || {}) as Partial<State>); return { ...cur, ...p, settings: { ...cur.settings, ...(p.settings || {}) }, privacy: { ...cur.privacy, ...(p.privacy || {}) } }; } },
   ),
 );
 

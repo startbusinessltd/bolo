@@ -4,7 +4,9 @@
 //   raw       DATA_DIR/events/YYYY-MM-DD.jsonl, one JSON line per event, appended in the background, 90 days kept
 //   totals    DATA_DIR/events-daily.json, counts per India day (no ids), kept 730 days; a closed day is never changed again
 //   never     transcripts, audio, names, phone numbers, user names, free text, IP addresses (props are an allow-list, see SPEC)
-//   consent   opt-out: POST /api/events/optout { optOut } (the Privacy switch); an opted-out account gets nothing recorded and its raw events are deleted
+//   consent   opt-IN (DPDP): nothing is recorded for an account until it has an 'analytics' yes in the consent log (server/consentlog.js:
+//             sign-up tick-box, consent sheet, Privacy switch). POST /api/events/optout { optOut } (the Privacy switch) writes that yes/no;
+//             a no (or no answer) gets nothing recorded and its raw events are deleted
 //   minors    FEAT-007: index.js plugs in setEventGuard(fn); an account the guard names (a minor, or one waiting for a parent's consent) gets
 //             nothing recorded, and forgetEvents(mobile) deletes its earlier raw events when it becomes a minor. Not plugged in = no change.
 // Nothing here may break a request: every failure is swallowed and counted (eventStats()).
@@ -15,6 +17,7 @@ import { fingerprint, limit, requireAuth } from './auth.js';
 import { ai } from './ai/index.js';
 import { DATA } from './store.js';
 import { usageHistory } from './usage.js';
+import { consented, onConsentChange, recordConsents } from './consentlog.js';
 
 const DAY = 86400000;
 const IST = 5.5 * 3600000;
@@ -98,6 +101,25 @@ const saveOptOuts = () => {           // small file, written at once (tmp + rena
 /** True when this account (by mobile or by hash) switched product events off. */
 export const isOptedOut = (who) => { const h = /^[0-9a-f]{16}$/.test(String(who)) ? String(who) : uidHashOf(who); return !!h && loadOptOuts().has(h); };
 
+// ---------------------------------------------------------------- DPDP: opt-IN. Nothing is counted for an account until it said yes.
+// The yes is the 'analytics' consent of consentlog.js (sign-up tick-box, the consent sheet, or the Privacy switch). No record = no.
+// The opt-out list above stays as a second "no" (older phones that switched off before this change).
+/** True when nothing may be recorded for this account: no analytics consent, or switched off. */
+export const analyticsOff = (mobile) => !consented(mobile, 'analytics') || isOptedOut(mobile);
+/** Puts the account on (or takes it off) the opt-out list; off also deletes its raw events. Returns how many raw events went. */
+async function applyOptOut(mobile, optOut) {
+  const hash = uidHashOf(mobile);
+  if (!hash) return 0;
+  const set = loadOptOuts();
+  const had = set.has(hash);
+  if (optOut) set.add(hash); else set.delete(hash);
+  try { if (had !== optOut) saveOptOuts(); } catch (e) { if (had) set.add(hash); else set.delete(hash); throw e; }
+  if (!optOut) return 0;
+  try { return await dropRaw(hash); } catch (e) { stats.writeErrors++; console.error('events opt-out erase failed', e.code || e.message); return 0; }
+}
+// a change made through POST /api/consents (or the sign-in boxes): the list follows it
+onConsentChange(async (mobile, purpose, granted) => { if (purpose === 'analytics') await applyOptOut(mobile, !granted); });
+
 // ---------------------------------------------------------------- FEAT-007: accounts that get no events at all (minors)
 // events.js does not import age.js (D10): index.js plugs the rule in with setEventGuard(mobile => true when nothing may be recorded).
 let eventGuard = null;
@@ -169,7 +191,7 @@ export function track(name, props = {}, ctx = {}) {
     const p = spec ? cleanProps(spec, props) : null;
     if (!p) { stats.rejected++; return false; }
     const hash = ctx?.mobile ? uidHashOf(ctx.mobile) : '';
-    if (hash && loadOptOuts().has(hash)) { stats.optedOut++; return false; }               // the person said no (Privacy, "Help improve Bolo")
+    if (hash && analyticsOff(ctx.mobile)) { stats.optedOut++; return false; }              // no yes on record, or the person said no (Privacy, "Help improve Bolo")
     if (hash && noEvents(ctx.mobile)) { stats.minor++; return false; }                     // FEAT-007: a minor, or consent still pending
     return push(name, p, hash, { session: '', app: '', platform: 'server' });
   } catch (e) { stats.writeErrors++; return false; }
@@ -203,7 +225,7 @@ export function mountEvents(app) {
       platform: PLATFORMS.includes(b.platform) ? b.platform : 'web',
     };
     const hash = uidHashOf(req.user.mobile);
-    if (loadOptOuts().has(hash)) { stats.optedOut += list.length; return res.json({ ok: true, dropped: true, optedOut: true }); }   // an old app that did not stop: nothing is kept
+    if (analyticsOff(req.user.mobile)) { stats.optedOut += list.length; return res.json({ ok: true, dropped: true, optedOut: true }); }   // no consent (or an old app that did not stop): nothing is kept
     if (noEvents(req.user.mobile)) { stats.minor += list.length; return res.json({ ok: true, dropped: true }); }                   // FEAT-007: a minor: nothing is kept
     const today = istDay();
     if (capDay !== today) { capDay = today; capCount.clear(); }
@@ -223,20 +245,18 @@ export function mountEvents(app) {
   // consent (N3): the Privacy switch "Help improve Bolo". GET = the saved choice; POST { optOut: true | false }.
   // Off = stop and forget: the account is added to the opt-out list, then every raw event with its hash is deleted. On = removed from the list.
   app.get('/api/events/optout', auth, limit('events-optout-read', 30, 60000), (req, res) => {
-    res.json({ ok: true, optOut: isOptedOut(req.user.mobile) });
+    res.json({ ok: true, optOut: analyticsOff(req.user.mobile) });
   });
+  // The switch is also the consent: on = an 'analytics' yes is written to the consent log, off = a no (consentlog.js).
   app.post('/api/events/optout', auth, limit('events-optout', 10, 60000), async (req, res) => {
     const want = req.body?.optOut;
     if (typeof want !== 'boolean') return res.status(400).json({ error: 'BAD_REQUEST' });
-    const hash = uidHashOf(req.user.mobile);
-    if (!hash) return res.status(400).json({ error: 'BAD_REQUEST' });
-    const set = loadOptOuts();
-    const had = set.has(hash);
-    if (want) set.add(hash); else set.delete(hash);
-    try { if (had !== want) saveOptOuts(); }
-    catch (e) { if (had) set.add(hash); else set.delete(hash); console.error('events opt-out not saved', e.code || e.message); return res.status(500).json({ error: 'NOT_SAVED' }); }
+    if (!uidHashOf(req.user.mobile)) return res.status(400).json({ error: 'BAD_REQUEST' });
     let removed = 0;
-    if (want) { try { removed = await dropRaw(hash); } catch (e) { stats.writeErrors++; console.error('events opt-out erase failed', e.code || e.message); } }
+    try {
+      await recordConsents(req.user.mobile, [{ purpose: 'analytics', granted: !want }], { source: 'settings', effects: false });
+      removed = await applyOptOut(req.user.mobile, want);
+    } catch (e) { console.error('events opt-out not saved', e.code || e.message); return res.status(500).json({ error: 'NOT_SAVED' }); }
     res.json({ ok: true, optOut: want, removed });
   });
 }

@@ -60,10 +60,12 @@ async function call(token, method, url, body) {
   const raw = await r.text(); let json = {}; try { json = JSON.parse(raw); } catch { /* not json */ }
   return { status: r.status, json, raw };
 }
+// DPDP opt-in (server/consentlog.js): these accounts ticked every sign-up box, so events and AI memory are on
+const CONSENTS = { service: true, memory: true, analytics: true };
 async function signIn(mobile) {
   const s = await call('', 'POST', '/api/auth/otp/send', { mobile });
   if (!s.json.devCode) throw new Error(`no devCode (status ${s.status})`);
-  const v = await call('', 'POST', '/api/auth/otp/verify', { mobile, code: s.json.devCode });
+  const v = await call('', 'POST', '/api/auth/otp/verify', { mobile, code: s.json.devCode, consents: CONSENTS });
   if (!v.json.token) throw new Error(`sign-in failed ${v.status}`);
   return v.json.token;
 }
@@ -111,7 +113,7 @@ const writeJson = (f, v) => fs.writeFileSync(path.join(DATA, f), JSON.stringify(
 /** A parent's consent, written by hand (M2 builds the real flow). */
 function giveConsent(...mobiles) {
   const users = readJson('users.json');
-  for (const m of mobiles) users[m].consent = { parentMobileHash: crypto.createHmac('sha256', 'x').update(`parent${m}`).digest('hex'), at: new Date().toISOString(), version: '2026-12-v1' };
+  for (const m of mobiles) users[m].consent = { parentMobileHash: crypto.createHmac('sha256', 'x').update(`parent${m}`).digest('hex'), at: new Date().toISOString(), version: '2026-12-v2' };
   writeJson('users.json', users);
 }
 

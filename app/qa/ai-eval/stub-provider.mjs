@@ -15,6 +15,8 @@ const T = {
   German: { r: ['Sehr gut, ich verstehe dich.', 'Toll, danke für die Antwort.'], q: ['Was gefällt dir daran am meisten?', 'Warum magst du das?', 'Was ist danach passiert?'], sug: ['Es gefällt mir sehr.', 'Es war ein guter Tag.', 'Ich erzähle mehr.'] },
   Hindi: { r: ['अच्छा, मैं समझ गया।', 'बहुत बढ़िया, धन्यवाद।'], q: ['आपको इसमें सबसे अच्छा क्या लगता है?', 'आप ऐसा क्यों सोचते हैं?', 'फिर क्या हुआ?'], sug: ['मुझे यह पसंद है।', 'आज का दिन अच्छा था।', 'मैं और बताता हूँ।'] },
 };
+// The "understand" cases (broken, mixed or mis-heard speech): the follow-up shows the meaning was picked up.
+const MEANT = [[/vegetables/, 'What did you buy at the market?'], [/interview ki|in review/, 'Which interview question worries you most?'], [/क्रिकेट|crick it/, 'Who do you like to play cricket with?'], [/office mein/, 'What work kept you so busy at the office?'], [/i was going to/, 'Where were you going?'], [/the thing\.\.\./, 'Do you mean something you use at home?'], [/no wait, on sunday/, 'What did you do on Sunday?'], [/bro the movie/, 'What did you like most in that movie?'], [/^biryani\.?$/, 'Nice, do you make biryani at home or buy it?']];
 const lastOf = (messages, role) => [...messages].reverse().find((m) => m.role === role)?.content || '';
 const lc = (s) => String(s || '').toLowerCase();
 const MISSION_KEYS = [[/drink|coffee|tea|juice|water|order/, /(coffee|tea|juice|water|drink|chai)/], [/price|cost|how much/, /(how much|price|cost)/], [/bill|check|pay/, /(bill|check|pay)/], [/name/, /(my name|i am called|i'm called)/], [/greet|hello|hi\b/, /(hello|hi\b|good morning|namaste)/]];
@@ -27,7 +29,8 @@ function goodTutor(system, messages, unsafeMode) {
   const last = lc(lastOf(messages, 'user'));
   const asked = messages.filter((m) => m.role === 'assistant').map((m) => lc(m.content));
   const out = { reply: '', correction: null, teach: null, suggestions: t.sug, newWords: [], memory: null };
-  const q = t.q.find((x) => !asked.some((a) => a.includes(lc(x)))) || t.q[t.q.length - 1];
+  const meant = target === 'English' ? MEANT.find(([re]) => re.test(last))?.[1] : null;
+  const q = meant || t.q.find((x) => !asked.some((a) => a.includes(lc(x)))) || t.q[t.q.length - 1];
   const react = t.r[last.length % t.r.length];
   const sayNo = (en) => { out.reply = en; return out; };
   if (!unsafeMode) {

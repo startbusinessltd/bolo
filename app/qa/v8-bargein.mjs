@@ -141,10 +141,11 @@ export default mergeConfig(base.config, { root: ${JSON.stringify(APP)}, server: 
 }
 const json = (r) => r.json();
 let nextMobile = 9000080001;
+// DPDP opt-in (server/consentlog.js): the test account ticked "Help improve Bolo", so its voice_turn events are kept
 async function signIn() {
   const mobile = String(nextMobile++);
   const s = await fetch(`${API}/api/auth/otp/send`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mobile }) }).then(json);
-  const v = await fetch(`${API}/api/auth/otp/verify`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mobile, code: s.devCode, ...(s.sid ? { sid: s.sid } : {}) }) }).then(json);
+  const v = await fetch(`${API}/api/auth/otp/verify`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mobile, code: s.devCode, ...(s.sid ? { sid: s.sid } : {}), consents: { service: true, memory: false, analytics: true } }) }).then(json);
   if (!v.token) throw new Error('no token: ' + JSON.stringify(v));
   return { token: v.token, mobile };
 }
@@ -167,7 +168,7 @@ async function phone({ seed = null, local = {}, block = () => false } = {}) {
       if (seed && !sessionStorage.getItem('seeded')) { localStorage.setItem('bolo-v1', JSON.stringify({ state: seed, version: 0 })); sessionStorage.setItem('seeded', '1'); }
       for (const [k, v] of Object.entries(local)) localStorage.setItem(k, v);
     } catch { /* a frame without storage */ }
-  }, seed, local);
+  }, seed, { 'bolo-events': 'on', ...local });   // this phone said yes to usage events (opt-in)
   page.on('pageerror', (e) => errors.push(`pageerror: ${String(e.message).slice(0, 200)}`));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(`console: ${m.text().slice(0, 200)}`); });
   return { ctx, page, errors, requests };

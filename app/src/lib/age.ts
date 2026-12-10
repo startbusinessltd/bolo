@@ -4,7 +4,17 @@
 import { useStore, type AgeBand } from './store';
 
 /** Version of the parent-consent wording the app shows. Sent with the consent code; the server answers 409 CONSENT_TEXT_OLD when it expects a newer one. */
-export const CONSENT_VERSION = '2026-12-v1';
+export const CONSENT_VERSION = '2026-12-v2';   // v2: names lesson transcripts, the AI provider (Groq, USA) and the parent's withdrawal page
+
+/** The youngest age the server lets in (its MIN_AGE, 13..18), as it said with a refusal. Kept for this browser session; 13 until told. */
+const MIN_AGE_KEY = 'bolo-age-min';
+export function noteMinAge(v: unknown) {
+  if (typeof v !== 'number' || !Number.isInteger(v) || v < 13 || v > 18) return;
+  try { sessionStorage.setItem(MIN_AGE_KEY, String(v)); } catch { /* storage unavailable */ }
+}
+export function minAge(): number {
+  try { const n = Number(sessionStorage.getItem(MIN_AGE_KEY)); return Number.isInteger(n) && n >= 13 && n <= 18 ? n : 13; } catch { return 13; }
+}
 
 /** The `age` field of `/api/me` (and of the age / consent answers), exactly as the contract promises it. */
 export interface AgeInfo {

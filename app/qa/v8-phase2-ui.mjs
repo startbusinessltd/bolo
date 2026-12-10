@@ -151,8 +151,8 @@ try {
     check('teen account: age set (13-17)', [200, 204].includes(await setAge(teen.token, 2011)));
     { // a parent's consent through the real routes (devCode, no SMS; test number only)
       const H = { 'Content-Type': 'application/json', Authorization: `Bearer ${teen.token}` };
-      const c = await (await fetch(`${API}/api/me/consent/send`, { method: 'POST', headers: H, body: JSON.stringify({ parentMobile: '9000058199' }) })).json();
-      const v = await (await fetch(`${API}/api/me/consent/verify`, { method: 'POST', headers: H, body: JSON.stringify({ code: c.devCode, textVersion: '2026-12-v1' }) })).json();
+      const c = await (await fetch(`${API}/api/me/consent/send`, { method: 'POST', headers: H, body: JSON.stringify({ parentMobile: '9000058199', declared: true, parentBirthYear: 1980 }) })).json();
+      const v = await (await fetch(`${API}/api/me/consent/verify`, { method: 'POST', headers: H, body: JSON.stringify({ code: c.devCode, textVersion: '2026-12-v2' }) })).json();
       check('teen account: parent consent given', v.age?.consent === 'given', v.age);
     }
     const q = await page(false);

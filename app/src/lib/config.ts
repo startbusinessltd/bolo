@@ -41,4 +41,6 @@ export const LEGAL = {
   terms: 'https://bolo.bsoft.ltd/terms',
   deleteAccount: 'https://bolo.bsoft.ltd/delete-account',
   support: 'https://bolo.bsoft.ltd/support',
+  /** DPDP: the parent's own page to withdraw consent for a 13-17 account (served by the API, server/parent.js; proxy /parent like /c/ and /f/). */
+  parent: 'https://bolo.bsoft.ltd/parent',
 };

@@ -10,6 +10,7 @@ import { wsOriginOk } from './security.js';
 import { DATA, jsonStore } from './store.js';
 import { alertMod, alertName, modDb, safetyFlags, safetyKey } from './modcore.js';
 import { usageOf } from './usage.js';
+import { planOf } from './billing.js';
 import { forgetEvents, track } from './events.js';
 import { bandOf, gateOn, isMinor } from './age.js';
 
@@ -58,7 +59,7 @@ const suspended = (p, now = Date.now()) => (p.suspendedUntil || 0) > now;
 const gate = (p, mobile, now = Date.now()) => (!callReady(p, mobile) ? 'PROFILE_INCOMPLETE' : p.banned === true ? 'BANNED' : suspended(p, now) ? 'SUSPENDED' : !p.privacy.allowCalls ? 'CALLS_OFF' : null);
 export function meOf(mobile) {
   const p = profileOf(mobile);
-  return { uid: p.uid, username: p.username, gender: p.gender, adult: p.adult === true, avatar: avatarOf(p), level: levelOf(p), learnLang: p.learnLang, interests: p.interests, privacy: { ...p.privacy }, callReady: callReady(p, mobile) && p.banned !== true && !suspended(p), needsUsername: p.usernameReview === true, suspendedUntil: suspended(p) ? p.suspendedUntil : 0, ...(p.banned === true ? { banned: true } : {}) };
+  return { uid: p.uid, username: p.username, gender: p.gender, adult: p.adult === true, avatar: avatarOf(p), level: levelOf(p), learnLang: p.learnLang, interests: p.interests, privacy: { ...p.privacy }, callReady: callReady(p, mobile) && p.banned !== true && !suspended(p), needsUsername: p.usernameReview === true, suspendedUntil: suspended(p) ? p.suspendedUntil : 0, plan: planOf(mobile), ...(p.banned === true ? { banned: true } : {}) };
 }
 /** The CEFR level saved on the profile, or '' when it was never measured (a new profile has none; nothing is guessed). */
 const levelOf = (p) => (LEVELS.includes(p.level) ? p.level : '');

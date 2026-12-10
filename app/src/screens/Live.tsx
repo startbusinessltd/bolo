@@ -1,22 +1,22 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Captions, CaptionsOff, Check, Heart, Lightbulb, Mic, MicOff, NotebookPen, Pause, PhoneOff, Play, RotateCcw, SlidersHorizontal, Target, Turtle, WifiOff, X } from 'lucide-react';
+import { Captions, CaptionsOff, Check, Crown, Heart, Lightbulb, Mic, MicOff, NotebookPen, Pause, PhoneOff, Play, RotateCcw, SlidersHorizontal, Target, Turtle, WifiOff, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { MiniOrb, Orb } from '@/components/Orb';
-import { Button, Chip, IconButton, Img, Pill, Screen, Sheet, Title, Wave, spring } from '@/components/ui';
+import { Button, Chip, IconButton, Img, Pill, Screen, Sheet, Title, Wave, goToLogin, spring } from '@/components/ui';
 import type { Teach } from '@/lib/api';
 import { findScenario } from '@/lib/course/path';
 import { SCENARIOS, coachById, companionById, langByCode } from '@/lib/data';
+import { clearDraft, ownerKey, recoverDraft, saveDraft, talkSession, wasTalk, type TalkInfo } from '@/lib/callDraft';
 import { logEvent } from '@/lib/events';
 import { haptic, useStore, type Correction, type Session, type Turn } from '@/lib/store';
+import { clearAccount } from '@/lib/sync';
 import { micLevel, micProblem, releaseMic, useConversation } from '@/lib/voice';
 import { ExplainSheet, NATIVE_FONT } from './parts/CoreExplainSheet';
 import { CorrectionCard, CorrectionModeSheet, TeachCard, cleanTeach } from './parts/TutorParts';
 import { useT, type Key } from '@/lib/i18n';
 
 const mmss = (s: number) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
-/** A talk counts once the tutor has answered the learner at least once (a line that never got an answer is not a talk). */
-const wasTalk = (turns: Turn[]) => turns.some((t, i) => t.role === 'assistant' && turns.slice(0, i).some((u) => u.role === 'user'));
 const FALLBACK_HINTS = ['Could you say that again?', 'Can you speak a little slower?', 'What does that mean?'];
 
 export default function Live() {
@@ -26,6 +26,7 @@ export default function Live() {
   const storeCompanionId = useStore((s) => s.companionId);
   const learnLang = useStore((s) => s.learnLang);
   const explainCode = useStore((s) => s.explainLang);
+  const upgrade = useStore((s) => s.plansOn && s.plan === 'free');
   const subtitles = useStore((s) => s.settings.subtitles);
   const emotionAdaptive = useStore((s) => s.settings.emotionAdaptive);
   const correctionMode = useStore((s) => s.settings.correctionMode);
@@ -89,17 +90,24 @@ export default function Live() {
   // `trouble` = the tutor or the speech service cannot be reached: the screen says so and offers a retry, it never acts as if it were listening
   const trouble = c.trouble;
   const connecting = started && c.turns.length === 0 && !trouble;
+  // a request failed and is being tried again by itself: not the failure screen yet
+  const reconnecting = c.reconnecting && !trouble && !hold;
   const live = started && c.turns.length > 0;
 
   const hesitant = emotionAdaptive && live && !trouble && (c.misses > 0 || (userTurns.length >= 2 && userTurns.slice(-2).every((t) => t.content.trim().split(/\s+/).length <= 3)));
   const showHints = live && (hintOn || c.misses >= 2 || !c.micOk);
   const hints = c.suggestions.length ? c.suggestions : learnLang === 'en' ? FALLBACK_HINTS : [];
 
+  // one id and one owner per call: the draft and the saved talk share them, so a talk can never be saved twice
+  const call = useRef<{ id: string; owner: string } | null>(null);
+  const info = (id: string): TalkInfo => ({ id, companionId: companion.id, topic: topicLabel, kind: mode, ...(scenario ? { scenario: scenario.id, missions: scenario.missions.map((_, i) => missionsRef.current[i] === true) } : {}) });
+
   /** Keep a finished talk: the recap, "Recent talks" and the XP event (lib/sync.ts) all start from this. */
   const keep = (turns: Turn[], seconds: number): string => {
-    const id = String(Date.now());
-    const session: Session = { id, date: Date.now(), seconds, companionId: companion.id, topic: topicLabel, kind: mode, ...(scenario ? { scenario: scenario.id, missions: scenario.missions.map((_, i) => missionsDone[i] === true) } : {}), transcript: turns, xp: seconds >= 30 ? Math.round((seconds / 60) * 5) + 10 : 0 };   // this phone's estimate only (the server gives nothing under 30 s)
-    addSession(session);
+    const id = call.current?.id ?? String(Date.now());
+    // signed out or another account since the call began: this talk is not theirs
+    if (!call.current?.owner || ownerKey(useStore.getState()) === call.current.owner) addSession(talkSession(info(id), turns, seconds, Date.now()));
+    clearDraft();
     return id;
   };
   const keepRef = useRef(keep); keepRef.current = keep;
@@ -111,6 +119,22 @@ export default function Live() {
   useEffect(() => () => {
     const turns = stopRef.current(); releaseMic();
     if (!ended.current && wasTalk(turns)) { ended.current = true; keepRef.current(turns, secondsRef.current); }
+    else if (call.current) clearDraft();
+  }, []);
+
+  // Crash safety: the talk so far is kept on this phone after each turn (and when the app leaves the screen).
+  const draft = (turns: Turn[]) => {
+    const who = call.current;
+    if (!who || ended.current || ownerKey(useStore.getState()) !== who.owner) return;
+    saveDraft({ ...info(who.id), owner: who.owner, date: Date.now(), seconds: secondsRef.current, transcript: turns });
+  };
+  const draftRef = useRef(draft); draftRef.current = draft;
+  const turnsNow = useRef(c.turns); turnsNow.current = c.turns;
+  useEffect(() => { draftRef.current(c.turns); }, [c.turns]);
+  useEffect(() => {
+    const hidden = () => { if (document.visibilityState === 'hidden') draftRef.current(turnsNow.current); };
+    document.addEventListener('visibilitychange', hidden);
+    return () => document.removeEventListener('visibilitychange', hidden);
   }, []);
 
   // Corrections fade on their own after ~9 s (unless the learner is reading the explanation).
@@ -145,7 +169,13 @@ export default function Live() {
   const pauseCall = () => { setHold(true); c.pause(); };
   const resumeCall = () => { setHold(false); c.resume(); };
 
-  const begin = () => { if (started) return; setStarted(true); if (!useStore.getState().sessions.length) logEvent('first_talk_started'); void c.start(); };
+  const begin = () => {
+    if (started) return; setStarted(true);
+    const st = useStore.getState(); const owner = ownerKey(st);
+    recoverDraft({ owner, sessions: st.sessions, add: st.addSession });   // a left-over is saved before a new call can overwrite it
+    call.current = { id: String(Date.now()), owner }; 
+    if (!useStore.getState().sessions.length) logEvent('first_talk_started'); void c.start();
+  };
 
   const leave = () => { if ((window.history.state as { idx?: number } | null)?.idx) navigate(-1); else navigate('/home', { replace: true }); };
 
@@ -186,7 +216,7 @@ export default function Live() {
     const turns = c.stop();
     releaseMic();
     if (wasTalk(turns)) { const id = keep(turns, seconds); afterSentinel(() => navigate(`/recap/${id}`, { replace: true })); }
-    else afterSentinel(leave);
+    else { clearDraft(); afterSentinel(leave); }
   };
 
   const openExplain = (correction: Correction | null) => {
@@ -198,8 +228,10 @@ export default function Live() {
     if (pausedByExplain.current) { pausedByExplain.current = false; resumeCall(); }
   };
 
-  const orbTap = () => { if (!started) begin(); else if (trouble === 'limit') return; else if (trouble) void c.retry(); else if (hold || c.phase === 'paused') resumeCall(); else c.interrupt(); };
-  const orbLabel = !started ? tl('live.startTalking') : trouble === 'limit' ? tl('live.orbLimit') : trouble ? tl('live.tryAgain') : hold ? tl('live.resume') : c.phase === 'listening' ? tl('live.orbDone') : tl('live.orbInterrupt');
+  const signInAgain = () => { ended.current = true; clearAccount(); goToLogin(navigate); };   // the wiped store gets no talk written back
+
+  const orbTap = () => { if (!started) begin(); else if (trouble === 'limit' || trouble === 'budget') return; else if (trouble === 'signedout') signInAgain(); else if (trouble) void c.retry(); else if (hold || c.phase === 'paused') resumeCall(); else c.interrupt(); };
+  const orbLabel = !started ? tl('live.startTalking') : trouble === 'limit' ? tl('live.orbLimit') : trouble === 'budget' ? tl('budget.orb') : trouble === 'signedout' ? tl('live.signInAgain') : trouble ? tl('live.tryAgain') : hold ? tl('live.resume') : c.phase === 'listening' ? tl('live.orbDone') : tl('live.orbInterrupt');
 
   const mp = micProblem();
   const micMsg = mp === 'busy' ? tl('live.micBusy')
@@ -209,9 +241,14 @@ export default function Live() {
 
   const status = !started ? tl('live.stStart')
     : trouble === 'limit' ? tl('live.stLimit')
+    : trouble === 'budget' ? tl('budget.status')
     : trouble === 'offline' ? tl('live.stOffline', { name: companion.name })
     : trouble === 'unreachable' ? tl('live.stUnreachable', { name: companion.name })
+    : trouble === 'busy' ? tl('live.stBusy')
+    : trouble === 'hiccup' ? tl('live.stHiccup', { name: companion.name })
+    : trouble === 'signedout' ? tl('live.stSignedOut')
     : trouble ? tl('live.stUnavailable', { name: companion.name })
+    : reconnecting ? tl('live.stReconnecting')
     : connecting ? tl('live.stConnecting', { name: companion.name })
     : hold ? tl('live.stPaused')
     : c.phase === 'listening' ? tl('live.stListening')
@@ -220,7 +257,7 @@ export default function Live() {
     : c.phase === 'paused' ? tl('live.stPaused')
     : c.micOk ? tl('live.stMoment') : tl('live.stTapReply');
 
-  const banner = trouble ? { key: 'net', tone: 'amber', icon: <WifiOff size={16} />, text: trouble === 'limit' ? tl('live.banLimit') : trouble === 'offline' ? tl('live.banOffline') : trouble === 'unreachable' ? tl('live.banUnreachable') : tl('live.banUnavailable') }
+  const banner = trouble ? { key: 'net', tone: 'amber', icon: <WifiOff size={16} />, text: trouble === 'limit' ? tl('live.banLimit') : trouble === 'budget' ? tl('budget.banner') : trouble === 'offline' ? tl('live.banOffline') : trouble === 'unreachable' ? tl('live.banUnreachable') : trouble === 'busy' ? tl('live.trBusy') : trouble === 'hiccup' ? tl('live.trHiccup', { name: companion.name }) : trouble === 'signedout' ? tl('live.trSignedOut') : tl('live.banUnavailable') }
     : !live ? null : !c.micOk ? { key: 'mic', tone: 'amber', icon: <MicOff size={16} />, text: tl('live.banMic') }
     : c.misses === 1 ? { key: 'miss', tone: 'ink', icon: <Mic size={16} />, text: tl('live.banMiss') }
     : correctionMode === 'summary' && notesSaved > 0 ? { key: 'notes', tone: 'ink', icon: <NotebookPen size={15} />, text: tl.plural('live.notesSaved', notesSaved) } : null;
@@ -247,8 +284,8 @@ export default function Live() {
             {started ? (
               <motion.div key="live" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={spring} role="timer" aria-label={tl('live.timerAria', { time: mmss(c.seconds) })}
                 className="glass h-10 px-3.5 rounded-full inline-flex items-center gap-2 font-display font-extrabold text-[14px] shrink-0">
-                <span className={`w-2 h-2 rounded-full ${trouble ? 'bg-amber' : 'bg-rose'} ${hold ? 'opacity-40' : ''}`} />
-                {trouble ? <>{tl('live.notConnected')} <span className="tabular-nums">{mmss(c.seconds)}</span></> : connecting ? tl('live.connecting') : <span className="tabular-nums">{mmss(c.seconds)}</span>}
+                <span className={`w-2 h-2 rounded-full ${trouble || reconnecting ? 'bg-amber' : 'bg-rose'} ${hold ? 'opacity-40' : ''}`} />
+                {trouble ? <>{tl('live.notConnected')} <span className="tabular-nums">{mmss(c.seconds)}</span></> : reconnecting ? tl('live.stReconnecting') : connecting ? tl('live.connecting') : <span className="tabular-nums">{mmss(c.seconds)}</span>}
               </motion.div>
             ) : (
               <motion.div key="ready" exit={{ opacity: 0 }} className="glass h-10 px-3.5 rounded-full inline-flex items-center gap-2 font-display font-extrabold text-[14px] shrink-0">
@@ -310,7 +347,7 @@ export default function Live() {
         {/* stage */}
         <div className={`flex-1 min-h-0 overflow-y-auto no-scrollbar flex flex-col items-center px-4 ${started ? '' : 'justify-center pb-6'}`}>
           <div className={`${started ? '-my-5' : '-mt-6 -mb-2'} shrink-0`}>
-            <Orb size={started ? (live && !trouble ? 124 : 140) : 168} image={companion.image} state={connecting ? 'thinking' : hold || trouble ? 'paused' : c.phase} onClick={orbTap} label={orbLabel}>
+            <Orb size={started ? (live && !trouble ? 124 : 140) : 168} image={companion.image} state={connecting || reconnecting ? 'thinking' : hold || trouble ? 'paused' : c.phase} onClick={orbTap} label={orbLabel}>
               {companion.name[0]}
             </Orb>
           </div>
@@ -329,15 +366,28 @@ export default function Live() {
           ) : trouble ? (
             /* weak / no network: say so plainly and offer the retry; the talk so far is kept */
             <div className="shrink-0 w-full flex flex-col items-center text-center gap-2" aria-live="polite">
-              <div className="font-display font-extrabold text-[24px] leading-tight tracking-tight">{trouble === 'limit' ? tl('live.trLimit') : trouble === 'offline' ? tl('live.trOffline') : trouble === 'unreachable' ? tl('live.trUnreachable') : tl('live.trUnavailable', { name: companion.name })}</div>
+              <div className="font-display font-extrabold text-[24px] leading-tight tracking-tight">{trouble === 'limit' ? tl('live.trLimit') : trouble === 'budget' ? tl('budget.title') : trouble === 'offline' ? tl('live.trOffline') : trouble === 'unreachable' ? tl('live.trUnreachable') : trouble === 'busy' ? tl('live.trBusy') : trouble === 'hiccup' ? tl('live.trHiccup', { name: companion.name }) : trouble === 'signedout' ? tl('live.trSignedOut') : tl('live.trUnavailable', { name: companion.name })}</div>
               <p className="text-[15px] text-muted max-w-[300px] leading-relaxed">{status}</p>
-              <div className="glass mt-3 w-full rounded-[20px] p-4 text-left">
-                <div className="text-[12px] font-extrabold tracking-[0.08em] uppercase text-cyan">{tl('live.whileWait')}</div>
-                <p className="mt-1.5 text-[14px] font-semibold leading-snug">{tl('live.keptNote')}</p>
-              </div>
-              {trouble === 'limit' ? (
-                <button onClick={() => { haptic(); end(); }} className="btn-mint mt-3 w-full min-h-[54px] rounded-[18px] font-display font-extrabold text-[16px] inline-flex items-center justify-center gap-2">
-                  <X size={18} />{tl('live.close')}
+              {trouble !== 'signedout' && (
+                <div className="glass mt-3 w-full rounded-[20px] p-4 text-left">
+                  <div className="text-[12px] font-extrabold tracking-[0.08em] uppercase text-cyan">{tl('live.whileWait')}</div>
+                  <p className="mt-1.5 text-[14px] font-semibold leading-snug">{tl('live.keptNote')}</p>
+                </div>
+              )}
+              {trouble === 'limit' || trouble === 'budget' ? (
+                <>
+                  {upgrade && trouble === 'limit' && (
+                    <button onClick={() => { haptic(); navigate('/membership'); }} className="btn-mango mt-3 w-full min-h-[54px] rounded-[18px] font-display font-extrabold text-[16px] inline-flex items-center justify-center gap-2">
+                      <Crown size={18} />{tl('live.getPro')}
+                    </button>
+                  )}
+                  <button onClick={() => { haptic(); end(); }} className="btn-mint mt-3 w-full min-h-[54px] rounded-[18px] font-display font-extrabold text-[16px] inline-flex items-center justify-center gap-2">
+                    <X size={18} />{tl('live.close')}
+                  </button>
+                </>
+              ) : trouble === 'signedout' ? (
+                <button onClick={() => { haptic(); signInAgain(); }} className="btn-mint mt-3 w-full min-h-[54px] rounded-[18px] font-display font-extrabold text-[16px] inline-flex items-center justify-center gap-2">
+                  {tl('live.signInAgain')}
                 </button>
               ) : (
                 <button onClick={() => void c.retry()} className="btn-mint mt-3 w-full min-h-[54px] rounded-[18px] font-display font-extrabold text-[16px] inline-flex items-center justify-center gap-2">

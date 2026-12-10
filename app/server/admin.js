@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { PAGE } from './adminui.js';
 import { healthExtra, opsConfigured } from './ops.js';
-import { usageHistory } from './usage.js';
+import { budgetStop, usageHistory } from './usage.js';
 import { productSummary } from './events.js';
 import { voiceSpeed } from './voice-stream.js';
 import { DATA, jsonStore } from './store.js';
@@ -360,7 +360,7 @@ export function mountAdmin(app, getUsers, sysInfo = async () => ({}), statusOf =
     if (q !== undefined && !(typeof q === 'string' && ['7', '30', '90'].includes(q))) return res.status(400).json({ error: 'BAD_DAYS' });
     const days = q === undefined ? 7 : Number(q);
     const hit = ucache.get(days);
-    if (hit && Date.now() - hit.at < CACHE_MS) return res.json(hit.out);
+    if (hit && Date.now() - hit.at < CACHE_MS) return res.json({ ...hit.out, stop: budgetStop() });
     const out = usageHistory(days);
     ucache.set(days, { at: Date.now(), out });
     res.json(out);

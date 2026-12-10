@@ -46,8 +46,8 @@ async function setAge(a, years) { const r = await call(a.token, '/api/me/age', {
 async function adult(username) { const a = await signIn(); await setAge(a, 30); if (username) { const r = await call(a.token, '/api/me', { username, avatar: 'a2' }); if (!r.ok) throw new Error('username ' + r.status + JSON.stringify(await json(r))); } return a; }
 async function teenWithConsent(parentMobile) {
   const a = await signIn(); await setAge(a, 15);
-  const s = await json(await call(a.token, '/api/me/consent/send', { parentMobile }));
-  const v = await json(await call(a.token, '/api/me/consent/verify', { code: s?.devCode, textVersion: '2026-12-v1' }));
+  const s = await json(await call(a.token, '/api/me/consent/send', { parentMobile, declared: true, parentBirthYear: 1980 }));
+  const v = await json(await call(a.token, '/api/me/consent/verify', { code: s?.devCode, textVersion: '2026-12-v2' }));
   if (v?.age?.consent !== 'given') throw new Error('consent ' + JSON.stringify(v));
   return a;
 }

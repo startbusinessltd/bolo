@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Ban, BarChart3, Brain, ChevronLeft, Download, ChevronRight, ExternalLink, Eye, HeartHandshake, LifeBuoy, Loader2, Lock, Mic, PhoneCall, RotateCcw, ShieldCheck, Trophy, UserRoundPen } from 'lucide-react';
+import { Ban, BarChart3, Brain, ChevronLeft, Download, ChevronRight, ExternalLink, Eye, HeartHandshake, LifeBuoy, Loader2, Lock, MessageSquareWarning, Mic, PhoneCall, RotateCcw, ScrollText, ShieldCheck, Trophy, UserRoundPen } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -50,7 +50,7 @@ export default function Privacy() {
   const [busy, setBusy] = useState<string | null>(null);
   const [blockMsg, setBlockMsg] = useState('');
   const alive = useRef(true);
-  // "Help improve Bolo" (product events, N3): on by default; off stops them on this phone and on the account, and deletes what was counted
+  // "Help improve Bolo" (product events, N3): DPDP opt-in, off until the learner says yes (the switch also writes the consent); off stops them on this phone and on the account, and deletes what was counted
   const [improve, setImprove] = useState(eventsEnabled);
   const [improveBusy, setImproveBusy] = useState(false);
   const [improveMsg, setImproveMsg] = useState('');
@@ -65,7 +65,7 @@ export default function Privacy() {
   };
 
   // A8 "Kai remembers me": the server's switch is the truth (read on open); off also clears this phone's list
-  const remember = useStore((s) => s.settings.remember !== false);
+  const remember = useStore((s) => s.settings.remember === true);   // DPDP opt-in: off until the learner says yes
   const [memBusy, setMemBusy] = useState(false);
   const [memMsg, setMemMsg] = useState('');
   useEffect(() => { if (!minor) api.memory().then((r) => { if (alive.current && typeof r.off === 'boolean') useStore.getState().setSettings({ remember: !r.off }); }).catch(() => {}); }, [minor]);
@@ -186,6 +186,17 @@ export default function Privacy() {
             <a href={LEGAL.privacy} target="_blank" rel="noopener noreferrer" className="min-h-[44px] inline-flex items-center gap-1.5 text-[14px] font-bold text-cyan self-start">Privacy policy<ExternalLink size={15} aria-hidden /></a>
           </div>
         </motion.div>
+
+        {/* DPDP: the full in-app notice and the grievance desk */}
+        {([['/privacy-notice', <ScrollText size={19} aria-hidden />, 'notice.row', 'notice.rowSub', 'bg-mint/15 text-mint'], ['/grievance', <MessageSquareWarning size={19} aria-hidden />, 'grievance.row', 'grievance.rowSub', 'bg-rose/10 text-rose']] as const).map(([to, icon, title, sub, tint]) => (
+          <motion.div key={to} variants={item}>
+            <motion.button whileTap={{ scale: 0.98 }} onClick={() => { haptic(); navigate(to); }} data-testid={`privacy-${to.slice(1)}`} className="glass rounded-[22px] w-full min-h-[72px] px-4 py-3 flex items-center gap-3.5 text-left" lang={appLang}>
+              <span className={`w-11 h-11 rounded-full grid place-items-center shrink-0 ${tint}`}>{icon}</span>
+              <span className="flex-1 min-w-0"><span className="block font-display font-extrabold text-[15px] leading-tight">{tm(title)}</span><span className="block text-[13px] text-muted mt-0.5">{tm(sub)}</span></span>
+              <ChevronRight size={20} className="text-dim shrink-0" aria-hidden />
+            </motion.button>
+          </motion.div>
+        ))}
 
         {/* consent for product usage counting (FEAT-003, N3) */}
         <motion.div variants={item}>

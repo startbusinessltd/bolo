@@ -245,6 +245,9 @@ async function main() {
     await page.waitForSelector('#bolo-phone', { timeout: 60000 });
     const mobile = String(nextMobile++);
     await page.type('#bolo-phone', mobile);
+    // DPDP: the required consent box must be ticked before a code is sent
+    await page.evaluate(() => { const e = document.querySelector('#consent-service'); if (e && !e.checked) e.click(); });
+    await page.focus('#bolo-phone');
     await page.keyboard.press('Enter');
     const t0 = Date.now();
     await page.waitForSelector('#bolo-otp', { timeout: 20000 });

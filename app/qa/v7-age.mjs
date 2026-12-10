@@ -99,7 +99,7 @@ const mob = (p, s) => `${p}${tail}${s}`;
 const M = { off: mob('99', '01'), a: mob('98', '12'), b: mob('97', '23'), c: mob('96', '34'), d: mob('95', '45'), e: mob('94', '56'), f: mob('93', '67'), u: mob('92', '78'), g: mob('91', '89'), h: mob('90', '90') };
 const T = {};
 const rnd = crypto.randomBytes(3).toString('hex').replace(/\d/g, 'q');
-const ME_KEYS = ['adult', 'avatar', 'callReady', 'gender', 'interests', 'learnLang', 'level', 'needsUsername', 'privacy', 'suspendedUntil', 'uid', 'username'].join(',');
+const ME_KEYS = ['adult', 'avatar', 'callReady', 'gender', 'interests', 'learnLang', 'level', 'needsUsername', 'plan', 'privacy', 'suspendedUntil', 'uid', 'username'].join(',');
 const keysOf = (o) => Object.keys(o).sort().join(',');
 const TENDIGIT = /(?<!\d)[6-9]\d{9}(?!\d)/;
 
@@ -253,7 +253,7 @@ try {
   const users = JSON.parse(fs.readFileSync(usersFile, 'utf8'));
   check('users.json keeps only year and month (no day) for A', users[M.a]?.age && keysOf(users[M.a].age) === 'at,band,by,m,y', users[M.a]?.age);
   // a parent's consent for B, written by hand (milestone M2 builds the real flow)
-  users[M.b].consent = { parentMobileHash: crypto.createHmac('sha256', 'x').update('parent').digest('hex'), at: new Date().toISOString(), version: '2026-12-v1' };
+  users[M.b].consent = { parentMobileHash: crypto.createHmac('sha256', 'x').update('parent').digest('hex'), at: new Date().toISOString(), version: '2026-12-v2' };
   fs.writeFileSync(usersFile, JSON.stringify(users));
   await start({ AGE_GATE: '0' });
   r = await call(T.a, 'GET', '/api/me');
@@ -280,7 +280,7 @@ try {
   r = await call(T.b, 'POST', '/api/me', { username: `Bree_${rnd}`, gender: 'female', adult: true });
   check('B (13-17) forged adult:true -> adult false, callReady false', r.status === 200 && r.json.adult === false && r.json.callReady === false, r.json);
   r = await call(T.b, 'GET', '/api/account/export');
-  check('export (13-17): parentConsent {at, version, parentNumber: fingerprint note}, no parent number', r.status === 200 && r.json.parentConsent?.version === '2026-12-v1' && r.json.parentConsent.parentNumber === 'kept only as a one-way fingerprint' && !('parentMobileHash' in r.json.parentConsent) && r.json.age?.band === '13-17', r.json.parentConsent);
+  check('export (13-17): parentConsent {at, version, parentNumber: fingerprint note}, no parent number', r.status === 200 && r.json.parentConsent?.version === '2026-12-v2' && r.json.parentConsent.parentNumber === 'kept only as a one-way fingerprint' && !('parentMobileHash' in r.json.parentConsent) && r.json.age?.band === '13-17', r.json.parentConsent);
 
   section('AGE_REQUIRE_KNOWN=1');
   r = await call(T.u, 'POST', '/api/chat', { messages: [{ role: 'user', content: 'Hi' }] });

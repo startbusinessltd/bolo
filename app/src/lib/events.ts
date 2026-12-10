@@ -21,8 +21,9 @@ const BATCH = 20;
 const EVERY_MS = 20000;
 const GIVE_UP = 3;                                   // a batch that failed this many times is dropped
 
-let enabled = !BUILD_OFF;
-try { if (localStorage.getItem(KEY) === 'off') enabled = false; } catch { /* no storage: stay as built */ }
+// DPDP opt-in: off until the learner said yes (sign-up box, consent sheet or the Privacy switch); 'on' is remembered on this phone.
+let enabled = false;
+try { enabled = !BUILD_OFF && localStorage.getItem(KEY) === 'on'; } catch { /* no storage: stay off */ }
 const rand = () => { const a = new Uint8Array(9); try { crypto.getRandomValues(a); } catch { for (let i = 0; i < a.length; i++) a[i] = Math.floor(Math.random() * 256); } return Array.from(a, (b) => (b % 36).toString(36)).join(''); };
 const session = rand();                              // a new random id at every app start; it is not stored and not tied to the account
 let waiting: Item[] = [];
@@ -42,11 +43,11 @@ export const eventsEnabled = () => enabled;
 /** True when this build was made with VITE_EVENTS=off: nothing is ever sent, the Privacy switch shows off. */
 export const eventsBuildOff = () => BUILD_OFF;
 
-// ---- consent (N3): the Privacy switch "Help improve Bolo" (default on). The phone remembers it (KEY) and the server keeps it per account
+// ---- consent (N3): the Privacy switch "Help improve Bolo" (DPDP: default OFF). The phone remembers it (KEY) and the server keeps it per account
 // (POST /api/events/optout), so server-side events (talks, calls, quizzes) stop too and the account's earlier raw events are deleted.
-const SYNC_KEY = 'bolo-events-sync';                 // 'pending' = an "on" choice the server has not heard yet (the phone was offline)
-const pendingOn = () => { try { return localStorage.getItem(SYNC_KEY) === 'pending'; } catch { return false; } };
-const setPendingOn = (p: boolean) => { try { if (p) localStorage.setItem(SYNC_KEY, 'pending'); else localStorage.removeItem(SYNC_KEY); } catch { /* ignore */ } };
+const SYNC_KEY = 'bolo-events-sync';                 // 'pending' / 'pending-off' = an on / off choice the server has not heard yet (the phone was offline)
+const pendingChoice = (): boolean | null => { try { const v = localStorage.getItem(SYNC_KEY); return v === 'pending' ? true : v === 'pending-off' ? false : null; } catch { return null; } };
+const setPending = (v: boolean | null) => { try { if (v === null) localStorage.removeItem(SYNC_KEY); else localStorage.setItem(SYNC_KEY, v ? 'pending' : 'pending-off'); } catch { /* ignore */ } };
 async function tellServer(optOut: boolean): Promise<boolean> {
   try {
     const r = await fetch(apiUrl('/api/events/optout'), { method: 'POST', headers: { 'Content-Type': 'application/json', ...authHeaders() }, body: JSON.stringify({ optOut }) });
@@ -61,28 +62,28 @@ async function tellServer(optOut: boolean): Promise<boolean> {
  */
 export async function setEventsConsent(on: boolean): Promise<boolean> {
   setEventsEnabled(on);
-  if (!token()) { setPendingOn(on); return false; }
+  if (!token()) { setPending(on); return false; }
   const ok = await tellServer(!on);
-  setPendingOn(on && !ok);
+  setPending(ok ? null : on);
   return ok;
 }
 
 let syncing: Promise<boolean> | null = null;
 /**
- * Brings the phone and the account in line (at sign-in, at app start and when the Privacy screen opens). A "no" always wins:
- * off on this phone = the account is told to opt out; off on the account (another phone) = this phone stops too. Returns the switch state.
+ * Brings the phone and the account in line (at sign-in, at app start and when the Privacy screen opens). A choice made on this phone
+ * that the server has not heard yet is sent; otherwise the account's answer wins (DPDP opt-in: no yes on the account = off). Returns the switch state.
  */
 export function syncEventsConsent(): Promise<boolean> {
   if (BUILD_OFF || !token()) return Promise.resolve(enabled);
   if (syncing) return syncing;
   syncing = (async () => {
     try {
-      if (enabled && pendingOn()) { if (await tellServer(false)) setPendingOn(false); return enabled; }
+      const p = pendingChoice();
+      if (p !== null) { if (await tellServer(!p)) setPending(null); return enabled; }
       const r = await fetch(apiUrl('/api/events/optout'), { headers: authHeaders() });
       if (!r.ok) return enabled;
       const j = (await r.json()) as { optOut?: boolean };
-      if (!enabled && j.optOut === false) await tellServer(true);
-      else if (enabled && j.optOut === true) setEventsEnabled(false);
+      if (typeof j.optOut === 'boolean' && enabled === j.optOut) setEventsEnabled(!j.optOut);
     } catch { /* offline: the phone's choice stays and is tried again later */ }
     return enabled;
   })().finally(() => { syncing = null; });

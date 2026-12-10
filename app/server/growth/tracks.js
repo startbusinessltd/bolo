@@ -7,7 +7,7 @@
 // Nothing is stored. The overall band is worked out here, not by the AI: the mean of the four criteria, rounded the IELTS
 // way (x.25 -> x.5, x.75 -> x+1).
 import { limit, requireAuth } from '../auth.js';
-import { list } from '../safe.js';
+import { capTranscript } from '../tokens.js';
 import { ageOk, needSwitch } from './common.js';
 
 const MIN_WORDS = 60;
@@ -27,7 +27,7 @@ export function cleanCriterion(v) {
   return Math.round(n * 2) / 2;
 }
 const learnerWords = (t) => t.filter((x) => x.role === 'user').reduce((a, x) => a + x.content.trim().split(/\s+/).filter(Boolean).length, 0);
-const turnsOf = (v) => list(v).filter((t) => t && typeof t === 'object' && typeof t.content === 'string').slice(-200).map((t) => ({ role: t.role === 'assistant' ? 'assistant' : 'user', content: t.content.slice(0, 2000) }));
+const turnsOf = capTranscript;                       // server/tokens.js: at most 40 turns of 500 characters (first 4 + newest)
 
 // TEST HOOK, never in production: BOLO_TEST_LLM=stub. "[[band:f,l,g,p]]" in a learner turn sets the criteria; "[[bandfail]]" = AI failure.
 const stubOn = () => process.env.BOLO_TEST_LLM === 'stub' && process.env.NODE_ENV !== 'production';

@@ -58,7 +58,8 @@ async function call(token, method, url, body, headers = {}) {
 async function signIn(mobile) {
   const s = await call('', 'POST', '/api/auth/otp/send', { mobile });
   if (!s.json.devCode) throw new Error(`no devCode (status ${s.status})`);
-  const v = await call('', 'POST', '/api/auth/otp/verify', { mobile, code: s.json.devCode });
+  // DPDP opt-in: these people ticked every box at sign-up (analytics and memory are off without it, and the consent rows must be erased too)
+  const v = await call('', 'POST', '/api/auth/otp/verify', { mobile, code: s.json.devCode, consents: { service: true, memory: true, analytics: true } });
   if (!v.json.token) throw new Error(`sign-in failed ${v.status}`);
   return v.json.token;
 }

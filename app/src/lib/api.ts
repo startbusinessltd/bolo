@@ -3,7 +3,7 @@ import { soundProgress, tutorProfile, useStore, voiceOf } from './store';
 import type { Companion } from './data';
 import type { LessonFill } from './course/types';
 import { NEW_API, apiUrl, authHeaders, noteServer, sessionExpired } from './config';
-import { AGE_BLOCKS, CONSENT_VERSION, ageOff, applyAge, applyAgeBlock, applyRefused, tidyAge, type AgeInfo } from './age';
+import { AGE_BLOCKS, CONSENT_VERSION, ageOff, applyAge, applyAgeBlock, applyRefused, noteMinAge, tidyAge, type AgeInfo } from './age';
 
 /** 401 for the session that is still current = it expired. A late 401 for a session that was already replaced is ignored. */
 const expiredIf = (sent: Record<string, string>) => { if (sent.Authorization && sent.Authorization === authHeaders().Authorization) sessionExpired(); };
@@ -33,8 +33,8 @@ async function answer<T>(url: string, r: Response, sent: Record<string, string> 
   const body = await r.json().catch(() => undefined) as unknown;
   // an older server answers the newer endpoints with its "no such page" 404 (not JSON)
   if (NEW_API.test(url) && !AGE_API.test(url)) noteServer(r.status === 404 && body === undefined);
-  const err = (body && typeof body === 'object' ? body : null) as { error?: string; retryIn?: number } | null;
-  if (r.status === 403 && err && (AGE_BLOCKS as readonly string[]).includes(String(err.error)) && sent.Authorization && sent.Authorization === authHeaders().Authorization) applyAgeBlock(String(err.error));
+  const err = (body && typeof body === 'object' ? body : null) as { error?: string; retryIn?: number; minAge?: number } | null;
+  if (r.status === 403 && err && (AGE_BLOCKS as readonly string[]).includes(String(err.error)) && sent.Authorization && sent.Authorization === authHeaders().Authorization) { noteMinAge(err.minAge); applyAgeBlock(String(err.error)); }
   if (!r.ok) throw new ApiError(url, r.status, err);
   if (body === undefined) throw new ApiError(url, r.status, { error: 'BAD_ANSWER' });
   return body as T;
@@ -75,6 +75,8 @@ export class ApiError extends Error {
   constructor(url: string, status: number, body: { error?: string; retryIn?: number } | null) { super(`${url} ${status}`); this.status = status; this.code = body?.error || 'ERROR'; this.retryIn = body?.retryIn || 0; }
 }
 /** True when the server refused because today's free AI allowance for this account is used up (HTTP 429, code DAILY_LIMIT). It resets the next day. */
+/** True when the server paused all AI for today because the whole app's daily AI budget is used up (HTTP 429, code BUDGET). Lessons without AI still work. */
+export const isBudget = (e: unknown): boolean => e instanceof ApiError && e.status === 429 && e.code === 'BUDGET';
 export const isDailyLimit = (e: unknown): boolean => e instanceof ApiError && e.status === 429 && e.code === 'DAILY_LIMIT';
 /**
  * Why a call failed, for honest wording: 'offline' = this phone has no connection · 'unreachable' = no answer came
@@ -96,6 +98,7 @@ const tidyMe = ({ age, ...me }: Me): Me => ({
   ...me, ...(tidyAge(age) ? { age: tidyAge(age) as AgeInfo } : {}), username: text(me.username), gender: (['male', 'female', 'other', 'na'] as string[]).includes(me.gender) ? me.gender : '', adult: me.adult === true, avatar: text(me.avatar),
   level: text(me.level), learnLang: text(me.learnLang), interests: Array.isArray(me.interests) ? me.interests.filter((x) => typeof x === 'string') : [],
   callReady: me.callReady === true, needsUsername: me.needsUsername === true, suspendedUntil: fin(me.suspendedUntil), ...(me.banned === true ? { banned: true } : {}),
+  ...(isPlan(me.plan) ? { plan: me.plan } : { plan: undefined }),
 });
 /** The same for the answer to a progress event. */
 const tidyResult = (r: EventResult): EventResult => ({
@@ -109,6 +112,9 @@ const voiceRow = (v: unknown): TutorVoice | null => (isObj(v) && typeof v.id ===
 const rowOf = (v: unknown): LeaderRow | null => (isObj(v) && typeof v.uid === 'string' && !!v.uid && typeof v.username === 'string' && !!v.username
   ? { rank: Math.max(1, Math.round(fin(v.rank))), uid: v.uid, username: v.username, avatar: typeof v.avatar === 'string' ? v.avatar : '', xp: Math.max(0, fin(v.xp)), level: Math.max(1, Math.round(fin(v.level))) } : null);
 export interface AuthUser { mobile: string; name: string; isNew: boolean; }
+/** DPDP consent purposes (server/consentlog.js). No answer counts as no. */
+export interface ConsentFlags { service: boolean; memory: boolean; analytics: boolean; }
+export interface ConsentState { version: string; needed: boolean; consents: ConsentFlags; history: { purpose: string; granted: boolean; version: string; at: string; source: string }[]; }
 
 export interface ChatReply { reply: string; /** the reply split into speakable pieces (the server is already synthesising the first ones) */ chunks?: string[]; correction: Correction | null; suggestions: string[]; newWords: { word: string; meaning: string }[]; memory: string | null; degraded?: boolean; /** filled when the learner asked a language question */ teach?: Teach | null; /** scenario talks: which missions the tutor judged done (absent when it could not judge: then nothing advances) */ missionsDone?: boolean[]; }
 export interface Teach { title: string; points: string[]; examples: string[]; practice: string; }
@@ -148,7 +154,18 @@ export interface Explain { title: string; rule: string; examples: string[]; tryT
 // ---- v4: community identity, rewards, voices (shapes are fixed by CONTRACT-V4.md) ----
 export interface Me { /** present (true) only on an account that moderation has turned calls off for */ banned?: boolean; uid: string; username: string; gender: Gender; adult: boolean; avatar: string; level: string; learnLang: string; interests: string[]; privacy: Privacy; callReady: boolean; /** the username now gives the real name away: a new one must be chosen before calls work */ needsUsername?: boolean; suspendedUntil: number;
   /** FEAT-007: present only when the server's age gate is on. Absent = no age gate, the app behaves as before. */
-  age?: AgeInfo; }
+  age?: AgeInfo;
+  /** Part 1: the plan the server gives this account (absent on an older server) */
+  plan?: PlanId; }
+export type PlanId = 'free' | 'pro' | 'family';
+/** GET /api/billing: this account's plan as the server sees it (Part 1 "Paisa"). */
+export interface Billing { plansOn: boolean; plan: PlanId; until: number; source: '' | 'play' | 'admin'; autoRenew: boolean; playReady: boolean; accountId: string;
+  products: { pro: string; family: string }; basePlans: { month: string; year: string }; prices: { pro: { month: number; year: number }; family: { month: number; year: number } };
+  limits: Limits; freeLimits: Limits; proLimits: Limits; }
+export interface Limits { chat: number; stt: number; tts: number; other: number }
+const PLAN_IDS: PlanId[] = ['free', 'pro', 'family'];
+const isPlan = (v: unknown): v is PlanId => PLAN_IDS.includes(v as PlanId);
+const isBilling = (v: unknown) => isObj(v) && typeof v.plansOn === 'boolean' && isPlan(v.plan) && isObj(v.products) && isObj(v.prices) && isObj(v.limits);
 export interface PublicUser { uid: string; username: string; avatar: string; }
 export type ReportReason = 'harassment' | 'inappropriate' | 'spam' | 'underage' | 'personal_info' | 'other';
 export type Skill = 'vocabulary' | 'grammar' | 'pronunciation' | 'listening' | 'speaking' | 'conversation';
@@ -182,6 +199,7 @@ export interface TutorVoice { id: string; name: string; gender: 'male' | 'female
  */
 function keepMe(me: Me): Me {
   const s = useStore.getState();
+  if (me.plan) s.set({ plan: me.plan });                    // the server decides the plan, never this phone
   if (s.pendingIdentity) { s.set({ uid: me.uid, privacy: me.privacy }); return me; }
   s.set({ needsUsername: me.needsUsername === true, uid: me.uid, username: me.username || '', gender: me.gender || '', adult: me.adult === true, avatar: me.avatar || 'a1', privacy: me.privacy, interests: Array.isArray(me.interests) ? me.interests : [] });
   return me;
@@ -203,7 +221,19 @@ function sameAccount<T>(keep: (v: T) => T): (v: T) => T { const t = useStore.get
 /** FEAT-022 Part 4: one fact Kai remembers about this learner (kept on the server per account). */
 export interface MemoryFact { id: string; text: string; at: number; }
 
+/** DPDP: who runs Bolo and who answers complaints (GET /api/legal, no sign-in needed). `grievance` null = officer not appointed yet. */
+export interface LegalInfo { org: string; grievance: { name: string; email: string; phone?: string } | null; slaDays: number; targetDays: number; noticeVersion: string; noticeUpdated: string; processors: string[]; teens?: boolean; }
+export const GRIEVANCE_CATEGORIES = ['privacy', 'data_correction', 'data_erasure', 'consent', 'child', 'safety', 'billing', 'other'] as const;
+export type GrievanceCategory = typeof GRIEVANCE_CATEGORIES[number];
+/** One complaint ticket as its owner sees it. */
+export interface Grievance { id: string; category: GrievanceCategory; text: string; status: 'open' | 'in_progress' | 'resolved' | 'rejected'; createdAt: string; dueAt: string; updatedAt: string; reply: string; repliedAt: string | null; closedAt: string | null; overdue: boolean; }
+
 export const api = {
+  // -- DPDP privacy notice and grievances --
+  legal: () => get<LegalInfo>('/api/legal'),
+  grievances: () => get<{ tickets: Grievance[] }>('/api/grievances'),
+  /** Errors: BAD_CATEGORY, TOO_SHORT, TOO_LONG (400), OPEN_LIMIT, DAY_LIMIT, TOO_MANY (429). */
+  fileGrievance: (category: GrievanceCategory, text: string) => post<{ ticket: Grievance; targetDays: number }>('/api/grievances', { category, text }),
   // -- learner memory (FEAT-022 Part 4) --
   /** What Kai remembers about this account (empty for a 13-17 account or when the server keeps none). */
   memory: () => get<{ on: boolean; off?: boolean; facts: MemoryFact[] }>('/api/memory'),
@@ -223,6 +253,11 @@ export const api = {
     await answer<{ ok: true }>('/api/memory', r, auth);
   },
 
+  // -- DPDP consent log (server/consentlog.js): service (required), memory and analytics (optional, off unless given) --
+  consents: () => get<ConsentState>('/api/consents').then(must('/api/consents', (j) => isObj(j) && typeof j.needed === 'boolean' && isObj(j.consents))),
+  /** Give or withdraw. useDelete comes back when 'service' was withdrawn: the app then offers account deletion. */
+  setConsents: (consents: Partial<ConsentFlags>, source: 'sheet' | 'settings' = 'settings') => post<ConsentState & { useDelete?: true }>('/api/consents', { consents, source }),
+
   // -- community identity --
   /** Also copies the age-gate state (`age`, FEAT-007) into the store; an answer without `age` turns the gate off. */
   me: () => get<Me>('/api/me').then(must('/api/me', isMe)).then(tidyMe).then(sameAccount((me) => { applyAge(me.age); return keepMe(me); })),
@@ -235,15 +270,15 @@ export const api = {
    */
   ageSubmit: async (year: number, month: number): Promise<{ age: AgeInfo; erased: false } | { age: null; erased: true }> => {
     const url = '/api/me/age'; const auth = authHeaders();
-    const j = await agePost<{ age?: unknown; band?: unknown; erased?: unknown }>(url, { year, month });
-    if (isObj(j) && (j.erased === true || j.band === 'under13')) { if (stillSignedIn(auth)) applyRefused(); return { age: null, erased: true }; }
+    const j = await agePost<{ age?: unknown; band?: unknown; erased?: unknown; minAge?: unknown }>(url, { year, month });
+    if (isObj(j) && (j.erased === true || j.band === 'under13')) { noteMinAge(j.minAge); if (stillSignedIn(auth)) applyRefused(); return { age: null, erased: true }; }
     const a = isObj(j) ? tidyAge(j.age) : null;
     if (!a) throw new ApiError(url, 200, { error: 'BAD_ANSWER' });
     if (stillSignedIn(auth)) applyAge(a);
     return { age: a, erased: false };
   },
-  /** Send the consent code to the parent's 10-digit mobile. Errors: 400 BAD_NUMBER / SAME_NUMBER, 409 NOT_NEEDED / PARENT_LIMIT, 429 TOO_MANY (retryIn), 502/503 SMS_FAILED. `devCode` only on a dev server. */
-  consentSend: (parentMobile: string) => agePost<{ ok: true; resendIn: number; devCode?: string }>('/api/me/consent/send', { parentMobile })
+  /** Send the consent code to the parent's 10-digit mobile, with the parent's declaration and own birth year. Errors: 400 BAD_NUMBER / SAME_NUMBER / DECLARATION_REQUIRED / BAD_YEAR / PARENT_TOO_YOUNG, 409 NOT_NEEDED / PARENT_LIMIT, 429 TOO_MANY (retryIn), 502/503 SMS_FAILED. `devCode` only on a dev server. */
+  consentSend: (parentMobile: string, parentBirthYear: number, declared: boolean) => agePost<{ ok: true; resendIn: number; devCode?: string }>('/api/me/consent/send', { parentMobile, parentBirthYear, declared })
     .then((j) => ({ ok: true as const, resendIn: fin(isObj(j) ? j.resendIn : 0), ...(isObj(j) && typeof j.devCode === 'string' && j.devCode ? { devCode: j.devCode } : {}) })),
   /** Check the parent's code. `textVersion` = the consent wording shown (CONSENT_VERSION). Success updates the store (consent given: the app moves on). Errors: 400 EXPIRED / WRONG_CODE, 429, 409 NOT_NEEDED / CONSENT_TEXT_OLD. */
   consentVerify: async (code: string, textVersion: string = CONSENT_VERSION): Promise<AgeInfo> => {
@@ -276,6 +311,8 @@ export const api = {
   /** One-time upload of XP earned before server-side progress existed. */
   importProgress: (xp: number, streak: number) => post<Progress>('/api/progress/import', { xp, streak }).then(must('/api/progress/import', isProgress)).then(sameAccount((p) => { useStore.getState().set({ xpImported: true }); return keepProgress(p); })).catch(() => null),
   leaderboard: (range: 'week' | 'all') => get<{ top: LeaderRow[]; me: LeaderRow | null }>(`/api/leaderboard?range=${range}`).then(must('/api/leaderboard', (j) => isObj(j) && Array.isArray(j.top))).then((j) => ({ top: (j.top as unknown[]).map(rowOf).filter((r): r is LeaderRow => !!r), me: rowOf(j.me) })),
+  billing: () => get<Billing>('/api/billing').then(must('/api/billing', isBilling)),
+  verifyPlay: (productId: string, purchaseToken: string) => post<Billing>('/api/billing/play/verify', { productId, purchaseToken }).then(must('/api/billing/play/verify', isBilling)),
   plan: () => get<{ plan: Plan }>('/api/plan').then(must('/api/plan', isObj)).then((j) => j.plan),
   refreshPlan: () => post<{ plan: Plan }>('/api/plan/refresh', { profile: tutorProfile() }).then((j) => j.plan),
   planDone: (day: number) => post<{ plan: Plan }>('/api/plan/done', { day }).then((j) => j.plan),
@@ -286,7 +323,7 @@ export const api = {
   /** `bind: true` asks the server to tie the code to this request: it then answers with a `sid` that must be sent back on verify. An older server ignores `bind` and returns no `sid`. */
   sendOtp: (mobile: string) => post<{ ok: true; resendIn: number; devCode?: string; sid?: string }>('/api/auth/otp/send', { mobile, bind: true }),
   /** Check the code. Returns the session token (store it with `set({ token })`) and the user. Throws ApiError (code WRONG_CODE / EXPIRED / TOO_MANY). */
-  verifyOtp: (mobile: string, code: string, sid?: string) => post<{ token: string; user: AuthUser }>('/api/auth/otp/verify', { mobile, code, ...(sid ? { sid } : {}) }).then(must('/api/auth/otp/verify', (j) => isObj(j) && typeof j.token === 'string' && !!j.token && isObj(j.user) && typeof j.user.mobile === 'string')),
+  verifyOtp: (mobile: string, code: string, sid?: string, consents?: ConsentFlags) => post<{ token: string; user: AuthUser; consents?: ConsentFlags }>('/api/auth/otp/verify', { mobile, code, ...(sid ? { sid } : {}), ...(consents ? { consents } : {}) }).then(must('/api/auth/otp/verify', (j) => isObj(j) && typeof j.token === 'string' && !!j.token && isObj(j.user) && typeof j.user.mobile === 'string')),
   /** The learner's saved document (cloud saving). `rev` 0 and `data` null = nothing saved yet. An older server answers 404 (ApiError). */
   getUserData: () => get<{ rev: number; updatedAt: number; data: Record<string, unknown> | null }>('/api/me/data')
     .then(must('/api/me/data', (j) => isObj(j) && typeof j.rev === 'number' && Number.isFinite(j.rev) && (j.data === null || j.data === undefined || isObj(j.data))))
@@ -373,7 +410,8 @@ export const api = {
   analyze: (transcript: Turn[], seconds: number) => post<Analysis>('/api/analyze', { transcript, seconds, profile: tutorProfile(), clarity: transcript.filter((t) => t.role === 'user').map((t) => heardOf(t.content) ?? []).filter((w) => w.length) }),
   explain: (p: { correction?: Correction | null; lastUser?: string; lastTutor?: string }) => post<Explain>('/api/explain', { ...p, profile: tutorProfile() }),
   /** Free-form JSON generation for games / stories. Returns null if the model failed. */
-  generate: async <T = unknown>(system: string, user: string, temperature = 0.8): Promise<T | null> => {
-    try { const j = await post<{ ok: boolean; data: T | null }>('/api/generate', { system, user, temperature }); return j.data; } catch { return null; }
+  generate: async <T = unknown>(system: string, user: string, temperature = 0.8, cache?: 'dict'): Promise<T | null> => {
+    // cache: 'dict' = a dictionary word lookup the server may share between learners (never for games, coaching or personal text)
+    try { const j = await post<{ ok: boolean; data: T | null }>('/api/generate', cache ? { system, user, temperature, cache } : { system, user, temperature }); return j.data; } catch { return null; }
   },
 };

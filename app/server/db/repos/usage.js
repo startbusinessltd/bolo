@@ -3,6 +3,8 @@
 //   count(key, day, kind, max, mirror?) -> { ok, first, value }   one use of `kind` unless the account already has `max`;
 //                                          first = this was the account's first AI use of the day (for "people");
 //                                          mirror = { first } when copying a use the other store already decided
+//   refund(key, day, kind, total)       -> true when one use was given back to the account (never below 0);
+//                                          total = also take it out of the day's totals (nothing billable was produced)
 //   markAlerted(day)                    -> true only for the ONE caller that marks the day's budget alert as sent
 //   put(key, day, row) / putTotals(day, row) -> void   copy as it is (backfill)
 //   erase(key)                          -> void   the account's counters (totals keep no account id and stay)
@@ -61,11 +63,19 @@ export function jsonUsageRepo(db, hist) {
       const all = today();
       const row = (all[key] ||= emptyRow());
       if (!mirror && (row[kind] || 0) >= max) return { ok: false, first: false, value: row[kind] || 0 };
-      const first = mirror ? !!mirror.first : !(row.chat || row.stt || row.tts || row.other);
+      const first = mirror ? !!mirror.first : !(row.back || row.chat || row.stt || row.tts || row.other);   // back = a refunded use: already counted as a person
       row[kind] = (row[kind] || 0) + 1;
       const h = histToday(); h[kind] = (h[kind] || 0) + 1; if (first) h.people = (h.people || 0) + 1;
       later();
       return { ok: true, first, value: row[kind] };
+    },
+    async refund(key, day, kind, total) {
+      const row = today()[key];
+      if (db.data.day !== day || !(row?.[kind] > 0)) return false;
+      row[kind]--; row.back = (row.back || 0) + 1;
+      if (total) { const h = histToday(); if (h[kind] > 0) h[kind]--; }
+      later();
+      return true;
     },
     async markAlerted(day) {
       if (hist.data.alerted === day) return false;
@@ -164,6 +174,17 @@ export function mysqlUsageRepo({ refreshMs = 10000 } = {}) {
       void prune().catch(() => {});
       return { ok: true, first, value };
     },
+    async refund(key, day, kind, total) {
+      const c = col(kind); const now = new Date();
+      const [u] = await query(`UPDATE usage_daily SET ${c} = ${c} - 1, updated_at = ? WHERE user_key = ? AND day = ? AND ${c} > 0`, [now, key, day]);
+      if (u.affectedRows !== 1) return false;
+      if (total) await query(`UPDATE usage_totals SET ${c} = ${c} - 1, updated_at = ? WHERE day = ? AND ${c} > 0`, [now, day]);
+      if (day === roll()) {
+        const row = cache.rows.get(key); if (row?.[c] > 0) row[c]--;
+        if (total && cache.days[day]?.[c] > 0) cache.days[day][c]--;
+      }
+      return true;
+    },
     async get(key, day) {
       const [rows] = await query('SELECT chat, stt, tts, other FROM usage_daily WHERE user_key = ? AND day = ?', [key, day]);
       return rows[0] ? { chat: rows[0].chat, stt: rows[0].stt, tts: rows[0].tts, other: rows[0].other } : null;
@@ -210,6 +231,7 @@ export function createUsageRepo(db, hist, mode = storeMode('usage')) {
   const mysql = mysqlUsageRepo();
   const writes = {
     count: (r, [key, day, kind], other) => (r.ok ? other.count(key, day, kind, MAX_U32, { first: r.first }) : null),
+    refund: (done, args, other) => (done ? other.refund(...args) : null),
     markAlerted: (won, [day], other) => (won ? other.markAlerted(day) : null),
     put: (_r, args, other) => other.put(...args),
     putTotals: (_r, args, other) => other.putTotals(...args),

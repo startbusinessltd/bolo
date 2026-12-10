@@ -237,7 +237,7 @@ async function main() {
   // ------------------------------------------------------------------ profile + usernames
   section('community profile and usernames');
   const me0 = await get(A, '/api/me');
-  check('GET /api/me shape, new account not call-ready', me0.status === 200 && same(Object.keys(me0.json).sort(), ['adult', 'avatar', 'callReady', 'gender', 'interests', 'learnLang', 'level', 'needsUsername', 'privacy', 'suspendedUntil', 'uid', 'username'].sort()) && me0.json.callReady === false && me0.json.needsUsername === false && me0.json.username === '' && me0.json.level === '' && typeof me0.json.uid === 'string' && me0.json.uid.length >= 8, me0.json);
+  check('GET /api/me shape, new account not call-ready', me0.status === 200 && same(Object.keys(me0.json).sort(), ['adult', 'avatar', 'callReady', 'gender', 'interests', 'learnLang', 'level', 'needsUsername', 'plan', 'privacy', 'suspendedUntil', 'uid', 'username'].sort()) && me0.json.callReady === false && me0.json.needsUsername === false && me0.json.username === '' && me0.json.level === '' && typeof me0.json.uid === 'string' && me0.json.uid.length >= 8, me0.json);
   const sug = await get(A, '/api/username/suggest');
   const names = sug.json.names || [];
   check('suggest gives 6 valid, distinct names', names.length === 6 && new Set(names).size === 6 && names.every((n) => /^[A-Za-z][A-Za-z0-9_]{2,15}$/.test(n) && !/\d{5,}/.test(n)), names);

@@ -160,9 +160,9 @@ export const SKILL_CLUSTERS = [
 export const CEFR = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
 
 export const PLANS = [
-  { id: 'free', name: 'Free', month: 0, year: 0, line: '15 min a week of voice · 1 language · 2 companions' },
-  { id: 'pro', name: 'Pro', month: 349, year: 2499, line: 'All languages · all companions · scenarios · stories · pronunciation tips', recommended: true },
-  { id: 'family', name: 'Family', month: 599, year: 4999, line: '4 seats · Kids mode · parent view' },
+  { id: 'free', name: 'Free', month: 0, year: 0, line: 'A few AI talks a day' },
+  { id: 'pro', name: 'Pro', month: 199, year: 1499, line: 'All languages · all companions · scenarios · stories · pronunciation tips', recommended: true },
+  { id: 'family', name: 'Family', month: 349, year: 2499, line: '4 seats · Kids mode · parent view' },
 ] as const;
 
 // First questions the companion asks during the level check (English; other languages are generated).

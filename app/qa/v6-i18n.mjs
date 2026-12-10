@@ -132,11 +132,13 @@ const typeInto = (page, sel, text) => page.evaluate((sel, text) => {
 }, sel, text);
 const pressEnter = (page, sel) => page.evaluate((sel) => document.querySelector(sel).dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })), sel);
 const clickText = (page, selector, re) => page.evaluate((selector, re) => { const b = [...document.querySelectorAll(selector)].find((e) => new RegExp(re).test(e.textContent.trim())); if (b) b.click(); return !!b; }, selector, re);
+// DPDP: the required consent box on the number step must be ticked before a code can be sent (src/components/ConsentSheet.tsx)
+const tickConsent = (page) => page.evaluate(() => { const el = document.querySelector('#consent-service'); if (el && !el.checked) el.click(); });
 const STATES = [
   { id: 'welcome', route: '/welcome', in: true },
   { id: 'login-number', route: '/login', in: false },
-  { id: 'login-code', route: '/login', in: false, act: async (p) => { await typeInto(p, '#bolo-phone', '9876543210'); await pressEnter(p, '#bolo-phone'); await sleep(1200); } },
-  { id: 'login-error', route: '/login', in: false, act: async (p) => { await typeInto(p, '#bolo-phone', '9876543210'); await pressEnter(p, '#bolo-phone'); await sleep(1000); await typeInto(p, '#bolo-otp', '123456'); await sleep(1500); } },
+  { id: 'login-code', route: '/login', in: false, act: async (p) => { await tickConsent(p); await typeInto(p, '#bolo-phone', '9876543210'); await pressEnter(p, '#bolo-phone'); await sleep(1200); } },
+  { id: 'login-error', route: '/login', in: false, act: async (p) => { await tickConsent(p); await typeInto(p, '#bolo-phone', '9876543210'); await pressEnter(p, '#bolo-phone'); await sleep(1000); await typeInto(p, '#bolo-otp', '123456'); await sleep(1500); } },
   { id: 'language', route: '/language', in: true },
   { id: 'language-mic-off', route: '/language', in: true, act: async (p) => { await p.evaluate(() => [...document.querySelectorAll('button')].find((b) => b.className.includes('w-[52px]')).click()); await sleep(900); } },
   { id: 'goal', route: '/goal', in: true },

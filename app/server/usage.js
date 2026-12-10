@@ -8,9 +8,11 @@ import { jsonStore } from './store.js';
 import { opsAlert } from './ops.js';
 import { registerRepo } from './db/index.js';
 import { createUsageRepo } from './db/repos/usage.js';
+import { PRO_LIMITS, limitsOf } from './billing.js';
 
-const num = (name, def) => { const v = Number(process.env[name]); return Number.isFinite(v) && v >= 0 ? Math.floor(v) : def; };
-const LIMITS = { chat: num('DAILY_CHAT', 400), stt: num('DAILY_STT', 400), tts: num('DAILY_TTS', 1200), other: num('DAILY_OTHER', 150) };
+// The limits come from the account's plan (billing.js: DAILY_* for pro / family and everyone while PLANS_ON=0, FREE_DAILY_* for free).
+// An unsigned request has no plan: it keeps the DAILY_* limits.
+const limitsFor = (mobile) => (mobile ? limitsOf(mobile) : PRO_LIMITS);
 const DAY = 86400000;
 const IST = 5.5 * 3600000;
 
@@ -36,25 +38,65 @@ export const budgetInr = () => price('AI_DAILY_BUDGET_INR');
 /** Estimated rupees for a day's counts (rounded to paise). */
 export const costOf = (c, p = prices()) => Math.round(((c.chat || 0) * p.chat + (c.stt || 0) * p.stt + (c.tts || 0) * p.tts + (c.other || 0) * p.other) * 100) / 100;
 
-/** Once per India day: when the estimated cost of today passes AI_DAILY_BUDGET_INR, one ops alert (and never again that day, also not after a restart). */
+// Built-in prices (Groq, about Rs 88 per US dollar), used for the budget stop when the owner has not set AI_COST_*_INR. TTS is free of AI cost here.
+export const DEFAULT_PRICES = Object.freeze({ chat: 0.06, stt: 0.02, tts: 0, other: 0.05 });
+export const DEFAULT_BUDGET_INR = 400;
+/** The prices the budget uses: the owner's AI_COST_*_INR where set, the built-in ones otherwise. (prices() above stays "what the owner set": the admin cost columns use it.) */
+export const effectivePrices = () => { const p = prices(); return { chat: p.chat || DEFAULT_PRICES.chat, stt: p.stt || DEFAULT_PRICES.stt, tts: p.tts || DEFAULT_PRICES.tts, other: p.other || DEFAULT_PRICES.other }; };
+/** Daily budget in rupees for all accounts together: AI_DAILY_BUDGET_INR (empty or not a number = 400, 0 = off). */
+export function dailyBudgetInr() {
+  const raw = String(process.env.AI_DAILY_BUDGET_INR ?? '').trim();
+  const v = Number(raw);
+  return raw !== '' && Number.isFinite(v) && v >= 0 ? v : DEFAULT_BUDGET_INR;
+}
+const resetsAt = () => new Date(Date.now() + secondsToReset() * 1000).toISOString();
+let stopAlertedDay = '';                                       // the day the "AI is paused" alert went out (this process)
+
+/** Where today's estimated spend stands against the budget. Synchronous (JSON: memory; MySQL: the 10 s cache). */
+export function budgetState() {
+  const budget = dailyBudgetInr();
+  const spent = costOf(repo.peekToday(), effectivePrices());
+  const on = budget > 0;
+  const pct = on ? Math.round((spent / budget) * 100) : null;
+  return { on, budgetInr: budget, spentInr: spent, leftInr: on ? Math.max(0, Math.round((budget - spent) * 100) / 100) : null, pct, stopped: on && spent >= budget, warned: repo.peekAlerted() === istDay(), resetsAt: resetsAt() };
+}
+
+/** The AI stop as the admin shows it (read fresh on every request, not from the 10 s cache of the history). */
+export function budgetStop(b = budgetState()) {
+  return { on: b.on, budgetInr: b.budgetInr, spentInr: b.spentInr, leftInr: b.leftInr, pct: b.pct, active: b.stopped, resetsAt: b.resetsAt };
+}
+
+/** After each counted use: at 80% of the budget one ops alert per India day (also not again after a restart); at 100% one "paused" alert. */
 function checkBudget() {
-  const budget = budgetInr();
-  if (!budget || !pricesSet()) return;
+  const b = budgetState();
+  if (!b.on) return;
   const d = istDay();
-  if (repo.peekAlerted() === d) return;
-  const spent = costOf(repo.peekToday());
-  if (spent <= budget) return;
+  if (b.stopped && stopAlertedDay !== d) {
+    stopAlertedDay = d;
+    void opsAlert('budget-stop', `AI is paused for today: the estimated AI cost reached the daily budget of Rs ${b.budgetInr.toFixed(2)}. Chat, speech and other AI calls answer "resting" until midnight India time; lessons without AI keep working. This is an estimate from your own price table, not a bill.`, { bypassCap: true });
+  }
+  if (b.pct < 80 || repo.peekAlerted() === d) return;
   // markAlerted is true for exactly one caller per day (JSON: set before its first await; MySQL: one atomic UPDATE)
   void repo.markAlerted(d).then((won) => {
-    if (won) void opsAlert('budget', `AI budget alert: estimated AI cost today is about Rs ${spent.toFixed(2)}, over the daily budget of Rs ${budget.toFixed(2)}. This is an estimate from your own price table, not a bill.`, { bypassCap: true });
+    if (won) void opsAlert('budget', `AI budget alert: estimated AI cost today is about Rs ${b.spentInr.toFixed(2)}, ${b.pct}% of the daily budget of Rs ${b.budgetInr.toFixed(2)}. At 100% the AI pauses until midnight India time. This is an estimate from your own price table, not a bill.`, { bypassCap: true });
   }, (e) => console.error('usage: budget alert state not saved', e?.code || e?.message));
 }
 
-/** Express middleware: counts one use of `kind` ('chat' | 'stt' | 'tts' | 'other') or answers 429 DAILY_LIMIT (503 DB_DOWN when MySQL cannot count it). */
+/**
+ * Express middleware: counts one use of `kind` ('chat' | 'stt' | 'tts' | 'other') or answers 429 DAILY_LIMIT (503 DB_DOWN when MySQL cannot count it).
+ * Once today's estimated cost of all accounts reaches the budget it answers 429 BUDGET first (nothing is counted). 'tts' is never stopped: it speaks
+ * text that already exists, and lessons that need no AI do not pass here at all.
+ */
 export function daily(kind) {
   return (req, res, next) => {
-    repo.count(keyOf(req), istDay(), kind, LIMITS[kind]).then((r) => {
+    if (kind !== 'tts') {
+      const b = budgetState();
+      if (b.stopped) return res.status(429).json({ error: 'BUDGET', retryIn: secondsToReset(), resetsAt: b.resetsAt });
+    }
+    const day = istDay();
+    repo.count(keyOf(req), day, kind, limitsFor(req.user?.mobile)[kind]).then((r) => {
       if (!r.ok) return res.status(429).json({ error: 'DAILY_LIMIT', retryIn: secondsToReset() });
+      req.charged = { key: keyOf(req), day, kind };
       checkBudget();
       next();
     }, (e) => {
@@ -64,11 +106,31 @@ export function daily(kind) {
   };
 }
 
+// A turn that failed on our side is given back (the app retries it by itself). At most DAILY_REFUNDS per account per India day (default 20),
+// so a request that can be made to fail is not an endless free one. The tally is in memory: a restart starts it again.
+const refunds = { day: '', n: new Map() };
+const maxRefunds = () => { const raw = String(process.env.DAILY_REFUNDS ?? '').trim(); const v = Number(raw); return raw !== '' && Number.isFinite(v) && v >= 0 ? Math.floor(v) : 20; };
+/**
+ * Give back the use daily() counted for this request (once). `billable: true` = a provider did produce output: the account gets its use back,
+ * but it stays in the day's totals, so the budget estimate still includes it. Never throws.
+ */
+export async function refundUse(req, { billable = false } = {}) {
+  const c = req.charged;
+  if (!c || c.day !== istDay()) return;
+  req.charged = null;
+  if (refunds.day !== c.day) { refunds.day = c.day; refunds.n = new Map(); }
+  const used = refunds.n.get(c.key) || 0;
+  if (used >= maxRefunds()) return;
+  refunds.n.set(c.key, used + 1);
+  try { await repo.refund(c.key, c.day, c.kind, !billable); } catch (e) { console.error('usage: this use could not be given back', e?.code || e?.message); }
+}
+
 /** Today's use of an account, with the limits: for GET /api/me?usage=1 and the data export. Synchronous in every mode (MySQL: from the cache). */
 export function usageOf(mobile) {
   const day = repo.peekDay();
   const row = repo.peekRow(mobile) || {};
-  return { day, chat: row.chat || 0, stt: row.stt || 0, tts: row.tts || 0, other: row.other || 0, limitChat: LIMITS.chat, limitStt: LIMITS.stt, limitTts: LIMITS.tts, limitOther: LIMITS.other, resetsIn: secondsToReset() };
+  const L = limitsFor(mobile);
+  return { day, chat: row.chat || 0, stt: row.stt || 0, tts: row.tts || 0, other: row.other || 0, limitChat: L.chat, limitStt: L.stt, limitTts: L.tts, limitOther: L.other, resetsIn: secondsToReset() };
 }
 
 /** Account deletion: the counters of this account are removed (memory now, the file / the table before the promise resolves; both in dual mode). */
@@ -98,10 +160,13 @@ export function usageHistory(days) {
   const personDays = sum((r) => r.people);
   const totals = { chat: sum((r) => r.chat), stt: sum((r) => r.stt), tts: sum((r) => r.tts), other: sum((r) => r.other), total: sum((r) => r.total), personDays, costInr: known ? Math.round(sum((r) => r.costInr) * 100) / 100 : null };
   const budget = budgetInr(); const t = rows[rows.length - 1];
+  const stop = budgetState();
   const spent = known ? t.costInr : null;
   return {
     estimate: true, pricesSet: known, prices: p, days: rows, totals, firstDay: first,
     budget: { inr: budget, on: budget > 0 && known, spentTodayInr: spent, pct: budget > 0 && known ? Math.round((spent / budget) * 100) : null, over: budget > 0 && known && spent > budget, alertedToday: repo.peekAlerted() === istDay() },
+    // the AI stop (all accounts together, built-in prices where none are set): used / left today and whether the AI is paused
+    stop: budgetStop(stop),
     generatedAt: new Date().toISOString(),
   };
 }

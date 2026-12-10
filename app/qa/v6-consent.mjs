@@ -1,4 +1,5 @@
-// Bolo v6 QA: analytics consent (N3). The Privacy switch "Help improve Bolo" (opt-out, default on) stops product events on the phone AND
+// Bolo v6 QA: analytics consent (N3), DPDP opt-IN since v12: nothing is counted for an account until it said yes (sign-up box,
+// consent sheet or the Privacy switch, server/consentlog.js). The Privacy switch "Help improve Bolo" (default OFF) stops product events on the phone AND
 // on the server for that account only, deletes the account's earlier raw events, comes back on, survives app and server restarts,
 // and its opt-out entry goes when the account is deleted.
 // Plain Node. Starts its OWN throwaway servers with fresh temp data, only on ports 8830-8834:
@@ -50,10 +51,11 @@ async function req(method, url, { token, body } = {}) {
   const text = await r.text(); let json = {}; try { json = JSON.parse(text); } catch { /* not json */ }
   return { status: r.status, json };
 }
-async function signIn(mobile) {
+/** consents: the sign-in tick-boxes; by default this person ticked "Help improve Bolo" (analytics yes). null = an older app, no boxes. */
+async function signIn(mobile, consents = { service: true, memory: false, analytics: true }) {
   let s;
   for (let i = 0; i < 3; i++) { s = await req('POST', '/api/auth/otp/send', { body: { mobile } }); if (s.status !== 429) break; await sleep(31000); }
-  const v = await req('POST', '/api/auth/otp/verify', { body: { mobile, code: s.json.devCode } });
+  const v = await req('POST', '/api/auth/otp/verify', { body: { mobile, code: s.json.devCode, ...(consents ? { consents } : {}) } });
   if (!v.json.token) throw new Error(`no token: ${JSON.stringify(s.json)} ${JSON.stringify(v.json)}`);
   return v.json.token;
 }
@@ -73,8 +75,17 @@ async function apiChecks() {
   const A = rand(), B = rand();
   const tA = await signIn(A), tB = await signIn(B);
 
-  section('default ON: events are recorded');
-  check('GET /api/events/optout: a new account is not opted out', (await req('GET', '/api/events/optout', { token: tA })).json.optOut === false);
+  section('default OFF (DPDP opt-in): no yes, nothing recorded');
+  const N = rand(); const tN = await signIn(N, { service: true, memory: false, analytics: false });
+  const N2 = rand(); const tN2 = await signIn(N2, null);
+  check('analytics box left empty: GET optout says opted out', (await req('GET', '/api/events/optout', { token: tN })).json.optOut === true);
+  check('an older app (no boxes): opted out too', (await req('GET', '/api/events/optout', { token: tN2 })).json.optOut === true);
+  const pn = await phone(tN, [{ name: 'app_opened' }]);
+  check('phone events without a yes: answered dropped, nothing kept', pn.status === 200 && pn.json.dropped === true && pn.json.optedOut === true, pn.json);
+  await talk(tN); await talk(tN2);
+
+  section('with a yes at sign-up: events are recorded');
+  check('GET /api/events/optout: an account that ticked the box is not opted out', (await req('GET', '/api/events/optout', { token: tA })).json.optOut === false);
   const p = await phone(tA, [{ name: 'app_opened' }, { name: 'onboarding_step', props: { step: 'home' } }]);
   check('phone events of A accepted', p.json.accepted === 2, p.json);
   await talk(tA); await quiz(tA); await phone(tB, [{ name: 'app_opened' }]); await talk(tB);
@@ -82,6 +93,7 @@ async function apiChecks() {
   console.log(`INFO  events on disk after ${Date.now() - t0} ms`);
   check('A: signup, app_opened, onboarding_step, talk_ended, quiz_finished all on disk', ['signup', 'app_opened', 'onboarding_step', 'talk_ended', 'quiz_finished'].every((n) => of(A, n).length >= 1), of(A).map((e) => e.name));
   const beforeA = of(A).length;
+  check('no event at all (not even signup) for the two accounts without a yes', of(N).length === 0 && of(N2).length === 0, [...of(N), ...of(N2)].map((e) => e.name));
 
   section('the opt-out route: checks');
   check('no sign-in: 401', (await req('POST', '/api/events/optout', { body: { optOut: true } })).status === 401);
@@ -129,7 +141,7 @@ async function apiChecks() {
   check('A\'s opt-out entry is gone with the account', !optFile().hashes.includes(hashOf(A)), optFile());
   const tA2 = await signIn(A);
   await settle();
-  check('the same number signing up again is a fresh account: signup recorded, not opted out', of(A, 'signup').length === 1 && (await req('GET', '/api/events/optout', { token: tA2 })).json.optOut === false);
+  check('the same number signing up again (box ticked) is a fresh account: signup recorded, not opted out', of(A, 'signup').length === 1 && (await req('GET', '/api/events/optout', { token: tA2 })).json.optOut === false);
 
   section('rate limit');
   let r429 = false; for (let i = 0; i < 12; i++) if ((await req('POST', '/api/events/optout', { token: tB, body: { optOut: false } })).status === 429) r429 = true;
@@ -143,6 +155,9 @@ function callChecks() {
   const dir = path.join(root, 'calls'); fs.mkdirSync(dir);
   const X = rand(), Y = rand();
   fs.writeFileSync(path.join(dir, 'events-optout.json'), JSON.stringify({ v: 1, hashes: [hashOf(X)] }));
+  // both said yes at sign-up (DPDP opt-in); X switched off later (the opt-out list), Y did not
+  const yes = [{ purpose: 'analytics', granted: true, version: 'qa', at: new Date().toISOString(), source: 'signup' }];
+  fs.writeFileSync(path.join(dir, 'users.json'), JSON.stringify({ [X]: { name: '', v: 0, createdAt: new Date().toISOString(), consents: yes }, [Y]: { name: '', v: 0, createdAt: new Date().toISOString(), consents: yes } }));
   const url = pathToFileURL(path.join(APP, 'server', 'events.js')).href;
   const code = `const e = await import(${JSON.stringify(url)});
     for (const n of ['call_matched', 'call_started']) { e.track(n, { side: 'a' }, { mobile: ${JSON.stringify(X)} }); e.track(n, { side: 'b' }, { mobile: ${JSON.stringify(Y)} }); }
@@ -171,7 +186,7 @@ export default defineConfig({ root: ${JSON.stringify(APP)}, cacheDir: ${JSON.str
   if (!check('Vite dev server starts', webUp)) return;
 
   const C = rand(), D = rand();
-  const tC = await signIn(C), tD = await signIn(D);
+  const tC = await signIn(C, { service: true, memory: false, analytics: false }), tD = await signIn(D, { service: true, memory: false, analytics: false });
   const browser = await puppeteer.launch({ executablePath: EDGE, headless: true, userDataDir: path.join(root, 'edge'), args: ['--no-first-run', '--no-default-browser-check', '--disable-extensions'] });
   const logs = [];
   try {
@@ -200,7 +215,7 @@ export default defineConfig({ root: ${JSON.stringify(APP)}, cacheDir: ${JSON.str
           title: document.getElementById('improve-title')?.textContent, labelled: card.getAttribute('aria-labelledby'), overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
           cardOut: card.getBoundingClientRect().right > window.innerWidth, dark: document.documentElement.classList.contains('dark') || /dark/.test(document.documentElement.dataset.theme || ''), bg };
       }, sw);
-      check(`${tag}: default ON (aria-checked true)`, look.checked === 'true', look);
+      check(`${tag}: default OFF (aria-checked false, DPDP opt-in)`, look.checked === 'false', look);
       check(`${tag}: switch and link are at least 44 px tall`, look.h >= 44 && look.w >= 44 && look.lh >= 44, look);
       check(`${tag}: plain text says what is counted, what never, 90 days, can turn off, deletes`, /which screens you reach/.test(look.text) && /talks and calls last/.test(look.text) && /app version/.test(look.text) && /Never your voice, words, name or number/.test(look.text) && /90 days/.test(look.text) && /turn this off any time/.test(look.text) && /deletes what was already counted/.test(look.text), look.text);
       check(`${tag}: privacy policy link points to LEGAL.privacy`, look.link === 'https://bolo.bsoft.ltd/privacy', look.link);
@@ -208,6 +223,11 @@ export default defineConfig({ root: ${JSON.stringify(APP)}, cacheDir: ${JSON.str
       check(`${tag}: nothing wider than 360 px`, !look.overflow && !look.cardOut, look);
       await page.evaluate(() => document.querySelector('[data-testid="improve-card"]').scrollIntoView({ block: 'center' })); await sleep(300); await page.screenshot({ path: path.join(root, `privacy-${tag}.png`), fullPage: true });
 
+      // ON: the tap is the consent (an analytics yes on the account)
+      await page.click(sw);
+      await page.waitForFunction((sel) => document.querySelector(sel)?.getAttribute('aria-checked') === 'true', {}, sw);
+      await sleep(1200);
+      check(`${tag}: tap turns it ON: phone remembers it, the account has an analytics yes`, (await page.evaluate(() => localStorage.getItem('bolo-events'))) === 'on' && (await req('GET', '/api/events/optout', { token: tok })).json.optOut === false && (await req('GET', '/api/consents', { token: tok })).json.consents?.analytics === true);
       // OFF
       await page.click(sw);
       await page.waitForFunction((sel) => document.querySelector(sel)?.getAttribute('aria-checked') === 'false', {}, sw);
@@ -240,17 +260,24 @@ export default defineConfig({ root: ${JSON.stringify(APP)}, cacheDir: ${JSON.str
       await page.click(sw); await sleep(1200);
       await ctx.close();
     }
-    // another phone: the account said no elsewhere -> this phone follows
+    // another phone follows the account: its yes turns a new phone on, its no turns a phone that was on off
     section('a second phone follows the account choice');
+    const follow = async (token, preset) => {
+      const ctx = await browser.createBrowserContext(); const page = await ctx.newPage();
+      await page.setViewport({ width: 360, height: 780, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+      await page.goto(`${WEB}/welcome`, { waitUntil: 'domcontentloaded' }); await page.waitForSelector('h1', { timeout: 90000 });
+      if (preset) { await page.evaluate((v) => localStorage.setItem('bolo-events', v), preset); await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForSelector('h1', { timeout: 90000 }); }
+      await page.evaluate(async (t) => { const { useStore } = await import('/src/lib/store.ts'); useStore.getState().set({ token: t, guest: false, onboarded: true }); }, token);
+      await sleep(2000);
+      const r = await page.evaluate(async () => { const ev = await import('/src/lib/events.ts'); return { mod: ev.eventsEnabled(), ls: localStorage.getItem('bolo-events') }; });
+      await ctx.close(); return r;
+    };
+    await req('POST', '/api/events/optout', { token: tC, body: { optOut: false } });
+    const on2 = await follow(tC);
+    check('signing in on a new phone adopts the account\'s yes (ON)', on2.mod === true && on2.ls === 'on', on2);
     await req('POST', '/api/events/optout', { token: tC, body: { optOut: true } });
-    const ctx = await browser.createBrowserContext(); const page = await ctx.newPage();
-    await page.setViewport({ width: 360, height: 780, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
-    await page.goto(`${WEB}/welcome`, { waitUntil: 'domcontentloaded' }); await page.waitForSelector('h1', { timeout: 90000 });
-    await page.evaluate(async (token) => { const { useStore } = await import('/src/lib/store.ts'); useStore.getState().set({ token, guest: false, onboarded: true }); }, tC);
-    await sleep(2000);
-    const second = await page.evaluate(async () => { const ev = await import('/src/lib/events.ts'); return { mod: ev.eventsEnabled(), ls: localStorage.getItem('bolo-events') }; });
-    check('signing in on a new phone adopts the account\'s OFF', second.mod === false && second.ls === 'off', second);
-    await ctx.close();
+    const off2 = await follow(tC, 'on');
+    check('a phone that was ON adopts the account\'s later no (OFF)', off2.mod === false && off2.ls === 'off', off2);
   } finally { await browser.close(); try { fs.unlinkSync(cfg); } catch { /* ignore */ } }
   check('no console errors or warnings on the Privacy screen', logs.length === 0, logs);
   console.log(`INFO  screenshots: ${root}`);

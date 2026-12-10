@@ -6,7 +6,9 @@ const j=(r)=>r.json();
 const s=await fetch(B+'/api/auth/otp/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mobile:'9000088801'})}).then(j);
 const v=await fetch(B+'/api/auth/otp/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mobile:'9000088801',code:s.devCode,...(s.sid?{sid:s.sid}:{})})}).then(j);
 const H={Authorization:`Bearer ${v.token}`,'Content-Type':'application/json'};
-let m=await fetch(B+'/api/memory',{headers:H}).then(j); c('memory starts on', m.off===false, m);
+// DPDP opt-in: memory starts OFF for an account that did not tick "Remember things about me"; the switch on is the consent
+let m=await fetch(B+'/api/memory',{headers:H}).then(j); c('memory starts off (no consent yet)', m.off===true, m);
+const r0=await fetch(B+'/api/memory/switch',{method:'POST',headers:H,body:JSON.stringify({on:true})}).then(j); c('switch on (gives consent)', r0.off===false, r0);
 let r=await fetch(B+'/api/memory/switch',{method:'POST',headers:H,body:JSON.stringify({on:'x'})}); c('bad switch body is 400', r.status===400);
 r=await fetch(B+'/api/memory/switch',{method:'POST',headers:H,body:JSON.stringify({on:false})}).then(j); c('switch off answers off', r.off===true, r);
 m=await fetch(B+'/api/memory',{headers:H}).then(j); c('memory reads off and empty', m.off===true && m.facts.length===0, m);

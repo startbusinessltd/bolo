@@ -2,7 +2,7 @@
 // How Kai corrects you, voice speed, the experience switches and theme, reminders, the app / learning / explain
 // languages, your data, system status and the About links. All taps, no typing.
 import { motion } from 'framer-motion';
-import { Bell, Captions, Check, ChevronRight, Clock, FileText, HeartPulse, LifeBuoy, Languages, MessageSquareText, Minus, Plus, RotateCcw, ShieldCheck, Snowflake, Sparkles, Trash2, UserX, Vibrate, Volume2 } from 'lucide-react';
+import { Bell, Captions, Check, ChevronRight, Clock, FileText, MessageSquareWarning, ScrollText, HeartPulse, LifeBuoy, Languages, MessageSquareText, Minus, Plus, RotateCcw, ShieldCheck, Snowflake, Sparkles, Trash2, UserX, Vibrate, Volume2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { BrandLine } from '@/components/BrandLine';
@@ -190,7 +190,9 @@ export default function Settings() {
 
         <Group>{tl('profile.about')}</Group>
         <RowCard>
-          <LinkRow icon={<ShieldCheck size={19} />} tint="bg-mint/15 text-mint" title={tl('profile.privacyPolicy')} sub={tl('profile.privacyPolicySub')} href={LEGAL.privacy} />
+          <Row flat icon={<ScrollText size={19} />} tint="bg-mint/15 text-mint" title={tl('notice.row')} sub={tl('notice.rowSub')} onClick={() => navigate('/privacy-notice')} />
+          <LinkRow icon={<ShieldCheck size={19} />} tint="bg-mint/15 text-mint" title={tl('notice.btn.policy')} sub={tl('profile.privacyPolicySub')} href={LEGAL.privacy} />
+          <Row flat icon={<MessageSquareWarning size={19} />} tint="bg-rose/10 text-rose" title={tl('grievance.row')} sub={tl('grievance.rowSub')} onClick={() => navigate('/grievance')} />
           <LinkRow icon={<FileText size={19} />} tint="bg-cyan/10 text-cyan" title={tl('profile.terms')} sub={tl('profile.termsSub')} href={LEGAL.terms} />
           <Row flat icon={<LifeBuoy size={19} />} tint="bg-amber/15 text-amber" title={tl('profile.help')} sub={tl('help.rowSub')} onClick={() => navigate('/help')} />
           <LinkRow icon={<UserX size={19} />} tint="bg-rose/10 text-rose" title={tl('profile.deleteWeb')} sub={tl('profile.deleteWebSub')} href={LEGAL.deleteAccount} />
