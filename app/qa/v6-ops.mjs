@@ -223,7 +223,7 @@ try {
   const fileB = JSON.parse(fs.readFileSync(path.join(dirB, 'usage-history.json'), 'utf8'));
   const keys = Object.keys(fileB.days);
   check('after the stop: day 100 and day 90 back are pruned, day 89 back is kept (90 days including today)', !keys.includes(dayAt(100)) && !keys.includes(dayAt(90)) && keys.includes(dayAt(89)) && keys.includes(dayAt(2)) && keys.includes(dayAt(0)), keys);
-  check('the file holds totals only: no mobile number, no account id', !JSON.stringify(fileB).includes(b1.mobile) && Object.values(fileB.days).every((r) => sameKeys(r, ['chat', 'stt', 'tts', 'other', 'people'])), fileB);
+  check('the file holds totals only: no mobile number, no account id', !JSON.stringify(fileB).includes(b1.mobile) && Object.values(fileB.days).every((r) => Object.keys(r).every((k) => ['chat', 'stt', 'tts', 'other', 'vision', 'lesson', 'visionask', 'people'].includes(k))), fileB);
   check('the file remembers which day the budget alert went out', fileB.alerted === dayAt(0), fileB.alerted);
   B = await start(B_PORT, dirB, envB);
   await chat(B, b1); await sleep(600);

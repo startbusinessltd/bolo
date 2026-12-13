@@ -1,0 +1,7124 @@
+{
+  "schema": "bolo.unit/1",
+  "version": 1,
+  "lang": "en",
+  "code": "OPENCONV",
+  "status": "draft",
+  "levelBand": "B1",
+  "title": {
+    "en": "Open conversation, mock and final tests",
+    "hi": "खुली बातचीत, मॉक और अंतिम परीक्षण"
+  },
+  "canDo": {
+    "en": "I can keep a real conversation going on everyday, travel, work and study topics, and use linking phrases to give longer answers.",
+    "hi": "मैं रोज़मर्रा, यात्रा, काम और पढ़ाई के विषयों पर असली बातचीत चलाए रख सकता/सकती हूँ और जोड़ने वाले वाक्यांशों से लंबे जवाब दे सकता/सकती हूँ।"
+  },
+  "sets": [
+    {
+      "key": "open_chat",
+      "title": {
+        "en": "Open chat: 20 goal words and starters"
+      },
+      "itemIds": [
+        "openconv.v.routine",
+        "openconv.v.festival",
+        "openconv.v.commute",
+        "openconv.v.hobby",
+        "openconv.v.journey",
+        "openconv.v.destination",
+        "openconv.v.tourist",
+        "openconv.v.sightseeing",
+        "openconv.v.deadline",
+        "openconv.v.colleague",
+        "openconv.v.promotion",
+        "openconv.v.responsibility",
+        "openconv.v.assignment",
+        "openconv.v.subject",
+        "openconv.v.revise",
+        "openconv.v.attend",
+        "openconv.v.nervous",
+        "openconv.v.improve",
+        "openconv.v.practise",
+        "openconv.v.mistake",
+        "openconv.ph.well",
+        "openconv.ph.how_about_you",
+        "openconv.ph.let_me_think",
+        "openconv.ph.actually"
+      ],
+      "patternIds": []
+    },
+    {
+      "key": "challenge",
+      "title": {
+        "en": "Full conversation challenge"
+      },
+      "itemIds": [
+        "openconv.v.journey",
+        "openconv.v.destination",
+        "openconv.v.deadline",
+        "openconv.v.colleague",
+        "openconv.v.assignment",
+        "openconv.v.nervous",
+        "openconv.v.improve",
+        "openconv.ph.to_be_honest",
+        "openconv.ph.by_the_way",
+        "openconv.ph.for_example",
+        "openconv.ph.on_the_other_hand",
+        "openconv.ph.in_my_opinion",
+        "openconv.ph.what_is_more",
+        "openconv.ph.after_that",
+        "openconv.ph.the_reason_is"
+      ],
+      "patternIds": []
+    },
+    {
+      "key": "mock",
+      "title": {
+        "en": "Mock conversation: fillers, linking words and repair"
+      },
+      "itemIds": [
+        "openconv.ph.well",
+        "openconv.ph.let_me_think",
+        "openconv.ph.you_know",
+        "openconv.ph.i_mean",
+        "openconv.ph.actually",
+        "openconv.ph.as_far_as_i_know",
+        "openconv.ph.that_reminds_me",
+        "openconv.ph.what_i_want_to_say",
+        "openconv.ph.if_i_remember",
+        "openconv.ph.anyway",
+        "openconv.ph.sorry_query",
+        "openconv.ph.first_of_all",
+        "openconv.ph.how_about_you",
+        "openconv.v.practise",
+        "openconv.v.mistake",
+        "openconv.v.nervous"
+      ],
+      "patternIds": []
+    },
+    {
+      "key": "final",
+      "title": {
+        "en": "Final assessment: balanced speaking set"
+      },
+      "itemIds": [
+        "openconv.v.routine",
+        "openconv.v.journey",
+        "openconv.v.deadline",
+        "openconv.v.subject",
+        "openconv.v.improve",
+        "openconv.v.mistake",
+        "openconv.ph.first_of_all",
+        "openconv.ph.for_example",
+        "openconv.ph.in_my_opinion",
+        "openconv.ph.on_the_other_hand",
+        "openconv.ph.the_reason_is",
+        "openconv.ph.after_that",
+        "openconv.ph.sorry_query",
+        "openconv.ph.by_the_way"
+      ],
+      "patternIds": []
+    }
+  ],
+  "items": [
+    {
+      "id": "openconv.v.routine",
+      "type": "word",
+      "text": "routine",
+      "pos": "noun",
+      "gloss": "the things you do every day",
+      "meanings": {
+        "hi": "दिनचर्या"
+      },
+      "examples": [
+        {
+          "text": "My morning routine starts with a cup of chai.",
+          "meanings": {
+            "hi": "मेरी सुबह की दिनचर्या एक कप चाय से शुरू होती है।"
+          }
+        },
+        {
+          "text": "A good routine helps me finish my work on time.",
+          "meanings": {
+            "hi": "अच्छी दिनचर्या मुझे अपना काम समय पर पूरा करने में मदद करती है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "openconv.v.festival",
+      "type": "word",
+      "text": "festival",
+      "pos": "noun",
+      "gloss": "a special time of celebration",
+      "meanings": {
+        "hi": "त्योहार"
+      },
+      "examples": [
+        {
+          "text": "Diwali is my favourite festival of the year.",
+          "meanings": {
+            "hi": "दिवाली साल का मेरा पसंदीदा त्योहार है।"
+          }
+        },
+        {
+          "text": "Our whole family meets at home during the festival.",
+          "meanings": {
+            "hi": "त्योहार के दौरान हमारा पूरा परिवार घर पर मिलता है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "openconv.v.commute",
+      "type": "word",
+      "text": "commute",
+      "pos": "noun",
+      "gloss": "the daily trip to work or college",
+      "meanings": {
+        "hi": "रोज़ का आना-जाना"
+      },
+      "examples": [
+        {
+          "text": "My commute to the office takes forty minutes by metro.",
+          "meanings": {
+            "hi": "दफ़्तर तक मेरा रोज़ का आना-जाना मेट्रो से चालीस मिनट का है।"
+          }
+        },
+        {
+          "text": "A long commute makes me tired by evening.",
+          "meanings": {
+            "hi": "लंबा आना-जाना शाम तक मुझे थका देता है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "openconv.v.hobby",
+      "type": "word",
+      "text": "hobby",
+      "pos": "noun",
+      "gloss": "something you enjoy in free time",
+      "meanings": {
+        "hi": "शौक"
+      },
+      "examples": [
+        {
+          "text": "Cooking is my hobby on weekends.",
+          "meanings": {
+            "hi": "सप्ताहांत में खाना बनाना मेरा शौक है।"
+          }
+        },
+        {
+          "text": "Do you have a hobby that makes you relax?",
+          "meanings": {
+            "hi": "क्या आपका कोई ऐसा शौक है जिससे आपको आराम मिलता है?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "openconv.v.journey",
+      "type": "word",
+      "text": "journey",
+      "pos": "noun",
+      "gloss": "a trip from one place to another",
+      "meanings": {
+        "hi": "यात्रा, सफ़र"
+      },
+      "examples": [
+        {
+          "text": "The journey from Delhi to Jaipur takes five hours.",
+          "meanings": {
+            "hi": "दिल्ली से जयपुर का सफ़र पाँच घंटे का है।"
+          }
+        },
+        {
+          "text": "We enjoyed the journey because the view was beautiful.",
+          "meanings": {
+            "hi": "हमें सफ़र अच्छा लगा क्योंकि नज़ारा बहुत सुंदर था।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "openconv.v.destination",
+      "type": "word",
+      "text": "destination",
+      "pos": "noun",
+      "gloss": "the place you are travelling to",
+      "meanings": {
+        "hi": "गंतव्य, मंज़िल"
+      },
+      "examples": [
+        {
+          "text": "Goa is a popular destination for young travellers.",
+          "meanings": {
+            "hi": "गोवा युवा यात्रियों के लिए एक लोकप्रिय गंतव्य है।"
+          }
+        },
+        {
+          "text": "We reached our destination late at night.",
+          "meanings": {
+            "hi": "हम रात को देर से अपनी मंज़िल पर पहुँचे।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "openconv.v.tourist",
+      "type": "word",
+      "text": "tourist",
+      "pos": "noun",
+      "gloss": "a person who travels for pleasure",
+      "meanings": {
+        "hi": "पर्यटक"
+      },
+      "examples": [
+        {
+          "text": "Many tourists visit the old fort every winter.",
+          "meanings": {
+            "hi": "हर सर्दी में कई पर्यटक पुराना क़िला देखने आते हैं।"
+          }
+        },
+        {
+          "text": "The tourist asked me for the way to the museum.",
+          "meanings": {
+            "hi": "पर्यटक ने मुझसे संग्रहालय का रास्ता पूछा।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "openconv.v.sightseeing",
+      "type": "word",
+      "text": "sightseeing",
+      "pos": "noun",
+      "gloss": "visiting famous places as a visitor",
+      "meanings": {
+        "hi": "घूमना-फिरना, दर्शनीय स्थल देखना"
+      },
+      "examples": [
+        {
+          "text": "We went sightseeing in the old city all morning.",
+          "meanings": {
+            "hi": "हम सारी सुबह पुराने शहर में घूमते रहे।"
+          }
+        },
+        {
+          "text": "After lunch, we planned some sightseeing near the lake.",
+          "meanings": {
+            "hi": "दोपहर के खाने के बाद हमने झील के पास घूमने की योजना बनाई।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "openconv.v.deadline",
+      "type": "word",
+      "text": "deadline",
+      "pos": "noun",
+      "gloss": "the last time to finish a task",
+      "meanings": {
+        "hi": "समय-सीमा"
+      },
+      "examples": [
+        {
+          "text": "The deadline for the report is Friday evening.",
+          "meanings": {
+            "hi": "रिपोर्ट की समय-सीमा शुक्रवार शाम है।"
+          }
+        },
+        {
+          "text": "I worked late to meet the deadline.",
+          "meanings": {
+            "hi": "मैंने समय-सीमा पूरी करने के लिए देर तक काम किया।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "openconv.v.colleague",
+      "type": "word",
+      "text": "colleague",
+      "pos": "noun",
+      "gloss": "a person you work with",
+      "meanings": {
+        "hi": "सहकर्मी"
+      },
+      "examples": [
+        {
+          "text": "My colleague helped me finish the presentation.",
+          "meanings": {
+            "hi": "मेरे सहकर्मी ने प्रेज़ेंटेशन पूरा करने में मेरी मदद की।"
+          }
+        },
+        {
+          "text": "I have lunch with my colleagues every day.",
+          "meanings": {
+            "hi": "मैं हर दिन अपने सहकर्मियों के साथ दोपहर का खाना खाता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "openconv.v.promotion",
+      "type": "word",
+      "text": "promotion",
+      "pos": "noun",
+      "gloss": "a move to a higher job",
+      "meanings": {
+        "hi": "पदोन्नति"
+      },
+      "examples": [
+        {
+          "text": "She got a promotion after two years in the bank.",
+          "meanings": {
+            "hi": "बैंक में दो साल बाद उसे पदोन्नति मिली।"
+          }
+        },
+        {
+          "text": "A promotion means more money and more responsibility.",
+          "meanings": {
+            "hi": "पदोन्नति का मतलब है ज़्यादा वेतन और ज़्यादा ज़िम्मेदारी।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "openconv.v.responsibility",
+      "type": "word",
+      "text": "responsibility",
+      "pos": "noun",
+      "gloss": "a duty that you must do",
+      "meanings": {
+        "hi": "ज़िम्मेदारी"
+      },
+      "examples": [
+        {
+          "text": "Cleaning the lab is my responsibility this week.",
+          "meanings": {
+            "hi": "इस हफ़्ते प्रयोगशाला की सफ़ाई मेरी ज़िम्मेदारी है।"
+          }
+        },
+        {
+          "text": "Taking care of my parents is an important responsibility.",
+          "meanings": {
+            "hi": "माता-पिता की देखभाल करना एक अहम ज़िम्मेदारी है।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "openconv.v.assignment",
+      "type": "word",
+      "text": "assignment",
+      "pos": "noun",
+      "gloss": "a task given by a teacher",
+      "meanings": {
+        "hi": "असाइनमेंट, गृहकार्य"
+      },
+      "examples": [
+        {
+          "text": "Our teacher gave us a long assignment on climate change.",
+          "meanings": {
+            "hi": "हमारे शिक्षक ने जलवायु परिवर्तन पर हमें एक लंबा असाइनमेंट दिया।"
+          }
+        },
+        {
+          "text": "I must submit this assignment before Monday.",
+          "meanings": {
+            "hi": "मुझे यह असाइनमेंट सोमवार से पहले जमा करना है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "openconv.v.subject",
+      "type": "word",
+      "text": "subject",
+      "pos": "noun",
+      "gloss": "a topic you study at college",
+      "meanings": {
+        "hi": "विषय"
+      },
+      "examples": [
+        {
+          "text": "Maths is my favourite subject at college.",
+          "meanings": {
+            "hi": "कॉलेज में गणित मेरा पसंदीदा विषय है।"
+          }
+        },
+        {
+          "text": "Which subject do you find the most difficult?",
+          "meanings": {
+            "hi": "आपको कौन-सा विषय सबसे कठिन लगता है?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "openconv.v.revise",
+      "type": "word",
+      "text": "revise",
+      "pos": "verb",
+      "gloss": "to read your notes again before a test",
+      "meanings": {
+        "hi": "दोहराना, दोबारा पढ़ना"
+      },
+      "examples": [
+        {
+          "text": "I need to revise the chapters before the test.",
+          "meanings": {
+            "hi": "मुझे टेस्ट से पहले अध्यायों को दोहराना है।"
+          }
+        },
+        {
+          "text": "We revise together every Sunday evening.",
+          "meanings": {
+            "hi": "हम हर रविवार शाम साथ मिलकर दोहराते हैं।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "openconv.v.attend",
+      "type": "word",
+      "text": "attend",
+      "pos": "verb",
+      "gloss": "to be present at a class or event",
+      "meanings": {
+        "hi": "उपस्थित होना, हाज़िर होना"
+      },
+      "examples": [
+        {
+          "text": "I attend an English class every evening.",
+          "meanings": {
+            "hi": "मैं हर शाम अंग्रेज़ी की क्लास में जाता हूँ।"
+          }
+        },
+        {
+          "text": "Please attend the meeting on time tomorrow.",
+          "meanings": {
+            "hi": "कृपया कल समय पर मीटिंग में उपस्थित होइए।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "openconv.v.nervous",
+      "type": "word",
+      "text": "nervous",
+      "pos": "adjective",
+      "gloss": "worried and a little afraid",
+      "meanings": {
+        "hi": "घबराया हुआ"
+      },
+      "examples": [
+        {
+          "text": "I felt nervous before my first interview.",
+          "meanings": {
+            "hi": "अपने पहले इंटरव्यू से पहले मैं घबराया हुआ था।"
+          }
+        },
+        {
+          "text": "Do not be nervous; just speak slowly and clearly.",
+          "meanings": {
+            "hi": "घबराइए मत; बस धीरे और साफ़ बोलिए।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "openconv.v.improve",
+      "type": "word",
+      "text": "improve",
+      "pos": "verb",
+      "gloss": "to become better or make better",
+      "meanings": {
+        "hi": "बेहतर होना, सुधारना"
+      },
+      "examples": [
+        {
+          "text": "I want to improve my English for my job.",
+          "meanings": {
+            "hi": "मैं अपनी नौकरी के लिए अपनी अंग्रेज़ी सुधारना चाहता हूँ।"
+          }
+        },
+        {
+          "text": "Daily speaking practice helps me improve quickly.",
+          "meanings": {
+            "hi": "रोज़ बोलने का अभ्यास मुझे जल्दी सुधारने में मदद करता है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "openconv.v.practise",
+      "type": "word",
+      "text": "practise",
+      "pos": "verb",
+      "gloss": "to do something again to get better",
+      "meanings": {
+        "hi": "अभ्यास करना"
+      },
+      "examples": [
+        {
+          "text": "I practise English with my cousin every night.",
+          "meanings": {
+            "hi": "मैं हर रात अपने चचेरे भाई के साथ अंग्रेज़ी का अभ्यास करता हूँ।"
+          }
+        },
+        {
+          "text": "You should practise speaking a little every day.",
+          "meanings": {
+            "hi": "आपको रोज़ थोड़ा-थोड़ा बोलने का अभ्यास करना चाहिए।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "openconv.v.mistake",
+      "type": "word",
+      "text": "mistake",
+      "pos": "noun",
+      "gloss": "something that you did wrong",
+      "meanings": {
+        "hi": "गलती"
+      },
+      "examples": [
+        {
+          "text": "Everyone makes a mistake when they learn a language.",
+          "meanings": {
+            "hi": "भाषा सीखते समय हर कोई गलती करता है।"
+          }
+        },
+        {
+          "text": "I learnt a lot from my first mistake at work.",
+          "meanings": {
+            "hi": "मैंने काम की अपनी पहली गलती से बहुत कुछ सीखा।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "openconv.ph.well",
+      "type": "phrase",
+      "text": "Well,",
+      "pos": "phrase",
+      "gloss": "a small word to start your answer",
+      "meanings": {
+        "hi": "अच्छा, तो (जवाब शुरू करने वाला शब्द)"
+      },
+      "examples": [
+        {
+          "text": "Well, I usually wake up at six.",
+          "meanings": {
+            "hi": "अच्छा, मैं आमतौर पर छह बजे उठता हूँ।"
+          }
+        },
+        {
+          "text": "Well, it depends on the weather.",
+          "meanings": {
+            "hi": "देखिए, यह मौसम पर निर्भर करता है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "openconv.ph.let_me_think",
+      "type": "phrase",
+      "text": "Let me think.",
+      "pos": "phrase",
+      "gloss": "say you need a moment to think",
+      "meanings": {
+        "hi": "मुझे सोचने दीजिए।"
+      },
+      "examples": [
+        {
+          "text": "You ask a good question. Let me think.",
+          "meanings": {
+            "hi": "आपने अच्छा सवाल पूछा। मुझे सोचने दीजिए।"
+          }
+        },
+        {
+          "text": "Let me think. I went there last year, I believe.",
+          "meanings": {
+            "hi": "मुझे सोचने दीजिए। मैं शायद पिछले साल वहाँ गया था।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "openconv.ph.you_know",
+      "type": "phrase",
+      "text": "you know",
+      "pos": "phrase",
+      "gloss": "a filler that checks the listener is with you",
+      "meanings": {
+        "hi": "तुम जानते हो ना, जैसे कि (बोलचाल का भराव शब्द)"
+      },
+      "examples": [
+        {
+          "text": "It was, you know, a very long day.",
+          "meanings": {
+            "hi": "वह दिन, मतलब, बहुत लंबा था।"
+          }
+        },
+        {
+          "text": "The food was, you know, quite spicy for me.",
+          "meanings": {
+            "hi": "खाना मेरे लिए, मतलब, काफ़ी तीखा था।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "openconv.ph.i_mean",
+      "type": "phrase",
+      "text": "I mean,",
+      "pos": "phrase",
+      "gloss": "a phrase to explain or correct what you said",
+      "meanings": {
+        "hi": "मेरा मतलब है,"
+      },
+      "examples": [
+        {
+          "text": "It was difficult. I mean, I could not finish all the questions.",
+          "meanings": {
+            "hi": "यह कठिन था। मेरा मतलब है, मैं सारे सवाल पूरे नहीं कर पाया।"
+          }
+        },
+        {
+          "text": "I like Mumbai. I mean, I like the food and the people.",
+          "meanings": {
+            "hi": "मुझे मुंबई पसंद है। मेरा मतलब है, मुझे वहाँ का खाना और लोग पसंद हैं।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "openconv.ph.actually",
+      "type": "phrase",
+      "text": "Actually,",
+      "pos": "phrase",
+      "gloss": "a word to say what is really true",
+      "meanings": {
+        "hi": "असल में,"
+      },
+      "examples": [
+        {
+          "text": "Everyone thinks the test is hard. Actually, it is quite easy.",
+          "meanings": {
+            "hi": "सब सोचते हैं कि टेस्ट कठिन है। असल में यह काफ़ी आसान है।"
+          }
+        },
+        {
+          "text": "Actually, I am not from Delhi. I am from Lucknow.",
+          "meanings": {
+            "hi": "असल में, मैं दिल्ली का नहीं हूँ। मैं लखनऊ का हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "openconv.ph.to_be_honest",
+      "type": "phrase",
+      "text": "To be honest,",
+      "pos": "phrase",
+      "gloss": "a phrase before you say what you really think",
+      "meanings": {
+        "hi": "सच कहूँ तो,"
+      },
+      "examples": [
+        {
+          "text": "To be honest, I was very nervous before the interview.",
+          "meanings": {
+            "hi": "सच कहूँ तो, इंटरव्यू से पहले मैं बहुत घबराया हुआ था।"
+          }
+        },
+        {
+          "text": "To be honest, I do not like early morning classes.",
+          "meanings": {
+            "hi": "सच कहूँ तो, मुझे सुबह की क्लास पसंद नहीं।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "openconv.ph.by_the_way",
+      "type": "phrase",
+      "text": "By the way,",
+      "pos": "phrase",
+      "gloss": "a phrase to add a new, small topic",
+      "meanings": {
+        "hi": "वैसे,"
+      },
+      "examples": [
+        {
+          "text": "Thanks for the notes. By the way, are you free on Sunday?",
+          "meanings": {
+            "hi": "नोट्स के लिए शुक्रिया। वैसे, क्या आप रविवार को खाली हैं?"
+          }
+        },
+        {
+          "text": "By the way, did you finish the assignment?",
+          "meanings": {
+            "hi": "वैसे, क्या आपने असाइनमेंट पूरा कर लिया?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "openconv.ph.as_far_as_i_know",
+      "type": "phrase",
+      "text": "As far as I know,",
+      "pos": "phrase",
+      "gloss": "say what you think is true but are not sure",
+      "meanings": {
+        "hi": "जहाँ तक मुझे पता है,"
+      },
+      "examples": [
+        {
+          "text": "As far as I know, the bus leaves at seven.",
+          "meanings": {
+            "hi": "जहाँ तक मुझे पता है, बस सात बजे चलती है।"
+          }
+        },
+        {
+          "text": "As far as I know, the office is closed on Sundays.",
+          "meanings": {
+            "hi": "जहाँ तक मुझे पता है, दफ़्तर रविवार को बंद रहता है।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "openconv.ph.for_example",
+      "type": "phrase",
+      "text": "For example,",
+      "pos": "phrase",
+      "gloss": "a phrase to give an example",
+      "meanings": {
+        "hi": "उदाहरण के लिए,"
+      },
+      "examples": [
+        {
+          "text": "I like outdoor sports. For example, I play cricket every Sunday.",
+          "meanings": {
+            "hi": "मुझे बाहर के खेल पसंद हैं। उदाहरण के लिए, मैं हर रविवार क्रिकेट खेलता हूँ।"
+          }
+        },
+        {
+          "text": "Many cities have good food. For example, Lucknow is famous for kebabs.",
+          "meanings": {
+            "hi": "कई शहरों में अच्छा खाना मिलता है। उदाहरण के लिए, लखनऊ कबाब के लिए मशहूर है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "openconv.ph.on_the_other_hand",
+      "type": "phrase",
+      "text": "On the other hand,",
+      "pos": "phrase",
+      "gloss": "a phrase to show a different side",
+      "meanings": {
+        "hi": "दूसरी तरफ़,"
+      },
+      "examples": [
+        {
+          "text": "Cities have more jobs. On the other hand, they are very crowded.",
+          "meanings": {
+            "hi": "शहरों में ज़्यादा नौकरियाँ हैं। दूसरी तरफ़, वहाँ बहुत भीड़ है।"
+          }
+        },
+        {
+          "text": "Online classes save time. On the other hand, they can feel lonely.",
+          "meanings": {
+            "hi": "ऑनलाइन क्लास समय बचाती है। दूसरी तरफ़, उनमें अकेलापन लग सकता है।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "openconv.ph.in_my_opinion",
+      "type": "phrase",
+      "text": "In my opinion,",
+      "pos": "phrase",
+      "gloss": "a phrase to give your own view",
+      "meanings": {
+        "hi": "मेरी राय में,"
+      },
+      "examples": [
+        {
+          "text": "In my opinion, online classes are useful for working people.",
+          "meanings": {
+            "hi": "मेरी राय में, ऑनलाइन क्लास काम करने वाले लोगों के लिए उपयोगी हैं।"
+          }
+        },
+        {
+          "text": "In my opinion, the metro is better than the bus.",
+          "meanings": {
+            "hi": "मेरी राय में, मेट्रो बस से बेहतर है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "openconv.ph.that_reminds_me",
+      "type": "phrase",
+      "text": "That reminds me of",
+      "pos": "phrase",
+      "gloss": "connect what you hear to a memory",
+      "meanings": {
+        "hi": "इससे मुझे याद आया"
+      },
+      "examples": [
+        {
+          "text": "That reminds me of my first day at college.",
+          "meanings": {
+            "hi": "इससे मुझे कॉलेज का पहला दिन याद आया।"
+          }
+        },
+        {
+          "text": "That reminds me of a funny trip with my cousins.",
+          "meanings": {
+            "hi": "इससे मुझे अपने चचेरे भाई-बहनों के साथ एक मज़ेदार यात्रा याद आई।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "openconv.ph.what_is_more",
+      "type": "phrase",
+      "text": "What's more,",
+      "pos": "phrase",
+      "gloss": "a phrase to add another good point",
+      "meanings": {
+        "hi": "इतना ही नहीं,"
+      },
+      "examples": [
+        {
+          "text": "The course is cheap. What's more, it has a free trial.",
+          "meanings": {
+            "hi": "कोर्स सस्ता है। इतना ही नहीं, उसमें मुफ़्त ट्रायल भी है।"
+          }
+        },
+        {
+          "text": "The hotel is clean. What's more, breakfast is free.",
+          "meanings": {
+            "hi": "होटल साफ़ है। इतना ही नहीं, नाश्ता भी मुफ़्त है।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "openconv.ph.after_that",
+      "type": "phrase",
+      "text": "After that,",
+      "pos": "phrase",
+      "gloss": "a phrase to say what happened next",
+      "meanings": {
+        "hi": "उसके बाद,"
+      },
+      "examples": [
+        {
+          "text": "First I made tea. After that, I called my friend.",
+          "meanings": {
+            "hi": "पहले मैंने चाय बनाई। उसके बाद मैंने अपने दोस्त को फ़ोन किया।"
+          }
+        },
+        {
+          "text": "We visited the fort. After that, we had lunch near the lake.",
+          "meanings": {
+            "hi": "हमने क़िला देखा। उसके बाद हमने झील के पास दोपहर का खाना खाया।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "openconv.ph.the_reason_is",
+      "type": "phrase",
+      "text": "The reason is that",
+      "pos": "phrase",
+      "gloss": "a phrase to explain why",
+      "meanings": {
+        "hi": "वजह यह है कि"
+      },
+      "examples": [
+        {
+          "text": "I am learning English. The reason is that I want a better job.",
+          "meanings": {
+            "hi": "मैं अंग्रेज़ी सीख रहा हूँ। वजह यह है कि मुझे बेहतर नौकरी चाहिए।"
+          }
+        },
+        {
+          "text": "The reason is that the train was two hours late.",
+          "meanings": {
+            "hi": "वजह यह है कि ट्रेन दो घंटे देर से थी।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "openconv.ph.what_i_want_to_say",
+      "type": "phrase",
+      "text": "What I want to say is",
+      "pos": "phrase",
+      "gloss": "introduce your main point",
+      "meanings": {
+        "hi": "मैं यह कहना चाहता/चाहती हूँ कि"
+      },
+      "examples": [
+        {
+          "text": "What I want to say is that practice matters more than marks.",
+          "meanings": {
+            "hi": "मैं यह कहना चाहता हूँ कि अभ्यास अंकों से ज़्यादा मायने रखता है।"
+          }
+        },
+        {
+          "text": "What I want to say is that I need one more day.",
+          "meanings": {
+            "hi": "मैं यह कहना चाहता हूँ कि मुझे एक दिन और चाहिए।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "openconv.ph.if_i_remember",
+      "type": "phrase",
+      "text": "If I remember correctly,",
+      "pos": "phrase",
+      "gloss": "say you are not fully sure of a fact",
+      "meanings": {
+        "hi": "अगर मुझे ठीक याद है,"
+      },
+      "examples": [
+        {
+          "text": "If I remember correctly, the meeting is on Tuesday.",
+          "meanings": {
+            "hi": "अगर मुझे ठीक याद है, तो मीटिंग मंगलवार को है।"
+          }
+        },
+        {
+          "text": "If I remember correctly, we met at my cousin's wedding.",
+          "meanings": {
+            "hi": "अगर मुझे ठीक याद है, तो हम मेरे चचेरे भाई की शादी में मिले थे।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "openconv.ph.anyway",
+      "type": "phrase",
+      "text": "Anyway,",
+      "pos": "phrase",
+      "gloss": "a word to return to the main topic",
+      "meanings": {
+        "hi": "ख़ैर,"
+      },
+      "examples": [
+        {
+          "text": "That was a long story. Anyway, let us start the class.",
+          "meanings": {
+            "hi": "वह एक लंबी कहानी थी। ख़ैर, क्लास शुरू करते हैं।"
+          }
+        },
+        {
+          "text": "Anyway, I called to ask about the schedule.",
+          "meanings": {
+            "hi": "ख़ैर, मैंने समय-सारणी के बारे में पूछने के लिए फ़ोन किया था।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "openconv.ph.how_about_you",
+      "type": "phrase",
+      "text": "How about you?",
+      "pos": "phrase",
+      "gloss": "ask the other person the same question",
+      "meanings": {
+        "hi": "और आप?"
+      },
+      "examples": [
+        {
+          "text": "I like cricket. How about you?",
+          "meanings": {
+            "hi": "मुझे क्रिकेट पसंद है। और आप?"
+          }
+        },
+        {
+          "text": "I live near the station. How about you?",
+          "meanings": {
+            "hi": "मैं स्टेशन के पास रहता हूँ। और आप?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "openconv.ph.sorry_query",
+      "type": "phrase",
+      "text": "Sorry?",
+      "pos": "phrase",
+      "gloss": "a short way to ask someone to repeat",
+      "meanings": {
+        "hi": "जी? क्या कहा?"
+      },
+      "examples": [
+        {
+          "text": "Sorry? I did not catch that.",
+          "meanings": {
+            "hi": "जी? मैं समझ नहीं पाया।"
+          }
+        },
+        {
+          "text": "Sorry? Could you say the last part again?",
+          "meanings": {
+            "hi": "जी? क्या आप आख़िरी हिस्सा दोबारा कहेंगे?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "openconv.ph.first_of_all",
+      "type": "phrase",
+      "text": "First of all,",
+      "pos": "phrase",
+      "gloss": "a phrase to start a list of points",
+      "meanings": {
+        "hi": "सबसे पहले,"
+      },
+      "examples": [
+        {
+          "text": "First of all, thank you for giving me this chance to speak.",
+          "meanings": {
+            "hi": "सबसे पहले, मुझे बोलने का यह मौक़ा देने के लिए धन्यवाद।"
+          }
+        },
+        {
+          "text": "First of all, I will tell you about my family.",
+          "meanings": {
+            "hi": "सबसे पहले, मैं आपको अपने परिवार के बारे में बताऊँगा।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    }
+  ],
+  "patterns": [],
+  "listening": [
+    {
+      "id": "openconv.l.clinic_visit",
+      "title": {
+        "en": "At the clinic reception"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Good morning. Do you have an appointment?"
+        },
+        {
+          "speaker": "B",
+          "text": "No, but I have a fever and a bad headache since yesterday."
+        },
+        {
+          "speaker": "A",
+          "text": "I see. The doctor can see you at eleven. Could you fill in this form?"
+        },
+        {
+          "speaker": "B",
+          "text": "Sure. Sorry, how do you spell the doctor's name?"
+        },
+        {
+          "speaker": "A",
+          "text": "It is R-A-O. The clinic closes at one, so please be here on time."
+        },
+        {
+          "speaker": "B",
+          "text": "Thank you. I will wait outside."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "openconv.l.clinic_visit.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "When can the doctor see the patient?"
+          },
+          "options": [
+            "At eleven",
+            "At one",
+            "At nine"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "openconv.l.clinic_visit.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "How long has the patient been ill?"
+          },
+          "options": [
+            "Since yesterday",
+            "For a week",
+            "Since this morning"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "openconv.l.clinic_visit.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "Why does A say, \"Please be here on time\"?"
+          },
+          "options": [
+            "The clinic closes at one.",
+            "The doctor is very strict.",
+            "The form is long."
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "openconv.l.shop_return",
+      "title": {
+        "en": "Returning a shirt"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Excuse me, I bought this shirt yesterday. It is too small for me."
+        },
+        {
+          "speaker": "B",
+          "text": "Do you have the bill?"
+        },
+        {
+          "speaker": "A",
+          "text": "Yes, here it is. I paid four hundred rupees by UPI."
+        },
+        {
+          "speaker": "B",
+          "text": "I can give you a bigger size, or I can give you a credit note."
+        },
+        {
+          "speaker": "A",
+          "text": "To be honest, I prefer a bigger size. Is the medium available?"
+        },
+        {
+          "speaker": "B",
+          "text": "Let me check. Yes, we have one. Please try it on."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "openconv.l.shop_return.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Why does the customer return the shirt?"
+          },
+          "options": [
+            "It is too small.",
+            "It is too long.",
+            "It is the wrong colour."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "openconv.l.shop_return.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "How did the customer pay?"
+          },
+          "options": [
+            "By UPI",
+            "In cash",
+            "By card"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "openconv.l.shop_return.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What does the customer prefer?"
+          },
+          "options": [
+            "A bigger size",
+            "A credit note",
+            "A refund"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "openconv.l.ticket_counter",
+      "title": {
+        "en": "At the ticket counter"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "One ticket to Pune for tomorrow morning, please."
+        },
+        {
+          "speaker": "B",
+          "text": "The morning train is full. There is one at two in the afternoon."
+        },
+        {
+          "speaker": "A",
+          "text": "Is there any other option? I have an interview at four."
+        },
+        {
+          "speaker": "B",
+          "text": "There is a bus at seven in the morning. It takes about four hours."
+        },
+        {
+          "speaker": "A",
+          "text": "Then I will take the bus. Where does it leave from?"
+        },
+        {
+          "speaker": "B",
+          "text": "From the bus stand, behind the station. Please come fifteen minutes early."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "openconv.l.ticket_counter.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Where does the passenger want to go?"
+          },
+          "options": [
+            "Pune",
+            "Patna",
+            "Panaji"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "openconv.l.ticket_counter.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "Why does the passenger not take the afternoon train?"
+          },
+          "options": [
+            "He has an interview at four.",
+            "The train is cancelled.",
+            "It is too expensive."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "openconv.l.ticket_counter.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What will the passenger do?"
+          },
+          "options": [
+            "Take the seven o'clock bus",
+            "Wait for the two o'clock train",
+            "Cancel the trip"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "openconv.l.hotel_checkin",
+      "title": {
+        "en": "Checking in at a hotel"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Good evening. I have a booking for two nights under the name Verma."
+        },
+        {
+          "speaker": "B",
+          "text": "Welcome. May I see your ID card, please?"
+        },
+        {
+          "speaker": "A",
+          "text": "Here you are. Is breakfast included?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, from seven to ten. Your room is on the second floor, number two-oh-six."
+        },
+        {
+          "speaker": "A",
+          "text": "Thank you. Could you tell me where the lift is?"
+        },
+        {
+          "speaker": "B",
+          "text": "It is on your left, next to the stairs. Enjoy your stay."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "openconv.l.hotel_checkin.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "How long is the guest staying?"
+          },
+          "options": [
+            "Two nights",
+            "Two weeks",
+            "One night"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "openconv.l.hotel_checkin.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What is the room number?"
+          },
+          "options": [
+            "206",
+            "602",
+            "216"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "openconv.l.hotel_checkin.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "Where is the lift?"
+          },
+          "options": [
+            "On the left, next to the stairs",
+            "On the right, near the door",
+            "Behind the desk"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "openconv.l.weekend_chat",
+      "title": {
+        "en": "Two friends chat about the weekend"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Hi Rohan! What did you do last weekend?"
+        },
+        {
+          "speaker": "B",
+          "text": "Well, I went sightseeing with my cousins. How about you?"
+        },
+        {
+          "speaker": "A",
+          "text": "I stayed at home and, you know, revised for the test."
+        },
+        {
+          "speaker": "B",
+          "text": "Really? That reminds me, I must start revising too."
+        },
+        {
+          "speaker": "A",
+          "text": "By the way, are you free on Sunday? We can study together."
+        },
+        {
+          "speaker": "B",
+          "text": "Sure. Let me think... yes, in the afternoon."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "openconv.l.weekend_chat.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "What did Rohan do last weekend?"
+          },
+          "options": [
+            "He went sightseeing.",
+            "He studied at home.",
+            "He watched a film."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "openconv.l.weekend_chat.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What did A do?"
+          },
+          "options": [
+            "Revised for a test",
+            "Went to the market",
+            "Played cricket"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "openconv.l.weekend_chat.q3",
+          "type": "gist",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What do they decide?"
+          },
+          "options": [
+            "To study together on Sunday afternoon",
+            "To meet on Sunday night",
+            "To skip the test"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "openconv.l.college_nervous",
+      "title": {
+        "en": "Before a college presentation"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Are you ready for the presentation?"
+        },
+        {
+          "speaker": "B",
+          "text": "To be honest, I feel nervous. I always make mistakes when I speak in front of people."
+        },
+        {
+          "speaker": "A",
+          "text": "Everyone does. First of all, speak slowly. After that, look at one friendly face."
+        },
+        {
+          "speaker": "B",
+          "text": "Good idea. I have practised three times at home."
+        },
+        {
+          "speaker": "A",
+          "text": "Then you will be fine. The reason is that you know the subject very well."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "openconv.l.college_nervous.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "How does B feel?"
+          },
+          "options": [
+            "Nervous",
+            "Angry",
+            "Sleepy"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "openconv.l.college_nervous.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What is A's first advice?"
+          },
+          "options": [
+            "Speak slowly",
+            "Read the slides",
+            "Skip the questions"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "openconv.l.college_nervous.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "Why does A think B will be fine?"
+          },
+          "options": [
+            "B knows the subject well.",
+            "B has a friend in the class.",
+            "B will go first."
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "openconv.l.work_deadline_chat",
+      "title": {
+        "en": "A chat about a deadline"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Hi Neha, did you finish the report?"
+        },
+        {
+          "speaker": "B",
+          "text": "Not yet. As far as I know, the deadline is Friday, but I need two more days."
+        },
+        {
+          "speaker": "A",
+          "text": "What's more, the manager is travelling on Friday, I think."
+        },
+        {
+          "speaker": "B",
+          "text": "Oh, if I remember correctly, he said he would check mails on Saturday."
+        },
+        {
+          "speaker": "A",
+          "text": "Then you could send it on Saturday morning and explain the reason."
+        },
+        {
+          "speaker": "B",
+          "text": "Good point. Anyway, I will tell my colleague today."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "openconv.l.work_deadline_chat.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "What does Neha still need to finish?"
+          },
+          "options": [
+            "The report",
+            "The ticket",
+            "The presentation"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "openconv.l.work_deadline_chat.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "When will the manager check mails?"
+          },
+          "options": [
+            "On Saturday",
+            "On Friday",
+            "On Sunday"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "openconv.l.work_deadline_chat.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What does A suggest?"
+          },
+          "options": [
+            "Send it on Saturday and explain",
+            "Ask for a new job",
+            "Send it tonight without checking"
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "openconv.s.my_day",
+      "tier": "support",
+      "prompt": {
+        "en": "Talk about a normal day in your life. Say what you do in the morning, afternoon and evening."
+      },
+      "frames": [
+        "Well, I usually ___.",
+        "After that, I ___.",
+        "How about you?"
+      ],
+      "targetItemIds": [
+        "openconv.v.routine",
+        "openconv.ph.well",
+        "openconv.ph.after_that",
+        "openconv.ph.how_about_you"
+      ],
+      "targetPatternIds": [],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "openconv.s.favourite_trip",
+      "tier": "support",
+      "prompt": {
+        "en": "Tell me about a place you visited. Where did you go, who went with you and what did you like?"
+      },
+      "frames": [
+        "I went to ___ with ___.",
+        "The journey was ___.",
+        "What I liked was ___."
+      ],
+      "targetItemIds": [
+        "openconv.v.journey",
+        "openconv.v.destination",
+        "openconv.v.sightseeing"
+      ],
+      "targetPatternIds": [],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "openconv.s.my_subject",
+      "tier": "support",
+      "prompt": {
+        "en": "Tell me about a subject you like or an assignment you have. Say why it is interesting."
+      },
+      "frames": [
+        "My favourite subject is ___.",
+        "The reason is that ___.",
+        "I revise ___."
+      ],
+      "targetItemIds": [
+        "openconv.v.subject",
+        "openconv.v.assignment",
+        "openconv.v.revise",
+        "openconv.ph.the_reason_is"
+      ],
+      "targetPatternIds": [],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "openconv.s.my_job",
+      "tier": "support",
+      "prompt": {
+        "en": "Describe your work or your future job. What do you do, and who do you work with?"
+      },
+      "frames": [
+        "I work as ___.",
+        "My colleagues are ___.",
+        "My responsibility is ___."
+      ],
+      "targetItemIds": [
+        "openconv.v.colleague",
+        "openconv.v.responsibility",
+        "openconv.v.deadline"
+      ],
+      "targetPatternIds": [],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "openconv.s.why_english",
+      "tier": "support",
+      "prompt": {
+        "en": "Why do you want to improve your English? Give two reasons."
+      },
+      "frames": [
+        "I want to improve my English because ___.",
+        "First of all, ___."
+      ],
+      "targetItemIds": [
+        "openconv.v.improve",
+        "openconv.v.practise",
+        "openconv.ph.first_of_all"
+      ],
+      "targetPatternIds": [],
+      "expectedTurns": 3,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "openconv.s.festival_talk",
+      "tier": "core",
+      "prompt": {
+        "en": "Tell me about a festival you like. What do people do, what do you eat and what do you remember about it?"
+      },
+      "frames": [],
+      "targetItemIds": [
+        "openconv.v.festival",
+        "openconv.ph.that_reminds_me",
+        "openconv.ph.for_example"
+      ],
+      "targetPatternIds": [],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "openconv.s.plan_trip",
+      "tier": "core",
+      "prompt": {
+        "en": "Plan a short trip with a friend. Decide on the destination, the journey and one thing to do there."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "openconv.v.destination",
+        "openconv.v.journey",
+        "openconv.v.tourist",
+        "openconv.v.sightseeing"
+      ],
+      "targetPatternIds": [],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "openconv.s.workplace_story",
+      "tier": "core",
+      "prompt": {
+        "en": "Tell me about a time when you worked with a colleague or a group to meet a deadline. What happened?"
+      },
+      "frames": [],
+      "targetItemIds": [
+        "openconv.v.deadline",
+        "openconv.v.colleague",
+        "openconv.ph.after_that",
+        "openconv.ph.to_be_honest"
+      ],
+      "targetPatternIds": [],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "openconv.s.exam_prep",
+      "tier": "core",
+      "prompt": {
+        "en": "How do you prepare for an exam or an interview? Give two or three steps and say why they help."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "openconv.v.revise",
+        "openconv.v.practise",
+        "openconv.v.nervous",
+        "openconv.ph.first_of_all"
+      ],
+      "targetPatternIds": [],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "openconv.s.mistake_story",
+      "tier": "core",
+      "prompt": {
+        "en": "Tell me about a mistake you made and what you learnt from it."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "openconv.v.mistake",
+        "openconv.v.improve",
+        "openconv.ph.i_mean"
+      ],
+      "targetPatternIds": [],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "openconv.s.city_village",
+      "tier": "stretch",
+      "prompt": {
+        "en": "Is it better to live in a city or in a village? Give your opinion, two reasons and one example."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "openconv.v.commute",
+        "openconv.ph.in_my_opinion",
+        "openconv.ph.on_the_other_hand",
+        "openconv.ph.for_example"
+      ],
+      "targetPatternIds": [],
+      "expectedTurns": 6,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "openconv.s.travel_problem",
+      "tier": "stretch",
+      "prompt": {
+        "en": "Tell me about a travel problem you had or can imagine, and explain how you solved it."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "openconv.v.journey",
+        "openconv.v.destination",
+        "openconv.ph.by_the_way",
+        "openconv.ph.what_is_more"
+      ],
+      "targetPatternIds": [],
+      "expectedTurns": 6,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "openconv.s.dream_job",
+      "tier": "stretch",
+      "prompt": {
+        "en": "Describe your dream job. Explain what the job is, what skills you need and what you will do to get a promotion one day."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "openconv.v.promotion",
+        "openconv.v.responsibility",
+        "openconv.v.improve",
+        "openconv.ph.what_i_want_to_say"
+      ],
+      "targetPatternIds": [],
+      "expectedTurns": 6,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "openconv.s.online_classroom",
+      "tier": "stretch",
+      "prompt": {
+        "en": "Do you prefer studying online or in a classroom? Give both sides and then decide."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "openconv.v.subject",
+        "openconv.v.attend",
+        "openconv.ph.on_the_other_hand",
+        "openconv.ph.in_my_opinion"
+      ],
+      "targetPatternIds": [],
+      "expectedTurns": 6,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "openconv.s.free_chat_five",
+      "tier": "stretch",
+      "prompt": {
+        "en": "Have a free five-minute chat with me. I will ask about your day, your goals and one story. Use fillers and linking words naturally, and say \"Sorry?\" if you need to."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "openconv.ph.well",
+        "openconv.ph.actually",
+        "openconv.ph.anyway",
+        "openconv.ph.sorry_query",
+        "openconv.ph.as_far_as_i_know"
+      ],
+      "targetPatternIds": [],
+      "expectedTurns": 8,
+      "pronunciationFocus": null
+    }
+  ],
+  "roleplays": [
+    {
+      "id": "openconv.r.clinic",
+      "title": {
+        "en": "At the clinic reception"
+      },
+      "aiRole": "clinic receptionist",
+      "learnerRole": "patient",
+      "situation": {
+        "en": "You feel unwell and go to a clinic without an appointment. Explain your problem and arrange to see the doctor.",
+        "hi": "आपकी तबीयत ठीक नहीं है और आप बिना अपॉइंटमेंट क्लिनिक जाते हैं। अपनी परेशानी बताइए और डॉक्टर से मिलने की व्यवस्था कीजिए।"
+      },
+      "goalTags": [
+        "daily",
+        "confidence"
+      ],
+      "openingLine": "Good morning. How can I help you today?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The doctor is busy for an hour, and you have a meeting later."
+          }
+        }
+      },
+      "objectives": [
+        "explain your symptoms and how long you have had them",
+        "ask when the doctor can see you",
+        "check the clinic timing"
+      ]
+    },
+    {
+      "id": "openconv.r.shop",
+      "title": {
+        "en": "Returning or changing something in a shop"
+      },
+      "aiRole": "shop assistant",
+      "learnerRole": "customer",
+      "situation": {
+        "en": "You bought something that does not fit or does not work. Ask politely for a change or a refund.",
+        "hi": "आपने कोई चीज़ ख़रीदी जो ठीक नहीं बैठती या चलती नहीं। विनम्रता से बदलने या पैसे वापस करने को कहिए।"
+      },
+      "goalTags": [
+        "daily"
+      ],
+      "openingLine": "Hello, welcome. Can I help you with something?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The shop has no refund policy, only exchange, and the size you want is out of stock."
+          }
+        }
+      },
+      "objectives": [
+        "say what the problem is",
+        "show the bill and ask for a change or refund",
+        "agree on the solution"
+      ]
+    },
+    {
+      "id": "openconv.r.ticket",
+      "title": {
+        "en": "At the ticket counter"
+      },
+      "aiRole": "ticket clerk",
+      "learnerRole": "passenger",
+      "situation": {
+        "en": "You need a ticket for tomorrow, but your first choice is full. Find another option.",
+        "hi": "आपको कल का टिकट चाहिए, पर आपकी पहली पसंद भरी हुई है। कोई और विकल्प ढूँढ़िए।"
+      },
+      "goalTags": [
+        "travel",
+        "daily"
+      ],
+      "openingLine": "Yes, please. Where would you like to go?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The only option leaves one hour earlier than you planned."
+          }
+        }
+      },
+      "objectives": [
+        "ask for a ticket and a time",
+        "ask for another option when it is full",
+        "check the departure place and time"
+      ]
+    },
+    {
+      "id": "openconv.r.hotel",
+      "title": {
+        "en": "Checking in and solving a problem at a hotel"
+      },
+      "aiRole": "hotel receptionist",
+      "learnerRole": "guest",
+      "situation": {
+        "en": "You arrive at a hotel late in the evening. Check in and ask for a different room because of a problem.",
+        "hi": "आप रात को देर से होटल पहुँचते हैं। चेक-इन कीजिए और किसी समस्या की वजह से दूसरा कमरा माँगिए।"
+      },
+      "goalTags": [
+        "travel",
+        "confidence"
+      ],
+      "openingLine": "Good evening, sir. Welcome. Do you have a booking?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The receptionist can offer a new room only after one hour."
+          }
+        }
+      },
+      "objectives": [
+        "give your booking details",
+        "explain the problem with the room",
+        "ask about breakfast and the lift"
+      ]
+    },
+    {
+      "id": "openconv.r.goal_job",
+      "title": {
+        "en": "A short job interview"
+      },
+      "aiRole": "interviewer",
+      "learnerRole": "candidate",
+      "situation": {
+        "en": "You are at a job interview for an office job. Talk about yourself, your skills and why you want the job.",
+        "hi": "आप किसी दफ़्तर की नौकरी के इंटरव्यू में हैं। अपने बारे में, अपने हुनर के बारे में और इस नौकरी की चाह के बारे में बात कीजिए।"
+      },
+      "goalTags": [
+        "work",
+        "confidence"
+      ],
+      "openingLine": "Good morning. Please sit down. Tell me a little about yourself.",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The interviewer asks about a mistake you made at work or in college."
+          }
+        }
+      },
+      "objectives": [
+        "introduce yourself in four or five sentences",
+        "give one strength with an example",
+        "explain why you want the job"
+      ]
+    },
+    {
+      "id": "openconv.r.goal_travel",
+      "title": {
+        "en": "Planning a trip with a friend"
+      },
+      "aiRole": "friend",
+      "learnerRole": "you",
+      "situation": {
+        "en": "You and a friend plan a three-day trip. Choose a destination, a budget and things to do.",
+        "hi": "आप और आपका दोस्त तीन दिन की यात्रा की योजना बनाते हैं। गंतव्य, बजट और घूमने की चीज़ें चुनिए।"
+      },
+      "goalTags": [
+        "travel",
+        "daily"
+      ],
+      "openingLine": "Hey! So, where should we go for our trip?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "Your friend suddenly says the budget is half of what you expected."
+          }
+        }
+      },
+      "objectives": [
+        "suggest a destination and a reason",
+        "talk about cost and transport",
+        "agree on a plan"
+      ]
+    },
+    {
+      "id": "openconv.r.goal_study",
+      "title": {
+        "en": "Talking to a teacher about your studies"
+      },
+      "aiRole": "teacher",
+      "learnerRole": "student",
+      "situation": {
+        "en": "You meet your teacher to ask for help with a subject and more time for an assignment.",
+        "hi": "आप अपने शिक्षक से किसी विषय में मदद और असाइनमेंट के लिए कुछ और समय माँगने जाते हैं।"
+      },
+      "goalTags": [
+        "study"
+      ],
+      "openingLine": "Hello. You wanted to see me. What is the matter?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The teacher says the deadline cannot change, but she can give a short extra class."
+          }
+        }
+      },
+      "objectives": [
+        "explain which subject is difficult",
+        "ask for extra time politely",
+        "say how you will revise"
+      ]
+    },
+    {
+      "id": "openconv.r.goal_daily",
+      "title": {
+        "en": "Chatting with a new neighbour"
+      },
+      "aiRole": "new neighbour",
+      "learnerRole": "you",
+      "situation": {
+        "en": "A new neighbour moves in. Introduce yourself, talk about the area and offer help.",
+        "hi": "आपके यहाँ एक नए पड़ोसी आते हैं। अपना परिचय दीजिए, इलाके के बारे में बताइए और मदद की पेशकश कीजिए।"
+      },
+      "goalTags": [
+        "daily",
+        "confidence"
+      ],
+      "openingLine": "Hi! We just moved in yesterday. I am still learning about this area.",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The neighbour mentions a problem with the water supply and asks what to do."
+          }
+        }
+      },
+      "objectives": [
+        "introduce yourself and ask a few questions",
+        "give two useful tips about the area",
+        "offer help or invite them for chai"
+      ]
+    },
+    {
+      "id": "openconv.r.new_people",
+      "title": {
+        "en": "Meeting new people at an event"
+      },
+      "aiRole": "person you have just met",
+      "learnerRole": "you",
+      "situation": {
+        "en": "You are at a wedding or a college event and meet someone new. Keep the conversation going for a few minutes.",
+        "hi": "आप शादी या कॉलेज के किसी कार्यक्रम में किसी नए व्यक्ति से मिलते हैं। कुछ मिनट बातचीत चलाए रखिए।"
+      },
+      "goalTags": [
+        "confidence",
+        "daily"
+      ],
+      "openingLine": "Hello! I do not think we have met. I am a friend of the family.",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The other person speaks fast, so you must ask them to repeat."
+          }
+        }
+      },
+      "objectives": [
+        "ask open questions and show interest",
+        "use fillers and linking phrases naturally",
+        "repair the conversation if you do not understand"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "openconv.x.vs1",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.routine"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"routine\"."
+      },
+      "options": [
+        "a duty that you must do",
+        "the things you do every day",
+        "something you enjoy in free time",
+        "visiting famous places as a visitor"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"routine\" means the things you do every day.",
+        "hi": "\"routine\" का मतलब है दिनचर्या।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.vc2",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.routine"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "My morning ___ starts with a cup of chai.",
+      "options": [
+        "routine",
+        "robot",
+        "rumour",
+        "routing"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: My morning routine starts with a cup of chai.",
+        "hi": "मेरी सुबह की दिनचर्या एक कप चाय से शुरू होती है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.vs3",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.routine"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "good",
+        "routine",
+        "on",
+        "finish",
+        "me",
+        "work",
+        "time.",
+        "my",
+        "A",
+        "helps"
+      ],
+      "answer": [
+        8,
+        0,
+        1,
+        9,
+        4,
+        3,
+        7,
+        5,
+        2,
+        6
+      ],
+      "explain": {
+        "en": "Correct sentence: A good routine helps me finish my work on time.",
+        "hi": "अच्छी दिनचर्या मुझे अपना काम समय पर पूरा करने में मदद करती है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.vs4",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.festival"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"festival\"."
+      },
+      "options": [
+        "the last time to finish a task",
+        "a task given by a teacher",
+        "a special time of celebration",
+        "a trip from one place to another"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"festival\" means a special time of celebration.",
+        "hi": "\"festival\" का मतलब है त्योहार।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.vc5",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.festival"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Diwali is my favourite ___ of the year.",
+      "options": [
+        "festive",
+        "festival",
+        "forest",
+        "factory"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: Diwali is my favourite festival of the year.",
+        "hi": "दिवाली साल का मेरा पसंदीदा त्योहार है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.vs6",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.festival"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "home",
+        "at",
+        "festival.",
+        "during",
+        "meets",
+        "Our",
+        "whole",
+        "the",
+        "family"
+      ],
+      "answer": [
+        5,
+        6,
+        8,
+        4,
+        1,
+        0,
+        3,
+        7,
+        2
+      ],
+      "explain": {
+        "en": "Correct sentence: Our whole family meets at home during the festival.",
+        "hi": "त्योहार के दौरान हमारा पूरा परिवार घर पर मिलता है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.vs7",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.commute"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"commute\"."
+      },
+      "options": [
+        "the place you are travelling to",
+        "a person you work with",
+        "a topic you study at college",
+        "the daily trip to work or college"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"commute\" means the daily trip to work or college.",
+        "hi": "\"commute\" का मतलब है रोज़ का आना-जाना।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vc8",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.commute"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "My ___ to the office takes forty minutes by metro.",
+      "options": [
+        "community",
+        "command",
+        "commute",
+        "comment"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: My commute to the office takes forty minutes by metro.",
+        "hi": "दफ़्तर तक मेरा रोज़ का आना-जाना मेट्रो से चालीस मिनट का है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vs9",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.commute"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "evening.",
+        "by",
+        "makes",
+        "long",
+        "commute",
+        "tired",
+        "me",
+        "A"
+      ],
+      "answer": [
+        7,
+        3,
+        4,
+        2,
+        6,
+        5,
+        1,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: A long commute makes me tired by evening.",
+        "hi": "लंबा आना-जाना शाम तक मुझे थका देता है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vs10",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.hobby"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"hobby\"."
+      },
+      "options": [
+        "a person who travels for pleasure",
+        "a move to a higher job",
+        "to read your notes again before a test",
+        "something you enjoy in free time"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"hobby\" means something you enjoy in free time.",
+        "hi": "\"hobby\" का मतलब है शौक।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.vc11",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.hobby"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Cooking is my ___ on weekends.",
+      "options": [
+        "hobby",
+        "hospital",
+        "honey",
+        "hunger"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: Cooking is my hobby on weekends.",
+        "hi": "सप्ताहांत में खाना बनाना मेरा शौक है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.vs12",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.hobby"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "have",
+        "makes",
+        "that",
+        "relax?",
+        "you",
+        "hobby",
+        "a",
+        "you",
+        "Do"
+      ],
+      "answer": [
+        8,
+        4,
+        0,
+        6,
+        5,
+        2,
+        1,
+        7,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: Do you have a hobby that makes you relax?",
+        "hi": "क्या आपका कोई ऐसा शौक है जिससे आपको आराम मिलता है?"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.vs13",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.journey"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"journey\"."
+      },
+      "options": [
+        "a duty that you must do",
+        "to be present at a class or event",
+        "a trip from one place to another",
+        "visiting famous places as a visitor"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"journey\" means a trip from one place to another.",
+        "hi": "\"journey\" का मतलब है यात्रा, सफ़र।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vc14",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.journey"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The ___ from Delhi to Jaipur takes five hours.",
+      "options": [
+        "joy",
+        "jungle",
+        "jacket",
+        "journey"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: The journey from Delhi to Jaipur takes five hours.",
+        "hi": "दिल्ली से जयपुर का सफ़र पाँच घंटे का है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vs15",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.journey"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "the",
+        "We",
+        "the",
+        "journey",
+        "enjoyed",
+        "was",
+        "because",
+        "beautiful.",
+        "view"
+      ],
+      "answer": [
+        1,
+        4,
+        2,
+        3,
+        6,
+        0,
+        8,
+        5,
+        7
+      ],
+      "explain": {
+        "en": "Correct sentence: We enjoyed the journey because the view was beautiful.",
+        "hi": "हमें सफ़र अच्छा लगा क्योंकि नज़ारा बहुत सुंदर था।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vs16",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.destination"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"destination\"."
+      },
+      "options": [
+        "worried and a little afraid",
+        "the place you are travelling to",
+        "the last time to finish a task",
+        "a task given by a teacher"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"destination\" means the place you are travelling to.",
+        "hi": "\"destination\" का मतलब है गंतव्य, मंज़िल।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vc17",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.destination"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Goa is a popular ___ for young travellers.",
+      "options": [
+        "direction",
+        "dictionary",
+        "destination",
+        "decision"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: Goa is a popular destination for young travellers.",
+        "hi": "गोवा युवा यात्रियों के लिए एक लोकप्रिय गंतव्य है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vs18",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.destination"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "our",
+        "destination",
+        "at",
+        "We",
+        "late",
+        "night.",
+        "reached"
+      ],
+      "answer": [
+        3,
+        6,
+        0,
+        1,
+        4,
+        2,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: We reached our destination late at night.",
+        "hi": "हम रात को देर से अपनी मंज़िल पर पहुँचे।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vs19",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.tourist"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"tourist\"."
+      },
+      "options": [
+        "a person who travels for pleasure",
+        "a person you work with",
+        "a topic you study at college",
+        "to become better or make better"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"tourist\" means a person who travels for pleasure.",
+        "hi": "\"tourist\" का मतलब है पर्यटक।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vc20",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.tourist"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Many ___ visit the old fort every winter.",
+      "options": [
+        "tourists",
+        "tractors",
+        "tickets",
+        "trousers"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: Many tourists visit the old fort every winter.",
+        "hi": "हर सर्दी में कई पर्यटक पुराना क़िला देखने आते हैं।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vs21",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.tourist"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "for",
+        "to",
+        "The",
+        "asked",
+        "way",
+        "museum.",
+        "me",
+        "the",
+        "tourist",
+        "the"
+      ],
+      "answer": [
+        2,
+        8,
+        3,
+        6,
+        0,
+        9,
+        4,
+        1,
+        7,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: The tourist asked me for the way to the museum.",
+        "hi": "पर्यटक ने मुझसे संग्रहालय का रास्ता पूछा।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vs22",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.sightseeing"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"sightseeing\"."
+      },
+      "options": [
+        "to read your notes again before a test",
+        "to do something again to get better",
+        "visiting famous places as a visitor",
+        "a move to a higher job"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"sightseeing\" means visiting famous places as a visitor.",
+        "hi": "\"sightseeing\" का मतलब है घूमना-फिरना, दर्शनीय स्थल देखना।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.vc23",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.sightseeing"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "We went ___ in the old city all morning.",
+      "options": [
+        "sighting",
+        "sightseeing",
+        "sightsee",
+        "sight"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: We went sightseeing in the old city all morning.",
+        "hi": "हम सारी सुबह पुराने शहर में घूमते रहे।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.vs24",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.sightseeing"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "lake.",
+        "some",
+        "sightseeing",
+        "the",
+        "lunch,",
+        "After",
+        "we",
+        "near",
+        "planned"
+      ],
+      "answer": [
+        5,
+        4,
+        6,
+        8,
+        1,
+        2,
+        7,
+        3,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: After lunch, we planned some sightseeing near the lake.",
+        "hi": "दोपहर के खाने के बाद हमने झील के पास घूमने की योजना बनाई।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.vs25",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.deadline"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"deadline\"."
+      },
+      "options": [
+        "a duty that you must do",
+        "to be present at a class or event",
+        "something that you did wrong",
+        "the last time to finish a task"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"deadline\" means the last time to finish a task.",
+        "hi": "\"deadline\" का मतलब है समय-सीमा।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vc26",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.deadline"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The ___ for the report is Friday evening.",
+      "options": [
+        "headline",
+        "deadweight",
+        "deadline",
+        "deadly"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: The deadline for the report is Friday evening.",
+        "hi": "रिपोर्ट की समय-सीमा शुक्रवार शाम है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vs27",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.deadline"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "to",
+        "deadline.",
+        "I",
+        "the",
+        "meet",
+        "late",
+        "worked"
+      ],
+      "answer": [
+        2,
+        6,
+        5,
+        0,
+        4,
+        3,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: I worked late to meet the deadline.",
+        "hi": "मैंने समय-सीमा पूरी करने के लिए देर तक काम किया।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vs28",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.colleague"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"colleague\"."
+      },
+      "options": [
+        "a person you work with",
+        "a task given by a teacher",
+        "worried and a little afraid",
+        "a small word to start your answer"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"colleague\" means a person you work with.",
+        "hi": "\"colleague\" का मतलब है सहकर्मी।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vc29",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.colleague"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "My ___ helped me finish the presentation.",
+      "options": [
+        "college",
+        "collar",
+        "collage",
+        "colleague"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: My colleague helped me finish the presentation.",
+        "hi": "मेरे सहकर्मी ने प्रेज़ेंटेशन पूरा करने में मेरी मदद की।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vs30",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.colleague"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "day.",
+        "my",
+        "every",
+        "colleagues",
+        "have",
+        "with",
+        "lunch",
+        "I"
+      ],
+      "answer": [
+        7,
+        4,
+        6,
+        5,
+        1,
+        3,
+        2,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: I have lunch with my colleagues every day.",
+        "hi": "मैं हर दिन अपने सहकर्मियों के साथ दोपहर का खाना खाता हूँ।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vs31",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.promotion"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"promotion\"."
+      },
+      "options": [
+        "to become better or make better",
+        "say you need a moment to think",
+        "a move to a higher job",
+        "a topic you study at college"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"promotion\" means a move to a higher job.",
+        "hi": "\"promotion\" का मतलब है पदोन्नति।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.vc32",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.promotion"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "She got a ___ after two years in the bank.",
+      "options": [
+        "proportion",
+        "prohibition",
+        "procession",
+        "promotion"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: She got a promotion after two years in the bank.",
+        "hi": "बैंक में दो साल बाद उसे पदोन्नति मिली।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.vs33",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.promotion"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "and",
+        "promotion",
+        "money",
+        "more",
+        "A",
+        "means",
+        "responsibility.",
+        "more"
+      ],
+      "answer": [
+        4,
+        1,
+        5,
+        3,
+        2,
+        0,
+        7,
+        6
+      ],
+      "explain": {
+        "en": "Correct sentence: A promotion means more money and more responsibility.",
+        "hi": "पदोन्नति का मतलब है ज़्यादा वेतन और ज़्यादा ज़िम्मेदारी।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.vs34",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.responsibility"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"responsibility\"."
+      },
+      "options": [
+        "a filler that checks the listener is with you",
+        "a duty that you must do",
+        "to read your notes again before a test",
+        "to do something again to get better"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"responsibility\" means a duty that you must do.",
+        "hi": "\"responsibility\" का मतलब है ज़िम्मेदारी।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.vc35",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.responsibility"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Cleaning the lab is my ___ this week.",
+      "options": [
+        "responsible",
+        "responsibly",
+        "responsibility",
+        "responsive"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: Cleaning the lab is my responsibility this week.",
+        "hi": "इस हफ़्ते प्रयोगशाला की सफ़ाई मेरी ज़िम्मेदारी है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.vs36",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.responsibility"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "responsibility.",
+        "important",
+        "my",
+        "an",
+        "care",
+        "is",
+        "Taking",
+        "of",
+        "parents"
+      ],
+      "answer": [
+        6,
+        4,
+        7,
+        2,
+        8,
+        5,
+        3,
+        1,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: Taking care of my parents is an important responsibility.",
+        "hi": "माता-पिता की देखभाल करना एक अहम ज़िम्मेदारी है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.vs37",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.assignment"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"assignment\"."
+      },
+      "options": [
+        "a task given by a teacher",
+        "to be present at a class or event",
+        "something that you did wrong",
+        "a phrase to explain or correct what you said"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"assignment\" means a task given by a teacher.",
+        "hi": "\"assignment\" का मतलब है असाइनमेंट, गृहकार्य।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vc38",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.assignment"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Our teacher gave us a long ___ on climate change.",
+      "options": [
+        "assignation",
+        "assignment",
+        "assistant",
+        "assumption"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: Our teacher gave us a long assignment on climate change.",
+        "hi": "हमारे शिक्षक ने जलवायु परिवर्तन पर हमें एक लंबा असाइनमेंट दिया।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vs39",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.assignment"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "submit",
+        "this",
+        "must",
+        "Monday.",
+        "before",
+        "assignment",
+        "I"
+      ],
+      "answer": [
+        6,
+        2,
+        0,
+        1,
+        5,
+        4,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: I must submit this assignment before Monday.",
+        "hi": "मुझे यह असाइनमेंट सोमवार से पहले जमा करना है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vs40",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.subject"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"subject\"."
+      },
+      "options": [
+        "a small word to start your answer",
+        "a word to say what is really true",
+        "a topic you study at college",
+        "worried and a little afraid"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"subject\" means a topic you study at college.",
+        "hi": "\"subject\" का मतलब है विषय।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.vc41",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.subject"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Maths is my favourite ___ at college.",
+      "options": [
+        "subway",
+        "subject",
+        "surface",
+        "suggest"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: Maths is my favourite subject at college.",
+        "hi": "कॉलेज में गणित मेरा पसंदीदा विषय है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.vs42",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.subject"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "subject",
+        "most",
+        "Which",
+        "you",
+        "find",
+        "do",
+        "the",
+        "difficult?"
+      ],
+      "answer": [
+        2,
+        0,
+        5,
+        3,
+        4,
+        6,
+        1,
+        7
+      ],
+      "explain": {
+        "en": "Correct sentence: Which subject do you find the most difficult?",
+        "hi": "आपको कौन-सा विषय सबसे कठिन लगता है?"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.vs43",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.revise"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"revise\"."
+      },
+      "options": [
+        "to become better or make better",
+        "say you need a moment to think",
+        "a phrase before you say what you really think",
+        "to read your notes again before a test"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"revise\" means to read your notes again before a test.",
+        "hi": "\"revise\" का मतलब है दोहराना, दोबारा पढ़ना।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vc44",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.revise"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I need to ___ the chapters before the test.",
+      "options": [
+        "revive",
+        "rewind",
+        "revise",
+        "reverse"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: I need to revise the chapters before the test.",
+        "hi": "मुझे टेस्ट से पहले अध्यायों को दोहराना है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vs45",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.revise"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "evening.",
+        "Sunday",
+        "every",
+        "revise",
+        "together",
+        "We"
+      ],
+      "answer": [
+        5,
+        3,
+        4,
+        2,
+        1,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: We revise together every Sunday evening.",
+        "hi": "हम हर रविवार शाम साथ मिलकर दोहराते हैं।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vs46",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.attend"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"attend\"."
+      },
+      "options": [
+        "to be present at a class or event",
+        "to do something again to get better",
+        "a filler that checks the listener is with you",
+        "a phrase to add a new, small topic"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"attend\" means to be present at a class or event.",
+        "hi": "\"attend\" का मतलब है उपस्थित होना, हाज़िर होना।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vc47",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.attend"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I ___ an English class every evening.",
+      "options": [
+        "intend",
+        "attack",
+        "attempt",
+        "attend"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: I attend an English class every evening.",
+        "hi": "मैं हर शाम अंग्रेज़ी की क्लास में जाता हूँ।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vs48",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.attend"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "time",
+        "meeting",
+        "on",
+        "tomorrow.",
+        "attend",
+        "the",
+        "Please"
+      ],
+      "answer": [
+        6,
+        4,
+        5,
+        1,
+        2,
+        0,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: Please attend the meeting on time tomorrow.",
+        "hi": "कृपया कल समय पर मीटिंग में उपस्थित होइए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vs49",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.nervous"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"nervous\"."
+      },
+      "options": [
+        "say what you think is true but are not sure",
+        "worried and a little afraid",
+        "something that you did wrong",
+        "a phrase to explain or correct what you said"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"nervous\" means worried and a little afraid.",
+        "hi": "\"nervous\" का मतलब है घबराया हुआ।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vc50",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.nervous"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I felt ___ before my first interview.",
+      "options": [
+        "nursery",
+        "nature",
+        "natural",
+        "nervous"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: I felt nervous before my first interview.",
+        "hi": "अपने पहले इंटरव्यू से पहले मैं घबराया हुआ था।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vs51",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.nervous"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "clearly.",
+        "slowly",
+        "speak",
+        "nervous;",
+        "just",
+        "Do",
+        "and",
+        "not",
+        "be"
+      ],
+      "answer": [
+        5,
+        7,
+        8,
+        3,
+        4,
+        2,
+        1,
+        6,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: Do not be nervous; just speak slowly and clearly.",
+        "hi": "घबराइए मत; बस धीरे और साफ़ बोलिए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vs52",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.improve"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"improve\"."
+      },
+      "options": [
+        "a phrase to give an example",
+        "to become better or make better",
+        "a small word to start your answer",
+        "a word to say what is really true"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"improve\" means to become better or make better.",
+        "hi": "\"improve\" का मतलब है बेहतर होना, सुधारना।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vc53",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.improve"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I want to ___ my English for my job.",
+      "options": [
+        "import",
+        "imagine",
+        "improve",
+        "impress"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: I want to improve my English for my job.",
+        "hi": "मैं अपनी नौकरी के लिए अपनी अंग्रेज़ी सुधारना चाहता हूँ।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vs54",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.improve"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "me",
+        "Daily",
+        "helps",
+        "speaking",
+        "quickly.",
+        "practice",
+        "improve"
+      ],
+      "answer": [
+        1,
+        3,
+        5,
+        2,
+        0,
+        6,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: Daily speaking practice helps me improve quickly.",
+        "hi": "रोज़ बोलने का अभ्यास मुझे जल्दी सुधारने में मदद करता है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vs55",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.practise"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"practise\"."
+      },
+      "options": [
+        "to do something again to get better",
+        "say you need a moment to think",
+        "a phrase before you say what you really think",
+        "a phrase to show a different side"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"practise\" means to do something again to get better.",
+        "hi": "\"practise\" का मतलब है अभ्यास करना।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vc56",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.practise"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I ___ English with my cousin every night.",
+      "options": [
+        "practising",
+        "practise",
+        "practical",
+        "practises"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: I practise English with my cousin every night.",
+        "hi": "मैं हर रात अपने चचेरे भाई के साथ अंग्रेज़ी का अभ्यास करता हूँ।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vs57",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.practise"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "every",
+        "a",
+        "day.",
+        "little",
+        "practise",
+        "should",
+        "speaking",
+        "You"
+      ],
+      "answer": [
+        7,
+        5,
+        4,
+        6,
+        1,
+        3,
+        0,
+        2
+      ],
+      "explain": {
+        "en": "Correct sentence: You should practise speaking a little every day.",
+        "hi": "आपको रोज़ थोड़ा-थोड़ा बोलने का अभ्यास करना चाहिए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vs58",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.mistake"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"mistake\"."
+      },
+      "options": [
+        "a filler that checks the listener is with you",
+        "a phrase to add a new, small topic",
+        "a phrase to give your own view",
+        "something that you did wrong"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"mistake\" means something that you did wrong.",
+        "hi": "\"mistake\" का मतलब है गलती।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.vc59",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.mistake"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Everyone makes a ___ when they learn a language.",
+      "options": [
+        "mistake",
+        "mist",
+        "mixture",
+        "mistaken"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: Everyone makes a mistake when they learn a language.",
+        "hi": "भाषा सीखते समय हर कोई गलती करता है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.vs60",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.mistake"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "at",
+        "work.",
+        "I",
+        "first",
+        "from",
+        "learnt",
+        "lot",
+        "mistake",
+        "a",
+        "my"
+      ],
+      "answer": [
+        2,
+        5,
+        8,
+        6,
+        4,
+        9,
+        3,
+        7,
+        0,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: I learnt a lot from my first mistake at work.",
+        "hi": "मैंने काम की अपनी पहली गलती से बहुत कुछ सीखा।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.vs61",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.well"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"Well,\"."
+      },
+      "options": [
+        "a phrase to explain or correct what you said",
+        "say what you think is true but are not sure",
+        "connect what you hear to a memory",
+        "a small word to start your answer"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"Well,\" means a small word to start your answer.",
+        "hi": "\"Well,\" का मतलब है अच्छा, तो (जवाब शुरू करने वाला शब्द)।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.vc62",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.well"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "___ I usually wake up at six.",
+      "options": [
+        "Unless,",
+        "Whether,",
+        "Well,",
+        "Because,"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: Well, I usually wake up at six.",
+        "hi": "अच्छा, मैं आमतौर पर छह बजे उठता हूँ।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.vs63",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.well"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "the",
+        "depends",
+        "on",
+        "Well,",
+        "it",
+        "weather."
+      ],
+      "answer": [
+        3,
+        4,
+        1,
+        2,
+        0,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: Well, it depends on the weather.",
+        "hi": "देखिए, यह मौसम पर निर्भर करता है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.vs64",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.let_me_think"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"Let me think.\"."
+      },
+      "options": [
+        "say you need a moment to think",
+        "a word to say what is really true",
+        "a phrase to give an example",
+        "a phrase to add another good point"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"Let me think.\" means say you need a moment to think.",
+        "hi": "\"Let me think.\" का मतलब है मुझे सोचने दीजिए।।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.vc65",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.let_me_think"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "You ask a good question. ___",
+      "options": [
+        "Let me thinking.",
+        "Let I think.",
+        "Lets me think.",
+        "Let me think."
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: You ask a good question. Let me think.",
+        "hi": "आपने अच्छा सवाल पूछा। मुझे सोचने दीजिए।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.vs66",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.let_me_think"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "last",
+        "went",
+        "me",
+        "there",
+        "think.",
+        "I",
+        "year,",
+        "I",
+        "Let",
+        "believe."
+      ],
+      "answer": [
+        8,
+        2,
+        4,
+        5,
+        1,
+        3,
+        0,
+        6,
+        7,
+        9
+      ],
+      "explain": {
+        "en": "Correct sentence: Let me think. I went there last year, I believe.",
+        "hi": "मुझे सोचने दीजिए। मैं शायद पिछले साल वहाँ गया था।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.vs67",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.you_know"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"you know\"."
+      },
+      "options": [
+        "a phrase to say what happened next",
+        "a filler that checks the listener is with you",
+        "a phrase before you say what you really think",
+        "a phrase to show a different side"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"you know\" means a filler that checks the listener is with you.",
+        "hi": "\"you know\" का मतलब है तुम जानते हो ना, जैसे कि (बोलचाल का भराव शब्द)।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vc68",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.you_know"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "It was, ___, a very long day.",
+      "options": [
+        "you know",
+        "you knows",
+        "you are know",
+        "your know"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: It was, you know, a very long day.",
+        "hi": "वह दिन, मतलब, बहुत लंबा था।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vs69",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.you_know"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "for",
+        "spicy",
+        "know,",
+        "The",
+        "was,",
+        "you",
+        "food",
+        "quite",
+        "me."
+      ],
+      "answer": [
+        3,
+        6,
+        4,
+        5,
+        2,
+        7,
+        1,
+        0,
+        8
+      ],
+      "explain": {
+        "en": "Correct sentence: The food was, you know, quite spicy for me.",
+        "hi": "खाना मेरे लिए, मतलब, काफ़ी तीखा था।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vs70",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.i_mean"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"I mean,\"."
+      },
+      "options": [
+        "a phrase to explain why",
+        "a phrase to explain or correct what you said",
+        "a phrase to add a new, small topic",
+        "a phrase to give your own view"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"I mean,\" means a phrase to explain or correct what you said.",
+        "hi": "\"I mean,\" का मतलब है मेरा मतलब है,।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vc71",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.i_mean"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "It was difficult. ___ I could not finish all the questions.",
+      "options": [
+        "Me mean,",
+        "I means,",
+        "I mean,",
+        "I meaning,"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: It was difficult. I mean, I could not finish all the questions.",
+        "hi": "यह कठिन था। मेरा मतलब है, मैं सारे सवाल पूरे नहीं कर पाया।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vs72",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.i_mean"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "Mumbai.",
+        "food",
+        "I",
+        "I",
+        "people.",
+        "and",
+        "like",
+        "mean,",
+        "I",
+        "like",
+        "the",
+        "the"
+      ],
+      "answer": [
+        3,
+        9,
+        0,
+        2,
+        7,
+        8,
+        6,
+        11,
+        1,
+        5,
+        10,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: I like Mumbai. I mean, I like the food and the people.",
+        "hi": "मुझे मुंबई पसंद है। मेरा मतलब है, मुझे वहाँ का खाना और लोग पसंद हैं।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vs73",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.actually"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"Actually,\"."
+      },
+      "options": [
+        "a word to say what is really true",
+        "say what you think is true but are not sure",
+        "connect what you hear to a memory",
+        "introduce your main point"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"Actually,\" means a word to say what is really true.",
+        "hi": "\"Actually,\" का मतलब है असल में,।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.vc74",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.actually"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Everyone thinks the test is hard. ___ it is quite easy.",
+      "options": [
+        "Whether,",
+        "Actually,",
+        "Because,",
+        "Unless,"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: Everyone thinks the test is hard. Actually, it is quite easy.",
+        "hi": "सब सोचते हैं कि टेस्ट कठिन है। असल में यह काफ़ी आसान है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.vs75",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.actually"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "Lucknow.",
+        "am",
+        "I",
+        "Delhi.",
+        "from",
+        "I",
+        "Actually,",
+        "am",
+        "from",
+        "not"
+      ],
+      "answer": [
+        6,
+        2,
+        1,
+        9,
+        4,
+        3,
+        5,
+        7,
+        8,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: Actually, I am not from Delhi. I am from Lucknow.",
+        "hi": "असल में, मैं दिल्ली का नहीं हूँ। मैं लखनऊ का हूँ।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.vs76",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.to_be_honest"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"To be honest,\"."
+      },
+      "options": [
+        "a phrase to give an example",
+        "a phrase to add another good point",
+        "say you are not fully sure of a fact",
+        "a phrase before you say what you really think"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"To be honest,\" means a phrase before you say what you really think.",
+        "hi": "\"To be honest,\" का मतलब है सच कहूँ तो,।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vc77",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.to_be_honest"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "___ I was very nervous before the interview.",
+      "options": [
+        "To be honest,",
+        "To be honestly,",
+        "To honest,",
+        "For be honest,"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: To be honest, I was very nervous before the interview.",
+        "hi": "सच कहूँ तो, इंटरव्यू से पहले मैं बहुत घबराया हुआ था।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vs78",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.to_be_honest"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "morning",
+        "not",
+        "honest,",
+        "be",
+        "early",
+        "do",
+        "like",
+        "To",
+        "I",
+        "classes."
+      ],
+      "answer": [
+        7,
+        3,
+        2,
+        8,
+        5,
+        1,
+        6,
+        4,
+        0,
+        9
+      ],
+      "explain": {
+        "en": "Correct sentence: To be honest, I do not like early morning classes.",
+        "hi": "सच कहूँ तो, मुझे सुबह की क्लास पसंद नहीं।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vs79",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.by_the_way"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"By the way,\"."
+      },
+      "options": [
+        "a phrase to say what happened next",
+        "a word to return to the main topic",
+        "a phrase to add a new, small topic",
+        "a phrase to show a different side"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"By the way,\" means a phrase to add a new, small topic.",
+        "hi": "\"By the way,\" का मतलब है वैसे,।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vc80",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.by_the_way"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Thanks for the notes. ___ are you free on Sunday?",
+      "options": [
+        "In the way,",
+        "At the way,",
+        "By the way,",
+        "By the road,"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: Thanks for the notes. By the way, are you free on Sunday?",
+        "hi": "नोट्स के लिए शुक्रिया। वैसे, क्या आप रविवार को खाली हैं?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vs81",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.by_the_way"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "the",
+        "finish",
+        "way,",
+        "did",
+        "you",
+        "assignment?",
+        "the",
+        "By"
+      ],
+      "answer": [
+        7,
+        6,
+        2,
+        3,
+        4,
+        1,
+        0,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: By the way, did you finish the assignment?",
+        "hi": "वैसे, क्या आपने असाइनमेंट पूरा कर लिया?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vs82",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.as_far_as_i_know"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"As far as I know,\"."
+      },
+      "options": [
+        "say what you think is true but are not sure",
+        "a phrase to give your own view",
+        "a phrase to explain why",
+        "ask the other person the same question"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"As far as I know,\" means say what you think is true but are not sure.",
+        "hi": "\"As far as I know,\" का मतलब है जहाँ तक मुझे पता है,।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.vc83",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.as_far_as_i_know"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "___ the bus leaves at seven.",
+      "options": [
+        "As far I know,",
+        "As far as I knowing,",
+        "So far as I am knew,",
+        "As far as I know,"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: As far as I know, the bus leaves at seven.",
+        "hi": "जहाँ तक मुझे पता है, बस सात बजे चलती है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.vs84",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.as_far_as_i_know"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "the",
+        "is",
+        "as",
+        "far",
+        "on",
+        "know,",
+        "closed",
+        "As",
+        "Sundays.",
+        "I",
+        "office"
+      ],
+      "answer": [
+        7,
+        3,
+        2,
+        9,
+        5,
+        0,
+        10,
+        1,
+        6,
+        4,
+        8
+      ],
+      "explain": {
+        "en": "Correct sentence: As far as I know, the office is closed on Sundays.",
+        "hi": "जहाँ तक मुझे पता है, दफ़्तर रविवार को बंद रहता है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.vs85",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.for_example"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"For example,\"."
+      },
+      "options": [
+        "a short way to ask someone to repeat",
+        "a phrase to give an example",
+        "connect what you hear to a memory",
+        "introduce your main point"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"For example,\" means a phrase to give an example.",
+        "hi": "\"For example,\" का मतलब है उदाहरण के लिए,।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.vc86",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.for_example"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I like outdoor sports. ___ I play cricket every Sunday.",
+      "options": [
+        "For example,",
+        "Unless,",
+        "Because of,",
+        "Whether,"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: I like outdoor sports. For example, I play cricket every Sunday.",
+        "hi": "मुझे बाहर के खेल पसंद हैं। उदाहरण के लिए, मैं हर रविवार क्रिकेट खेलता हूँ।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.vs87",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.for_example"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "For",
+        "Lucknow",
+        "kebabs.",
+        "good",
+        "for",
+        "example,",
+        "have",
+        "Many",
+        "is",
+        "famous",
+        "cities",
+        "food."
+      ],
+      "answer": [
+        7,
+        10,
+        6,
+        3,
+        11,
+        0,
+        5,
+        1,
+        8,
+        9,
+        4,
+        2
+      ],
+      "explain": {
+        "en": "Correct sentence: Many cities have good food. For example, Lucknow is famous for kebabs.",
+        "hi": "कई शहरों में अच्छा खाना मिलता है। उदाहरण के लिए, लखनऊ कबाब के लिए मशहूर है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.vs88",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.on_the_other_hand"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"On the other hand,\"."
+      },
+      "options": [
+        "say you are not fully sure of a fact",
+        "a phrase to start a list of points",
+        "a phrase to show a different side",
+        "a phrase to add another good point"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"On the other hand,\" means a phrase to show a different side.",
+        "hi": "\"On the other hand,\" का मतलब है दूसरी तरफ़,।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.vc89",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.on_the_other_hand"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Cities have more jobs. ___ they are very crowded.",
+      "options": [
+        "Firstly,",
+        "On the other hand,",
+        "For example,",
+        "Because,"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: Cities have more jobs. On the other hand, they are very crowded.",
+        "hi": "शहरों में ज़्यादा नौकरियाँ हैं। दूसरी तरफ़, वहाँ बहुत भीड़ है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.vs90",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.on_the_other_hand"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "they",
+        "classes",
+        "hand,",
+        "lonely.",
+        "the",
+        "can",
+        "time.",
+        "feel",
+        "save",
+        "other",
+        "Online",
+        "On"
+      ],
+      "answer": [
+        10,
+        1,
+        8,
+        6,
+        11,
+        4,
+        9,
+        2,
+        0,
+        5,
+        7,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: Online classes save time. On the other hand, they can feel lonely.",
+        "hi": "ऑनलाइन क्लास समय बचाती है। दूसरी तरफ़, उनमें अकेलापन लग सकता है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.vs91",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.in_my_opinion"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"In my opinion,\"."
+      },
+      "options": [
+        "a phrase to give your own view",
+        "a phrase to say what happened next",
+        "a word to return to the main topic",
+        "the things you do every day"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"In my opinion,\" means a phrase to give your own view.",
+        "hi": "\"In my opinion,\" का मतलब है मेरी राय में,।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vc92",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.in_my_opinion"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "___ online classes are useful for working people.",
+      "options": [
+        "At my opinion,",
+        "In my opinion,",
+        "In my knowing,",
+        "On my opinion,"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: In my opinion, online classes are useful for working people.",
+        "hi": "मेरी राय में, ऑनलाइन क्लास काम करने वाले लोगों के लिए उपयोगी हैं।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vs93",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.in_my_opinion"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "the",
+        "than",
+        "better",
+        "the",
+        "bus.",
+        "metro",
+        "is",
+        "In",
+        "opinion,",
+        "my"
+      ],
+      "answer": [
+        7,
+        9,
+        8,
+        3,
+        5,
+        6,
+        2,
+        1,
+        0,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: In my opinion, the metro is better than the bus.",
+        "hi": "मेरी राय में, मेट्रो बस से बेहतर है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vs94",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.that_reminds_me"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"That reminds me of\"."
+      },
+      "options": [
+        "a phrase to explain why",
+        "ask the other person the same question",
+        "a special time of celebration",
+        "connect what you hear to a memory"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"That reminds me of\" means connect what you hear to a memory.",
+        "hi": "\"That reminds me of\" का मतलब है इससे मुझे याद आया।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.vc95",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.that_reminds_me"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "___ my first day at college.",
+      "options": [
+        "That reminds me of",
+        "That remind me of",
+        "That reminds of me",
+        "That reminding me of"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: That reminds me of my first day at college.",
+        "hi": "इससे मुझे कॉलेज का पहला दिन याद आया।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.vs96",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.that_reminds_me"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "with",
+        "reminds",
+        "That",
+        "my",
+        "me",
+        "trip",
+        "cousins.",
+        "a",
+        "of",
+        "funny"
+      ],
+      "answer": [
+        2,
+        1,
+        4,
+        8,
+        7,
+        9,
+        5,
+        0,
+        3,
+        6
+      ],
+      "explain": {
+        "en": "Correct sentence: That reminds me of a funny trip with my cousins.",
+        "hi": "इससे मुझे अपने चचेरे भाई-बहनों के साथ एक मज़ेदार यात्रा याद आई।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.vs97",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.what_is_more"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"What's more,\"."
+      },
+      "options": [
+        "a short way to ask someone to repeat",
+        "the daily trip to work or college",
+        "a phrase to add another good point",
+        "introduce your main point"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"What's more,\" means a phrase to add another good point.",
+        "hi": "\"What's more,\" का मतलब है इतना ही नहीं,।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.vc98",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.what_is_more"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The course is cheap. ___ it has a free trial.",
+      "options": [
+        "What's less,",
+        "Which more,",
+        "What is much,",
+        "What's more,"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: The course is cheap. What's more, it has a free trial.",
+        "hi": "कोर्स सस्ता है। इतना ही नहीं, उसमें मुफ़्त ट्रायल भी है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.vs99",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.what_is_more"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "is",
+        "The",
+        "is",
+        "more,",
+        "What's",
+        "free.",
+        "hotel",
+        "breakfast",
+        "clean."
+      ],
+      "answer": [
+        1,
+        6,
+        0,
+        8,
+        4,
+        3,
+        7,
+        2,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: The hotel is clean. What's more, breakfast is free.",
+        "hi": "होटल साफ़ है। इतना ही नहीं, नाश्ता भी मुफ़्त है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.vs100",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.after_that"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"After that,\"."
+      },
+      "options": [
+        "something you enjoy in free time",
+        "a phrase to say what happened next",
+        "say you are not fully sure of a fact",
+        "a phrase to start a list of points"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"After that,\" means a phrase to say what happened next.",
+        "hi": "\"After that,\" का मतलब है उसके बाद,।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.vc101",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.after_that"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "First I made tea. ___ I called my friend.",
+      "options": [
+        "Later of that,",
+        "Next of that,",
+        "After that,",
+        "After than,"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: First I made tea. After that, I called my friend.",
+        "hi": "पहले मैंने चाय बनाई। उसके बाद मैंने अपने दोस्त को फ़ोन किया।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.vs102",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.after_that"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "we",
+        "the",
+        "the",
+        "After",
+        "lunch",
+        "that,",
+        "visited",
+        "We",
+        "lake.",
+        "fort.",
+        "had",
+        "near"
+      ],
+      "answer": [
+        7,
+        6,
+        2,
+        9,
+        3,
+        5,
+        0,
+        10,
+        4,
+        11,
+        1,
+        8
+      ],
+      "explain": {
+        "en": "Correct sentence: We visited the fort. After that, we had lunch near the lake.",
+        "hi": "हमने क़िला देखा। उसके बाद हमने झील के पास दोपहर का खाना खाया।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.vs103",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.the_reason_is"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"The reason is that\"."
+      },
+      "options": [
+        "a phrase to explain why",
+        "a word to return to the main topic",
+        "the things you do every day",
+        "a trip from one place to another"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"The reason is that\" means a phrase to explain why.",
+        "hi": "\"The reason is that\" का मतलब है वजह यह है कि।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vc104",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.the_reason_is"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I am learning English. ___ I want a better job.",
+      "options": [
+        "The reason is for",
+        "The reason is that",
+        "The reason is what",
+        "The reason are that"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: I am learning English. The reason is that I want a better job.",
+        "hi": "मैं अंग्रेज़ी सीख रहा हूँ। वजह यह है कि मुझे बेहतर नौकरी चाहिए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vs105",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.the_reason_is"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "two",
+        "train",
+        "that",
+        "reason",
+        "was",
+        "is",
+        "late.",
+        "The",
+        "the",
+        "hours"
+      ],
+      "answer": [
+        7,
+        3,
+        5,
+        2,
+        8,
+        1,
+        4,
+        0,
+        9,
+        6
+      ],
+      "explain": {
+        "en": "Correct sentence: The reason is that the train was two hours late.",
+        "hi": "वजह यह है कि ट्रेन दो घंटे देर से थी।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vs106",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.what_i_want_to_say"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"What I want to say is\"."
+      },
+      "options": [
+        "ask the other person the same question",
+        "a special time of celebration",
+        "the place you are travelling to",
+        "introduce your main point"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"What I want to say is\" means introduce your main point.",
+        "hi": "\"What I want to say is\" का मतलब है मैं यह कहना चाहता/चाहती हूँ कि।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.vc107",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.what_i_want_to_say"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "___ that practice matters more than marks.",
+      "options": [
+        "What I want to say is",
+        "What I want say is",
+        "What I wanting to say is",
+        "What want I to say is"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: What I want to say is that practice matters more than marks.",
+        "hi": "मैं यह कहना चाहता हूँ कि अभ्यास अंकों से ज़्यादा मायने रखता है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.vs108",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.what_i_want_to_say"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "I",
+        "more",
+        "need",
+        "to",
+        "I",
+        "one",
+        "say",
+        "is",
+        "that",
+        "What",
+        "day.",
+        "want"
+      ],
+      "answer": [
+        9,
+        0,
+        11,
+        3,
+        6,
+        7,
+        8,
+        4,
+        2,
+        5,
+        1,
+        10
+      ],
+      "explain": {
+        "en": "Correct sentence: What I want to say is that I need one more day.",
+        "hi": "मैं यह कहना चाहता हूँ कि मुझे एक दिन और चाहिए।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.vs109",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.if_i_remember"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"If I remember correctly,\"."
+      },
+      "options": [
+        "the daily trip to work or college",
+        "a person who travels for pleasure",
+        "say you are not fully sure of a fact",
+        "a short way to ask someone to repeat"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"If I remember correctly,\" means say you are not fully sure of a fact.",
+        "hi": "\"If I remember correctly,\" का मतलब है अगर मुझे ठीक याद है,।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.vc110",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.if_i_remember"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "___ the meeting is on Tuesday.",
+      "options": [
+        "If I remember correctly,",
+        "If I remembering correctly,",
+        "If I remember correct,",
+        "If remember I correctly,"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: If I remember correctly, the meeting is on Tuesday.",
+        "hi": "अगर मुझे ठीक याद है, तो मीटिंग मंगलवार को है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.vs111",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.if_i_remember"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "wedding.",
+        "cousin's",
+        "we",
+        "correctly,",
+        "at",
+        "remember",
+        "met",
+        "my",
+        "I",
+        "If"
+      ],
+      "answer": [
+        9,
+        8,
+        5,
+        3,
+        2,
+        6,
+        4,
+        7,
+        1,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: If I remember correctly, we met at my cousin's wedding.",
+        "hi": "अगर मुझे ठीक याद है, तो हम मेरे चचेरे भाई की शादी में मिले थे।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.vs112",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.anyway"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"Anyway,\"."
+      },
+      "options": [
+        "something you enjoy in free time",
+        "visiting famous places as a visitor",
+        "a word to return to the main topic",
+        "a phrase to start a list of points"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"Anyway,\" means a word to return to the main topic.",
+        "hi": "\"Anyway,\" का मतलब है ख़ैर,।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vc113",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.anyway"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "That was a long story. ___ let us start the class.",
+      "options": [
+        "Anywhere,",
+        "Anyway,",
+        "Anything,",
+        "Anyone,"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: That was a long story. Anyway, let us start the class.",
+        "hi": "वह एक लंबी कहानी थी। ख़ैर, क्लास शुरू करते हैं।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vs114",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.anyway"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "I",
+        "schedule.",
+        "about",
+        "called",
+        "to",
+        "the",
+        "Anyway,",
+        "ask"
+      ],
+      "answer": [
+        6,
+        0,
+        3,
+        4,
+        7,
+        2,
+        5,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: Anyway, I called to ask about the schedule.",
+        "hi": "ख़ैर, मैंने समय-सारणी के बारे में पूछने के लिए फ़ोन किया था।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.vs115",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.how_about_you"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"How about you?\"."
+      },
+      "options": [
+        "the things you do every day",
+        "a trip from one place to another",
+        "the last time to finish a task",
+        "ask the other person the same question"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"How about you?\" means ask the other person the same question.",
+        "hi": "\"How about you?\" का मतलब है और आप?।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.vc116",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.how_about_you"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I like cricket. ___",
+      "options": [
+        "What about you are?",
+        "How are about you?",
+        "How about you?",
+        "How about your?"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: I like cricket. How about you?",
+        "hi": "मुझे क्रिकेट पसंद है। और आप?"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.vs117",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.how_about_you"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "near",
+        "you?",
+        "about",
+        "live",
+        "the",
+        "I",
+        "How",
+        "station."
+      ],
+      "answer": [
+        5,
+        3,
+        0,
+        4,
+        7,
+        6,
+        2,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: I live near the station. How about you?",
+        "hi": "मैं स्टेशन के पास रहता हूँ। और आप?"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.vs118",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.sorry_query"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"Sorry?\"."
+      },
+      "options": [
+        "a short way to ask someone to repeat",
+        "a special time of celebration",
+        "the place you are travelling to",
+        "a person you work with"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"Sorry?\" means a short way to ask someone to repeat.",
+        "hi": "\"Sorry?\" का मतलब है जी? क्या कहा?।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.vc119",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.sorry_query"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "___ I did not catch that.",
+      "options": [
+        "Thanks?",
+        "Welcome?",
+        "Goodbye?",
+        "Sorry?"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: Sorry? I did not catch that.",
+        "hi": "जी? मैं समझ नहीं पाया।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.vs120",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.sorry_query"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "Could",
+        "part",
+        "the",
+        "you",
+        "last",
+        "Sorry?",
+        "again?",
+        "say"
+      ],
+      "answer": [
+        5,
+        0,
+        3,
+        7,
+        2,
+        4,
+        1,
+        6
+      ],
+      "explain": {
+        "en": "Correct sentence: Sorry? Could you say the last part again?",
+        "hi": "जी? क्या आप आख़िरी हिस्सा दोबारा कहेंगे?"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.vs121",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.first_of_all"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"First of all,\"."
+      },
+      "options": [
+        "a phrase to start a list of points",
+        "the daily trip to work or college",
+        "a person who travels for pleasure",
+        "a move to a higher job"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"First of all,\" means a phrase to start a list of points.",
+        "hi": "\"First of all,\" का मतलब है सबसे पहले,।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.vc122",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.first_of_all"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "___ thank you for giving me this chance to speak.",
+      "options": [
+        "First for all,",
+        "First of all,",
+        "First of the all,",
+        "Firstly of all,"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: First of all, thank you for giving me this chance to speak.",
+        "hi": "सबसे पहले, मुझे बोलने का यह मौक़ा देने के लिए धन्यवाद।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.vs123",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.ph.first_of_all"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "family.",
+        "I",
+        "about",
+        "my",
+        "tell",
+        "First",
+        "of",
+        "you",
+        "all,",
+        "will"
+      ],
+      "answer": [
+        5,
+        6,
+        8,
+        1,
+        9,
+        4,
+        7,
+        2,
+        3,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: First of all, I will tell you about my family.",
+        "hi": "सबसे पहले, मैं आपको अपने परिवार के बारे में बताऊँगा।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.gs1",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "I was late ___ the bus broke down.",
+      "options": [
+        "because",
+        "so",
+        "but"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"Because\" gives the reason.",
+        "hi": "\"Because\" कारण बताता है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.gs2",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "I like tea, ___ my brother likes coffee.",
+      "options": [
+        "if",
+        "but",
+        "because"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"But\" shows a difference.",
+        "hi": "\"But\" अंतर दिखाता है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.gs3",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "First, I wake up. ___, I make tea.",
+      "options": [
+        "Because",
+        "Although",
+        "Then"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"Then\" shows the next step.",
+        "hi": "\"Then\" अगला क़दम बताता है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.gs4",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "How ___ you? I am fine, thank you.",
+      "options": [
+        "is",
+        "are",
+        "do"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Use \"are\" with you.",
+        "hi": "you के साथ \"are\" लगता है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.gs5",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "What ___ you do yesterday?",
+      "options": [
+        "do",
+        "are",
+        "did"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Use \"did\" for questions about the past.",
+        "hi": "बीते समय के सवाल में \"did\" लगता है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.gs6",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "Do you like cricket? Yes, I ___.",
+      "options": [
+        "do",
+        "am",
+        "does"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Answer a \"Do you\" question with \"I do\".",
+        "hi": "\"Do you\" वाले सवाल का जवाब \"I do\" है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.gc7",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "I have lived in Pune ___ 2020.",
+      "options": [
+        "since",
+        "for",
+        "from"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use \"since\" with a point in time.",
+        "hi": "किसी निश्चित समय के साथ \"since\" लगता है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.gc8",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "If I ___ time, I will call you.",
+      "options": [
+        "have",
+        "will have",
+        "had"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "After \"if\" in a real future, use the present simple.",
+        "hi": "असली भविष्य की \"if\" वाली बात में present simple लगता है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.gc9",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "She said that she ___ coming.",
+      "options": [
+        "were",
+        "was",
+        "is being"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "In reported speech the verb goes back: is becomes was.",
+        "hi": "बताई हुई बात में क्रिया पीछे जाती है: is → was।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.gc10",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "I am ___ interested in travel.",
+      "options": [
+        "many",
+        "ever",
+        "very"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Use \"very\" before an adjective.",
+        "hi": "विशेषण से पहले \"very\" लगता है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.gc11",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "talk",
+        "about",
+        "to",
+        "festival.",
+        "would",
+        "my",
+        "favourite",
+        "like",
+        "I"
+      ],
+      "answer": [
+        8,
+        4,
+        7,
+        2,
+        0,
+        1,
+        5,
+        6,
+        3
+      ],
+      "explain": {
+        "en": "I would like to + verb.",
+        "hi": "I would like to + क्रिया।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.gc12",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "is",
+        "useful.",
+        "opinion,",
+        "my",
+        "groups",
+        "in",
+        "studying",
+        "more",
+        "In"
+      ],
+      "answer": [
+        8,
+        3,
+        2,
+        6,
+        5,
+        4,
+        0,
+        7,
+        1
+      ],
+      "explain": {
+        "en": "Start with \"In my opinion,\" then give the view.",
+        "hi": "\"In my opinion,\" से शुरू करके अपनी राय दीजिए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.gs13",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "Although it was raining, we ___ to the market.",
+      "options": [
+        "go",
+        "going",
+        "went"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Use the past simple for a finished event.",
+        "hi": "पूरी हो चुकी घटना के लिए past simple।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.gs14",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "I wish I ___ more confident in English.",
+      "options": [
+        "am",
+        "will be",
+        "were"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "After \"I wish\" for an unreal present, use \"were\".",
+        "hi": "अवास्तविक वर्तमान की \"I wish\" वाली बात में \"were\"।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.gs15",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "By the time I reached the station, the train ___ left.",
+      "options": [
+        "have",
+        "had",
+        "has"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Use \"had\" for something finished before another past event.",
+        "hi": "दूसरी बीती घटना से पहले पूरी हुई बात के लिए \"had\"।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.gs16",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "is",
+        "also",
+        "only",
+        "Not",
+        "cheaper,",
+        "faster.",
+        "it",
+        "it",
+        "is",
+        "but"
+      ],
+      "answer": [
+        3,
+        2,
+        8,
+        6,
+        4,
+        9,
+        7,
+        0,
+        1,
+        5
+      ],
+      "explain": {
+        "en": "Not only + inverted verb, then \"but ... also\".",
+        "hi": "\"Not only\" के बाद क्रिया पहले आती है, फिर \"but ... also\"।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.gs17",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "I would travel more if I ___ more money.",
+      "options": [
+        "had",
+        "have",
+        "will have"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "For an unreal condition, use the past form after \"if\".",
+        "hi": "अवास्तविक शर्त में \"if\" के बाद भूतकाल का रूप।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.gs18",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "I",
+        "interview",
+        "remember",
+        "is",
+        "correctly,",
+        "If",
+        "Tuesday",
+        "morning.",
+        "on",
+        "the"
+      ],
+      "answer": [
+        5,
+        0,
+        2,
+        4,
+        9,
+        1,
+        3,
+        8,
+        6,
+        7
+      ],
+      "explain": {
+        "en": "If clause first, then the main clause.",
+        "hi": "पहले \"if\" वाला हिस्सा, फिर मुख्य वाक्य।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.ls1",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "When does the clinic close?"
+      },
+      "target": "The clinic opens at nine and closes at one.",
+      "options": [
+        "At six",
+        "At one",
+        "At nine"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"The clinic opens at nine and closes at one.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.ls2",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "How much does it cost?"
+      },
+      "target": "This shirt costs four hundred rupees.",
+      "options": [
+        "400 rupees",
+        "40 rupees",
+        "4,000 rupees"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"This shirt costs four hundred rupees.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.ls3",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Where does the person want to go?"
+      },
+      "target": "One ticket to Pune, please.",
+      "options": [
+        "Patna",
+        "Panaji",
+        "Pune"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"One ticket to Pune, please.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.ls4",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "How long is the stay?"
+      },
+      "target": "I have a booking for two nights.",
+      "options": [
+        "Two nights",
+        "Two weeks",
+        "Two hours"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"I have a booking for two nights.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.ls5",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What is the favourite subject?"
+      },
+      "target": "My favourite subject is science.",
+      "options": [
+        "Maths",
+        "English",
+        "Science"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"My favourite subject is science.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.ls6",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What does the speaker have?"
+      },
+      "target": "I usually wake up at six and have chai.",
+      "options": [
+        "Juice",
+        "Chai",
+        "Coffee"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"I usually wake up at six and have chai.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.lc7",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "How long has the speaker been ill?"
+      },
+      "target": "I have had a fever and a headache since yesterday.",
+      "options": [
+        "For a week",
+        "Since this morning",
+        "Since yesterday"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"I have had a fever and a headache since yesterday.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.lc8",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Why does the speaker return it?"
+      },
+      "target": "I would like to return this shirt because it is too small.",
+      "options": [
+        "It is too expensive.",
+        "It is the wrong colour.",
+        "It is too small."
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"I would like to return this shirt because it is too small.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.lc9",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Why should the listener hurry?"
+      },
+      "target": "The ticket counter closes at eight, so please hurry.",
+      "options": [
+        "The bus is full.",
+        "The counter closes at eight.",
+        "The train is leaving."
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"The ticket counter closes at eight, so please hurry.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.lc10",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Where is the room?"
+      },
+      "target": "We have a room on the second floor with a view of the lake.",
+      "options": [
+        "On the third floor",
+        "On the ground floor",
+        "On the second floor"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"We have a room on the second floor with a view of the lake.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.lc11",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What does the speaker need?"
+      },
+      "target": "The deadline for this project is next Friday, but I need two more days.",
+      "options": [
+        "Two more days",
+        "One more week",
+        "No more time"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"The deadline for this project is next Friday, but I need two more days.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.lc12",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Who helped the speaker?"
+      },
+      "target": "I felt nervous at the start, but my group helped me.",
+      "options": [
+        "A brother",
+        "The group",
+        "The teacher"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"I felt nervous at the start, but my group helped me.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.ls13",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Why did the speaker not enjoy the trip?"
+      },
+      "target": "To be honest, I did not enjoy the trip because it rained every day.",
+      "options": [
+        "It was too short.",
+        "It rained every day.",
+        "It was too expensive."
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"To be honest, I did not enjoy the trip because it rained every day.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.ls14",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What did the speaker forget to say?"
+      },
+      "target": "By the way, I forgot to tell you that the meeting has moved to Thursday.",
+      "options": [
+        "That a room is booked",
+        "That a mail was sent",
+        "That the meeting has moved"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"By the way, I forgot to tell you that the meeting has moved to Thursday.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.ls15",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What is the speaker's advice?"
+      },
+      "target": "As far as I know, the last metro leaves at eleven, but it is better to check.",
+      "options": [
+        "Check the time",
+        "Take a taxi",
+        "Walk home"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"As far as I know, the last metro leaves at eleven, but it is better to check.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.ls16",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What is the speaker's difficulty?"
+      },
+      "target": "On one hand I want a promotion, but on the other hand I like my present team.",
+      "options": [
+        "A strict manager",
+        "Two things that she wants",
+        "A low salary"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"On one hand I want a promotion, but on the other hand I like my present team.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.ls17",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Which day is the interview?"
+      },
+      "target": "If I remember correctly, the interview is on Tuesday, not Wednesday.",
+      "options": [
+        "Wednesday",
+        "Thursday",
+        "Tuesday"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"If I remember correctly, the interview is on Tuesday, not Wednesday.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.ls18",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What is the problem with the course?"
+      },
+      "target": "I mean, the course is good, but it is a bit expensive for students.",
+      "options": [
+        "The price",
+        "The teacher",
+        "The timing"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"I mean, the course is good, but it is a bit expensive for students.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.ps1",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Well, I usually wake up at six.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.ps2",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "How about you?",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.ps3",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Sorry? Could you say that again?",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.ps4",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "My hobby is cooking.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.ps5",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "I like travelling by train.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.ps6",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Let me think for a moment.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "openconv.x.pc7",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "To be honest, I was very nervous before the interview.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.pc8",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "By the way, are you free on Sunday?",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.pc9",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "In my opinion, online classes are useful.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.pc10",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "I want to improve my English for my job.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.pc11",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "As far as I know, the bus leaves at seven.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.pc12",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "That reminds me of my first day at college.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "openconv.x.ps13",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "First of all, thank you for giving me this chance to speak.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.ps14",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "What I want to say is that practice matters more than marks.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.ps15",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "On the other hand, cities are expensive and very crowded.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.ps16",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "If I remember correctly, the deadline is next Friday, so I must finish soon.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.ps17",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "The reason is that I want a better job and more confidence.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "openconv.x.ps18",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Anyway, the main point is that I am learning every day.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    }
+  ]
+}

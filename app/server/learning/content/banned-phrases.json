@@ -1,0 +1,23 @@
+{
+  "schema": "bolo.banned/1",
+  "version": 1,
+  "deny": [
+    "\\bfluent\\b",
+    "\\bfluency\\b",
+    "guarantee",
+    "certificate",
+    "certified",
+    "native-like",
+    "pass the (ielts|toefl)",
+    "exam result"
+  ],
+  "allow": [
+    "not (a )?(guarantee|promise|certificate|certification)",
+    "not fluency",
+    "not an exam result"
+  ],
+  "allowedRepeats": [
+    "Review the units of this stage and repeat your weakest items.",
+    "Check your answers and note what to revise."
+  ]
+}

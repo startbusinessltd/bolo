@@ -1,0 +1,4917 @@
+{
+  "schema": "bolo.unit/1",
+  "version": 1,
+  "lang": "en",
+  "code": "PRONUN",
+  "status": "draft",
+  "levelBand": "A2",
+  "title": {
+    "en": "Pronunciation clinic and connected speech",
+    "hi": "उच्चारण क्लिनिक और जुड़ी हुई बोली"
+  },
+  "canDo": {
+    "en": "I can say the sounds v, w, th and the -s ending clearly, and link words so that people understand me easily.",
+    "hi": "मैं v, w, th और -s वाले अंत की आवाज़ें साफ़ बोल सकता/सकती हूँ और शब्द जोड़कर ऐसे बोल सकता/सकती हूँ कि लोग आसानी से समझ लें।"
+  },
+  "sets": [
+    {
+      "key": "clinic",
+      "title": {
+        "en": "Sound clinic: v/w, th and -s endings"
+      },
+      "itemIds": [
+        "pronun.v.very",
+        "pronun.v.vest",
+        "pronun.v.west",
+        "pronun.v.vine",
+        "pronun.v.wine",
+        "pronun.v.think",
+        "pronun.v.three",
+        "pronun.v.this",
+        "pronun.v.that",
+        "pronun.v.starts",
+        "pronun.v.goes",
+        "pronun.v.watches"
+      ],
+      "patternIds": [
+        "pronun.p.v_w_th",
+        "pronun.p.s_endings"
+      ]
+    },
+    {
+      "key": "connected",
+      "title": {
+        "en": "Connected speech and natural rhythm"
+      },
+      "itemIds": [
+        "pronun.v.stress",
+        "pronun.v.syllable",
+        "pronun.v.rhythm",
+        "pronun.ph.would_you",
+        "pronun.ph.cup_of",
+        "pronun.ph.what_do_you_do",
+        "pronun.ph.turn_it_off",
+        "pronun.ph.come_on_in",
+        "pronun.ph.not_at_all",
+        "pronun.ph.give_me_a_minute",
+        "pronun.ph.what_time_is_it",
+        "pronun.ph.an_hour"
+      ],
+      "patternIds": [
+        "pronun.p.linking",
+        "pronun.p.weak_forms"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "pronun.v.very",
+      "type": "word",
+      "text": "very",
+      "pos": "adverb",
+      "gloss": "to a high degree",
+      "meanings": {
+        "hi": "बहुत"
+      },
+      "examples": [
+        {
+          "text": "The tea is very hot, so please wait.",
+          "meanings": {
+            "hi": "चाय बहुत गर्म है, इसलिए कृपया रुकिए।"
+          }
+        },
+        {
+          "text": "She was very happy with her marks.",
+          "meanings": {
+            "hi": "वह अपने अंकों से बहुत ख़ुश थी।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true,
+      "soundTags": [
+        "v_w"
+      ]
+    },
+    {
+      "id": "pronun.v.vest",
+      "type": "word",
+      "text": "vest",
+      "pos": "noun",
+      "gloss": "a sleeveless shirt worn under clothes",
+      "meanings": {
+        "hi": "बनियान"
+      },
+      "examples": [
+        {
+          "text": "He wears a vest under his shirt in winter.",
+          "meanings": {
+            "hi": "वह सर्दियों में कमीज़ के नीचे बनियान पहनता है।"
+          }
+        },
+        {
+          "text": "My father bought a cotton vest from the market.",
+          "meanings": {
+            "hi": "मेरे पिता जी ने बाज़ार से एक सूती बनियान ख़रीदी।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true,
+      "soundTags": [
+        "v_w"
+      ]
+    },
+    {
+      "id": "pronun.v.west",
+      "type": "word",
+      "text": "west",
+      "pos": "noun",
+      "gloss": "the direction where the sun sets",
+      "meanings": {
+        "hi": "पश्चिम"
+      },
+      "examples": [
+        {
+          "text": "The sun sets in the west.",
+          "meanings": {
+            "hi": "सूरज पश्चिम में डूबता है।"
+          }
+        },
+        {
+          "text": "Our college is in the west of the city.",
+          "meanings": {
+            "hi": "हमारा कॉलेज शहर के पश्चिमी हिस्से में है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true,
+      "soundTags": [
+        "v_w"
+      ]
+    },
+    {
+      "id": "pronun.v.vine",
+      "type": "word",
+      "text": "vine",
+      "pos": "noun",
+      "gloss": "a plant that climbs and spreads",
+      "meanings": {
+        "hi": "बेल"
+      },
+      "examples": [
+        {
+          "text": "A green vine grows on the wall of our house.",
+          "meanings": {
+            "hi": "हमारे घर की दीवार पर एक हरी बेल चढ़ी है।"
+          }
+        },
+        {
+          "text": "The farmer showed us the vine and its small grapes.",
+          "meanings": {
+            "hi": "किसान ने हमें बेल और उसके छोटे अंगूर दिखाए।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true,
+      "soundTags": [
+        "v_w"
+      ]
+    },
+    {
+      "id": "pronun.v.wine",
+      "type": "word",
+      "text": "wine",
+      "pos": "noun",
+      "gloss": "a drink made from grapes",
+      "meanings": {
+        "hi": "वाइन, अंगूर से बना पेय"
+      },
+      "examples": [
+        {
+          "text": "The restaurant serves wine only to adults.",
+          "meanings": {
+            "hi": "रेस्तराँ सिर्फ़ वयस्कों को वाइन परोसता है।"
+          }
+        },
+        {
+          "text": "Wine is made from grapes, not from rice.",
+          "meanings": {
+            "hi": "वाइन अंगूर से बनती है, चावल से नहीं।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true,
+      "soundTags": [
+        "v_w"
+      ]
+    },
+    {
+      "id": "pronun.v.think",
+      "type": "word",
+      "text": "think",
+      "pos": "verb",
+      "gloss": "to use your mind about something",
+      "meanings": {
+        "hi": "सोचना, लगना"
+      },
+      "examples": [
+        {
+          "text": "I think the bus is late today.",
+          "meanings": {
+            "hi": "मुझे लगता है आज बस देर से है।"
+          }
+        },
+        {
+          "text": "Please think before you answer the question.",
+          "meanings": {
+            "hi": "सवाल का जवाब देने से पहले कृपया सोचिए।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true,
+      "soundTags": [
+        "th"
+      ]
+    },
+    {
+      "id": "pronun.v.three",
+      "type": "word",
+      "text": "three",
+      "pos": "number",
+      "gloss": "the number after two",
+      "meanings": {
+        "hi": "तीन"
+      },
+      "examples": [
+        {
+          "text": "I need three tickets for the early show.",
+          "meanings": {
+            "hi": "मुझे सुबह के शो के लिए तीन टिकट चाहिए।"
+          }
+        },
+        {
+          "text": "There are three people in my team.",
+          "meanings": {
+            "hi": "मेरी टीम में तीन लोग हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true,
+      "soundTags": [
+        "th"
+      ]
+    },
+    {
+      "id": "pronun.v.this",
+      "type": "word",
+      "text": "this",
+      "pos": "determiner",
+      "gloss": "the one that is near you",
+      "meanings": {
+        "hi": "यह"
+      },
+      "examples": [
+        {
+          "text": "This is my younger brother, Aman.",
+          "meanings": {
+            "hi": "यह मेरा छोटा भाई अमन है।"
+          }
+        },
+        {
+          "text": "Please sign this form at the bottom.",
+          "meanings": {
+            "hi": "कृपया इस फ़ॉर्म पर नीचे हस्ताक्षर कीजिए।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true,
+      "soundTags": [
+        "th"
+      ]
+    },
+    {
+      "id": "pronun.v.that",
+      "type": "word",
+      "text": "that",
+      "pos": "determiner",
+      "gloss": "the one that is far from you",
+      "meanings": {
+        "hi": "वह"
+      },
+      "examples": [
+        {
+          "text": "That shop sells fresh sweets.",
+          "meanings": {
+            "hi": "वह दुकान ताज़ी मिठाइयाँ बेचती है।"
+          }
+        },
+        {
+          "text": "I do not like that colour on the wall.",
+          "meanings": {
+            "hi": "मुझे दीवार पर वह रंग पसंद नहीं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true,
+      "soundTags": [
+        "th"
+      ]
+    },
+    {
+      "id": "pronun.v.starts",
+      "type": "word",
+      "text": "starts",
+      "pos": "verb",
+      "gloss": "begins to happen",
+      "meanings": {
+        "hi": "शुरू होता है"
+      },
+      "examples": [
+        {
+          "text": "The class starts at nine every morning.",
+          "meanings": {
+            "hi": "क्लास हर सुबह नौ बजे शुरू होती है।"
+          }
+        },
+        {
+          "text": "The new metro line starts from our station.",
+          "meanings": {
+            "hi": "नई मेट्रो लाइन हमारे स्टेशन से शुरू होती है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true,
+      "soundTags": [
+        "s_endings"
+      ]
+    },
+    {
+      "id": "pronun.v.goes",
+      "type": "word",
+      "text": "goes",
+      "pos": "verb",
+      "gloss": "moves or travels to a place",
+      "meanings": {
+        "hi": "जाता है, जाती है"
+      },
+      "examples": [
+        {
+          "text": "My sister goes to college by metro.",
+          "meanings": {
+            "hi": "मेरी बहन मेट्रो से कॉलेज जाती है।"
+          }
+        },
+        {
+          "text": "He goes to the gym before work.",
+          "meanings": {
+            "hi": "वह काम से पहले जिम जाता है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true,
+      "soundTags": [
+        "s_endings"
+      ]
+    },
+    {
+      "id": "pronun.v.watches",
+      "type": "word",
+      "text": "watches",
+      "pos": "verb",
+      "gloss": "looks at something for some time",
+      "meanings": {
+        "hi": "देखता है, देखती है"
+      },
+      "examples": [
+        {
+          "text": "My father watches the news every night.",
+          "meanings": {
+            "hi": "मेरे पिता जी हर रात समाचार देखते हैं।"
+          }
+        },
+        {
+          "text": "She watches English films with subtitles to learn new words.",
+          "meanings": {
+            "hi": "वह नए शब्द सीखने के लिए उपशीर्षक के साथ अंग्रेज़ी फ़िल्में देखती है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true,
+      "soundTags": [
+        "s_endings"
+      ]
+    },
+    {
+      "id": "pronun.v.stress",
+      "type": "word",
+      "text": "stress",
+      "pos": "noun",
+      "gloss": "the strong beat on one part of a word",
+      "meanings": {
+        "hi": "बलाघात, ज़ोर"
+      },
+      "examples": [
+        {
+          "text": "The stress in \"banana\" is on the second part.",
+          "meanings": {
+            "hi": "\"banana\" में ज़ोर दूसरे हिस्से पर होता है।"
+          }
+        },
+        {
+          "text": "Every long English word has one part with strong stress.",
+          "meanings": {
+            "hi": "अंग्रेज़ी के हर लंबे शब्द में एक हिस्से पर तेज़ ज़ोर होता है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "pronun.v.syllable",
+      "type": "word",
+      "text": "syllable",
+      "pos": "noun",
+      "gloss": "one beat of sound in a word",
+      "meanings": {
+        "hi": "शब्दांश, एक ध्वनि-खंड"
+      },
+      "examples": [
+        {
+          "text": "The word \"hospital\" has three syllables.",
+          "meanings": {
+            "hi": "\"hospital\" शब्द में तीन शब्दांश हैं।"
+          }
+        },
+        {
+          "text": "Clap once for each syllable when you say a new word.",
+          "meanings": {
+            "hi": "नया शब्द बोलते समय हर शब्दांश पर एक बार ताली बजाइए।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "pronun.v.rhythm",
+      "type": "word",
+      "text": "rhythm",
+      "pos": "noun",
+      "gloss": "the regular beat of speech or music",
+      "meanings": {
+        "hi": "लय, ताल"
+      },
+      "examples": [
+        {
+          "text": "Good rhythm makes your English easy to follow.",
+          "meanings": {
+            "hi": "अच्छी लय आपकी अंग्रेज़ी को समझने में आसान बनाती है।"
+          }
+        },
+        {
+          "text": "English has a rhythm of strong and weak beats.",
+          "meanings": {
+            "hi": "अंग्रेज़ी में तेज़ और हल्की ताल की एक लय होती है।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "pronun.ph.would_you",
+      "type": "phrase",
+      "text": "Would you like some tea?",
+      "pos": "phrase",
+      "gloss": "offer someone tea politely",
+      "meanings": {
+        "hi": "क्या आप थोड़ी चाय लेंगे?"
+      },
+      "examples": [
+        {
+          "text": "Welcome! Would you like some tea? It is hot.",
+          "meanings": {
+            "hi": "स्वागत है! क्या आप थोड़ी चाय लेंगे? यह गर्म है।"
+          }
+        },
+        {
+          "text": "Would you like some tea, or do you prefer water?",
+          "meanings": {
+            "hi": "क्या आप थोड़ी चाय लेंगे, या पानी पसंद करेंगे?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "pronun.ph.cup_of",
+      "type": "phrase",
+      "text": "a cup of chai",
+      "pos": "phrase",
+      "gloss": "one serving of tea",
+      "meanings": {
+        "hi": "एक कप चाय"
+      },
+      "examples": [
+        {
+          "text": "I would like a cup of chai, please.",
+          "meanings": {
+            "hi": "मुझे एक कप चाय चाहिए, कृपया।"
+          }
+        },
+        {
+          "text": "After the meeting, we had a cup of chai at the canteen.",
+          "meanings": {
+            "hi": "मीटिंग के बाद हमने कैंटीन में एक कप चाय पी।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "pronun.ph.what_do_you_do",
+      "type": "phrase",
+      "text": "What do you do?",
+      "pos": "phrase",
+      "gloss": "ask about someone's job or study",
+      "meanings": {
+        "hi": "आप क्या काम करते हैं?"
+      },
+      "examples": [
+        {
+          "text": "Nice to meet you. What do you do?",
+          "meanings": {
+            "hi": "आपसे मिलकर अच्छा लगा। आप क्या काम करते हैं?"
+          }
+        },
+        {
+          "text": "What do you do? I work in a bank near the station.",
+          "meanings": {
+            "hi": "आप क्या काम करते हैं? मैं स्टेशन के पास एक बैंक में काम करता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "pronun.ph.turn_it_off",
+      "type": "phrase",
+      "text": "Turn it off.",
+      "pos": "phrase",
+      "gloss": "ask someone to switch something off",
+      "meanings": {
+        "hi": "इसे बंद कर दीजिए।"
+      },
+      "examples": [
+        {
+          "text": "The fan is making noise. Turn it off.",
+          "meanings": {
+            "hi": "पंखा शोर कर रहा है। इसे बंद कर दीजिए।"
+          }
+        },
+        {
+          "text": "It is time to sleep. Turn it off, please.",
+          "meanings": {
+            "hi": "सोने का समय है। कृपया इसे बंद कर दीजिए।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "pronun.ph.come_on_in",
+      "type": "phrase",
+      "text": "Come on in.",
+      "pos": "phrase",
+      "gloss": "invite someone to enter",
+      "meanings": {
+        "hi": "अंदर आइए।"
+      },
+      "examples": [
+        {
+          "text": "The door is open, so please come on in and sit down.",
+          "meanings": {
+            "hi": "दरवाज़ा खुला है, इसलिए कृपया अंदर आइए और बैठिए।"
+          }
+        },
+        {
+          "text": "Come on in. The tea is ready.",
+          "meanings": {
+            "hi": "अंदर आइए। चाय तैयार है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "pronun.ph.not_at_all",
+      "type": "phrase",
+      "text": "Not at all.",
+      "pos": "phrase",
+      "gloss": "a polite reply to thanks or sorry",
+      "meanings": {
+        "hi": "कोई बात नहीं।"
+      },
+      "examples": [
+        {
+          "text": "\"Thank you for waiting.\" \"Not at all.\"",
+          "meanings": {
+            "hi": "\"इंतज़ार के लिए धन्यवाद।\" \"कोई बात नहीं।\""
+          }
+        },
+        {
+          "text": "Sorry to trouble you. Not at all, please ask.",
+          "meanings": {
+            "hi": "तकलीफ़ देने के लिए माफ़ कीजिए। कोई बात नहीं, पूछिए।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "pronun.ph.give_me_a_minute",
+      "type": "phrase",
+      "text": "Give me a minute.",
+      "pos": "phrase",
+      "gloss": "ask for a little time",
+      "meanings": {
+        "hi": "मुझे एक मिनट दीजिए।"
+      },
+      "examples": [
+        {
+          "text": "I am almost ready. Give me a minute.",
+          "meanings": {
+            "hi": "मैं लगभग तैयार हूँ। मुझे एक मिनट दीजिए।"
+          }
+        },
+        {
+          "text": "Give me a minute, and I will check the file.",
+          "meanings": {
+            "hi": "मुझे एक मिनट दीजिए, मैं फ़ाइल देख लेता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "pronun.ph.what_time_is_it",
+      "type": "phrase",
+      "text": "What time is it?",
+      "pos": "phrase",
+      "gloss": "ask for the time",
+      "meanings": {
+        "hi": "क्या समय हुआ है?"
+      },
+      "examples": [
+        {
+          "text": "Excuse me, what time is it?",
+          "meanings": {
+            "hi": "सुनिए, क्या समय हुआ है?"
+          }
+        },
+        {
+          "text": "My watch has stopped. What time is it?",
+          "meanings": {
+            "hi": "मेरी घड़ी बंद हो गई है। क्या समय हुआ है?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "pronun.ph.an_hour",
+      "type": "phrase",
+      "text": "an hour",
+      "pos": "phrase",
+      "gloss": "sixty minutes (the h is silent)",
+      "meanings": {
+        "hi": "एक घंटा (h की आवाज़ नहीं आती)"
+      },
+      "examples": [
+        {
+          "text": "The bus takes an hour to reach the market.",
+          "meanings": {
+            "hi": "बस को बाज़ार पहुँचने में एक घंटा लगता है।"
+          }
+        },
+        {
+          "text": "Please wait for an hour at the station.",
+          "meanings": {
+            "hi": "कृपया स्टेशन पर एक घंटा इंतज़ार कीजिए।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    }
+  ],
+  "patterns": [
+    {
+      "id": "pronun.p.v_w_th",
+      "title": {
+        "en": "Mouth shapes: v, w and th"
+      },
+      "formula": "v = teeth on lip; w = round lips; th = tongue tip between teeth",
+      "explain": {
+        "en": "For \"v\" touch your top teeth to your lower lip. For \"w\" round your lips and do not touch your teeth. For \"th\" put the tip of your tongue lightly between your teeth.",
+        "hi": "\"v\" के लिए ऊपर के दाँत निचले होंठ से छुएँ। \"w\" के लिए होंठ गोल करें, दाँत न छुएँ। \"th\" के लिए जीभ की नोक हल्के से दाँतों के बीच रखें।"
+      },
+      "examples": [
+        {
+          "text": "I think this very old vest is from the west.",
+          "meanings": {
+            "hi": "मुझे लगता है यह बहुत पुरानी बनियान पश्चिम से आई है।"
+          }
+        },
+        {
+          "text": "Three very warm vests are in the van.",
+          "meanings": {
+            "hi": "तीन बहुत गर्म बनियानें वैन में हैं।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "sound.v_w",
+        "sound.th"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "Say \"wery\" for very.",
+          "right": "Say \"very\" with teeth on the lip."
+        },
+        {
+          "wrong": "Say \"tink\" for think.",
+          "right": "Say \"think\" with the tongue between the teeth."
+        }
+      ]
+    },
+    {
+      "id": "pronun.p.s_endings",
+      "title": {
+        "en": "The -s ending: three sounds"
+      },
+      "formula": "verb + s = /s/, /z/ or /iz/ (starts, goes, watches)",
+      "explain": {
+        "en": "The ending -s sounds like \"s\" after p, t, k (starts), like \"z\" after most other sounds (goes), and like \"iz\" after s, sh, ch (watches). Always say the ending; it matters with he, she, it.",
+        "hi": "-s का उच्चारण p, t, k के बाद \"स\" (starts), ज़्यादातर बाक़ी ध्वनियों के बाद \"ज़\" (goes), और s, sh, ch के बाद \"इज़\" (watches) होता है। he, she, it के साथ अंत हमेशा बोलिए।"
+      },
+      "examples": [
+        {
+          "text": "She starts work at nine and goes home at six.",
+          "meanings": {
+            "hi": "वह नौ बजे काम शुरू करती है और छह बजे घर जाती है।"
+          }
+        },
+        {
+          "text": "He watches the news and washes the dishes.",
+          "meanings": {
+            "hi": "वह समाचार देखता है और बर्तन धोता है।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "sound.s_endings",
+        "gram.third_person_s"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "She start work at nine.",
+          "right": "She starts work at nine."
+        },
+        {
+          "wrong": "He watch the news every night.",
+          "right": "He watches the news every night."
+        }
+      ]
+    },
+    {
+      "id": "pronun.p.linking",
+      "title": {
+        "en": "Linking words together"
+      },
+      "formula": "consonant at the end + vowel at the start = one smooth sound",
+      "explain": {
+        "en": "When a word ends in a consonant and the next word starts with a vowel, join them: \"a cup of chai\" sounds like \"a cu-pov chai\", and \"turn it off\" sounds like \"tur-ni-toff\".",
+        "hi": "जब शब्द व्यंजन पर ख़त्म हो और अगला स्वर से शुरू हो, तो उन्हें जोड़कर बोलिए: \"a cup of chai\" लगभग \"a कपोव चाय\" और \"turn it off\" लगभग \"टर्निटॉफ़\" सुनाई देता है।"
+      },
+      "examples": [
+        {
+          "text": "Turn it off and come on in.",
+          "meanings": {
+            "hi": "इसे बंद कीजिए और अंदर आइए।"
+          }
+        },
+        {
+          "text": "I need an hour and a half.",
+          "meanings": {
+            "hi": "मुझे डेढ़ घंटा चाहिए।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "sound.final_consonants"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "Turn. It. Off. (every word separate and slow)",
+          "right": "Turn-it-off (joined smoothly)"
+        }
+      ]
+    },
+    {
+      "id": "pronun.p.weak_forms",
+      "title": {
+        "en": "Weak forms: small words are quiet"
+      },
+      "formula": "to, of, and, a, can, for = short and weak",
+      "explain": {
+        "en": "Small words like \"to\", \"of\", \"and\", \"a\" and \"for\" are said short and quiet. The important words (nouns, verbs, numbers) are stronger. This makes the rhythm easy to follow.",
+        "hi": "\"to\", \"of\", \"and\", \"a\", \"for\" जैसे छोटे शब्द छोटे और हल्के बोले जाते हैं। ज़रूरी शब्द (संज्ञा, क्रिया, संख्या) ज़्यादा ज़ोर से बोले जाते हैं। इससे बोली की लय बनती है।"
+      },
+      "examples": [
+        {
+          "text": "A cup of tea and a piece of cake.",
+          "meanings": {
+            "hi": "एक कप चाय और केक का एक टुकड़ा।"
+          }
+        },
+        {
+          "text": "I want to go to the bank for a loan.",
+          "meanings": {
+            "hi": "मुझे कर्ज़ के लिए बैंक जाना है।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "sound.final_consonants"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "Saying \"to\" and \"of\" as loud as the nouns.",
+          "right": "Say \"to\" and \"of\" quickly and quietly."
+        }
+      ]
+    }
+  ],
+  "listening": [
+    {
+      "id": "pronun.l.which_word",
+      "title": {
+        "en": "Which word did you hear?"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "I want to buy a vest for the winter."
+        },
+        {
+          "speaker": "B",
+          "text": "A vest? Or did you say west?"
+        },
+        {
+          "speaker": "A",
+          "text": "Vest. The thing you wear under a shirt."
+        },
+        {
+          "speaker": "B",
+          "text": "Ah, a vest. The shop is in the west part of the market."
+        },
+        {
+          "speaker": "A",
+          "text": "Good, then I will go there in the evening."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "pronun.l.which_word.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "What does A want to buy?"
+          },
+          "options": [
+            "A vest",
+            "A west",
+            "A wine"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "pronun.l.which_word.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "Where is the shop?"
+          },
+          "options": [
+            "In the west part of the market",
+            "In the east part",
+            "Near the station"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "pronun.l.which_word.q3",
+          "type": "gist",
+          "tier": "stretch",
+          "prompt": {
+            "en": "Why does B repeat the word?"
+          },
+          "options": [
+            "To check which word A said",
+            "To sell something",
+            "To refuse the request"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "pronun.l.ticket_numbers",
+      "title": {
+        "en": "Thirteen or thirty?"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "How many tickets do you need?"
+        },
+        {
+          "speaker": "B",
+          "text": "Thirty, please. It is a school trip."
+        },
+        {
+          "speaker": "A",
+          "text": "Thirteen or thirty?"
+        },
+        {
+          "speaker": "B",
+          "text": "THIRty. Three-zero. For the class and teachers."
+        },
+        {
+          "speaker": "A",
+          "text": "Thank you. Thirty tickets. The price is fifty rupees each."
+        },
+        {
+          "speaker": "B",
+          "text": "So fifteen hundred rupees in total. I will pay by UPI."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "pronun.l.ticket_numbers.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "How many tickets does B need?"
+          },
+          "options": [
+            "30",
+            "13",
+            "3"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "pronun.l.ticket_numbers.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What is the total price?"
+          },
+          "options": [
+            "1,500 rupees",
+            "150 rupees",
+            "15,000 rupees"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "pronun.l.ticket_numbers.q3",
+          "type": "tf",
+          "tier": "stretch",
+          "prompt": {
+            "en": "B pays in cash."
+          },
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "pronun.l.canteen_linking",
+      "title": {
+        "en": "In the college canteen"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Hi! Would you like a cup of chai?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, a cup of chai and an apple, please."
+        },
+        {
+          "speaker": "A",
+          "text": "An apple? We have only an orange today."
+        },
+        {
+          "speaker": "B",
+          "text": "Okay, then give me an orange. And turn it off, please."
+        },
+        {
+          "speaker": "A",
+          "text": "Turn what off?"
+        },
+        {
+          "speaker": "B",
+          "text": "The loud music on the speaker. Sorry, I need to study."
+        },
+        {
+          "speaker": "A",
+          "text": "Not at all. I will turn it off now."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "pronun.l.canteen_linking.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "What does B order first?"
+          },
+          "options": [
+            "A cup of chai",
+            "A cup of coffee",
+            "A glass of water"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "pronun.l.canteen_linking.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What does B ask A to turn off?"
+          },
+          "options": [
+            "The music",
+            "The light",
+            "The fan"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "pronun.l.canteen_linking.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What does B finally eat?"
+          },
+          "options": [
+            "An orange",
+            "An apple",
+            "Nothing"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "pronun.l.bank_directions",
+      "title": {
+        "en": "Directions with weak forms"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Excuse me, how do I get to the bank?"
+        },
+        {
+          "speaker": "B",
+          "text": "Go to the end of the road and turn left at the temple."
+        },
+        {
+          "speaker": "A",
+          "text": "Sorry, I didn't catch the last part. Turn left at what?"
+        },
+        {
+          "speaker": "B",
+          "text": "At the temple. The bank is next to a sweet shop."
+        },
+        {
+          "speaker": "A",
+          "text": "Thank you. What time does it close?"
+        },
+        {
+          "speaker": "B",
+          "text": "At four, I think. You have an hour."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "pronun.l.bank_directions.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Where should A turn left?"
+          },
+          "options": [
+            "At the temple",
+            "At the school",
+            "At the market"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "pronun.l.bank_directions.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What is next to the bank?"
+          },
+          "options": [
+            "A sweet shop",
+            "A temple",
+            "A school"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "pronun.l.bank_directions.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "How much time does A have?"
+          },
+          "options": [
+            "About an hour",
+            "About ten minutes",
+            "About three hours"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "pronun.l.daily_s_endings",
+      "title": {
+        "en": "Three daily routines"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "My sister starts work at nine and goes home at six."
+        },
+        {
+          "speaker": "B",
+          "text": "My father watches the news at eight, and he goes to bed at ten."
+        },
+        {
+          "speaker": "A",
+          "text": "My friend studies at night, and she wakes up late."
+        },
+        {
+          "speaker": "B",
+          "text": "Everyone has a different routine."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "pronun.l.daily_s_endings.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Who starts work at nine?"
+          },
+          "options": [
+            "A's sister",
+            "B's father",
+            "A's friend"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "pronun.l.daily_s_endings.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What time does B's father go to bed?"
+          },
+          "options": [
+            "Ten",
+            "Eight",
+            "Six"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "pronun.l.daily_s_endings.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "Who wakes up late?"
+          },
+          "options": [
+            "A's friend",
+            "A's sister",
+            "B's father"
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "pronun.s.read_v_w_pairs",
+      "tier": "support",
+      "prompt": {
+        "en": "Read the pairs: very / wary, vest / west, vine / wine. Say each word clearly and tell me which one you said."
+      },
+      "frames": [
+        "I said ___.",
+        "This is ___, not ___."
+      ],
+      "targetItemIds": [
+        "pronun.v.very",
+        "pronun.v.vest",
+        "pronun.v.west",
+        "pronun.v.vine",
+        "pronun.v.wine"
+      ],
+      "targetPatternIds": [
+        "pronun.p.v_w_th"
+      ],
+      "expectedTurns": 3,
+      "pronunciationFocus": {
+        "soundTag": "v_w",
+        "words": [
+          "very",
+          "vest",
+          "west",
+          "vine",
+          "wine"
+        ]
+      }
+    },
+    {
+      "id": "pronun.s.th_sentences",
+      "tier": "support",
+      "prompt": {
+        "en": "Say three short sentences about your day using think, three, this and that."
+      },
+      "frames": [
+        "I think ___.",
+        "I have three ___.",
+        "This is ___, and that is ___."
+      ],
+      "targetItemIds": [
+        "pronun.v.think",
+        "pronun.v.three",
+        "pronun.v.this",
+        "pronun.v.that"
+      ],
+      "targetPatternIds": [
+        "pronun.p.v_w_th"
+      ],
+      "expectedTurns": 3,
+      "pronunciationFocus": {
+        "soundTag": "th",
+        "words": [
+          "think",
+          "three",
+          "this",
+          "that"
+        ]
+      }
+    },
+    {
+      "id": "pronun.s.routine_s_endings",
+      "tier": "core",
+      "prompt": {
+        "en": "Tell me what a family member does every day. Clearly say the -s ending in each verb: starts, goes, watches."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "pronun.v.starts",
+        "pronun.v.goes",
+        "pronun.v.watches"
+      ],
+      "targetPatternIds": [
+        "pronun.p.s_endings"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": {
+        "soundTag": "s_endings",
+        "words": [
+          "starts",
+          "goes",
+          "watches"
+        ]
+      }
+    },
+    {
+      "id": "pronun.s.order_at_canteen",
+      "tier": "core",
+      "prompt": {
+        "en": "Order tea and a snack at a canteen. Link your words smoothly, for example \"a cup of chai\"."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "pronun.ph.cup_of",
+        "pronun.ph.would_you",
+        "pronun.ph.give_me_a_minute"
+      ],
+      "targetPatternIds": [
+        "pronun.p.linking",
+        "pronun.p.weak_forms"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "pronun.s.stress_in_names",
+      "tier": "core",
+      "prompt": {
+        "en": "Say your own name, your city and your college or office. Tell me how many syllables each word has and which one has the stress."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "pronun.v.stress",
+        "pronun.v.syllable",
+        "pronun.v.rhythm"
+      ],
+      "targetPatternIds": [
+        "pronun.p.weak_forms"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "pronun.s.one_minute_clear",
+      "tier": "stretch",
+      "prompt": {
+        "en": "Talk for one minute about your week. Speak in short groups of words, keep the rhythm steady and pronounce v, w, th and -s clearly."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "pronun.v.rhythm",
+        "pronun.v.think",
+        "pronun.v.watches"
+      ],
+      "targetPatternIds": [
+        "pronun.p.v_w_th",
+        "pronun.p.s_endings",
+        "pronun.p.linking"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": {
+        "soundTag": "s_endings",
+        "words": [
+          "starts",
+          "goes",
+          "watches"
+        ]
+      }
+    },
+    {
+      "id": "pronun.s.meeting_confirm",
+      "tier": "stretch",
+      "prompt": {
+        "en": "You call to confirm a meeting. Give the date and the time of the meeting (for example the thirteenth at three thirty) and check that the other person understood the numbers."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "pronun.ph.what_time_is_it",
+        "pronun.ph.an_hour",
+        "pronun.v.rhythm"
+      ],
+      "targetPatternIds": [
+        "pronun.p.weak_forms",
+        "pronun.p.linking"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": {
+        "soundTag": "th",
+        "words": [
+          "third",
+          "thirteen",
+          "thirty"
+        ]
+      }
+    }
+  ],
+  "roleplays": [
+    {
+      "id": "pronun.r.coach_session",
+      "title": {
+        "en": "A pronunciation session with a coach"
+      },
+      "aiRole": "friendly pronunciation coach",
+      "learnerRole": "learner",
+      "situation": {
+        "en": "A coach asks you to say difficult words and sentences. Notice the sounds v, w, th and -s and repeat them after feedback.",
+        "hi": "कोच आपसे कठिन शब्द और वाक्य बुलवाता है। v, w, th और -s की आवाज़ों पर ध्यान दीजिए और सुझाव के बाद दोबारा बोलिए।"
+      },
+      "goalTags": [
+        "confidence",
+        "study"
+      ],
+      "openingLine": "Hi! Let us start with an easy pair: very and wary. Can you say them for me?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The coach asks you to say the same sentence again at a faster, natural speed."
+          }
+        }
+      },
+      "objectives": [
+        "say the word pairs clearly",
+        "repeat one word after feedback",
+        "say one sentence with a th word"
+      ]
+    },
+    {
+      "id": "pronun.r.canteen_order",
+      "title": {
+        "en": "Ordering in the canteen"
+      },
+      "aiRole": "canteen worker",
+      "learnerRole": "student",
+      "situation": {
+        "en": "You order chai and a snack. Link your words smoothly and stay polite.",
+        "hi": "आप चाय और नाश्ता मँगवाते हैं। शब्दों को जोड़कर बोलिए और विनम्र रहिए।"
+      },
+      "goalTags": [
+        "daily",
+        "study"
+      ],
+      "openingLine": "Good afternoon. What would you like today?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The canteen worker cannot hear you because of the noise, so you must repeat clearly."
+          }
+        }
+      },
+      "objectives": [
+        "order with \"a cup of chai\"",
+        "ask for the price",
+        "use \"turn it off\" or \"give me a minute\" naturally"
+      ]
+    },
+    {
+      "id": "pronun.r.confirm_spelling",
+      "title": {
+        "en": "Confirming a name and number on the phone"
+      },
+      "aiRole": "office clerk",
+      "learnerRole": "caller",
+      "situation": {
+        "en": "You call an office and must give your name, a date and a number clearly.",
+        "hi": "आप एक दफ़्तर को फ़ोन करते हैं और अपना नाम, तारीख़ और एक संख्या साफ़ बताते हैं।"
+      },
+      "goalTags": [
+        "work",
+        "confidence"
+      ],
+      "openingLine": "Hello, this is the front desk. Could I have your name, please?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The clerk writes a wrong number and you must correct it politely."
+          }
+        }
+      },
+      "objectives": [
+        "spell your name",
+        "say the date and the number clearly",
+        "check thirteen and thirty"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "pronun.x.vs1",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.very"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"very\"."
+      },
+      "options": [
+        "a plant that climbs and spreads",
+        "the one that is near you",
+        "looks at something for some time",
+        "to a high degree"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"very\" means to a high degree.",
+        "hi": "\"very\" का मतलब है बहुत।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.vc2",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.very"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The tea is ___ hot, so please wait.",
+      "options": [
+        "vest",
+        "west",
+        "very",
+        "wary"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: The tea is very hot, so please wait.",
+        "hi": "चाय बहुत गर्म है, इसलिए कृपया रुकिए।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.vs3",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.very"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "very",
+        "was",
+        "happy",
+        "her",
+        "She",
+        "with",
+        "marks."
+      ],
+      "answer": [
+        4,
+        1,
+        0,
+        2,
+        5,
+        3,
+        6
+      ],
+      "explain": {
+        "en": "Correct sentence: She was very happy with her marks.",
+        "hi": "वह अपने अंकों से बहुत ख़ुश थी।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.vs4",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.vest"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"vest\"."
+      },
+      "options": [
+        "a sleeveless shirt worn under clothes",
+        "a drink made from grapes",
+        "the one that is far from you",
+        "the strong beat on one part of a word"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"vest\" means a sleeveless shirt worn under clothes.",
+        "hi": "\"vest\" का मतलब है बनियान।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.vc5",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.vest"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "He wears a ___ under his shirt in winter.",
+      "options": [
+        "west",
+        "vase",
+        "vet",
+        "vest"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: He wears a vest under his shirt in winter.",
+        "hi": "वह सर्दियों में कमीज़ के नीचे बनियान पहनता है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.vs6",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.vest"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "bought",
+        "My",
+        "vest",
+        "cotton",
+        "market.",
+        "father",
+        "a",
+        "from",
+        "the"
+      ],
+      "answer": [
+        1,
+        5,
+        0,
+        6,
+        3,
+        2,
+        7,
+        8,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: My father bought a cotton vest from the market.",
+        "hi": "मेरे पिता जी ने बाज़ार से एक सूती बनियान ख़रीदी।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.vs7",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.west"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"west\"."
+      },
+      "options": [
+        "one beat of sound in a word",
+        "the direction where the sun sets",
+        "to use your mind about something",
+        "begins to happen"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"west\" means the direction where the sun sets.",
+        "hi": "\"west\" का मतलब है पश्चिम।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.vc8",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.west"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The sun sets in the ___.",
+      "options": [
+        "west",
+        "vest",
+        "wet",
+        "best"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: The sun sets in the west.",
+        "hi": "सूरज पश्चिम में डूबता है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.vs9",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.west"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "city.",
+        "west",
+        "is",
+        "college",
+        "Our",
+        "the",
+        "in",
+        "the",
+        "of"
+      ],
+      "answer": [
+        4,
+        3,
+        2,
+        6,
+        7,
+        1,
+        8,
+        5,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: Our college is in the west of the city.",
+        "hi": "हमारा कॉलेज शहर के पश्चिमी हिस्से में है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.vs10",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.vine"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"vine\"."
+      },
+      "options": [
+        "the regular beat of speech or music",
+        "a plant that climbs and spreads",
+        "the number after two",
+        "moves or travels to a place"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"vine\" means a plant that climbs and spreads.",
+        "hi": "\"vine\" का मतलब है बेल।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "pronun.x.vc11",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.vine"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "A green ___ grows on the wall of our house.",
+      "options": [
+        "vice",
+        "view",
+        "vine",
+        "wine"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: A green vine grows on the wall of our house.",
+        "hi": "हमारे घर की दीवार पर एक हरी बेल चढ़ी है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "pronun.x.vs12",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.vine"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "grapes.",
+        "us",
+        "farmer",
+        "and",
+        "The",
+        "small",
+        "the",
+        "showed",
+        "its",
+        "vine"
+      ],
+      "answer": [
+        4,
+        2,
+        7,
+        1,
+        6,
+        9,
+        3,
+        8,
+        5,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: The farmer showed us the vine and its small grapes.",
+        "hi": "किसान ने हमें बेल और उसके छोटे अंगूर दिखाए।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "pronun.x.vs13",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.wine"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"wine\"."
+      },
+      "options": [
+        "a drink made from grapes",
+        "the one that is near you",
+        "looks at something for some time",
+        "offer someone tea politely"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"wine\" means a drink made from grapes.",
+        "hi": "\"wine\" का मतलब है वाइन, अंगूर से बना पेय।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.vc14",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.wine"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The restaurant serves ___ only to adults.",
+      "options": [
+        "wire",
+        "wine",
+        "vine",
+        "wing"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: The restaurant serves wine only to adults.",
+        "hi": "रेस्तराँ सिर्फ़ वयस्कों को वाइन परोसता है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.vs15",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.wine"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "is",
+        "Wine",
+        "grapes,",
+        "not",
+        "made",
+        "from",
+        "from",
+        "rice."
+      ],
+      "answer": [
+        1,
+        0,
+        4,
+        6,
+        2,
+        3,
+        5,
+        7
+      ],
+      "explain": {
+        "en": "Correct sentence: Wine is made from grapes, not from rice.",
+        "hi": "वाइन अंगूर से बनती है, चावल से नहीं।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.vs16",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.think"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"think\"."
+      },
+      "options": [
+        "the one that is far from you",
+        "the strong beat on one part of a word",
+        "one serving of tea",
+        "to use your mind about something"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"think\" means to use your mind about something.",
+        "hi": "\"think\" का मतलब है सोचना, लगना।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.vc17",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.think"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I ___ the bus is late today.",
+      "options": [
+        "think",
+        "sink",
+        "tank",
+        "thick"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: I think the bus is late today.",
+        "hi": "मुझे लगता है आज बस देर से है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.vs18",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.think"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "you",
+        "answer",
+        "think",
+        "before",
+        "question.",
+        "the",
+        "Please"
+      ],
+      "answer": [
+        6,
+        2,
+        3,
+        0,
+        1,
+        5,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: Please think before you answer the question.",
+        "hi": "सवाल का जवाब देने से पहले कृपया सोचिए।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.vs19",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.three"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"three\"."
+      },
+      "options": [
+        "one beat of sound in a word",
+        "ask about someone's job or study",
+        "the number after two",
+        "begins to happen"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"three\" means the number after two.",
+        "hi": "\"three\" का मतलब है तीन।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.vc20",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.three"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I need ___ tickets for the early show.",
+      "options": [
+        "tea",
+        "sea",
+        "three",
+        "tree"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: I need three tickets for the early show.",
+        "hi": "मुझे सुबह के शो के लिए तीन टिकट चाहिए।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.vs21",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.three"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "are",
+        "my",
+        "three",
+        "in",
+        "people",
+        "team.",
+        "There"
+      ],
+      "answer": [
+        6,
+        0,
+        2,
+        4,
+        3,
+        1,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: There are three people in my team.",
+        "hi": "मेरी टीम में तीन लोग हैं।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.vs22",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.this"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"this\"."
+      },
+      "options": [
+        "the one that is near you",
+        "moves or travels to a place",
+        "the regular beat of speech or music",
+        "ask someone to switch something off"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"this\" means the one that is near you.",
+        "hi": "\"this\" का मतलब है यह।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.vc23",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.this"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "___ is my younger brother, Aman.",
+      "options": [
+        "These",
+        "Those",
+        "Thus",
+        "This"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: This is my younger brother, Aman.",
+        "hi": "यह मेरा छोटा भाई अमन है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.vs24",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.this"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "sign",
+        "form",
+        "the",
+        "bottom.",
+        "at",
+        "this",
+        "Please"
+      ],
+      "answer": [
+        6,
+        0,
+        5,
+        1,
+        4,
+        2,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: Please sign this form at the bottom.",
+        "hi": "कृपया इस फ़ॉर्म पर नीचे हस्ताक्षर कीजिए।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.vs25",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.that"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"that\"."
+      },
+      "options": [
+        "invite someone to enter",
+        "the one that is far from you",
+        "looks at something for some time",
+        "offer someone tea politely"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"that\" means the one that is far from you.",
+        "hi": "\"that\" का मतलब है वह।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.vc26",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.that"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "___ shop sells fresh sweets.",
+      "options": [
+        "That",
+        "Those",
+        "These",
+        "Them"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: That shop sells fresh sweets.",
+        "hi": "वह दुकान ताज़ी मिठाइयाँ बेचती है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.vs27",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.that"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "the",
+        "not",
+        "colour",
+        "on",
+        "like",
+        "wall.",
+        "I",
+        "that",
+        "do"
+      ],
+      "answer": [
+        6,
+        8,
+        1,
+        4,
+        7,
+        2,
+        3,
+        0,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: I do not like that colour on the wall.",
+        "hi": "मुझे दीवार पर वह रंग पसंद नहीं।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.vs28",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.starts"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"starts\"."
+      },
+      "options": [
+        "one serving of tea",
+        "a polite reply to thanks or sorry",
+        "begins to happen",
+        "the strong beat on one part of a word"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"starts\" means begins to happen.",
+        "hi": "\"starts\" का मतलब है शुरू होता है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.vc29",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.starts"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The class ___ at nine every morning.",
+      "options": [
+        "to start",
+        "starts",
+        "start",
+        "starting"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: The class starts at nine every morning.",
+        "hi": "क्लास हर सुबह नौ बजे शुरू होती है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.vs30",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.starts"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "new",
+        "line",
+        "metro",
+        "from",
+        "station.",
+        "our",
+        "starts",
+        "The"
+      ],
+      "answer": [
+        7,
+        0,
+        2,
+        1,
+        6,
+        3,
+        5,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: The new metro line starts from our station.",
+        "hi": "नई मेट्रो लाइन हमारे स्टेशन से शुरू होती है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.vs31",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.goes"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"goes\"."
+      },
+      "options": [
+        "moves or travels to a place",
+        "one beat of sound in a word",
+        "ask about someone's job or study",
+        "ask for a little time"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"goes\" means moves or travels to a place.",
+        "hi": "\"goes\" का मतलब है जाता है, जाती है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.vc32",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.goes"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "My sister ___ to college by metro.",
+      "options": [
+        "gone",
+        "goes",
+        "go",
+        "going"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: My sister goes to college by metro.",
+        "hi": "मेरी बहन मेट्रो से कॉलेज जाती है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.vs33",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.goes"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "the",
+        "He",
+        "before",
+        "goes",
+        "to",
+        "gym",
+        "work."
+      ],
+      "answer": [
+        1,
+        3,
+        4,
+        0,
+        5,
+        2,
+        6
+      ],
+      "explain": {
+        "en": "Correct sentence: He goes to the gym before work.",
+        "hi": "वह काम से पहले जिम जाता है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.vs34",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.watches"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"watches\"."
+      },
+      "options": [
+        "the regular beat of speech or music",
+        "ask someone to switch something off",
+        "ask for the time",
+        "looks at something for some time"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"watches\" means looks at something for some time.",
+        "hi": "\"watches\" का मतलब है देखता है, देखती है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.vc35",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.watches"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "My father ___ the news every night.",
+      "options": [
+        "watches",
+        "watch",
+        "watching",
+        "to watch"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: My father watches the news every night.",
+        "hi": "मेरे पिता जी हर रात समाचार देखते हैं।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.vs36",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.watches"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "to",
+        "words.",
+        "with",
+        "English",
+        "new",
+        "subtitles",
+        "She",
+        "learn",
+        "watches",
+        "films"
+      ],
+      "answer": [
+        6,
+        8,
+        3,
+        9,
+        2,
+        5,
+        0,
+        7,
+        4,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: She watches English films with subtitles to learn new words.",
+        "hi": "वह नए शब्द सीखने के लिए उपशीर्षक के साथ अंग्रेज़ी फ़िल्में देखती है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.vs37",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.stress"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"stress\"."
+      },
+      "options": [
+        "invite someone to enter",
+        "sixty minutes (the h is silent)",
+        "the strong beat on one part of a word",
+        "offer someone tea politely"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"stress\" means the strong beat on one part of a word.",
+        "hi": "\"stress\" का मतलब है बलाघात, ज़ोर।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.vc38",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.stress"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The ___ in \"banana\" is on the second part.",
+      "options": [
+        "street",
+        "strict",
+        "stripe",
+        "stress"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: The stress in \"banana\" is on the second part.",
+        "hi": "\"banana\" में ज़ोर दूसरे हिस्से पर होता है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.vs39",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.stress"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "English",
+        "part",
+        "long",
+        "has",
+        "word",
+        "with",
+        "stress.",
+        "one",
+        "Every",
+        "strong"
+      ],
+      "answer": [
+        8,
+        2,
+        0,
+        4,
+        3,
+        7,
+        1,
+        5,
+        9,
+        6
+      ],
+      "explain": {
+        "en": "Correct sentence: Every long English word has one part with strong stress.",
+        "hi": "अंग्रेज़ी के हर लंबे शब्द में एक हिस्से पर तेज़ ज़ोर होता है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.vs40",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.syllable"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"syllable\"."
+      },
+      "options": [
+        "one beat of sound in a word",
+        "one serving of tea",
+        "a polite reply to thanks or sorry",
+        "to a high degree"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"syllable\" means one beat of sound in a word.",
+        "hi": "\"syllable\" का मतलब है शब्दांश, एक ध्वनि-खंड।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "pronun.x.vc41",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.syllable"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The word \"hospital\" has three ___s.",
+      "options": [
+        "syllabus",
+        "symbol",
+        "signal",
+        "syllable"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: The word \"hospital\" has three syllables.",
+        "hi": "\"hospital\" शब्द में तीन शब्दांश हैं।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "pronun.x.vs42",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.syllable"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "when",
+        "each",
+        "you",
+        "a",
+        "word.",
+        "for",
+        "syllable",
+        "say",
+        "new",
+        "once",
+        "Clap"
+      ],
+      "answer": [
+        10,
+        9,
+        5,
+        1,
+        6,
+        0,
+        2,
+        7,
+        3,
+        8,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: Clap once for each syllable when you say a new word.",
+        "hi": "नया शब्द बोलते समय हर शब्दांश पर एक बार ताली बजाइए।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "pronun.x.vs43",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.rhythm"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"rhythm\"."
+      },
+      "options": [
+        "a sleeveless shirt worn under clothes",
+        "the regular beat of speech or music",
+        "ask about someone's job or study",
+        "ask for a little time"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"rhythm\" means the regular beat of speech or music.",
+        "hi": "\"rhythm\" का मतलब है लय, ताल।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "pronun.x.vc44",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.rhythm"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Good ___ makes your English easy to follow.",
+      "options": [
+        "rhythm",
+        "rhyme",
+        "rope",
+        "rule"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: Good rhythm makes your English easy to follow.",
+        "hi": "अच्छी लय आपकी अंग्रेज़ी को समझने में आसान बनाती है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "pronun.x.vs45",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.v.rhythm"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "of",
+        "strong",
+        "weak",
+        "has",
+        "rhythm",
+        "a",
+        "English",
+        "beats.",
+        "and"
+      ],
+      "answer": [
+        6,
+        3,
+        5,
+        4,
+        0,
+        1,
+        8,
+        2,
+        7
+      ],
+      "explain": {
+        "en": "Correct sentence: English has a rhythm of strong and weak beats.",
+        "hi": "अंग्रेज़ी में तेज़ और हल्की ताल की एक लय होती है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "pronun.x.vs46",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.ph.would_you"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"Would you like some tea?\"."
+      },
+      "options": [
+        "ask for the time",
+        "the direction where the sun sets",
+        "offer someone tea politely",
+        "ask someone to switch something off"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"Would you like some tea?\" means offer someone tea politely.",
+        "hi": "\"Would you like some tea?\" का मतलब है क्या आप थोड़ी चाय लेंगे?।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.vc47",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.ph.would_you"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Welcome! ___ It is hot.",
+      "options": [
+        "Do you would like some tea?",
+        "Would you like some tea?",
+        "Would you liking some tea?",
+        "Are you like some tea?"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: Welcome! Would you like some tea? It is hot.",
+        "hi": "स्वागत है! क्या आप थोड़ी चाय लेंगे? यह गर्म है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.vs48",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.ph.would_you"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "or",
+        "water?",
+        "tea,",
+        "some",
+        "you",
+        "prefer",
+        "do",
+        "like",
+        "Would",
+        "you"
+      ],
+      "answer": [
+        8,
+        9,
+        7,
+        3,
+        2,
+        0,
+        6,
+        4,
+        5,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: Would you like some tea, or do you prefer water?",
+        "hi": "क्या आप थोड़ी चाय लेंगे, या पानी पसंद करेंगे?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.vs49",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.ph.cup_of"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"a cup of chai\"."
+      },
+      "options": [
+        "invite someone to enter",
+        "sixty minutes (the h is silent)",
+        "a plant that climbs and spreads",
+        "one serving of tea"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"a cup of chai\" means one serving of tea.",
+        "hi": "\"a cup of chai\" का मतलब है एक कप चाय।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.vc50",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.ph.cup_of"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I would like ___, please.",
+      "options": [
+        "a of cup chai",
+        "a cup of chai",
+        "a cup chai of",
+        "cup of a chai"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: I would like a cup of chai, please.",
+        "hi": "मुझे एक कप चाय चाहिए, कृपया।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.vs51",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.ph.cup_of"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "at",
+        "we",
+        "canteen.",
+        "meeting,",
+        "chai",
+        "After",
+        "had",
+        "a",
+        "cup",
+        "the",
+        "the",
+        "of"
+      ],
+      "answer": [
+        5,
+        9,
+        3,
+        1,
+        6,
+        7,
+        8,
+        11,
+        4,
+        0,
+        10,
+        2
+      ],
+      "explain": {
+        "en": "Correct sentence: After the meeting, we had a cup of chai at the canteen.",
+        "hi": "मीटिंग के बाद हमने कैंटीन में एक कप चाय पी।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.vs52",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.ph.what_do_you_do"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"What do you do?\"."
+      },
+      "options": [
+        "a polite reply to thanks or sorry",
+        "to a high degree",
+        "a drink made from grapes",
+        "ask about someone's job or study"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"What do you do?\" means ask about someone's job or study.",
+        "hi": "\"What do you do?\" का मतलब है आप क्या काम करते हैं?।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.vc53",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.ph.what_do_you_do"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Nice to meet you. ___",
+      "options": [
+        "What do you do?",
+        "What are you do?",
+        "What you do?",
+        "What does you do?"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: Nice to meet you. What do you do?",
+        "hi": "आपसे मिलकर अच्छा लगा। आप क्या काम करते हैं?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.vs54",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.ph.what_do_you_do"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "in",
+        "a",
+        "you",
+        "do",
+        "What",
+        "work",
+        "I",
+        "station.",
+        "the",
+        "do?",
+        "bank",
+        "near"
+      ],
+      "answer": [
+        4,
+        3,
+        2,
+        9,
+        6,
+        5,
+        0,
+        1,
+        10,
+        11,
+        8,
+        7
+      ],
+      "explain": {
+        "en": "Correct sentence: What do you do? I work in a bank near the station.",
+        "hi": "आप क्या काम करते हैं? मैं स्टेशन के पास एक बैंक में काम करता हूँ।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.vs55",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.ph.turn_it_off"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"Turn it off.\"."
+      },
+      "options": [
+        "a sleeveless shirt worn under clothes",
+        "to use your mind about something",
+        "ask someone to switch something off",
+        "ask for a little time"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"Turn it off.\" means ask someone to switch something off.",
+        "hi": "\"Turn it off.\" का मतलब है इसे बंद कर दीजिए।।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.vc56",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.ph.turn_it_off"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The fan is making noise. ___.",
+      "options": [
+        "Turn off it",
+        "Turning it off",
+        "Turn it offed",
+        "Turn it off"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: The fan is making noise. Turn it off.",
+        "hi": "पंखा शोर कर रहा है। इसे बंद कर दीजिए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.vs57",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.ph.turn_it_off"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "Turn",
+        "time",
+        "it",
+        "It",
+        "is",
+        "please.",
+        "to",
+        "off,",
+        "sleep."
+      ],
+      "answer": [
+        3,
+        4,
+        1,
+        6,
+        8,
+        0,
+        2,
+        7,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: It is time to sleep. Turn it off, please.",
+        "hi": "सोने का समय है। कृपया इसे बंद कर दीजिए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.vs58",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.ph.come_on_in"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"Come on in.\"."
+      },
+      "options": [
+        "the number after two",
+        "invite someone to enter",
+        "ask for the time",
+        "the direction where the sun sets"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"Come on in.\" means invite someone to enter.",
+        "hi": "\"Come on in.\" का मतलब है अंदर आइए।।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.vc59",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.ph.come_on_in"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The door is open, so please ___ and sit down.",
+      "options": [
+        "came on in",
+        "come in on",
+        "come on in",
+        "coming on in"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: The door is open, so please come on in and sit down.",
+        "hi": "दरवाज़ा खुला है, इसलिए कृपया अंदर आइए और बैठिए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.vs60",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.ph.come_on_in"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "tea",
+        "is",
+        "ready.",
+        "in.",
+        "on",
+        "Come",
+        "The"
+      ],
+      "answer": [
+        5,
+        4,
+        3,
+        6,
+        0,
+        1,
+        2
+      ],
+      "explain": {
+        "en": "Correct sentence: Come on in. The tea is ready.",
+        "hi": "अंदर आइए। चाय तैयार है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.vs61",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.ph.not_at_all"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"Not at all.\"."
+      },
+      "options": [
+        "the one that is near you",
+        "a polite reply to thanks or sorry",
+        "sixty minutes (the h is silent)",
+        "a plant that climbs and spreads"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"Not at all.\" means a polite reply to thanks or sorry.",
+        "hi": "\"Not at all.\" का मतलब है कोई बात नहीं।।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.vc62",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.ph.not_at_all"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "\"Thank you for waiting.\" \"___.\"",
+      "options": [
+        "Not at all",
+        "Not at wall",
+        "No at all",
+        "Not all at"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: \"Thank you for waiting.\" \"Not at all.\"",
+        "hi": "\"इंतज़ार के लिए धन्यवाद।\" \"कोई बात नहीं।\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.vs63",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.ph.not_at_all"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "Not",
+        "all,",
+        "trouble",
+        "to",
+        "please",
+        "ask.",
+        "Sorry",
+        "at",
+        "you."
+      ],
+      "answer": [
+        6,
+        3,
+        2,
+        8,
+        0,
+        7,
+        1,
+        4,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: Sorry to trouble you. Not at all, please ask.",
+        "hi": "तकलीफ़ देने के लिए माफ़ कीजिए। कोई बात नहीं, पूछिए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.vs64",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.ph.give_me_a_minute"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"Give me a minute.\"."
+      },
+      "options": [
+        "a drink made from grapes",
+        "the one that is far from you",
+        "ask for a little time",
+        "to a high degree"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"Give me a minute.\" means ask for a little time.",
+        "hi": "\"Give me a minute.\" का मतलब है मुझे एक मिनट दीजिए।।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.vc65",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.ph.give_me_a_minute"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I am almost ready. ___",
+      "options": [
+        "Give me minute a",
+        "Give me a minute.",
+        "Give a minute me",
+        "Gives me a minute"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: I am almost ready. Give me a minute.",
+        "hi": "मैं लगभग तैयार हूँ। मुझे एक मिनट दीजिए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.vs66",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.ph.give_me_a_minute"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "and",
+        "a",
+        "check",
+        "minute,",
+        "the",
+        "me",
+        "Give",
+        "I",
+        "will",
+        "file."
+      ],
+      "answer": [
+        6,
+        5,
+        1,
+        3,
+        0,
+        7,
+        8,
+        2,
+        4,
+        9
+      ],
+      "explain": {
+        "en": "Correct sentence: Give me a minute, and I will check the file.",
+        "hi": "मुझे एक मिनट दीजिए, मैं फ़ाइल देख लेता हूँ।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.vs67",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.ph.what_time_is_it"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"What time is it?\"."
+      },
+      "options": [
+        "a sleeveless shirt worn under clothes",
+        "to use your mind about something",
+        "begins to happen",
+        "ask for the time"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"What time is it?\" means ask for the time.",
+        "hi": "\"What time is it?\" का मतलब है क्या समय हुआ है?।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.vc68",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.ph.what_time_is_it"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Excuse me, ___?",
+      "options": [
+        "what time it is",
+        "time what is it",
+        "what time is it",
+        "what is time it"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: Excuse me, what time is it?",
+        "hi": "सुनिए, क्या समय हुआ है?"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.vs69",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.ph.what_time_is_it"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "watch",
+        "it?",
+        "stopped.",
+        "My",
+        "has",
+        "What",
+        "is",
+        "time"
+      ],
+      "answer": [
+        3,
+        0,
+        4,
+        2,
+        5,
+        7,
+        6,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: My watch has stopped. What time is it?",
+        "hi": "मेरी घड़ी बंद हो गई है। क्या समय हुआ है?"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.vs70",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.ph.an_hour"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"an hour\"."
+      },
+      "options": [
+        "the direction where the sun sets",
+        "the number after two",
+        "moves or travels to a place",
+        "sixty minutes (the h is silent)"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"an hour\" means sixty minutes (the h is silent).",
+        "hi": "\"an hour\" का मतलब है एक घंटा (h की आवाज़ नहीं आती)।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.vc71",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.ph.an_hour"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The bus takes ___ to reach the market.",
+      "options": [
+        "an hour",
+        "a hour",
+        "one hours",
+        "an hours"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: The bus takes an hour to reach the market.",
+        "hi": "बस को बाज़ार पहुँचने में एक घंटा लगता है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.vs72",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "pronun.ph.an_hour"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "at",
+        "Please",
+        "wait",
+        "the",
+        "hour",
+        "station.",
+        "for",
+        "an"
+      ],
+      "answer": [
+        1,
+        2,
+        6,
+        7,
+        4,
+        0,
+        3,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: Please wait for an hour at the station.",
+        "hi": "कृपया स्टेशन पर एक घंटा इंतज़ार कीजिए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.gs1",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "She ___ to college by bus.",
+      "options": [
+        "goes",
+        "go",
+        "going"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "With she, add -es to go.",
+        "hi": "she के साथ go में -es लगता है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.gs2",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "The class ___ at nine.",
+      "options": [
+        "starts",
+        "start",
+        "starting"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "With a singular subject add -s: starts.",
+        "hi": "एकवचन कर्ता के साथ -s लगता है: starts।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.gs3",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "He ___ cricket on Sunday.",
+      "options": [
+        "watching",
+        "watches",
+        "watch"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Words ending in -ch take -es: watches.",
+        "hi": "-ch पर ख़त्म होने वाले शब्द में -es लगता है: watches।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.gs4",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "I need ___ umbrella.",
+      "options": [
+        "an",
+        "a",
+        "some"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use \"an\" before a vowel sound.",
+        "hi": "स्वर की आवाज़ से पहले \"an\" लगाइए।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.gs5",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "She has two ___.",
+      "options": [
+        "a brothers",
+        "brothers",
+        "brother"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "After \"two\" use the plural -s.",
+        "hi": "\"two\" के बाद बहुवचन -s लगता है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.gs6",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "My friends ___ in Pune.",
+      "options": [
+        "living",
+        "live",
+        "lives"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Plural subject: no -s on the verb.",
+        "hi": "बहुवचन कर्ता के साथ क्रिया में -s नहीं लगता।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.gc7",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "It takes ___ hour to reach the market.",
+      "options": [
+        "an",
+        "a",
+        "the one"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The h in \"hour\" is silent, so use \"an\".",
+        "hi": "\"hour\" में h नहीं बोला जाता, इसलिए \"an\"।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.gc8",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "He ___ his homework after dinner.",
+      "options": [
+        "do",
+        "doing",
+        "does"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "With he/she/it use \"does\".",
+        "hi": "he/she/it के साथ \"does\"।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.gc9",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "My brother ___ tea twice a day.",
+      "options": [
+        "drinks",
+        "drink",
+        "drinking"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Add -s to the verb with he, she, it.",
+        "hi": "he, she, it के साथ क्रिया में -s लगाइए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.gc10",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "We need ___ university letter.",
+      "options": [
+        "a",
+        "an",
+        "are"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"University\" starts with a \"yoo\" sound, so use \"a\".",
+        "hi": "\"university\" \"यू\" की आवाज़ से शुरू होता है, इसलिए \"a\"।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.gc11",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "the",
+        "news",
+        "She",
+        "every",
+        "watches",
+        "night."
+      ],
+      "answer": [
+        2,
+        4,
+        0,
+        1,
+        3,
+        5
+      ],
+      "explain": {
+        "en": "Subject + verb with -es + object + time.",
+        "hi": "कर्ता + -es वाली क्रिया + कर्म + समय।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.gc12",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "from",
+        "bus",
+        "The",
+        "starts",
+        "the",
+        "stand",
+        "eight.",
+        "at"
+      ],
+      "answer": [
+        2,
+        1,
+        3,
+        0,
+        4,
+        5,
+        7,
+        6
+      ],
+      "explain": {
+        "en": "Singular subject: the bus starts.",
+        "hi": "एकवचन कर्ता: the bus starts।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.gs13",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "Rahul ___ his phone on silent in class.",
+      "options": [
+        "keeping",
+        "keeps",
+        "keep"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Singular subject: add -s.",
+        "hi": "एकवचन कर्ता के साथ -s।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "pronun.x.gs14",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "gate",
+        "the",
+        "He",
+        "near.",
+        "thinks",
+        "west",
+        "that",
+        "very",
+        "is"
+      ],
+      "answer": [
+        2,
+        4,
+        6,
+        1,
+        5,
+        0,
+        8,
+        7,
+        3
+      ],
+      "explain": {
+        "en": "He thinks that + clause.",
+        "hi": "He thinks that + वाक्य।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "pronun.x.gs15",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "I waited for ___ hour and a half.",
+      "options": [
+        "one the",
+        "an",
+        "a"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Use \"an\" before the silent h in \"hour\".",
+        "hi": "\"hour\" की चुप h से पहले \"an\" आता है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "pronun.x.gs16",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "She ___ English films with subtitles to learn new words.",
+      "options": [
+        "watches",
+        "watch",
+        "watching"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "She + verb with -es.",
+        "hi": "She + -es वाली क्रिया।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "pronun.x.gs17",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "very",
+        "are",
+        "these",
+        "cheap.",
+        "vests",
+        "of",
+        "Three"
+      ],
+      "answer": [
+        6,
+        5,
+        2,
+        4,
+        1,
+        0,
+        3
+      ],
+      "explain": {
+        "en": "Three of these + plural noun + are.",
+        "hi": "Three of these + बहुवचन संज्ञा + are।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "pronun.x.gs18",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "Neither of my friends ___ the answer.",
+      "options": [
+        "know",
+        "knowing",
+        "knows"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"Neither of\" is followed by a singular verb in careful English.",
+        "hi": "\"Neither of\" के बाद सावधान अंग्रेज़ी में एकवचन क्रिया आती है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "pronun.x.ls1",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Which word did you hear?"
+      },
+      "target": "I want to buy a vest.",
+      "options": [
+        "best",
+        "vest",
+        "west"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"I want to buy a vest.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.ls2",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Which word did you hear?"
+      },
+      "target": "Go to the west gate.",
+      "options": [
+        "rest",
+        "west",
+        "vest"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"Go to the west gate.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.ls3",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "How many tickets?"
+      },
+      "target": "Can I have three tickets, please?",
+      "options": [
+        "3",
+        "2",
+        "13"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"Can I have three tickets, please?\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.ls4",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Which word did you hear?"
+      },
+      "target": "Thank you very much.",
+      "options": [
+        "berry",
+        "very",
+        "wary"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"Thank you very much.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.ls5",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Which word did you hear?"
+      },
+      "target": "The class starts at nine.",
+      "options": [
+        "starts",
+        "start",
+        "started"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"The class starts at nine.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.ls6",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "How does he go to work?"
+      },
+      "target": "He goes to work by metro.",
+      "options": [
+        "By metro",
+        "By bus",
+        "On foot"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"He goes to work by metro.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.lc7",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Which number is asked first?"
+      },
+      "target": "Is it thirteen or thirty?",
+      "options": [
+        "13",
+        "30",
+        "3"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"Is it thirteen or thirty?\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.lc8",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "How often does she watch the news?"
+      },
+      "target": "She watches the news every night.",
+      "options": [
+        "Every morning",
+        "Every week",
+        "Every night"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"She watches the news every night.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.lc9",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What does the speaker want?"
+      },
+      "target": "I would like a cup of chai and an apple.",
+      "options": [
+        "Coffee and an apple",
+        "Chai and an apple",
+        "Chai and a pie"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"I would like a cup of chai and an apple.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.lc10",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Where does the vine grow?"
+      },
+      "target": "The vine grows near the west gate.",
+      "options": [
+        "Near the wine shop",
+        "Near the west gate",
+        "Near the vest shop"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"The vine grows near the west gate.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.lc11",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What is the speaker asking?"
+      },
+      "target": "Would you mind turning it off?",
+      "options": [
+        "To switch something on",
+        "To open the door",
+        "To switch something off"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"Would you mind turning it off?\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.lc12",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What does the speaker want?"
+      },
+      "target": "Give me a minute, I am almost ready.",
+      "options": [
+        "A glass of water",
+        "A new seat",
+        "A little more time"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"Give me a minute, I am almost ready.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.ls13",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Which date is the meeting?"
+      },
+      "target": "He said the meeting would be on the third, not the thirteenth.",
+      "options": [
+        "The 30th",
+        "The 3rd",
+        "The 13th"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"He said the meeting would be on the third, not the thirteenth.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "pronun.x.ls14",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What did the speaker first hear?"
+      },
+      "target": "Sorry, I thought you said wine, but you said vine.",
+      "options": [
+        "Mine",
+        "Wine",
+        "Vine"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"Sorry, I thought you said wine, but you said vine.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "pronun.x.ls15",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What time does she sleep?"
+      },
+      "target": "She watches two shows, and then she goes to sleep at ten.",
+      "options": [
+        "2",
+        "12",
+        "10"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"She watches two shows, and then she goes to sleep at ten.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "pronun.x.ls16",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Why does the speaker ask the time?"
+      },
+      "target": "Could you tell me what time it is? I think my watch has stopped.",
+      "options": [
+        "The watch is new.",
+        "The watch is lost.",
+        "The watch has stopped."
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"Could you tell me what time it is? I think my watch has stopped.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "pronun.x.ls17",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Where does the bus start?"
+      },
+      "target": "Please wait for an hour at the west gate, because the bus starts from there.",
+      "options": [
+        "At the west gate",
+        "At the east gate",
+        "At the main gate"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"Please wait for an hour at the west gate, because the bus starts from there.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "pronun.x.ls18",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Why should the person turn it off?"
+      },
+      "target": "Turn it off, or it will be too loud for the whole room.",
+      "options": [
+        "It will be too loud.",
+        "It will be too hot.",
+        "It will break."
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"Turn it off, or it will be too loud for the whole room.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "pronun.x.ps1",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "I think this is very good.",
+      "explain": {
+        "en": "Tongue between the teeth for th; teeth on the lip for v."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.ps2",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "The west wind is warm.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.ps3",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Thank you very much.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.ps4",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "She goes to college.",
+      "explain": {
+        "en": "Say the z sound at the end of goes."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.ps5",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "He starts work at nine.",
+      "explain": {
+        "en": "Say the s and the t clearly in starts."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.ps6",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Please come on in.",
+      "explain": {
+        "en": "Join the words: come-on-in."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "pronun.x.pc7",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "I think that three vests are very cheap.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.pc8",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "She watches the news and goes to bed at ten.",
+      "explain": {
+        "en": "Say the -es ending: watch-iz."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.pc9",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Would you like a cup of chai?",
+      "explain": {
+        "en": "Link the words: a cu-pov chai."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.pc10",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "What time does the class start?",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.pc11",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Turn it off and give me a minute.",
+      "explain": {
+        "en": "Join: tur-ni-toff."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.pc12",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "The wine and the vine are different words.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "pronun.x.ps13",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Think about what you want to say, then say it in short, clear groups.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "pronun.x.ps14",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "My brother starts work at nine, and he goes home at six.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "pronun.x.ps15",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "There were three very wet vests in the west room.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "pronun.x.ps16",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "I would like a cup of chai and an apple, please.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "pronun.x.ps17",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "We waited for an hour at the west gate of the old station.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "pronun.x.ps18",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Although this is very hard, I think that I will learn it with practice.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    }
+  ],
+  "minimalPairs": [
+    {
+      "id": "pronun.m.1",
+      "a": "very",
+      "b": "wary",
+      "soundTag": "v_w"
+    },
+    {
+      "id": "pronun.m.2",
+      "a": "vest",
+      "b": "west",
+      "soundTag": "v_w"
+    },
+    {
+      "id": "pronun.m.3",
+      "a": "vine",
+      "b": "wine",
+      "soundTag": "v_w"
+    },
+    {
+      "id": "pronun.m.4",
+      "a": "veal",
+      "b": "wheel",
+      "soundTag": "v_w"
+    },
+    {
+      "id": "pronun.m.5",
+      "a": "vet",
+      "b": "wet",
+      "soundTag": "v_w"
+    },
+    {
+      "id": "pronun.m.6",
+      "a": "verse",
+      "b": "worse",
+      "soundTag": "v_w"
+    },
+    {
+      "id": "pronun.m.7",
+      "a": "vow",
+      "b": "wow",
+      "soundTag": "v_w"
+    },
+    {
+      "id": "pronun.m.8",
+      "a": "vile",
+      "b": "while",
+      "soundTag": "v_w"
+    },
+    {
+      "id": "pronun.m.9",
+      "a": "think",
+      "b": "sink",
+      "soundTag": "th"
+    },
+    {
+      "id": "pronun.m.10",
+      "a": "three",
+      "b": "tree",
+      "soundTag": "th"
+    },
+    {
+      "id": "pronun.m.11",
+      "a": "thank",
+      "b": "tank",
+      "soundTag": "th"
+    },
+    {
+      "id": "pronun.m.12",
+      "a": "thin",
+      "b": "tin",
+      "soundTag": "th"
+    },
+    {
+      "id": "pronun.m.13",
+      "a": "bath",
+      "b": "bat",
+      "soundTag": "th"
+    },
+    {
+      "id": "pronun.m.14",
+      "a": "then",
+      "b": "den",
+      "soundTag": "th"
+    },
+    {
+      "id": "pronun.m.15",
+      "a": "they",
+      "b": "day",
+      "soundTag": "th"
+    },
+    {
+      "id": "pronun.m.16",
+      "a": "thing",
+      "b": "sing",
+      "soundTag": "th"
+    },
+    {
+      "id": "pronun.m.17",
+      "a": "work",
+      "b": "works",
+      "soundTag": "s_endings"
+    },
+    {
+      "id": "pronun.m.18",
+      "a": "plan",
+      "b": "plans",
+      "soundTag": "s_endings"
+    },
+    {
+      "id": "pronun.m.19",
+      "a": "watch",
+      "b": "watches",
+      "soundTag": "s_endings"
+    },
+    {
+      "id": "pronun.m.20",
+      "a": "start",
+      "b": "starts",
+      "soundTag": "s_endings"
+    },
+    {
+      "id": "pronun.m.21",
+      "a": "bus",
+      "b": "buzz",
+      "soundTag": "s_endings"
+    },
+    {
+      "id": "pronun.m.22",
+      "a": "price",
+      "b": "prize",
+      "soundTag": "s_endings"
+    },
+    {
+      "id": "pronun.m.23",
+      "a": "ice",
+      "b": "eyes",
+      "soundTag": "s_endings"
+    }
+  ]
+}

@@ -8,7 +8,7 @@ import { mountAccount } from './account.js';
 import { mountConsents } from './consentlog.js';                  // DPDP: GET/POST /api/consents (the consent log per account)
 import { mountGrievance } from './grievance.js';               // DPDP: GET /api/legal, grievance tickets (server/grievance.js)
 import { mountBilling } from './billingroutes.js';                 // Part 1 Paisa: plans, daily limits per plan, Google Play subscriptions
-import { flushEvents, mountEvents, setEventGuard, startEvents } from './events.js';
+import { flushEvents, mountEvents, setEventGuard, startEvents, track } from './events.js';
 import { authInfo, limit, mountAuth, requireAuth, allUsers } from './auth.js';
 import { adminGate, flushActivity, mountAdmin } from './admin.js';
 import { countServerErrors, healthExtra, mountOps, noteAiTrouble, startOps, stopOps } from './ops.js';
@@ -18,6 +18,9 @@ import { mountProgress } from './progress.js';
 import { mountUserData } from './userdata.js';
 import { dbHealth, startDatabase, stopDatabase } from './db/index.js';           // FEAT-002: DB_MODE json (default) | dual | mysql (server/DATABASE.md)
 import { guardRoutes, keepServing, list, obj, text } from './safe.js';
+import { mountLearning } from './learning/index.js';                         // Adaptive Learning: all switches off = only GET /api/features
+import { levelsOn } from './learning/levels/config.js';
+import { noteSttDown, signReceipt } from './learning/levels/receipt.js';
 import { unsafeAnswer, unsafeText } from './moderate.js';
 import { flushAll, flushAllSync } from './store.js';
 import { dailyBudgetInr, daily, refundUse } from './usage.js';
@@ -26,6 +29,7 @@ import { ai } from './ai/index.js';                              // the AI provi
 import { mountVoiceStream, salvageReply } from './voice-stream.js';            // FEAT-001: POST /api/chat/stream (streamed tutor turn, off by default)
 import { mountAge } from './ageroutes.js';                       // FEAT-007: age gate routes + guard (AGE_GATE, off by default)
 import { isMinor } from './age.js';
+import { learnerLangs } from './applang.js';
 import { mountCourse } from './course.js';                       // FEAT-021: POST /api/course/lesson (AI draft lessons, shared file cache)
 import { echoOfPrompt, sttHint } from './stthint.js';
 import { beginnerRules, isBeginnerMode } from './beginner.js';  // FEAT-021 D6: Kai's slow beginner mode (mode:'beginner')
@@ -173,9 +177,10 @@ app.post('/api/stt', guard, limit('stt', 60), sttReady, daily('stt'), audioUploa
   // No prompt from the app: a short neutral hint, so mixed Hindi-English is written as spoken (server/stthint.js).
   const usedPrompt = prompt || (target ? '' : sttHint(lang));   // a pronunciation check gets no hint: the grade must show what was really said
   const r = await ai.transcribe({ audioBuffer: req.file.buffer, mime: req.file.mimetype || 'audio/webm', language: lang, prompt: usedPrompt, detail, task: 'stt' });
-  if (!r.ok) { noteAiTrouble(); await refundUse(req); return res.status(502).json({ error: 'STT_FAILED' }); }
+  if (!r.ok) { noteAiTrouble(); if (req.user?.mobile) noteSttDown(req.user.mobile); await refundUse(req); return res.status(502).json({ error: 'STT_FAILED' }); }
   res.setHeader('Server-Timing', `stt;dur=${r.totalMs}`);      // FEAT-001 timing: provider time only, never text
   const out = { text: echoOfPrompt(r.text, usedPrompt) ? '' : text(r.text, 20000).trim() };
+  if (levelsOn() && out.text && req.user?.mobile) out.receipt = signReceipt(req.user.mobile, out.text);   // level plans: proof that the server heard this text
   if (detail) {
     const heard = wordsFromStt(r.json || { text: out.text });
     out.words = heard.map((h) => ({ w: h.w, p: h.p }));
@@ -350,8 +355,9 @@ app.post('/api/assess', guard, limit('assess', 40), daily('other'), async (req, 
   const profile = obj(req.body.profile);
   const transcript = turns(req.body.transcript);
   const { target } = langsOf(profile);
+  const { ui } = await learnerLangs(req.user?.mobile, profile);      // strength / focus / milestone are shown on app screens
   try {
-    const out = await llm([{ role: 'system', content: `You are a CEFR examiner for spoken ${target}. From the learner's transcribed answers, estimate their level honestly. Return ONLY JSON: {"level": "A1|A2|B1|B2|C1|C2", "rangeLow": string, "rangeHigh": string, "confidence": 40-95, "skills": {"speaking": 0-100, "listening": 0-100, "grammar": 0-100, "vocabulary": 0-100, "pronunciation": 0-100}, "strength": "max 3 words", "focus": "max 3 words", "milestone": "one realistic next milestone linked to goals: ${words(profile.goals, 8, 40).join(', ')}", "weeks": number}` }, { role: 'user', content: transcript.map((t) => `${t.role === 'assistant' ? 'Examiner' : 'Learner'}: ${t.content}`).join('\n') || 'Learner: (said very little)' }], { temperature: 0.2, task: 'assess' });
+    const out = await llm([{ role: 'system', content: `You are a CEFR examiner for spoken ${target}. From the learner's transcribed answers, estimate their level honestly. Return ONLY JSON: {"level": "A1|A2|B1|B2|C1|C2", "rangeLow": string, "rangeHigh": string, "confidence": 40-95, "skills": {"speaking": 0-100, "listening": 0-100, "grammar": 0-100, "vocabulary": 0-100, "pronunciation": 0-100}, "strength": "max 3 words", "focus": "max 3 words", "milestone": "one realistic next milestone linked to goals: ${words(profile.goals, 8, 40).join(', ')}", "weeks": number}. Write the values of "strength", "focus" and "milestone" in ${ui === 'hi' ? 'Hindi (Devanagari script)' : 'English'}; keys and level codes stay as shown.` }, { role: 'user', content: transcript.map((t) => `${t.role === 'assistant' ? 'Examiner' : 'Learner'}: ${t.content}`).join('\n') || 'Learner: (said very little)' }], { temperature: 0.2, task: 'assess' });
     const j = parseJson(out);
     if (!j || !CEFR.includes(j.level) || !j.skills || typeof j.skills !== 'object') throw new Error('bad answer');
     if (req.user?.mobile) noteAssessment(req.user.mobile, j, transcript, typeof profile.learnLang === 'string' ? profile.learnLang : '');   // FEAT-030: the level a certificate may be made from
@@ -408,7 +414,10 @@ app.post('/api/explain', guard, limit('explain', 40), explainFromCache, daily('o
     if (!j || typeof j !== 'object' || Array.isArray(j)) throw new Error('bad json');
     if (req.explainKey && typeof j.rule === 'string' && j.rule.trim() && typeof j.title === 'string' && !unsafeAnswer(j)) await explainCache.set(req.explainKey, j);
     res.json(j);
-  } catch { res.json({ title: correction ? `${correction.wrong} → ${correction.right}` : 'Quick help', rule: correction?.note || 'Listen again slowly and try once more.', examples: correction ? [correction.right] : [], tryThis: correction?.right || '' , degraded: true }); }
+  } catch {
+    const hi = obj(req.body.profile).explainLang === 'hi';
+    res.json({ title: correction ? `${correction.wrong} → ${correction.right}` : hi ? 'झटपट मदद' : 'Quick help', rule: correction?.note || (hi ? 'धीरे-धीरे दोबारा सुनिए और एक बार फिर कोशिश कीजिए।' : 'Listen again slowly and try once more.'), examples: correction ? [correction.right] : [], tryThis: correction?.right || '' , degraded: true });
+  }
 });
 
 // ---- Generic small JSON generation (games, stories, scenarios) -------------
@@ -467,6 +476,7 @@ mountGrievance(app);
 mountBilling(app);
 setEventGuard(isMinor);                                          // FEAT-007: nothing is recorded for a 13-17 account (server/age.js)
 mountEvents(app); startEvents();                                  // product events: POST /api/events and the daily totals (server/events.js)
+await mountLearning(app, { daily, refundUse, track, guard });     // Adaptive Learning (server/learning/): PROGRAMS_ON / LEARNER_ON / VISION_ON / EXCHANGE_ON, all off by default
 await startDatabase();                                            // json: does nothing; dual/mysql: MySQL reachable and migrated, else exit 1
 // the http.Server is kept so the community signaling socket (/api/ws) can share the port
 // Start-up fails fast (a damaged data file, a port that is taken: exit 1, as before). Once the server listens, nothing

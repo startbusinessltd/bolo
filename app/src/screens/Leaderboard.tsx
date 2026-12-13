@@ -8,15 +8,15 @@ import { Aurora, Bar, Button, EmptyState, Screen, Skeleton, Title, item, stagger
 import { FailBlock, useOldServer } from '@/components/Safety';
 import { api, whyFailed, type FailKind, type LeaderRow } from '@/lib/api';
 import { haptic, levelFromXp, useStore } from '@/lib/store';
-import { translate, translateRich, uiLangFor, type Key, type Params } from '@/lib/i18n';
+import { fmtNum, useT, type Key } from '@/lib/i18n';
 import { Avatar } from './parts/QuizKit';
 
 type Range = 'week' | 'all';
 type Board = { top: LeaderRow[]; me: LeaderRow | null };
-const RANGES: { value: Range; label: string }[] = [{ value: 'week', label: 'This week' }, { value: 'all', label: 'All time' }];
-const xpText = (n: number) => n.toLocaleString();
+const RANGES: { value: Range; label: Key }[] = [{ value: 'week', label: 'board.week' }, { value: 'all', label: 'board.all' }];
 
 function Row({ row, mine, max, pinned = false }: { row: LeaderRow; mine: boolean; max: number; pinned?: boolean }) {
+  const t = useT();
   return (
     <div className={`rounded-xl2 px-3.5 py-3 min-h-[64px] ${mine ? 'bg-cyan/10 border border-cyan/50 ring-2 ring-cyan/25' : 'glass'}`} aria-current={mine ? 'true' : undefined}>
       <div className="flex items-center gap-3">
@@ -25,11 +25,11 @@ function Row({ row, mine, max, pinned = false }: { row: LeaderRow; mine: boolean
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 min-w-0">
             <span className="font-display font-bold text-[15px] truncate">{row.username}</span>
-            {mine && <span className="shrink-0 rounded-full bg-cyan text-white px-2 py-0.5 text-[11px] font-bold leading-none">{pinned ? 'Your rank' : 'You'}</span>}
+            {mine && <span className="shrink-0 rounded-full bg-cyan text-white px-2 py-0.5 text-[11px] font-bold leading-none">{pinned ? t('board.yourRank') : t('board.you')}</span>}
           </div>
-          <div className="text-[13px] text-muted">Level {row.level}</div>
+          <div className="text-[13px] text-muted">{t('home.level', { n: row.level })}</div>
         </div>
-        <div className="text-right shrink-0"><span className="font-display font-extrabold text-[17px] tabular-nums">{xpText(row.xp)}</span><span className="text-[12px] text-muted font-semibold"> XP</span></div>
+        <div className="text-right shrink-0"><span className="font-display font-extrabold text-[17px] tabular-nums">{fmtNum(t.lang, row.xp)}</span><span className="text-[12px] text-muted font-semibold"> XP</span></div>
       </div>
       <Bar value={max > 0 ? (row.xp / max) * 100 : 0} className="mt-2.5 ml-12 !h-1" />
     </div>
@@ -37,12 +37,13 @@ function Row({ row, mine, max, pinned = false }: { row: LeaderRow; mine: boolean
 }
 
 function Podium({ rows, uid }: { rows: LeaderRow[]; uid: string }) {
+  const t = useT();
   // shown as 2nd, 1st, 3rd so the leader stands in the middle
   const order = [rows[1], rows[0], rows[2]];
   const step = ['h-[76px]', 'h-[104px]', 'h-[60px]'];
   const size = [56, 68, 52];
   return (
-    <div className="glass rounded-xl3 px-3 pt-5 pb-0 overflow-hidden grid grid-cols-3 gap-2 items-end" aria-label="Top three">
+    <div className="glass rounded-xl3 px-3 pt-5 pb-0 overflow-hidden grid grid-cols-3 gap-2 items-end" aria-label={t('board.topThree')}>
       {order.map((row, i) => {
         const first = row.rank === 1;
         const mine = !!uid && row.uid === uid;
@@ -52,9 +53,9 @@ function Podium({ rows, uid }: { rows: LeaderRow[]; uid: string }) {
             <div className={`rounded-full p-[3px] ${mine ? 'bg-cyan' : first ? 'bg-amber' : 'bg-ink/15'}`}><Avatar avatar={row.avatar} name={row.username} size={size[i]} /></div>
             <div className="font-display font-bold text-[14px] truncate w-full mt-2">{row.username}</div>
             {/* said in words too: the ring colour alone does not tell a learner (or a screen reader) which of the three they are */}
-            {mine && <div className="mt-0.5 rounded-full bg-cyan text-white px-2 py-0.5 text-[11px] font-bold leading-none">You</div>}
-            <div className="text-[12px] text-muted">Level {row.level}</div>
-            <div className="font-display font-extrabold text-[15px] tabular-nums mt-0.5 mb-2">{xpText(row.xp)}<span className="text-[12px] text-muted font-semibold"> XP</span></div>
+            {mine && <div className="mt-0.5 rounded-full bg-cyan text-white px-2 py-0.5 text-[11px] font-bold leading-none">{t('board.you')}</div>}
+            <div className="text-[12px] text-muted">{t('home.level', { n: row.level })}</div>
+            <div className="font-display font-extrabold text-[15px] tabular-nums mt-0.5 mb-2">{fmtNum(t.lang, row.xp)}<span className="text-[12px] text-muted font-semibold"> XP</span></div>
             <div className={`w-full ${step[i]} rounded-t-2xl grid place-items-start justify-center pt-2 ${first ? 'bg-amber/20 border-x border-t border-amber/50' : 'bg-ink/10 border-x border-t border-ink/10'}`}>
               <span className={`font-display font-extrabold text-[26px] leading-none tabular-nums ${first ? 'text-amber' : 'text-muted'}`}>{row.rank}</span>
             </div>
@@ -79,28 +80,28 @@ function Stat({ icon, tint, value, label }: { icon: ReactNode; tint: string; val
 /** Age gate (FEAT-007), 13-17 safe mode: no list of other learners, only the learner's own progress. */
 function MinorBoard() {
   const navigate = useNavigate();
-  const appLang = useStore((s) => uiLangFor(s.explainLang));
+  const t = useT();
+  const appLang = t.lang;
   const xp = useStore((s) => s.xp);
   const streak = useStore((s) => s.streak);
-  const tm = (k: Key, p?: Params) => translate(appLang, k, p);
   return (
-    <Screen back footer={<Button icon={<Trophy size={18} aria-hidden />} onClick={() => navigate('/games')}><span lang={appLang}>{tm('minor.board.cta')}</span></Button>}>
+    <Screen back footer={<Button icon={<Trophy size={18} aria-hidden />} onClick={() => navigate('/games')}><span lang={appLang}>{t('minor.board.cta')}</span></Button>}>
       <Aurora />
       <motion.div variants={stagger} initial="hidden" animate="show" className="space-y-3 pb-8" lang={appLang} data-testid="minor-board">
-        <motion.div variants={item}><Title lead={tm('minor.board.lead')} className="pt-1 pb-1">{translateRich(appLang, 'minor.board.title')}</Title></motion.div>
+        <motion.div variants={item}><Title lead={t('minor.board.lead')} className="pt-1 pb-1">{t.rich('minor.board.title')}</Title></motion.div>
         <motion.div variants={item}>
           <div className="glass rounded-xl3 p-4 flex items-start gap-3">
             <div className="w-11 h-11 rounded-full grid place-items-center bg-mint/15 text-mint shrink-0"><ShieldCheck size={20} aria-hidden /></div>
             <div className="flex-1 min-w-0">
-              <div className="font-display font-bold text-[15px] leading-snug">{tm('minor.safe.badge')}</div>
-              <p className="text-[14px] text-muted leading-snug mt-0.5">{tm('minor.board.why')}</p>
+              <div className="font-display font-bold text-[15px] leading-snug">{t('minor.safe.badge')}</div>
+              <p className="text-[14px] text-muted leading-snug mt-0.5">{t('minor.board.why')}</p>
             </div>
           </div>
         </motion.div>
         <motion.div variants={item} className="grid grid-cols-3 gap-2.5">
-          <Stat icon={<Zap size={19} aria-hidden />} tint="bg-cyan/10 text-cyan" value={xpText(xp)} label={tm('minor.board.xp')} />
-          <Stat icon={<Star size={19} aria-hidden />} tint="bg-violet/15 text-violet" value={String(levelFromXp(xp).level)} label={tm('minor.board.level')} />
-          <Stat icon={<Flame size={19} aria-hidden />} tint="bg-amber/15 text-amber" value={String(streak)} label={tm('minor.board.streak')} />
+          <Stat icon={<Zap size={19} aria-hidden />} tint="bg-cyan/10 text-cyan" value={fmtNum(appLang, xp)} label={t('minor.board.xp')} />
+          <Stat icon={<Star size={19} aria-hidden />} tint="bg-violet/15 text-violet" value={String(levelFromXp(xp).level)} label={t('minor.board.level')} />
+          <Stat icon={<Flame size={19} aria-hidden />} tint="bg-amber/15 text-amber" value={String(streak)} label={t('minor.board.streak')} />
         </motion.div>
       </motion.div>
     </Screen>
@@ -114,6 +115,7 @@ export default function Leaderboard() {
 
 function Board() {
   const navigate = useNavigate();
+  const t = useT();
   const uid = useStore((s) => s.uid);
   const username = useStore((s) => s.username);
   const hidden = useStore((s) => s.privacy?.onLeaderboard === false);
@@ -145,13 +147,13 @@ function Board() {
     <Screen back>
       <Aurora />
       <div className="space-y-3 pb-8">
-        <Title lead="Only usernames are shown here" className="pt-1 pb-1">Top <em>learners</em></Title>
-        <div className="glass rounded-full p-1 flex gap-1" role="radiogroup" aria-label="Leaderboard period">
+        <Title lead={t('board.lead')} className="pt-1 pb-1">{t.rich('board.title')}</Title>
+        <div className="glass rounded-full p-1 flex gap-1" role="radiogroup" aria-label={t('board.period')}>
           {RANGES.map((o) => {
             const on = o.value === range;
             return (
               <button key={o.value} role="radio" aria-checked={on} onClick={() => { haptic(); setRange(o.value); }}
-                className={`flex-1 min-h-[44px] rounded-full px-3 font-display font-bold text-[14px] transition-colors ${on ? 'bg-ink text-bg' : 'text-muted'}`}>{o.label}</button>
+                className={`flex-1 min-h-[44px] rounded-full px-3 font-display font-bold text-[14px] transition-colors ${on ? 'bg-ink text-bg' : 'text-muted'}`}>{t(o.label)}</button>
             );
           })}
         </div>
@@ -159,29 +161,29 @@ function Board() {
         {!username && !oldServer && (
           <div className="glass rounded-xl3 p-4 flex items-center gap-3">
             <div className="w-11 h-11 rounded-full grid place-items-center bg-cyan/15 text-cyan shrink-0"><UserRound size={20} /></div>
-            <p className="flex-1 text-[14px] text-muted leading-snug">Pick a username to appear on the leaderboard.</p>
-            <Button variant="soft" className="!w-auto !min-h-[44px] !px-4 !text-[14px]" onClick={() => navigate('/identity?from=profile')}>Choose</Button>
+            <p className="flex-1 text-[14px] text-muted leading-snug">{t('board.pick')}</p>
+            <Button variant="soft" className="!w-auto !min-h-[44px] !px-4 !text-[14px]" onClick={() => navigate('/identity?from=profile')}>{t('board.choose')}</Button>
           </div>
         )}
         {!!username && hidden && !oldServer && (
           <div className="glass rounded-xl3 p-4 flex items-center gap-3">
             <div className="w-11 h-11 rounded-full grid place-items-center bg-ink/5 text-muted shrink-0"><EyeOff size={20} /></div>
-            <p className="flex-1 text-[14px] text-muted leading-snug">You are hidden from the leaderboard. You can change this in privacy.</p>
-            <Button variant="soft" className="!w-auto !min-h-[44px] !px-4 !text-[14px]" onClick={() => navigate('/privacy')}>Privacy</Button>
+            <p className="flex-1 text-[14px] text-muted leading-snug">{t('board.hidden')}</p>
+            <Button variant="soft" className="!w-auto !min-h-[44px] !px-4 !text-[14px]" onClick={() => navigate('/privacy')}>{t('board.privacy')}</Button>
           </div>
         )}
 
         {state === 'loading' && (
-          <div className="space-y-3" role="status" aria-label="Loading the leaderboard">
+          <div className="space-y-3" role="status" aria-label={t('board.loading')}>
             <Skeleton className="h-[236px] !rounded-[28px]" />
             {[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-[72px]" />)}
           </div>
         )}
 
-        {state === 'error' && <FailBlock kind={why} what="The leaderboard" onRetry={() => load(range)} />}
+        {state === 'error' && <FailBlock kind={why} what={t('board.what')} onRetry={() => load(range)} />}
 
         {state === 'ok' && top.length === 0 && (
-          <EmptyState icon={<Trophy size={26} />} title={range === 'week' ? 'Nobody has earned XP this week yet. Play a game and be the first.' : 'No learners are listed yet. Play a game and be the first.'} action="Go to games" onAction={() => navigate('/games')} />
+          <EmptyState icon={<Trophy size={26} />} title={range === 'week' ? t('board.emptyWeek') : t('board.emptyAll')} action={t('board.games')} onAction={() => navigate('/games')} />
         )}
 
         {state === 'ok' && top.length > 0 && (

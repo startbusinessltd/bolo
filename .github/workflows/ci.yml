@@ -49,6 +49,9 @@ jobs:
       - name: Typecheck (tsc --noEmit)
         run: npx tsc --noEmit
 
+      - name: Both app languages complete, no text typed into screens
+        run: node qa/i18n-check.mjs
+
       - name: Syntax check of every server file (node --check)
         run: |
           set -e
@@ -227,6 +230,66 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: database-test-logs
+          path: ci-logs
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # Adaptive Learning (all 17 API and unit scripts of qa/v19-*.mjs, one after another, on real MySQL 8). The four UI scripts need a headless
+  # browser and run only on a person's machine (npm run test:v19 without --no-ui). This job has not been run on GitHub yet.
+  learning-tests:
+    name: Adaptive Learning tests (MySQL 8, no UI)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: app
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: ci-root-only-in-this-job
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -pci-root-only-in-this-job"
+          --health-interval=5s --health-timeout=5s --health-retries=30
+    env:
+      LOGS: ${{ github.workspace }}/ci-logs
+      MYSQL_HOST: 127.0.0.1
+      MYSQL_PORT: '3306'
+      MYSQL_USER: bolo_test
+      MYSQL_PASSWORD: ci-test-only-in-this-job
+      MYSQL_DATABASE_PREFIX: bolo_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: Install packages (npm ci)
+        run: npm ci --no-audit --no-fund
+      - name: Build the web app (the security test scans dist/)
+        run: npx vite build
+      - name: Create the test-only MySQL user (rights only on bolo_test_* databases)
+        run: |
+          set -e
+          mysql -h 127.0.0.1 -P 3306 -uroot -pci-root-only-in-this-job -e "
+            SET GLOBAL max_allowed_packet = 67108864;
+            CREATE USER 'bolo_test'@'%' IDENTIFIED BY 'ci-test-only-in-this-job';
+            GRANT CREATE, DROP, ALTER, INDEX, REFERENCES, SELECT, INSERT, UPDATE, DELETE, CREATE TEMPORARY TABLES, LOCK TABLES ON \`bolo\_test%\`.* TO 'bolo_test'@'%';"
+      - name: Make the log folder
+        run: mkdir -p "$LOGS"
+      - name: v19-all (every script one after another; summary table at the end)
+        run: |
+          set -o pipefail
+          node qa/v19-all.mjs --no-ui --log-dir "$LOGS" 2>&1 | tee "$LOGS/test-v19-all.log"
+        shell: bash
+      - name: Upload the logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: learning-test-logs
           path: ci-logs
           if-no-files-found: ignore
           retention-days: 14

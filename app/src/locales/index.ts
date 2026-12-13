@@ -1,6 +1,12 @@
-// The phrase books. One file per language, all with the same keys (hi.ts is type-checked against en.ts).
-import { en } from './en';
-import { hi } from './hi';
+// The phrase books. en.ts + app-*.ts, all with the same keys in both languages (the Hindi side is type-checked against the English one).
+import { en as core } from './en';
+import { hi as coreHi } from './hi';
+import { homeEn, homeHi } from './app-home';
+import { playEn, playHi } from './app-play';
+import { talkEn, talkHi } from './app-talk';
+
+const en = { ...core, ...homeEn, ...playEn, ...talkEn };
+const hi: Record<keyof typeof en, string> = { ...coreHi, ...homeHi, ...playHi, ...talkHi };
 
 /** A message key: every key that exists in en.ts. */
 export type Key = keyof typeof en;

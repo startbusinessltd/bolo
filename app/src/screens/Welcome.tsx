@@ -8,9 +8,12 @@ import { BrandLine } from '@/components/BrandLine';
 import { haptic, useStore } from '@/lib/store';
 import { APP_LANGS, setAppLang, useT, type Key } from '@/lib/i18n';
 
+/** The greeting on the first card's small tile, in the app language. */
+function HiWord() { return <>{useT()('talk.welcome.hi')}</>; }
+
 type Slide = { k: 's1' | 's2' | 's3'; image: string; pos: string; tile: string; icon: ReactNode };
 const CARDS: Slide[] = [
-  { k: 's1', image: HERO.welcome1, pos: '50% 50%', tile: 'bg-amber text-bg', icon: <span className="font-display font-extrabold text-[14px]">Hi</span> },
+  { k: 's1', image: HERO.welcome1, pos: '50% 50%', tile: 'bg-amber text-bg', icon: <span className="font-display font-extrabold text-[14px]"><HiWord /></span> },
   { k: 's2', image: HERO.welcome2, pos: '50% 30%', tile: 'bg-mint text-bg', icon: <Check size={17} strokeWidth={3} /> },
   { k: 's3', image: HERO.welcome3, pos: '50% 50%', tile: 'grad-btn', icon: <PhoneCall size={16} strokeWidth={2.4} /> },
 ];

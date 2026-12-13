@@ -8,11 +8,13 @@ import { haptic, useStore } from '@/lib/store';
 import { outLevel, speak, stopSpeaking } from '@/lib/voice';
 import { HeroPhoto, LockBadge } from './parts/ExploreParts';
 import { useT, type Key } from '@/lib/i18n';
+import { useTd } from '@/lib/dataText';
 
 export default function CompanionProfile() {
   const { id = '' } = useParams();
   const navigate = useNavigate();
   const t = useT();
+  const td = useTd();
   const c = companionById(id);
   const goals = useStore((s) => s.goals);
   const plan = useStore((s) => s.plan);
@@ -37,6 +39,9 @@ export default function CompanionProfile() {
   const call = (topic?: string) => { stopSpeaking(); navigate(`/live?companion=${c.id}${topic ? `&topic=${encodeURIComponent(topic)}` : ''}`); };
 
   const chats = sessions.filter((x) => x.companionId === c.id).length;
+  const role = td(c.role).replace(/^The /, '');
+  const tags = c.tags.slice(0, 2).map(td);
+  const tagLine = (tags.length > 1 ? t('talk.tagPair', { a: tags[0], b: tags[1] }) : tags.join('')).toLowerCase();
   const meters = [
     { label: t('companion.patience'), value: c.meters.patience, tone: 'bg-mint' },
     { label: t('companion.strictness'), value: c.meters.strictness, tone: 'bg-rose' },
@@ -55,12 +60,12 @@ export default function CompanionProfile() {
       </motion.button>
     }>
       <motion.div variants={stagger} initial="hidden" animate="show" className="pb-6">
-        <HeroPhoto image={c.image} alt={`${c.name}, ${c.role}`} height={360} onBack={() => goBack(navigate)} imgClass="object-[50%_25%]"
+        <HeroPhoto image={c.image} alt={`${c.name}, ${td(c.role)}`} height={360} onBack={() => goBack(navigate)} imgClass="object-[50%_25%]"
           right={c.pro && plan === 'free' ? <LockBadge /> : undefined}>
           <div className="flex items-end justify-between gap-3">
             <div className="min-w-0">
               <h1 className="font-display font-extrabold text-[38px] leading-none tracking-tight">{c.name}</h1>
-              <p className="text-[15px] font-semibold text-ink/75 mt-1.5">{c.role.replace(/^The /, '')} · {c.tags.slice(0, 2).join(' & ').toLowerCase()}</p>
+              <p className="text-[15px] font-semibold text-ink/75 mt-1.5">{role} · {tagLine}</p>
             </div>
             <motion.button type="button" aria-label={playing ? t('companion.stopSample') : t('companion.hearVoice', { name: c.name })} title={playing ? t('companion.stopSample') : t('companion.hearVoice', { name: c.name })} whileTap={{ scale: 0.9 }} transition={spring} onClick={() => { haptic(); void sample(); }}
               className="w-14 h-14 rounded-full grid place-items-center shrink-0 bg-white text-cyan shadow-[0_4px_0_rgb(var(--cyan)/0.25)]">
@@ -98,7 +103,7 @@ export default function CompanionProfile() {
           <motion.div variants={item}>
             <div className="eyebrow mb-3">{t('companion.tapTopic')}</div>
             <div className="flex flex-wrap gap-2">
-              {c.topics.map((tp) => <Chip key={tp} onClick={() => call(tp)} className="!border-cyan/30 bg-surface font-semibold">{tp}</Chip>)}
+              {c.topics.map((tp) => <Chip key={tp} onClick={() => call(tp)} className="!border-cyan/30 bg-surface font-semibold">{td(tp)}</Chip>)}
             </div>
           </motion.div>
 

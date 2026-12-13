@@ -20,10 +20,11 @@ import { slotsFor, TASKS } from './ai/config.js';
 import { pronProvider } from './pron/index.js';
 import { playReady } from './billing.js';
 import { teensAllowed } from './age.js';
+import { switchOf, visionProvider } from './learning/config.js';
 
 /** Bump both when the wording of the in-app notice changes in a way people should know about (the app shows them). */
-export const NOTICE_VERSION = '1.0';
-export const NOTICE_UPDATED = '2026-12-05';
+export const NOTICE_VERSION = '1.1';
+export const NOTICE_UPDATED = '2026-12-12';
 
 export const CATEGORIES = ['privacy', 'data_correction', 'data_erasure', 'consent', 'child', 'safety', 'billing', 'other'];
 const STATUSES = ['open', 'in_progress', 'resolved', 'rejected'];
@@ -55,7 +56,8 @@ setInterval(pruneAudit, 6 * 3600000).unref();
 /** Outside services the server can send personal data to, as it is set up right now (ids the app knows how to name). */
 function activeProcessors() {
   const ai = new Set();
-  for (const t of TASKS) for (const s of slotsFor(t, 'chat')) ai.add(s.name);
+  const photos = switchOf('vision') && visionProvider() === 'cloudflare';   // Cloudflare is named only when photos can actually be sent
+  for (const t of TASKS) { if (t === 'vision' && !photos) continue; for (const s of slotsFor(t, 'chat')) ai.add(s.name); }
   for (const s of slotsFor('stt', 'stt')) ai.add(s.name);
   const out = [...ai].map((n) => String(n).slice(0, 40));
   const pron = pronProvider(); if (pron !== 'off') out.push(pron);

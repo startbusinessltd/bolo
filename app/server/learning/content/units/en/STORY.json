@@ -1,0 +1,5796 @@
+{
+  "schema": "bolo.unit/1",
+  "version": 1,
+  "lang": "en",
+  "code": "STORY",
+  "status": "draft",
+  "levelBand": "B1",
+  "title": {
+    "en": "Telling a story and keeping a conversation going",
+    "hi": "कहानी सुनाना और बातचीत को आगे बढ़ाना"
+  },
+  "canDo": {
+    "en": "I can tell a short story in order, say what was happening, and keep a conversation going with follow-up questions.",
+    "hi": "मैं क्रम से एक छोटी कहानी सुना सकता/सकती हूँ, बता सकता/सकती हूँ कि उस समय क्या हो रहा था, और सवाल पूछकर बातचीत चला सकता/सकती हूँ।"
+  },
+  "sets": [
+    {
+      "key": "sequence",
+      "title": {
+        "en": "Telling a story in order"
+      },
+      "itemIds": [
+        "story.ph.first_of_all",
+        "story.ph.after_that",
+        "story.ph.in_the_end",
+        "story.ph.long_story_short",
+        "story.v.suddenly",
+        "story.v.meanwhile",
+        "story.v.eventually",
+        "story.v.afterwards",
+        "story.v.luckily",
+        "story.v.journey",
+        "story.v.wedding"
+      ],
+      "patternIds": [
+        "story.p.sequencers"
+      ]
+    },
+    {
+      "key": "past_continuous",
+      "title": {
+        "en": "What was happening (was / were + -ing)"
+      },
+      "itemIds": [
+        "story.ph.at_that_moment",
+        "story.v.witness",
+        "story.v.noticed",
+        "story.v.rush",
+        "story.v.chase",
+        "story.v.wallet",
+        "story.v.crowd",
+        "story.v.suddenly",
+        "story.v.unfortunately"
+      ],
+      "patternIds": [
+        "story.p.past_continuous",
+        "story.p.while_when"
+      ]
+    },
+    {
+      "key": "followups",
+      "title": {
+        "en": "Follow-up questions and reactions"
+      },
+      "itemIds": [
+        "story.ph.guess_what",
+        "story.ph.what_happened_next",
+        "story.ph.how_did_you_feel",
+        "story.ph.no_way",
+        "story.ph.sounds_scary",
+        "story.ph.go_on",
+        "story.ph.then_what",
+        "story.v.amazing",
+        "story.v.embarrassing",
+        "story.v.relieved",
+        "story.v.disappointed",
+        "story.v.experience"
+      ],
+      "patternIds": [
+        "story.p.followup_q"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "story.v.suddenly",
+      "type": "word",
+      "text": "suddenly",
+      "pos": "adverb",
+      "gloss": "quickly and without warning",
+      "meanings": {
+        "hi": "अचानक"
+      },
+      "examples": [
+        {
+          "text": "I was drinking chai when suddenly the lights went out.",
+          "meanings": {
+            "hi": "मैं चाय पी रहा था कि अचानक बत्ती चली गई।"
+          }
+        },
+        {
+          "text": "Suddenly, a dog ran across the road in front of our bus.",
+          "meanings": {
+            "hi": "अचानक एक कुत्ता हमारी बस के सामने सड़क पार करके भागा।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "story.v.meanwhile",
+      "type": "word",
+      "text": "meanwhile",
+      "pos": "adverb",
+      "gloss": "at the same time, in another place",
+      "meanings": {
+        "hi": "इसी बीच"
+      },
+      "examples": [
+        {
+          "text": "I waited at the gate. Meanwhile, my brother went to find a taxi.",
+          "meanings": {
+            "hi": "मैं गेट पर इंतज़ार करता रहा। इसी बीच मेरा भाई टैक्सी ढूँढने गया।"
+          }
+        },
+        {
+          "text": "Meanwhile, the children were playing cricket in the street.",
+          "meanings": {
+            "hi": "इसी बीच बच्चे गली में क्रिकेट खेल रहे थे।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "story.v.eventually",
+      "type": "word",
+      "text": "eventually",
+      "pos": "adverb",
+      "gloss": "after a long time, at last",
+      "meanings": {
+        "hi": "आख़िरकार"
+      },
+      "examples": [
+        {
+          "text": "We waited for two hours, and eventually the train came.",
+          "meanings": {
+            "hi": "हमने दो घंटे इंतज़ार किया और आख़िरकार ट्रेन आई।"
+          }
+        },
+        {
+          "text": "Eventually, the police found the missing bag at the station.",
+          "meanings": {
+            "hi": "आख़िरकार पुलिस को खोया हुआ बैग स्टेशन पर मिल गया।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "story.v.afterwards",
+      "type": "word",
+      "text": "afterwards",
+      "pos": "adverb",
+      "gloss": "at a later time",
+      "meanings": {
+        "hi": "बाद में"
+      },
+      "examples": [
+        {
+          "text": "We watched the match, and afterwards we had dinner at a dhaba.",
+          "meanings": {
+            "hi": "हमने मैच देखा और बाद में एक ढाबे पर खाना खाया।"
+          }
+        },
+        {
+          "text": "Afterwards, everyone laughed about the whole thing.",
+          "meanings": {
+            "hi": "बाद में सब इस पूरी बात पर हँसे।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "story.v.luckily",
+      "type": "word",
+      "text": "luckily",
+      "pos": "adverb",
+      "gloss": "by good luck, happily",
+      "meanings": {
+        "hi": "सौभाग्य से"
+      },
+      "examples": [
+        {
+          "text": "Luckily, a kind man gave me his phone to call my father.",
+          "meanings": {
+            "hi": "सौभाग्य से एक भले आदमी ने मुझे पिताजी को फ़ोन करने के लिए अपना फ़ोन दे दिया।"
+          }
+        },
+        {
+          "text": "Luckily, nobody was hurt in the accident.",
+          "meanings": {
+            "hi": "सौभाग्य से हादसे में किसी को चोट नहीं लगी।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "story.v.unfortunately",
+      "type": "word",
+      "text": "unfortunately",
+      "pos": "adverb",
+      "gloss": "sadly, because of bad luck",
+      "meanings": {
+        "hi": "दुर्भाग्य से"
+      },
+      "examples": [
+        {
+          "text": "Unfortunately, I lost my wallet in the crowded market.",
+          "meanings": {
+            "hi": "दुर्भाग्य से भीड़ भरे बाज़ार में मेरा बटुआ खो गया।"
+          }
+        },
+        {
+          "text": "Unfortunately, the bus had already left when we arrived.",
+          "meanings": {
+            "hi": "दुर्भाग्य से जब हम पहुँचे तब तक बस जा चुकी थी।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "story.v.journey",
+      "type": "word",
+      "text": "journey",
+      "pos": "noun",
+      "gloss": "a long trip from one place to another",
+      "meanings": {
+        "hi": "यात्रा, सफ़र"
+      },
+      "examples": [
+        {
+          "text": "The journey from Patna to Delhi took twelve hours.",
+          "meanings": {
+            "hi": "पटना से दिल्ली का सफ़र बारह घंटे का था।"
+          }
+        },
+        {
+          "text": "We played cards and sang songs during the long journey.",
+          "meanings": {
+            "hi": "लंबे सफ़र में हमने ताश खेले और गाने गाए।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "story.v.crowd",
+      "type": "word",
+      "text": "crowd",
+      "pos": "noun",
+      "gloss": "a large number of people together",
+      "meanings": {
+        "hi": "भीड़"
+      },
+      "examples": [
+        {
+          "text": "There was a huge crowd at the railway station on Diwali.",
+          "meanings": {
+            "hi": "दिवाली पर रेलवे स्टेशन पर बहुत भीड़ थी।"
+          }
+        },
+        {
+          "text": "I lost my friend in the crowd at the cricket match.",
+          "meanings": {
+            "hi": "क्रिकेट मैच की भीड़ में मेरा दोस्त मुझसे बिछड़ गया।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "story.v.witness",
+      "type": "word",
+      "text": "witness",
+      "pos": "noun",
+      "gloss": "a person who sees something happen",
+      "meanings": {
+        "hi": "गवाह, चश्मदीद"
+      },
+      "examples": [
+        {
+          "text": "The police asked the witness what she saw.",
+          "meanings": {
+            "hi": "पुलिस ने गवाह से पूछा कि उसने क्या देखा।"
+          }
+        },
+        {
+          "text": "The only witness was an old man selling tea nearby.",
+          "meanings": {
+            "hi": "अकेला गवाह पास में चाय बेचने वाला एक बुज़ुर्ग था।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "story.v.noticed",
+      "type": "word",
+      "text": "noticed",
+      "pos": "verb",
+      "gloss": "saw or became aware of something",
+      "meanings": {
+        "hi": "ध्यान दिया, देखा"
+      },
+      "examples": [
+        {
+          "text": "I noticed a small bag under the seat.",
+          "meanings": {
+            "hi": "मैंने सीट के नीचे एक छोटा बैग देखा।"
+          }
+        },
+        {
+          "text": "She noticed that the door was open.",
+          "meanings": {
+            "hi": "उसने देखा कि दरवाज़ा खुला हुआ था।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "story.v.rush",
+      "type": "word",
+      "text": "rush",
+      "pos": "verb",
+      "gloss": "to hurry very fast",
+      "meanings": {
+        "hi": "जल्दी करना, दौड़ना"
+      },
+      "examples": [
+        {
+          "text": "We had to rush to catch the last bus.",
+          "meanings": {
+            "hi": "आख़िरी बस पकड़ने के लिए हमें दौड़ना पड़ा।"
+          }
+        },
+        {
+          "text": "Everyone started to rush towards the exit.",
+          "meanings": {
+            "hi": "सब लोग निकास की ओर दौड़ने लगे।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "story.v.wallet",
+      "type": "word",
+      "text": "wallet",
+      "pos": "noun",
+      "gloss": "a small case for money and cards",
+      "meanings": {
+        "hi": "बटुआ, पर्स"
+      },
+      "examples": [
+        {
+          "text": "Someone took my wallet from my back pocket.",
+          "meanings": {
+            "hi": "किसी ने मेरी पिछली जेब से मेरा बटुआ निकाल लिया।"
+          }
+        },
+        {
+          "text": "My wallet had two hundred rupees and my college ID.",
+          "meanings": {
+            "hi": "मेरे बटुए में दो सौ रुपये और कॉलेज का पहचान-पत्र था।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "story.v.chase",
+      "type": "word",
+      "text": "chase",
+      "pos": "verb",
+      "gloss": "to run after someone to catch them",
+      "meanings": {
+        "hi": "पीछा करना"
+      },
+      "examples": [
+        {
+          "text": "The boys began to chase the monkey away from the shop.",
+          "meanings": {
+            "hi": "लड़कों ने बंदर को दुकान से भगाना शुरू किया।"
+          }
+        },
+        {
+          "text": "The police tried to chase the thief through the narrow lanes.",
+          "meanings": {
+            "hi": "पुलिस ने तंग गलियों में चोर का पीछा करने की कोशिश की।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "story.v.embarrassing",
+      "type": "word",
+      "text": "embarrassing",
+      "pos": "adjective",
+      "gloss": "making you feel shy or silly",
+      "meanings": {
+        "hi": "शर्मिंदा करने वाला"
+      },
+      "examples": [
+        {
+          "text": "It was so embarrassing when I forgot the name of my new boss.",
+          "meanings": {
+            "hi": "जब मैं अपने नए बॉस का नाम भूल गया तो बहुत शर्मिंदगी हुई।"
+          }
+        },
+        {
+          "text": "That was the most embarrassing moment of my college life.",
+          "meanings": {
+            "hi": "वह मेरे कॉलेज जीवन का सबसे शर्मिंदा करने वाला पल था।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "story.v.amazing",
+      "type": "word",
+      "text": "amazing",
+      "pos": "adjective",
+      "gloss": "very surprising and wonderful",
+      "meanings": {
+        "hi": "शानदार, हैरान करने वाला"
+      },
+      "examples": [
+        {
+          "text": "The view from the hill at sunrise was amazing.",
+          "meanings": {
+            "hi": "सुबह के समय पहाड़ी से दिखने वाला नज़ारा शानदार था।"
+          }
+        },
+        {
+          "text": "We had an amazing time at my cousin's wedding.",
+          "meanings": {
+            "hi": "हमें अपने कज़िन की शादी में बहुत मज़ा आया।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "story.v.relieved",
+      "type": "word",
+      "text": "relieved",
+      "pos": "adjective",
+      "gloss": "happy because a worry has ended",
+      "meanings": {
+        "hi": "राहत महसूस करता हुआ"
+      },
+      "examples": [
+        {
+          "text": "I felt relieved when I found my lost ticket.",
+          "meanings": {
+            "hi": "खोया हुआ टिकट मिलने पर मुझे राहत मिली।"
+          }
+        },
+        {
+          "text": "My mother was so relieved when I reached home safely.",
+          "meanings": {
+            "hi": "मैं सुरक्षित घर पहुँचा तो माँ को बहुत राहत मिली।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "story.v.disappointed",
+      "type": "word",
+      "text": "disappointed",
+      "pos": "adjective",
+      "gloss": "sad because things were not as hoped",
+      "meanings": {
+        "hi": "निराश"
+      },
+      "examples": [
+        {
+          "text": "We were disappointed because the match was cancelled by rain.",
+          "meanings": {
+            "hi": "हम निराश थे क्योंकि बारिश की वजह से मैच रद्द हो गया।"
+          }
+        },
+        {
+          "text": "She looked disappointed when she saw her exam marks.",
+          "meanings": {
+            "hi": "अपने परीक्षा के अंक देखकर वह निराश लगी।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "story.v.experience",
+      "type": "word",
+      "text": "experience",
+      "pos": "noun",
+      "gloss": "something that happened to you",
+      "meanings": {
+        "hi": "अनुभव"
+      },
+      "examples": [
+        {
+          "text": "Travelling alone by train was a new experience for me.",
+          "meanings": {
+            "hi": "ट्रेन से अकेले सफ़र करना मेरे लिए एक नया अनुभव था।"
+          }
+        },
+        {
+          "text": "Tell me about your best travel experience.",
+          "meanings": {
+            "hi": "मुझे अपने सबसे अच्छे यात्रा-अनुभव के बारे में बताइए।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "story.v.wedding",
+      "type": "word",
+      "text": "wedding",
+      "pos": "noun",
+      "gloss": "a marriage ceremony",
+      "meanings": {
+        "hi": "शादी"
+      },
+      "examples": [
+        {
+          "text": "We danced all night at my cousin's wedding.",
+          "meanings": {
+            "hi": "हम अपने कज़िन की शादी में रात भर नाचे।"
+          }
+        },
+        {
+          "text": "The wedding started late because the band was stuck in traffic.",
+          "meanings": {
+            "hi": "बैंड ट्रैफ़िक में फँस गया था, इसलिए शादी देर से शुरू हुई।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "story.ph.first_of_all",
+      "type": "phrase",
+      "text": "First of all",
+      "pos": "phrase",
+      "gloss": "as the very first thing",
+      "meanings": {
+        "hi": "सबसे पहले"
+      },
+      "examples": [
+        {
+          "text": "First of all, I packed my bag and locked the house.",
+          "meanings": {
+            "hi": "सबसे पहले मैंने अपना बैग पैक किया और घर पर ताला लगाया।"
+          }
+        },
+        {
+          "text": "First of all, we booked tickets for the morning train.",
+          "meanings": {
+            "hi": "सबसे पहले हमने सुबह की ट्रेन के टिकट बुक किए।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "story.ph.after_that",
+      "type": "phrase",
+      "text": "After that",
+      "pos": "phrase",
+      "gloss": "then, at the next step",
+      "meanings": {
+        "hi": "उसके बाद"
+      },
+      "examples": [
+        {
+          "text": "We reached the station. After that, we took an auto to the hotel.",
+          "meanings": {
+            "hi": "हम स्टेशन पहुँचे। उसके बाद हमने होटल के लिए ऑटो लिया।"
+          }
+        },
+        {
+          "text": "After that, we had tea and talked for an hour.",
+          "meanings": {
+            "hi": "उसके बाद हमने चाय पी और एक घंटे बातें कीं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "story.ph.in_the_end",
+      "type": "phrase",
+      "text": "in the end",
+      "pos": "phrase",
+      "gloss": "finally, after everything",
+      "meanings": {
+        "hi": "आख़िर में"
+      },
+      "examples": [
+        {
+          "text": "We argued for hours, but in the end we shared the taxi.",
+          "meanings": {
+            "hi": "हम घंटों बहस करते रहे, पर आख़िर में हमने टैक्सी बाँट ली।"
+          }
+        },
+        {
+          "text": "In the end, the whole family agreed on one plan.",
+          "meanings": {
+            "hi": "आख़िर में पूरा परिवार एक योजना पर राज़ी हो गया।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "story.ph.at_that_moment",
+      "type": "phrase",
+      "text": "At that moment",
+      "pos": "phrase",
+      "gloss": "exactly then, at that time",
+      "meanings": {
+        "hi": "उसी पल"
+      },
+      "examples": [
+        {
+          "text": "I was paying the auto driver. At that moment, my phone rang.",
+          "meanings": {
+            "hi": "मैं ऑटो वाले को पैसे दे रहा था। उसी पल मेरा फ़ोन बजा।"
+          }
+        },
+        {
+          "text": "At that moment, the lights went out in the whole hall.",
+          "meanings": {
+            "hi": "उसी पल पूरे हॉल की बत्ती चली गई।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "story.ph.long_story_short",
+      "type": "phrase",
+      "text": "To make a long story short",
+      "pos": "phrase",
+      "gloss": "to say it in a few words",
+      "meanings": {
+        "hi": "संक्षेप में कहूँ तो"
+      },
+      "examples": [
+        {
+          "text": "To make a long story short, we missed the train and slept at the station.",
+          "meanings": {
+            "hi": "संक्षेप में कहूँ तो हमारी ट्रेन छूट गई और हम स्टेशन पर ही सोए।"
+          }
+        },
+        {
+          "text": "To make a long story short, the plan failed, but we had fun.",
+          "meanings": {
+            "hi": "संक्षेप में कहूँ तो योजना फ़ेल हो गई, पर हमें मज़ा आया।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "story.ph.guess_what",
+      "type": "phrase",
+      "text": "Guess what!",
+      "pos": "phrase",
+      "gloss": "start telling exciting news",
+      "meanings": {
+        "hi": "पता है क्या हुआ?"
+      },
+      "examples": [
+        {
+          "text": "Guess what! I met my school friend on the train today.",
+          "meanings": {
+            "hi": "पता है क्या हुआ! आज ट्रेन में मुझे अपना स्कूल का दोस्त मिल गया।"
+          }
+        },
+        {
+          "text": "Guess what! Our team won the match by two runs.",
+          "meanings": {
+            "hi": "पता है क्या हुआ! हमारी टीम दो रन से मैच जीत गई।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "story.ph.what_happened_next",
+      "type": "phrase",
+      "text": "What happened next?",
+      "pos": "phrase",
+      "gloss": "ask what came after that",
+      "meanings": {
+        "hi": "फिर क्या हुआ?"
+      },
+      "examples": [
+        {
+          "text": "You saw the thief? What happened next?",
+          "meanings": {
+            "hi": "तुमने चोर को देखा? फिर क्या हुआ?"
+          }
+        },
+        {
+          "text": "She stopped speaking, so I asked, What happened next?",
+          "meanings": {
+            "hi": "वह रुक गई, तो मैंने पूछा, फिर क्या हुआ?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "story.ph.how_did_you_feel",
+      "type": "phrase",
+      "text": "How did you feel?",
+      "pos": "phrase",
+      "gloss": "ask about someone's feelings then",
+      "meanings": {
+        "hi": "तुम्हें कैसा लगा?"
+      },
+      "examples": [
+        {
+          "text": "That must have been scary. How did you feel?",
+          "meanings": {
+            "hi": "वह डरावना रहा होगा। तुम्हें कैसा लगा?"
+          }
+        },
+        {
+          "text": "After the interview, my friend asked me, How did you feel?",
+          "meanings": {
+            "hi": "इंटरव्यू के बाद मेरे दोस्त ने पूछा, तुम्हें कैसा लगा?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "story.ph.no_way",
+      "type": "phrase",
+      "text": "No way!",
+      "pos": "phrase",
+      "gloss": "show you are very surprised",
+      "meanings": {
+        "hi": "नहीं हो सकता! क्या बात कर रहे हो!"
+      },
+      "examples": [
+        {
+          "text": "He won a lakh rupees in a quiz? No way!",
+          "meanings": {
+            "hi": "उसने क्विज़ में एक लाख रुपये जीते? क्या बात कर रहे हो!"
+          }
+        },
+        {
+          "text": "No way! You met the cricket captain at the airport?",
+          "meanings": {
+            "hi": "क्या बात कर रहे हो! तुम हवाई अड्डे पर क्रिकेट कप्तान से मिले?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "story.ph.sounds_scary",
+      "type": "phrase",
+      "text": "That sounds scary.",
+      "pos": "phrase",
+      "gloss": "show you understand a frightening story",
+      "meanings": {
+        "hi": "यह तो डरावना लग रहा है।"
+      },
+      "examples": [
+        {
+          "text": "You were alone in the lane at midnight? That sounds scary.",
+          "meanings": {
+            "hi": "तुम आधी रात को गली में अकेले थे? यह तो डरावना लग रहा है।"
+          }
+        },
+        {
+          "text": "A snake in your room? That sounds scary.",
+          "meanings": {
+            "hi": "तुम्हारे कमरे में साँप? यह तो डरावना लग रहा है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "story.ph.go_on",
+      "type": "phrase",
+      "text": "Go on, please.",
+      "pos": "phrase",
+      "gloss": "ask someone to continue speaking",
+      "meanings": {
+        "hi": "आगे बताइए।"
+      },
+      "examples": [
+        {
+          "text": "I am listening. Go on, please.",
+          "meanings": {
+            "hi": "मैं सुन रहा हूँ। आगे बताइए।"
+          }
+        },
+        {
+          "text": "Go on, please. I want to hear the end.",
+          "meanings": {
+            "hi": "आगे बताइए। मैं अंत सुनना चाहता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "story.ph.then_what",
+      "type": "phrase",
+      "text": "And then what?",
+      "pos": "phrase",
+      "gloss": "ask what came after that",
+      "meanings": {
+        "hi": "और फिर क्या हुआ?"
+      },
+      "examples": [
+        {
+          "text": "The bus stopped in the forest. And then what?",
+          "meanings": {
+            "hi": "बस जंगल में रुक गई। और फिर क्या हुआ?"
+          }
+        },
+        {
+          "text": "He opened the box. And then what?",
+          "meanings": {
+            "hi": "उसने डिब्बा खोला। और फिर क्या हुआ?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    }
+  ],
+  "patterns": [
+    {
+      "id": "story.p.sequencers",
+      "title": {
+        "en": "Telling events in order"
+      },
+      "formula": "First, ... Then / After that, ... Finally, ...",
+      "explain": {
+        "en": "Use first, then, after that and finally to put events in order. Put a comma after the linking word and keep the verbs in the past.",
+        "hi": "घटनाओं को क्रम में रखने के लिए first, then, after that, finally लगाइए। जोड़ने वाले शब्द के बाद कॉमा लगाइए और क्रियाएँ भूतकाल में रखिए।"
+      },
+      "examples": [
+        {
+          "text": "First, we bought tickets. Then we waited on the platform.",
+          "meanings": {
+            "hi": "पहले हमने टिकट लिए। फिर हम प्लेटफ़ॉर्म पर इंतज़ार करते रहे।"
+          }
+        },
+        {
+          "text": "Finally, we reached home at midnight.",
+          "meanings": {
+            "hi": "आख़िरकार हम आधी रात को घर पहुँचे।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.past_simple",
+        "gram.tense_mix"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "First I went market, then I buy vegetables.",
+          "right": "First I went to the market, then I bought vegetables."
+        }
+      ]
+    },
+    {
+      "id": "story.p.past_continuous",
+      "title": {
+        "en": "What was happening: was / were + verb-ing"
+      },
+      "formula": "I / he / she / it + was + verb-ing; you / we / they + were + verb-ing",
+      "explain": {
+        "en": "Use was or were with verb-ing to say what was happening at a moment in the past. Use was with I, he, she, it and were with you, we, they.",
+        "hi": "बीते समय में किसी पल पर क्या चल रहा था, यह बताने के लिए was/were के साथ क्रिया में -ing लगाइए। I, he, she, it के साथ was और you, we, they के साथ were आता है।"
+      },
+      "examples": [
+        {
+          "text": "I was waiting for the bus at six.",
+          "meanings": {
+            "hi": "मैं छह बजे बस का इंतज़ार कर रहा था।"
+          }
+        },
+        {
+          "text": "They were playing cricket in the street.",
+          "meanings": {
+            "hi": "वे गली में क्रिकेट खेल रहे थे।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.be_verb",
+        "gram.tense_mix"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I was walk to the bus stop.",
+          "right": "I was walking to the bus stop."
+        },
+        {
+          "wrong": "They was waiting outside.",
+          "right": "They were waiting outside."
+        }
+      ]
+    },
+    {
+      "id": "story.p.while_when",
+      "title": {
+        "en": "While and when: a long action and a short action"
+      },
+      "formula": "While + was/were + verb-ing, + past simple / ... was/were + verb-ing when + past simple",
+      "explain": {
+        "en": "Use the long action in the past continuous and the short action in the past simple. While goes with the long action; when often goes with the short one.",
+        "hi": "लंबी चलती क्रिया past continuous में और अचानक हुई छोटी क्रिया past simple में रखिए। While लंबी क्रिया के साथ आता है और when अक्सर छोटी क्रिया के साथ।"
+      },
+      "examples": [
+        {
+          "text": "While I was walking home, I saw an accident.",
+          "meanings": {
+            "hi": "घर की ओर पैदल जाते समय मैंने एक हादसा देखा।"
+          }
+        },
+        {
+          "text": "I was cooking when the lights went out.",
+          "meanings": {
+            "hi": "मैं खाना बना रहा था कि बत्ती चली गई।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.tense_mix"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "While I walked, I was seeing an accident.",
+          "right": "While I was walking, I saw an accident."
+        }
+      ]
+    },
+    {
+      "id": "story.p.followup_q",
+      "title": {
+        "en": "Follow-up questions about the past"
+      },
+      "formula": "Did + subject + verb? / What did + subject + verb next?",
+      "explain": {
+        "en": "After \"did\", use the base verb: Did you go? What did you do next? Do not put a past form after did.",
+        "hi": "\"did\" के बाद क्रिया का मूल रूप आता है: Did you go? What did you do next? did के बाद भूतकाल वाला रूप मत लगाइए।"
+      },
+      "examples": [
+        {
+          "text": "What did you do next?",
+          "meanings": {
+            "hi": "फिर तुमने क्या किया?"
+          }
+        },
+        {
+          "text": "Did you call the police?",
+          "meanings": {
+            "hi": "क्या तुमने पुलिस को फ़ोन किया?"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.question_form",
+        "gram.past_simple"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "What you did next?",
+          "right": "What did you do next?"
+        },
+        {
+          "wrong": "Did you went there?",
+          "right": "Did you go there?"
+        }
+      ]
+    }
+  ],
+  "listening": [
+    {
+      "id": "story.l.long_bus_ride",
+      "title": {
+        "en": "The long bus ride"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Last year, my family went to Mysuru for a wedding."
+        },
+        {
+          "speaker": "A",
+          "text": "First of all, we missed the morning bus, so we waited for two hours."
+        },
+        {
+          "speaker": "A",
+          "text": "Eventually, a bus came, but it was very crowded."
+        },
+        {
+          "speaker": "A",
+          "text": "Suddenly, the bus stopped in the middle of the road."
+        },
+        {
+          "speaker": "A",
+          "text": "The driver said a tyre was flat, so everyone got down."
+        },
+        {
+          "speaker": "A",
+          "text": "In the end, we reached the wedding at night, just in time for dinner."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "story.l.long_bus_ride.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Why did the family go to Mysuru?"
+          },
+          "options": [
+            "For a wedding",
+            "For a match",
+            "For an exam"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "story.l.long_bus_ride.q2",
+          "type": "tf",
+          "tier": "core",
+          "prompt": {
+            "en": "The bus stopped because of a flat tyre."
+          },
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "story.l.long_bus_ride.q3",
+          "type": "gist",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What is the main idea?"
+          },
+          "options": [
+            "A difficult journey that ended well",
+            "A bus driver who was rude",
+            "A wedding that was cancelled"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "story.l.old_teacher",
+      "title": {
+        "en": "Meeting an old teacher on the train"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Guess what! I met my old teacher on the train yesterday."
+        },
+        {
+          "speaker": "B",
+          "text": "No way! Where was he going?"
+        },
+        {
+          "speaker": "A",
+          "text": "He was going to Lucknow. We talked for two hours."
+        },
+        {
+          "speaker": "B",
+          "text": "That sounds nice. What happened next?"
+        },
+        {
+          "speaker": "A",
+          "text": "At the station, he gave me his address and said, come and visit."
+        },
+        {
+          "speaker": "B",
+          "text": "How did you feel?"
+        },
+        {
+          "speaker": "A",
+          "text": "I was so happy. I had not seen him for ten years."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "story.l.old_teacher.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Who did the speaker meet?"
+          },
+          "options": [
+            "An old teacher",
+            "A cousin",
+            "A shopkeeper"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "story.l.old_teacher.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "Where was he going?"
+          },
+          "options": [
+            "Lucknow",
+            "Jaipur",
+            "Patna"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "story.l.old_teacher.q3",
+          "type": "tf",
+          "tier": "stretch",
+          "prompt": {
+            "en": "The speaker saw the teacher last year."
+          },
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "story.l.police_witness",
+      "title": {
+        "en": "A witness near the market"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Good evening, madam. What were you doing at six o'clock?"
+        },
+        {
+          "speaker": "B",
+          "text": "I was waiting for a bus near the market."
+        },
+        {
+          "speaker": "A",
+          "text": "What did you see?"
+        },
+        {
+          "speaker": "B",
+          "text": "A boy was running very fast, and a man was shouting behind him."
+        },
+        {
+          "speaker": "A",
+          "text": "Was the boy carrying anything?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, he was holding a black bag."
+        },
+        {
+          "speaker": "A",
+          "text": "And what happened next?"
+        },
+        {
+          "speaker": "B",
+          "text": "The man fell down, and the boy ran into a small lane."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "story.l.police_witness.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Where was the witness waiting?"
+          },
+          "options": [
+            "Near the market",
+            "At the station",
+            "At a school"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "story.l.police_witness.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What was the boy holding?"
+          },
+          "options": [
+            "A black bag",
+            "A phone",
+            "A box"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "story.l.police_witness.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "Which sentence is true?"
+          },
+          "options": [
+            "A man was shouting while the boy was running.",
+            "The boy was standing still.",
+            "The witness was running too."
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "story.l.wedding_band",
+      "title": {
+        "en": "The wedding band"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "At my cousin's wedding last month, something funny happened."
+        },
+        {
+          "speaker": "A",
+          "text": "While the guests were waiting for the groom, the band was playing loud music."
+        },
+        {
+          "speaker": "A",
+          "text": "Suddenly, the music stopped, and everyone looked around."
+        },
+        {
+          "speaker": "A",
+          "text": "Meanwhile, the groom was stuck in traffic with the drummer."
+        },
+        {
+          "speaker": "A",
+          "text": "After that, the drummer jumped out and ran to the hall."
+        },
+        {
+          "speaker": "A",
+          "text": "To make a long story short, the wedding started one hour late, but everybody laughed."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "story.l.wedding_band.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "What happened to the music?"
+          },
+          "options": [
+            "It stopped suddenly.",
+            "It became louder.",
+            "It was never played."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "story.l.wedding_band.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "Where was the groom?"
+          },
+          "options": [
+            "Stuck in traffic",
+            "In the hall",
+            "At the hotel"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "story.l.wedding_band.q3",
+          "type": "gist",
+          "tier": "stretch",
+          "prompt": {
+            "en": "How did the guests feel in the end?"
+          },
+          "options": [
+            "They laughed.",
+            "They were angry.",
+            "They went home."
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "story.l.lost_wallet",
+      "title": {
+        "en": "A lost wallet in the market"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Hi Neha, you look upset. What happened?"
+        },
+        {
+          "speaker": "B",
+          "text": "I lost my wallet in the market this afternoon."
+        },
+        {
+          "speaker": "A",
+          "text": "Oh no. When did you notice?"
+        },
+        {
+          "speaker": "B",
+          "text": "I was paying for vegetables when I saw my bag was open."
+        },
+        {
+          "speaker": "A",
+          "text": "That sounds scary. Did you go to the police?"
+        },
+        {
+          "speaker": "B",
+          "text": "Not yet. First of all, I called my bank to block my card."
+        },
+        {
+          "speaker": "A",
+          "text": "Good idea. Luckily, you did not keep much cash."
+        },
+        {
+          "speaker": "B",
+          "text": "True. Only two hundred rupees, but my college ID was inside."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "story.l.lost_wallet.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "What did Neha lose?"
+          },
+          "options": [
+            "Her wallet",
+            "Her phone",
+            "Her bus pass"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "story.l.lost_wallet.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What did she do first?"
+          },
+          "options": [
+            "Called her bank",
+            "Went to the police",
+            "Bought vegetables"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "story.l.lost_wallet.q3",
+          "type": "tf",
+          "tier": "stretch",
+          "prompt": {
+            "en": "She lost a lot of cash."
+          },
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "story.l.exam_morning",
+      "title": {
+        "en": "A stressful exam morning"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "On the day of my board exam, I woke up late."
+        },
+        {
+          "speaker": "A",
+          "text": "First, I forgot my admit card at home."
+        },
+        {
+          "speaker": "A",
+          "text": "Then I rushed back by auto, and the driver was driving very slowly."
+        },
+        {
+          "speaker": "A",
+          "text": "When I reached the school gate, the bell was ringing."
+        },
+        {
+          "speaker": "A",
+          "text": "The teacher looked at me and said, Run!"
+        },
+        {
+          "speaker": "A",
+          "text": "In the end, I sat down two minutes late, but I finished the paper."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "story.l.exam_morning.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "What did he forget at home?"
+          },
+          "options": [
+            "His admit card",
+            "His pen",
+            "His lunch"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "story.l.exam_morning.q2",
+          "type": "tf",
+          "tier": "core",
+          "prompt": {
+            "en": "He reached the gate after the bell had stopped."
+          },
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "story.l.exam_morning.q3",
+          "type": "gist",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What is the main idea?"
+          },
+          "options": [
+            "A stressful morning with a good end",
+            "An easy exam day",
+            "A teacher who was angry"
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "story.s.trip_in_order",
+      "tier": "support",
+      "prompt": {
+        "en": "Tell me about a trip you took. Use first, then and finally."
+      },
+      "frames": [
+        "First, I ___.",
+        "Then we ___.",
+        "Finally, ___."
+      ],
+      "targetItemIds": [
+        "story.ph.first_of_all",
+        "story.ph.after_that",
+        "story.v.journey"
+      ],
+      "targetPatternIds": [
+        "story.p.sequencers"
+      ],
+      "expectedTurns": 3,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "story.s.what_were_you_doing",
+      "tier": "support",
+      "prompt": {
+        "en": "What were you and your family doing at eight o'clock last night? Say three sentences."
+      },
+      "frames": [
+        "At eight o'clock I was ___.",
+        "My brother was ___.",
+        "My parents were ___."
+      ],
+      "targetItemIds": [
+        "story.ph.at_that_moment"
+      ],
+      "targetPatternIds": [
+        "story.p.past_continuous"
+      ],
+      "expectedTurns": 3,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "story.s.react_good_news",
+      "tier": "support",
+      "prompt": {
+        "en": "Your friend says, Guess what! and tells you good news. React and ask two questions."
+      },
+      "frames": [
+        "Really? What ___?",
+        "How did you ___?"
+      ],
+      "targetItemIds": [
+        "story.ph.guess_what",
+        "story.ph.how_did_you_feel",
+        "story.ph.what_happened_next"
+      ],
+      "targetPatternIds": [
+        "story.p.followup_q"
+      ],
+      "expectedTurns": 3,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "story.s.two_minute_story",
+      "tier": "core",
+      "prompt": {
+        "en": "Tell a two-minute story about a funny or difficult day. Use words such as suddenly, eventually and in the end."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "story.v.suddenly",
+        "story.v.eventually",
+        "story.ph.in_the_end",
+        "story.v.meanwhile"
+      ],
+      "targetPatternIds": [
+        "story.p.sequencers"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "story.s.describe_scene",
+      "tier": "core",
+      "prompt": {
+        "en": "Describe something you saw, like an accident or a festival crowd. Say what people were doing."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "story.v.crowd",
+        "story.v.noticed",
+        "story.v.witness"
+      ],
+      "targetPatternIds": [
+        "story.p.past_continuous"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "story.s.lost_something_chat",
+      "tier": "core",
+      "prompt": {
+        "en": "Your friend tells you he lost something. Keep the talk going with at least four follow-up questions."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "story.ph.what_happened_next",
+        "story.ph.sounds_scary",
+        "story.ph.then_what",
+        "story.ph.go_on"
+      ],
+      "targetPatternIds": [
+        "story.p.followup_q"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "story.s.embarrassing_moment",
+      "tier": "stretch",
+      "prompt": {
+        "en": "Tell a story about an embarrassing moment. Use while and when, and say how you felt at the end."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "story.v.embarrassing",
+        "story.v.relieved",
+        "story.ph.at_that_moment"
+      ],
+      "targetPatternIds": [
+        "story.p.while_when",
+        "story.p.past_continuous"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "story.s.journey_surprise",
+      "tier": "stretch",
+      "prompt": {
+        "en": "Tell a story about a journey where something unexpected happened. Use at least six linking words."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "story.v.unfortunately",
+        "story.v.luckily",
+        "story.v.meanwhile",
+        "story.v.afterwards"
+      ],
+      "targetPatternIds": [
+        "story.p.sequencers",
+        "story.p.while_when"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "story.s.exam_day_swap",
+      "tier": "stretch",
+      "prompt": {
+        "en": "A friend tells you about a bad exam day. Ask follow-up questions, react, and then tell a similar story of your own."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "story.v.disappointed",
+        "story.v.experience",
+        "story.ph.no_way"
+      ],
+      "targetPatternIds": [
+        "story.p.followup_q",
+        "story.p.while_when"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    }
+  ],
+  "roleplays": [
+    {
+      "id": "story.r.police_witness",
+      "title": {
+        "en": "A witness near the market"
+      },
+      "aiRole": "police officer",
+      "learnerRole": "witness",
+      "situation": {
+        "en": "You saw something happen near a market. Tell the officer what was happening.",
+        "hi": "आपने बाज़ार के पास कुछ होते देखा। अधिकारी को बताइए कि उस समय क्या हो रहा था।"
+      },
+      "goalTags": [
+        "daily",
+        "confidence"
+      ],
+      "openingLine": "Good evening. Please tell me what you saw near the market at six o'clock.",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "You remember a second person only after the officer asks again."
+          }
+        }
+      },
+      "objectives": [
+        "say what people were doing with was and were",
+        "use while and when correctly",
+        "answer follow-up questions calmly"
+      ]
+    },
+    {
+      "id": "story.r.friend_trip_story",
+      "title": {
+        "en": "A funny journey"
+      },
+      "aiRole": "close friend",
+      "learnerRole": "storyteller",
+      "situation": {
+        "en": "You tell a friend about a funny journey, and the friend asks follow-up questions.",
+        "hi": "आप दोस्त को एक मज़ेदार सफ़र की कहानी सुनाते हैं और दोस्त सवाल पूछता है।"
+      },
+      "goalTags": [
+        "daily",
+        "travel"
+      ],
+      "openingLine": "Hey! You look happy. What happened on your trip?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "Your friend says he had the same experience last year."
+          }
+        }
+      },
+      "objectives": [
+        "tell the story in order",
+        "react to your friend's questions",
+        "say how you felt"
+      ]
+    },
+    {
+      "id": "story.r.chai_break_chat",
+      "title": {
+        "en": "Chai break with a colleague"
+      },
+      "aiRole": "office colleague",
+      "learnerRole": "colleague",
+      "situation": {
+        "en": "During a chai break you tell a colleague about a weekend event and keep the chat going.",
+        "hi": "चाय के ब्रेक में आप सहकर्मी को सप्ताहांत की एक घटना बताते हैं और बातचीत चलाते रहते हैं।"
+      },
+      "goalTags": [
+        "work",
+        "daily"
+      ],
+      "openingLine": "Good morning! How was your weekend? Anything interesting?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "Your manager joins and asks you to repeat the story in short."
+          }
+        }
+      },
+      "objectives": [
+        "tell one event with first, then and finally",
+        "ask your colleague a follow-up question",
+        "use a reaction such as Really? or No way!"
+      ]
+    },
+    {
+      "id": "story.r.class_story_round",
+      "title": {
+        "en": "An embarrassing moment in class"
+      },
+      "aiRole": "classmate",
+      "learnerRole": "classmate",
+      "situation": {
+        "en": "In your college group, everyone shares a story about an embarrassing moment.",
+        "hi": "कॉलेज के ग्रुप में हर कोई शर्मिंदा करने वाले पल की कहानी सुनाता है।"
+      },
+      "goalTags": [
+        "study",
+        "confidence"
+      ],
+      "openingLine": "We have five minutes before class. Who wants to tell a story first?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "A classmate interrupts with a wrong detail, and you correct it politely."
+          }
+        }
+      },
+      "objectives": [
+        "tell your story with while and when",
+        "ask the others follow-up questions",
+        "end with how you felt"
+      ]
+    },
+    {
+      "id": "story.r.station_mishap",
+      "title": {
+        "en": "A mishap at the station"
+      },
+      "aiRole": "new friend",
+      "learnerRole": "traveller",
+      "situation": {
+        "en": "You meet a new friend at a railway station and tell them about a travel problem you had.",
+        "hi": "स्टेशन पर आपकी एक नए दोस्त से मुलाक़ात होती है और आप उसे अपनी यात्रा की एक परेशानी बताते हैं।"
+      },
+      "goalTags": [
+        "travel",
+        "confidence"
+      ],
+      "openingLine": "Hi, our train is late again! Did anything like this happen to you before?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "Your new friend asks for advice on what to do right now."
+          }
+        }
+      },
+      "objectives": [
+        "say what was happening at the time",
+        "use unfortunately and luckily",
+        "answer what happened next"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "story.x.vs1",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.suddenly"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"suddenly\"."
+      },
+      "options": [
+        "quickly and without warning",
+        "at a later time",
+        "a large number of people together",
+        "a small case for money and cards"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"suddenly\" means quickly and without warning.",
+        "hi": "\"suddenly\" का मतलब है अचानक।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vc2",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.suddenly"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I was drinking chai when ___ the lights went out.",
+      "options": [
+        "carefully",
+        "suddenly",
+        "slowly",
+        "usually"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: I was drinking chai when suddenly the lights went out.",
+        "hi": "मैं चाय पी रहा था कि अचानक बत्ती चली गई।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vs3",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.suddenly"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "our",
+        "dog",
+        "in",
+        "ran",
+        "the",
+        "bus.",
+        "road",
+        "a",
+        "Suddenly,",
+        "front",
+        "across",
+        "of"
+      ],
+      "answer": [
+        8,
+        7,
+        1,
+        3,
+        10,
+        4,
+        6,
+        2,
+        9,
+        11,
+        0,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: Suddenly, a dog ran across the road in front of our bus.",
+        "hi": "अचानक एक कुत्ता हमारी बस के सामने सड़क पार करके भागा।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vs4",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.meanwhile"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"meanwhile\"."
+      },
+      "options": [
+        "by good luck, happily",
+        "a person who sees something happen",
+        "to run after someone to catch them",
+        "at the same time, in another place"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"meanwhile\" means at the same time, in another place.",
+        "hi": "\"meanwhile\" का मतलब है इसी बीच।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vc5",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.meanwhile"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I waited at the gate. ___, my brother went to find a taxi.",
+      "options": [
+        "Meanwhile",
+        "Because",
+        "Although",
+        "Never"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: I waited at the gate. Meanwhile, my brother went to find a taxi.",
+        "hi": "मैं गेट पर इंतज़ार करता रहा। इसी बीच मेरा भाई टैक्सी ढूँढने गया।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vs6",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.meanwhile"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "in",
+        "children",
+        "playing",
+        "were",
+        "Meanwhile,",
+        "the",
+        "the",
+        "cricket",
+        "street."
+      ],
+      "answer": [
+        4,
+        6,
+        1,
+        3,
+        2,
+        7,
+        0,
+        5,
+        8
+      ],
+      "explain": {
+        "en": "Correct sentence: Meanwhile, the children were playing cricket in the street.",
+        "hi": "इसी बीच बच्चे गली में क्रिकेट खेल रहे थे।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vs7",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.eventually"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"eventually\"."
+      },
+      "options": [
+        "saw or became aware of something",
+        "making you feel shy or silly",
+        "after a long time, at last",
+        "sadly, because of bad luck"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"eventually\" means after a long time, at last.",
+        "hi": "\"eventually\" का मतलब है आख़िरकार।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vc8",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.eventually"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "We waited for two hours, and ___ the train came.",
+      "options": [
+        "never",
+        "nowhere",
+        "early",
+        "eventually"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: We waited for two hours, and eventually the train came.",
+        "hi": "हमने दो घंटे इंतज़ार किया और आख़िरकार ट्रेन आई।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vs9",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.eventually"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "missing",
+        "the",
+        "police",
+        "bag",
+        "the",
+        "Eventually,",
+        "found",
+        "station.",
+        "at",
+        "the"
+      ],
+      "answer": [
+        5,
+        1,
+        2,
+        6,
+        9,
+        0,
+        3,
+        8,
+        4,
+        7
+      ],
+      "explain": {
+        "en": "Correct sentence: Eventually, the police found the missing bag at the station.",
+        "hi": "आख़िरकार पुलिस को खोया हुआ बैग स्टेशन पर मिल गया।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vs10",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.afterwards"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"afterwards\"."
+      },
+      "options": [
+        "at a later time",
+        "a long trip from one place to another",
+        "to hurry very fast",
+        "very surprising and wonderful"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"afterwards\" means at a later time.",
+        "hi": "\"afterwards\" का मतलब है बाद में।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vc11",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.afterwards"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "We watched the match, and ___ we had dinner at a dhaba.",
+      "options": [
+        "because",
+        "instead",
+        "during",
+        "afterwards"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: We watched the match, and afterwards we had dinner at a dhaba.",
+        "hi": "हमने मैच देखा और बाद में एक ढाबे पर खाना खाया।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vs12",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.afterwards"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "laughed",
+        "thing.",
+        "everyone",
+        "the",
+        "whole",
+        "Afterwards,",
+        "about"
+      ],
+      "answer": [
+        5,
+        2,
+        0,
+        6,
+        3,
+        4,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: Afterwards, everyone laughed about the whole thing.",
+        "hi": "बाद में सब इस पूरी बात पर हँसे।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vs13",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.luckily"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"luckily\"."
+      },
+      "options": [
+        "happy because a worry has ended",
+        "by good luck, happily",
+        "a large number of people together",
+        "a small case for money and cards"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"luckily\" means by good luck, happily.",
+        "hi": "\"luckily\" का मतलब है सौभाग्य से।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vc14",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.luckily"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "___, a kind man gave me his phone to call my father.",
+      "options": [
+        "Luckily",
+        "Angrily",
+        "Weekly",
+        "Daily"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: Luckily, a kind man gave me his phone to call my father.",
+        "hi": "सौभाग्य से एक भले आदमी ने मुझे पिताजी को फ़ोन करने के लिए अपना फ़ोन दे दिया।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vs15",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.luckily"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "in",
+        "the",
+        "was",
+        "hurt",
+        "accident.",
+        "Luckily,",
+        "nobody"
+      ],
+      "answer": [
+        5,
+        6,
+        2,
+        3,
+        0,
+        1,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: Luckily, nobody was hurt in the accident.",
+        "hi": "सौभाग्य से हादसे में किसी को चोट नहीं लगी।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vs16",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.unfortunately"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"unfortunately\"."
+      },
+      "options": [
+        "to run after someone to catch them",
+        "sad because things were not as hoped",
+        "sadly, because of bad luck",
+        "a person who sees something happen"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"unfortunately\" means sadly, because of bad luck.",
+        "hi": "\"unfortunately\" का मतलब है दुर्भाग्य से।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "story.x.vc17",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.unfortunately"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "___, I lost my wallet in the crowded market.",
+      "options": [
+        "Gladly",
+        "Unfortunately",
+        "Happily",
+        "Luckily"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: Unfortunately, I lost my wallet in the crowded market.",
+        "hi": "दुर्भाग्य से भीड़ भरे बाज़ार में मेरा बटुआ खो गया।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "story.x.vs18",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.unfortunately"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "when",
+        "Unfortunately,",
+        "bus",
+        "left",
+        "had",
+        "the",
+        "arrived.",
+        "we",
+        "already"
+      ],
+      "answer": [
+        1,
+        5,
+        2,
+        4,
+        8,
+        3,
+        0,
+        7,
+        6
+      ],
+      "explain": {
+        "en": "Correct sentence: Unfortunately, the bus had already left when we arrived.",
+        "hi": "दुर्भाग्य से जब हम पहुँचे तब तक बस जा चुकी थी।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "story.x.vs19",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.journey"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"journey\"."
+      },
+      "options": [
+        "saw or became aware of something",
+        "making you feel shy or silly",
+        "something that happened to you",
+        "a long trip from one place to another"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"journey\" means a long trip from one place to another.",
+        "hi": "\"journey\" का मतलब है यात्रा, सफ़र।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.vc20",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.journey"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The ___ from Patna to Delhi took twelve hours.",
+      "options": [
+        "journal",
+        "joke",
+        "jungle",
+        "journey"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: The journey from Patna to Delhi took twelve hours.",
+        "hi": "पटना से दिल्ली का सफ़र बारह घंटे का था।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.vs21",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.journey"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "sang",
+        "journey.",
+        "during",
+        "and",
+        "We",
+        "songs",
+        "played",
+        "cards",
+        "long",
+        "the"
+      ],
+      "answer": [
+        4,
+        6,
+        7,
+        3,
+        0,
+        5,
+        2,
+        9,
+        8,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: We played cards and sang songs during the long journey.",
+        "hi": "लंबे सफ़र में हमने ताश खेले और गाने गाए।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.vs22",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.crowd"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"crowd\"."
+      },
+      "options": [
+        "a marriage ceremony",
+        "a large number of people together",
+        "to hurry very fast",
+        "very surprising and wonderful"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"crowd\" means a large number of people together.",
+        "hi": "\"crowd\" का मतलब है भीड़।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.vc23",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.crowd"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "There was a huge ___ at the railway station on Diwali.",
+      "options": [
+        "crown",
+        "crowded",
+        "crowd",
+        "cloud"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: There was a huge crowd at the railway station on Diwali.",
+        "hi": "दिवाली पर रेलवे स्टेशन पर बहुत भीड़ थी।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.vs24",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.crowd"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "the",
+        "I",
+        "my",
+        "match.",
+        "cricket",
+        "lost",
+        "the",
+        "friend",
+        "in",
+        "at",
+        "crowd"
+      ],
+      "answer": [
+        1,
+        5,
+        2,
+        7,
+        8,
+        0,
+        10,
+        9,
+        6,
+        4,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: I lost my friend in the crowd at the cricket match.",
+        "hi": "क्रिकेट मैच की भीड़ में मेरा दोस्त मुझसे बिछड़ गया।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.vs25",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.witness"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"witness\"."
+      },
+      "options": [
+        "a person who sees something happen",
+        "a small case for money and cards",
+        "happy because a worry has ended",
+        "as the very first thing"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"witness\" means a person who sees something happen.",
+        "hi": "\"witness\" का मतलब है गवाह, चश्मदीद।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "story.x.vc26",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.witness"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The police asked the ___ what she saw.",
+      "options": [
+        "wedding",
+        "witness",
+        "window",
+        "wallet"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: The police asked the witness what she saw.",
+        "hi": "पुलिस ने गवाह से पूछा कि उसने क्या देखा।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "story.x.vs27",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.witness"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "nearby.",
+        "only",
+        "selling",
+        "tea",
+        "an",
+        "witness",
+        "old",
+        "was",
+        "The",
+        "man"
+      ],
+      "answer": [
+        8,
+        1,
+        5,
+        7,
+        4,
+        6,
+        9,
+        2,
+        3,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: The only witness was an old man selling tea nearby.",
+        "hi": "अकेला गवाह पास में चाय बेचने वाला एक बुज़ुर्ग था।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "story.x.vs28",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.noticed"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"noticed\"."
+      },
+      "options": [
+        "to run after someone to catch them",
+        "sad because things were not as hoped",
+        "then, at the next step",
+        "saw or became aware of something"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"noticed\" means saw or became aware of something.",
+        "hi": "\"noticed\" का मतलब है ध्यान दिया, देखा।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vc29",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.noticed"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I ___ a small bag under the seat.",
+      "options": [
+        "noticed",
+        "noticing",
+        "noticeable",
+        "notices"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: I noticed a small bag under the seat.",
+        "hi": "मैंने सीट के नीचे एक छोटा बैग देखा।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vs30",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.noticed"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "open.",
+        "noticed",
+        "door",
+        "that",
+        "was",
+        "She",
+        "the"
+      ],
+      "answer": [
+        5,
+        1,
+        3,
+        6,
+        2,
+        4,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: She noticed that the door was open.",
+        "hi": "उसने देखा कि दरवाज़ा खुला हुआ था।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vs31",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.rush"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"rush\"."
+      },
+      "options": [
+        "finally, after everything",
+        "to hurry very fast",
+        "making you feel shy or silly",
+        "something that happened to you"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"rush\" means to hurry very fast.",
+        "hi": "\"rush\" का मतलब है जल्दी करना, दौड़ना।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vc32",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.rush"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "We had to ___ to catch the last bus.",
+      "options": [
+        "rush",
+        "sleep",
+        "rust",
+        "rash"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: We had to rush to catch the last bus.",
+        "hi": "आख़िरी बस पकड़ने के लिए हमें दौड़ना पड़ा।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vs33",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.rush"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "to",
+        "rush",
+        "started",
+        "the",
+        "towards",
+        "exit.",
+        "Everyone"
+      ],
+      "answer": [
+        6,
+        2,
+        0,
+        1,
+        4,
+        3,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: Everyone started to rush towards the exit.",
+        "hi": "सब लोग निकास की ओर दौड़ने लगे।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vs34",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.wallet"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"wallet\"."
+      },
+      "options": [
+        "a marriage ceremony",
+        "exactly then, at that time",
+        "a small case for money and cards",
+        "very surprising and wonderful"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"wallet\" means a small case for money and cards.",
+        "hi": "\"wallet\" का मतलब है बटुआ, पर्स।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.vc35",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.wallet"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Someone took my ___ from my back pocket.",
+      "options": [
+        "window",
+        "wallet",
+        "wall",
+        "walnut"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: Someone took my wallet from my back pocket.",
+        "hi": "किसी ने मेरी पिछली जेब से मेरा बटुआ निकाल लिया।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.vs36",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.wallet"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "rupees",
+        "two",
+        "My",
+        "college",
+        "ID.",
+        "wallet",
+        "my",
+        "had",
+        "hundred",
+        "and"
+      ],
+      "answer": [
+        2,
+        5,
+        7,
+        1,
+        8,
+        0,
+        9,
+        6,
+        3,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: My wallet had two hundred rupees and my college ID.",
+        "hi": "मेरे बटुए में दो सौ रुपये और कॉलेज का पहचान-पत्र था।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.vs37",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.chase"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"chase\"."
+      },
+      "options": [
+        "happy because a worry has ended",
+        "as the very first thing",
+        "to say it in a few words",
+        "to run after someone to catch them"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"chase\" means to run after someone to catch them.",
+        "hi": "\"chase\" का मतलब है पीछा करना।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vc38",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.chase"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The boys began to ___ the monkey away from the shop.",
+      "options": [
+        "cheat",
+        "clean",
+        "chase",
+        "chew"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: The boys began to chase the monkey away from the shop.",
+        "hi": "लड़कों ने बंदर को दुकान से भगाना शुरू किया।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vs39",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.chase"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "chase",
+        "tried",
+        "police",
+        "the",
+        "to",
+        "lanes.",
+        "The",
+        "through",
+        "thief",
+        "narrow",
+        "the"
+      ],
+      "answer": [
+        6,
+        2,
+        1,
+        4,
+        0,
+        10,
+        8,
+        7,
+        3,
+        9,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: The police tried to chase the thief through the narrow lanes.",
+        "hi": "पुलिस ने तंग गलियों में चोर का पीछा करने की कोशिश की।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vs40",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.embarrassing"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"embarrassing\"."
+      },
+      "options": [
+        "start telling exciting news",
+        "making you feel shy or silly",
+        "sad because things were not as hoped",
+        "then, at the next step"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"embarrassing\" means making you feel shy or silly.",
+        "hi": "\"embarrassing\" का मतलब है शर्मिंदा करने वाला।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "story.x.vc41",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.embarrassing"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "It was so ___ when I forgot the name of my new boss.",
+      "options": [
+        "embarrass",
+        "embarrassment",
+        "embarrassing",
+        "embarrassed"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: It was so embarrassing when I forgot the name of my new boss.",
+        "hi": "जब मैं अपने नए बॉस का नाम भूल गया तो बहुत शर्मिंदगी हुई।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "story.x.vs42",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.embarrassing"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "my",
+        "That",
+        "embarrassing",
+        "college",
+        "most",
+        "was",
+        "of",
+        "moment",
+        "life.",
+        "the"
+      ],
+      "answer": [
+        1,
+        5,
+        9,
+        4,
+        2,
+        7,
+        6,
+        0,
+        3,
+        8
+      ],
+      "explain": {
+        "en": "Correct sentence: That was the most embarrassing moment of my college life.",
+        "hi": "वह मेरे कॉलेज जीवन का सबसे शर्मिंदा करने वाला पल था।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "story.x.vs43",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.amazing"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"amazing\"."
+      },
+      "options": [
+        "very surprising and wonderful",
+        "something that happened to you",
+        "finally, after everything",
+        "ask what came after that"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"amazing\" means very surprising and wonderful.",
+        "hi": "\"amazing\" का मतलब है शानदार, हैरान करने वाला।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vc44",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.amazing"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The view from the hill at sunrise was ___.",
+      "options": [
+        "amazingly",
+        "amazing",
+        "amazed",
+        "amaze"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: The view from the hill at sunrise was amazing.",
+        "hi": "सुबह के समय पहाड़ी से दिखने वाला नज़ारा शानदार था।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vs45",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.amazing"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "an",
+        "amazing",
+        "my",
+        "cousin's",
+        "at",
+        "We",
+        "time",
+        "wedding.",
+        "had"
+      ],
+      "answer": [
+        5,
+        8,
+        0,
+        1,
+        6,
+        4,
+        2,
+        3,
+        7
+      ],
+      "explain": {
+        "en": "Correct sentence: We had an amazing time at my cousin's wedding.",
+        "hi": "हमें अपने कज़िन की शादी में बहुत मज़ा आया।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vs46",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.relieved"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"relieved\"."
+      },
+      "options": [
+        "a marriage ceremony",
+        "exactly then, at that time",
+        "ask about someone's feelings then",
+        "happy because a worry has ended"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"relieved\" means happy because a worry has ended.",
+        "hi": "\"relieved\" का मतलब है राहत महसूस करता हुआ।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "story.x.vc47",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.relieved"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I felt ___ when I found my lost ticket.",
+      "options": [
+        "relieved",
+        "relieve",
+        "relieving",
+        "relieves"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: I felt relieved when I found my lost ticket.",
+        "hi": "खोया हुआ टिकट मिलने पर मुझे राहत मिली।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "story.x.vs48",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.relieved"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "mother",
+        "I",
+        "My",
+        "home",
+        "relieved",
+        "safely.",
+        "was",
+        "when",
+        "so",
+        "reached"
+      ],
+      "answer": [
+        2,
+        0,
+        6,
+        8,
+        4,
+        7,
+        1,
+        9,
+        3,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: My mother was so relieved when I reached home safely.",
+        "hi": "मैं सुरक्षित घर पहुँचा तो माँ को बहुत राहत मिली।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "story.x.vs49",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.disappointed"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"disappointed\"."
+      },
+      "options": [
+        "to say it in a few words",
+        "show you are very surprised",
+        "sad because things were not as hoped",
+        "as the very first thing"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"disappointed\" means sad because things were not as hoped.",
+        "hi": "\"disappointed\" का मतलब है निराश।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "story.x.vc50",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.disappointed"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "We were ___ because the match was cancelled by rain.",
+      "options": [
+        "disappointed",
+        "disappoint",
+        "disappointment",
+        "disappoints"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: We were disappointed because the match was cancelled by rain.",
+        "hi": "हम निराश थे क्योंकि बारिश की वजह से मैच रद्द हो गया।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "story.x.vs51",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.disappointed"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "her",
+        "saw",
+        "disappointed",
+        "exam",
+        "when",
+        "looked",
+        "She",
+        "she",
+        "marks."
+      ],
+      "answer": [
+        6,
+        5,
+        2,
+        4,
+        7,
+        1,
+        0,
+        3,
+        8
+      ],
+      "explain": {
+        "en": "Correct sentence: She looked disappointed when she saw her exam marks.",
+        "hi": "अपने परीक्षा के अंक देखकर वह निराश लगी।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "story.x.vs52",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.experience"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"experience\"."
+      },
+      "options": [
+        "start telling exciting news",
+        "show you understand a frightening story",
+        "something that happened to you",
+        "then, at the next step"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"experience\" means something that happened to you.",
+        "hi": "\"experience\" का मतलब है अनुभव।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vc53",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.experience"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Travelling alone by train was a new ___ for me.",
+      "options": [
+        "expression",
+        "experience",
+        "expensive",
+        "experiment"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: Travelling alone by train was a new experience for me.",
+        "hi": "ट्रेन से अकेले सफ़र करना मेरे लिए एक नया अनुभव था।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vs54",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.experience"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "your",
+        "about",
+        "best",
+        "travel",
+        "Tell",
+        "experience.",
+        "me"
+      ],
+      "answer": [
+        4,
+        6,
+        1,
+        0,
+        2,
+        3,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: Tell me about your best travel experience.",
+        "hi": "मुझे अपने सबसे अच्छे यात्रा-अनुभव के बारे में बताइए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vs55",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.wedding"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"wedding\"."
+      },
+      "options": [
+        "finally, after everything",
+        "ask what came after that",
+        "ask someone to continue speaking",
+        "a marriage ceremony"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"wedding\" means a marriage ceremony.",
+        "hi": "\"wedding\" का मतलब है शादी।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.vc56",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.wedding"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "We danced all night at my cousin's ___.",
+      "options": [
+        "window",
+        "wallet",
+        "wedding",
+        "weekend"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: We danced all night at my cousin's wedding.",
+        "hi": "हम अपने कज़िन की शादी में रात भर नाचे।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.vs57",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.v.wedding"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "band",
+        "started",
+        "traffic.",
+        "in",
+        "wedding",
+        "the",
+        "was",
+        "The",
+        "late",
+        "because",
+        "stuck"
+      ],
+      "answer": [
+        7,
+        4,
+        1,
+        8,
+        9,
+        5,
+        0,
+        6,
+        10,
+        3,
+        2
+      ],
+      "explain": {
+        "en": "Correct sentence: The wedding started late because the band was stuck in traffic.",
+        "hi": "बैंड ट्रैफ़िक में फँस गया था, इसलिए शादी देर से शुरू हुई।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.vs58",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.ph.first_of_all"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"First of all\"."
+      },
+      "options": [
+        "as the very first thing",
+        "exactly then, at that time",
+        "ask about someone's feelings then",
+        "ask what came after that"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"First of all\" means as the very first thing.",
+        "hi": "\"First of all\" का मतलब है सबसे पहले।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.vc59",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.ph.first_of_all"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "___, I packed my bag and locked the house.",
+      "options": [
+        "For example",
+        "In my opinion",
+        "On the other hand",
+        "First of all"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: First of all, I packed my bag and locked the house.",
+        "hi": "सबसे पहले मैंने अपना बैग पैक किया और घर पर ताला लगाया।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.vs60",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.ph.first_of_all"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "tickets",
+        "booked",
+        "of",
+        "the",
+        "all,",
+        "morning",
+        "train.",
+        "for",
+        "we",
+        "First"
+      ],
+      "answer": [
+        9,
+        2,
+        4,
+        8,
+        1,
+        0,
+        7,
+        3,
+        5,
+        6
+      ],
+      "explain": {
+        "en": "Correct sentence: First of all, we booked tickets for the morning train.",
+        "hi": "सबसे पहले हमने सुबह की ट्रेन के टिकट बुक किए।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.vs61",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.ph.after_that"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"After that\"."
+      },
+      "options": [
+        "then, at the next step",
+        "to say it in a few words",
+        "show you are very surprised",
+        "quickly and without warning"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"After that\" means then, at the next step.",
+        "hi": "\"After that\" का मतलब है उसके बाद।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.vc62",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.ph.after_that"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "We reached the station. ___, we took an auto to the hotel.",
+      "options": [
+        "On the other hand",
+        "After that",
+        "For example",
+        "In my opinion"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: We reached the station. After that, we took an auto to the hotel.",
+        "hi": "हम स्टेशन पहुँचे। उसके बाद हमने होटल के लिए ऑटो लिया।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.vs63",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.ph.after_that"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "that,",
+        "talked",
+        "tea",
+        "hour.",
+        "we",
+        "After",
+        "for",
+        "an",
+        "and",
+        "had"
+      ],
+      "answer": [
+        5,
+        0,
+        4,
+        9,
+        2,
+        8,
+        1,
+        6,
+        7,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: After that, we had tea and talked for an hour.",
+        "hi": "उसके बाद हमने चाय पी और एक घंटे बातें कीं।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.vs64",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.ph.in_the_end"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"in the end\"."
+      },
+      "options": [
+        "start telling exciting news",
+        "show you understand a frightening story",
+        "at the same time, in another place",
+        "finally, after everything"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"in the end\" means finally, after everything.",
+        "hi": "\"in the end\" का मतलब है आख़िर में।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vc65",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.ph.in_the_end"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "We argued for hours, but ___ we shared the taxi.",
+      "options": [
+        "in the end",
+        "for example",
+        "by the way",
+        "at first"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: We argued for hours, but in the end we shared the taxi.",
+        "hi": "हम घंटों बहस करते रहे, पर आख़िर में हमने टैक्सी बाँट ली।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vs66",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.ph.in_the_end"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "the",
+        "whole",
+        "agreed",
+        "one",
+        "on",
+        "end,",
+        "the",
+        "family",
+        "In",
+        "plan."
+      ],
+      "answer": [
+        8,
+        6,
+        5,
+        0,
+        1,
+        7,
+        2,
+        4,
+        3,
+        9
+      ],
+      "explain": {
+        "en": "Correct sentence: In the end, the whole family agreed on one plan.",
+        "hi": "आख़िर में पूरा परिवार एक योजना पर राज़ी हो गया।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vs67",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.ph.at_that_moment"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"At that moment\"."
+      },
+      "options": [
+        "ask someone to continue speaking",
+        "after a long time, at last",
+        "exactly then, at that time",
+        "ask what came after that"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"At that moment\" means exactly then, at that time.",
+        "hi": "\"At that moment\" का मतलब है उसी पल।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vc68",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.ph.at_that_moment"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I was paying the auto driver. ___, my phone rang.",
+      "options": [
+        "For example",
+        "In my opinion",
+        "As a result",
+        "At that moment"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: I was paying the auto driver. At that moment, my phone rang.",
+        "hi": "मैं ऑटो वाले को पैसे दे रहा था। उसी पल मेरा फ़ोन बजा।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vs69",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.ph.at_that_moment"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "in",
+        "the",
+        "At",
+        "went",
+        "that",
+        "whole",
+        "hall.",
+        "lights",
+        "out",
+        "moment,",
+        "the"
+      ],
+      "answer": [
+        2,
+        4,
+        9,
+        10,
+        7,
+        3,
+        8,
+        0,
+        1,
+        5,
+        6
+      ],
+      "explain": {
+        "en": "Correct sentence: At that moment, the lights went out in the whole hall.",
+        "hi": "उसी पल पूरे हॉल की बत्ती चली गई।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vs70",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.ph.long_story_short"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"To make a long story short\"."
+      },
+      "options": [
+        "ask what came after that",
+        "at a later time",
+        "to say it in a few words",
+        "ask about someone's feelings then"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"To make a long story short\" means to say it in a few words.",
+        "hi": "\"To make a long story short\" का मतलब है संक्षेप में कहूँ तो।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "story.x.vc71",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.ph.long_story_short"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "___, we missed the train and slept at the station.",
+      "options": [
+        "Excuse me",
+        "To make a long story short",
+        "Good morning",
+        "Thank you"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: To make a long story short, we missed the train and slept at the station.",
+        "hi": "संक्षेप में कहूँ तो हमारी ट्रेन छूट गई और हम स्टेशन पर ही सोए।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "story.x.vs72",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.ph.long_story_short"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "make",
+        "long",
+        "a",
+        "had",
+        "fun.",
+        "story",
+        "but",
+        "short,",
+        "plan",
+        "we",
+        "To",
+        "failed,",
+        "the"
+      ],
+      "answer": [
+        10,
+        0,
+        2,
+        1,
+        5,
+        7,
+        12,
+        8,
+        11,
+        6,
+        9,
+        3,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: To make a long story short, the plan failed, but we had fun.",
+        "hi": "संक्षेप में कहूँ तो योजना फ़ेल हो गई, पर हमें मज़ा आया।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "story.x.vs73",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.ph.guess_what"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"Guess what!\"."
+      },
+      "options": [
+        "show you are very surprised",
+        "quickly and without warning",
+        "by good luck, happily",
+        "start telling exciting news"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"Guess what!\" means start telling exciting news.",
+        "hi": "\"Guess what!\" का मतलब है पता है क्या हुआ?।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.vc74",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.ph.guess_what"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "___ I met my school friend on the train today.",
+      "options": [
+        "Good night!",
+        "Thank you!",
+        "Guess what!",
+        "Excuse me!"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: Guess what! I met my school friend on the train today.",
+        "hi": "पता है क्या हुआ! आज ट्रेन में मुझे अपना स्कूल का दोस्त मिल गया।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.vs75",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.ph.guess_what"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "the",
+        "Guess",
+        "by",
+        "Our",
+        "won",
+        "what!",
+        "match",
+        "runs.",
+        "team",
+        "two"
+      ],
+      "answer": [
+        1,
+        5,
+        3,
+        8,
+        4,
+        0,
+        6,
+        2,
+        9,
+        7
+      ],
+      "explain": {
+        "en": "Correct sentence: Guess what! Our team won the match by two runs.",
+        "hi": "पता है क्या हुआ! हमारी टीम दो रन से मैच जीत गई।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.vs76",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.ph.what_happened_next"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"What happened next?\"."
+      },
+      "options": [
+        "ask what came after that",
+        "show you understand a frightening story",
+        "at the same time, in another place",
+        "sadly, because of bad luck"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"What happened next?\" means ask what came after that.",
+        "hi": "\"What happened next?\" का मतलब है फिर क्या हुआ?।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.vc77",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.ph.what_happened_next"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "You saw the thief? ___",
+      "options": [
+        "What is your name?",
+        "Where is the station?",
+        "How much is it?",
+        "What happened next?"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: You saw the thief? What happened next?",
+        "hi": "तुमने चोर को देखा? फिर क्या हुआ?"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.vs78",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.ph.what_happened_next"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "What",
+        "happened",
+        "so",
+        "stopped",
+        "asked,",
+        "I",
+        "She",
+        "speaking,",
+        "next?"
+      ],
+      "answer": [
+        6,
+        3,
+        7,
+        2,
+        5,
+        4,
+        0,
+        1,
+        8
+      ],
+      "explain": {
+        "en": "Correct sentence: She stopped speaking, so I asked, What happened next?",
+        "hi": "वह रुक गई, तो मैंने पूछा, फिर क्या हुआ?"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.vs79",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.ph.how_did_you_feel"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"How did you feel?\"."
+      },
+      "options": [
+        "a long trip from one place to another",
+        "ask about someone's feelings then",
+        "ask someone to continue speaking",
+        "after a long time, at last"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"How did you feel?\" means ask about someone's feelings then.",
+        "hi": "\"How did you feel?\" का मतलब है तुम्हें कैसा लगा?।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vc80",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.ph.how_did_you_feel"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "That must have been scary. ___",
+      "options": [
+        "What did you eat?",
+        "How did you feel?",
+        "How old are you?",
+        "Where did you go?"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: That must have been scary. How did you feel?",
+        "hi": "वह डरावना रहा होगा। तुम्हें कैसा लगा?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vs81",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.ph.how_did_you_feel"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "did",
+        "feel?",
+        "me,",
+        "the",
+        "my",
+        "asked",
+        "you",
+        "How",
+        "interview,",
+        "After",
+        "friend"
+      ],
+      "answer": [
+        9,
+        3,
+        8,
+        4,
+        10,
+        5,
+        2,
+        7,
+        0,
+        6,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: After the interview, my friend asked me, How did you feel?",
+        "hi": "इंटरव्यू के बाद मेरे दोस्त ने पूछा, तुम्हें कैसा लगा?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vs82",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.ph.no_way"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"No way!\"."
+      },
+      "options": [
+        "ask what came after that",
+        "at a later time",
+        "a large number of people together",
+        "show you are very surprised"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"No way!\" means show you are very surprised.",
+        "hi": "\"No way!\" का मतलब है नहीं हो सकता! क्या बात कर रहे हो!।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vc83",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.ph.no_way"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "He won a lakh rupees in a quiz? ___",
+      "options": [
+        "No way!",
+        "Good night!",
+        "Welcome back!",
+        "Thank you!"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: He won a lakh rupees in a quiz? No way!",
+        "hi": "उसने क्विज़ में एक लाख रुपये जीते? क्या बात कर रहे हो!"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vs84",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.ph.no_way"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "way!",
+        "met",
+        "the",
+        "airport?",
+        "captain",
+        "cricket",
+        "No",
+        "at",
+        "You",
+        "the"
+      ],
+      "answer": [
+        6,
+        0,
+        8,
+        1,
+        2,
+        5,
+        4,
+        7,
+        9,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: No way! You met the cricket captain at the airport?",
+        "hi": "क्या बात कर रहे हो! तुम हवाई अड्डे पर क्रिकेट कप्तान से मिले?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vs85",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.ph.sounds_scary"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"That sounds scary.\"."
+      },
+      "options": [
+        "by good luck, happily",
+        "a person who sees something happen",
+        "show you understand a frightening story",
+        "quickly and without warning"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"That sounds scary.\" means show you understand a frightening story.",
+        "hi": "\"That sounds scary.\" का मतलब है यह तो डरावना लग रहा है।।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vc86",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.ph.sounds_scary"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "You were alone in the lane at midnight? ___",
+      "options": [
+        "That sounds delicious.",
+        "That sounds cheap.",
+        "That sounds crowded.",
+        "That sounds scary."
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: You were alone in the lane at midnight? That sounds scary.",
+        "hi": "तुम आधी रात को गली में अकेले थे? यह तो डरावना लग रहा है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vs87",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.ph.sounds_scary"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "room?",
+        "sounds",
+        "A",
+        "scary.",
+        "snake",
+        "your",
+        "That",
+        "in"
+      ],
+      "answer": [
+        2,
+        4,
+        7,
+        5,
+        0,
+        6,
+        1,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: A snake in your room? That sounds scary.",
+        "hi": "तुम्हारे कमरे में साँप? यह तो डरावना लग रहा है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vs88",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.ph.go_on"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"Go on, please.\"."
+      },
+      "options": [
+        "saw or became aware of something",
+        "ask someone to continue speaking",
+        "at the same time, in another place",
+        "sadly, because of bad luck"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"Go on, please.\" means ask someone to continue speaking.",
+        "hi": "\"Go on, please.\" का मतलब है आगे बताइए।।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vc89",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.ph.go_on"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I am listening. ___",
+      "options": [
+        "See you, please.",
+        "Sorry, please.",
+        "Go on, please.",
+        "Good night, please."
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: I am listening. Go on, please.",
+        "hi": "मैं सुन रहा हूँ। आगे बताइए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vs90",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.ph.go_on"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "end.",
+        "hear",
+        "to",
+        "on,",
+        "Go",
+        "please.",
+        "I",
+        "want",
+        "the"
+      ],
+      "answer": [
+        4,
+        3,
+        5,
+        6,
+        7,
+        2,
+        1,
+        8,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: Go on, please. I want to hear the end.",
+        "hi": "आगे बताइए। मैं अंत सुनना चाहता हूँ।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.vs91",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.ph.then_what"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"And then what?\"."
+      },
+      "options": [
+        "after a long time, at last",
+        "a long trip from one place to another",
+        "to hurry very fast",
+        "ask what came after that"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"And then what?\" means ask what came after that.",
+        "hi": "\"And then what?\" का मतलब है और फिर क्या हुआ?।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.vc92",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.ph.then_what"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The bus stopped in the forest. ___",
+      "options": [
+        "How much is it?",
+        "Where is the exit?",
+        "And then what?",
+        "Good morning, sir."
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: The bus stopped in the forest. And then what?",
+        "hi": "बस जंगल में रुक गई। और फिर क्या हुआ?"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.vs93",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "story.ph.then_what"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "box.",
+        "what?",
+        "opened",
+        "then",
+        "He",
+        "And",
+        "the"
+      ],
+      "answer": [
+        4,
+        2,
+        6,
+        0,
+        5,
+        3,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: He opened the box. And then what?",
+        "hi": "उसने डिब्बा खोला। और फिर क्या हुआ?"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.gs1",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "First, I woke up. ___, I had chai.",
+      "options": [
+        "Then",
+        "Because",
+        "Although"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Then shows the next event in order.",
+        "hi": "Then अगली घटना बताता है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.gs2",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "I ___ walking to the bus stop when it started to rain.",
+      "options": [
+        "were",
+        "am",
+        "was"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "I goes with was in the past continuous.",
+        "hi": "I के साथ was आता है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.gs3",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "They ___ playing cricket when the rain started.",
+      "options": [
+        "is",
+        "were",
+        "was"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "They goes with were.",
+        "hi": "They के साथ were आता है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.gs4",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "___ I reached the station, the train had already left.",
+      "options": [
+        "When",
+        "Where",
+        "Why"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "When shows the time of the event.",
+        "hi": "When समय बताता है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.gs5",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "What did you ___ next?",
+      "options": [
+        "did",
+        "done",
+        "do"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "After did use the base verb.",
+        "hi": "did के बाद क्रिया का मूल रूप आता है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.gs6",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "Finally, we ___ the hotel at midnight.",
+      "options": [
+        "reaching",
+        "reached",
+        "reach"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Use the past simple in a story.",
+        "hi": "कहानी में भूतकाल (past simple) लगता है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.gc7",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "I was cooking dinner ___ the lights went out.",
+      "options": [
+        "but",
+        "when",
+        "so"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "When joins the long action and the short action.",
+        "hi": "When लंबी और छोटी क्रिया को जोड़ता है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.gc8",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "___ I was waiting, I saw an old friend.",
+      "options": [
+        "Or",
+        "While",
+        "But"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "While goes with the long action was waiting.",
+        "hi": "While लंबी क्रिया was waiting के साथ आता है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.gc9",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "What ___ you do after the exam?",
+      "options": [
+        "did",
+        "were",
+        "was"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Past question: did + subject + base verb.",
+        "hi": "भूतकाल का सवाल: did + कर्ता + मूल क्रिया।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.gc10",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "She ___ talking on the phone when I came in.",
+      "options": [
+        "was",
+        "were",
+        "did"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "She goes with was.",
+        "hi": "She के साथ was आता है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.gc11",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "bought",
+        "on",
+        "we",
+        "waited",
+        "the",
+        "and",
+        "platform.",
+        "then",
+        "we",
+        "First,",
+        "tickets,"
+      ],
+      "answer": [
+        9,
+        8,
+        0,
+        10,
+        5,
+        7,
+        2,
+        3,
+        1,
+        4,
+        6
+      ],
+      "explain": {
+        "en": "Use first and then to show the order.",
+        "hi": "क्रम दिखाने के लिए first और then लगाइए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.gc12",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "noise.",
+        "I",
+        "was",
+        "home,",
+        "a",
+        "heard",
+        "I",
+        "walking",
+        "While",
+        "loud"
+      ],
+      "answer": [
+        8,
+        6,
+        2,
+        7,
+        3,
+        1,
+        5,
+        4,
+        9,
+        0
+      ],
+      "explain": {
+        "en": "While + was walking (long), heard (short).",
+        "hi": "While + was walking (लंबी), heard (छोटी)।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.gs13",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "when",
+        "the",
+        "doing",
+        "were",
+        "started?",
+        "you",
+        "match",
+        "What"
+      ],
+      "answer": [
+        7,
+        3,
+        5,
+        2,
+        0,
+        1,
+        6,
+        4
+      ],
+      "explain": {
+        "en": "Past continuous question, then when + past simple.",
+        "hi": "पहले past continuous का सवाल, फिर when + past simple।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "story.x.gs14",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "The thief ran away while the police ___ talking to the shopkeeper.",
+      "options": [
+        "did",
+        "were",
+        "was"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Police is plural here, so use were.",
+        "hi": "यहाँ police बहुवचन है, इसलिए were आता है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "story.x.gs15",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "We were walking in the market when a man ___ my bag.",
+      "options": [
+        "grabbing",
+        "grab",
+        "grabbed"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The short action uses the past simple.",
+        "hi": "छोटी क्रिया past simple में आती है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "story.x.gs16",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "Did you ___ the police about the missing bag?",
+      "options": [
+        "tell",
+        "told",
+        "telling"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "After did use the base verb.",
+        "hi": "did के बाद मूल क्रिया आती है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "story.x.gs17",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "the",
+        "stopped.",
+        "Everyone",
+        "dancing",
+        "suddenly",
+        "was",
+        "music",
+        "when"
+      ],
+      "answer": [
+        2,
+        5,
+        3,
+        7,
+        0,
+        6,
+        4,
+        1
+      ],
+      "explain": {
+        "en": "Long action in the past continuous, short action in the past simple.",
+        "hi": "लंबी क्रिया past continuous में, छोटी past simple में।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "story.x.gs18",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "I ___ my wallet while I was getting off the bus.",
+      "options": [
+        "losing",
+        "lost",
+        "lose"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The short action is in the past simple.",
+        "hi": "छोटी क्रिया past simple में है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "story.x.ls1",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What did the speaker do first?"
+      },
+      "target": "First, I woke up at six, and then I made tea.",
+      "options": [
+        "Woke up",
+        "Made tea",
+        "Went to work"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"First, I woke up at six, and then I made tea.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.ls2",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What happened?"
+      },
+      "target": "Suddenly, the lights went out.",
+      "options": [
+        "It started to rain.",
+        "The lights went out.",
+        "The bus stopped."
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"Suddenly, the lights went out.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.ls3",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What was the speaker doing?"
+      },
+      "target": "I was waiting for the bus.",
+      "options": [
+        "Eating lunch",
+        "Running home",
+        "Waiting for a bus"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"I was waiting for the bus.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.ls4",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "When did they reach home?"
+      },
+      "target": "In the end, we reached home at midnight.",
+      "options": [
+        "At midnight",
+        "At noon",
+        "At six"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"In the end, we reached home at midnight.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.ls5",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What is the good news?"
+      },
+      "target": "Guess what! I passed my driving test.",
+      "options": [
+        "He got a new job.",
+        "He passed a test.",
+        "He bought a car."
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"Guess what! I passed my driving test.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.ls6",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "How is the news?"
+      },
+      "target": "Luckily, nobody was hurt.",
+      "options": [
+        "Bad, many were hurt",
+        "Nothing happened",
+        "Good, nobody was hurt"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"Luckily, nobody was hurt.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.lc7",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What happened during dinner?"
+      },
+      "target": "While we were eating dinner, the doorbell rang.",
+      "options": [
+        "The phone rang.",
+        "The lights went out.",
+        "The doorbell rang."
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"While we were eating dinner, the doorbell rang.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.lc8",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What was the speaker doing?"
+      },
+      "target": "I was sleeping when my brother came home from the match.",
+      "options": [
+        "Sleeping",
+        "Watching the match",
+        "Studying"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"I was sleeping when my brother came home from the match.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.lc9",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What came after two hours?"
+      },
+      "target": "We waited for two hours, and eventually a taxi came.",
+      "options": [
+        "A train",
+        "A taxi",
+        "A bus"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"We waited for two hours, and eventually a taxi came.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.lc10",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Who was getting ready?"
+      },
+      "target": "Meanwhile, my sister was getting ready for the wedding.",
+      "options": [
+        "The speaker's sister",
+        "The speaker's mother",
+        "The bride's friend"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"Meanwhile, my sister was getting ready for the wedding.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.lc11",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What did he do after losing the wallet?"
+      },
+      "target": "He lost his wallet in the market, so he called the bank first.",
+      "options": [
+        "Went home",
+        "Bought a new one",
+        "Called the bank"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"He lost his wallet in the market, so he called the bank first.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.lc12",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Why was the match stopped?"
+      },
+      "target": "Unfortunately, the match was stopped because of rain.",
+      "options": [
+        "A power cut",
+        "A fight",
+        "Rain"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"Unfortunately, the match was stopped because of rain.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.ls13",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What was the problem?"
+      },
+      "target": "I was trying to catch the train when I realised my ticket was in my other bag.",
+      "options": [
+        "The ticket was in another bag.",
+        "The train was late.",
+        "The bag was stolen."
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"I was trying to catch the train when I realised my ticket was in my other bag.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "story.x.ls14",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "How did they find the way?"
+      },
+      "target": "To make a long story short, we got lost, found a tea stall, and a kind man showed us the way.",
+      "options": [
+        "They called a friend.",
+        "A man at a tea stall helped.",
+        "They used a map."
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"To make a long story short, we got lost, found a tea stall, and a kind man showed us the way.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "story.x.ls15",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "How did her mood change?"
+      },
+      "target": "She was smiling when she opened the letter, but then she suddenly went quiet.",
+      "options": [
+        "Happy, then quiet",
+        "Sad, then happy",
+        "Angry, then calm"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"She was smiling when she opened the letter, but then she suddenly went quiet.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "story.x.ls16",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Why is the speaker surprised?"
+      },
+      "target": "No way! You were sitting next to the actor the whole time, and you did not know?",
+      "options": [
+        "The listener did not know who sat nearby.",
+        "The actor was late.",
+        "The listener was not there."
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"No way! You were sitting next to the actor the whole time, and you did not know?\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "story.x.ls17",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What was the witness doing?"
+      },
+      "target": "When the police arrived, the thief had already disappeared, and the witness was still shaking.",
+      "options": [
+        "Running",
+        "Laughing",
+        "Shaking"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"When the police arrived, the thief had already disappeared, and the witness was still shaking.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "story.x.ls18",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What were the children doing?"
+      },
+      "target": "Although it was raining heavily, the children were still playing football in the street.",
+      "options": [
+        "Studying",
+        "Playing football in the rain",
+        "Staying inside"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"Although it was raining heavily, the children were still playing football in the street.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "story.x.ps1",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "First, I woke up at six.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.ps2",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Then I had a cup of chai.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.ps3",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Suddenly, the lights went out.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.ps4",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "What happened next?",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.ps5",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "I was waiting for the bus.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.ps6",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "In the end, we reached home.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "story.x.pc7",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "While I was walking, I saw an accident.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.pc8",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "We were talking when the phone rang.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.pc9",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Guess what! I met my old teacher today.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.pc10",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "How did you feel after that?",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.pc11",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Luckily, nobody was hurt in the crowd.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.pc12",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "After that, we took a taxi to the wedding.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "story.x.ps13",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "I was paying the auto driver when I noticed that my wallet was missing.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "story.x.ps14",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "To make a long story short, we missed the train and slept at the station.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "story.x.ps15",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "While the guests were waiting, the band was playing and the children were dancing.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "story.x.ps16",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Unfortunately, the bus had already left, so we had to rush to the next stop.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "story.x.ps17",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "That sounds scary, but I am relieved that you are safe now.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "story.x.ps18",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Meanwhile, my brother was chasing the monkey away from our shop.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    }
+  ]
+}

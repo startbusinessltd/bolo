@@ -9,10 +9,19 @@ import { MiniOrb } from '@/components/Orb';
 import { haptic } from '@/lib/store';
 import type { SkelLesson, SkelUnit } from '@/lib/course/types';
 import type { LocaleGroup } from './localeGroup';
+import { translate, useUiLang, type Key, type UiLang } from '@/lib/i18n';
+import { en } from '@/locales';
 
 /** The path.* strings from src/locales (LearnPath reads them in the app language). */
 export type PathStrings = LocaleGroup<'path'>;
 export const fmt = (s: string, p: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_m, k: string) => String(p[k] ?? ''));
+
+/** A course gloss (skeleton.json, English) in the app language. English always shows the course text itself.
+ *  `id` = unit or lesson id; `goal` = the unit's "I can …" line. */
+export function courseText(lang: UiLang, id: string, english: string, goal = false): string {
+  const k = `talk.course.${id}${goal ? '.goal' : ''}`;
+  return lang !== 'en' && k in en ? translate(lang, k as Key) : english;
+}
 
 /** The reserved lesson id of "Fix my mistakes" (/learn/review-mistakes, FEAT-021 M8) and how many missed items one round takes (newest first). */
 export const REVIEW_ID = 'review-mistakes';
@@ -166,6 +175,9 @@ export function UnitSection({ view, S, kaiImage, speaking, onSpeak, onLesson, on
   const [ref, w] = useWidth<HTMLDivElement>();
   const reduce = useReducedMotion();
   const { unit, index, lessons, talk } = view;
+  const lang = useUiLang();
+  const title = courseText(lang, unit.id, unit.titleGloss);
+  const canDo = courseText(lang, unit.id, unit.canDoGloss, true);
   const done = lessons.filter((l) => l.state === 'done' || l.state === 'perfect').length;
   const unitStars = lessons.reduce((s, l) => s + l.stars, 0);
   const isCurrentUnit = lessons.some((l) => l.state === 'current');
@@ -178,7 +190,7 @@ export function UnitSection({ view, S, kaiImage, speaking, onSpeak, onLesson, on
   const stateWord = (s: NodeState) => ({ locked: S.stLocked, current: S.stCurrent, open: S.stCurrent, done: S.stDone, perfect: S.stPerfect }[s]);
 
   return (
-    <section aria-label={`${fmt(S.unit, { n: index + 1 })}: ${unit.titleGloss}`} data-unit={unit.id}
+    <section aria-label={`${fmt(S.unit, { n: index + 1 })}: ${title}`} data-unit={unit.id}
       className={`relative overflow-hidden rounded-[32px] hairline ${allLocked ? 'opacity-80' : ''}`}
       style={{ background: 'linear-gradient(180deg, rgb(var(--cyan) / 0.16) 0%, rgb(var(--cyan) / 0.07) 45%, rgb(var(--surface) / 0.5) 100%)' }}>
       <Clouds seed={index} />
@@ -191,11 +203,11 @@ export function UnitSection({ view, S, kaiImage, speaking, onSpeak, onLesson, on
             <span className="text-[12px] font-extrabold tracking-[0.08em] uppercase text-cyan">{fmt(S.unit, { n: index + 1 })}</span>
             <span className="text-[12px] font-bold text-muted tabular-nums whitespace-nowrap">{fmt(S.unitDone, { n: done, t: lessons.length })} · ★ {unitStars}</span>
           </div>
-          <h2 className="font-display font-extrabold text-[21px] leading-tight tracking-tight break-words">{unit.titleGloss}</h2>
+          <h2 className="font-display font-extrabold text-[21px] leading-tight tracking-tight break-words">{title}</h2>
           <div className="mt-1.5 flex items-start gap-2">
-            <p className="flex-1 min-w-0 text-[15px] leading-snug text-ink/85"><span className="font-bold text-ink">{S.goal}: </span>{unit.canDoGloss}</p>
+            <p className="flex-1 min-w-0 text-[15px] leading-snug text-ink/85"><span className="font-bold text-ink">{S.goal}: </span>{canDo}</p>
             {!allLocked && (
-              <button type="button" onClick={() => { haptic(); onSpeak(unit); }} aria-label={fmt(S.hearGoal, { goal: unit.canDoGloss })}
+              <button type="button" onClick={() => { haptic(); onSpeak(unit); }} aria-label={fmt(S.hearGoal, { goal: canDo })}
                 className="shrink-0 -mt-2 -mr-1 w-11 h-11 rounded-full grid place-items-center text-cyan bg-surface/80 hairline" data-speak-goal={unit.id}>
                 <Volume2 size={19} aria-hidden />
               </button>
@@ -213,14 +225,15 @@ export function UnitSection({ view, S, kaiImage, speaking, onSpeak, onLesson, on
           const size = l.state === 'current' ? NODE_CUR : NODE;
           // "Perfect run": a finished lesson under 3 stars can be played again; the store keeps the best stars, so a replay only ever raises them
           const replay = l.state === 'done' && l.stars < 3;
-          const label = `${fmt(S.lesson, { n: i + 1 })}: ${l.lesson.titleGloss}. ${stateWord(l.state)}${l.stars ? `. ${fmt(S.stars, { n: l.stars })}` : ''}${replay ? `. ${S.replay}` : ''}`;
+          const name = courseText(lang, l.lesson.id, l.lesson.titleGloss);
+          const label = `${fmt(S.lesson, { n: i + 1 })}: ${name}. ${stateWord(l.state)}${l.stars ? `. ${fmt(S.stars, { n: l.stars })}` : ''}${replay ? `. ${S.replay}` : ''}`;
           return (
             <div key={l.lesson.id} className="absolute left-0 right-0" style={{ top: i * ROW, height: ROW }}>
               <div className="absolute flex flex-col items-center" style={{ top: TOP, left: `calc(50% + ${off}px)`, transform: 'translateX(-50%)', width: size }}>
                 {l.state === 'current' && (
                   <motion.span aria-hidden initial={reduce ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
                     className="absolute bottom-[calc(100%+6px)] whitespace-nowrap px-3 h-7 rounded-full bg-surface text-cyan text-[13px] font-display font-extrabold inline-flex items-center shadow-[var(--card-shadow)]">
-                    {S.start} · {l.lesson.titleGloss}
+                    {S.start} · {name}
                   </motion.span>
                 )}
                 <div className="relative">
@@ -229,7 +242,7 @@ export function UnitSection({ view, S, kaiImage, speaking, onSpeak, onLesson, on
                   )}
                   <Stone lesson={l.lesson} state={l.state} stars={l.stars} label={label} onTap={() => onLesson(l.lesson, l.state)} shake={shake.id === l.lesson.id ? shake.n : 0} />
                   {l.state === 'current' && isCurrentUnit && (
-                    <KaiOrb image={kaiImage} speaking={speaking} label={fmt(S.hearGoal, { goal: unit.canDoGloss })} onTap={() => onSpeak(unit)} side={off < 0 ? 'right' : off > 0 ? 'left' : 'right'} />
+                    <KaiOrb image={kaiImage} speaking={speaking} label={fmt(S.hearGoal, { goal: canDo })} onTap={() => onSpeak(unit)} side={off < 0 ? 'right' : off > 0 ? 'left' : 'right'} />
                   )}
                 </div>
                 {(l.state === 'done' || l.state === 'perfect') && <span className="-mt-2.5 relative"><StarRow stars={l.stars} label={fmt(S.stars, { n: l.stars })} replay={replay} /></span>}

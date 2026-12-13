@@ -7,21 +7,25 @@ import type { Plan, PlanDay, Teach } from '@/lib/api';
 import { CORRECTION_MODES, QUIZ_GAMES, SCENARIOS } from '@/lib/data';
 import { dueVocab, haptic, useStore, type Correction } from '@/lib/store';
 import { NATIVE_FONT } from './CoreExplainSheet';
+import { CORR_TEXT } from './SettingsParts';
+import { t as tNow, translate, useT, type Key } from '@/lib/i18n';
+import type { CorrectionMode } from '@/lib/store';
 
 const DAY = 86400000;
 const startOfDay = (t: number) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
 
 // ------------------------------------------------------------------ correction preference
 
-export const correctionModeLabel = (id: string) => CORRECTION_MODES.find((m) => m.id === id)?.label ?? CORRECTION_MODES[1].label;
+export const correctionModeLabel = (id: string) => tNow((CORR_TEXT[id as CorrectionMode] ?? CORR_TEXT.after)[0]);   // in the app language
 
 /** Pick when the tutor brings up a better way to say something. Saves straight to settings. */
 export function CorrectionModeSheet({ open, onClose, note }: { open: boolean; onClose: () => void; note?: string }) {
   const mode = useStore((s) => s.settings.correctionMode);
   const setSettings = useStore((s) => s.setSettings);
+  const tl = useT();
   return (
-    <Sheet open={open} onClose={onClose} title="When should I help you?">
-      <div className="space-y-2 pb-1" role="radiogroup" aria-label="Correction preference">
+    <Sheet open={open} onClose={onClose} title={tl('talk.corr.title')}>
+      <div className="space-y-2 pb-1" role="radiogroup" aria-label={tl('profile.corrPref')}>
         {CORRECTION_MODES.map((m) => {
           const on = m.id === mode;
           return (
@@ -29,8 +33,8 @@ export function CorrectionModeSheet({ open, onClose, note }: { open: boolean; on
               onClick={() => { haptic(); setSettings({ correctionMode: m.id }); onClose(); }}
               className={`w-full min-h-[64px] rounded-[22px] px-4 py-2.5 flex items-center gap-3 text-left bg-surface2 ${on ? 'border border-cyan/60' : 'hairline'}`}>
               <div className="flex-1 min-w-0">
-                <div className="font-display font-bold text-[16px]">{m.label}</div>
-                <div className="text-[13px] text-muted">{m.sub}</div>
+                <div className="font-display font-bold text-[16px]">{tl(CORR_TEXT[m.id as CorrectionMode][0])}</div>
+                <div className="text-[13px] text-muted">{tl(CORR_TEXT[m.id as CorrectionMode][1])}</div>
               </div>
               {on && <Check size={20} className="text-cyan shrink-0" />}
             </motion.button>
@@ -46,25 +50,26 @@ export function CorrectionModeSheet({ open, onClose, note }: { open: boolean; on
 
 /** Supportive correction card: what was said → a natural version, why, plus optional "more natural" and pronunciation tips. Tap it to learn why. */
 export function CorrectionCard({ correction, onDismiss, onExplain }: { correction: Correction; onDismiss: () => void; onExplain: () => void }) {
+  const tl = useT();
   return (
     <div className="btn-mango rounded-[20px] pl-3 pr-1.5 py-2.5 flex items-start gap-2" role="status">
-      <button onClick={() => { haptic(); onExplain(); }} aria-label={`Explain: ${correction.wrong} to ${correction.right}`} className="flex-1 min-w-0 min-h-[44px] flex items-start gap-3 text-left">
+      <button onClick={() => { haptic(); onExplain(); }} aria-label={tl('talk.corr.explainAria', { wrong: correction.wrong, right: correction.right })} className="flex-1 min-w-0 min-h-[44px] flex items-start gap-3 text-left">
         <span className="w-9 h-9 rounded-[11px] bg-black/10 grid place-items-center shrink-0 mt-0.5"><PencilLine size={17} strokeWidth={2.6} /></span>
         <span className="flex-1 min-w-0">
           <span className="block font-display font-extrabold text-[15px] leading-snug">
             <s className="opacity-70">{correction.wrong}</s><span className="mx-1.5">→</span>{correction.right}
           </span>
           {correction.note && <span className="block mt-0.5 text-[12px] font-semibold leading-snug" style={NATIVE_FONT}>{correction.note}</span>}
-          {correction.better && <span className="block mt-1 text-[12px] leading-snug"><span className="font-extrabold">More natural: </span>{correction.better}</span>}
+          {correction.better && <span className="block mt-1 text-[12px] leading-snug"><span className="font-extrabold">{tl('talk.corr.natural')} </span>{correction.better}</span>}
           {correction.say && (
             <span className="mt-1 text-[12px] leading-snug flex items-start gap-1.5">
-              <Volume2 size={13} className="shrink-0 mt-[2px]" /><span><span className="font-extrabold">Say it like: </span>{correction.say}</span>
+              <Volume2 size={13} className="shrink-0 mt-[2px]" /><span><span className="font-extrabold">{tl('talk.corr.sayLike')} </span>{correction.say}</span>
             </span>
           )}
-          <span className="mt-1 text-[12px] font-extrabold inline-flex items-center gap-0.5"><BookOpen size={13} className="mr-1" />Tap to learn why<ChevronRight size={14} strokeWidth={3} /></span>
+          <span className="mt-1 text-[12px] font-extrabold inline-flex items-center gap-0.5"><BookOpen size={13} className="mr-1" />{tl('talk.corr.learnWhy')}<ChevronRight size={14} strokeWidth={3} /></span>
         </span>
       </button>
-      <button onClick={() => { haptic(); onDismiss(); }} aria-label="Dismiss note" title="Dismiss note" className="w-11 h-11 -my-0.5 rounded-full grid place-items-center shrink-0 hover:bg-black/10"><X size={18} strokeWidth={2.6} /></button>
+      <button onClick={() => { haptic(); onDismiss(); }} aria-label={tl('talk.corr.dismiss')} title={tl('talk.corr.dismiss')} className="w-11 h-11 -my-0.5 rounded-full grid place-items-center shrink-0 hover:bg-black/10"><X size={18} strokeWidth={2.6} /></button>
     </div>
   );
 }
@@ -72,16 +77,17 @@ export function CorrectionCard({ correction, onDismiss, onExplain }: { correctio
 /** "Explained" card for a language question the learner asked. Starts compact; never blocks the call. */
 export function TeachCard({ teach, onDismiss, onPractice }: { teach: Teach; onDismiss: () => void; onPractice: (line: string) => void }) {
   const [open, setOpen] = useState(false);
+  const tl = useT();
   const more = teach.points.length > 1 || teach.examples.length > 0;
   return (
     <div className="glass rounded-[24px] p-4" role="status">
       <div className="flex items-start gap-2">
         <span className="w-8 h-8 rounded-full grid place-items-center bg-cyan/15 text-cyan shrink-0"><GraduationCap size={17} /></span>
         <div className="flex-1 min-w-0">
-          <div className="text-[12px] font-semibold text-cyan">Explained</div>
+          <div className="text-[12px] font-semibold text-cyan">{tl('talk.teach.explained')}</div>
           <div className="font-display font-bold text-[16px] leading-snug" style={NATIVE_FONT}>{teach.title}</div>
         </div>
-        <IconButton label="Dismiss explanation" onClick={onDismiss} className="-mt-1 -mr-1"><X size={18} /></IconButton>
+        <IconButton label={tl('talk.teach.dismiss')} onClick={onDismiss} className="-mt-1 -mr-1"><X size={18} /></IconButton>
       </div>
 
       <div className={open ? 'max-h-[38vh] overflow-y-auto no-scrollbar' : ''}>
@@ -98,7 +104,7 @@ export function TeachCard({ teach, onDismiss, onPractice }: { teach: Teach; onDi
         <AnimatePresence initial={false}>
           {open && teach.examples.length > 0 && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mt-3 space-y-1.5">
-              <div className="text-[12px] font-semibold text-muted">Examples</div>
+              <div className="text-[12px] font-semibold text-muted">{tl('talk.teach.examples')}</div>
               {teach.examples.slice(0, 4).map((ex, i) => (
                 <div key={i} className="hairline bg-surface2 rounded-[16px] px-3 py-2 text-[14px] font-medium" style={NATIVE_FONT}>{ex}</div>
               ))}
@@ -107,15 +113,15 @@ export function TeachCard({ teach, onDismiss, onPractice }: { teach: Teach; onDi
         </AnimatePresence>
         {teach.practice && (
           <div className="mt-3 rounded-[18px] bg-surface2 hairline px-3 py-2.5">
-            <div className="text-[12px] font-semibold text-cyan">Your turn — say this aloud, or tap</div>
+            <div className="text-[12px] font-semibold text-cyan">{tl('talk.teach.yourTurn')}</div>
             <div className="mt-0.5 text-[15px] font-bold leading-snug" style={NATIVE_FONT}>{teach.practice}</div>
           </div>
         )}
       </div>
 
       <div className="mt-2.5 flex flex-wrap gap-2">
-        {teach.practice && <Chip className="!text-cyan !border-cyan/60 font-semibold" icon={<Mic size={16} />} onClick={() => onPractice(teach.practice)}>Say this line</Chip>}
-        {more && <Chip icon={<ChevronDown size={16} className={open ? 'rotate-180' : ''} />} onClick={() => setOpen((v) => !v)}>{open ? 'Show less' : 'Show more'}</Chip>}
+        {teach.practice && <Chip className="!text-cyan !border-cyan/60 font-semibold" icon={<Mic size={16} />} onClick={() => onPractice(teach.practice)}>{tl('talk.teach.sayLine')}</Chip>}
+        {more && <Chip icon={<ChevronDown size={16} className={open ? 'rotate-180' : ''} />} onClick={() => setOpen((v) => !v)}>{open ? tl('talk.teach.less') : tl('talk.teach.more')}</Chip>}
       </div>
     </div>
   );
@@ -134,11 +140,12 @@ export function cleanTeach(t: Teach | null | undefined): Teach | null {
 // ------------------------------------------------------------------ learning plan helpers
 
 export const PLAN_KIND: Record<PlanDay['kind'], { label: string; Icon: LucideIcon }> = {
-  talk: { label: 'Conversation', Icon: Mic },
-  vocab: { label: 'Words', Icon: Layers },
-  quiz: { label: 'Game', Icon: SpellCheck },
-  scenario: { label: 'Role-play', Icon: Drama },
-  assessment: { label: 'Level check', Icon: ClipboardCheck },
+  // getters: the label is read in the app language each time it is shown
+  talk: { get label() { return tNow('talk.plan.talk'); }, Icon: Mic },
+  vocab: { get label() { return tNow('talk.plan.vocab'); }, Icon: Layers },
+  quiz: { get label() { return tNow('talk.plan.quiz'); }, Icon: SpellCheck },
+  scenario: { get label() { return tNow('talk.plan.scenario'); }, Icon: Drama },
+  assessment: { get label() { return tNow('talk.plan.assessment'); }, Icon: ClipboardCheck },
 };
 
 /** Scenario slugs the server's plan template sends (server/progress.js) → ids in SCENARIOS. */
@@ -150,9 +157,14 @@ function scenarioFor(ref: string): string | null {
   return SCENARIOS.find((s) => s.id === slug)?.id ?? SCENARIO_SLUGS[slug] ?? SCENARIOS.find((s) => words.includes(s.id))?.id ?? null;
 }
 
+/** Titles of the sample week, shown in the app language. */
+const SAMPLE: Key[] = ['talk.sample.day', 'talk.sample.words', 'talk.sample.grammar', 'talk.sample.cafe', 'talk.sample.pronounce', 'talk.sample.weekend', 'talk.sample.daily'];
+/** The tutor is always given the English topic: a translated sample title is turned back. */
+const englishTitle = (title: string) => { const k = SAMPLE.find((x) => translate('hi', x) === title); return k ? translate('en', k) : title; };
+
 /** Where a plan day starts. A day with no matching activity becomes a tutor talk on that day's title. */
 export function planRoute(d: PlanDay): string {
-  const talk = `/live?mode=chat&topic=${encodeURIComponent(d.title)}`;
+  const talk = `/live?mode=chat&topic=${encodeURIComponent(englishTitle(d.title))}`;
   switch (d.kind) {
     // word practice needs saved words that are due; without any, the tutor talks about that day's words instead
     case 'vocab': return dueVocab(useStore.getState().vocab).length ? '/vocab' : talk;
@@ -178,15 +190,15 @@ export function localPlan(): Plan {
   const monday = new Date(); monday.setHours(0, 0, 0, 0); monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
   const m = s.intensity;
   const days: Omit<PlanDay, 'day' | 'done'>[] = [
-    { title: 'Talk about your day', kind: 'talk', ref: '', minutes: m },
-    { title: 'Review your words', kind: 'vocab', ref: '', minutes: 5 },
-    { title: 'Grammar quiz', kind: 'quiz', ref: 'grammar', minutes: 5 },
-    { title: 'Ordering at a café', kind: 'scenario', ref: 'cafe', minutes: 5 },
-    { title: 'Pronunciation challenge', kind: 'quiz', ref: 'pronounce', minutes: 5 },
-    { title: 'Weekend plans', kind: 'talk', ref: '', minutes: m },
-    { title: 'Daily speaking challenge', kind: 'quiz', ref: 'daily', minutes: 5 },
+    { title: tNow('talk.sample.day'), kind: 'talk', ref: '', minutes: m },
+    { title: tNow('talk.sample.words'), kind: 'vocab', ref: '', minutes: 5 },
+    { title: tNow('talk.sample.grammar'), kind: 'quiz', ref: 'grammar', minutes: 5 },
+    { title: tNow('talk.sample.cafe'), kind: 'scenario', ref: 'cafe', minutes: 5 },
+    { title: tNow('talk.sample.pronounce'), kind: 'quiz', ref: 'pronounce', minutes: 5 },
+    { title: tNow('talk.sample.weekend'), kind: 'talk', ref: '', minutes: m },
+    { title: tNow('talk.sample.daily'), kind: 'quiz', ref: 'daily', minutes: 5 },
   ];
-  return { week: 0, createdAt: monday.getTime(), focus: s.dna?.focus || 'Speaking a little every day', days: days.map((d, i) => ({ ...d, day: i + 1, done: false })) };
+  return { week: 0, createdAt: monday.getTime(), focus: s.dna?.focus || tNow('talk.sample.focus'), days: days.map((d, i) => ({ ...d, day: i + 1, done: false })) };
 }
 
 // ------------------------------------------------------------------ small trend line

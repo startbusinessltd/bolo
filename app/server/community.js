@@ -13,6 +13,7 @@ import { usageOf } from './usage.js';
 import { planOf } from './billing.js';
 import { forgetEvents, track } from './events.js';
 import { bandOf, gateOn, isMinor } from './age.js';
+import { learnerLangs } from './applang.js';
 
 const num = (name, def) => { const v = Number(process.env[name]); return Number.isFinite(v) && v > 0 ? v : def; };
 
@@ -224,6 +225,8 @@ const MAX_SOCKS = 2;           // signed-in sockets one account may hold (a reco
 const PROBE_MS = 1500;         // an older socket of the account must answer a ping this fast when a newer one needs its place
 const LATE_MS = 3000;          // an `end` that crossed with the server ending the same call or match: ignored, not an error
 const TOPICS = ['Describe your favourite festival and why you love it.', 'Talk about a movie you watched recently.', 'Describe your perfect weekend.', 'What food from your city should everyone try?', 'Talk about a person who inspires you.', 'Describe your daily routine from morning to night.', 'What would you do with one free day and no phone?', 'Talk about a place you want to visit and why.', 'Describe your first day at school, college or work.', 'What is one skill you want to learn this year?'];
+// The same topics for the app in Hindi (same order): each of the two people reads the topic in their own app language.
+const TOPICS_HI = ['अपने पसंदीदा त्योहार के बारे में बताइए और वह आपको क्यों पसंद है।', 'हाल में देखी किसी फ़िल्म के बारे में बात कीजिए।', 'आपका सबसे अच्छा वीकेंड कैसा होगा, बताइए।', 'आपके शहर का कौन सा खाना सबको चखना चाहिए?', 'किसी ऐसे व्यक्ति के बारे में बताइए जिससे आपको प्रेरणा मिलती है।', 'सुबह से रात तक की अपनी दिनचर्या बताइए।', 'अगर एक दिन ख़ाली हो और फ़ोन न हो, तो आप क्या करेंगे?', 'किसी ऐसी जगह के बारे में बताइए जहाँ आप जाना चाहते हैं, और क्यों।', 'स्कूल, कॉलेज या नौकरी के अपने पहले दिन के बारे में बताइए।', 'इस साल आप कौन सा एक हुनर सीखना चाहते हैं?'];
 
 const socks = new Map();       // mobile -> Set of the signed-in sockets of that account, oldest first
 const live = new Map();        // mobile -> the one socket of that account that is queued, matched or in a call
@@ -303,7 +306,10 @@ function startCall(m) {
   track('call_started', { side: 'a' }, { mobile: m.ea.mobile }); track('call_started', { side: 'b' }, { mobile: m.eb.mobile });
   const log = calls.get(m.id); if (log) { log.start = m.startAt; logCall(log); }
   const topic = m.ea.mode === 'challenge' ? pick(TOPICS) : undefined;
-  for (const c of [m.a, m.b]) { c.state = 'call'; send(c, { t: 'start', callId: m.id, initiator: c === m.a, ...(topic ? { topic } : {}) }); }
+  const topicFor = (c) => (c.ui === 'hi' ? TOPICS_HI[TOPICS.indexOf(topic)] : topic);
+  // exchange switch on: `start` also says whether captions exist on this server and, for an exchange call, carries the invitation, topic and plan
+  const extra = X ? { features: { captions: X.captionsOn() === true }, ...(m.x ? { exchange: m.x } : {}) } : {};
+  for (const c of [m.a, m.b]) { c.state = 'call'; send(c, { t: 'start', callId: m.id, initiator: c === m.a, ...(topic ? { topic: topicFor(c) } : {}), ...extra }); }
   m.timer = setTimeout(() => endCall(m, null, 'timeout'), CALL_MAX_MS);
   // the length so far goes to the call log every 10 s, so a crash or restart loses at most the last 10 s of a call
   m.beat = setInterval(() => { const row = calls.get(m.id); if (row && !row.end) { row.seconds = Math.max(0, Math.round((Date.now() - m.startAt) / 1000)); callDb.save(); } }, CALL_BEAT_MS);
@@ -320,6 +326,7 @@ function endCall(m, by, why) {
     send(c, { t: 'ended', callId: m.id, reason: why === 'timeout' ? 'timeout' : c === by ? 'you' : why === 'drop' ? 'drop' : 'peer', seconds });
     idle(c); c.endedAt = now;
   }
+  if (m.x && X) Promise.resolve().then(() => X.ended(m.id, seconds, why)).catch((e) => console.error('exchange: call end not saved', e?.code || e?.message));
 }
 
 /** Is this socket still there? It must answer a ping within PROBE_MS. */
@@ -346,6 +353,7 @@ async function dropIfDead(old) {
 function find(conn, f, now = Date.now()) {
   if (verifyToken(conn.token)?.mobile !== conn.mobile) { fail(conn, 'AUTH'); return kick(conn, 4001, 'auth'); }       // signed out or expired since `auth`
   if (conn.state !== 'idle') return fail(conn, 'BAD_STATE');
+  learnerLangs(conn.mobile, { uiLang: f.uiLang }).then((l) => { conn.ui = l.ui; });   // the app language of the topic shown when the call starts
   const lang = typeof f.lang === 'string' && /^[a-z]{2,3}$/.test(f.lang) ? f.lang : null;
   const level = f.level === '' || LEVELS.includes(f.level) ? f.level : null;                // '' = not measured: any level
   const pref = ['any', 'opposite', 'same'].includes(f.pref) ? f.pref : null;
@@ -416,6 +424,7 @@ function onFrame(conn, raw, isBinary) {
     case 'cancel':
       if (conn.state === 'queued') { unqueue(conn); return idle(conn); }
       if (conn.state === 'matched') return unmatch(m, conn, false);
+      if (conn.state === 'xwait') return leaveX(conn);
       return conn.state === 'idle' ? undefined : fail(conn, 'BAD_STATE');
     case 'accept':
       if (conn.state !== 'matched') return fail(conn, 'BAD_STATE');
@@ -433,6 +442,7 @@ function onFrame(conn, raw, isBinary) {
     case 'end':
       if (conn.state === 'call') return endCall(m, conn, 'end');
       if (conn.state === 'matched') return unmatch(m, conn, false);
+      if (conn.state === 'xwait') return leaveX(conn);
       return late ? undefined : fail(conn, 'BAD_STATE');
     case 'next': {
       if (conn.state === 'matched') return unmatch(m, conn, true);
@@ -440,6 +450,11 @@ function onFrame(conn, raw, isBinary) {
       if (conn.state !== 'idle' || !conn.params) return fail(conn, 'BAD_STATE');
       return find(conn, conn.params, now);
     }
+    // Human Language Exchange (M9). With the exchange switch off these answer BAD_STATE, exactly like any unknown frame.
+    case 'xjoin': return joinExchange(conn, f);
+    case 'xstate': return xstate(conn, f);
+    case 'sharehint': return sharehint(conn, f);
+    case 'captions': captionsFrame(conn, f); return undefined;
     default: return fail(conn, 'BAD_STATE');
   }
 }
@@ -450,6 +465,7 @@ function onClose(conn) {
   if (conn.state === 'queued') unqueue(conn);
   else if (conn.state === 'matched') { const m = conn.match; conn.state = 'gone'; unmatch(m, conn, false); }
   else if (conn.state === 'call') endCall(conn.match, conn, 'drop');
+  else if (conn.state === 'xwait' || conn.state === 'xstart') { if (xwaiting.get(conn.mobile) === conn) xwaiting.delete(conn.mobile); if (X && conn.xinv) X.leave(conn.mobile, conn.xinv).catch(() => {}); }
   if (conn.mobile) {
     idle(conn);
     const mine = socks.get(conn.mobile);
@@ -466,6 +482,7 @@ function dropFromQueue(mobile, code) {
   if (!c) return;
   if (c.state === 'queued') { unqueue(c); idle(c); }
   else if (c.state === 'matched') unmatch(c.match, c, false);          // the peer gets `declined` and keeps searching
+  else if (c.state === 'xwait') leaveX(c);                              // waiting for an exchange partner
   else return;
   fail(c, code);
 }
@@ -560,6 +577,7 @@ export async function eraseCommunity(mobile) {
   for (const c of [...(socks.get(mobile) || [])]) { fail(c, 'AUTH'); kick(c, 4001, 'account deleted'); }       // queue entry, pending match and running call end here
   const p = profiles[mobile];
   const uid = p?.uid;
+  for (const fn of beforeErase) { try { fn(mobile, uid); } catch (e) { console.error('exchange: erase hook failed', e?.message); } }       // M9: the uid is read here, before the profile goes
   if (p) {
     // a banned person, or one with 2+ strikes, must not get a clean start by deleting the account: a tiny record keyed by a hash of the number (no number, no name) is kept
     if (p.banned === true || (p.strikes || 0) >= 2) safetyFlags[safetyKey(mobile)] = { banned: p.banned === true, strikes: p.strikes || 0, at: new Date().toISOString() };
@@ -616,6 +634,200 @@ export function modApply(mobile, p, kind, now = Date.now()) {
     delete safetyFlags[safetyKey(mobile)];                        // the kept record of an earlier deletion goes too
     modDb.save();
   } else if (kind === 'clear_review') delete p.needsReview;
+}
+
+// ---------------------------------------------------------------- Human Language Exchange (M9): hooks
+// server/learning/exchange registers its functions with setExchangeHooks() when the exchange switch is on and MySQL is there. Until then X is null and
+// every frame and route below behaves exactly as before (the new frames answer BAD_STATE like any unknown frame). Nothing here reads MySQL.
+//   X.join(mobile, invitationId) -> { state, inv }     X.leave(mobile, invitationId)      X.begin(invitationId, callId) -> { plan, topicCode } | null
+//   X.ended(callId, seconds, why)   X.failed(invitationId)   X.onBlock(mobile, peer)   X.onReport(info)   X.talk(callId, mobile, numbers)
+//   X.captionsOn() -> bool   X.captionsActive(callId, [mobile, mobile])
+let X = null;
+export function setExchangeHooks(h) { X = h && typeof h === 'object' ? h : null; }
+const beforeErase = [];
+/** fn(mobile, uid) runs at the start of an account deletion, while the uid still exists (the exchange eraser needs it to anonymise cases). */
+export const beforeCommunityErase = (fn) => { if (typeof fn === 'function') beforeErase.push(fn); };
+const xwaiting = new Map();    // mobile -> the socket that sent xjoin and waits for the partner
+
+/** Why this account may not take part in an exchange now: the same codes as the call search (PROFILE_INCOMPLETE, BANNED, SUSPENDED, CALLS_OFF), or null. */
+export const exchangeGate = (mobile) => { const p = profiles[mobile]; return p ? gate(p, mobile) : 'PROFILE_INCOMPLETE'; };
+/** true when either of the two blocked the other (never says which). */
+export function blockedEitherWay(m1, m2) {
+  const a = profiles[m1]; const b = profiles[m2];
+  return !!a && !!b && (a.blocked.includes(b.uid) || b.blocked.includes(a.uid));
+}
+/** Every mobile that the person blocked or that blocked the person. For the server only; never sent to anybody. */
+export function blockedMobiles(mobile) {
+  const p = profiles[mobile]; const out = new Set();
+  if (!p) return out;
+  for (const uid of p.blocked) { const m = byUid.get(uid); if (m) out.add(m); }
+  for (const [m, o] of Object.entries(profiles)) if (m !== mobile && Array.isArray(o.blocked) && o.blocked.includes(p.uid)) out.add(m);
+  return out;
+}
+export const mobileOfUid = (uid) => (typeof uid === 'string' ? byUid.get(uid) || null : null);
+/** What another person may see of an account: uid, nickname, avatar, level (only when the owner shows it). null when there is no such profile. */
+export const publicOf = (mobile) => { const p = profiles[mobile]; return p ? { uid: p.uid, username: p.username, avatar: avatarOf(p), level: p.privacy?.showLevel ? levelOf(p) : '', showLevel: p.privacy?.showLevel !== false } : null; };
+export const isOnline = (mobile) => socks.has(mobile);
+/** The call-log row (a running or finished call), or null. */
+export const callRow = (callId) => (typeof callId === 'string' ? calls.get(callId) || null : null);
+/** A RUNNING call of this person: { id, side: 'a'|'b', peer: mobile, cap: {a, b}, tr: {a, b}, x } or null (for anyone else, for a finished call). */
+export function liveCall(callId, mobile) {
+  const m = typeof callId === 'string' ? matches.get(callId) : null;
+  if (!m || !m.startAt) return null;
+  const side = m.a.mobile === mobile ? 'a' : m.b.mobile === mobile ? 'b' : null;
+  return side ? { id: m.id, side, peer: (side === 'a' ? m.b : m.a).mobile, cap: { ...m.cap }, tr: { ...m.tr }, x: m.x || null } : null;
+}
+/** Send one frame to one person of a running call. true when it was written. */
+export function sendCall(callId, mobile, frame) {
+  const m = matches.get(callId);
+  const c = m && [m.a, m.b].find((x) => x.mobile === mobile);
+  if (!c || c.ws.readyState !== 1) return false;
+  send(c, frame);
+  return true;
+}
+/** A caption problem is told as captions_state.why, never as an error frame (an error frame ends the call on the phone). */
+export function captionsWhy(callId, why) { const m = matches.get(callId); if (m && m.startAt) captionsState(m, why); }
+/** An invitation was closed (declined, cancelled, blocked): a person waiting in it is told and let go. */
+export function xRelease(invitationId) {
+  for (const c of [...xwaiting.values()]) {
+    if (c.xinv !== invitationId || c.state !== 'xwait') continue;
+    xwaiting.delete(c.mobile); c.xinv = 0; idle(c);
+    send(c, { t: 'xjoin_state', invitationId, state: 'expired' });
+  }
+}
+
+/** A socket stops waiting (cancel, end, a pause or ban): its join is taken back in the database, no penalty. */
+function leaveX(conn) {
+  const id = conn.xinv;
+  if (xwaiting.get(conn.mobile) === conn) xwaiting.delete(conn.mobile);
+  conn.xinv = 0; idle(conn);
+  if (X && id) X.leave(conn.mobile, id).catch(() => {});
+}
+
+/** xjoin: this person is ready for an invitation that both sides accepted. A call starts only when BOTH sent xjoin inside the 10 minute window. */
+function joinExchange(conn, f) {
+  if (!X) return fail(conn, 'BAD_STATE');
+  if (conn.state !== 'idle' || conn.xbusy) return fail(conn, 'BAD_STATE');
+  const id = f.invitationId;
+  if (!Number.isSafeInteger(id) || id < 1) return fail(conn, 'BAD_STATE');
+  const why = exchangeGate(conn.mobile);
+  if (why) return fail(conn, why);
+  const other = live.get(conn.mobile);
+  if (other && other !== conn) return fail(conn, 'BUSY');
+  const mobile = conn.mobile;
+  conn.xbusy = true;
+  X.join(mobile, id).then((r) => {
+    conn.xbusy = false;
+    const joined = r.state === 'waiting' || r.state === 'both';
+    if (!joined) {
+      if (conn.state !== 'idle') return undefined;
+      return r.state === 'none' ? fail(conn, 'BAD_STATE') : send(conn, { t: 'xjoin_state', invitationId: id, state: r.state === 'not_ready' ? 'not_ready' : 'expired' });
+    }
+    // closed or changed while the database was answering: the join is taken back
+    if (conn.state !== 'idle' || (live.get(mobile) && live.get(mobile) !== conn)) { X.leave(mobile, id).catch(() => {}); return undefined; }
+    conn.state = 'xwait'; conn.xinv = id; live.set(mobile, conn); xwaiting.set(mobile, conn);
+    const peer = xwaiting.get(r.inv.a === mobile ? r.inv.b : r.inv.a);
+    if (peer && peer !== conn && peer.xinv === id && peer.state === 'xwait') return beginExchange(r.inv.a === mobile ? conn : peer, r.inv.a === mobile ? peer : conn, r.inv);
+    return send(conn, { t: 'xjoin_state', invitationId: id, state: 'waiting' });
+  }).catch((e) => { conn.xbusy = false; console.error('exchange: xjoin failed', e?.code || e?.message); if (conn.state === 'idle') fail(conn, 'BAD_STATE'); });
+  return undefined;
+}
+
+/** Both sides joined: the call row and session are written, then the normal call start (with the plan). connA = the person who invited. */
+async function beginExchange(connA, connB, inv) {
+  const pair = [connA, connB];
+  for (const c of pair) c.state = 'xstart';
+  const callId = crypto.randomBytes(12).toString('base64url');
+  let r = null; let broke = false;
+  try { r = await X.begin(inv.id, callId); } catch (e) { broke = true; console.error('exchange: could not start', e?.code || e?.message); }
+  const alive = pair.every((c) => c.state === 'xstart');
+  if (!r || !alive) {
+    for (const c of pair) {
+      if (c.state !== 'xstart') continue;
+      if (xwaiting.get(c.mobile) === c) xwaiting.delete(c.mobile);
+      c.xinv = 0; idle(c);
+      if (broke) { fail(c, 'BAD_STATE'); X.leave(c.mobile, inv.id).catch(() => {}); } else send(c, { t: 'xjoin_state', invitationId: inv.id, state: 'expired' });
+    }
+    if (r) X.failed(inv.id).catch(() => {});          // it was written as started but a socket went away first
+    return;
+  }
+  const now = Date.now();
+  const m = { id: callId, a: connA, b: connB, ea: { mobile: connA.mobile, mode: 'exchange' }, eb: { mobile: connB.mobile, mode: 'exchange' }, acc: new Set(pair), startAt: 0, timer: null,
+    x: { invitationId: inv.id, topicCode: r.topicCode || null, plan: r.plan }, cap: { a: 0, b: 0 }, tr: { a: '', b: '' }, hintsOk: { a: false, b: false }, pend: { a: [], b: [] } };
+  matches.set(callId, m);
+  logCall({ id: callId, a: connA.mobile, b: connB.mobile, at: now, start: 0, seconds: 0, lang: inv.langPair?.bTeaches || '', mode: 'exchange', x: inv.id });
+  for (const c of pair) { if (xwaiting.get(c.mobile) === c) xwaiting.delete(c.mobile); c.xinv = 0; c.state = 'matched'; c.match = m; send(c, { t: 'xjoin_state', invitationId: inv.id, state: 'both_joined' }); }
+  startCall(m);
+}
+
+const intIn = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
+/** The exchange frame that carries the phone's numbers and consents. Every field is checked; the answer is xstate_ok. */
+function xstate(conn, f) {
+  if (!X) return fail(conn, 'BAD_STATE');
+  const m = conn.match;
+  if (conn.state !== 'call' || !m || !m.x || f.callId !== m.id) return fail(conn, 'BAD_STATE');
+  const side = m.a === conn ? 'a' : 'b';
+  const d = f.data && typeof f.data === 'object' && !Array.isArray(f.data) ? f.data : {};
+  if (f.event === 'segment') { if (!intIn(d.index, 0, 8)) return fail(conn, 'BAD_STATE'); }
+  else if (f.event === 'consent_captions') { if (captionsFrame(conn, { on: d.on, translateTo: d.translateTo }) !== true) return undefined; }
+  else if (f.event === 'consent_hints') {
+    if (typeof d.on !== 'boolean') return fail(conn, 'BAD_STATE');
+    m.hintsOk[side] = d.on; if (!d.on) m.pend[side] = [];
+    flushHints(m);
+  } else if (f.event === 'talk') {
+    // numbers only, measured on the phone with the VAD; the server keeps the larger value of a counter inside one call
+    if (!intIn(d.talkMs, 0, CALL_MAX_MS) || !intIn(d.turns, 0, 5000) || (d.hintsUsed !== undefined && !intIn(d.hintsUsed, 0, 500)) || (d.wordsSaved !== undefined && !intIn(d.wordsSaved, 0, 500))) return fail(conn, 'BAD_STATE');
+    X.talk(m.id, conn.mobile, { talkMs: d.talkMs, turns: d.turns, hintsUsed: d.hintsUsed || 0, wordsSaved: d.wordsSaved || 0 }).catch((e) => console.error('exchange: numbers not saved', e?.code || e?.message));
+  } else return fail(conn, 'BAD_STATE');
+  send(conn, { t: 'xstate_ok', callId: m.id, event: f.event });
+  return undefined;
+}
+
+/** sharehint: this person agrees to share hints with the partner (and gives one). Delivered only after BOTH sides did; until then it stays here, in memory. */
+function sharehint(conn, f) {
+  if (!X) return fail(conn, 'BAD_STATE');
+  const m = conn.match;
+  if (conn.state !== 'call' || !m || !m.x || f.callId !== m.id) return fail(conn, 'BAD_STATE');
+  const hint = typeof f.hint === 'string' ? f.hint.replace(/[\u0000-\u001f\u007f<>]/g, ' ').trim().slice(0, 200) : '';
+  if (!hint) return fail(conn, 'BAD_STATE');
+  const side = m.a === conn ? 'a' : 'b';
+  m.hintsOk[side] = true;
+  m.pend[side] = [...m.pend[side], hint].slice(-5);
+  const both = flushHints(m);
+  send(conn, { t: 'xstate_ok', callId: m.id, event: 'sharehint', ...(both ? {} : { waiting: true }) });
+  return undefined;
+}
+/** When both sides agreed, every waiting hint goes to the other side. */
+function flushHints(m) {
+  if (!m.hintsOk.a || !m.hintsOk.b) return false;
+  for (const [from, to] of [['a', m.b], ['b', m.a]]) { for (const text of m.pend[from]) send(to, { t: 'hint', callId: m.id, text }); m.pend[from] = []; }
+  return true;
+}
+
+/**
+ * captions / consent_captions: this person says yes or no to live captions in this call (and the language they want them in). Captions are active
+ * only while BOTH said yes. Returns true when the frame was accepted. A problem is always told as captions_state.why, never as an error frame.
+ */
+function captionsFrame(conn, f) {
+  if (!X) return fail(conn, 'BAD_STATE');
+  const m = conn.match;
+  if (conn.state !== 'call' || !m || typeof f.on !== 'boolean') return fail(conn, 'BAD_STATE');
+  const tr = f.translateTo === undefined || f.translateTo === '' || f.translateTo === null ? '' : typeof f.translateTo === 'string' && /^[a-z]{2,3}$/.test(f.translateTo) ? f.translateTo : null;
+  if (tr === null) return fail(conn, 'BAD_STATE');
+  if (X.captionsOn() !== true) { send(conn, { t: 'captions_state', you: false, peer: false, active: false, why: 'off_server' }); return false; }
+  const side = m.a === conn ? 'a' : 'b';
+  m.cap[side] = f.on ? Date.now() : 0; m.tr[side] = f.on ? tr : '';
+  const log = calls.get(m.id); if (log) { log.cap = { a: m.cap.a, b: m.cap.b }; callDb.save(); }        // the consent time of each side is kept on the call row (no new table)
+  captionsState(m);
+  if (m.cap.a && m.cap.b) Promise.resolve().then(() => X.captionsActive(m.id, [m.a.mobile, m.b.mobile])).catch(() => {});
+  return true;
+}
+function captionsState(m, why = '') {
+  for (const [c, me, you] of [[m.a, 'a', 'b'], [m.b, 'b', 'a']]) {
+    const y = !!m.cap[me]; const p = !!m.cap[you];
+    const active = y && p && !why;
+    send(c, { t: 'captions_state', you: y, peer: p, active, why: why || (active ? '' : !y && !p ? 'off' : y ? 'waiting_peer' : 'peer_asked') });
+  }
 }
 
 export const communityInfo = () => ({ queue: queue.length, calls: [...matches.values()].filter((m) => m.startAt).length });
@@ -700,6 +912,7 @@ export function mountCommunity(app, server) {
     if (!m) return bad(res, 'NO_USER', 404);
     if (!block(profileOf(req.user.mobile), profiles[m].uid)) return bad(res, 'BLOCK_LIST_FULL');
     separate(req.user.mobile, m);                                      // a pending match or running call between the two ends now
+    if (X) await X.onBlock(req.user.mobile, m).catch((e) => console.error('exchange: block not applied', e?.code || e?.message));       // open exchange invitations between the two close
     await db.flush();
     res.json({ ok: true });
   });
@@ -751,6 +964,8 @@ export function mountCommunity(app, server) {
     // the review file is server-side only; it is the one place the two mobile numbers are written together
     const line = { id: crypto.randomBytes(6).toString('hex'), at: new Date(now).toISOString(), callId, reason, callSeconds: call.seconds || 0, reporter: { mobile: req.user.mobile, uid: me.uid, username: me.username }, reported: { mobile: m, uid: them.uid, username: them.username }, counted, suspended: willSuspend };
     try { await onReports(() => fs.promises.appendFile(REPORTS, `${JSON.stringify(line)}\n`, { mode: 0o600 })); } catch (e) { console.error('report append failed', e.message); }
+    // M9: a report about an exchange call also opens a case (the call row says whether it was one); never changes the answer to the reporter
+    if (X) await X.onReport({ reportId: line.id, callId, exchange: !!call.x, invitationId: call.x || 0, reporter: { mobile: req.user.mobile, uid: me.uid }, reported: { mobile: m, uid: them.uid }, reason, callSeconds: call.seconds || 0, callAt: call.at || call.start || 0, counted, note: typeof req.body.note === 'string' ? req.body.note.slice(0, 300) : '' }).catch((e) => console.error('exchange: case not opened', e?.code || e?.message));
     await db.flush();
     res.json({ ok: true });
   });

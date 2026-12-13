@@ -67,7 +67,7 @@ export default function Permission() {
           <div aria-hidden className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgb(8 14 32 / 0) 45%, rgb(8 14 32 / 0.8) 100%)' }} />
           <div className="absolute left-3.5 right-3.5 bottom-3.5 flex items-center gap-3 px-3 py-2.5 rounded-[18px] bg-black/55 backdrop-blur-sm text-white">
             <span className={`shrink-0 w-10 h-10 rounded-full grid place-items-center ${state === 'denied' ? 'bg-rose' : 'grad-btn'}`}>{state === 'denied' ? <MicOff size={20} /> : <Mic size={20} strokeWidth={2.4} />}</span>
-            <span className="flex-1 min-w-0 text-[14px] font-bold">“I want to sound confident at work.”</span>
+            <span className="flex-1 min-w-0 text-[14px] font-bold">“I want to sound confident at work.”</span>{/* i18n-ok: sample sentence in the language being learned */}
             <TalkBars />
           </div>
         </motion.div>

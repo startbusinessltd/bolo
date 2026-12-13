@@ -4,7 +4,8 @@ import { ArrowRight, Check, Mic, Play, RotateCcw, Volume2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Button, Chip, IconButton, Sheet, Skeleton, Wave, spring } from '@/components/ui';
 import { api, type Explain } from '@/lib/api';
-import { companionById, langByCode } from '@/lib/data';
+import { companionById } from '@/lib/data';
+import { useLangName } from '@/lib/dataText';
 import { haptic, useStore, type Correction } from '@/lib/store';
 import { ensureMic, listenOnce, speak, stopListening, stopSpeaking } from '@/lib/voice';
 import { t as tNow, useT } from '@/lib/i18n';
@@ -33,6 +34,7 @@ type CheckState = 'idle' | 'listening' | 'checking' | 'ok' | 'almost' | 'nomic';
 
 export function ExplainSheet({ open, onClose, correction, lastTutor, lastUser }: ExplainSheetProps) {
   const tl = useT();
+  const ln = useLangName();
   const learnLang = useStore((s) => s.learnLang);
   const explainLang = useStore((s) => s.explainLang);
   const voice = companionById(useStore((s) => s.companionId)).voice;
@@ -89,7 +91,7 @@ export function ExplainSheet({ open, onClose, correction, lastTutor, lastUser }:
   };
 
   return (
-    <Sheet open={open} onClose={close} title={tl('explain.title', { lang: langByCode(explainLang).native })}>
+    <Sheet open={open} onClose={close} title={tl('explain.title', { lang: ln(explainLang) })}>
       {/* the fix being explained, big and clear */}
       {correction && correction.right && (
         <div className="grad-btn rounded-[22px] px-4 py-4 mb-4 flex items-center justify-center gap-3 flex-wrap text-center" style={NATIVE_FONT}>

@@ -4,6 +4,7 @@ import { clearDraft } from './callDraft';
 import { PLAY_BUILD, setAuthToken } from './config';
 import { EXPLAIN_LANGS, type LangCode } from './data';
 import type { ProgressEvent } from './api';
+import { t } from './i18n';
 import { LESSON_ID_RE, UNIT_ID_RE, ITEM_ID_RE, MISSES_CAP, type CourseProgress, type LessonDone } from './course/types';
 import { cleanCourse, emptyCourse, LESSON_SECS_MAX } from './course/progress';
 import { cleanStudio, type Book } from './studio/book';
@@ -71,6 +72,8 @@ export interface Settings {
   correctionMode: CorrectionMode;
   speed: number;            // 0.6 – 1.2
   subtitles: boolean; emotionAdaptive: boolean; haptics: boolean; smartReminders: boolean;
+  /** Sound effects (right / wrong / finish tones). Old saved settings have no key: treated as on. */
+  sound: boolean;
   /** FEAT-005 v2: the 20:00 "streak at risk" reminder */
   streakReminder: boolean;
   /** FEAT-005 v2: reminder time "HH:MM" chosen in Profile; '' = learned from when the learner usually practises (default 19:00) */
@@ -84,6 +87,8 @@ export interface Settings {
 
 interface State {
   onboarded: boolean; guest: boolean;
+  /** the app screens' language, separate from the tutor's explainLang. '' = not fixed yet (during setup it follows explainLang) */
+  uiLang: '' | 'en' | 'hi';
   name: string; phone: string;
   /** session token from OTP sign-in ('' = signed out) */
   token: string;
@@ -233,12 +238,12 @@ const initial = {
   uid: '', username: '', avatar: 'a1', gender: '' as Gender, adult: false, interests: [] as string[],
   privacy: { showLevel: true, allowCalls: true, onLeaderboard: false } as Privacy, pendingIdentity: false, needsUsername: false,
   tutorVoice: '', ageGate: false, ageBand: '' as AgeBand, ageNeeded: false, consentNeeded: false, progress: null as Progress | null, xpImported: false, xpCredited: 0, onboardAt: '', outbox: [] as OutboxItem[], forgetQ: [] as string[], forgotten: [] as string[],
-  learnLang: 'en' as LangCode, explainLang: phoneLang(),
+  learnLang: 'en' as LangCode, explainLang: phoneLang(), uiLang: '' as '' | 'en' | 'hi',
   goals: [] as string[], intensity: 10 as 5 | 10 | 20, micGranted: false, dna: null as Dna | null,
   companionId: 'kai',
   slots: [{ id: 'morning', on: true, time: '08:00' }, { id: 'lunch', on: true, time: '13:00' }, { id: 'night', on: false, time: '21:30' }] as Slot[],
   dailyGoal: 10,
-  settings: { correctionStyle: 'balanced', correctionMode: 'after', speed: 1, subtitles: true, emotionAdaptive: true, haptics: true, smartReminders: true, streakReminder: true, remindTime: '', theme: 'light', textSize: 'normal', remember: false } as Settings,   // remember: DPDP opt-in, on only after the 'memory' consent
+  settings: { correctionStyle: 'balanced', correctionMode: 'after', speed: 1, subtitles: true, emotionAdaptive: true, haptics: true, sound: true, smartReminders: true, streakReminder: true, remindTime: '', theme: 'light', textSize: 'normal', remember: false } as Settings,   // remember: DPDP opt-in, on only after the 'memory' consent
   plan: (PLAY_BUILD ? 'pro' : 'free') as 'free' | 'pro' | 'family',
   plansOn: false,
   xp: 0, streak: 0, lastActiveDay: '', minutesToday: 0, todayKey: dayKey(),
@@ -269,7 +274,7 @@ export function activityPatch(s: Pick<State, 'streak' | 'lastActiveDay' | 'minut
   const milestone = streak !== s.streak && [3, 7, 14, 30, 50, 100].includes(streak);
   return {
     streak, lastActiveDay: today, minutesToday, todayKey: today,
-    pendingCelebration: milestone ? { kind: 'streak', title: `${streak}-day streak!`, sub: 'You showed up again. That is how fluency happens.', xp: streak * 10 } : s.pendingCelebration,
+    pendingCelebration: milestone ? { kind: 'streak', title: t('streak.title', { n: streak }), sub: t('streak.sub'), xp: streak * 10 } : s.pendingCelebration,
   };
 }
 
@@ -378,12 +383,19 @@ export const useStore = create<State>()(
         const s = get();
         setAuthToken('');
         clearDraft();                        // an unfinished call belongs to the person being forgotten
-        set({ ...initial, course: emptyCourse(), studio: {}, todayKey: dayKey(), ...(keepDevice ? { micGranted: s.micGranted, settings: { ...initial.settings, theme: s.settings.theme, haptics: s.settings.haptics, textSize: s.settings.textSize } } : {}) });
+        set({ ...initial, uiLang: s.uiLang, course: emptyCourse(), studio: {}, todayKey: dayKey(), ...(keepDevice ? { micGranted: s.micGranted, settings: { ...initial.settings, theme: s.settings.theme, haptics: s.settings.haptics, sound: s.settings.sound, textSize: s.settings.textSize } } : {}) });
       },
     }),
-    { name: 'bolo-v1', merge: (saved, cur) => { const p = sane((saved || {}) as Partial<State>); return { ...cur, ...p, settings: { ...cur.settings, ...(p.settings || {}) }, privacy: { ...cur.privacy, ...(p.privacy || {}) } }; } },
+    { name: 'bolo-v1', merge: (saved, cur) => { const p = sane((saved || {}) as Partial<State>); if (p.uiLang !== 'en' && p.uiLang !== 'hi') delete p.uiLang; return { ...cur, ...p, settings: { ...cur.settings, ...(p.settings || {}) }, privacy: { ...cur.privacy, ...(p.privacy || {}) } }; }, onRehydrateStorage: () => (st) => { if (st) queueMicrotask(fixUiLang); } },
   ),
 );
+
+// Once setup is over the app language is fixed, so changing the tutor's explain language later does not change the screens.
+function fixUiLang() {
+  const s = useStore.getState();
+  if (s.onboarded && !s.uiLang) useStore.setState({ uiLang: s.explainLang === 'hi' ? 'hi' : 'en' });
+}
+useStore.subscribe((s) => { if (s.onboarded && !s.uiLang) fixUiLang(); });
 
 // ---- selectors / helpers ----
 /**
@@ -432,8 +444,10 @@ export const measuredLevel = (dna: Dna | null | undefined): string =>
   (!dna || !dna.level || (dna.level === 'B1' && dna.confidence === 40 && dna.strength === 'Ready to start' && dna.focus === 'Everyday conversation') ? '' : dna.level);
 export const tutorProfile = () => {
   const s = useStore.getState();
-  return { name: s.name, learnLang: s.learnLang, explainLang: s.explainLang, goals: s.goals, level: measuredLevel(s.dna), correctionStyle: s.settings.correctionStyle, correctionMode: s.settings.correctionMode, interests: s.interests.slice(0, 8), memory: s.memory.slice(0, 8) };
+  return { name: s.name, learnLang: s.learnLang, explainLang: s.explainLang, uiLang: s.uiLang || (s.explainLang === 'hi' ? 'hi' : 'en'), goals: s.goals, level: measuredLevel(s.dna), correctionStyle: s.settings.correctionStyle, correctionMode: s.settings.correctionMode, interests: s.interests.slice(0, 8), memory: s.memory.slice(0, 8) };
 };
+/** Sound effects on? A saved setting from before this key existed counts as on. */
+export const soundOn = (): boolean => useStore.getState().settings.sound !== false;
 export const haptic = (ms: number | number[] = 12) => { try { if (useStore.getState().settings.haptics) navigator.vibrate?.(ms); } catch { /* unsupported */ } };
 /** Voice the tutor speaks with: the learner's chosen voice, else the companion's own. */
 export const voiceOf = (companion: { voice: string }) => useStore.getState().tutorVoice || companion.voice;

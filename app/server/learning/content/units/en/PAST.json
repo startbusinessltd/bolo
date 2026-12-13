@@ -1,0 +1,4231 @@
+{
+  "schema": "bolo.unit/1",
+  "version": 1,
+  "lang": "en",
+  "code": "PAST",
+  "status": "draft",
+  "levelBand": "A2",
+  "title": {
+    "en": "Talking about the past",
+    "hi": "बीते समय की बातें"
+  },
+  "canDo": {
+    "en": "I can tell what I did yesterday or last weekend in simple sentences, say what I did not do, and ask others what they did.",
+    "hi": "मैं सरल वाक्यों में बता सकता/सकती हूँ कि मैंने कल या पिछले सप्ताहांत क्या किया, क्या नहीं किया, और दूसरों से पूछ सकता/सकती हूँ कि उन्होंने क्या किया।"
+  },
+  "sets": [
+    {
+      "key": "core",
+      "title": {
+        "en": "Past simple: finished events",
+        "hi": "सामान्य भूतकाल: खत्म हो चुकी बातें"
+      },
+      "itemIds": [
+        "past.v.yesterday",
+        "past.v.ago",
+        "past.v.went",
+        "past.v.ate",
+        "past.v.saw",
+        "past.v.bought",
+        "past.v.met",
+        "past.v.had",
+        "past.v.came",
+        "past.v.did",
+        "past.v.watched",
+        "past.v.visited",
+        "past.v.cooked",
+        "past.v.walked",
+        "past.v.played",
+        "past.v.wanted",
+        "past.ph.i_went_to",
+        "past.ph.i_didnt_go",
+        "past.ph.what_did_you_do",
+        "past.ph.did_you_enjoy",
+        "past.ph.yes_i_did",
+        "past.ph.last_weekend",
+        "past.ph.how_was",
+        "past.ph.it_was_great",
+        "past.ph.then_we",
+        "past.ph.two_days_ago"
+      ],
+      "patternIds": [
+        "past.p.past_regular",
+        "past.p.past_irregular",
+        "past.p.past_negative",
+        "past.p.did_you"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "past.v.yesterday",
+      "type": "word",
+      "text": "yesterday",
+      "pos": "adverb",
+      "gloss": "the day before today",
+      "meanings": {
+        "hi": "कल (बीता हुआ)"
+      },
+      "examples": [
+        {
+          "text": "Yesterday I visited my grandmother.",
+          "meanings": {
+            "hi": "कल मैं अपनी दादी से मिलने गया था।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "past.v.ago",
+      "type": "word",
+      "text": "ago",
+      "pos": "adverb",
+      "gloss": "back in time from now",
+      "meanings": {
+        "hi": "पहले (समय बीत चुका)"
+      },
+      "examples": [
+        {
+          "text": "I started this course two weeks ago.",
+          "meanings": {
+            "hi": "मैंने यह कोर्स दो हफ़्ते पहले शुरू किया था।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "past.v.went",
+      "type": "word",
+      "text": "went",
+      "pos": "verb",
+      "gloss": "moved to a place (past of go)",
+      "meanings": {
+        "hi": "गया / गई (go का भूतकाल)"
+      },
+      "examples": [
+        {
+          "text": "I went to the market with my mother.",
+          "meanings": {
+            "hi": "मैं अपनी माँ के साथ बाज़ार गया था।"
+          }
+        },
+        {
+          "text": "They went to the temple on Sunday.",
+          "meanings": {
+            "hi": "वे रविवार को मंदिर गए थे।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "past.v.ate",
+      "type": "word",
+      "text": "ate",
+      "pos": "verb",
+      "gloss": "put food in your mouth (past of eat)",
+      "meanings": {
+        "hi": "खाया (eat का भूतकाल)"
+      },
+      "examples": [
+        {
+          "text": "We ate dosa for breakfast.",
+          "meanings": {
+            "hi": "हमने नाश्ते में डोसा खाया।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "past.v.saw",
+      "type": "word",
+      "text": "saw",
+      "pos": "verb",
+      "gloss": "looked at with your eyes (past of see)",
+      "meanings": {
+        "hi": "देखा (see का भूतकाल)"
+      },
+      "examples": [
+        {
+          "text": "I saw a good film last night.",
+          "meanings": {
+            "hi": "मैंने कल रात एक अच्छी फ़िल्म देखी।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "past.v.bought",
+      "type": "word",
+      "text": "bought",
+      "pos": "verb",
+      "gloss": "got something by paying (past of buy)",
+      "meanings": {
+        "hi": "खरीदा (buy का भूतकाल)"
+      },
+      "examples": [
+        {
+          "text": "She bought vegetables from the market.",
+          "meanings": {
+            "hi": "उसने बाज़ार से सब्ज़ियाँ खरीदीं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "past.v.met",
+      "type": "word",
+      "text": "met",
+      "pos": "verb",
+      "gloss": "came together with someone (past of meet)",
+      "meanings": {
+        "hi": "मिला / मिली (meet का भूतकाल)"
+      },
+      "examples": [
+        {
+          "text": "I met my old friend at the station.",
+          "meanings": {
+            "hi": "मैं स्टेशन पर अपने पुराने दोस्त से मिला।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "past.v.had",
+      "type": "word",
+      "text": "had",
+      "pos": "verb",
+      "gloss": "ate, drank or owned (past of have)",
+      "meanings": {
+        "hi": "था / खाया-पिया (have का भूतकाल)"
+      },
+      "examples": [
+        {
+          "text": "We had tea and biscuits in the evening.",
+          "meanings": {
+            "hi": "हमने शाम को चाय और बिस्कुट खाए।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "past.v.came",
+      "type": "word",
+      "text": "came",
+      "pos": "verb",
+      "gloss": "moved toward here (past of come)",
+      "meanings": {
+        "hi": "आया / आई (come का भूतकाल)"
+      },
+      "examples": [
+        {
+          "text": "My cousin came to our house on Saturday.",
+          "meanings": {
+            "hi": "मेरा चचेरा भाई शनिवार को हमारे घर आया।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "past.v.did",
+      "type": "word",
+      "text": "did",
+      "pos": "verb",
+      "gloss": "helper word for past questions and negatives",
+      "meanings": {
+        "hi": "किया (do का भूतकाल) / प्रश्न-सहायक"
+      },
+      "examples": [
+        {
+          "text": "What did you do after college?",
+          "meanings": {
+            "hi": "कॉलेज के बाद आपने क्या किया?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "past.v.watched",
+      "type": "word",
+      "text": "watched",
+      "pos": "verb",
+      "gloss": "looked at for some time",
+      "meanings": {
+        "hi": "देखा (ध्यान से, कुछ देर)"
+      },
+      "examples": [
+        {
+          "text": "We watched the cricket match on TV.",
+          "meanings": {
+            "hi": "हमने टीवी पर क्रिकेट मैच देखा।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "past.v.visited",
+      "type": "word",
+      "text": "visited",
+      "pos": "verb",
+      "gloss": "went to see a person or place",
+      "meanings": {
+        "hi": "मिलने गया / घूमने गया"
+      },
+      "examples": [
+        {
+          "text": "They visited the fort last weekend.",
+          "meanings": {
+            "hi": "वे पिछले सप्ताहांत किला देखने गए थे।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "past.v.cooked",
+      "type": "word",
+      "text": "cooked",
+      "pos": "verb",
+      "gloss": "made food hot to eat",
+      "meanings": {
+        "hi": "पकाया, बनाया (खाना)"
+      },
+      "examples": [
+        {
+          "text": "My father cooked dal and rice yesterday.",
+          "meanings": {
+            "hi": "मेरे पिताजी ने कल दाल-चावल बनाए।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "past.v.walked",
+      "type": "word",
+      "text": "walked",
+      "pos": "verb",
+      "gloss": "moved on foot",
+      "meanings": {
+        "hi": "पैदल चला / चली"
+      },
+      "examples": [
+        {
+          "text": "I walked to the park in the morning.",
+          "meanings": {
+            "hi": "मैं सुबह पैदल पार्क गया।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "past.v.played",
+      "type": "word",
+      "text": "played",
+      "pos": "verb",
+      "gloss": "did something for fun or sport",
+      "meanings": {
+        "hi": "खेला / बजाया"
+      },
+      "examples": [
+        {
+          "text": "The children played cricket on the road.",
+          "meanings": {
+            "hi": "बच्चे सड़क पर क्रिकेट खेले।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "past.v.wanted",
+      "type": "word",
+      "text": "wanted",
+      "pos": "verb",
+      "gloss": "felt you would like to have or do",
+      "meanings": {
+        "hi": "चाहा / चाहता था"
+      },
+      "examples": [
+        {
+          "text": "I wanted to call you, but my phone was off.",
+          "meanings": {
+            "hi": "मैं आपको फ़ोन करना चाहता था, पर मेरा फ़ोन बंद था।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "past.ph.i_went_to",
+      "type": "phrase",
+      "text": "I went to ___ yesterday.",
+      "pos": "phrase",
+      "gloss": "say where you went on the day before today",
+      "meanings": {
+        "hi": "मैं कल ___ गया/गई था।"
+      },
+      "examples": [
+        {
+          "text": "I went to the doctor yesterday.",
+          "meanings": {
+            "hi": "मैं कल डॉक्टर के पास गया था।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "past.ph.i_didnt_go",
+      "type": "phrase",
+      "text": "I didn't go.",
+      "pos": "phrase",
+      "gloss": "say that you did not go",
+      "meanings": {
+        "hi": "मैं नहीं गया/गई।"
+      },
+      "examples": [
+        {
+          "text": "I didn't go to work because I was sick.",
+          "meanings": {
+            "hi": "मैं बीमार था, इसलिए काम पर नहीं गया।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "past.ph.what_did_you_do",
+      "type": "phrase",
+      "text": "What did you do?",
+      "pos": "phrase",
+      "gloss": "ask what someone did",
+      "meanings": {
+        "hi": "आपने क्या किया?"
+      },
+      "examples": [
+        {
+          "text": "What did you do on Sunday?",
+          "meanings": {
+            "hi": "आपने रविवार को क्या किया?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "past.ph.did_you_enjoy",
+      "type": "phrase",
+      "text": "Did you enjoy it?",
+      "pos": "phrase",
+      "gloss": "ask if the person liked an event",
+      "meanings": {
+        "hi": "क्या आपको मज़ा आया?"
+      },
+      "examples": [
+        {
+          "text": "I heard about the wedding. Did you enjoy it?",
+          "meanings": {
+            "hi": "मैंने शादी के बारे में सुना। क्या आपको मज़ा आया?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "past.ph.yes_i_did",
+      "type": "phrase",
+      "text": "Yes, I did. / No, I didn't.",
+      "pos": "phrase",
+      "gloss": "short answers to Did you...?",
+      "meanings": {
+        "hi": "हाँ, मैंने किया। / नहीं, मैंने नहीं किया।"
+      },
+      "examples": [
+        {
+          "text": "Did you call him? Yes, I did.",
+          "meanings": {
+            "hi": "क्या तुमने उसे फ़ोन किया? हाँ, किया।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "past.ph.last_weekend",
+      "type": "phrase",
+      "text": "Last weekend I ___.",
+      "pos": "phrase",
+      "gloss": "start a story about the weekend",
+      "meanings": {
+        "hi": "पिछले सप्ताहांत मैंने ___।"
+      },
+      "examples": [
+        {
+          "text": "Last weekend I visited my uncle in Pune.",
+          "meanings": {
+            "hi": "पिछले सप्ताहांत मैं पुणे में अपने चाचा से मिलने गया था।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "past.ph.how_was",
+      "type": "phrase",
+      "text": "How was your day?",
+      "pos": "phrase",
+      "gloss": "ask about someone's day that has finished",
+      "meanings": {
+        "hi": "आपका दिन कैसा रहा?"
+      },
+      "examples": [
+        {
+          "text": "Hi! How was your day at college?",
+          "meanings": {
+            "hi": "हैलो! कॉलेज में आपका दिन कैसा रहा?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "past.ph.it_was_great",
+      "type": "phrase",
+      "text": "It was great.",
+      "pos": "phrase",
+      "gloss": "say that an event was very good",
+      "meanings": {
+        "hi": "यह बहुत अच्छा रहा।"
+      },
+      "examples": [
+        {
+          "text": "The trip? It was great, thank you.",
+          "meanings": {
+            "hi": "सफ़र? बहुत अच्छा रहा, धन्यवाद।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "past.ph.then_we",
+      "type": "phrase",
+      "text": "Then we ___.",
+      "pos": "phrase",
+      "gloss": "continue a story with the next event",
+      "meanings": {
+        "hi": "फिर हमने ___।"
+      },
+      "examples": [
+        {
+          "text": "First we ate lunch. Then we went to the beach.",
+          "meanings": {
+            "hi": "पहले हमने दोपहर का खाना खाया। फिर हम समुद्र तट गए।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "past.ph.two_days_ago",
+      "type": "phrase",
+      "text": "two days ago",
+      "pos": "phrase",
+      "gloss": "a time that is two days before today",
+      "meanings": {
+        "hi": "दो दिन पहले"
+      },
+      "examples": [
+        {
+          "text": "I met him two days ago.",
+          "meanings": {
+            "hi": "मैं उससे दो दिन पहले मिला था।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    }
+  ],
+  "patterns": [
+    {
+      "id": "past.p.past_regular",
+      "title": {
+        "en": "Regular verbs: add -ed",
+        "hi": "नियमित क्रियाएँ: -ed जोड़ें"
+      },
+      "formula": "verb + -ed (walk → walked, play → played)",
+      "explain": {
+        "en": "For finished actions, add -ed to most verbs. If the verb ends in e, add -d. The -ed is said /t/, /d/ or /id/: walked, played, wanted.",
+        "hi": "बीत चुके काम के लिए ज़्यादातर क्रियाओं में -ed जोड़ते हैं। अगर क्रिया e पर खत्म हो तो सिर्फ़ -d जोड़ें। -ed तीन तरह से बोला जाता है: walked (t), played (d), wanted (id)।"
+      },
+      "examples": [
+        {
+          "text": "I walked to the market yesterday.",
+          "meanings": {
+            "hi": "मैं कल पैदल बाज़ार गया।"
+          }
+        },
+        {
+          "text": "She watched a film with her sister.",
+          "meanings": {
+            "hi": "उसने अपनी बहन के साथ फ़िल्म देखी।"
+          }
+        },
+        {
+          "text": "We cooked dinner together on Sunday.",
+          "meanings": {
+            "hi": "हमने रविवार को साथ मिलकर रात का खाना बनाया।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.past_simple"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "Yesterday I walk to college.",
+          "right": "Yesterday I walked to college."
+        },
+        {
+          "wrong": "She watch TV last night.",
+          "right": "She watched TV last night."
+        }
+      ]
+    },
+    {
+      "id": "past.p.past_irregular",
+      "title": {
+        "en": "Irregular verbs",
+        "hi": "अनियमित क्रियाएँ"
+      },
+      "formula": "go → went, eat → ate, see → saw, buy → bought, meet → met, have → had, come → came, do → did",
+      "explain": {
+        "en": "Some common verbs change in the past and do not add -ed. You must learn them. The same form is used for I, you, he, she, we and they.",
+        "hi": "कुछ आम क्रियाएँ भूतकाल में बदल जाती हैं और -ed नहीं लेतीं। इन्हें याद करना पड़ता है। I, you, he, she, we और they सब के साथ यही रूप चलता है।"
+      },
+      "examples": [
+        {
+          "text": "We went to Goa last year.",
+          "meanings": {
+            "hi": "हम पिछले साल गोवा गए थे।"
+          }
+        },
+        {
+          "text": "He bought a new phone yesterday.",
+          "meanings": {
+            "hi": "उसने कल नया फ़ोन खरीदा।"
+          }
+        },
+        {
+          "text": "I met her at the bus stop two days ago.",
+          "meanings": {
+            "hi": "मैं उससे दो दिन पहले बस स्टॉप पर मिला था।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.past_simple",
+        "gram.tense_mix"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I goed to the market.",
+          "right": "I went to the market."
+        },
+        {
+          "wrong": "She buyed a bag.",
+          "right": "She bought a bag."
+        }
+      ]
+    },
+    {
+      "id": "past.p.past_negative",
+      "title": {
+        "en": "didn't + base verb",
+        "hi": "didn't + क्रिया का मूल रूप"
+      },
+      "formula": "subject + didn't + base verb",
+      "explain": {
+        "en": "To say what did not happen, use didn't and the base verb. Do not put the past form after didn't.",
+        "hi": "जो नहीं हुआ उसे बताने के लिए didn't के बाद क्रिया का मूल रूप लगाते हैं। didn't के बाद भूतकाल वाला रूप न लगाएँ।"
+      },
+      "examples": [
+        {
+          "text": "I didn't go to the office on Saturday.",
+          "meanings": {
+            "hi": "मैं शनिवार को ऑफ़िस नहीं गया।"
+          }
+        },
+        {
+          "text": "She didn't eat breakfast today.",
+          "meanings": {
+            "hi": "उसने आज नाश्ता नहीं किया।"
+          }
+        },
+        {
+          "text": "They didn't watch the match because the power was off.",
+          "meanings": {
+            "hi": "उन्होंने मैच नहीं देखा क्योंकि बिजली नहीं थी।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.past_simple"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I didn't went there.",
+          "right": "I didn't go there."
+        },
+        {
+          "wrong": "He didn't came yesterday.",
+          "right": "He didn't come yesterday."
+        }
+      ]
+    },
+    {
+      "id": "past.p.did_you",
+      "title": {
+        "en": "Did you ...? questions",
+        "hi": "Did you ...? प्रश्न"
+      },
+      "formula": "Did + subject + base verb ...?",
+      "explain": {
+        "en": "To ask about the past, start with Did and use the base verb. Answer with Yes, I did or No, I didn't. Wh- words come before did: What did you do?",
+        "hi": "भूतकाल का प्रश्न Did से शुरू होता है और उसके बाद क्रिया का मूल रूप आता है। उत्तर: Yes, I did या No, I didn't। Wh- शब्द did से पहले आते हैं: What did you do?"
+      },
+      "examples": [
+        {
+          "text": "Did you go to the wedding?",
+          "meanings": {
+            "hi": "क्या तुम शादी में गए थे?"
+          }
+        },
+        {
+          "text": "What did you eat for lunch?",
+          "meanings": {
+            "hi": "तुमने दोपहर के खाने में क्या खाया?"
+          }
+        },
+        {
+          "text": "Where did they meet?",
+          "meanings": {
+            "hi": "वे कहाँ मिले?"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.question_form",
+        "gram.past_simple"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "Did you went to the market?",
+          "right": "Did you go to the market?"
+        },
+        {
+          "wrong": "What you did yesterday?",
+          "right": "What did you do yesterday?"
+        }
+      ]
+    }
+  ],
+  "listening": [
+    {
+      "id": "past.l.weekend_story",
+      "title": {
+        "en": "Someone talks about the weekend"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Hi Rohan! How was your weekend?"
+        },
+        {
+          "speaker": "B",
+          "text": "It was great. On Saturday I visited my cousin in Jaipur."
+        },
+        {
+          "speaker": "B",
+          "text": "First we ate lunch at a small dhaba. Then we went to the fort."
+        },
+        {
+          "speaker": "B",
+          "text": "In the evening we watched a movie. We came home very late."
+        },
+        {
+          "speaker": "A",
+          "text": "And Sunday?"
+        },
+        {
+          "speaker": "B",
+          "text": "On Sunday I didn't do much. I slept and played cricket with my brother."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "past.l.weekend_story.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Who did Rohan visit on Saturday?"
+          },
+          "options": [
+            "His cousin",
+            "His teacher",
+            "His uncle"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "past.l.weekend_story.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What did they do after lunch?"
+          },
+          "options": [
+            "They went to the fort",
+            "They watched a movie",
+            "They played cricket"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "past.l.weekend_story.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What did Rohan do on Sunday?"
+          },
+          "options": [
+            "He slept and played cricket",
+            "He visited the fort again",
+            "He went to work"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "past.l.market_yesterday",
+      "title": {
+        "en": "A trip to the market yesterday"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Where were you yesterday afternoon?"
+        },
+        {
+          "speaker": "B",
+          "text": "I went to the market with my mother. We bought vegetables and some fruit."
+        },
+        {
+          "speaker": "A",
+          "text": "Did you buy anything for yourself?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, I did. I bought a pair of slippers. They were cheap."
+        },
+        {
+          "speaker": "A",
+          "text": "How did you come home?"
+        },
+        {
+          "speaker": "B",
+          "text": "We took an auto because the bags were heavy."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "past.l.market_yesterday.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Who went to the market?"
+          },
+          "options": [
+            "B and her mother",
+            "A and B",
+            "B and her friend"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "past.l.market_yesterday.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What did B buy for herself?"
+          },
+          "options": [
+            "Slippers",
+            "A bag",
+            "A phone"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "past.l.market_yesterday.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "Why did they take an auto?"
+          },
+          "options": [
+            "The bags were heavy",
+            "It was raining",
+            "The bus was full"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "past.l.late_for_work",
+      "title": {
+        "en": "Explaining why you were late"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "You came late to the office yesterday. What happened?"
+        },
+        {
+          "speaker": "B",
+          "text": "I am sorry, sir. I left home at eight, but the bus didn't come."
+        },
+        {
+          "speaker": "B",
+          "text": "I waited for thirty minutes. Then I walked to the metro station."
+        },
+        {
+          "speaker": "A",
+          "text": "Did you call the office?"
+        },
+        {
+          "speaker": "B",
+          "text": "No, I didn't. My phone battery was dead. I am really sorry."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "past.l.late_for_work.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "What did not come?"
+          },
+          "options": [
+            "The bus",
+            "The metro",
+            "The manager"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "past.l.late_for_work.q2",
+          "type": "tf",
+          "tier": "core",
+          "prompt": {
+            "en": "B called the office."
+          },
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "past.l.late_for_work.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "Why did B not call?"
+          },
+          "options": [
+            "The phone battery was dead",
+            "B forgot the number",
+            "B did not want to"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "past.l.cricket_match",
+      "title": {
+        "en": "Talking about a cricket match"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Did you watch the match last night?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, I did. We watched it at my friend's house. It was very exciting."
+        },
+        {
+          "speaker": "A",
+          "text": "Who won?"
+        },
+        {
+          "speaker": "B",
+          "text": "Our team won by five runs. Everyone shouted and ate samosas."
+        },
+        {
+          "speaker": "A",
+          "text": "I missed it. I worked until ten, and then I went to sleep."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "past.l.cricket_match.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Where did B watch the match?"
+          },
+          "options": [
+            "At a friend's house",
+            "At the stadium",
+            "At the office"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "past.l.cricket_match.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "How did the team win?"
+          },
+          "options": [
+            "By five runs",
+            "By ten runs",
+            "By one wicket"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "past.l.cricket_match.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "Why did A miss the match?"
+          },
+          "options": [
+            "A worked until ten",
+            "A was ill",
+            "A was travelling"
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "past.s.yesterday_six",
+      "tier": "support",
+      "prompt": {
+        "en": "Tell me what you did yesterday in six short sentences. Start with Yesterday I..."
+      },
+      "frames": [
+        "Yesterday I ___.",
+        "Then I ___.",
+        "In the evening I ___."
+      ],
+      "targetItemIds": [
+        "past.v.yesterday",
+        "past.v.went",
+        "past.v.ate"
+      ],
+      "targetPatternIds": [
+        "past.p.past_regular",
+        "past.p.past_irregular"
+      ],
+      "expectedTurns": 6,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "past.s.eight_verbs",
+      "tier": "support",
+      "prompt": {
+        "en": "Say a sentence with each of these verbs in the past: went, ate, saw, bought, met, had, came, did."
+      },
+      "frames": [
+        "I ___ yesterday.",
+        "We ___ last week."
+      ],
+      "targetItemIds": [
+        "past.v.went",
+        "past.v.saw",
+        "past.v.bought",
+        "past.v.met"
+      ],
+      "targetPatternIds": [
+        "past.p.past_irregular"
+      ],
+      "expectedTurns": 8,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "past.s.did_not",
+      "tier": "support",
+      "prompt": {
+        "en": "Tell me three things you didn't do yesterday and why."
+      },
+      "frames": [
+        "I didn't ___ because ___."
+      ],
+      "targetItemIds": [
+        "past.ph.i_didnt_go"
+      ],
+      "targetPatternIds": [
+        "past.p.past_negative"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "past.s.ed_sounds",
+      "tier": "core",
+      "prompt": {
+        "en": "Read these words aloud and listen to the endings: walked, played, wanted, watched, cooked. Then use three of them in sentences about last weekend."
+      },
+      "targetItemIds": [
+        "past.v.walked",
+        "past.v.played",
+        "past.v.wanted",
+        "past.v.watched"
+      ],
+      "targetPatternIds": [
+        "past.p.past_regular"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": {
+        "soundTag": "s_endings",
+        "words": [
+          "walked",
+          "played",
+          "wanted"
+        ]
+      }
+    },
+    {
+      "id": "past.s.last_weekend",
+      "tier": "core",
+      "prompt": {
+        "en": "Tell me about your last weekend in eight sentences. Use first, then and in the evening."
+      },
+      "targetItemIds": [
+        "past.ph.last_weekend",
+        "past.ph.then_we",
+        "past.v.visited"
+      ],
+      "targetPatternIds": [
+        "past.p.past_regular",
+        "past.p.past_irregular"
+      ],
+      "expectedTurns": 8,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "past.s.ask_friend",
+      "tier": "core",
+      "prompt": {
+        "en": "Ask me five questions about what I did last Sunday, using Did you... and What did you..."
+      },
+      "targetItemIds": [
+        "past.ph.what_did_you_do",
+        "past.ph.did_you_enjoy",
+        "past.ph.yes_i_did"
+      ],
+      "targetPatternIds": [
+        "past.p.did_you"
+      ],
+      "expectedTurns": 6,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "past.s.special_day",
+      "tier": "stretch",
+      "prompt": {
+        "en": "Tell the story of a special day in the past, such as a festival, a trip or a match. Include what you saw, ate and who you met."
+      },
+      "targetItemIds": [
+        "past.v.saw",
+        "past.v.met",
+        "past.v.ate",
+        "past.ph.then_we"
+      ],
+      "targetPatternIds": [
+        "past.p.past_irregular",
+        "past.p.past_regular"
+      ],
+      "expectedTurns": 8,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "past.s.explain_problem",
+      "tier": "stretch",
+      "prompt": {
+        "en": "Something went wrong yesterday: you were late, lost a thing, or missed a call. Explain what happened and what you did about it."
+      },
+      "targetItemIds": [
+        "past.ph.i_didnt_go",
+        "past.ph.two_days_ago"
+      ],
+      "targetPatternIds": [
+        "past.p.past_negative",
+        "past.p.past_irregular"
+      ],
+      "expectedTurns": 8,
+      "pronunciationFocus": null
+    }
+  ],
+  "roleplays": [
+    {
+      "id": "past.r.monday_chat",
+      "title": {
+        "en": "Monday-morning chat with a colleague"
+      },
+      "aiRole": "colleague",
+      "learnerRole": "you",
+      "situation": {
+        "en": "It is Monday morning. Tell your colleague what you did at the weekend and answer follow-up questions.",
+        "hi": "सोमवार की सुबह है। अपने सहकर्मी को बताइए कि आपने सप्ताहांत में क्या किया और उसके सवालों के जवाब दीजिए।"
+      },
+      "goalTags": [
+        "work",
+        "daily",
+        "confidence"
+      ],
+      "openingLine": "Good morning! Did you have a nice weekend?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "Your colleague went to the same place, so you must compare what you each did."
+          }
+        }
+      },
+      "objectives": [
+        "say what you did in the past",
+        "answer Did you...? questions",
+        "ask a question back"
+      ]
+    },
+    {
+      "id": "past.r.trip_friend",
+      "title": {
+        "en": "A friend returns from a trip"
+      },
+      "aiRole": "friend",
+      "learnerRole": "you",
+      "situation": {
+        "en": "Your friend has just come back from a trip. Ask about where they went, what they ate and saw, and whether they enjoyed it.",
+        "hi": "आपका दोस्त अभी एक यात्रा से लौटा है। पूछिए कि वह कहाँ गया, क्या खाया, क्या देखा और क्या उसे मज़ा आया।"
+      },
+      "goalTags": [
+        "daily",
+        "travel",
+        "study"
+      ],
+      "openingLine": "Hi! I am back. Ask me anything about my trip!",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "Your friend lost their phone on the trip, and you must ask what happened."
+          }
+        }
+      },
+      "objectives": [
+        "ask with Did you / What did you",
+        "react to the answers",
+        "use then and first"
+      ]
+    },
+    {
+      "id": "past.r.reason_late",
+      "title": {
+        "en": "Telling your manager what happened yesterday"
+      },
+      "aiRole": "manager",
+      "learnerRole": "employee",
+      "situation": {
+        "en": "You were absent or late yesterday. Explain simply what happened, what you did not do, and what you will do now.",
+        "hi": "आप कल अनुपस्थित थे या देर से आए थे। सरल शब्दों में बताइए कि क्या हुआ, आपने क्या नहीं किया और अब आप क्या करेंगे।"
+      },
+      "goalTags": [
+        "work",
+        "study"
+      ],
+      "openingLine": "Good morning. I did not see you yesterday. What happened?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The manager asks why you did not call, and you must give a clear reason."
+          }
+        }
+      },
+      "objectives": [
+        "explain the past event",
+        "use didn't correctly",
+        "say sorry politely"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "past.x.1",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.yesterday",
+        "past.v.ago",
+        "past.v.went",
+        "past.v.ate",
+        "past.v.saw"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "yesterday",
+          "right": "कल (बीता हुआ)"
+        },
+        {
+          "left": "ago",
+          "right": "पहले (समय बीत चुका)"
+        },
+        {
+          "left": "went",
+          "right": "गया / गई (go का भूतकाल)"
+        },
+        {
+          "left": "ate",
+          "right": "खाया (eat का भूतकाल)"
+        },
+        {
+          "left": "saw",
+          "right": "देखा (see का भूतकाल)"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "past.x.2",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.bought",
+        "past.v.met",
+        "past.v.had",
+        "past.v.came",
+        "past.v.did"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "bought",
+          "right": "खरीदा (buy का भूतकाल)"
+        },
+        {
+          "left": "met",
+          "right": "मिला / मिली (meet का भूतकाल)"
+        },
+        {
+          "left": "had",
+          "right": "था / खाया-पिया (have का भूतकाल)"
+        },
+        {
+          "left": "came",
+          "right": "आया / आई (come का भूतकाल)"
+        },
+        {
+          "left": "did",
+          "right": "किया (do का भूतकाल) / प्रश्न-सहायक"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "past.x.3",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.watched",
+        "past.v.visited",
+        "past.v.cooked",
+        "past.v.walked",
+        "past.v.played"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "watched",
+          "right": "देखा (ध्यान से, कुछ देर)"
+        },
+        {
+          "left": "visited",
+          "right": "मिलने गया / घूमने गया"
+        },
+        {
+          "left": "cooked",
+          "right": "पकाया, बनाया (खाना)"
+        },
+        {
+          "left": "walked",
+          "right": "पैदल चला / चली"
+        },
+        {
+          "left": "played",
+          "right": "खेला / बजाया"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "past.x.4",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.wanted",
+        "past.ph.i_went_to",
+        "past.ph.i_didnt_go",
+        "past.ph.what_did_you_do",
+        "past.ph.did_you_enjoy"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "wanted",
+          "right": "चाहा / चाहता था"
+        },
+        {
+          "left": "I went to ___ yesterday.",
+          "right": "मैं कल ___ गया/गई था।"
+        },
+        {
+          "left": "I didn't go.",
+          "right": "मैं नहीं गया/गई।"
+        },
+        {
+          "left": "What did you do?",
+          "right": "आपने क्या किया?"
+        },
+        {
+          "left": "Did you enjoy it?",
+          "right": "क्या आपको मज़ा आया?"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "past.x.5",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.ph.yes_i_did",
+        "past.ph.last_weekend",
+        "past.ph.how_was",
+        "past.ph.it_was_great",
+        "past.ph.then_we",
+        "past.ph.two_days_ago"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "Yes, I did. / No, I didn't.",
+          "right": "हाँ, मैंने किया। / नहीं, मैंने नहीं किया।"
+        },
+        {
+          "left": "Last weekend I ___.",
+          "right": "पिछले सप्ताहांत मैंने ___।"
+        },
+        {
+          "left": "How was your day?",
+          "right": "आपका दिन कैसा रहा?"
+        },
+        {
+          "left": "It was great.",
+          "right": "यह बहुत अच्छा रहा।"
+        },
+        {
+          "left": "Then we ___.",
+          "right": "फिर हमने ___।"
+        },
+        {
+          "left": "two days ago",
+          "right": "दो दिन पहले"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "past.x.6",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.yesterday"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'yesterday'."
+      },
+      "options": [
+        "देखा (ध्यान से, कुछ देर)",
+        "कल (बीता हुआ)",
+        "गया / गई (go का भूतकाल)"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'yesterday' means the day before today.",
+        "hi": "'yesterday' का मतलब है: कल (बीता हुआ)।"
+      }
+    },
+    {
+      "id": "past.x.7",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.ago"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'ago'."
+      },
+      "options": [
+        "कल (बीता हुआ)",
+        "मिला / मिली (meet का भूतकाल)",
+        "पहले (समय बीत चुका)"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'ago' means back in time from now.",
+        "hi": "'ago' का मतलब है: पहले (समय बीत चुका)।"
+      }
+    },
+    {
+      "id": "past.x.8",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.went"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'went'."
+      },
+      "options": [
+        "देखा (ध्यान से, कुछ देर)",
+        "गया / गई (go का भूतकाल)",
+        "कल (बीता हुआ)"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'went' means moved to a place (past of go).",
+        "hi": "'went' का मतलब है: गया / गई (go का भूतकाल)।"
+      }
+    },
+    {
+      "id": "past.x.9",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.ate"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'ate'."
+      },
+      "options": [
+        "चाहा / चाहता था",
+        "पैदल चला / चली",
+        "खाया (eat का भूतकाल)"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'ate' means put food in your mouth (past of eat).",
+        "hi": "'ate' का मतलब है: खाया (eat का भूतकाल)।"
+      }
+    },
+    {
+      "id": "past.x.10",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.saw"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'saw'."
+      },
+      "options": [
+        "पहले (समय बीत चुका)",
+        "पकाया, बनाया (खाना)",
+        "देखा (see का भूतकाल)"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'saw' means looked at with your eyes (past of see).",
+        "hi": "'saw' का मतलब है: देखा (see का भूतकाल)।"
+      }
+    },
+    {
+      "id": "past.x.11",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.bought"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'bought'."
+      },
+      "options": [
+        "मिलने गया / घूमने गया",
+        "देखा (ध्यान से, कुछ देर)",
+        "खरीदा (buy का भूतकाल)"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'bought' means got something by paying (past of buy).",
+        "hi": "'bought' का मतलब है: खरीदा (buy का भूतकाल)।"
+      }
+    },
+    {
+      "id": "past.x.12",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.met"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'met'."
+      },
+      "options": [
+        "मिला / मिली (meet का भूतकाल)",
+        "देखा (ध्यान से, कुछ देर)",
+        "खेला / बजाया"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'met' means came together with someone (past of meet).",
+        "hi": "'met' का मतलब है: मिला / मिली (meet का भूतकाल)।"
+      }
+    },
+    {
+      "id": "past.x.13",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.had"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'had'."
+      },
+      "options": [
+        "था / खाया-पिया (have का भूतकाल)",
+        "मिलने गया / घूमने गया",
+        "खेला / बजाया"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'had' means ate, drank or owned (past of have).",
+        "hi": "'had' का मतलब है: था / खाया-पिया (have का भूतकाल)।"
+      }
+    },
+    {
+      "id": "past.x.14",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.came"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'came'."
+      },
+      "options": [
+        "पकाया, बनाया (खाना)",
+        "आया / आई (come का भूतकाल)",
+        "कल (बीता हुआ)"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'came' means moved toward here (past of come).",
+        "hi": "'came' का मतलब है: आया / आई (come का भूतकाल)।"
+      }
+    },
+    {
+      "id": "past.x.15",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.did"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'did'."
+      },
+      "options": [
+        "देखा (ध्यान से, कुछ देर)",
+        "किया (do का भूतकाल) / प्रश्न-सहायक",
+        "कल (बीता हुआ)"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'did' means helper word for past questions and negatives.",
+        "hi": "'did' का मतलब है: किया (do का भूतकाल) / प्रश्न-सहायक।"
+      }
+    },
+    {
+      "id": "past.x.16",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.watched"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'watched'."
+      },
+      "options": [
+        "मिलने गया / घूमने गया",
+        "चाहा / चाहता था",
+        "देखा (ध्यान से, कुछ देर)"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'watched' means looked at for some time.",
+        "hi": "'watched' का मतलब है: देखा (ध्यान से, कुछ देर)।"
+      }
+    },
+    {
+      "id": "past.x.17",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.visited"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'visited'."
+      },
+      "options": [
+        "मिलने गया / घूमने गया",
+        "था / खाया-पिया (have का भूतकाल)",
+        "मिला / मिली (meet का भूतकाल)"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'visited' means went to see a person or place.",
+        "hi": "'visited' का मतलब है: मिलने गया / घूमने गया।"
+      }
+    },
+    {
+      "id": "past.x.18",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.cooked"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'cooked'."
+      },
+      "options": [
+        "आया / आई (come का भूतकाल)",
+        "पकाया, बनाया (खाना)",
+        "खाया (eat का भूतकाल)"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'cooked' means made food hot to eat.",
+        "hi": "'cooked' का मतलब है: पकाया, बनाया (खाना)।"
+      }
+    },
+    {
+      "id": "past.x.19",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.walked"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'walked'."
+      },
+      "options": [
+        "आया / आई (come का भूतकाल)",
+        "पैदल चला / चली",
+        "गया / गई (go का भूतकाल)"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'walked' means moved on foot.",
+        "hi": "'walked' का मतलब है: पैदल चला / चली।"
+      }
+    },
+    {
+      "id": "past.x.20",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.played"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'played'."
+      },
+      "options": [
+        "आया / आई (come का भूतकाल)",
+        "खेला / बजाया",
+        "खाया (eat का भूतकाल)"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'played' means did something for fun or sport.",
+        "hi": "'played' का मतलब है: खेला / बजाया।"
+      }
+    },
+    {
+      "id": "past.x.21",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.wanted"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'wanted'."
+      },
+      "options": [
+        "देखा (ध्यान से, कुछ देर)",
+        "खरीदा (buy का भूतकाल)",
+        "चाहा / चाहता था"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'wanted' means felt you would like to have or do.",
+        "hi": "'wanted' का मतलब है: चाहा / चाहता था।"
+      }
+    },
+    {
+      "id": "past.x.22",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.yesterday",
+        "past.v.ago",
+        "past.v.went",
+        "past.v.ate",
+        "past.v.saw"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "yesterday",
+          "right": "the day before today"
+        },
+        {
+          "left": "ago",
+          "right": "back in time from now"
+        },
+        {
+          "left": "went",
+          "right": "moved to a place (past of go)"
+        },
+        {
+          "left": "ate",
+          "right": "put food in your mouth (past of eat)"
+        },
+        {
+          "left": "saw",
+          "right": "looked at with your eyes (past of see)"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "past.x.23",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.bought",
+        "past.v.met",
+        "past.v.had",
+        "past.v.came",
+        "past.v.did"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "bought",
+          "right": "got something by paying (past of buy)"
+        },
+        {
+          "left": "met",
+          "right": "came together with someone (past of meet)"
+        },
+        {
+          "left": "had",
+          "right": "ate, drank or owned (past of have)"
+        },
+        {
+          "left": "came",
+          "right": "moved toward here (past of come)"
+        },
+        {
+          "left": "did",
+          "right": "helper word for past questions and negatives"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "past.x.24",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.watched",
+        "past.v.visited",
+        "past.v.cooked",
+        "past.v.walked",
+        "past.v.played"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "watched",
+          "right": "looked at for some time"
+        },
+        {
+          "left": "visited",
+          "right": "went to see a person or place"
+        },
+        {
+          "left": "cooked",
+          "right": "made food hot to eat"
+        },
+        {
+          "left": "walked",
+          "right": "moved on foot"
+        },
+        {
+          "left": "played",
+          "right": "did something for fun or sport"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "past.x.25",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.wanted",
+        "past.ph.i_went_to",
+        "past.ph.i_didnt_go",
+        "past.ph.what_did_you_do",
+        "past.ph.did_you_enjoy"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "wanted",
+          "right": "felt you would like to have or do"
+        },
+        {
+          "left": "I went to ___ yesterday.",
+          "right": "say where you went on the day before today"
+        },
+        {
+          "left": "I didn't go.",
+          "right": "say that you did not go"
+        },
+        {
+          "left": "What did you do?",
+          "right": "ask what someone did"
+        },
+        {
+          "left": "Did you enjoy it?",
+          "right": "ask if the person liked an event"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "past.x.26",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.ph.yes_i_did",
+        "past.ph.last_weekend",
+        "past.ph.how_was",
+        "past.ph.it_was_great",
+        "past.ph.then_we",
+        "past.ph.two_days_ago"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "Yes, I did. / No, I didn't.",
+          "right": "short answers to Did you...?"
+        },
+        {
+          "left": "Last weekend I ___.",
+          "right": "start a story about the weekend"
+        },
+        {
+          "left": "How was your day?",
+          "right": "ask about someone's day that has finished"
+        },
+        {
+          "left": "It was great.",
+          "right": "say that an event was very good"
+        },
+        {
+          "left": "Then we ___.",
+          "right": "continue a story with the next event"
+        },
+        {
+          "left": "two days ago",
+          "right": "a time that is two days before today"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "past.x.27",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.yesterday"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "___ I visited my grandmother.",
+      "options": [
+        "Yesterday",
+        "Forever",
+        "Tomorrow"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'Yesterday' fits because it means the day before today."
+      }
+    },
+    {
+      "id": "past.x.28",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.went"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "I ___ to the market with my mother.",
+      "options": [
+        "goes",
+        "went",
+        "going"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'went' fits because it means moved to a place (past of go)."
+      }
+    },
+    {
+      "id": "past.x.29",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.yesterday",
+        "past.v.ago",
+        "past.v.went",
+        "past.v.ate",
+        "past.v.saw"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "कल (बीता हुआ)",
+          "right": "yesterday"
+        },
+        {
+          "left": "पहले (समय बीत चुका)",
+          "right": "ago"
+        },
+        {
+          "left": "गया / गई (go का भूतकाल)",
+          "right": "went"
+        },
+        {
+          "left": "खाया (eat का भूतकाल)",
+          "right": "ate"
+        },
+        {
+          "left": "देखा (see का भूतकाल)",
+          "right": "saw"
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "past.x.30",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.bought",
+        "past.v.met",
+        "past.v.had",
+        "past.v.came",
+        "past.v.did"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "खरीदा (buy का भूतकाल)",
+          "right": "bought"
+        },
+        {
+          "left": "मिला / मिली (meet का भूतकाल)",
+          "right": "met"
+        },
+        {
+          "left": "था / खाया-पिया (have का भूतकाल)",
+          "right": "had"
+        },
+        {
+          "left": "आया / आई (come का भूतकाल)",
+          "right": "came"
+        },
+        {
+          "left": "किया (do का भूतकाल) / प्रश्न-सहायक",
+          "right": "did"
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "past.x.31",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.watched",
+        "past.v.visited",
+        "past.v.cooked",
+        "past.v.walked",
+        "past.v.played"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "देखा (ध्यान से, कुछ देर)",
+          "right": "watched"
+        },
+        {
+          "left": "मिलने गया / घूमने गया",
+          "right": "visited"
+        },
+        {
+          "left": "पकाया, बनाया (खाना)",
+          "right": "cooked"
+        },
+        {
+          "left": "पैदल चला / चली",
+          "right": "walked"
+        },
+        {
+          "left": "खेला / बजाया",
+          "right": "played"
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "past.x.32",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.wanted",
+        "past.ph.i_went_to",
+        "past.ph.i_didnt_go",
+        "past.ph.what_did_you_do",
+        "past.ph.did_you_enjoy"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "चाहा / चाहता था",
+          "right": "wanted"
+        },
+        {
+          "left": "मैं कल ___ गया/गई था।",
+          "right": "I went to ___ yesterday."
+        },
+        {
+          "left": "मैं नहीं गया/गई।",
+          "right": "I didn't go."
+        },
+        {
+          "left": "आपने क्या किया?",
+          "right": "What did you do?"
+        },
+        {
+          "left": "क्या आपको मज़ा आया?",
+          "right": "Did you enjoy it?"
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "past.x.33",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.ph.yes_i_did",
+        "past.ph.last_weekend",
+        "past.ph.how_was",
+        "past.ph.it_was_great",
+        "past.ph.then_we",
+        "past.ph.two_days_ago"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "हाँ, मैंने किया। / नहीं, मैंने नहीं किया।",
+          "right": "Yes, I did. / No, I didn't."
+        },
+        {
+          "left": "पिछले सप्ताहांत मैंने ___।",
+          "right": "Last weekend I ___."
+        },
+        {
+          "left": "आपका दिन कैसा रहा?",
+          "right": "How was your day?"
+        },
+        {
+          "left": "यह बहुत अच्छा रहा।",
+          "right": "It was great."
+        },
+        {
+          "left": "फिर हमने ___।",
+          "right": "Then we ___."
+        },
+        {
+          "left": "दो दिन पहले",
+          "right": "two days ago"
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "past.x.34",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.yesterday"
+      ],
+      "prompt": {
+        "en": "What does 'yesterday' mean?"
+      },
+      "options": [
+        "made food hot to eat",
+        "got something by paying (past of buy)",
+        "put food in your mouth (past of eat)",
+        "the day before today"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Example: Yesterday I visited my grandmother."
+      }
+    },
+    {
+      "id": "past.x.35",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.ago"
+      ],
+      "prompt": {
+        "en": "What does 'ago' mean?"
+      },
+      "options": [
+        "back in time from now",
+        "helper word for past questions and negatives",
+        "moved on foot",
+        "the day before today"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: I started this course two weeks ago."
+      }
+    },
+    {
+      "id": "past.x.36",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.went"
+      ],
+      "prompt": {
+        "en": "What does 'went' mean?"
+      },
+      "options": [
+        "made food hot to eat",
+        "the day before today",
+        "moved to a place (past of go)",
+        "did something for fun or sport"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Example: I went to the market with my mother."
+      }
+    },
+    {
+      "id": "past.x.37",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.ate"
+      ],
+      "prompt": {
+        "en": "What does 'ate' mean?"
+      },
+      "options": [
+        "did something for fun or sport",
+        "felt you would like to have or do",
+        "moved on foot",
+        "put food in your mouth (past of eat)"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Example: We ate dosa for breakfast."
+      }
+    },
+    {
+      "id": "past.x.38",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.saw"
+      ],
+      "prompt": {
+        "en": "What does 'saw' mean?"
+      },
+      "options": [
+        "made food hot to eat",
+        "looked at with your eyes (past of see)",
+        "moved on foot",
+        "felt you would like to have or do"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Example: I saw a good film last night."
+      }
+    },
+    {
+      "id": "past.x.39",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.bought"
+      ],
+      "prompt": {
+        "en": "What does 'bought' mean?"
+      },
+      "options": [
+        "looked at for some time",
+        "got something by paying (past of buy)",
+        "went to see a person or place",
+        "moved on foot"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Example: She bought vegetables from the market."
+      }
+    },
+    {
+      "id": "past.x.40",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.met"
+      ],
+      "prompt": {
+        "en": "What does 'met' mean?"
+      },
+      "options": [
+        "moved on foot",
+        "came together with someone (past of meet)",
+        "went to see a person or place",
+        "did something for fun or sport"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Example: I met my old friend at the station."
+      }
+    },
+    {
+      "id": "past.x.41",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.had"
+      ],
+      "prompt": {
+        "en": "What does 'had' mean?"
+      },
+      "options": [
+        "moved on foot",
+        "ate, drank or owned (past of have)",
+        "made food hot to eat",
+        "the day before today"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Example: We had tea and biscuits in the evening."
+      }
+    },
+    {
+      "id": "past.x.42",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.came"
+      ],
+      "prompt": {
+        "en": "What does 'came' mean?"
+      },
+      "options": [
+        "moved toward here (past of come)",
+        "made food hot to eat",
+        "back in time from now",
+        "felt you would like to have or do"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: My cousin came to our house on Saturday."
+      }
+    },
+    {
+      "id": "past.x.43",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.did"
+      ],
+      "prompt": {
+        "en": "What does 'did' mean?"
+      },
+      "options": [
+        "made food hot to eat",
+        "back in time from now",
+        "helper word for past questions and negatives",
+        "went to see a person or place"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Example: What did you do after college?"
+      }
+    },
+    {
+      "id": "past.x.44",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.watched"
+      ],
+      "prompt": {
+        "en": "What does 'watched' mean?"
+      },
+      "options": [
+        "looked at for some time",
+        "went to see a person or place",
+        "moved on foot",
+        "helper word for past questions and negatives"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: We watched the cricket match on TV."
+      }
+    },
+    {
+      "id": "past.x.45",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.visited"
+      ],
+      "prompt": {
+        "en": "What does 'visited' mean?"
+      },
+      "options": [
+        "came together with someone (past of meet)",
+        "made food hot to eat",
+        "went to see a person or place",
+        "looked at for some time"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Example: They visited the fort last weekend."
+      }
+    },
+    {
+      "id": "past.x.46",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.cooked"
+      ],
+      "prompt": {
+        "en": "What does 'cooked' mean?"
+      },
+      "options": [
+        "went to see a person or place",
+        "made food hot to eat",
+        "moved on foot",
+        "ate, drank or owned (past of have)"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Example: My father cooked dal and rice yesterday."
+      }
+    },
+    {
+      "id": "past.x.47",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.walked"
+      ],
+      "prompt": {
+        "en": "What does 'walked' mean?"
+      },
+      "options": [
+        "helper word for past questions and negatives",
+        "moved on foot",
+        "felt you would like to have or do",
+        "looked at with your eyes (past of see)"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Example: I walked to the park in the morning."
+      }
+    },
+    {
+      "id": "past.x.48",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.played"
+      ],
+      "prompt": {
+        "en": "What does 'played' mean?"
+      },
+      "options": [
+        "got something by paying (past of buy)",
+        "helper word for past questions and negatives",
+        "looked at with your eyes (past of see)",
+        "did something for fun or sport"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Example: The children played cricket on the road."
+      }
+    },
+    {
+      "id": "past.x.49",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.wanted"
+      ],
+      "prompt": {
+        "en": "What does 'wanted' mean?"
+      },
+      "options": [
+        "felt you would like to have or do",
+        "came together with someone (past of meet)",
+        "the day before today",
+        "went to see a person or place"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: I wanted to call you, but my phone was off."
+      }
+    },
+    {
+      "id": "past.x.50",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.yesterday"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "___ I visited my grandmother.",
+      "options": [
+        "Forever",
+        "Tomorrow",
+        "Never",
+        "Yesterday"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "'Yesterday' fits because it means the day before today."
+      }
+    },
+    {
+      "id": "past.x.51",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "past.v.went"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "I ___ to the market with my mother.",
+      "options": [
+        "goes",
+        "gone",
+        "went",
+        "going"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'went' fits because it means moved to a place (past of go)."
+      }
+    },
+    {
+      "id": "past.x.52",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "Yesterday I ___ to the market.",
+      "options": [
+        "went",
+        "go",
+        "gone"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Yesterday shows the past. The past of go is went.",
+        "hi": "yesterday भूतकाल बताता है। go का भूतकाल went है।"
+      }
+    },
+    {
+      "id": "past.x.53",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "She ___ a good film last night.",
+      "options": [
+        "saw",
+        "see",
+        "sees"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The past of see is saw."
+      }
+    },
+    {
+      "id": "past.x.54",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "I ___ eat breakfast yesterday.",
+      "options": [
+        "didn't",
+        "don't",
+        "am not"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use didn't for the past negative."
+      }
+    },
+    {
+      "id": "past.x.55",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "We ___ cricket on Sunday.",
+      "options": [
+        "played",
+        "play",
+        "plays"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Add -ed to play for the past."
+      }
+    },
+    {
+      "id": "past.x.56",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "He didn't ___ to the party.",
+      "options": [
+        "come",
+        "came",
+        "comes"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "After didn't, use the base verb come."
+      }
+    },
+    {
+      "id": "past.x.57",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "___ you enjoy the film?",
+      "options": [
+        "Did",
+        "Do",
+        "Are"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Start a past question with Did."
+      }
+    },
+    {
+      "id": "past.x.58",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "I ___ my friend at the station two days ago.",
+      "options": [
+        "met",
+        "meet",
+        "meeted"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The past of meet is met."
+      }
+    },
+    {
+      "id": "past.x.59",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "What ___ you do last weekend?",
+      "options": [
+        "did",
+        "do",
+        "are"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use did in a past question with what."
+      }
+    },
+    {
+      "id": "past.x.60",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "My mother ___ dal and rice for lunch yesterday.",
+      "options": [
+        "cooked",
+        "cook",
+        "cooks"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Add -ed for a regular verb in the past."
+      }
+    },
+    {
+      "id": "past.x.61",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "They didn't ___ the match because the power was off.",
+      "options": [
+        "watch",
+        "watched",
+        "watching"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "After didn't, use the base verb watch."
+      }
+    },
+    {
+      "id": "past.x.62",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "Did you ___ the market on Sunday?",
+      "options": [
+        "visit",
+        "visited",
+        "visits"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "After Did you, use the base verb visit."
+      }
+    },
+    {
+      "id": "past.x.63",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "She ___ a new phone last month, but she lost it.",
+      "options": [
+        "bought",
+        "buyed",
+        "buy"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The past of buy is bought."
+      }
+    },
+    {
+      "id": "past.x.64",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "to",
+        "market",
+        "I",
+        "walked",
+        "the",
+        "yesterday"
+      ],
+      "answer": [
+        2,
+        3,
+        0,
+        4,
+        1,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: I walked to the market yesterday."
+      }
+    },
+    {
+      "id": "past.x.65",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "a",
+        "film",
+        "sister",
+        "with",
+        "her",
+        "watched",
+        "She"
+      ],
+      "answer": [
+        6,
+        5,
+        0,
+        1,
+        3,
+        4,
+        2
+      ],
+      "explain": {
+        "en": "Correct sentence: She watched a film with her sister."
+      }
+    },
+    {
+      "id": "past.x.66",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "We",
+        "dinner",
+        "together",
+        "cooked",
+        "on",
+        "Sunday"
+      ],
+      "answer": [
+        0,
+        3,
+        1,
+        2,
+        4,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: We cooked dinner together on Sunday."
+      }
+    },
+    {
+      "id": "past.x.67",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "Goa",
+        "went",
+        "to",
+        "We",
+        "last",
+        "year"
+      ],
+      "answer": [
+        3,
+        1,
+        2,
+        0,
+        4,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: We went to Goa last year."
+      }
+    },
+    {
+      "id": "past.x.68",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "He",
+        "a",
+        "new",
+        "bought",
+        "phone",
+        "yesterday"
+      ],
+      "answer": [
+        0,
+        3,
+        1,
+        2,
+        4,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: He bought a new phone yesterday."
+      }
+    },
+    {
+      "id": "past.x.69",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "the",
+        "her",
+        "met",
+        "ago",
+        "two",
+        "days",
+        "I",
+        "bus",
+        "at",
+        "stop"
+      ],
+      "answer": [
+        6,
+        2,
+        1,
+        8,
+        0,
+        7,
+        9,
+        4,
+        5,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: I met her at the bus stop two days ago."
+      }
+    },
+    {
+      "id": "past.x.70",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "office",
+        "the",
+        "go",
+        "on",
+        "didn't",
+        "Saturday",
+        "to",
+        "I"
+      ],
+      "answer": [
+        7,
+        4,
+        2,
+        6,
+        1,
+        0,
+        3,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: I didn't go to the office on Saturday."
+      }
+    },
+    {
+      "id": "past.x.71",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "today",
+        "She",
+        "eat",
+        "didn't",
+        "breakfast"
+      ],
+      "answer": [
+        1,
+        3,
+        2,
+        4,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: She didn't eat breakfast today."
+      }
+    },
+    {
+      "id": "past.x.72",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "power",
+        "was",
+        "because",
+        "the",
+        "the",
+        "didn't",
+        "They",
+        "match",
+        "off",
+        "watch"
+      ],
+      "answer": [
+        6,
+        5,
+        9,
+        3,
+        7,
+        2,
+        4,
+        0,
+        1,
+        8
+      ],
+      "explain": {
+        "en": "Correct sentence: They didn't watch the match because the power was off."
+      }
+    },
+    {
+      "id": "past.x.73",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "Where",
+        "they",
+        "did",
+        "meet"
+      ],
+      "answer": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: Where did they meet?"
+      }
+    },
+    {
+      "id": "past.x.74",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "past.v.yesterday"
+      ],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "Yesterday",
+        "grandmother",
+        "I",
+        "visited",
+        "my"
+      ],
+      "answer": [
+        0,
+        2,
+        3,
+        4,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: Yesterday I visited my grandmother."
+      }
+    },
+    {
+      "id": "past.x.75",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "past.v.went"
+      ],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "I",
+        "with",
+        "my",
+        "the",
+        "mother",
+        "market",
+        "went",
+        "to"
+      ],
+      "answer": [
+        0,
+        6,
+        7,
+        3,
+        5,
+        1,
+        2,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: I went to the market with my mother."
+      }
+    },
+    {
+      "id": "past.x.76",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "past.v.ate"
+      ],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "for",
+        "breakfast",
+        "dosa",
+        "We",
+        "ate"
+      ],
+      "answer": [
+        3,
+        4,
+        2,
+        0,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: We ate dosa for breakfast."
+      }
+    },
+    {
+      "id": "past.x.77",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "past.v.met"
+      ],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "the",
+        "at",
+        "I",
+        "friend",
+        "station",
+        "old",
+        "my",
+        "met"
+      ],
+      "answer": [
+        2,
+        7,
+        6,
+        5,
+        3,
+        1,
+        0,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: I met my old friend at the station."
+      }
+    },
+    {
+      "id": "past.x.78",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "When did the speaker go to the market?"
+      },
+      "audio": "Yesterday I went to the market.",
+      "options": [
+        "Yesterday",
+        "Tomorrow",
+        "Today"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Yesterday is the day before today."
+      }
+    },
+    {
+      "id": "past.x.79",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What did she do?"
+      },
+      "audio": "She watched a film.",
+      "options": [
+        "She watched a film",
+        "She plays cricket",
+        "She cooks dinner"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Watched is the past."
+      }
+    },
+    {
+      "id": "past.x.80",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Why did the speaker not go?"
+      },
+      "audio": "I didn't go to college because I was ill.",
+      "options": [
+        "The speaker was ill",
+        "The college was closed",
+        "It was a holiday"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Because gives the reason."
+      }
+    },
+    {
+      "id": "past.x.81",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What did they do second?"
+      },
+      "audio": "We ate lunch and then we went to the fort.",
+      "options": [
+        "Went to the fort",
+        "Ate lunch",
+        "Went home"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Then shows the next event."
+      }
+    },
+    {
+      "id": "past.x.82",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What is true?"
+      },
+      "audio": "I met her two days ago, but I didn't talk to her.",
+      "options": [
+        "The speaker saw her but did not talk",
+        "The speaker talked for an hour",
+        "The speaker met her yesterday"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Two days ago and didn't talk."
+      }
+    },
+    {
+      "id": "past.x.83",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What happened this year?"
+      },
+      "audio": "Last year we bought a car, but this year we sold it.",
+      "options": [
+        "They sold the car",
+        "They bought a car",
+        "They lost the car"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Sold is the past of sell."
+      }
+    },
+    {
+      "id": "past.x.84",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "past.l.weekend_story",
+      "audio": "Hi Rohan! How was your weekend? It was great. On Saturday I visited my cousin in Jaipur. First we ate lunch at a small dhaba. Then we went to the fort. In the evening we watched a movie. We came home very late. And Sunday? On Sunday I didn't do much. I slept and played cricket with my brother.",
+      "prompt": {
+        "en": "Who did Rohan visit on Saturday?"
+      },
+      "options": [
+        "His cousin",
+        "His teacher",
+        "His uncle"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Someone talks about the weekend' and check the answer."
+      }
+    },
+    {
+      "id": "past.x.85",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "past.l.weekend_story",
+      "audio": "Hi Rohan! How was your weekend? It was great. On Saturday I visited my cousin in Jaipur. First we ate lunch at a small dhaba. Then we went to the fort. In the evening we watched a movie. We came home very late. And Sunday? On Sunday I didn't do much. I slept and played cricket with my brother.",
+      "prompt": {
+        "en": "What did they do after lunch?"
+      },
+      "options": [
+        "They went to the fort",
+        "They watched a movie",
+        "They played cricket"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Someone talks about the weekend' and check the answer."
+      }
+    },
+    {
+      "id": "past.x.86",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "past.l.weekend_story",
+      "audio": "Hi Rohan! How was your weekend? It was great. On Saturday I visited my cousin in Jaipur. First we ate lunch at a small dhaba. Then we went to the fort. In the evening we watched a movie. We came home very late. And Sunday? On Sunday I didn't do much. I slept and played cricket with my brother.",
+      "prompt": {
+        "en": "What did Rohan do on Sunday?"
+      },
+      "options": [
+        "He slept and played cricket",
+        "He visited the fort again",
+        "He went to work"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Someone talks about the weekend' and check the answer."
+      }
+    },
+    {
+      "id": "past.x.87",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "past.l.market_yesterday",
+      "audio": "Where were you yesterday afternoon? I went to the market with my mother. We bought vegetables and some fruit. Did you buy anything for yourself? Yes, I did. I bought a pair of slippers. They were cheap. How did you come home? We took an auto because the bags were heavy.",
+      "prompt": {
+        "en": "Who went to the market?"
+      },
+      "options": [
+        "B and her mother",
+        "A and B",
+        "B and her friend"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A trip to the market yesterday' and check the answer."
+      }
+    },
+    {
+      "id": "past.x.88",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "past.l.market_yesterday",
+      "audio": "Where were you yesterday afternoon? I went to the market with my mother. We bought vegetables and some fruit. Did you buy anything for yourself? Yes, I did. I bought a pair of slippers. They were cheap. How did you come home? We took an auto because the bags were heavy.",
+      "prompt": {
+        "en": "What did B buy for herself?"
+      },
+      "options": [
+        "Slippers",
+        "A bag",
+        "A phone"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A trip to the market yesterday' and check the answer."
+      }
+    },
+    {
+      "id": "past.x.89",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "past.l.market_yesterday",
+      "audio": "Where were you yesterday afternoon? I went to the market with my mother. We bought vegetables and some fruit. Did you buy anything for yourself? Yes, I did. I bought a pair of slippers. They were cheap. How did you come home? We took an auto because the bags were heavy.",
+      "prompt": {
+        "en": "Why did they take an auto?"
+      },
+      "options": [
+        "The bags were heavy",
+        "It was raining",
+        "The bus was full"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A trip to the market yesterday' and check the answer."
+      }
+    },
+    {
+      "id": "past.x.90",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "past.l.late_for_work",
+      "audio": "You came late to the office yesterday. What happened? I am sorry, sir. I left home at eight, but the bus didn't come. I waited for thirty minutes. Then I walked to the metro station. Did you call the office? No, I didn't. My phone battery was dead. I am really sorry.",
+      "prompt": {
+        "en": "What did not come?"
+      },
+      "options": [
+        "The bus",
+        "The metro",
+        "The manager"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Explaining why you were late' and check the answer."
+      }
+    },
+    {
+      "id": "past.x.91",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "past.l.late_for_work",
+      "audio": "You came late to the office yesterday. What happened? I am sorry, sir. I left home at eight, but the bus didn't come. I waited for thirty minutes. Then I walked to the metro station. Did you call the office? No, I didn't. My phone battery was dead. I am really sorry.",
+      "prompt": {
+        "en": "B called the office."
+      },
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Listen again to the script 'Explaining why you were late' and check the answer."
+      }
+    },
+    {
+      "id": "past.x.92",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "past.l.late_for_work",
+      "audio": "You came late to the office yesterday. What happened? I am sorry, sir. I left home at eight, but the bus didn't come. I waited for thirty minutes. Then I walked to the metro station. Did you call the office? No, I didn't. My phone battery was dead. I am really sorry.",
+      "prompt": {
+        "en": "Why did B not call?"
+      },
+      "options": [
+        "The phone battery was dead",
+        "B forgot the number",
+        "B did not want to"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Explaining why you were late' and check the answer."
+      }
+    },
+    {
+      "id": "past.x.93",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "past.l.cricket_match",
+      "audio": "Did you watch the match last night? Yes, I did. We watched it at my friend's house. It was very exciting. Who won? Our team won by five runs. Everyone shouted and ate samosas. I missed it. I worked until ten, and then I went to sleep.",
+      "prompt": {
+        "en": "Where did B watch the match?"
+      },
+      "options": [
+        "At a friend's house",
+        "At the stadium",
+        "At the office"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Talking about a cricket match' and check the answer."
+      }
+    },
+    {
+      "id": "past.x.94",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "past.l.cricket_match",
+      "audio": "Did you watch the match last night? Yes, I did. We watched it at my friend's house. It was very exciting. Who won? Our team won by five runs. Everyone shouted and ate samosas. I missed it. I worked until ten, and then I went to sleep.",
+      "prompt": {
+        "en": "How did the team win?"
+      },
+      "options": [
+        "By five runs",
+        "By ten runs",
+        "By one wicket"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Talking about a cricket match' and check the answer."
+      }
+    },
+    {
+      "id": "past.x.95",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "past.l.cricket_match",
+      "audio": "Did you watch the match last night? Yes, I did. We watched it at my friend's house. It was very exciting. Who won? Our team won by five runs. Everyone shouted and ate samosas. I missed it. I worked until ten, and then I went to sleep.",
+      "prompt": {
+        "en": "Why did A miss the match?"
+      },
+      "options": [
+        "A worked until ten",
+        "A was ill",
+        "A was travelling"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Talking about a cricket match' and check the answer."
+      }
+    },
+    {
+      "id": "past.x.96",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "past.v.visited"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "They visited the fort last weekend.",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "past.x.97",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "past.ph.two_days_ago"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I met him two days ago.",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "past.x.98",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "past.v.bought"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "She bought vegetables from the market.",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "past.x.99",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "past.v.ate"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "We ate dosa for breakfast.",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "past.x.100",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "past.v.yesterday"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Yesterday I visited my grandmother.",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "past.x.101",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "past.v.did"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "What did you do after college?",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "past.x.102",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "past.ph.what_did_you_do"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "What did you do on Sunday?",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "past.x.103",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "past.ph.i_went_to"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I went to the doctor yesterday.",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "past.x.104",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "past.v.ago"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I started this course two weeks ago.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "past.x.105",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "past.v.went"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "They went to the temple on Sunday.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "past.x.106",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "past.v.saw"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I saw a good film last night.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "past.x.107",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "past.ph.how_was"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Hi! How was your day at college?",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "past.x.108",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "past.v.cooked"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "My father cooked dal and rice yesterday.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "past.x.109",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "past.v.watched"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "We watched the cricket match on TV.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "past.x.110",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "past.v.met"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I met my old friend at the station.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "past.x.111",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "past.v.played"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "The children played cricket on the road.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "past.x.112",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "past.v.went"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I went to the market with my mother.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "past.x.113",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "past.ph.last_weekend"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Last weekend I visited my uncle in Pune.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "past.x.114",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "past.v.came"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "My cousin came to our house on Saturday.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "past.x.115",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "past.v.had"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "We had tea and biscuits in the evening.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "past.x.116",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "past.ph.i_didnt_go"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I didn't go to work because I was sick.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "past.x.117",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "past.ph.did_you_enjoy"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I heard about the wedding. Did you enjoy it?",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "past.x.118",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "past.ph.then_we"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "First we ate lunch. Then we went to the beach.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "past.x.119",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "past.v.wanted"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I wanted to call you, but my phone was off.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    }
+  ]
+}

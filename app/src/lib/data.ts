@@ -1,3 +1,4 @@
+// i18n-source: display text is translated by src/locales/app-data.ts (checked for coverage by qa/i18n-check.mjs)
 // Static catalogue: languages, companions, scenarios, games, stories, skills.
 
 export type LangCode = 'en' | 'hi' | 'es' | 'fr' | 'de' | 'ja' | 'ko' | 'ar' | 'ta' | 'te' | 'bn' | 'mr' | 'kn' | 'gu' | 'ml' | 'pa';

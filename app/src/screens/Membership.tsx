@@ -10,16 +10,19 @@ import { Button, Screen, Sheet, goBack, item, spring, stagger } from '@/componen
 import { COMPANIONS, PLANS } from '@/lib/data';
 import { haptic, useStore } from '@/lib/store';
 import { useT, type Key } from '@/lib/i18n';
+import { useTd } from '@/lib/dataText';
 import { billingInfo, buy, canBuy, loadBilling, manageUrl, offerFor, onBillingChange, restore, type BuyResult } from '@/lib/billing';
 import type { Billing } from '@/lib/api';
 
 type Shown = 'free' | 'pro';
 const FEATURES = ['membership.f.all', 'membership.f.roleplay', 'membership.f.stories'] as const;
 const inr = (n: number) => '₹' + n.toLocaleString('en-IN');
-const nameOf = (id: string) => PLANS.find((p) => p.id === id)?.name ?? 'Free';
+const planName = (id: string) => PLANS.find((p) => p.id === id)?.name ?? 'Free';
 
 export default function Membership() {
   const t = useT();
+  const td = useTd();
+  const nameOf = (id: string) => td(planName(id));
   const navigate = useNavigate();
   const current = useStore((s) => s.plan);
   const [b, setB] = useState<Billing | null>(billingInfo());

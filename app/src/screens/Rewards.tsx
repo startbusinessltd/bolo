@@ -8,10 +8,11 @@ import { BADGES, MEDALS } from '@/lib/data';
 import { FailBlock, useOldServer } from '@/components/Safety';
 import { api, whyFailed, type FailKind } from '@/lib/api';
 import { soundProgress, useStore, type Progress } from '@/lib/store';
-import { useT, type TFn } from '@/lib/i18n';
+import { fmtDate, fmtNum, useT, type TFn } from '@/lib/i18n';
+import { useTd } from '@/lib/dataText';
 import { MedalDisc, quizIcon } from './parts/QuizKit';
 
-const day = (at: number, lang: string) => { try { return new Date(at).toLocaleDateString(lang === 'hi' ? 'hi-IN' : undefined, { day: 'numeric', month: 'short', year: 'numeric' }); } catch { return ''; } };
+const day = (at: number, lang: string) => { try { return fmtDate(lang, at, { day: 'numeric', month: 'short', year: 'numeric' }); } catch { return ''; } };
 
 /** Minutes spoken: with the tutor and in community calls, the same sum the server uses for the Speaking badge and "Speak 30 minutes". */
 const spokenMinutes = (p: Progress) => Math.floor(((p.stats.speakSeconds || 0) + (p.stats.callSeconds || 0)) / 60);
@@ -53,6 +54,7 @@ function Stat({ value, unit, label }: { value: string; unit?: string; label: str
 
 export default function Rewards() {
   const t = useT();
+  const td = useTd();
   const navigate = useNavigate();
   const saved = useStore((s) => s.progress);
   const progress = useMemo(() => soundProgress(saved), [saved]);       // never drawn raw: an odd answer cannot blank this screen
@@ -88,7 +90,7 @@ export default function Rewards() {
           </div>
         )}
 
-        {!p && state === 'error' && <FailBlock kind={why} what="Your rewards" onRetry={load} />}
+        {!p && state === 'error' && <FailBlock kind={why} what={t('play.rewards.what')} onRetry={load} />}
 
         {p && (
           <motion.div variants={stagger} initial="hidden" animate="show" className="space-y-3">
@@ -106,7 +108,7 @@ export default function Rewards() {
                 <Pill tone={p.streak > 0 ? 'amber' : 'neutral'} icon={<Flame size={14} />}>{t('rewards.streak', { n: p.streak })}</Pill>
               </div>
               <Bar value={p.need ? (p.into / p.need) * 100 : 0} className="mt-4 !h-2.5" />
-              <div className="flex justify-between text-[13px] text-muted mt-2 tabular-nums"><span>{t('rewards.xpToLevel', { into: p.into, need: p.need, n: p.level + 1 })}</span><span>{p.xp.toLocaleString()} XP</span></div>
+              <div className="flex justify-between text-[13px] text-muted mt-2 tabular-nums"><span>{t('rewards.xpToLevel', { into: fmtNum(t.lang, p.into), need: fmtNum(t.lang, p.need), n: p.level + 1 })}</span><span>{fmtNum(t.lang, p.xp)} XP</span></div>
               <div className="grid grid-cols-2 gap-2 mt-4">
                 <div className="rounded-xl2 bg-amber/10 px-3 py-2.5"><div className="font-display font-extrabold text-[22px] leading-none tabular-nums text-amber">{medalTotal}</div><div className="text-[12px] text-muted mt-1">{t('rewards.medalsEarned')}</div></div>
                 <div className="rounded-xl2 bg-cyan/10 px-3 py-2.5"><div className="font-display font-extrabold text-[22px] leading-none tabular-nums text-cyan">{earned.size}<span className="text-[14px] text-muted font-semibold"> / {BADGES.length}</span></div><div className="text-[12px] text-muted mt-1">{t('rewards.badgesEarned')}</div></div>
@@ -128,15 +130,15 @@ export default function Rewards() {
                 {MEDALS.map((m) => {
                   const n = p.medals[m.id] ?? 0;
                   return (
-                    <div key={m.id} className="flex flex-col items-center text-center" aria-label={`${m.title}: ${n}`}>
+                    <div key={m.id} className="flex flex-col items-center text-center" aria-label={`${td(m.title)}: ${n}`}>
                       <div className="relative">
                         <MedalDisc id={m.id} size={60} dim={n === 0} />
                         {n === 0
                           ? <span className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full grid place-items-center bg-surface hairline text-dim"><Lock size={12} aria-hidden /></span>
                           : <span className="absolute -bottom-1 -right-1 min-w-[24px] h-6 px-1.5 rounded-full grid place-items-center bg-ink text-bg font-display font-extrabold text-[12px] tabular-nums">{n}</span>}
                       </div>
-                      <div className={`text-[13px] font-display font-bold mt-2 ${n === 0 ? 'text-muted' : ''}`}>{m.title}</div>
-                      <div className="text-[12px] text-muted leading-tight mt-0.5">{m.how}</div>
+                      <div className={`text-[13px] font-display font-bold mt-2 ${n === 0 ? 'text-muted' : ''}`}>{td(m.title)}</div>
+                      <div className="text-[12px] text-muted leading-tight mt-0.5">{td(m.how)}</div>
                     </div>
                   );
                 })}
@@ -157,8 +159,8 @@ export default function Rewards() {
                           ? <span className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full grid place-items-center bg-mint text-bg"><Check size={14} strokeWidth={3} aria-label={t('rewards.earned')} /></span>
                           : <span className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full grid place-items-center bg-surface hairline text-dim"><Lock size={12} aria-label={t('rewards.locked')} /></span>}
                       </div>
-                      <div className={`font-display font-bold text-[13px] mt-2 ${got ? '' : 'text-muted'}`}>{b.title}</div>
-                      <div className="text-[12px] text-muted leading-tight mt-0.5">{got ? (at > 0 ? t('rewards.earnedOn', { date: day(at, t.lang) }) : t('rewards.earned')) : b.how}</div>
+                      <div className={`font-display font-bold text-[13px] mt-2 ${got ? '' : 'text-muted'}`}>{td(b.title)}</div>
+                      <div className="text-[12px] text-muted leading-tight mt-0.5">{got ? (at > 0 ? t('rewards.earnedOn', { date: day(at, t.lang) }) : t('rewards.earned')) : td(b.how)}</div>
                     </div>
                   );
                 })}
@@ -169,10 +171,10 @@ export default function Rewards() {
             <motion.div variants={item} className="pt-3">
               <h2 className="font-display font-bold text-[16px] mb-3">{t('rewards.numbers')}</h2>
               <div className="grid grid-cols-2 gap-3">
-                <Stat value={String(spokenMinutes(p))} unit={t('rewards.min')} label={t('rewards.minutesSpoken')} />
-                <Stat value={String(p.stats.words)} label={t('rewards.wordsLearned')} />
+                <Stat value={fmtNum(t.lang, spokenMinutes(p))} unit={t('rewards.min')} label={t('rewards.minutesSpoken')} />
+                <Stat value={fmtNum(t.lang, p.stats.words)} label={t('rewards.wordsLearned')} />
                 <Stat value={accuracy === null ? '–' : String(accuracy)} unit={accuracy === null ? undefined : '%'} label={accuracy === null ? t('rewards.accuracyNone') : t.plural('rewards.accuracy', p.stats.quizzes)} />
-                <Stat value={String(p.stats.calls)} label={t('rewards.calls')} />
+                <Stat value={fmtNum(t.lang, p.stats.calls)} label={t('rewards.calls')} />
               </div>
             </motion.div>
 

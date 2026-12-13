@@ -1,0 +1,3178 @@
+{
+  "schema": "bolo.unit/1",
+  "version": 1,
+  "lang": "en",
+  "code": "RESCUE",
+  "status": "draft",
+  "levelBand": "A1",
+  "title": {
+    "en": "Survival and rescue phrases, polite requests",
+    "hi": "ज़रूरी बचाव वाक्य और विनम्र निवेदन"
+  },
+  "canDo": {
+    "en": "I can ask someone to repeat, speak slowly or help me when I do not understand.",
+    "hi": "जब मुझे समझ नहीं आता तब मैं किसी से दोहराने, धीरे बोलने या मदद करने को कह सकता/सकती हूँ।"
+  },
+  "sets": [
+    {
+      "key": "core",
+      "title": {
+        "en": "Rescue phrases and polite requests",
+        "hi": "बचाव वाक्य और विनम्र निवेदन"
+      },
+      "itemIds": [
+        "rescue.v.help",
+        "rescue.v.understand",
+        "rescue.v.slowly",
+        "rescue.v.again",
+        "rescue.v.problem",
+        "rescue.v.wait",
+        "rescue.v.write",
+        "rescue.v.excuse",
+        "rescue.f.excuse_me",
+        "rescue.f.dont_understand",
+        "rescue.f.speak_slowly",
+        "rescue.f.say_again",
+        "rescue.f.help_me",
+        "rescue.f.little_english",
+        "rescue.f.write_down",
+        "rescue.f.im_lost",
+        "rescue.f.i_need_help",
+        "rescue.f.just_a_moment",
+        "rescue.f.didnt_catch",
+        "rescue.f.do_you_speak_hindi",
+        "rescue.f.im_learning"
+      ],
+      "patternIds": [
+        "rescue.p.can_you_please",
+        "rescue.p.dont_understand_pattern"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "rescue.v.help",
+      "type": "word",
+      "text": "help",
+      "pos": "verb",
+      "gloss": "to make something easier for someone",
+      "meanings": {
+        "hi": "मदद करना"
+      },
+      "examples": [
+        {
+          "text": "Can you help me with this form?",
+          "meanings": {
+            "hi": "क्या आप इस फ़ॉर्म में मेरी मदद कर सकते हैं?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "rescue.v.understand",
+      "type": "word",
+      "text": "understand",
+      "pos": "verb",
+      "gloss": "to know what something means",
+      "meanings": {
+        "hi": "समझना"
+      },
+      "examples": [
+        {
+          "text": "I understand your question.",
+          "meanings": {
+            "hi": "मैं आपका सवाल समझ गया।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "rescue.v.slowly",
+      "type": "word",
+      "text": "slowly",
+      "pos": "adverb",
+      "gloss": "not fast",
+      "meanings": {
+        "hi": "धीरे-धीरे"
+      },
+      "examples": [
+        {
+          "text": "Please speak slowly. I am learning English.",
+          "meanings": {
+            "hi": "कृपया धीरे बोलिए। मैं अंग्रेज़ी सीख रहा हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "rescue.v.again",
+      "type": "word",
+      "text": "again",
+      "pos": "adverb",
+      "gloss": "one more time",
+      "meanings": {
+        "hi": "फिर से / दोबारा"
+      },
+      "examples": [
+        {
+          "text": "Please say the number again.",
+          "meanings": {
+            "hi": "कृपया नंबर दोबारा बोलिए।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "rescue.v.problem",
+      "type": "word",
+      "text": "problem",
+      "pos": "noun",
+      "gloss": "something difficult or wrong",
+      "meanings": {
+        "hi": "समस्या / दिक़्क़त"
+      },
+      "examples": [
+        {
+          "text": "I have a problem with my ticket.",
+          "meanings": {
+            "hi": "मुझे अपने टिकट में दिक़्क़त है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "rescue.v.wait",
+      "type": "word",
+      "text": "wait",
+      "pos": "verb",
+      "gloss": "to stay until something happens",
+      "meanings": {
+        "hi": "रुकना / इंतज़ार करना"
+      },
+      "examples": [
+        {
+          "text": "Please wait here for five minutes.",
+          "meanings": {
+            "hi": "कृपया यहाँ पाँच मिनट रुकिए।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "rescue.v.write",
+      "type": "word",
+      "text": "write",
+      "pos": "verb",
+      "gloss": "to put words on paper",
+      "meanings": {
+        "hi": "लिखना"
+      },
+      "examples": [
+        {
+          "text": "Can you write your address here?",
+          "meanings": {
+            "hi": "क्या आप अपना पता यहाँ लिख सकते हैं?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "rescue.v.excuse",
+      "type": "word",
+      "text": "excuse",
+      "pos": "verb",
+      "gloss": "to forgive a small mistake or interruption",
+      "meanings": {
+        "hi": "माफ़ करना"
+      },
+      "examples": [
+        {
+          "text": "Excuse me for the trouble.",
+          "meanings": {
+            "hi": "तकलीफ़ के लिए माफ़ कीजिए।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "rescue.f.excuse_me",
+      "type": "phrase",
+      "text": "Excuse me.",
+      "pos": "phrase",
+      "gloss": "a polite way to get attention",
+      "meanings": {
+        "hi": "माफ़ कीजिए। / सुनिए।"
+      },
+      "examples": [
+        {
+          "text": "Excuse me, is this the right platform?",
+          "meanings": {
+            "hi": "माफ़ कीजिए, क्या यह सही प्लेटफ़ॉर्म है?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "rescue.f.dont_understand",
+      "type": "phrase",
+      "text": "Sorry, I don't understand.",
+      "pos": "phrase",
+      "gloss": "says you did not follow",
+      "meanings": {
+        "hi": "माफ़ कीजिए, मुझे समझ नहीं आया।"
+      },
+      "examples": [
+        {
+          "text": "Sorry, I don't understand. Please explain.",
+          "meanings": {
+            "hi": "माफ़ कीजिए, मुझे समझ नहीं आया। कृपया समझाइए।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "rescue.f.speak_slowly",
+      "type": "phrase",
+      "text": "Can you speak slowly, please?",
+      "pos": "phrase",
+      "gloss": "asks someone to talk slower",
+      "meanings": {
+        "hi": "क्या आप धीरे बोल सकते हैं?"
+      },
+      "examples": [
+        {
+          "text": "Can you speak slowly, please? I am new here.",
+          "meanings": {
+            "hi": "क्या आप धीरे बोल सकते हैं? मैं यहाँ नया हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "rescue.f.say_again",
+      "type": "phrase",
+      "text": "Can you say that again, please?",
+      "pos": "phrase",
+      "gloss": "asks someone to repeat",
+      "meanings": {
+        "hi": "क्या आप दोबारा बोल सकते हैं?"
+      },
+      "examples": [
+        {
+          "text": "Can you say that again, please? I missed it.",
+          "meanings": {
+            "hi": "क्या आप दोबारा बोल सकते हैं? मुझसे छूट गया।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "rescue.f.help_me",
+      "type": "phrase",
+      "text": "Can you help me, please?",
+      "pos": "phrase",
+      "gloss": "asks for help politely",
+      "meanings": {
+        "hi": "क्या आप मेरी मदद कर सकते हैं?"
+      },
+      "examples": [
+        {
+          "text": "Can you help me, please? I cannot find my seat.",
+          "meanings": {
+            "hi": "क्या आप मेरी मदद कर सकते हैं? मुझे अपनी सीट नहीं मिल रही।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "rescue.f.little_english",
+      "type": "phrase",
+      "text": "I speak a little English.",
+      "pos": "phrase",
+      "gloss": "says your English is limited",
+      "meanings": {
+        "hi": "मैं थोड़ी अंग्रेज़ी बोलता हूँ।"
+      },
+      "examples": [
+        {
+          "text": "I speak a little English. Please be patient.",
+          "meanings": {
+            "hi": "मैं थोड़ी अंग्रेज़ी बोलता हूँ। कृपया धैर्य रखिए।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "rescue.f.write_down",
+      "type": "phrase",
+      "text": "Can you write it down, please?",
+      "pos": "phrase",
+      "gloss": "asks someone to put it on paper",
+      "meanings": {
+        "hi": "क्या आप इसे लिख देंगे?"
+      },
+      "examples": [
+        {
+          "text": "Can you write it down, please? I will check the spelling.",
+          "meanings": {
+            "hi": "क्या आप इसे लिख देंगे? मैं स्पेलिंग देख लूँगा।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "rescue.f.im_lost",
+      "type": "phrase",
+      "text": "I'm lost.",
+      "pos": "phrase",
+      "gloss": "says you do not know where you are",
+      "meanings": {
+        "hi": "मैं रास्ता भटक गया हूँ।"
+      },
+      "examples": [
+        {
+          "text": "I'm lost. Where is the railway station?",
+          "meanings": {
+            "hi": "मैं रास्ता भटक गया हूँ। रेलवे स्टेशन कहाँ है?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "rescue.f.i_need_help",
+      "type": "phrase",
+      "text": "I need help.",
+      "pos": "phrase",
+      "gloss": "says you must have help",
+      "meanings": {
+        "hi": "मुझे मदद चाहिए।"
+      },
+      "examples": [
+        {
+          "text": "I need help. My phone is not working.",
+          "meanings": {
+            "hi": "मुझे मदद चाहिए। मेरा फ़ोन काम नहीं कर रहा।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "rescue.f.just_a_moment",
+      "type": "phrase",
+      "text": "Just a moment, please.",
+      "pos": "phrase",
+      "gloss": "asks someone to wait a short time",
+      "meanings": {
+        "hi": "ज़रा रुकिए, कृपया।"
+      },
+      "examples": [
+        {
+          "text": "Just a moment, please. I am looking for my ticket.",
+          "meanings": {
+            "hi": "ज़रा रुकिए। मैं अपना टिकट ढूँढ रहा हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "rescue.f.didnt_catch",
+      "type": "phrase",
+      "text": "Sorry, I didn't catch that.",
+      "pos": "phrase",
+      "gloss": "says you did not hear well",
+      "meanings": {
+        "hi": "माफ़ कीजिए, मैं सुन नहीं पाया।"
+      },
+      "examples": [
+        {
+          "text": "Sorry, I didn't catch that. The station is noisy.",
+          "meanings": {
+            "hi": "माफ़ कीजिए, मैं सुन नहीं पाया। स्टेशन पर बहुत शोर है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "rescue.f.do_you_speak_hindi",
+      "type": "phrase",
+      "text": "Do you speak Hindi?",
+      "pos": "phrase",
+      "gloss": "asks if someone knows Hindi",
+      "meanings": {
+        "hi": "क्या आप हिंदी बोलते हैं?"
+      },
+      "examples": [
+        {
+          "text": "Do you speak Hindi? I can explain better in Hindi.",
+          "meanings": {
+            "hi": "क्या आप हिंदी बोलते हैं? मैं हिंदी में बेहतर समझा सकता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "rescue.f.im_learning",
+      "type": "phrase",
+      "text": "I'm learning English.",
+      "pos": "phrase",
+      "gloss": "says you are a student of English",
+      "meanings": {
+        "hi": "मैं अंग्रेज़ी सीख रहा हूँ।"
+      },
+      "examples": [
+        {
+          "text": "I'm learning English. Thank you for your patience.",
+          "meanings": {
+            "hi": "मैं अंग्रेज़ी सीख रहा हूँ। आपके धैर्य के लिए धन्यवाद।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    }
+  ],
+  "patterns": [
+    {
+      "id": "rescue.p.can_you_please",
+      "title": {
+        "en": "Can you + verb + please?",
+        "hi": "Can you + verb + please?"
+      },
+      "formula": "Can you + verb (+ extra words) + please?",
+      "explain": {
+        "en": "Use Can you + the simple verb to ask politely. Add please at the end. Do not add to after can.",
+        "hi": "विनम्रता से कहने के लिए Can you + सरल verb लगाइए और अंत में please जोड़िए। can के बाद to न लगाएँ।"
+      },
+      "examples": [
+        {
+          "text": "Can you help me, please?",
+          "meanings": {
+            "hi": "क्या आप मेरी मदद कर सकते हैं?"
+          }
+        },
+        {
+          "text": "Can you speak slowly, please?",
+          "meanings": {
+            "hi": "क्या आप धीरे बोल सकते हैं?"
+          }
+        },
+        {
+          "text": "Can you write it down, please?",
+          "meanings": {
+            "hi": "क्या आप इसे लिख देंगे?"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.modal",
+        "gram.word_order"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "Can you to help me?",
+          "right": "Can you help me, please?"
+        },
+        {
+          "wrong": "Can you slowly speak, please?",
+          "right": "Can you speak slowly, please?"
+        }
+      ]
+    },
+    {
+      "id": "rescue.p.dont_understand_pattern",
+      "title": {
+        "en": "I don't + verb, I didn't catch that",
+        "hi": "I don't + verb, I didn't catch that"
+      },
+      "formula": "I don't understand.  |  I didn't catch that.",
+      "explain": {
+        "en": "Say what the problem is with I don't + verb. Do not say 'I am not understand'. Add Sorry at the start to be polite.",
+        "hi": "समस्या बताने के लिए I don't + verb कहिए। 'I am not understand' न कहें। शुरुआत में Sorry लगाने से बात विनम्र लगती है।"
+      },
+      "examples": [
+        {
+          "text": "Sorry, I don't understand.",
+          "meanings": {
+            "hi": "माफ़ कीजिए, मुझे समझ नहीं आया।"
+          }
+        },
+        {
+          "text": "I don't speak much English.",
+          "meanings": {
+            "hi": "मैं ज़्यादा अंग्रेज़ी नहीं बोलता।"
+          }
+        },
+        {
+          "text": "Sorry, I didn't catch that.",
+          "meanings": {
+            "hi": "माफ़ कीजिए, मैं सुन नहीं पाया।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.be_verb"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I am not understand.",
+          "right": "I don't understand."
+        },
+        {
+          "wrong": "I no understand.",
+          "right": "I don't understand."
+        }
+      ]
+    }
+  ],
+  "listening": [
+    {
+      "id": "rescue.l.station_help",
+      "title": {
+        "en": "Asking for help at a station",
+        "hi": "स्टेशन पर मदद माँगना"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Excuse me. Can you help me, please?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, of course. What is the problem?"
+        },
+        {
+          "speaker": "A",
+          "text": "I am lost. Where is platform four?"
+        },
+        {
+          "speaker": "B",
+          "text": "Go straight and turn left. It is on the right."
+        },
+        {
+          "speaker": "A",
+          "text": "Sorry, can you say that again, please?"
+        },
+        {
+          "speaker": "B",
+          "text": "Straight, then left. Platform four is on the right."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "rescue.l.station_help.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "What does the man need?"
+          },
+          "options": [
+            "Help",
+            "A ticket",
+            "Food"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "rescue.l.station_help.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "Which platform is he looking for?"
+          },
+          "options": [
+            "Platform two",
+            "Platform four",
+            "Platform ten"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "rescue.l.slow_down",
+      "title": {
+        "en": "Please speak slowly",
+        "hi": "कृपया धीरे बोलिए"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Good morning. I need your name and address."
+        },
+        {
+          "speaker": "B",
+          "text": "Sorry, I speak a little English. Can you speak slowly, please?"
+        },
+        {
+          "speaker": "A",
+          "text": "Of course. Your name, please."
+        },
+        {
+          "speaker": "B",
+          "text": "Thank you. My name is Farhan."
+        },
+        {
+          "speaker": "A",
+          "text": "Can you write your address here?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, just a moment, please."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "rescue.l.slow_down.q1",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What does Farhan ask for?"
+          },
+          "options": [
+            "To speak slowly",
+            "To speak louder",
+            "To speak Hindi"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "rescue.l.slow_down.q2",
+          "type": "tf",
+          "tier": "stretch",
+          "prompt": {
+            "en": "Farhan writes his address at once."
+          },
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "rescue.l.noisy_call",
+      "title": {
+        "en": "A noisy phone call",
+        "hi": "शोर वाली फ़ोन कॉल"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Hello? I am at the bus stop. It is very noisy."
+        },
+        {
+          "speaker": "B",
+          "text": "Sorry, I didn't catch that. Can you say it again?"
+        },
+        {
+          "speaker": "A",
+          "text": "I am at the bus stop. I am lost."
+        },
+        {
+          "speaker": "B",
+          "text": "Which bus stop? Can you write the name?"
+        },
+        {
+          "speaker": "A",
+          "text": "I will send a message. Just a moment."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "rescue.l.noisy_call.q1",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "Why does B ask again?"
+          },
+          "options": [
+            "B didn't catch the words",
+            "B is angry",
+            "B is busy"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "rescue.l.noisy_call.q2",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What will A do?"
+          },
+          "options": [
+            "Send a message",
+            "Call a taxi",
+            "Go home"
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "rescue.s.not_understand",
+      "tier": "support",
+      "prompt": {
+        "en": "I will say a long sentence fast. Tell me you do not understand and ask me to speak slowly.",
+        "hi": "मैं तेज़ी से एक लंबा वाक्य बोलूँगा। मुझे बताइए कि आपको समझ नहीं आया और धीरे बोलने को कहिए।"
+      },
+      "frames": [
+        "Sorry, I don't understand.",
+        "Can you speak slowly, please?"
+      ],
+      "targetItemIds": [
+        "rescue.f.dont_understand",
+        "rescue.f.speak_slowly"
+      ],
+      "targetPatternIds": [
+        "rescue.p.can_you_please",
+        "rescue.p.dont_understand_pattern"
+      ],
+      "expectedTurns": 3,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "rescue.s.ask_again",
+      "tier": "support",
+      "prompt": {
+        "en": "Ask me to say something again, and then ask me to write it down.",
+        "hi": "मुझसे कोई बात दोबारा कहने को कहिए, फिर उसे लिखकर देने को कहिए।"
+      },
+      "frames": [
+        "Can you say that again, please?",
+        "Can you write it down, please?"
+      ],
+      "targetItemIds": [
+        "rescue.f.say_again",
+        "rescue.f.write_down"
+      ],
+      "targetPatternIds": [
+        "rescue.p.can_you_please"
+      ],
+      "expectedTurns": 3,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "rescue.s.lost_in_city",
+      "tier": "core",
+      "prompt": {
+        "en": "You are lost in a new city. Stop me, say you are lost and ask for help. Ask me to repeat if you do not catch it.",
+        "hi": "आप नए शहर में रास्ता भटक गए हैं। मुझे रोकिए, बताइए कि आप भटक गए हैं और मदद माँगिए। न समझ आए तो दोहराने को कहिए।"
+      },
+      "targetItemIds": [
+        "rescue.f.excuse_me",
+        "rescue.f.im_lost",
+        "rescue.f.help_me",
+        "rescue.f.didnt_catch"
+      ],
+      "targetPatternIds": [
+        "rescue.p.can_you_please"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "rescue.s.tell_about_english",
+      "tier": "core",
+      "prompt": {
+        "en": "Tell a stranger that you are learning English and speak a little. Ask if they speak Hindi.",
+        "hi": "किसी अजनबी को बताइए कि आप अंग्रेज़ी सीख रहे हैं और थोड़ी बोलते हैं। पूछिए कि क्या वे हिंदी बोलते हैं।"
+      },
+      "targetItemIds": [
+        "rescue.f.im_learning",
+        "rescue.f.little_english",
+        "rescue.f.do_you_speak_hindi"
+      ],
+      "targetPatternIds": [
+        "rescue.p.dont_understand_pattern"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "rescue.s.office_form",
+      "tier": "stretch",
+      "prompt": {
+        "en": "At a bank counter you do not understand a form. Ask for help, ask the clerk to speak slowly, and ask him to write one word down.",
+        "hi": "बैंक काउंटर पर आपको एक फ़ॉर्म समझ नहीं आता। मदद माँगिए, क्लर्क से धीरे बोलने को कहिए और एक शब्द लिखकर देने को कहिए।"
+      },
+      "targetItemIds": [
+        "rescue.v.help",
+        "rescue.v.problem",
+        "rescue.f.speak_slowly",
+        "rescue.f.write_down"
+      ],
+      "targetPatternIds": [
+        "rescue.p.can_you_please",
+        "rescue.p.dont_understand_pattern"
+      ],
+      "expectedTurns": 6,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "rescue.s.noisy_station",
+      "tier": "stretch",
+      "prompt": {
+        "en": "You are at a noisy station and cannot hear an announcement. Ask a person next to you what it said and thank them.",
+        "hi": "आप शोर वाले स्टेशन पर हैं और घोषणा सुन नहीं पाए। बग़ल वाले से पूछिए कि उसमें क्या कहा गया और उन्हें धन्यवाद दीजिए।"
+      },
+      "targetItemIds": [
+        "rescue.f.excuse_me",
+        "rescue.f.didnt_catch",
+        "rescue.f.say_again",
+        "rescue.v.wait"
+      ],
+      "targetPatternIds": [
+        "rescue.p.can_you_please",
+        "rescue.p.dont_understand_pattern"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    }
+  ],
+  "roleplays": [
+    {
+      "id": "rescue.r.lost_at_station",
+      "title": {
+        "en": "Lost at the railway station",
+        "hi": "रेलवे स्टेशन पर खो जाना"
+      },
+      "aiRole": "a helpful passer-by",
+      "learnerRole": "you",
+      "situation": {
+        "en": "You are at a big railway station and cannot find your platform. You ask a passer-by for help.",
+        "hi": "आप एक बड़े रेलवे स्टेशन पर हैं और अपना प्लेटफ़ॉर्म नहीं ढूँढ पा रहे। आप एक राहगीर से मदद माँगते हैं।"
+      },
+      "goalTags": [
+        "travel",
+        "daily"
+      ],
+      "openingLine": "Yes? You look lost. Can I help you?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 5
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 6,
+          "twist": {
+            "en": "The passer-by gives long directions very fast and you must ask for a slower repeat."
+          }
+        }
+      },
+      "objectives": [
+        "say you need help",
+        "ask to speak slowly",
+        "repeat the direction",
+        "say thank you"
+      ]
+    },
+    {
+      "id": "rescue.r.bank_form",
+      "title": {
+        "en": "Help with a bank form",
+        "hi": "बैंक फ़ॉर्म में मदद"
+      },
+      "aiRole": "a bank clerk",
+      "learnerRole": "you",
+      "situation": {
+        "en": "You come to a bank to open an account. You do not understand some words on the form.",
+        "hi": "आप खाता खुलवाने बैंक आए हैं। फ़ॉर्म के कुछ शब्द आपको समझ नहीं आते।"
+      },
+      "goalTags": [
+        "work",
+        "daily"
+      ],
+      "openingLine": "Good morning. Please fill in this form.",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 5
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 6,
+          "twist": {
+            "en": "The clerk uses a word you do not know, and you must ask for it to be written down."
+          }
+        }
+      },
+      "objectives": [
+        "say you don't understand",
+        "ask for help politely",
+        "ask to write a word",
+        "confirm and thank"
+      ]
+    },
+    {
+      "id": "rescue.r.noisy_phone",
+      "title": {
+        "en": "A bad phone line",
+        "hi": "ख़राब फ़ोन लाइन"
+      },
+      "aiRole": "a delivery person on the phone",
+      "learnerRole": "you",
+      "situation": {
+        "en": "A delivery person calls you, but the line is bad and he speaks fast. You must understand where to meet him.",
+        "hi": "एक डिलीवरी वाला आपको फ़ोन करता है, पर लाइन ख़राब है और वह तेज़ बोलता है। आपको समझना है कि उससे कहाँ मिलना है।"
+      },
+      "goalTags": [
+        "daily",
+        "confidence"
+      ],
+      "openingLine": "Hello? I am near your building. Where are you?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 5
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 6,
+          "twist": {
+            "en": "The line cuts and you must say you did not catch the last part."
+          }
+        }
+      },
+      "objectives": [
+        "say you didn't catch it",
+        "ask him to repeat",
+        "ask him to wait a moment",
+        "agree where to meet"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "rescue.x.voc-sup1",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "rescue.v.help",
+        "rescue.v.understand",
+        "rescue.v.slowly",
+        "rescue.v.again",
+        "rescue.v.problem"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "help",
+          "right": "मदद करना"
+        },
+        {
+          "left": "understand",
+          "right": "समझना"
+        },
+        {
+          "left": "slowly",
+          "right": "धीरे-धीरे"
+        },
+        {
+          "left": "again",
+          "right": "फिर से / दोबारा"
+        },
+        {
+          "left": "problem",
+          "right": "समस्या / दिक़्क़त"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "rescue.x.voc-sup2",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "rescue.v.wait",
+        "rescue.v.write",
+        "rescue.v.excuse",
+        "rescue.f.excuse_me",
+        "rescue.f.dont_understand"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "wait",
+          "right": "रुकना / इंतज़ार करना"
+        },
+        {
+          "left": "write",
+          "right": "लिखना"
+        },
+        {
+          "left": "excuse",
+          "right": "माफ़ करना"
+        },
+        {
+          "left": "Excuse me.",
+          "right": "माफ़ कीजिए। / सुनिए।"
+        },
+        {
+          "left": "Sorry, I don't understand.",
+          "right": "माफ़ कीजिए, मुझे समझ नहीं आया।"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "rescue.x.voc-sup3",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "rescue.f.speak_slowly",
+        "rescue.f.say_again",
+        "rescue.f.help_me",
+        "rescue.f.little_english",
+        "rescue.f.write_down"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "Can you speak slowly, please?",
+          "right": "क्या आप धीरे बोल सकते हैं?"
+        },
+        {
+          "left": "Can you say that again, please?",
+          "right": "क्या आप दोबारा बोल सकते हैं?"
+        },
+        {
+          "left": "Can you help me, please?",
+          "right": "क्या आप मेरी मदद कर सकते हैं?"
+        },
+        {
+          "left": "I speak a little English.",
+          "right": "मैं थोड़ी अंग्रेज़ी बोलता हूँ।"
+        },
+        {
+          "left": "Can you write it down, please?",
+          "right": "क्या आप इसे लिख देंगे?"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "rescue.x.voc-sup4",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "rescue.f.im_lost",
+        "rescue.f.i_need_help",
+        "rescue.f.just_a_moment",
+        "rescue.f.didnt_catch",
+        "rescue.f.do_you_speak_hindi"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "I'm lost.",
+          "right": "मैं रास्ता भटक गया हूँ।"
+        },
+        {
+          "left": "I need help.",
+          "right": "मुझे मदद चाहिए।"
+        },
+        {
+          "left": "Just a moment, please.",
+          "right": "ज़रा रुकिए, कृपया।"
+        },
+        {
+          "left": "Sorry, I didn't catch that.",
+          "right": "माफ़ कीजिए, मैं सुन नहीं पाया।"
+        },
+        {
+          "left": "Do you speak Hindi?",
+          "right": "क्या आप हिंदी बोलते हैं?"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "rescue.x.voc-sup5",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "rescue.f.i_need_help",
+        "rescue.f.just_a_moment",
+        "rescue.f.didnt_catch",
+        "rescue.f.do_you_speak_hindi",
+        "rescue.f.im_learning"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "I need help.",
+          "right": "मुझे मदद चाहिए।"
+        },
+        {
+          "left": "Just a moment, please.",
+          "right": "ज़रा रुकिए, कृपया।"
+        },
+        {
+          "left": "Sorry, I didn't catch that.",
+          "right": "माफ़ कीजिए, मैं सुन नहीं पाया।"
+        },
+        {
+          "left": "Do you speak Hindi?",
+          "right": "क्या आप हिंदी बोलते हैं?"
+        },
+        {
+          "left": "I'm learning English.",
+          "right": "मैं अंग्रेज़ी सीख रहा हूँ।"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "rescue.x.voc-sup6",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "rescue.v.understand"
+      ],
+      "prompt": {
+        "en": "What does \"understand\" mean in Hindi?"
+      },
+      "options": [
+        "माफ़ करना",
+        "समझना",
+        "लिखना",
+        "रुकना / इंतज़ार करना"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"understand\": to know what something means. Example: I understand your question."
+      }
+    },
+    {
+      "id": "rescue.x.voc-sup7",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "rescue.v.write"
+      ],
+      "prompt": {
+        "en": "What does \"write\" mean in Hindi?"
+      },
+      "options": [
+        "लिखना",
+        "मदद करना",
+        "माफ़ करना",
+        "रुकना / इंतज़ार करना"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"write\": to put words on paper. Example: Can you write your address here?"
+      }
+    },
+    {
+      "id": "rescue.x.voc-sup8",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "rescue.f.say_again"
+      ],
+      "prompt": {
+        "en": "What does \"Can you say that again, please?\" mean in Hindi?"
+      },
+      "options": [
+        "माफ़ कीजिए, मुझे समझ नहीं आया।",
+        "मैं थोड़ी अंग्रेज़ी बोलता हूँ।",
+        "मुझे मदद चाहिए।",
+        "क्या आप दोबारा बोल सकते हैं?"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"Can you say that again, please?\": asks someone to repeat. Example: Can you say that again, please? I missed it."
+      }
+    },
+    {
+      "id": "rescue.x.voc-sup9",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "rescue.f.i_need_help"
+      ],
+      "prompt": {
+        "en": "What does \"I need help.\" mean in Hindi?"
+      },
+      "options": [
+        "मैं रास्ता भटक गया हूँ।",
+        "मुझे मदद चाहिए।",
+        "क्या आप हिंदी बोलते हैं?",
+        "माफ़ कीजिए, मुझे समझ नहीं आया।"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"I need help.\": says you must have help. Example: I need help. My phone is not working."
+      }
+    },
+    {
+      "id": "rescue.x.pro-sup1",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "rescue.v.help"
+      ],
+      "prompt": {
+        "en": "Say this word clearly. Listen first, then repeat."
+      },
+      "target": "help",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"help\"."
+      }
+    },
+    {
+      "id": "rescue.x.pro-sup2",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "rescue.v.again"
+      ],
+      "prompt": {
+        "en": "Say this word clearly. Listen first, then repeat."
+      },
+      "target": "again",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"again\"."
+      }
+    },
+    {
+      "id": "rescue.x.pro-sup3",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "rescue.v.write"
+      ],
+      "prompt": {
+        "en": "Say this word clearly. Listen first, then repeat."
+      },
+      "target": "write",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"write\"."
+      }
+    },
+    {
+      "id": "rescue.x.pro-sup4",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "rescue.f.dont_understand"
+      ],
+      "prompt": {
+        "en": "Say this phrase slowly and clearly."
+      },
+      "target": "Sorry, I don't understand.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"Sorry, I don't understand.\"."
+      }
+    },
+    {
+      "id": "rescue.x.pro-sup5",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "rescue.f.help_me"
+      ],
+      "prompt": {
+        "en": "Say this phrase slowly and clearly."
+      },
+      "target": "Can you help me, please?",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"Can you help me, please?\"."
+      }
+    },
+    {
+      "id": "rescue.x.pro-sup6",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "rescue.f.im_lost"
+      ],
+      "prompt": {
+        "en": "Say this phrase slowly and clearly."
+      },
+      "target": "I'm lost.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"I'm lost.\"."
+      }
+    },
+    {
+      "id": "rescue.x.lis-sup1",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "rescue.v.help"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "help",
+      "options": [
+        "help",
+        "understand",
+        "excuse",
+        "write"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "You should hear: \"help\"."
+      }
+    },
+    {
+      "id": "rescue.x.lis-sup2",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "rescue.v.again"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "again",
+      "options": [
+        "slowly",
+        "again",
+        "Do you speak Hindi?",
+        "understand"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "You should hear: \"again\"."
+      }
+    },
+    {
+      "id": "rescue.x.lis-sup3",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "rescue.v.write"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "write",
+      "options": [
+        "write",
+        "help",
+        "excuse",
+        "wait"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "You should hear: \"write\"."
+      }
+    },
+    {
+      "id": "rescue.x.lis-sup4",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "rescue.f.dont_understand"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "Sorry, I don't understand.",
+      "options": [
+        "Sorry, I didn't catch that.",
+        "Excuse me.",
+        "Can you help me, please?",
+        "Sorry, I don't understand."
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "You should hear: \"Sorry, I don't understand\"."
+      }
+    },
+    {
+      "id": "rescue.x.lis-sup5",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "rescue.f.help_me"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "Can you help me, please?",
+      "options": [
+        "Sorry, I didn't catch that.",
+        "Excuse me.",
+        "Can you say that again, please?",
+        "Can you help me, please?"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "You should hear: \"Can you help me, please\"."
+      }
+    },
+    {
+      "id": "rescue.x.lis-sup6",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "rescue.f.im_lost"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "I'm lost.",
+      "options": [
+        "Do you speak Hindi?",
+        "Sorry, I don't understand.",
+        "I'm lost.",
+        "Can you help me, please?"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "You should hear: \"I'm lost\"."
+      }
+    },
+    {
+      "id": "rescue.x.voc-cor1",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "rescue.v.help",
+        "rescue.v.understand",
+        "rescue.v.slowly",
+        "rescue.v.again",
+        "rescue.v.problem"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "help",
+          "right": "to make something easier for someone"
+        },
+        {
+          "left": "understand",
+          "right": "to know what something means"
+        },
+        {
+          "left": "slowly",
+          "right": "not fast"
+        },
+        {
+          "left": "again",
+          "right": "one more time"
+        },
+        {
+          "left": "problem",
+          "right": "something difficult or wrong"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "rescue.x.voc-cor2",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "rescue.v.wait",
+        "rescue.v.write",
+        "rescue.v.excuse",
+        "rescue.f.excuse_me",
+        "rescue.f.dont_understand"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "wait",
+          "right": "to stay until something happens"
+        },
+        {
+          "left": "write",
+          "right": "to put words on paper"
+        },
+        {
+          "left": "excuse",
+          "right": "to forgive a small mistake or interruption"
+        },
+        {
+          "left": "Excuse me.",
+          "right": "a polite way to get attention"
+        },
+        {
+          "left": "Sorry, I don't understand.",
+          "right": "says you did not follow"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "rescue.x.voc-cor3",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "rescue.f.speak_slowly",
+        "rescue.f.say_again",
+        "rescue.f.help_me",
+        "rescue.f.little_english",
+        "rescue.f.write_down"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "Can you speak slowly, please?",
+          "right": "asks someone to talk slower"
+        },
+        {
+          "left": "Can you say that again, please?",
+          "right": "asks someone to repeat"
+        },
+        {
+          "left": "Can you help me, please?",
+          "right": "asks for help politely"
+        },
+        {
+          "left": "I speak a little English.",
+          "right": "says your English is limited"
+        },
+        {
+          "left": "Can you write it down, please?",
+          "right": "asks someone to put it on paper"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "rescue.x.voc-cor4",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "rescue.f.im_lost",
+        "rescue.f.i_need_help",
+        "rescue.f.just_a_moment",
+        "rescue.f.didnt_catch",
+        "rescue.f.do_you_speak_hindi"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "I'm lost.",
+          "right": "says you do not know where you are"
+        },
+        {
+          "left": "I need help.",
+          "right": "says you must have help"
+        },
+        {
+          "left": "Just a moment, please.",
+          "right": "asks someone to wait a short time"
+        },
+        {
+          "left": "Sorry, I didn't catch that.",
+          "right": "says you did not hear well"
+        },
+        {
+          "left": "Do you speak Hindi?",
+          "right": "asks if someone knows Hindi"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "rescue.x.voc-cor5",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "rescue.f.i_need_help",
+        "rescue.f.just_a_moment",
+        "rescue.f.didnt_catch",
+        "rescue.f.do_you_speak_hindi",
+        "rescue.f.im_learning"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "I need help.",
+          "right": "says you must have help"
+        },
+        {
+          "left": "Just a moment, please.",
+          "right": "asks someone to wait a short time"
+        },
+        {
+          "left": "Sorry, I didn't catch that.",
+          "right": "says you did not hear well"
+        },
+        {
+          "left": "Do you speak Hindi?",
+          "right": "asks if someone knows Hindi"
+        },
+        {
+          "left": "I'm learning English.",
+          "right": "says you are a student of English"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "rescue.x.voc-cor6",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "rescue.v.again"
+      ],
+      "prompt": {
+        "en": "Which meaning is right for \"again\"?"
+      },
+      "options": [
+        "not fast",
+        "asks for help politely",
+        "says you do not know where you are",
+        "one more time"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"again\": one more time. Example: Please say the number again."
+      }
+    },
+    {
+      "id": "rescue.x.voc-cor7",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "rescue.f.excuse_me"
+      ],
+      "prompt": {
+        "en": "Which meaning is right for \"Excuse me.\"?"
+      },
+      "options": [
+        "asks someone to put it on paper",
+        "asks someone to wait a short time",
+        "says you are a student of English",
+        "a polite way to get attention"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"Excuse me.\": a polite way to get attention. Example: Excuse me, is this the right platform?"
+      }
+    },
+    {
+      "id": "rescue.x.voc-cor8",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "rescue.f.little_english"
+      ],
+      "prompt": {
+        "en": "Which meaning is right for \"I speak a little English.\"?"
+      },
+      "options": [
+        "asks someone to talk slower",
+        "asks someone to put it on paper",
+        "says your English is limited",
+        "asks someone to wait a short time"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"I speak a little English.\": says your English is limited. Example: I speak a little English. Please be patient."
+      }
+    },
+    {
+      "id": "rescue.x.voc-cor9",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "rescue.f.didnt_catch"
+      ],
+      "prompt": {
+        "en": "Which meaning is right for \"Sorry, I didn't catch that.\"?"
+      },
+      "options": [
+        "asks someone to put it on paper",
+        "asks someone to wait a short time",
+        "says you did not hear well",
+        "a polite way to get attention"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"Sorry, I didn't catch that.\": says you did not hear well. Example: Sorry, I didn't catch that. The station is noisy."
+      }
+    },
+    {
+      "id": "rescue.x.pro-cor1",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "rescue.v.again"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed."
+      },
+      "target": "Please say the number again.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"again\"."
+      }
+    },
+    {
+      "id": "rescue.x.pro-cor2",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "rescue.v.write"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed."
+      },
+      "target": "Can you write your address here?",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"write\"."
+      }
+    },
+    {
+      "id": "rescue.x.pro-cor3",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "rescue.f.dont_understand"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed."
+      },
+      "target": "Sorry, I don't understand. Please explain.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"Sorry, I don't understand.\"."
+      }
+    },
+    {
+      "id": "rescue.x.pro-cor4",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "rescue.f.help_me"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed."
+      },
+      "target": "Can you help me, please? I cannot find my seat.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"Can you help me, please?\"."
+      }
+    },
+    {
+      "id": "rescue.x.pro-cor5",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "rescue.f.im_lost"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed."
+      },
+      "target": "I'm lost. Where is the railway station?",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"I'm lost.\"."
+      }
+    },
+    {
+      "id": "rescue.x.pro-cor6",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "rescue.f.didnt_catch"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed."
+      },
+      "target": "Sorry, I didn't catch that. The station is noisy.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"Sorry, I didn't catch that.\"."
+      }
+    },
+    {
+      "id": "rescue.x.lis-cor1",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "rescue.v.slowly"
+      ],
+      "prompt": {
+        "en": "Listen and pick the sentence you hear."
+      },
+      "audio": "Please speak slowly. I am learning English.",
+      "options": [
+        "Please say the number again.",
+        "I understand your question.",
+        "Can you write your address here?",
+        "Please speak slowly. I am learning English."
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "You should hear: \"Please speak slowly. I am learning English\"."
+      }
+    },
+    {
+      "id": "rescue.x.lis-cor2",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "rescue.v.wait"
+      ],
+      "prompt": {
+        "en": "Listen and pick the sentence you hear."
+      },
+      "audio": "Please wait here for five minutes.",
+      "options": [
+        "Please wait here for five minutes.",
+        "Can you help me with this form?",
+        "Excuse me for the trouble.",
+        "Can you write your address here?"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "You should hear: \"Please wait here for five minutes\"."
+      }
+    },
+    {
+      "id": "rescue.x.lis-cor3",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "rescue.f.excuse_me"
+      ],
+      "prompt": {
+        "en": "Listen and pick the sentence you hear."
+      },
+      "audio": "Excuse me, is this the right platform?",
+      "options": [
+        "Do you speak Hindi? I can explain better in Hindi.",
+        "Excuse me, is this the right platform?",
+        "Can you speak slowly, please? I am new here.",
+        "I speak a little English. Please be patient."
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "You should hear: \"Excuse me, is this the right platform\"."
+      }
+    },
+    {
+      "id": "rescue.x.lis-cor4",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "rescue.f.say_again"
+      ],
+      "prompt": {
+        "en": "Listen and pick the sentence you hear."
+      },
+      "audio": "Can you say that again, please? I missed it.",
+      "options": [
+        "Can you help me, please? I cannot find my seat.",
+        "Can you say that again, please? I missed it.",
+        "I need help. My phone is not working.",
+        "Do you speak Hindi? I can explain better in Hindi."
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "You should hear: \"Can you say that again, please? I missed it\"."
+      }
+    },
+    {
+      "id": "rescue.x.lis-cor5",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "rescue.f.im_lost"
+      ],
+      "prompt": {
+        "en": "Listen and pick the sentence you hear."
+      },
+      "audio": "I'm lost. Where is the railway station?",
+      "options": [
+        "I'm lost. Where is the railway station?",
+        "Sorry, I don't understand. Please explain.",
+        "Can you help me, please? I cannot find my seat.",
+        "Just a moment, please. I am looking for my ticket."
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "You should hear: \"I'm lost. Where is the railway station\"."
+      }
+    },
+    {
+      "id": "rescue.x.lis-cor6",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "rescue.f.didnt_catch"
+      ],
+      "prompt": {
+        "en": "Listen and pick the sentence you hear."
+      },
+      "audio": "Sorry, I didn't catch that. The station is noisy.",
+      "options": [
+        "I'm learning English. Thank you for your patience.",
+        "Can you speak slowly, please? I am new here.",
+        "Sorry, I didn't catch that. The station is noisy.",
+        "I speak a little English. Please be patient."
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "You should hear: \"Sorry, I didn't catch that. The station is noisy\"."
+      }
+    },
+    {
+      "id": "rescue.x.voc-str1",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "rescue.v.help",
+        "rescue.v.understand",
+        "rescue.v.slowly",
+        "rescue.v.again",
+        "rescue.v.problem"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the right English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "मदद करना",
+          "right": "help"
+        },
+        {
+          "left": "समझना",
+          "right": "understand"
+        },
+        {
+          "left": "धीरे-धीरे",
+          "right": "slowly"
+        },
+        {
+          "left": "फिर से / दोबारा",
+          "right": "again"
+        },
+        {
+          "left": "समस्या / दिक़्क़त",
+          "right": "problem"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "rescue.x.voc-str2",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "rescue.v.wait",
+        "rescue.v.write",
+        "rescue.v.excuse",
+        "rescue.f.excuse_me",
+        "rescue.f.dont_understand"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the right English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "रुकना / इंतज़ार करना",
+          "right": "wait"
+        },
+        {
+          "left": "लिखना",
+          "right": "write"
+        },
+        {
+          "left": "माफ़ करना",
+          "right": "excuse"
+        },
+        {
+          "left": "माफ़ कीजिए। / सुनिए।",
+          "right": "Excuse me."
+        },
+        {
+          "left": "माफ़ कीजिए, मुझे समझ नहीं आया।",
+          "right": "Sorry, I don't understand."
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "rescue.x.voc-str3",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "rescue.f.speak_slowly",
+        "rescue.f.say_again",
+        "rescue.f.help_me",
+        "rescue.f.little_english",
+        "rescue.f.write_down"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the right English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "क्या आप धीरे बोल सकते हैं?",
+          "right": "Can you speak slowly, please?"
+        },
+        {
+          "left": "क्या आप दोबारा बोल सकते हैं?",
+          "right": "Can you say that again, please?"
+        },
+        {
+          "left": "क्या आप मेरी मदद कर सकते हैं?",
+          "right": "Can you help me, please?"
+        },
+        {
+          "left": "मैं थोड़ी अंग्रेज़ी बोलता हूँ।",
+          "right": "I speak a little English."
+        },
+        {
+          "left": "क्या आप इसे लिख देंगे?",
+          "right": "Can you write it down, please?"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "rescue.x.voc-str4",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "rescue.f.im_lost",
+        "rescue.f.i_need_help",
+        "rescue.f.just_a_moment",
+        "rescue.f.didnt_catch",
+        "rescue.f.do_you_speak_hindi"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the right English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "मैं रास्ता भटक गया हूँ।",
+          "right": "I'm lost."
+        },
+        {
+          "left": "मुझे मदद चाहिए।",
+          "right": "I need help."
+        },
+        {
+          "left": "ज़रा रुकिए, कृपया।",
+          "right": "Just a moment, please."
+        },
+        {
+          "left": "माफ़ कीजिए, मैं सुन नहीं पाया।",
+          "right": "Sorry, I didn't catch that."
+        },
+        {
+          "left": "क्या आप हिंदी बोलते हैं?",
+          "right": "Do you speak Hindi?"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "rescue.x.voc-str5",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "rescue.f.i_need_help",
+        "rescue.f.just_a_moment",
+        "rescue.f.didnt_catch",
+        "rescue.f.do_you_speak_hindi",
+        "rescue.f.im_learning"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the right English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "मुझे मदद चाहिए।",
+          "right": "I need help."
+        },
+        {
+          "left": "ज़रा रुकिए, कृपया।",
+          "right": "Just a moment, please."
+        },
+        {
+          "left": "माफ़ कीजिए, मैं सुन नहीं पाया।",
+          "right": "Sorry, I didn't catch that."
+        },
+        {
+          "left": "क्या आप हिंदी बोलते हैं?",
+          "right": "Do you speak Hindi?"
+        },
+        {
+          "left": "मैं अंग्रेज़ी सीख रहा हूँ।",
+          "right": "I'm learning English."
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "rescue.x.voc-str6",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "rescue.v.wait"
+      ],
+      "prompt": {
+        "en": "Which word or phrase fits this meaning: to stay until something happens?"
+      },
+      "options": [
+        "wait",
+        "help",
+        "excuse",
+        "write"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"wait\": to stay until something happens. Example: Please wait here for five minutes."
+      }
+    },
+    {
+      "id": "rescue.x.voc-str7",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "rescue.f.speak_slowly"
+      ],
+      "prompt": {
+        "en": "Which word or phrase fits this meaning: asks someone to talk slower?"
+      },
+      "options": [
+        "Can you speak slowly, please?",
+        "Excuse me.",
+        "Can you help me, please?",
+        "I'm lost."
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"Can you speak slowly, please?\": asks someone to talk slower. Example: Can you speak slowly, please? I am new here."
+      }
+    },
+    {
+      "id": "rescue.x.voc-str8",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "rescue.f.im_lost"
+      ],
+      "prompt": {
+        "en": "Which word or phrase fits this meaning: says you do not know where you are?"
+      },
+      "options": [
+        "I'm lost.",
+        "Excuse me.",
+        "Can you say that again, please?",
+        "Can you write it down, please?"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"I'm lost.\": says you do not know where you are. Example: I'm lost. Where is the railway station?"
+      }
+    },
+    {
+      "id": "rescue.x.voc-str9",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "rescue.f.im_learning"
+      ],
+      "prompt": {
+        "en": "Which word or phrase fits this meaning: says you are a student of English?"
+      },
+      "options": [
+        "I'm learning English.",
+        "Can you help me, please?",
+        "I'm lost.",
+        "Sorry, I didn't catch that."
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"I'm learning English.\": says you are a student of English. Example: I'm learning English. Thank you for your patience."
+      }
+    },
+    {
+      "id": "rescue.x.pro-str1",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "rescue.v.write"
+      ],
+      "prompt": {
+        "en": "Say both sentences smoothly. Keep your voice steady between them."
+      },
+      "target": "Can you write your address here? Excuse me for the trouble.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"write\"."
+      }
+    },
+    {
+      "id": "rescue.x.pro-str2",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "rescue.f.dont_understand"
+      ],
+      "prompt": {
+        "en": "Say both sentences smoothly. Keep your voice steady between them."
+      },
+      "target": "Sorry, I don't understand. Please explain. Can you speak slowly, please? I am new here.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"Sorry, I don't understand.\"."
+      }
+    },
+    {
+      "id": "rescue.x.pro-str3",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "rescue.f.help_me"
+      ],
+      "prompt": {
+        "en": "Say both sentences smoothly. Keep your voice steady between them."
+      },
+      "target": "Can you help me, please? I cannot find my seat. I speak a little English. Please be patient.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"Can you help me, please?\"."
+      }
+    },
+    {
+      "id": "rescue.x.pro-str4",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "rescue.f.im_lost"
+      ],
+      "prompt": {
+        "en": "Say both sentences smoothly. Keep your voice steady between them."
+      },
+      "target": "I'm lost. Where is the railway station? I need help. My phone is not working.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"I'm lost.\"."
+      }
+    },
+    {
+      "id": "rescue.x.pro-str5",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "rescue.f.didnt_catch"
+      ],
+      "prompt": {
+        "en": "Say both sentences smoothly. Keep your voice steady between them."
+      },
+      "target": "Sorry, I didn't catch that. The station is noisy. Do you speak Hindi? I can explain better in Hindi.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"Sorry, I didn't catch that.\"."
+      }
+    },
+    {
+      "id": "rescue.x.pro-str6",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "rescue.v.help"
+      ],
+      "prompt": {
+        "en": "Say both sentences smoothly. Keep your voice steady between them."
+      },
+      "target": "Can you help me with this form? I understand your question.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"help\"."
+      }
+    },
+    {
+      "id": "rescue.x.lis-str1",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "rescue.v.problem"
+      ],
+      "prompt": {
+        "en": "Listen. Which Hindi sentence has the same meaning?"
+      },
+      "audio": "I have a problem with my ticket.",
+      "options": [
+        "क्या आप धीरे बोल सकते हैं? मैं यहाँ नया हूँ।",
+        "मैं थोड़ी अंग्रेज़ी बोलता हूँ। कृपया धैर्य रखिए।",
+        "मुझे अपने टिकट में दिक़्क़त है।",
+        "ज़रा रुकिए। मैं अपना टिकट ढूँढ रहा हूँ।"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker said: I have a problem with my ticket."
+      }
+    },
+    {
+      "id": "rescue.x.lis-str2",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "rescue.v.excuse"
+      ],
+      "prompt": {
+        "en": "Listen. Which Hindi sentence has the same meaning?"
+      },
+      "audio": "Excuse me for the trouble.",
+      "options": [
+        "तकलीफ़ के लिए माफ़ कीजिए।",
+        "क्या आप इस फ़ॉर्म में मेरी मदद कर सकते हैं?",
+        "क्या आप अपना पता यहाँ लिख सकते हैं?",
+        "कृपया यहाँ पाँच मिनट रुकिए।"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker said: Excuse me for the trouble."
+      }
+    },
+    {
+      "id": "rescue.x.lis-str3",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "rescue.f.speak_slowly"
+      ],
+      "prompt": {
+        "en": "Listen. Which Hindi sentence has the same meaning?"
+      },
+      "audio": "Can you speak slowly, please? I am new here.",
+      "options": [
+        "क्या आप धीरे बोल सकते हैं? मैं यहाँ नया हूँ।",
+        "मैं थोड़ी अंग्रेज़ी बोलता हूँ। कृपया धैर्य रखिए।",
+        "ज़रा रुकिए। मैं अपना टिकट ढूँढ रहा हूँ।",
+        "मैं अंग्रेज़ी सीख रहा हूँ। आपके धैर्य के लिए धन्यवाद।"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker said: Can you speak slowly, please? I am new here."
+      }
+    },
+    {
+      "id": "rescue.x.lis-str4",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "rescue.f.little_english"
+      ],
+      "prompt": {
+        "en": "Listen. Which Hindi sentence has the same meaning?"
+      },
+      "audio": "I speak a little English. Please be patient.",
+      "options": [
+        "मुझे मदद चाहिए। मेरा फ़ोन काम नहीं कर रहा।",
+        "क्या आप हिंदी बोलते हैं? मैं हिंदी में बेहतर समझा सकता हूँ।",
+        "मैं थोड़ी अंग्रेज़ी बोलता हूँ। कृपया धैर्य रखिए।",
+        "माफ़ कीजिए, मुझे समझ नहीं आया। कृपया समझाइए।"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker said: I speak a little English. Please be patient."
+      }
+    },
+    {
+      "id": "rescue.x.lis-str5",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "rescue.f.just_a_moment"
+      ],
+      "prompt": {
+        "en": "Listen. Which Hindi sentence has the same meaning?"
+      },
+      "audio": "Just a moment, please. I am looking for my ticket.",
+      "options": [
+        "क्या आप मेरी मदद कर सकते हैं? मुझे अपनी सीट नहीं मिल रही।",
+        "मुझे मदद चाहिए। मेरा फ़ोन काम नहीं कर रहा।",
+        "ज़रा रुकिए। मैं अपना टिकट ढूँढ रहा हूँ।",
+        "मैं अंग्रेज़ी सीख रहा हूँ। आपके धैर्य के लिए धन्यवाद।"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker said: Just a moment, please. I am looking for my ticket."
+      }
+    },
+    {
+      "id": "rescue.x.lis-str6",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "rescue.f.im_learning"
+      ],
+      "prompt": {
+        "en": "Listen. Which Hindi sentence has the same meaning?"
+      },
+      "audio": "I'm learning English. Thank you for your patience.",
+      "options": [
+        "मैं अंग्रेज़ी सीख रहा हूँ। आपके धैर्य के लिए धन्यवाद।",
+        "माफ़ कीजिए, मैं सुन नहीं पाया। स्टेशन पर बहुत शोर है।",
+        "माफ़ कीजिए, मुझे समझ नहीं आया। कृपया समझाइए।",
+        "क्या आप मेरी मदद कर सकते हैं? मुझे अपनी सीट नहीं मिल रही।"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker said: I'm learning English. Thank you for your patience."
+      }
+    },
+    {
+      "id": "rescue.x.gra-sup1",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "rescue.v.help",
+        "rescue.f.help_me"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "you",
+        "Can",
+        "me,",
+        "help",
+        "please?"
+      ],
+      "answer": [
+        1,
+        0,
+        3,
+        2,
+        4
+      ],
+      "explain": {
+        "en": "Correct order: Can you help me, please?"
+      }
+    },
+    {
+      "id": "rescue.x.gra-sup2",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "rescue.v.understand",
+        "rescue.f.dont_understand"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "I",
+        "don't",
+        "understand.",
+        "Sorry,"
+      ],
+      "answer": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "explain": {
+        "en": "Correct order: Sorry, I don't understand."
+      }
+    },
+    {
+      "id": "rescue.x.gra-sup3",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "rescue.f.didnt_catch"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "that.",
+        "catch",
+        "Sorry,",
+        "I",
+        "didn't"
+      ],
+      "answer": [
+        2,
+        3,
+        4,
+        1,
+        0
+      ],
+      "explain": {
+        "en": "Correct order: Sorry, I didn't catch that."
+      }
+    },
+    {
+      "id": "rescue.x.gra-cor1",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [
+        "rescue.v.slowly",
+        "rescue.f.speak_slowly"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "please?",
+        "you",
+        "speak",
+        "slowly,",
+        "Can"
+      ],
+      "answer": [
+        4,
+        1,
+        2,
+        3,
+        0
+      ],
+      "explain": {
+        "en": "Correct order: Can you speak slowly, please?"
+      }
+    },
+    {
+      "id": "rescue.x.gra-cor2",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [
+        "rescue.v.slowly"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "speak",
+        "English.",
+        "I",
+        "Please",
+        "slowly.",
+        "am",
+        "learning"
+      ],
+      "answer": [
+        3,
+        0,
+        4,
+        2,
+        5,
+        6,
+        1
+      ],
+      "explain": {
+        "en": "Correct order: Please speak slowly. I am learning English."
+      }
+    },
+    {
+      "id": "rescue.x.gra-cor3",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [
+        "rescue.v.write"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "address",
+        "Can",
+        "you",
+        "here?",
+        "your",
+        "write"
+      ],
+      "answer": [
+        1,
+        2,
+        5,
+        4,
+        0,
+        3
+      ],
+      "explain": {
+        "en": "Correct order: Can you write your address here?"
+      }
+    },
+    {
+      "id": "rescue.x.gra-str1",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "rescue.v.write",
+        "rescue.f.write_down"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "you",
+        "please?",
+        "it",
+        "Can",
+        "write",
+        "down,"
+      ],
+      "answer": [
+        3,
+        0,
+        4,
+        2,
+        5,
+        1
+      ],
+      "explain": {
+        "en": "Correct order: Can you write it down, please?"
+      }
+    },
+    {
+      "id": "rescue.x.gra-str2",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "rescue.v.understand",
+        "rescue.f.dont_understand"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "don't",
+        "Please",
+        "Sorry,",
+        "explain.",
+        "understand.",
+        "I"
+      ],
+      "answer": [
+        2,
+        5,
+        0,
+        4,
+        1,
+        3
+      ],
+      "explain": {
+        "en": "Correct order: Sorry, I don't understand. Please explain."
+      }
+    },
+    {
+      "id": "rescue.x.gra-str3",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "rescue.v.write",
+        "rescue.f.write_down"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "down,",
+        "check",
+        "write",
+        "I",
+        "Can",
+        "will",
+        "please?",
+        "the",
+        "spelling.",
+        "you",
+        "it"
+      ],
+      "answer": [
+        4,
+        9,
+        2,
+        10,
+        0,
+        6,
+        3,
+        5,
+        1,
+        7,
+        8
+      ],
+      "explain": {
+        "en": "Correct order: Can you write it down, please? I will check the spelling."
+      }
+    },
+    {
+      "id": "rescue.x.gra-sup4",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "rescue.v.help",
+        "rescue.f.help_me"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "Can you ___ me, please?",
+      "options": [
+        "help",
+        "to help",
+        "helping"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "After Can you, use the simple verb: help."
+      }
+    },
+    {
+      "id": "rescue.x.gra-sup5",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "rescue.v.understand",
+        "rescue.f.dont_understand"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "Sorry, I ___ understand.",
+      "options": [
+        "don't",
+        "am not",
+        "no"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Say I don't understand."
+      }
+    },
+    {
+      "id": "rescue.x.gra-sup6",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "rescue.v.slowly",
+        "rescue.f.speak_slowly"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "Can you speak ___, please?",
+      "options": [
+        "slowly",
+        "slow",
+        "slower than"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use 'slowly' to say how you speak."
+      }
+    },
+    {
+      "id": "rescue.x.gra-cor4",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [
+        "rescue.v.again",
+        "rescue.f.say_again"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "Can you say that ___, please?",
+      "options": [
+        "again",
+        "first",
+        "now"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'Again' means one more time."
+      }
+    },
+    {
+      "id": "rescue.x.gra-cor5",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [
+        "rescue.v.write",
+        "rescue.v.excuse",
+        "rescue.f.excuse_me"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "Excuse me, can you write it ___, please?",
+      "options": [
+        "down",
+        "on",
+        "in"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'Write it down' means put it on paper."
+      }
+    },
+    {
+      "id": "rescue.x.gra-cor6",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [
+        "rescue.f.didnt_catch"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "Sorry, I ___ catch that.",
+      "options": [
+        "didn't",
+        "don't to",
+        "not"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use didn't for something that just happened."
+      }
+    },
+    {
+      "id": "rescue.x.gra-str4",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "rescue.v.wait"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "Can you ___ here for five minutes, please?",
+      "options": [
+        "wait",
+        "waits",
+        "waiting"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "After Can you, use the simple verb."
+      }
+    },
+    {
+      "id": "rescue.x.gra-str5",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I ___ speak much English.",
+      "options": [
+        "don't",
+        "doesn't",
+        "am not"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use don't with I."
+      }
+    },
+    {
+      "id": "rescue.x.gra-str6",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "Can you ___ me the way to the station?",
+      "options": [
+        "tell",
+        "telling",
+        "to tell"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "After Can you, use the simple verb."
+      }
+    },
+    {
+      "id": "rescue.x.voc-str10",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "rescue.v.problem"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I have a ___ with my ticket. It has the wrong date.",
+      "options": [
+        "problem",
+        "help",
+        "again"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "A problem is something wrong."
+      }
+    },
+    {
+      "id": "rescue.x.voc-str11",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "rescue.v.understand"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I do not ___ this word. What does it mean?",
+      "options": [
+        "understand",
+        "wait",
+        "write"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "To understand is to know the meaning."
+      }
+    },
+    {
+      "id": "rescue.x.gra-str7",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "rescue.v.help",
+        "rescue.f.help_me"
+      ],
+      "prompt": {
+        "en": "Which request is polite and correct?"
+      },
+      "options": [
+        "Can you to help me?",
+        "Can you help me, please?",
+        "You help me please."
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Use Can you + simple verb + please."
+      }
+    },
+    {
+      "id": "rescue.x.gra-str8",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "rescue.v.understand"
+      ],
+      "prompt": {
+        "en": "Which sentence is correct?"
+      },
+      "options": [
+        "I am not understand.",
+        "I no understand.",
+        "I don't understand."
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Use don't before the verb."
+      }
+    }
+  ]
+}

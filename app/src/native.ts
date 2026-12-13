@@ -16,10 +16,3 @@ if (IS_APP) {
     else window.history.back();
   });
 }
-
-/** How to switch a blocked microphone back on: the app has no address bar, a browser has no app settings. */
-export const MIC_BLOCKED_HELP = IS_APP
-  ? 'Open your phone’s Settings, then Apps, Bolo, Permissions, and allow the Microphone. Then come back and try again.'
-  : 'Tap the lock icon in your browser’s address bar, set Microphone to Allow, then try again.';
-/** The same, in one short line. */
-export const MIC_BLOCKED_SHORT = IS_APP ? 'Mic is off. Allow it in Settings, Apps, Bolo, Permissions.' : 'Mic is off. Allow it in your browser settings, then tap again.';

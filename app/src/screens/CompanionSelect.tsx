@@ -5,22 +5,19 @@ import { useNavigate } from 'react-router-dom';
 import { MiniOrb } from '@/components/Orb';
 import { Aurora, Button, Img, Screen, item, spring, stagger } from '@/components/ui';
 import { COMPANIONS, type Companion } from '@/lib/data';
-import { useT, type Key } from '@/lib/i18n';
-import { en } from '@/locales';
+import { useT } from '@/lib/i18n';
+import { useTd } from '@/lib/dataText';
 import { haptic, useStore } from '@/lib/store';
 import { speak, stopSpeaking } from '@/lib/voice';
 import { StepBar } from './parts/OnboardParts';
 
 const GAP = 12;
-/** Phrase-book key for a companion's role or tag; null when there is none. English always shows the lib/data text itself. */
-const roleKey = (id: string) => { const k = `companion.role.${id}`; return k in en ? (k as Key) : null; };
-const tagKey = (tag: string) => { const k = `companion.tag.${tag.toLowerCase().replace(/[^a-z]+/g, '')}`; return k in en ? (k as Key) : null; };
 
 export default function CompanionSelect() {
   const navigate = useNavigate();
   const t = useT();
-  const role = (c: Companion) => { const k = t.lang === 'en' ? null : roleKey(c.id); return k ? t(k) : c.role; };
-  const tagText = (tag: string) => { const k = t.lang === 'en' ? null : tagKey(tag); return k ? t(k) : tag; };
+  const td = useTd();
+  const role = (c: Companion) => td(c.role);
   const set = useStore((s) => s.set);
   const goals = useStore((s) => s.goals);
   const plansOn = useStore((s) => s.plansOn);
@@ -93,7 +90,7 @@ export default function CompanionSelect() {
                       <div className="font-display text-[15px] font-bold text-white/85 mt-1">{role(c)}</div>
                     </div>
                     <div className="flex flex-wrap gap-1.5">
-                      {c.tags.map((tag) => <span key={tag} className="inline-flex items-center h-[30px] px-3 rounded-full bg-white/15 text-[12px] font-display font-extrabold">{tagText(tag)}</span>)}
+                      {c.tags.map((tag) => <span key={tag} className="inline-flex items-center h-[30px] px-3 rounded-full bg-white/15 text-[12px] font-display font-extrabold">{td(tag)}</span>)}
                     </div>
                     <motion.button whileTap={{ scale: 0.97 }} transition={spring} tabIndex={on ? 0 : -1} aria-label={speaking ? t('companion.stop', { name: c.name }) : t('companion.hear', { name: c.name })}
                       onClick={(e) => { e.stopPropagation(); haptic(); if (on) void hear(c); else goTo(i); }}

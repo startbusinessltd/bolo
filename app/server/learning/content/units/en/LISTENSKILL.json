@@ -1,0 +1,5956 @@
+{
+  "schema": "bolo.unit/1",
+  "version": 1,
+  "lang": "en",
+  "code": "LISTENSKILL",
+  "status": "draft",
+  "levelBand": "A2",
+  "title": {
+    "en": "Listening skills, key words and real-world listening",
+    "hi": "सुनने की कला, मुख्य शब्द और असली दुनिया की बातें सुनना"
+  },
+  "canDo": {
+    "en": "I can catch key words in calls and announcements, ask people to repeat or slow down, and tell someone what I heard.",
+    "hi": "मैं फ़ोन कॉल और घोषणाओं में मुख्य शब्द पकड़ सकता/सकती हूँ, दोबारा या धीरे बोलने को कह सकता/सकती हूँ और जो सुना वह किसी को बता सकता/सकती हूँ।"
+  },
+  "sets": [
+    {
+      "key": "keywords",
+      "title": {
+        "en": "Catching key words and asking for repeats"
+      },
+      "itemIds": [
+        "listenskill.v.keyword",
+        "listenskill.v.gist",
+        "listenskill.v.detail",
+        "listenskill.v.repeat",
+        "listenskill.v.spell",
+        "listenskill.v.message",
+        "listenskill.v.reminder",
+        "listenskill.v.clearly",
+        "listenskill.ph.ask_repeat",
+        "listenskill.ph.speak_slowly",
+        "listenskill.ph.spell_that",
+        "listenskill.ph.fifteen_fifty",
+        "listenskill.ph.not_catch"
+      ],
+      "patternIds": [
+        "listenskill.p.stressed_words"
+      ]
+    },
+    {
+      "key": "lab",
+      "title": {
+        "en": "Listening lab: calls, clinics and announcements"
+      },
+      "itemIds": [
+        "listenskill.v.announcement",
+        "listenskill.v.voicemail",
+        "listenskill.v.gate",
+        "listenskill.v.schedule",
+        "listenskill.v.caller",
+        "listenskill.v.message",
+        "listenskill.v.reminder",
+        "listenskill.v.mention",
+        "listenskill.ph.check_understood",
+        "listenskill.ph.do_you_mean",
+        "listenskill.ph.line_not_clear",
+        "listenskill.ph.take_message",
+        "listenskill.ph.call_back",
+        "listenskill.ph.hold_on"
+      ],
+      "patternIds": [
+        "listenskill.p.stressed_words",
+        "listenskill.p.reported_said"
+      ]
+    },
+    {
+      "key": "real",
+      "title": {
+        "en": "Real-world listening: news, clips and reported speech"
+      },
+      "itemIds": [
+        "listenskill.v.headline",
+        "listenskill.v.forecast",
+        "listenskill.v.mention",
+        "listenskill.v.detail",
+        "listenskill.v.gist",
+        "listenskill.v.announcement",
+        "listenskill.v.caller",
+        "listenskill.ph.he_said_that",
+        "listenskill.ph.she_told_me",
+        "listenskill.ph.check_understood",
+        "listenskill.ph.do_you_mean",
+        "listenskill.ph.not_catch"
+      ],
+      "patternIds": [
+        "listenskill.p.reported_said",
+        "listenskill.p.stressed_words"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "listenskill.v.keyword",
+      "type": "word",
+      "text": "key word",
+      "pos": "noun",
+      "gloss": "an important word that carries the meaning",
+      "meanings": {
+        "hi": "मुख्य शब्द"
+      },
+      "examples": [
+        {
+          "text": "Listen for the key words: platform, six and late.",
+          "meanings": {
+            "hi": "मुख्य शब्द सुनिए: platform, six और late।"
+          }
+        },
+        {
+          "text": "In a phone message, the key words are often the time and the place.",
+          "meanings": {
+            "hi": "फ़ोन संदेश में मुख्य शब्द अक्सर समय और जगह होते हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "listenskill.v.gist",
+      "type": "word",
+      "text": "gist",
+      "pos": "noun",
+      "gloss": "the main idea of something",
+      "meanings": {
+        "hi": "मुख्य बात, सार"
+      },
+      "examples": [
+        {
+          "text": "I did not understand every word, but I got the gist.",
+          "meanings": {
+            "hi": "मुझे हर शब्द समझ नहीं आया, पर मैं सार समझ गया।"
+          }
+        },
+        {
+          "text": "First listen for the gist, then listen again for the details.",
+          "meanings": {
+            "hi": "पहले सार के लिए सुनिए, फिर ब्योरे के लिए दोबारा सुनिए।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "listenskill.v.detail",
+      "type": "word",
+      "text": "detail",
+      "pos": "noun",
+      "gloss": "one small piece of information",
+      "meanings": {
+        "hi": "ब्योरा, विवरण"
+      },
+      "examples": [
+        {
+          "text": "The caller gave every detail about the delivery.",
+          "meanings": {
+            "hi": "फ़ोन करने वाले ने डिलीवरी का हर ब्योरा दिया।"
+          }
+        },
+        {
+          "text": "I missed one detail: the time of the meeting.",
+          "meanings": {
+            "hi": "मुझसे एक ब्योरा छूट गया: मीटिंग का समय।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "listenskill.v.repeat",
+      "type": "word",
+      "text": "repeat",
+      "pos": "verb",
+      "gloss": "to say something again",
+      "meanings": {
+        "hi": "दोहराना"
+      },
+      "examples": [
+        {
+          "text": "Please repeat the last number slowly.",
+          "meanings": {
+            "hi": "कृपया आख़िरी नंबर धीरे से दोहराइए।"
+          }
+        },
+        {
+          "text": "The announcer will repeat the message in Hindi.",
+          "meanings": {
+            "hi": "घोषणा करने वाला संदेश हिंदी में दोहराएगा।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "listenskill.v.spell",
+      "type": "word",
+      "text": "spell",
+      "pos": "verb",
+      "gloss": "to say the letters of a word",
+      "meanings": {
+        "hi": "अक्षर बोलकर बताना"
+      },
+      "examples": [
+        {
+          "text": "Could you spell your surname for me?",
+          "meanings": {
+            "hi": "क्या आप मेरे लिए अपना उपनाम अक्षर बोलकर बता सकते हैं?"
+          }
+        },
+        {
+          "text": "I always spell my name aloud on the phone.",
+          "meanings": {
+            "hi": "मैं फ़ोन पर हमेशा अपना नाम अक्षर बोलकर बताता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "listenskill.v.message",
+      "type": "word",
+      "text": "message",
+      "pos": "noun",
+      "gloss": "words you leave for another person",
+      "meanings": {
+        "hi": "संदेश"
+      },
+      "examples": [
+        {
+          "text": "There is a message for you at the front desk.",
+          "meanings": {
+            "hi": "रिसेप्शन पर आपके लिए एक संदेश है।"
+          }
+        },
+        {
+          "text": "She left a short message on my phone.",
+          "meanings": {
+            "hi": "उसने मेरे फ़ोन पर एक छोटा संदेश छोड़ा।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "listenskill.v.reminder",
+      "type": "word",
+      "text": "reminder",
+      "pos": "noun",
+      "gloss": "a note that helps you remember",
+      "meanings": {
+        "hi": "याद दिलाने वाला संदेश"
+      },
+      "examples": [
+        {
+          "text": "I got a reminder about my clinic visit.",
+          "meanings": {
+            "hi": "मुझे क्लिनिक जाने का याद दिलाने वाला संदेश मिला।"
+          }
+        },
+        {
+          "text": "The reminder said: bring your old reports tomorrow.",
+          "meanings": {
+            "hi": "उस संदेश में लिखा था: कल अपनी पुरानी रिपोर्टें लाइए।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "listenskill.v.clearly",
+      "type": "word",
+      "text": "clearly",
+      "pos": "adverb",
+      "gloss": "in a way that is easy to understand",
+      "meanings": {
+        "hi": "साफ़-साफ़"
+      },
+      "examples": [
+        {
+          "text": "Please say your address clearly.",
+          "meanings": {
+            "hi": "कृपया अपना पता साफ़-साफ़ बोलिए।"
+          }
+        },
+        {
+          "text": "The teacher speaks slowly and clearly in class.",
+          "meanings": {
+            "hi": "शिक्षक कक्षा में धीरे और साफ़-साफ़ बोलते हैं।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "listenskill.v.announcement",
+      "type": "word",
+      "text": "announcement",
+      "pos": "noun",
+      "gloss": "a public message given aloud",
+      "meanings": {
+        "hi": "घोषणा"
+      },
+      "examples": [
+        {
+          "text": "I could not hear the announcement at the busy station.",
+          "meanings": {
+            "hi": "भीड़ वाले स्टेशन पर मुझे घोषणा सुनाई नहीं दी।"
+          }
+        },
+        {
+          "text": "The announcement said that gate six had changed.",
+          "meanings": {
+            "hi": "घोषणा में कहा गया कि छह नंबर गेट बदल गया है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "listenskill.v.voicemail",
+      "type": "word",
+      "text": "voicemail",
+      "pos": "noun",
+      "gloss": "a phone message you listen to later",
+      "meanings": {
+        "hi": "वॉइसमेल, रिकॉर्ड किया हुआ फ़ोन संदेश"
+      },
+      "examples": [
+        {
+          "text": "I have two new voicemails from my manager.",
+          "meanings": {
+            "hi": "मेरे पास मैनेजर के दो नए वॉइसमेल हैं।"
+          }
+        },
+        {
+          "text": "Listen to the voicemail twice before you call back.",
+          "meanings": {
+            "hi": "वापस फ़ोन करने से पहले वॉइसमेल दो बार सुनिए।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "listenskill.v.gate",
+      "type": "word",
+      "text": "gate",
+      "pos": "noun",
+      "gloss": "the door where you board a plane",
+      "meanings": {
+        "hi": "गेट"
+      },
+      "examples": [
+        {
+          "text": "Please go to gate twelve for the Chennai flight.",
+          "meanings": {
+            "hi": "कृपया चेन्नई की उड़ान के लिए बारह नंबर गेट पर जाइए।"
+          }
+        },
+        {
+          "text": "The gate closes forty minutes before departure.",
+          "meanings": {
+            "hi": "गेट प्रस्थान से चालीस मिनट पहले बंद हो जाता है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "listenskill.v.schedule",
+      "type": "word",
+      "text": "schedule",
+      "pos": "noun",
+      "gloss": "a list of times for things to happen",
+      "meanings": {
+        "hi": "समय-सारणी"
+      },
+      "examples": [
+        {
+          "text": "The new bus schedule starts on Monday.",
+          "meanings": {
+            "hi": "नई बस समय-सारणी सोमवार से शुरू होती है।"
+          }
+        },
+        {
+          "text": "Please check the exam schedule on the notice board.",
+          "meanings": {
+            "hi": "कृपया सूचना-पट्ट पर परीक्षा की समय-सारणी देखिए।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "listenskill.v.caller",
+      "type": "word",
+      "text": "caller",
+      "pos": "noun",
+      "gloss": "the person who is phoning you",
+      "meanings": {
+        "hi": "फ़ोन करने वाला"
+      },
+      "examples": [
+        {
+          "text": "The caller asked for the manager.",
+          "meanings": {
+            "hi": "फ़ोन करने वाले ने मैनेजर के बारे में पूछा।"
+          }
+        },
+        {
+          "text": "I could not hear the caller because of the noise.",
+          "meanings": {
+            "hi": "शोर की वजह से मैं फ़ोन करने वाले को सुन नहीं पाया।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "listenskill.v.headline",
+      "type": "word",
+      "text": "headline",
+      "pos": "noun",
+      "gloss": "the title of a news story",
+      "meanings": {
+        "hi": "मुख्य समाचार, शीर्षक"
+      },
+      "examples": [
+        {
+          "text": "The headline says that the metro will open next week.",
+          "meanings": {
+            "hi": "शीर्षक कहता है कि मेट्रो अगले हफ़्ते खुलेगी।"
+          }
+        },
+        {
+          "text": "I read only the headlines on my phone this morning.",
+          "meanings": {
+            "hi": "मैंने आज सुबह फ़ोन पर सिर्फ़ मुख्य समाचार पढ़े।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "listenskill.v.forecast",
+      "type": "word",
+      "text": "forecast",
+      "pos": "noun",
+      "gloss": "a report about the weather tomorrow",
+      "meanings": {
+        "hi": "पूर्वानुमान"
+      },
+      "examples": [
+        {
+          "text": "The forecast says heavy rain tomorrow.",
+          "meanings": {
+            "hi": "पूर्वानुमान के अनुसार कल भारी बारिश होगी।"
+          }
+        },
+        {
+          "text": "According to the forecast, it will be hot and dry all week.",
+          "meanings": {
+            "hi": "पूर्वानुमान के अनुसार पूरे हफ़्ते गर्म और सूखा मौसम रहेगा।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "listenskill.v.mention",
+      "type": "word",
+      "text": "mention",
+      "pos": "verb",
+      "gloss": "to say something briefly",
+      "meanings": {
+        "hi": "ज़िक्र करना"
+      },
+      "examples": [
+        {
+          "text": "The doctor did not mention any side effects.",
+          "meanings": {
+            "hi": "डॉक्टर ने किसी दुष्प्रभाव का ज़िक्र नहीं किया।"
+          }
+        },
+        {
+          "text": "She mentioned that the shop closes early on Sundays.",
+          "meanings": {
+            "hi": "उसने बताया कि रविवार को दुकान जल्दी बंद हो जाती है।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "listenskill.ph.ask_repeat",
+      "type": "phrase",
+      "text": "Could you repeat that, please?",
+      "pos": "phrase",
+      "gloss": "ask someone to say it again",
+      "meanings": {
+        "hi": "क्या आप कृपया दोबारा बोल सकते हैं?"
+      },
+      "examples": [
+        {
+          "text": "Sorry, the network is bad. Could you repeat that, please?",
+          "meanings": {
+            "hi": "माफ़ कीजिए, नेटवर्क ख़राब है। क्या आप कृपया दोबारा बोल सकते हैं?"
+          }
+        },
+        {
+          "text": "I missed the platform number. Could you repeat that, please?",
+          "meanings": {
+            "hi": "मुझसे प्लेटफ़ॉर्म नंबर छूट गया। क्या आप कृपया दोबारा बोल सकते हैं?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "listenskill.ph.speak_slowly",
+      "type": "phrase",
+      "text": "Could you speak more slowly?",
+      "pos": "phrase",
+      "gloss": "ask someone to talk slower",
+      "meanings": {
+        "hi": "क्या आप थोड़ा धीरे बोल सकते हैं?"
+      },
+      "examples": [
+        {
+          "text": "You are speaking very fast. Could you speak more slowly?",
+          "meanings": {
+            "hi": "आप बहुत तेज़ बोल रहे हैं। क्या आप थोड़ा धीरे बोल सकते हैं?"
+          }
+        },
+        {
+          "text": "Could you speak more slowly? I am writing down the address.",
+          "meanings": {
+            "hi": "क्या आप थोड़ा धीरे बोल सकते हैं? मैं पता लिख रहा हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "listenskill.ph.spell_that",
+      "type": "phrase",
+      "text": "Could you spell that, please?",
+      "pos": "phrase",
+      "gloss": "ask for the letters of a word",
+      "meanings": {
+        "hi": "क्या आप इसकी स्पेलिंग बता सकते हैं?"
+      },
+      "examples": [
+        {
+          "text": "I do not know this street name. Could you spell that, please?",
+          "meanings": {
+            "hi": "मुझे इस सड़क का नाम नहीं पता। क्या आप इसकी स्पेलिंग बता सकते हैं?"
+          }
+        },
+        {
+          "text": "Could you spell that, please? I want to write it correctly.",
+          "meanings": {
+            "hi": "क्या आप इसकी स्पेलिंग बता सकते हैं? मैं इसे सही लिखना चाहता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "listenskill.ph.fifteen_fifty",
+      "type": "phrase",
+      "text": "Did you say fifteen or fifty?",
+      "pos": "phrase",
+      "gloss": "check a number that sounds alike",
+      "meanings": {
+        "hi": "क्या आपने पंद्रह कहा या पचास?"
+      },
+      "examples": [
+        {
+          "text": "The fee sounds high. Did you say fifteen or fifty?",
+          "meanings": {
+            "hi": "फ़ीस ज़्यादा लग रही है। क्या आपने पंद्रह कहा या पचास?"
+          }
+        },
+        {
+          "text": "Did you say fifteen or fifty? The line is not clear.",
+          "meanings": {
+            "hi": "क्या आपने पंद्रह कहा या पचास? लाइन साफ़ नहीं है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "listenskill.ph.check_understood",
+      "type": "phrase",
+      "text": "Let me check I understood.",
+      "pos": "phrase",
+      "gloss": "say you will confirm your understanding",
+      "meanings": {
+        "hi": "मुझे पक्का कर लेने दीजिए कि मैं समझा।"
+      },
+      "examples": [
+        {
+          "text": "Let me check I understood: the class starts at nine.",
+          "meanings": {
+            "hi": "मुझे पक्का कर लेने दीजिए कि मैं समझा: क्लास नौ बजे शुरू होती है।"
+          }
+        },
+        {
+          "text": "Let me check I understood. You want the report by Friday, right?",
+          "meanings": {
+            "hi": "मुझे पक्का कर लेने दीजिए कि मैं समझा। आपको रिपोर्ट शुक्रवार तक चाहिए, है ना?"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "listenskill.ph.do_you_mean",
+      "type": "phrase",
+      "text": "Do you mean",
+      "pos": "phrase",
+      "gloss": "ask if you understood someone's idea",
+      "meanings": {
+        "hi": "क्या आपका मतलब है"
+      },
+      "examples": [
+        {
+          "text": "Do you mean the morning train or the night train?",
+          "meanings": {
+            "hi": "क्या आपका मतलब सुबह की ट्रेन से है या रात की?"
+          }
+        },
+        {
+          "text": "Do you mean that the office is closed tomorrow?",
+          "meanings": {
+            "hi": "क्या आपका मतलब है कि कल दफ़्तर बंद है?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "listenskill.ph.not_catch",
+      "type": "phrase",
+      "text": "I didn't catch the last part.",
+      "pos": "phrase",
+      "gloss": "say you missed the end",
+      "meanings": {
+        "hi": "मैं आख़िरी हिस्सा नहीं सुन पाया।"
+      },
+      "examples": [
+        {
+          "text": "Sorry, I didn't catch the last part. What time did you say?",
+          "meanings": {
+            "hi": "माफ़ कीजिए, मैं आख़िरी हिस्सा नहीं सुन पाया। आपने कितने बजे कहा?"
+          }
+        },
+        {
+          "text": "The line was noisy, so I didn't catch the last part.",
+          "meanings": {
+            "hi": "लाइन में शोर था, इसलिए मैं आख़िरी हिस्सा नहीं सुन पाया।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "listenskill.ph.line_not_clear",
+      "type": "phrase",
+      "text": "The line is not clear.",
+      "pos": "phrase",
+      "gloss": "say you cannot hear well on the phone",
+      "meanings": {
+        "hi": "लाइन साफ़ नहीं है।"
+      },
+      "examples": [
+        {
+          "text": "The line is not clear. I will call you again.",
+          "meanings": {
+            "hi": "लाइन साफ़ नहीं है। मैं आपको दोबारा फ़ोन करता हूँ।"
+          }
+        },
+        {
+          "text": "Hello? The line is not clear. Can you hear me?",
+          "meanings": {
+            "hi": "हैलो? लाइन साफ़ नहीं है। क्या आपको मेरी आवाज़ आ रही है?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "listenskill.ph.take_message",
+      "type": "phrase",
+      "text": "Can I take a message?",
+      "pos": "phrase",
+      "gloss": "offer to write what someone wants to say",
+      "meanings": {
+        "hi": "क्या मैं कोई संदेश ले सकता/सकती हूँ?"
+      },
+      "examples": [
+        {
+          "text": "He is in a meeting. Can I take a message?",
+          "meanings": {
+            "hi": "वे मीटिंग में हैं। क्या मैं कोई संदेश ले सकता हूँ?"
+          }
+        },
+        {
+          "text": "Mr Rao is not here. Can I take a message for him?",
+          "meanings": {
+            "hi": "राव साहब यहाँ नहीं हैं। क्या मैं उनके लिए कोई संदेश ले सकता हूँ?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "listenskill.ph.call_back",
+      "type": "phrase",
+      "text": "I'll call you back.",
+      "pos": "phrase",
+      "gloss": "promise to phone again later",
+      "meanings": {
+        "hi": "मैं आपको वापस फ़ोन करूँगा/करूँगी।"
+      },
+      "examples": [
+        {
+          "text": "I am driving now. I'll call you back in ten minutes.",
+          "meanings": {
+            "hi": "मैं अभी गाड़ी चला रहा हूँ। मैं दस मिनट में आपको वापस फ़ोन करूँगा।"
+          }
+        },
+        {
+          "text": "I'll call you back after the meeting finishes.",
+          "meanings": {
+            "hi": "मीटिंग ख़त्म होने के बाद मैं आपको वापस फ़ोन करूँगा।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "listenskill.ph.hold_on",
+      "type": "phrase",
+      "text": "Please hold on a moment.",
+      "pos": "phrase",
+      "gloss": "ask someone to wait on the phone",
+      "meanings": {
+        "hi": "कृपया एक मिनट रुकिए।"
+      },
+      "examples": [
+        {
+          "text": "Please hold on a moment. I will find the file.",
+          "meanings": {
+            "hi": "कृपया एक मिनट रुकिए। मैं फ़ाइल ढूँढ लेता हूँ।"
+          }
+        },
+        {
+          "text": "Please hold on a moment while I check the schedule.",
+          "meanings": {
+            "hi": "मैं समय-सारणी देख लूँ, तब तक कृपया एक मिनट रुकिए।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "listenskill.ph.he_said_that",
+      "type": "phrase",
+      "text": "He said that",
+      "pos": "phrase",
+      "gloss": "start telling what a man said",
+      "meanings": {
+        "hi": "उसने कहा कि"
+      },
+      "examples": [
+        {
+          "text": "He said that the meeting would start at ten.",
+          "meanings": {
+            "hi": "उसने कहा कि मीटिंग दस बजे शुरू होगी।"
+          }
+        },
+        {
+          "text": "He said that he had sent the voicemail yesterday.",
+          "meanings": {
+            "hi": "उसने कहा कि उसने कल वॉइसमेल भेजा था।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "listenskill.ph.she_told_me",
+      "type": "phrase",
+      "text": "She told me that",
+      "pos": "phrase",
+      "gloss": "start telling what a woman said to you",
+      "meanings": {
+        "hi": "उसने मुझे बताया कि"
+      },
+      "examples": [
+        {
+          "text": "She told me that she would be late.",
+          "meanings": {
+            "hi": "उसने मुझे बताया कि वह देर से आएगी।"
+          }
+        },
+        {
+          "text": "She told me that the clinic opens at nine.",
+          "meanings": {
+            "hi": "उसने मुझे बताया कि क्लिनिक नौ बजे खुलता है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    }
+  ],
+  "patterns": [
+    {
+      "id": "listenskill.p.stressed_words",
+      "title": {
+        "en": "Listen for the stressed key words"
+      },
+      "formula": "Stressed words: names, numbers, main verbs, negatives",
+      "explain": {
+        "en": "English speakers say the important words louder and longer: names, numbers, main verbs and \"not\". Listen for these first and guess the rest.",
+        "hi": "अंग्रेज़ी बोलने वाले ज़रूरी शब्द (नाम, संख्या, मुख्य क्रिया और \"not\") ज़्यादा ज़ोर और लंबाई से बोलते हैं। पहले इन्हें सुनिए, बाक़ी का अंदाज़ा लगाइए।"
+      },
+      "examples": [
+        {
+          "text": "The train leaves at SIX, not SEVEN.",
+          "meanings": {
+            "hi": "ट्रेन छह बजे जाती है, सात बजे नहीं।"
+          }
+        },
+        {
+          "text": "Please CALL me BACK after FIVE.",
+          "meanings": {
+            "hi": "कृपया पाँच बजे के बाद मुझे वापस फ़ोन कीजिए।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "sound.final_consonants"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I heard: the train leaves at seven. (missed \"not\")",
+          "right": "The train leaves at six, not seven."
+        }
+      ]
+    },
+    {
+      "id": "listenskill.p.reported_said",
+      "title": {
+        "en": "Telling what someone said"
+      },
+      "formula": "He said that + clause / She told me that + clause",
+      "explain": {
+        "en": "Use \"said that\" or \"told me that\" to repeat a message. After \"told\", add the person (told me). The verb often moves one step back: will becomes would, is becomes was.",
+        "hi": "किसी की बात दोहराने के लिए \"said that\" या \"told me that\" लगाइए। \"told\" के बाद व्यक्ति आता है (told me)। क्रिया अक्सर एक क़दम पीछे जाती है: will → would, is → was।"
+      },
+      "examples": [
+        {
+          "text": "Ravi said that the bus would be late.",
+          "meanings": {
+            "hi": "रवि ने कहा कि बस देर से आएगी।"
+          }
+        },
+        {
+          "text": "She told me that she was waiting outside.",
+          "meanings": {
+            "hi": "उसने मुझे बताया कि वह बाहर इंतज़ार कर रही थी।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.tense_mix",
+        "gram.prepositions"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "He said me that he is late.",
+          "right": "He told me that he was late."
+        },
+        {
+          "wrong": "She told that she would come.",
+          "right": "She said that she would come."
+        }
+      ]
+    }
+  ],
+  "listening": [
+    {
+      "id": "listenskill.l.clinic_appointment",
+      "title": {
+        "en": "Booking a clinic appointment"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Good morning, Sunrise Clinic. How can I help you?"
+        },
+        {
+          "speaker": "B",
+          "text": "Hello, I would like an appointment with the doctor, please."
+        },
+        {
+          "speaker": "A",
+          "text": "Certainly. We have Tuesday at half past four or Thursday at eleven."
+        },
+        {
+          "speaker": "B",
+          "text": "Tuesday is fine. Could you spell the doctor's surname for me?"
+        },
+        {
+          "speaker": "A",
+          "text": "Yes, it is R-A-O. Your name, please?"
+        },
+        {
+          "speaker": "B",
+          "text": "Kavita Nair. Please bring your old reports with you."
+        },
+        {
+          "speaker": "A",
+          "text": "Thank you. We will send you a reminder message the day before."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "listenskill.l.clinic_appointment.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "When is the appointment?"
+          },
+          "options": [
+            "Tuesday at 4:30",
+            "Thursday at 11:00",
+            "Tuesday at 11:00"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "listenskill.l.clinic_appointment.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What should the patient bring?"
+          },
+          "options": [
+            "Her old reports",
+            "Her ID card",
+            "A photo"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "listenskill.l.clinic_appointment.q3",
+          "type": "tf",
+          "tier": "stretch",
+          "prompt": {
+            "en": "The clinic will phone her the day before."
+          },
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "listenskill.l.railway_announcement",
+      "title": {
+        "en": "A railway announcement"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "May I have your attention, please? The train to Lucknow, which was to leave from platform three,"
+        },
+        {
+          "speaker": "A",
+          "text": "will now leave from platform seven at six forty-five."
+        },
+        {
+          "speaker": "A",
+          "text": "Passengers are requested to use the foot bridge and not to cross the tracks."
+        },
+        {
+          "speaker": "A",
+          "text": "We are sorry for the change. Thank you for your patience."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "listenskill.l.railway_announcement.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Which platform will the train leave from?"
+          },
+          "options": [
+            "Seven",
+            "Three",
+            "Six"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "listenskill.l.railway_announcement.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What time will the train leave?"
+          },
+          "options": [
+            "6:45",
+            "6:15",
+            "7:45"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "listenskill.l.railway_announcement.q3",
+          "type": "gist",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What is the announcement mainly about?"
+          },
+          "options": [
+            "A platform change",
+            "A cancelled train",
+            "A ticket price"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "listenskill.l.airport_gate",
+      "title": {
+        "en": "A gate change at the airport"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Attention, passengers for flight to Chennai."
+        },
+        {
+          "speaker": "A",
+          "text": "The boarding gate has changed from gate two to gate twelve."
+        },
+        {
+          "speaker": "A",
+          "text": "Boarding will begin in twenty minutes."
+        },
+        {
+          "speaker": "A",
+          "text": "Please keep your boarding pass and ID ready."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "listenskill.l.airport_gate.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Which gate is the new one?"
+          },
+          "options": [
+            "12",
+            "2",
+            "22"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "listenskill.l.airport_gate.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "When will boarding begin?"
+          },
+          "options": [
+            "In 20 minutes",
+            "In 2 minutes",
+            "In 12 minutes"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "listenskill.l.airport_gate.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What should passengers have ready?"
+          },
+          "options": [
+            "Boarding pass and ID",
+            "Ticket money",
+            "Luggage tags only"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "listenskill.l.voicemail_delay",
+      "title": {
+        "en": "A voicemail about a delay"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Hi, this is Anil from the delivery office. It is about ten in the morning."
+        },
+        {
+          "speaker": "A",
+          "text": "Your parcel will not come today because of heavy traffic near the market."
+        },
+        {
+          "speaker": "A",
+          "text": "We will deliver it tomorrow between two and four in the afternoon."
+        },
+        {
+          "speaker": "A",
+          "text": "Please keep your phone on. Call me back on this number if you are not at home."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "listenskill.l.voicemail_delay.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "When will the parcel come?"
+          },
+          "options": [
+            "Tomorrow",
+            "Today at ten",
+            "Next week"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "listenskill.l.voicemail_delay.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "Why is the parcel late?"
+          },
+          "options": [
+            "Heavy traffic",
+            "Rain",
+            "A strike"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "listenskill.l.voicemail_delay.q3",
+          "type": "tf",
+          "tier": "stretch",
+          "prompt": {
+            "en": "The caller wants you to switch your phone off."
+          },
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "listenskill.l.voicemail_dentist",
+      "title": {
+        "en": "A voicemail from a dentist"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Hello Meena, this is the dental clinic. We need to move your appointment."
+        },
+        {
+          "speaker": "A",
+          "text": "The doctor is not well on Friday, so we can see you on Saturday at ten."
+        },
+        {
+          "speaker": "A",
+          "text": "If Saturday is not good for you, please call us before five today."
+        },
+        {
+          "speaker": "A",
+          "text": "The clinic number is on the card. Thank you, and sorry for the trouble."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "listenskill.l.voicemail_dentist.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Who is the message for?"
+          },
+          "options": [
+            "Meena",
+            "Anil",
+            "Ravi"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "listenskill.l.voicemail_dentist.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "When is the new appointment?"
+          },
+          "options": [
+            "Saturday at 10",
+            "Friday at 10",
+            "Saturday at 5"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "listenskill.l.voicemail_dentist.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What should Meena do if Saturday is not good?"
+          },
+          "options": [
+            "Call before five today",
+            "Come on Friday",
+            "Wait for another message"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "listenskill.l.phone_message_office",
+      "title": {
+        "en": "Taking a message at the office"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Hello, is Mr Sinha there, please?"
+        },
+        {
+          "speaker": "B",
+          "text": "He is in a meeting right now. Can I take a message?"
+        },
+        {
+          "speaker": "A",
+          "text": "Yes. Please tell him that the booking reference is B-K-seven-two-nine."
+        },
+        {
+          "speaker": "B",
+          "text": "B-K-seven-two-nine. Is that correct?"
+        },
+        {
+          "speaker": "A",
+          "text": "Yes. And he should call me back before lunch."
+        },
+        {
+          "speaker": "B",
+          "text": "Sure. Could you spell your name for me?"
+        },
+        {
+          "speaker": "A",
+          "text": "It is Sunita, S-U-N-I-T-A."
+        },
+        {
+          "speaker": "B",
+          "text": "Thank you. I will give him your message."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "listenskill.l.phone_message_office.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Why can Mr Sinha not speak?"
+          },
+          "options": [
+            "He is in a meeting.",
+            "He is on leave.",
+            "He is at lunch."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "listenskill.l.phone_message_office.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What is the booking reference?"
+          },
+          "options": [
+            "BK729",
+            "BK792",
+            "PK729"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "listenskill.l.phone_message_office.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "When should he call back?"
+          },
+          "options": [
+            "Before lunch",
+            "After lunch",
+            "Tomorrow morning"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "listenskill.l.mall_announcement",
+      "title": {
+        "en": "A shop announcement"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Good evening, shoppers. Our festival sale ends today at nine o'clock."
+        },
+        {
+          "speaker": "A",
+          "text": "Shirts are at half price on the second floor."
+        },
+        {
+          "speaker": "A",
+          "text": "Please pay at the counter on the ground floor or use UPI."
+        },
+        {
+          "speaker": "A",
+          "text": "A boy named Rohan is waiting at the information desk. His mother, please come to the desk."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "listenskill.l.mall_announcement.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "When does the sale end?"
+          },
+          "options": [
+            "At 9 tonight",
+            "At 6 tonight",
+            "Tomorrow"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "listenskill.l.mall_announcement.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What is half price?"
+          },
+          "options": [
+            "Shirts",
+            "Shoes",
+            "Bags"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "listenskill.l.mall_announcement.q3",
+          "type": "gist",
+          "tier": "stretch",
+          "prompt": {
+            "en": "Who is waiting at the information desk?"
+          },
+          "options": [
+            "A boy waiting for his mother",
+            "A shop worker",
+            "A lost wallet"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "listenskill.l.weather_news",
+      "title": {
+        "en": "The weather news"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Good morning. Here is the weather for the city."
+        },
+        {
+          "speaker": "A",
+          "text": "Today will be hot and dry, with a high of thirty-eight degrees."
+        },
+        {
+          "speaker": "A",
+          "text": "Tomorrow, clouds will arrive in the afternoon, and there may be light rain in the evening."
+        },
+        {
+          "speaker": "A",
+          "text": "The weekend will be cooler, so it is a good time for a family trip."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "listenskill.l.weather_news.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "What will today be like?"
+          },
+          "options": [
+            "Hot and dry",
+            "Cold and wet",
+            "Windy and cool"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "listenskill.l.weather_news.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "When may it rain?"
+          },
+          "options": [
+            "Tomorrow evening",
+            "Today morning",
+            "Sunday night"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "listenskill.l.weather_news.q3",
+          "type": "gist",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What does the reporter suggest for the weekend?"
+          },
+          "options": [
+            "A family trip",
+            "Staying at home",
+            "An early exam"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "listenskill.l.metro_news",
+      "title": {
+        "en": "A news clip about the metro"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "The new metro line in the city will open next Monday, officials said."
+        },
+        {
+          "speaker": "A",
+          "text": "The first train will leave at six in the morning from the main station."
+        },
+        {
+          "speaker": "A",
+          "text": "Tickets will cost between ten and forty rupees, and students will get a discount."
+        },
+        {
+          "speaker": "A",
+          "text": "The officials added that more trains will run during office hours."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "listenskill.l.metro_news.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "When will the line open?"
+          },
+          "options": [
+            "Next Monday",
+            "Next Friday",
+            "Today"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "listenskill.l.metro_news.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "Who will get a discount?"
+          },
+          "options": [
+            "Students",
+            "Teachers",
+            "Drivers"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "listenskill.l.metro_news.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What will happen during office hours?"
+          },
+          "options": [
+            "More trains will run.",
+            "Tickets will be free.",
+            "The line will close."
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "listenskill.l.boss_meeting_reported",
+      "title": {
+        "en": "He said that the meeting is moved"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Did you speak to the manager about tomorrow?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes. He said that the meeting would start at ten, not nine."
+        },
+        {
+          "speaker": "A",
+          "text": "Did he say anything about the report?"
+        },
+        {
+          "speaker": "B",
+          "text": "He told me that I should send it before the meeting."
+        },
+        {
+          "speaker": "A",
+          "text": "Okay. And who will join?"
+        },
+        {
+          "speaker": "B",
+          "text": "He said that two people from the Pune office would join online."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "listenskill.l.boss_meeting_reported.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "What time will the meeting start?"
+          },
+          "options": [
+            "Ten",
+            "Nine",
+            "Eleven"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "listenskill.l.boss_meeting_reported.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What must B do?"
+          },
+          "options": [
+            "Send the report before the meeting",
+            "Call the Pune office",
+            "Book a room"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "listenskill.l.boss_meeting_reported.q3",
+          "type": "tf",
+          "tier": "stretch",
+          "prompt": {
+            "en": "The manager said that three people would join in person."
+          },
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "listenskill.l.friend_late_reported",
+      "title": {
+        "en": "She told me that she would be late"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Where is Priya? The class starts in ten minutes."
+        },
+        {
+          "speaker": "B",
+          "text": "She called me. She told me that her bus had broken down."
+        },
+        {
+          "speaker": "A",
+          "text": "Oh no. Did she say when she would arrive?"
+        },
+        {
+          "speaker": "B",
+          "text": "She said that she would take an auto and reach by half past nine."
+        },
+        {
+          "speaker": "A",
+          "text": "Then we can start without her and share the notes later."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "listenskill.l.friend_late_reported.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Why is Priya late?"
+          },
+          "options": [
+            "Her bus broke down.",
+            "She is ill.",
+            "She forgot the class."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "listenskill.l.friend_late_reported.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "How will she come?"
+          },
+          "options": [
+            "By auto",
+            "By train",
+            "On foot"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "listenskill.l.friend_late_reported.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What will A do?"
+          },
+          "options": [
+            "Start without her and share notes later",
+            "Cancel the class",
+            "Wait one hour"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "listenskill.l.college_notice",
+      "title": {
+        "en": "A college notice read aloud"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Attention, students of the second year."
+        },
+        {
+          "speaker": "A",
+          "text": "The mid-term exam schedule is on the notice board."
+        },
+        {
+          "speaker": "A",
+          "text": "The English paper will be on Monday at ten, and the maths paper on Wednesday at two."
+        },
+        {
+          "speaker": "A",
+          "text": "Please bring your ID card. Students without ID cards will not be allowed inside."
+        },
+        {
+          "speaker": "A",
+          "text": "If you have any problem, meet the exam office before Friday."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "listenskill.l.college_notice.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "When is the English paper?"
+          },
+          "options": [
+            "Monday at 10",
+            "Wednesday at 2",
+            "Friday at 10"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "listenskill.l.college_notice.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What must students bring?"
+          },
+          "options": [
+            "An ID card",
+            "A laptop",
+            "A calculator"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "listenskill.l.college_notice.q3",
+          "type": "gist",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What should students with a problem do?"
+          },
+          "options": [
+            "Meet the exam office before Friday",
+            "Skip the exam",
+            "Call their parents"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "listenskill.l.bus_conductor",
+      "title": {
+        "en": "Asking the conductor on a bus"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Excuse me, does this bus go to the hospital?"
+        },
+        {
+          "speaker": "B",
+          "text": "Which hospital? The city one or the new one near the lake?"
+        },
+        {
+          "speaker": "A",
+          "text": "Sorry, could you speak more slowly? Did you say the new one?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, the new one near the lake. This bus goes to the city hospital only."
+        },
+        {
+          "speaker": "A",
+          "text": "I see. So I should take the next bus, number forty-five?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, number forty-five. It comes in ten minutes."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "listenskill.l.bus_conductor.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Which bus goes to the new hospital?"
+          },
+          "options": [
+            "Number 45",
+            "This bus",
+            "Number 15"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "listenskill.l.bus_conductor.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "Where does this bus go?"
+          },
+          "options": [
+            "The city hospital",
+            "The lake",
+            "The station"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "listenskill.l.bus_conductor.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "How does the passenger check the information?"
+          },
+          "options": [
+            "By asking if he said the new one",
+            "By calling the hospital",
+            "By reading a board"
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "listenskill.s.ask_repeat_call",
+      "tier": "support",
+      "prompt": {
+        "en": "You are on a noisy phone call and cannot hear well. Ask the caller to repeat and to speak more slowly."
+      },
+      "frames": [
+        "Sorry, could you ___?",
+        "I didn't catch ___."
+      ],
+      "targetItemIds": [
+        "listenskill.ph.ask_repeat",
+        "listenskill.ph.speak_slowly",
+        "listenskill.ph.not_catch"
+      ],
+      "targetPatternIds": [],
+      "expectedTurns": 3,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "listenskill.s.spell_name",
+      "tier": "support",
+      "prompt": {
+        "en": "Spell your name and a booking reference slowly for a receptionist, then check that she wrote it correctly."
+      },
+      "frames": [
+        "My name is ___.",
+        "It is spelled ___."
+      ],
+      "targetItemIds": [
+        "listenskill.v.spell",
+        "listenskill.ph.spell_that",
+        "listenskill.v.clearly"
+      ],
+      "targetPatternIds": [],
+      "expectedTurns": 3,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "listenskill.s.check_number",
+      "tier": "support",
+      "prompt": {
+        "en": "A caller gives you a price. Check if it is fifteen or fifty and repeat the number back."
+      },
+      "frames": [
+        "Did you say ___ or ___?",
+        "So it is ___."
+      ],
+      "targetItemIds": [
+        "listenskill.ph.fifteen_fifty",
+        "listenskill.v.repeat",
+        "listenskill.v.detail"
+      ],
+      "targetPatternIds": [
+        "listenskill.p.stressed_words"
+      ],
+      "expectedTurns": 3,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "listenskill.s.voicemail_summary",
+      "tier": "core",
+      "prompt": {
+        "en": "Read a short voicemail script, then tell a friend the main message and two details in three sentences."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "listenskill.v.voicemail",
+        "listenskill.v.gist",
+        "listenskill.v.detail",
+        "listenskill.v.message"
+      ],
+      "targetPatternIds": [
+        "listenskill.p.reported_said"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "listenskill.s.clinic_confirm",
+      "tier": "core",
+      "prompt": {
+        "en": "Call a clinic to confirm an appointment. Check the day, the time and what to bring."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "listenskill.ph.check_understood",
+        "listenskill.ph.do_you_mean",
+        "listenskill.v.reminder"
+      ],
+      "targetPatternIds": [
+        "listenskill.p.stressed_words"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "listenskill.s.report_three_things",
+      "tier": "core",
+      "prompt": {
+        "en": "Your friend gave you three pieces of news. Tell another friend what she said, using \"She said that\" or \"She told me that\"."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "listenskill.ph.she_told_me",
+        "listenskill.ph.he_said_that",
+        "listenskill.v.mention"
+      ],
+      "targetPatternIds": [
+        "listenskill.p.reported_said"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "listenskill.s.reported_deadline",
+      "tier": "stretch",
+      "prompt": {
+        "en": "Tell a classmate what your teacher or manager said about a deadline, a place and a time. Use at least three reported sentences."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "listenskill.ph.he_said_that",
+        "listenskill.ph.she_told_me",
+        "listenskill.v.announcement",
+        "listenskill.v.schedule"
+      ],
+      "targetPatternIds": [
+        "listenskill.p.reported_said"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "listenskill.s.bad_line_delivery",
+      "tier": "stretch",
+      "prompt": {
+        "en": "The call keeps breaking while a delivery boy gives the time and address. Use at least four clarification phrases to get the details right."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "listenskill.ph.line_not_clear",
+        "listenskill.ph.ask_repeat",
+        "listenskill.ph.speak_slowly",
+        "listenskill.ph.check_understood",
+        "listenskill.ph.do_you_mean"
+      ],
+      "targetPatternIds": [
+        "listenskill.p.stressed_words"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "listenskill.s.summarise_news",
+      "tier": "stretch",
+      "prompt": {
+        "en": "Listen to or imagine a short news clip. Tell us in four sentences what happened, where, when and why it matters."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "listenskill.v.headline",
+        "listenskill.v.gist",
+        "listenskill.v.forecast",
+        "listenskill.v.mention"
+      ],
+      "targetPatternIds": [
+        "listenskill.p.reported_said"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    }
+  ],
+  "roleplays": [
+    {
+      "id": "listenskill.r.clinic_call",
+      "title": {
+        "en": "Booking and confirming a clinic visit"
+      },
+      "aiRole": "clinic receptionist",
+      "learnerRole": "patient",
+      "situation": {
+        "en": "You call a clinic. Book an appointment, spell your name and check the time.",
+        "hi": "आप क्लिनिक को फ़ोन करते हैं। अपॉइंटमेंट बुक कीजिए, अपना नाम अक्षर बोलकर बताइए और समय दोबारा पक्का कीजिए।"
+      },
+      "goalTags": [
+        "daily",
+        "confidence"
+      ],
+      "openingLine": "Good morning, Sunrise Clinic. How can I help you?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The receptionist speaks fast and gives two times; you must check which one is correct."
+          }
+        }
+      },
+      "objectives": [
+        "spell your name",
+        "check the day and time",
+        "ask for the repeat of one detail"
+      ]
+    },
+    {
+      "id": "listenskill.r.take_message",
+      "title": {
+        "en": "Taking a phone message at the office"
+      },
+      "aiRole": "caller",
+      "learnerRole": "office assistant",
+      "situation": {
+        "en": "Your manager is in a meeting. A caller wants to leave a message with a number and a time.",
+        "hi": "आपके मैनेजर मीटिंग में हैं। फ़ोन करने वाला एक संदेश छोड़ना चाहता है जिसमें एक संख्या और समय है।"
+      },
+      "goalTags": [
+        "work",
+        "confidence"
+      ],
+      "openingLine": "Hello, is Mr Sinha there, please?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The line becomes unclear while the caller gives the reference number."
+          }
+        }
+      },
+      "objectives": [
+        "offer to take a message",
+        "check the number and the spelling",
+        "promise to give the message"
+      ]
+    },
+    {
+      "id": "listenskill.r.station_announcement",
+      "title": {
+        "en": "I missed the announcement"
+      },
+      "aiRole": "station helper",
+      "learnerRole": "passenger",
+      "situation": {
+        "en": "You could not hear a platform announcement. Ask a helper what was said.",
+        "hi": "आपको प्लेटफ़ॉर्म की घोषणा सुनाई नहीं दी। सहायक से पूछिए कि क्या कहा गया।"
+      },
+      "goalTags": [
+        "travel",
+        "daily"
+      ],
+      "openingLine": "Yes, can I help you?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The helper says the train is late, and then gives a second change."
+          }
+        }
+      },
+      "objectives": [
+        "say you did not hear",
+        "check the platform and time",
+        "repeat the answer back"
+      ]
+    },
+    {
+      "id": "listenskill.r.delivery_bad_line",
+      "title": {
+        "en": "A delivery call with a bad line"
+      },
+      "aiRole": "delivery person",
+      "learnerRole": "customer",
+      "situation": {
+        "en": "A delivery person calls, but the line is bad. Understand the time and the address.",
+        "hi": "डिलीवरी वाला फ़ोन करता है, पर लाइन ख़राब है। समय और पता ठीक से समझिए।"
+      },
+      "goalTags": [
+        "daily",
+        "study"
+      ],
+      "openingLine": "Hello? I am near your building. Can you hear me?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "He says he cannot find the building and gives you a new landmark."
+          }
+        }
+      },
+      "objectives": [
+        "say the line is not clear",
+        "ask to speak more slowly",
+        "check the landmark or address"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "listenskill.x.vs1",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.keyword"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"key word\"."
+      },
+      "options": [
+        "a list of times for things to happen",
+        "an important word that carries the meaning",
+        "to say something again",
+        "in a way that is easy to understand"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"key word\" means an important word that carries the meaning.",
+        "hi": "\"key word\" का मतलब है मुख्य शब्द।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.vc2",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.keyword"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Listen for the ___s: platform, six and late.",
+      "options": [
+        "key word",
+        "key chain",
+        "key hole",
+        "lock word"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: Listen for the key words: platform, six and late.",
+        "hi": "मुख्य शब्द सुनिए: platform, six और late।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.vs3",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.keyword"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "key",
+        "are",
+        "the",
+        "words",
+        "In",
+        "time",
+        "place.",
+        "often",
+        "the",
+        "the",
+        "phone",
+        "and",
+        "message,",
+        "a"
+      ],
+      "answer": [
+        4,
+        13,
+        10,
+        12,
+        2,
+        0,
+        3,
+        1,
+        7,
+        8,
+        5,
+        11,
+        9,
+        6
+      ],
+      "explain": {
+        "en": "Correct sentence: In a phone message, the key words are often the time and the place.",
+        "hi": "फ़ोन संदेश में मुख्य शब्द अक्सर समय और जगह होते हैं।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.vs4",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.gist"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"gist\"."
+      },
+      "options": [
+        "a public message given aloud",
+        "the person who is phoning you",
+        "the main idea of something",
+        "to say the letters of a word"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"gist\" means the main idea of something.",
+        "hi": "\"gist\" का मतलब है मुख्य बात, सार।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vc5",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.gist"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I did not understand every word, but I got the ___.",
+      "options": [
+        "gate",
+        "gist",
+        "gift",
+        "grid"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: I did not understand every word, but I got the gist.",
+        "hi": "मुझे हर शब्द समझ नहीं आया, पर मैं सार समझ गया।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vs6",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.gist"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "for",
+        "First",
+        "again",
+        "gist,",
+        "listen",
+        "the",
+        "details.",
+        "the",
+        "listen",
+        "then",
+        "for"
+      ],
+      "answer": [
+        1,
+        4,
+        0,
+        5,
+        3,
+        9,
+        8,
+        2,
+        10,
+        7,
+        6
+      ],
+      "explain": {
+        "en": "Correct sentence: First listen for the gist, then listen again for the details.",
+        "hi": "पहले सार के लिए सुनिए, फिर ब्योरे के लिए दोबारा सुनिए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vs7",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.detail"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"detail\"."
+      },
+      "options": [
+        "words you leave for another person",
+        "a phone message you listen to later",
+        "the title of a news story",
+        "one small piece of information"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"detail\" means one small piece of information.",
+        "hi": "\"detail\" का मतलब है ब्योरा, विवरण।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vc8",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.detail"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The caller gave every ___ about the delivery.",
+      "options": [
+        "desk",
+        "diary",
+        "detail",
+        "dentist"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: The caller gave every detail about the delivery.",
+        "hi": "फ़ोन करने वाले ने डिलीवरी का हर ब्योरा दिया।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vs9",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.detail"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "detail:",
+        "the",
+        "I",
+        "of",
+        "time",
+        "one",
+        "the",
+        "meeting.",
+        "missed"
+      ],
+      "answer": [
+        2,
+        8,
+        5,
+        0,
+        6,
+        4,
+        3,
+        1,
+        7
+      ],
+      "explain": {
+        "en": "Correct sentence: I missed one detail: the time of the meeting.",
+        "hi": "मुझसे एक ब्योरा छूट गया: मीटिंग का समय।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vs10",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.repeat"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"repeat\"."
+      },
+      "options": [
+        "a note that helps you remember",
+        "the door where you board a plane",
+        "a report about the weather tomorrow",
+        "to say something again"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"repeat\" means to say something again.",
+        "hi": "\"repeat\" का मतलब है दोहराना।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.vc11",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.repeat"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Please ___ the last number slowly.",
+      "options": [
+        "repeat",
+        "remove",
+        "report",
+        "rent"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: Please repeat the last number slowly.",
+        "hi": "कृपया आख़िरी नंबर धीरे से दोहराइए।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.vs12",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.repeat"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "message",
+        "repeat",
+        "announcer",
+        "The",
+        "the",
+        "in",
+        "Hindi.",
+        "will"
+      ],
+      "answer": [
+        3,
+        2,
+        7,
+        1,
+        4,
+        0,
+        5,
+        6
+      ],
+      "explain": {
+        "en": "Correct sentence: The announcer will repeat the message in Hindi.",
+        "hi": "घोषणा करने वाला संदेश हिंदी में दोहराएगा।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.vs13",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.spell"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"spell\"."
+      },
+      "options": [
+        "a list of times for things to happen",
+        "to say something briefly",
+        "to say the letters of a word",
+        "in a way that is easy to understand"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"spell\" means to say the letters of a word.",
+        "hi": "\"spell\" का मतलब है अक्षर बोलकर बताना।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.vc14",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.spell"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Could you ___ your surname for me?",
+      "options": [
+        "smell",
+        "spill",
+        "speak up",
+        "spell"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: Could you spell your surname for me?",
+        "hi": "क्या आप मेरे लिए अपना उपनाम अक्षर बोलकर बता सकते हैं?"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.vs15",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.spell"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "name",
+        "spell",
+        "I",
+        "aloud",
+        "phone.",
+        "my",
+        "on",
+        "always",
+        "the"
+      ],
+      "answer": [
+        2,
+        7,
+        1,
+        5,
+        0,
+        3,
+        6,
+        8,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: I always spell my name aloud on the phone.",
+        "hi": "मैं फ़ोन पर हमेशा अपना नाम अक्षर बोलकर बताता हूँ।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.vs16",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.message"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"message\"."
+      },
+      "options": [
+        "ask someone to say it again",
+        "words you leave for another person",
+        "a public message given aloud",
+        "the person who is phoning you"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"message\" means words you leave for another person.",
+        "hi": "\"message\" का मतलब है संदेश।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.vc17",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.message"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "There is a ___ for you at the front desk.",
+      "options": [
+        "mattress",
+        "measure",
+        "message",
+        "massage"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: There is a message for you at the front desk.",
+        "hi": "रिसेप्शन पर आपके लिए एक संदेश है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.vs18",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.message"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "on",
+        "short",
+        "She",
+        "my",
+        "left",
+        "phone.",
+        "message",
+        "a"
+      ],
+      "answer": [
+        2,
+        4,
+        7,
+        1,
+        6,
+        0,
+        3,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: She left a short message on my phone.",
+        "hi": "उसने मेरे फ़ोन पर एक छोटा संदेश छोड़ा।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.vs19",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.reminder"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"reminder\"."
+      },
+      "options": [
+        "a note that helps you remember",
+        "a phone message you listen to later",
+        "the title of a news story",
+        "ask someone to talk slower"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"reminder\" means a note that helps you remember.",
+        "hi": "\"reminder\" का मतलब है याद दिलाने वाला संदेश।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vc20",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.reminder"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I got a ___ about my clinic visit.",
+      "options": [
+        "reminder",
+        "remainder",
+        "reply",
+        "receipt"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: I got a reminder about my clinic visit.",
+        "hi": "मुझे क्लिनिक जाने का याद दिलाने वाला संदेश मिला।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vs21",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.reminder"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "old",
+        "tomorrow.",
+        "bring",
+        "The",
+        "reminder",
+        "reports",
+        "said:",
+        "your"
+      ],
+      "answer": [
+        3,
+        4,
+        6,
+        2,
+        7,
+        0,
+        5,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: The reminder said: bring your old reports tomorrow.",
+        "hi": "उस संदेश में लिखा था: कल अपनी पुरानी रिपोर्टें लाइए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vs22",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.clearly"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"clearly\"."
+      },
+      "options": [
+        "a report about the weather tomorrow",
+        "ask for the letters of a word",
+        "in a way that is easy to understand",
+        "the door where you board a plane"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"clearly\" means in a way that is easy to understand.",
+        "hi": "\"clearly\" का मतलब है साफ़-साफ़।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vc23",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.clearly"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Please say your address ___.",
+      "options": [
+        "cleaner",
+        "clearly",
+        "clever",
+        "closely"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: Please say your address clearly.",
+        "hi": "कृपया अपना पता साफ़-साफ़ बोलिए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vs24",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.clearly"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "in",
+        "The",
+        "teacher",
+        "and",
+        "clearly",
+        "class.",
+        "speaks",
+        "slowly"
+      ],
+      "answer": [
+        1,
+        2,
+        6,
+        7,
+        3,
+        4,
+        0,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: The teacher speaks slowly and clearly in class.",
+        "hi": "शिक्षक कक्षा में धीरे और साफ़-साफ़ बोलते हैं।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vs25",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.announcement"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"announcement\"."
+      },
+      "options": [
+        "a list of times for things to happen",
+        "to say something briefly",
+        "check a number that sounds alike",
+        "a public message given aloud"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"announcement\" means a public message given aloud.",
+        "hi": "\"announcement\" का मतलब है घोषणा।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vc26",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.announcement"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I could not hear the ___ at the busy station.",
+      "options": [
+        "apartment",
+        "amount",
+        "announcement",
+        "argument"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: I could not hear the announcement at the busy station.",
+        "hi": "भीड़ वाले स्टेशन पर मुझे घोषणा सुनाई नहीं दी।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vs27",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.announcement"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "said",
+        "six",
+        "The",
+        "gate",
+        "changed.",
+        "that",
+        "had",
+        "announcement"
+      ],
+      "answer": [
+        2,
+        7,
+        0,
+        5,
+        3,
+        1,
+        6,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: The announcement said that gate six had changed.",
+        "hi": "घोषणा में कहा गया कि छह नंबर गेट बदल गया है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vs28",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.voicemail"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"voicemail\"."
+      },
+      "options": [
+        "a phone message you listen to later",
+        "the person who is phoning you",
+        "ask someone to say it again",
+        "say you will confirm your understanding"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"voicemail\" means a phone message you listen to later.",
+        "hi": "\"voicemail\" का मतलब है वॉइसमेल, रिकॉर्ड किया हुआ फ़ोन संदेश।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vc29",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.voicemail"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I have two new ___s from my manager.",
+      "options": [
+        "postmail",
+        "mailbox key",
+        "newspaper",
+        "voicemail"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: I have two new voicemails from my manager.",
+        "hi": "मेरे पास मैनेजर के दो नए वॉइसमेल हैं।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vs30",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.voicemail"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "you",
+        "before",
+        "call",
+        "the",
+        "voicemail",
+        "back.",
+        "Listen",
+        "to",
+        "twice"
+      ],
+      "answer": [
+        6,
+        7,
+        3,
+        4,
+        8,
+        1,
+        0,
+        2,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: Listen to the voicemail twice before you call back.",
+        "hi": "वापस फ़ोन करने से पहले वॉइसमेल दो बार सुनिए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vs31",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.gate"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"gate\"."
+      },
+      "options": [
+        "ask someone to talk slower",
+        "ask if you understood someone's idea",
+        "the door where you board a plane",
+        "the title of a news story"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"gate\" means the door where you board a plane.",
+        "hi": "\"gate\" का मतलब है गेट।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.vc32",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.gate"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Please go to ___ twelve for the Chennai flight.",
+      "options": [
+        "goal",
+        "game",
+        "grain",
+        "gate"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: Please go to gate twelve for the Chennai flight.",
+        "hi": "कृपया चेन्नई की उड़ान के लिए बारह नंबर गेट पर जाइए।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.vs33",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.gate"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "forty",
+        "minutes",
+        "before",
+        "closes",
+        "The",
+        "gate",
+        "departure."
+      ],
+      "answer": [
+        4,
+        5,
+        3,
+        0,
+        1,
+        2,
+        6
+      ],
+      "explain": {
+        "en": "Correct sentence: The gate closes forty minutes before departure.",
+        "hi": "गेट प्रस्थान से चालीस मिनट पहले बंद हो जाता है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.vs34",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.schedule"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"schedule\"."
+      },
+      "options": [
+        "say you missed the end",
+        "a list of times for things to happen",
+        "a report about the weather tomorrow",
+        "ask for the letters of a word"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"schedule\" means a list of times for things to happen.",
+        "hi": "\"schedule\" का मतलब है समय-सारणी।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vc35",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.schedule"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The new bus ___ starts on Monday.",
+      "options": [
+        "screen",
+        "school bag",
+        "schedule",
+        "scholar"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: The new bus schedule starts on Monday.",
+        "hi": "नई बस समय-सारणी सोमवार से शुरू होती है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vs36",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.schedule"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "check",
+        "notice",
+        "the",
+        "board.",
+        "the",
+        "on",
+        "exam",
+        "schedule",
+        "Please"
+      ],
+      "answer": [
+        8,
+        0,
+        2,
+        6,
+        7,
+        5,
+        4,
+        1,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: Please check the exam schedule on the notice board.",
+        "hi": "कृपया सूचना-पट्ट पर परीक्षा की समय-सारणी देखिए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vs37",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.caller"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"caller\"."
+      },
+      "options": [
+        "the person who is phoning you",
+        "to say something briefly",
+        "check a number that sounds alike",
+        "say you cannot hear well on the phone"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"caller\" means the person who is phoning you.",
+        "hi": "\"caller\" का मतलब है फ़ोन करने वाला।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vc38",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.caller"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The ___ asked for the manager.",
+      "options": [
+        "camera",
+        "caller",
+        "cooler",
+        "carrier bag"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: The caller asked for the manager.",
+        "hi": "फ़ोन करने वाले ने मैनेजर के बारे में पूछा।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vs39",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.caller"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "caller",
+        "I",
+        "could",
+        "not",
+        "hear",
+        "of",
+        "because",
+        "noise.",
+        "the",
+        "the"
+      ],
+      "answer": [
+        1,
+        2,
+        3,
+        4,
+        9,
+        0,
+        6,
+        5,
+        8,
+        7
+      ],
+      "explain": {
+        "en": "Correct sentence: I could not hear the caller because of the noise.",
+        "hi": "शोर की वजह से मैं फ़ोन करने वाले को सुन नहीं पाया।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vs40",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.headline"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"headline\"."
+      },
+      "options": [
+        "say you will confirm your understanding",
+        "offer to write what someone wants to say",
+        "the title of a news story",
+        "ask someone to say it again"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"headline\" means the title of a news story.",
+        "hi": "\"headline\" का मतलब है मुख्य समाचार, शीर्षक।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vc41",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.headline"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The ___ says that the metro will open next week.",
+      "options": [
+        "hotline",
+        "headline",
+        "headache",
+        "heading home"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: The headline says that the metro will open next week.",
+        "hi": "शीर्षक कहता है कि मेट्रो अगले हफ़्ते खुलेगी।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vs42",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.headline"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "only",
+        "on",
+        "the",
+        "this",
+        "read",
+        "my",
+        "morning.",
+        "headlines",
+        "I",
+        "phone"
+      ],
+      "answer": [
+        8,
+        4,
+        0,
+        2,
+        7,
+        1,
+        5,
+        9,
+        3,
+        6
+      ],
+      "explain": {
+        "en": "Correct sentence: I read only the headlines on my phone this morning.",
+        "hi": "मैंने आज सुबह फ़ोन पर सिर्फ़ मुख्य समाचार पढ़े।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vs43",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.forecast"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"forecast\"."
+      },
+      "options": [
+        "ask someone to talk slower",
+        "ask if you understood someone's idea",
+        "promise to phone again later",
+        "a report about the weather tomorrow"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"forecast\" means a report about the weather tomorrow.",
+        "hi": "\"forecast\" का मतलब है पूर्वानुमान।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vc44",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.forecast"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The ___ says heavy rain tomorrow.",
+      "options": [
+        "forehead",
+        "format",
+        "forecast",
+        "forest"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: The forecast says heavy rain tomorrow.",
+        "hi": "पूर्वानुमान के अनुसार कल भारी बारिश होगी।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vs45",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.forecast"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "week.",
+        "will",
+        "to",
+        "be",
+        "and",
+        "the",
+        "it",
+        "all",
+        "According",
+        "forecast,",
+        "dry",
+        "hot"
+      ],
+      "answer": [
+        8,
+        2,
+        5,
+        9,
+        6,
+        1,
+        3,
+        11,
+        4,
+        10,
+        7,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: According to the forecast, it will be hot and dry all week.",
+        "hi": "पूर्वानुमान के अनुसार पूरे हफ़्ते गर्म और सूखा मौसम रहेगा।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vs46",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.mention"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"mention\"."
+      },
+      "options": [
+        "to say something briefly",
+        "ask for the letters of a word",
+        "say you missed the end",
+        "ask someone to wait on the phone"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"mention\" means to say something briefly.",
+        "hi": "\"mention\" का मतलब है ज़िक्र करना।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "listenskill.x.vc47",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.mention"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The doctor did not ___ any side effects.",
+      "options": [
+        "mention bill",
+        "mislead",
+        "measure",
+        "mention"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: The doctor did not mention any side effects.",
+        "hi": "डॉक्टर ने किसी दुष्प्रभाव का ज़िक्र नहीं किया।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "listenskill.x.vs48",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.v.mention"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "mentioned",
+        "shop",
+        "closes",
+        "She",
+        "the",
+        "Sundays.",
+        "that",
+        "on",
+        "early"
+      ],
+      "answer": [
+        3,
+        0,
+        6,
+        4,
+        1,
+        2,
+        8,
+        7,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: She mentioned that the shop closes early on Sundays.",
+        "hi": "उसने बताया कि रविवार को दुकान जल्दी बंद हो जाती है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "listenskill.x.vs49",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.ph.ask_repeat"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"Could you repeat that, please?\"."
+      },
+      "options": [
+        "start telling what a man said",
+        "ask someone to say it again",
+        "check a number that sounds alike",
+        "say you cannot hear well on the phone"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"Could you repeat that, please?\" means ask someone to say it again.",
+        "hi": "\"Could you repeat that, please?\" का मतलब है क्या आप कृपया दोबारा बोल सकते हैं?।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.vc50",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.ph.ask_repeat"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Sorry, the network is bad. ___",
+      "options": [
+        "Could you repair that, please?",
+        "Could you remove that, please?",
+        "Could you receipt that, please?",
+        "Could you repeat that, please?"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: Sorry, the network is bad. Could you repeat that, please?",
+        "hi": "माफ़ कीजिए, नेटवर्क ख़राब है। क्या आप कृपया दोबारा बोल सकते हैं?"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.vs51",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.ph.ask_repeat"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "Could",
+        "missed",
+        "I",
+        "number.",
+        "platform",
+        "the",
+        "you",
+        "please?",
+        "that,",
+        "repeat"
+      ],
+      "answer": [
+        2,
+        1,
+        5,
+        4,
+        3,
+        0,
+        6,
+        9,
+        8,
+        7
+      ],
+      "explain": {
+        "en": "Correct sentence: I missed the platform number. Could you repeat that, please?",
+        "hi": "मुझसे प्लेटफ़ॉर्म नंबर छूट गया। क्या आप कृपया दोबारा बोल सकते हैं?"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.vs52",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.ph.speak_slowly"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"Could you speak more slowly?\"."
+      },
+      "options": [
+        "start telling what a woman said to you",
+        "ask someone to talk slower",
+        "say you will confirm your understanding",
+        "offer to write what someone wants to say"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"Could you speak more slowly?\" means ask someone to talk slower.",
+        "hi": "\"Could you speak more slowly?\" का मतलब है क्या आप थोड़ा धीरे बोल सकते हैं?।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.vc53",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.ph.speak_slowly"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "You are speaking very fast. ___",
+      "options": [
+        "Could you more slowly speak?",
+        "Could you speaking more slowly?",
+        "Could you speak more slowly?",
+        "Could you speak more slow?"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: You are speaking very fast. Could you speak more slowly?",
+        "hi": "आप बहुत तेज़ बोल रहे हैं। क्या आप थोड़ा धीरे बोल सकते हैं?"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.vs54",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.ph.speak_slowly"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "I",
+        "you",
+        "am",
+        "address.",
+        "slowly?",
+        "writing",
+        "down",
+        "Could",
+        "more",
+        "the",
+        "speak"
+      ],
+      "answer": [
+        7,
+        1,
+        10,
+        8,
+        4,
+        0,
+        2,
+        5,
+        6,
+        9,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: Could you speak more slowly? I am writing down the address.",
+        "hi": "क्या आप थोड़ा धीरे बोल सकते हैं? मैं पता लिख रहा हूँ।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.vs55",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.ph.spell_that"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"Could you spell that, please?\"."
+      },
+      "options": [
+        "ask for the letters of a word",
+        "ask if you understood someone's idea",
+        "promise to phone again later",
+        "an important word that carries the meaning"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"Could you spell that, please?\" means ask for the letters of a word.",
+        "hi": "\"Could you spell that, please?\" का मतलब है क्या आप इसकी स्पेलिंग बता सकते हैं?।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.vc56",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.ph.spell_that"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I do not know this street name. ___",
+      "options": [
+        "Could you spelling that, please?",
+        "Could you spell that, please?",
+        "Could you smell that, please?",
+        "Could you spill that, please?"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: I do not know this street name. Could you spell that, please?",
+        "hi": "मुझे इस सड़क का नाम नहीं पता। क्या आप इसकी स्पेलिंग बता सकते हैं?"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.vs57",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.ph.spell_that"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "correctly.",
+        "want",
+        "it",
+        "write",
+        "Could",
+        "you",
+        "to",
+        "I",
+        "that,",
+        "please?",
+        "spell"
+      ],
+      "answer": [
+        4,
+        5,
+        10,
+        8,
+        9,
+        7,
+        1,
+        6,
+        3,
+        2,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: Could you spell that, please? I want to write it correctly.",
+        "hi": "क्या आप इसकी स्पेलिंग बता सकते हैं? मैं इसे सही लिखना चाहता हूँ।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.vs58",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.ph.fifteen_fifty"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"Did you say fifteen or fifty?\"."
+      },
+      "options": [
+        "say you missed the end",
+        "ask someone to wait on the phone",
+        "the main idea of something",
+        "check a number that sounds alike"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"Did you say fifteen or fifty?\" means check a number that sounds alike.",
+        "hi": "\"Did you say fifteen or fifty?\" का मतलब है क्या आपने पंद्रह कहा या पचास?।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vc59",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.ph.fifteen_fifty"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The fee sounds high. ___",
+      "options": [
+        "Did you say fifteen or fifty?",
+        "Did you say fifteen and fifty?",
+        "Do you said fifteen or fifty?",
+        "Did you said fifteen or fifty?"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: The fee sounds high. Did you say fifteen or fifty?",
+        "hi": "फ़ीस ज़्यादा लग रही है। क्या आपने पंद्रह कहा या पचास?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vs60",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.ph.fifteen_fifty"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "is",
+        "not",
+        "line",
+        "fifteen",
+        "The",
+        "or",
+        "say",
+        "Did",
+        "clear.",
+        "you",
+        "fifty?"
+      ],
+      "answer": [
+        7,
+        9,
+        6,
+        3,
+        5,
+        10,
+        4,
+        2,
+        0,
+        1,
+        8
+      ],
+      "explain": {
+        "en": "Correct sentence: Did you say fifteen or fifty? The line is not clear.",
+        "hi": "क्या आपने पंद्रह कहा या पचास? लाइन साफ़ नहीं है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vs61",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.ph.check_understood"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"Let me check I understood.\"."
+      },
+      "options": [
+        "say you cannot hear well on the phone",
+        "start telling what a man said",
+        "one small piece of information",
+        "say you will confirm your understanding"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"Let me check I understood.\" means say you will confirm your understanding.",
+        "hi": "\"Let me check I understood.\" का मतलब है मुझे पक्का कर लेने दीजिए कि मैं समझा।।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "listenskill.x.vc62",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.ph.check_understood"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "___: the class starts at nine.",
+      "options": [
+        "Let me checking I understood.",
+        "Let I check me understood.",
+        "Let me check I understood",
+        "Let me check I understand not."
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: Let me check I understood: the class starts at nine.",
+        "hi": "मुझे पक्का कर लेने दीजिए कि मैं समझा: क्लास नौ बजे शुरू होती है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "listenskill.x.vs63",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.ph.check_understood"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "understood.",
+        "You",
+        "Let",
+        "want",
+        "me",
+        "check",
+        "right?",
+        "Friday,",
+        "by",
+        "I",
+        "the",
+        "report"
+      ],
+      "answer": [
+        2,
+        4,
+        5,
+        9,
+        0,
+        1,
+        3,
+        10,
+        11,
+        8,
+        7,
+        6
+      ],
+      "explain": {
+        "en": "Correct sentence: Let me check I understood. You want the report by Friday, right?",
+        "hi": "मुझे पक्का कर लेने दीजिए कि मैं समझा। आपको रिपोर्ट शुक्रवार तक चाहिए, है ना?"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "listenskill.x.vs64",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.ph.do_you_mean"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"Do you mean\"."
+      },
+      "options": [
+        "ask if you understood someone's idea",
+        "offer to write what someone wants to say",
+        "start telling what a woman said to you",
+        "to say something again"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"Do you mean\" means ask if you understood someone's idea.",
+        "hi": "\"Do you mean\" का मतलब है क्या आपका मतलब है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vc65",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.ph.do_you_mean"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "___ the morning train or the night train?",
+      "options": [
+        "Are you mean",
+        "Did you means",
+        "Do you meaning",
+        "Do you mean"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: Do you mean the morning train or the night train?",
+        "hi": "क्या आपका मतलब सुबह की ट्रेन से है या रात की?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vs66",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.ph.do_you_mean"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "you",
+        "tomorrow?",
+        "that",
+        "Do",
+        "the",
+        "closed",
+        "mean",
+        "is",
+        "office"
+      ],
+      "answer": [
+        3,
+        0,
+        6,
+        2,
+        4,
+        8,
+        7,
+        5,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: Do you mean that the office is closed tomorrow?",
+        "hi": "क्या आपका मतलब है कि कल दफ़्तर बंद है?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vs67",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.ph.not_catch"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"I didn't catch the last part.\"."
+      },
+      "options": [
+        "to say the letters of a word",
+        "say you missed the end",
+        "promise to phone again later",
+        "an important word that carries the meaning"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"I didn't catch the last part.\" means say you missed the end.",
+        "hi": "\"I didn't catch the last part.\" का मतलब है मैं आख़िरी हिस्सा नहीं सुन पाया।।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vc68",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.ph.not_catch"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Sorry, ___ What time did you say?",
+      "options": [
+        "I didn't catch the last part.",
+        "I didn't catching the last part.",
+        "I not catch the last part.",
+        "I didn't caught the last part."
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: Sorry, I didn't catch the last part. What time did you say?",
+        "hi": "माफ़ कीजिए, मैं आख़िरी हिस्सा नहीं सुन पाया। आपने कितने बजे कहा?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vs69",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.ph.not_catch"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "was",
+        "I",
+        "the",
+        "catch",
+        "line",
+        "didn't",
+        "noisy,",
+        "The",
+        "last",
+        "so",
+        "part."
+      ],
+      "answer": [
+        7,
+        4,
+        0,
+        6,
+        9,
+        1,
+        5,
+        3,
+        2,
+        8,
+        10
+      ],
+      "explain": {
+        "en": "Correct sentence: The line was noisy, so I didn't catch the last part.",
+        "hi": "लाइन में शोर था, इसलिए मैं आख़िरी हिस्सा नहीं सुन पाया।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vs70",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.ph.line_not_clear"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"The line is not clear.\"."
+      },
+      "options": [
+        "words you leave for another person",
+        "say you cannot hear well on the phone",
+        "ask someone to wait on the phone",
+        "the main idea of something"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"The line is not clear.\" means say you cannot hear well on the phone.",
+        "hi": "\"The line is not clear.\" का मतलब है लाइन साफ़ नहीं है।।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vc71",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.ph.line_not_clear"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "___ I will call you again.",
+      "options": [
+        "The line not is clear.",
+        "The line is no clear.",
+        "The line is not clear.",
+        "The line is not cleared."
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: The line is not clear. I will call you again.",
+        "hi": "लाइन साफ़ नहीं है। मैं आपको दोबारा फ़ोन करता हूँ।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vs72",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.ph.line_not_clear"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "line",
+        "is",
+        "you",
+        "not",
+        "clear.",
+        "Can",
+        "Hello?",
+        "me?",
+        "hear",
+        "The"
+      ],
+      "answer": [
+        6,
+        9,
+        0,
+        1,
+        3,
+        4,
+        5,
+        2,
+        8,
+        7
+      ],
+      "explain": {
+        "en": "Correct sentence: Hello? The line is not clear. Can you hear me?",
+        "hi": "हैलो? लाइन साफ़ नहीं है। क्या आपको मेरी आवाज़ आ रही है?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vs73",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.ph.take_message"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"Can I take a message?\"."
+      },
+      "options": [
+        "offer to write what someone wants to say",
+        "start telling what a man said",
+        "one small piece of information",
+        "a note that helps you remember"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"Can I take a message?\" means offer to write what someone wants to say.",
+        "hi": "\"Can I take a message?\" का मतलब है क्या मैं कोई संदेश ले सकता/सकती हूँ?।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vc74",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.ph.take_message"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "He is in a meeting. ___",
+      "options": [
+        "Can I takes a message?",
+        "Can I take a message?",
+        "Can I taking a message?",
+        "Can I took a message?"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: He is in a meeting. Can I take a message?",
+        "hi": "वे मीटिंग में हैं। क्या मैं कोई संदेश ले सकता हूँ?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vs75",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.ph.take_message"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "is",
+        "him?",
+        "not",
+        "take",
+        "Mr",
+        "here.",
+        "I",
+        "for",
+        "message",
+        "a",
+        "Can",
+        "Rao"
+      ],
+      "answer": [
+        4,
+        11,
+        0,
+        2,
+        5,
+        10,
+        6,
+        3,
+        9,
+        8,
+        7,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: Mr Rao is not here. Can I take a message for him?",
+        "hi": "राव साहब यहाँ नहीं हैं। क्या मैं उनके लिए कोई संदेश ले सकता हूँ?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vs76",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.ph.call_back"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"I'll call you back.\"."
+      },
+      "options": [
+        "start telling what a woman said to you",
+        "to say something again",
+        "in a way that is easy to understand",
+        "promise to phone again later"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"I'll call you back.\" means promise to phone again later.",
+        "hi": "\"I'll call you back.\" का मतलब है मैं आपको वापस फ़ोन करूँगा/करूँगी।।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vc77",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.ph.call_back"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I am driving now. ___ in ten minutes.",
+      "options": [
+        "I'll call you back",
+        "I'll calling you back",
+        "I call you backs",
+        "I'll called you back"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: I am driving now. I'll call you back in ten minutes.",
+        "hi": "मैं अभी गाड़ी चला रहा हूँ। मैं दस मिनट में आपको वापस फ़ोन करूँगा।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vs78",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.ph.call_back"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "call",
+        "after",
+        "the",
+        "you",
+        "back",
+        "meeting",
+        "finishes.",
+        "I'll"
+      ],
+      "answer": [
+        7,
+        0,
+        3,
+        4,
+        1,
+        2,
+        5,
+        6
+      ],
+      "explain": {
+        "en": "Correct sentence: I'll call you back after the meeting finishes.",
+        "hi": "मीटिंग ख़त्म होने के बाद मैं आपको वापस फ़ोन करूँगा।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vs79",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.ph.hold_on"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"Please hold on a moment.\"."
+      },
+      "options": [
+        "to say the letters of a word",
+        "a public message given aloud",
+        "ask someone to wait on the phone",
+        "an important word that carries the meaning"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"Please hold on a moment.\" means ask someone to wait on the phone.",
+        "hi": "\"Please hold on a moment.\" का मतलब है कृपया एक मिनट रुकिए।।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vc80",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.ph.hold_on"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "___ I will find the file.",
+      "options": [
+        "Please hold in a moment.",
+        "Please held on a moment.",
+        "Please hold on a moment.",
+        "Please holding on a moment."
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: Please hold on a moment. I will find the file.",
+        "hi": "कृपया एक मिनट रुकिए। मैं फ़ाइल ढूँढ लेता हूँ।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vs81",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.ph.hold_on"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "check",
+        "while",
+        "hold",
+        "on",
+        "a",
+        "I",
+        "Please",
+        "schedule.",
+        "moment",
+        "the"
+      ],
+      "answer": [
+        6,
+        2,
+        3,
+        4,
+        8,
+        1,
+        5,
+        0,
+        9,
+        7
+      ],
+      "explain": {
+        "en": "Correct sentence: Please hold on a moment while I check the schedule.",
+        "hi": "मैं समय-सारणी देख लूँ, तब तक कृपया एक मिनट रुकिए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vs82",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.ph.he_said_that"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"He said that\"."
+      },
+      "options": [
+        "start telling what a man said",
+        "the main idea of something",
+        "words you leave for another person",
+        "a phone message you listen to later"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"He said that\" means start telling what a man said.",
+        "hi": "\"He said that\" का मतलब है उसने कहा कि।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vc83",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.ph.he_said_that"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "___ the meeting would start at ten.",
+      "options": [
+        "He said to that",
+        "He says for that",
+        "He said me that",
+        "He said that"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: He said that the meeting would start at ten.",
+        "hi": "उसने कहा कि मीटिंग दस बजे शुरू होगी।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vs84",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.ph.he_said_that"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "he",
+        "said",
+        "that",
+        "He",
+        "voicemail",
+        "had",
+        "sent",
+        "yesterday.",
+        "the"
+      ],
+      "answer": [
+        3,
+        1,
+        2,
+        0,
+        5,
+        6,
+        8,
+        4,
+        7
+      ],
+      "explain": {
+        "en": "Correct sentence: He said that he had sent the voicemail yesterday.",
+        "hi": "उसने कहा कि उसने कल वॉइसमेल भेजा था।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vs85",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.ph.she_told_me"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"She told me that\"."
+      },
+      "options": [
+        "the door where you board a plane",
+        "start telling what a woman said to you",
+        "one small piece of information",
+        "a note that helps you remember"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"She told me that\" means start telling what a woman said to you.",
+        "hi": "\"She told me that\" का मतलब है उसने मुझे बताया कि।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vc86",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.ph.she_told_me"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "___ she would be late.",
+      "options": [
+        "She told me that",
+        "She told that me",
+        "She said me that",
+        "She told to me that"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: She told me that she would be late.",
+        "hi": "उसने मुझे बताया कि वह देर से आएगी।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.vs87",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "listenskill.ph.she_told_me"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "clinic",
+        "that",
+        "at",
+        "the",
+        "told",
+        "opens",
+        "me",
+        "She",
+        "nine."
+      ],
+      "answer": [
+        7,
+        4,
+        6,
+        1,
+        3,
+        0,
+        5,
+        2,
+        8
+      ],
+      "explain": {
+        "en": "Correct sentence: She told me that the clinic opens at nine.",
+        "hi": "उसने मुझे बताया कि क्लिनिक नौ बजे खुलता है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.gs1",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "He ___ that the train is late.",
+      "options": [
+        "say",
+        "said",
+        "told"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"Said that\" is correct. \"Told\" needs a person after it.",
+        "hi": "\"said that\" सही है। \"told\" के बाद व्यक्ति आता है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.gs2",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "She told ___ that the shop was closed.",
+      "options": [
+        "to me",
+        "I",
+        "me"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "After \"told\" use the person directly: told me.",
+        "hi": "\"told\" के बाद सीधे व्यक्ति आता है: told me।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.gs3",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "Could you ___ that, please?",
+      "options": [
+        "repeat",
+        "repeating",
+        "repeats"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "After \"Could you\" use the plain verb.",
+        "hi": "\"Could you\" के बाद सादी क्रिया आती है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.gs4",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "Could you speak ___?",
+      "options": [
+        "slowly more",
+        "more slowly",
+        "more slow"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Use the adverb: more slowly.",
+        "hi": "क्रिया-विशेषण लगाइए: more slowly।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.gs5",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "I didn't ___ the last word.",
+      "options": [
+        "caught",
+        "catching",
+        "catch"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "After didn't use the plain verb: catch.",
+        "hi": "didn't के बाद सादी क्रिया: catch।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.gs6",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "Did you say fifteen ___ fifty?",
+      "options": [
+        "or",
+        "and",
+        "but"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use \"or\" to choose between two things.",
+        "hi": "दो चीज़ों में चुनने के लिए \"or\" लगाइए।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.gc7",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "He said that the meeting ___ at ten.",
+      "options": [
+        "would start",
+        "will starts",
+        "starting"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "In reported speech will becomes would.",
+        "hi": "बताई हुई बात में will → would हो जाता है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.gc8",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "She said that she ___ tired.",
+      "options": [
+        "was",
+        "is being",
+        "were"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "After \"said\" the verb often goes back: is becomes was.",
+        "hi": "\"said\" के बाद क्रिया अक्सर पीछे जाती है: is → was।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.gc9",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "The doctor told me ___ rest for two days.",
+      "options": [
+        "for",
+        "to",
+        "that to"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"Told me to + verb\" gives an instruction.",
+        "hi": "\"told me to + क्रिया\" से सलाह या आदेश बताते हैं।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.gc10",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "My manager asked me ___ I could join the call.",
+      "options": [
+        "that",
+        "what",
+        "if"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Use \"if\" to report a yes/no question.",
+        "hi": "हाँ/ना वाले सवाल को बताने के लिए \"if\" लगाइए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.gc11",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "arrive",
+        "said",
+        "train",
+        "that",
+        "the",
+        "announcer",
+        "would",
+        "The",
+        "late."
+      ],
+      "answer": [
+        7,
+        5,
+        1,
+        3,
+        4,
+        2,
+        6,
+        0,
+        8
+      ],
+      "explain": {
+        "en": "Subject + said that + clause.",
+        "hi": "कर्ता + said that + वाक्य।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.gc12",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "me,",
+        "you",
+        "spell",
+        "your",
+        "Could",
+        "please?",
+        "for",
+        "surname"
+      ],
+      "answer": [
+        4,
+        1,
+        2,
+        3,
+        7,
+        6,
+        0,
+        5
+      ],
+      "explain": {
+        "en": "Polite request: Could you + verb.",
+        "hi": "विनम्र निवेदन: Could you + क्रिया।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.gs13",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "office",
+        "would",
+        "me",
+        "closed",
+        "that",
+        "He",
+        "on",
+        "told",
+        "Monday.",
+        "be",
+        "the"
+      ],
+      "answer": [
+        5,
+        7,
+        2,
+        4,
+        10,
+        0,
+        1,
+        9,
+        3,
+        6,
+        8
+      ],
+      "explain": {
+        "en": "Told + person + that + clause.",
+        "hi": "told + व्यक्ति + that + वाक्य।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "listenskill.x.gs14",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "She said she had called twice, ___ nobody answered.",
+      "options": [
+        "so",
+        "because",
+        "but"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"But\" shows a contrast: she called, however nobody answered.",
+        "hi": "\"But\" विरोध दिखाता है: उसने फ़ोन किया, पर किसी ने नहीं उठाया।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "listenskill.x.gs15",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "The caller said that he ___ already left.",
+      "options": [
+        "does",
+        "had",
+        "was"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Use had + past participle for something done earlier.",
+        "hi": "पहले हो चुकी बात के लिए had + तीसरा रूप।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "listenskill.x.gs16",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "I think she said fifteen, ___ I am not sure.",
+      "options": [
+        "unless",
+        "but",
+        "so that"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"But\" links the guess and the doubt.",
+        "hi": "\"But\" अंदाज़े और शक को जोड़ता है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "listenskill.x.gs17",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "whether",
+        "I",
+        "me",
+        "She",
+        "announcement.",
+        "asked",
+        "heard",
+        "the",
+        "had"
+      ],
+      "answer": [
+        3,
+        5,
+        2,
+        0,
+        1,
+        8,
+        6,
+        7,
+        4
+      ],
+      "explain": {
+        "en": "Reported question: whether + subject + verb.",
+        "hi": "बताए हुए सवाल में: whether + कर्ता + क्रिया।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "listenskill.x.gs18",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "He said that he ___ call me back after lunch.",
+      "options": [
+        "can to",
+        "would",
+        "will to"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Reported speech: will becomes would.",
+        "hi": "बताई हुई बात में will → would।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "listenskill.x.ls1",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Which platform?"
+      },
+      "target": "The train to Lucknow leaves from platform number three.",
+      "options": [
+        "30",
+        "3",
+        "13"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"The train to Lucknow leaves from platform number three.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.ls2",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "When is the appointment?"
+      },
+      "target": "Your appointment is on Tuesday at half past four.",
+      "options": [
+        "Tuesday at 4:30",
+        "Tuesday at 4:00",
+        "Thursday at 4:30"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"Your appointment is on Tuesday at half past four.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.ls3",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "When should you call?"
+      },
+      "target": "Please call me back after five o'clock.",
+      "options": [
+        "Before five",
+        "At midnight",
+        "After five"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"Please call me back after five o'clock.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.ls4",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "When is the shop closed?"
+      },
+      "target": "The shop is closed on Sundays.",
+      "options": [
+        "On Mondays",
+        "On Sundays",
+        "On Saturdays"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"The shop is closed on Sundays.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.ls5",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "How is the name spelled?"
+      },
+      "target": "My name is Kavita. That is K, A, V, I, T, A.",
+      "options": [
+        "K-A-V-I-T-A",
+        "K-A-B-I-T-A",
+        "C-A-V-I-T-A"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"My name is Kavita. That is K, A, V, I, T, A.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.ls6",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What will the weather be?"
+      },
+      "target": "It will be sunny and hot tomorrow, around thirty-eight degrees.",
+      "options": [
+        "Rainy and cold",
+        "Cloudy and cool",
+        "Sunny and hot"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"It will be sunny and hot tomorrow, around thirty-eight degrees.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.lc7",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What is the new time?"
+      },
+      "target": "The meeting has moved from ten o'clock to eleven thirty.",
+      "options": [
+        "11:30",
+        "10:30",
+        "10:00"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"The meeting has moved from ten o'clock to eleven thirty.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.lc8",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Which gate is correct?"
+      },
+      "target": "Passengers for Chennai, please go to gate twelve, not gate two.",
+      "options": [
+        "2",
+        "22",
+        "12"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"Passengers for Chennai, please go to gate twelve, not gate two.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.lc9",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What can you collect?"
+      },
+      "target": "Your test report is ready, and you can collect it from Monday.",
+      "options": [
+        "The bill",
+        "The test report",
+        "The medicine"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"Your test report is ready, and you can collect it from Monday.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.lc10",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What did he say?"
+      },
+      "target": "He said that he would reach the station by seven.",
+      "options": [
+        "He will not come.",
+        "He would reach by seven.",
+        "He reached at seven."
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"He said that he would reach the station by seven.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.lc11",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Why could the speaker not reach you?"
+      },
+      "target": "I tried to call you twice, but your phone was switched off.",
+      "options": [
+        "The speaker was busy.",
+        "The line was bad.",
+        "Your phone was off."
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"I tried to call you twice, but your phone was switched off.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.lc12",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What should you bring?"
+      },
+      "target": "Please bring two photos and a copy of your ID card tomorrow.",
+      "options": [
+        "Two photos and an ID copy",
+        "Money and a pen",
+        "A letter and a bag"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"Please bring two photos and a copy of your ID card tomorrow.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.ls13",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "When will the driver call?"
+      },
+      "target": "The delivery will come between two and four, but the driver will call you half an hour before.",
+      "options": [
+        "About half an hour before",
+        "At two sharp",
+        "After four"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"The delivery will come between two and four, but the driver will call you half an hour before.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "listenskill.x.ls14",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What happened to the match?"
+      },
+      "target": "Due to heavy rain, the match has been postponed to next Sunday.",
+      "options": [
+        "It was cancelled for ever.",
+        "It starts earlier.",
+        "It was moved to next Sunday."
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"Due to heavy rain, the match has been postponed to next Sunday.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "listenskill.x.ls15",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Why does the listener not need to wait?"
+      },
+      "target": "She told me that her brother would pick her up, so I need not wait.",
+      "options": [
+        "Her brother will pick her up.",
+        "She will take a bus.",
+        "She is already home."
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"She told me that her brother would pick her up, so I need not wait.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "listenskill.x.ls16",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "How much is the fee?"
+      },
+      "target": "The fee is fifteen hundred rupees, not fifty.",
+      "options": [
+        "50 rupees",
+        "1,500 rupees",
+        "15,000 rupees"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"The fee is fifteen hundred rupees, not fifty.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "listenskill.x.ls17",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What will the speaker do if the line is unclear?"
+      },
+      "target": "If the line is unclear, I will send you the details by message.",
+      "options": [
+        "Call again tomorrow",
+        "Stop talking",
+        "Send the details in a message"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"If the line is unclear, I will send you the details by message.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "listenskill.x.ls18",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Why does the last bus leave earlier?"
+      },
+      "target": "They announced that the last bus would leave ten minutes earlier because of the festival.",
+      "options": [
+        "Because the driver is ill",
+        "Because of the festival",
+        "Because of rain"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"They announced that the last bus would leave ten minutes earlier because of the festival.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "listenskill.x.ps1",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Could you repeat that, please?",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.ps2",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Could you speak more slowly?",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.ps3",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Could you spell that, please?",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.ps4",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Did you say fifteen or fifty?",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.ps5",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "I didn't catch the last part.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.ps6",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Please hold on a moment.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "listenskill.x.pc7",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Let me check I understood: the meeting is at eleven.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.pc8",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "He said that the train would be late.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.pc9",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Sorry, the line is not clear. Could you say it again?",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.pc10",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Can I take a message for him?",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.pc11",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "I'll call you back after the meeting.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.pc12",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "She told me that the clinic opens at nine.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "listenskill.x.ps13",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "The announcer said that the platform had changed to number seven.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "listenskill.x.ps14",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "So what you mean is that I should come tomorrow, not today?",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "listenskill.x.ps15",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "I'm sorry, I only caught the first part. Could you repeat the time?",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "listenskill.x.ps16",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "My manager told me that the report must be ready by Friday.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "listenskill.x.ps17",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "If I understood correctly, the class starts at ten and ends at noon.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "listenskill.x.ps18",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "He said that he had left a voicemail, but I could not hear it clearly.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    }
+  ]
+}

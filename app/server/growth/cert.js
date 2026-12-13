@@ -10,6 +10,7 @@
 //   GET  /api/cert/check/:id    public                 -> { id, level, levelName, score, lang, date, newer }   404 NOT_FOUND
 //   GET  /c/:id                 public HTML check page (no name, no number, noindex)
 import crypto from 'node:crypto';
+import { pageLang } from '../applang.js';
 import { limit, requireAuth, userRecord } from '../auth.js';
 import { jsonStore } from '../store.js';
 import { ageOk, CODE_RE, escapeHtml, needSwitch, normCode, publicUrl, randomCode } from './common.js';
@@ -105,18 +106,35 @@ export function exportCerts(mobile) {
 // ---------------------------------------------------------------- the public check page
 const LANG_NAMES = { en: 'English', hi: 'Hindi', es: 'Spanish', fr: 'French', de: 'German', ja: 'Japanese', ko: 'Korean', zh: 'Chinese', ar: 'Arabic', ta: 'Tamil', te: 'Telugu', bn: 'Bengali', mr: 'Marathi', kn: 'Kannada', gu: 'Gujarati', pa: 'Punjabi', ml: 'Malayalam', it: 'Italian', pt: 'Portuguese', ru: 'Russian' };
 export const langLabel = (c) => LANG_NAMES[c] || c;
-function page(c) {
+const PAGE_TEXT = {
+  en: {
+    title: 'Bolo certificate check', head: 'Bolo speaking level', score: 'Bolo score', issued: 'Issued', newer: 'This learner has a newer certificate.',
+    note: 'This is a Bolo practice level from a short AI speaking check in the Bolo app. It is not an official exam result and not an official CEFR certificate.',
+    missing: 'Certificate not found', missingNote: 'Check the ID, or the certificate was removed when its owner deleted their account.',
+    level: (c) => c.levelName, lang: (c) => langLabel(c.lang),
+  },
+  hi: {
+    title: 'Bolo सर्टिफ़िकेट की जाँच', head: 'Bolo स्पीकिंग लेवल', score: 'Bolo स्कोर', issued: 'जारी होने की तारीख़', newer: 'इस सीखने वाले के पास इससे नया सर्टिफ़िकेट है।',
+    note: 'यह Bolo ऐप में हुई एक छोटी AI स्पीकिंग जाँच से मिला Bolo का प्रैक्टिस लेवल है। यह किसी परीक्षा का आधिकारिक नतीजा या आधिकारिक CEFR सर्टिफ़िकेट नहीं है।',
+    missing: 'सर्टिफ़िकेट नहीं मिला', missingNote: 'ID जाँचिए। हो सकता है कि अकाउंट हटाए जाने के साथ यह सर्टिफ़िकेट भी हटा दिया गया हो।',
+    level: (c) => LEVEL_NAME_HI[c.level] || c.level, lang: (c) => LANG_NAMES_HI[c.lang] || c.lang,
+  },
+};
+const LEVEL_NAME_HI = { A1: 'शुरुआती', A2: 'बुनियादी', B1: 'अपने दम पर बोलने वाले', B2: 'मध्यम से ऊपर', C1: 'एडवांस वक्ता', C2: 'निपुण वक्ता' };
+const LANG_NAMES_HI = { en: 'अंग्रेज़ी', hi: 'हिन्दी', es: 'स्पेनिश', fr: 'फ़्रेंच', de: 'जर्मन', ja: 'जापानी', ko: 'कोरियाई', zh: 'चीनी', ar: 'अरबी', ta: 'तमिल', te: 'तेलुगु', bn: 'बांग्ला', mr: 'मराठी', kn: 'कन्नड़', gu: 'गुजराती', pa: 'पंजाबी', ml: 'मलयालम', it: 'इतालवी', pt: 'पुर्तगाली', ru: 'रूसी' };
+function page(c, lang = 'en') {
+  const t = PAGE_TEXT[lang];
   const body = c ? `
-  <p class="k">Bolo speaking level</p>
+  <p class="k">${t.head}</p>
   <div class="lv">${escapeHtml(c.level)}</div>
-  <p class="nm">${escapeHtml(c.levelName)}</p>
-  <p class="sc">Bolo score <b>${c.score}</b> / 160 · ${escapeHtml(langLabel(c.lang))}</p>
-  <p class="dt">Issued ${escapeHtml(c.date)} · ID ${escapeHtml(c.id)}</p>
-  ${c.newer ? '<p class="nw">This learner has a newer certificate.</p>' : ''}
-  <p class="note">This is a Bolo practice level from a short AI speaking check in the Bolo app. It is not an official exam result and not an official CEFR certificate.</p>`
-    : '<p class="k">Certificate not found</p><p class="note">Check the ID, or the certificate was removed when its owner deleted their account.</p>';
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>Bolo certificate check</title><style>
+  <p class="nm">${escapeHtml(t.level(c))}</p>
+  <p class="sc">${t.score} <b>${c.score}</b> / 160 · ${escapeHtml(t.lang(c))}</p>
+  <p class="dt">${t.issued} ${escapeHtml(c.date)} · ID ${escapeHtml(c.id)}</p>
+  ${c.newer ? `<p class="nw">${t.newer}</p>` : ''}
+  <p class="note">${t.note}</p>`
+    : `<p class="k">${t.missing}</p><p class="note">${t.missingNote}</p>`;
+  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>${t.title}</title><style>
 body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1430;color:#eef3ff;display:grid;place-items:center;min-height:100vh}
 main{max-width:420px;margin:16px;padding:28px 22px;border-radius:24px;background:linear-gradient(160deg,#5b4bff,#8b74ff);text-align:center}
 .k{letter-spacing:.12em;text-transform:uppercase;font-size:12px;font-weight:800;color:#ffd166;margin:0}.lv{font-size:72px;font-weight:900;line-height:1;margin:14px 0 4px}
@@ -148,6 +166,7 @@ export function mountCerts(app) {
     const c = checkCert(req.params.id);
     res.setHeader('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'");
     res.setHeader('X-Robots-Tag', 'noindex, nofollow');
-    res.status(c ? 200 : 404).type('html').send(page(c));
+    res.setHeader('Vary', 'Accept-Language');
+    res.status(c ? 200 : 404).type('html').send(page(c, pageLang(req)));
   });
 }

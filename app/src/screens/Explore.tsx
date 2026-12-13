@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronDown, Clock, Mic, MicOff, Square, Users, X } from 'lucide-react';
+import { Camera, ChevronDown, Clock, Mic, MicOff, Square, Users, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Aurora, Chip, EmptyState, Img, Screen, Wave, item, spring, stagger } from '@/components/ui';
@@ -9,8 +9,11 @@ import { haptic, useStore } from '@/lib/store';
 import { api } from '@/lib/api';
 import { ensureMic, listenOnce, stopListening } from '@/lib/voice';
 import { useT, type Key } from '@/lib/i18n';
+import { useTd } from '@/lib/dataText';
 import { LessonCard, PhotoTile, ProBadge, SectionTitle, TagChip, iconFor } from './parts/ExploreParts';
 import { GrowthExplore } from './growth/GrowthCards';
+import { useVisionFlag } from '@/lib/vision/api';
+import { useVT } from '@/lib/vision/text';
 
 type Filter = 'foryou' | 'scenarios' | 'games' | 'stories' | 'companions';
 const FILTERS: { id: Filter; label: Key }[] = [{ id: 'foryou', label: 'explore.filter.forYou' }, { id: 'scenarios', label: 'explore.filter.scenarios' }, { id: 'games', label: 'explore.filter.games' }, { id: 'stories', label: 'explore.filter.stories' }, { id: 'companions', label: 'explore.filter.companions' }];
@@ -19,6 +22,7 @@ const STOP = new Set(['the', 'and', 'for', 'show', 'find', 'want', 'with', 'abou
 export default function Explore() {
   const navigate = useNavigate();
   const t = useT();
+  const td = useTd();
   const goals = useStore((s) => s.goals);
   const plan = useStore((s) => s.plan);
   const storyProgress = useStore((s) => s.storyProgress);
@@ -28,6 +32,9 @@ export default function Explore() {
   const [note, setNote] = useState('');
   const [level, setLevel] = useState('');
   const oldServer = useOldServer();
+  const vt = useVT();
+  const visionOn = useVisionFlag((s) => s.on);
+  useEffect(() => { void useVisionFlag.getState().load(); }, []);
   const mounted = useRef(true);
   useEffect(() => { mounted.current = true; return () => { mounted.current = false; stopListening(false); }; }, []);
 
@@ -51,8 +58,8 @@ export default function Explore() {
   const words = useMemo(() => query.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 1 && !STOP.has(w)), [query]);
   const hit = (...fields: string[]) => { if (!words.length) return true; const hay = fields.join(' ').toLowerCase(); return words.some((w) => hay.includes(w)); };
 
-  const scenarios = SCENARIOS.filter((s) => hit(s.title, s.place, s.you, s.ai, s.goal, s.level, 'scenario scene roleplay', ...s.missions));
-  const games = GAMES.filter((g) => hit(g.title, g.blurb, 'game games voice'));
+  const scenarios = SCENARIOS.filter((s) => hit(s.title, td(s.title), s.place, td(s.place), s.you, s.ai, s.goal, s.level, 'scenario scene roleplay', ...s.missions));
+  const games = GAMES.filter((g) => hit(g.title, td(g.title), g.blurb, td(g.blurb), 'game games voice'));
   const companions = COMPANIONS.filter((c) => hit(c.name, c.role, 'companion tutor', ...c.tags, ...c.topics));
   const storyOn = hit(STORY.title, STORY.blurb, 'story stories drama episode', ...STORY.episodes.map((e) => e.title));
 
@@ -75,7 +82,7 @@ export default function Explore() {
       <Aurora />
       <div className="flex items-center justify-between gap-3 pt-2 pb-4">
         <h1 className="font-display font-extrabold text-[30px] leading-none tracking-tight">{t('explore.title')}</h1>
-        {goalLabel && <span className="min-w-0 text-[13px] font-semibold text-muted truncate">{t('explore.forGoal')} <b className="text-amber font-bold">{goalLabel}</b></span>}
+        {goalLabel && <span className="min-w-0 text-[13px] font-semibold text-muted truncate">{t('explore.forGoal')} <b className="text-amber font-bold">{td(goalLabel)}</b></span>}
       </div>
 
       {/* search pill: the whole pill starts (or stops) voice search */}
@@ -119,25 +126,28 @@ export default function Explore() {
           {filter === 'foryou' && (
             <motion.section variants={item} className="grid grid-cols-2 gap-3">
               {!searching && (
-                <GridTile image={SCENE_CONNECT} tag={t('explore.tag.realPeople')} tone="amber" icon={<Users size={11} strokeWidth={2.6} />} title="Bolo Connect"
+                <GridTile image={SCENE_CONNECT} tag={t('explore.tag.realPeople')} tone="amber" icon={<Users size={11} strokeWidth={2.6} />} title="Bolo Connect" /* i18n-ok: product name */
                   meta={oldServer ? t('explore.connectOff') : t('explore.connectOn')} onClick={() => navigate('/community')} />
               )}
               {ordered.slice(0, searching ? 0 : 1).map((s) => (
                 <GridTile key={s.id} image={s.image} tag={goalMatches.length ? t('explore.tag.forGoal') : t('explore.tag.picked')} tone="amber" highlight
-                  title={s.title} meta={`${s.level} · ${t('goal.minutes', { n: s.minutes })}`} pro={locked(s)} onClick={() => navigate(`/scenario/${s.id}`)} />
+                  title={td(s.title)} meta={`${s.level} · ${t('goal.minutes', { n: s.minutes })}`} pro={locked(s)} onClick={() => navigate(`/scenario/${s.id}`)} />
               ))}
               {storyOn && (
-                <GridTile image={ep?.image ?? HERO.story} tag={t('explore.tag.story')} tone="rose" title={STORY.title} meta={t('explore.seasonEp', { n: episode })} onClick={() => navigate('/story')} />
+                <GridTile image={ep?.image ?? HERO.story} tag={t('explore.tag.story')} tone="rose" title={td(STORY.title)} meta={t('explore.seasonEp', { n: episode })} onClick={() => navigate('/story')} />
+              )}
+              {visionOn && hit('camera scan photo vision object smart') && (
+                <GridTile tag={vt('vision.tileTag')} tone="cyan" icon={<Camera size={11} strokeWidth={2.6} />} title={vt('vision.tileTitle')} meta={vt('vision.tileMeta')} onClick={() => navigate('/camera')} />
               )}
               {ordered.slice(searching ? 0 : 1).map((s) => (
-                <GridTile key={s.id} image={s.image} tag={t('explore.tag.roleplay')} tone="cyan" title={s.title} meta={`${s.level} · ${t('goal.minutes', { n: s.minutes })}`} pro={locked(s)} onClick={() => navigate(`/scenario/${s.id}`)} />
+                <GridTile key={s.id} image={s.image} tag={t('explore.tag.roleplay')} tone="cyan" title={td(s.title)} meta={`${s.level} · ${t('goal.minutes', { n: s.minutes })}`} pro={locked(s)} onClick={() => navigate(`/scenario/${s.id}`)} />
               ))}
               {games.map((g) => {
                 const Icon = iconFor(g.icon);
-                return <GridTile key={g.id} image={g.image} tag={t('explore.tag.game')} tone="amber" icon={<Icon size={11} strokeWidth={2.6} />} title={g.title} meta={g.blurb} onClick={() => navigate(`/game/${g.id}`)} />;
+                return <GridTile key={g.id} image={g.image} tag={t('explore.tag.game')} tone="amber" icon={<Icon size={11} strokeWidth={2.6} />} title={td(g.title)} meta={td(g.blurb)} onClick={() => navigate(`/game/${g.id}`)} />;
               })}
               {companions.map((c) => (
-                <GridTile key={c.id} image={c.image} tag={t('explore.tag.companion')} tone="mint" title={c.name} meta={c.role.replace(/^The /, '')} pro={!!c.pro && plan === 'free'}
+                <GridTile key={c.id} image={c.image} tag={t('explore.tag.companion')} tone="mint" title={c.name} meta={td(c.role).replace(/^The /, '')} pro={!!c.pro && plan === 'free'}
                   imgClass="object-[50%_20%]" onClick={() => navigate(`/companion/${c.id}`)} />
               ))}
             </motion.section>
@@ -159,7 +169,7 @@ export default function Explore() {
               </SectionTitle>
               <div className={filter === 'scenarios' ? 'grid grid-cols-2 gap-3' : '-mx-5 px-5 flex gap-3 overflow-x-auto no-scrollbar pb-2'}>
                 {shown.map((s) => (
-                  <LessonCard key={s.id} image={s.image} title={s.title} subtitle={s.place} pro={locked(s)} onClick={() => navigate(`/scenario/${s.id}`)}
+                  <LessonCard key={s.id} image={s.image} title={td(s.title)} subtitle={td(s.place)} pro={locked(s)} onClick={() => navigate(`/scenario/${s.id}`)}
                     className={filter === 'scenarios' ? 'w-full' : 'w-[190px] shrink-0'}
                     tags={<><TagChip tone="cyan">{s.level}</TagChip><TagChip tone="amber" icon={<Clock size={11} strokeWidth={2.6} />}>{t('goal.minutes', { n: s.minutes })}</TagChip></>} />
                 ))}
@@ -173,7 +183,7 @@ export default function Explore() {
               <div className="grid grid-cols-2 gap-3">
                 {games.map((g) => {
                   const Icon = iconFor(g.icon);
-                  return <PhotoTile key={g.id} image={g.image} tag={t('explore.tag.game')} tone="amber" icon={<Icon size={11} strokeWidth={2.6} />} title={g.title} meta={<span className="block whitespace-normal line-clamp-2">{g.blurb}</span>} onClick={() => navigate(`/game/${g.id}`)} className="h-[176px]" />;
+                  return <PhotoTile key={g.id} image={g.image} tag={t('explore.tag.game')} tone="amber" icon={<Icon size={11} strokeWidth={2.6} />} title={td(g.title)} meta={<span className="block whitespace-normal line-clamp-2">{td(g.blurb)}</span>} onClick={() => navigate(`/game/${g.id}`)} className="h-[176px]" />;
                 })}
               </div>
             </motion.section>
@@ -182,7 +192,7 @@ export default function Explore() {
           {filter === 'stories' && storyOn && (
             <motion.section variants={item}>
               <SectionTitle>{t('explore.tag.story')}</SectionTitle>
-              <PhotoTile image={ep?.image ?? HERO.story} tag={t('explore.tag.story')} tone="rose" title={<span className="text-[20px]">{STORY.title}</span>} meta={t('explore.seasonEpisodeOf', { n: episode })} onClick={() => navigate('/story')} className="w-full h-[180px]">
+              <PhotoTile image={ep?.image ?? HERO.story} tag={t('explore.tag.story')} tone="rose" title={<span className="text-[20px]">{td(STORY.title)}</span>} meta={t('explore.seasonEpisodeOf', { n: episode })} onClick={() => navigate('/story')} className="w-full h-[180px]">
                 <span className="mt-3 block h-2 rounded-full bg-white/25 overflow-hidden" role="img" aria-label={t('story.episodesPlayed', { n: Math.min(5, storyProgress) })}>
                   <span className="block h-full rounded-full bg-amber" style={{ width: `${(Math.min(5, storyProgress) / 5) * 100}%` }} />
                 </span>
@@ -195,7 +205,7 @@ export default function Explore() {
               <SectionTitle>{t('explore.filter.companions')}</SectionTitle>
               <div className="-mx-5 px-5 flex gap-3 overflow-x-auto no-scrollbar pb-2">
                 {companions.map((c) => (
-                  <PhotoTile key={c.id} image={c.image} tag={t('explore.tag.companion')} tone="mint" title={c.name} meta={c.role.replace(/^The /, '')} pro={!!c.pro && plan === 'free'}
+                  <PhotoTile key={c.id} image={c.image} tag={t('explore.tag.companion')} tone="mint" title={c.name} meta={td(c.role).replace(/^The /, '')} pro={!!c.pro && plan === 'free'}
                     onClick={() => navigate(`/companion/${c.id}`)} className="w-[140px] h-[180px] shrink-0" imgClass="object-[50%_20%]" />
                 ))}
               </div>

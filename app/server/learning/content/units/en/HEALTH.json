@@ -1,0 +1,4573 @@
+{
+  "schema": "bolo.unit/1",
+  "version": 1,
+  "lang": "en",
+  "code": "HEALTH",
+  "status": "draft",
+  "levelBand": "A2",
+  "title": {
+    "en": "Health and emergencies",
+    "hi": "स्वास्थ्य और आपात स्थिति"
+  },
+  "canDo": {
+    "en": "I can say how I feel, describe a simple health problem, ask for help in an emergency, and understand simple advice.",
+    "hi": "मैं बता सकता/सकती हूँ कि मुझे कैसा लग रहा है, सामान्य स्वास्थ्य समस्या बता सकता/सकती हूँ, आपात स्थिति में मदद माँग सकता/सकती हूँ और सरल सलाह समझ सकता/सकती हूँ।"
+  },
+  "sets": [
+    {
+      "key": "core",
+      "title": {
+        "en": "Health problems and asking for help",
+        "hi": "स्वास्थ्य समस्याएँ और मदद माँगना"
+      },
+      "itemIds": [
+        "health.v.headache",
+        "health.v.fever",
+        "health.v.cough",
+        "health.v.stomach_ache",
+        "health.v.sore_throat",
+        "health.v.pain",
+        "health.v.dizzy",
+        "health.v.sick",
+        "health.v.medicine",
+        "health.v.tablet",
+        "health.v.doctor",
+        "health.v.pharmacy",
+        "health.v.ambulance",
+        "health.v.emergency",
+        "health.v.rest",
+        "health.v.hurt",
+        "health.v.allergic",
+        "health.ph.feel_sick",
+        "health.ph.hurts_here",
+        "health.ph.i_have",
+        "health.ph.my_hurts",
+        "health.ph.feel_dizzy",
+        "health.ph.need_doctor",
+        "health.ph.call_ambulance",
+        "health.ph.need_help",
+        "health.ph.should_rest",
+        "health.ph.shouldnt",
+        "health.ph.anything_for",
+        "health.ph.allergic_to",
+        "health.ph.is_it_serious"
+      ],
+      "patternIds": [
+        "health.p.symptoms",
+        "health.p.should",
+        "health.p.feel_adjective"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "health.v.headache",
+      "type": "word",
+      "text": "headache",
+      "pos": "noun",
+      "gloss": "pain in your head",
+      "meanings": {
+        "hi": "सिरदर्द"
+      },
+      "examples": [
+        {
+          "text": "I have a headache after the long bus ride.",
+          "meanings": {
+            "hi": "लंबी बस यात्रा के बाद मुझे सिरदर्द है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "health.v.fever",
+      "type": "word",
+      "text": "fever",
+      "pos": "noun",
+      "gloss": "when your body is too hot because you are ill",
+      "meanings": {
+        "hi": "बुखार"
+      },
+      "examples": [
+        {
+          "text": "My son has a fever since last night.",
+          "meanings": {
+            "hi": "मेरे बेटे को कल रात से बुखार है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "health.v.cough",
+      "type": "word",
+      "text": "cough",
+      "pos": "noun",
+      "gloss": "a sudden noise from your throat when you are ill",
+      "meanings": {
+        "hi": "खाँसी"
+      },
+      "examples": [
+        {
+          "text": "She has a bad cough and a cold.",
+          "meanings": {
+            "hi": "उसे बहुत खाँसी और ज़ुकाम है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "health.v.stomach_ache",
+      "type": "word",
+      "text": "stomach ache",
+      "pos": "noun",
+      "gloss": "pain in your belly",
+      "meanings": {
+        "hi": "पेट दर्द"
+      },
+      "examples": [
+        {
+          "text": "I have a stomach ache after the street food.",
+          "meanings": {
+            "hi": "सड़क किनारे का खाना खाने के बाद मेरे पेट में दर्द है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "health.v.sore_throat",
+      "type": "word",
+      "text": "sore throat",
+      "pos": "noun",
+      "gloss": "pain in your throat when you swallow",
+      "meanings": {
+        "hi": "गले में दर्द, गला खराब"
+      },
+      "examples": [
+        {
+          "text": "I have a sore throat, so I cannot talk much.",
+          "meanings": {
+            "hi": "मेरा गला खराब है, इसलिए मैं ज़्यादा बोल नहीं सकता।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "health.v.pain",
+      "type": "word",
+      "text": "pain",
+      "pos": "noun",
+      "gloss": "the feeling when something hurts",
+      "meanings": {
+        "hi": "दर्द"
+      },
+      "examples": [
+        {
+          "text": "I have a pain in my back.",
+          "meanings": {
+            "hi": "मेरी पीठ में दर्द है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "health.v.dizzy",
+      "type": "word",
+      "text": "dizzy",
+      "pos": "adjective",
+      "gloss": "feeling that everything is turning",
+      "meanings": {
+        "hi": "चक्कर आना, चक्कर महसूस करना"
+      },
+      "examples": [
+        {
+          "text": "I feel dizzy when I stand up fast.",
+          "meanings": {
+            "hi": "जब मैं जल्दी खड़ा होता हूँ तो मुझे चक्कर आते हैं।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "health.v.sick",
+      "type": "word",
+      "text": "sick",
+      "pos": "adjective",
+      "gloss": "not well, ill",
+      "meanings": {
+        "hi": "बीमार"
+      },
+      "examples": [
+        {
+          "text": "My mother is sick, so I am at home.",
+          "meanings": {
+            "hi": "मेरी माँ बीमार हैं, इसलिए मैं घर पर हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "health.v.medicine",
+      "type": "word",
+      "text": "medicine",
+      "pos": "noun",
+      "gloss": "something you take to feel better",
+      "meanings": {
+        "hi": "दवा"
+      },
+      "examples": [
+        {
+          "text": "Please take the medicine after food.",
+          "meanings": {
+            "hi": "कृपया दवा खाने के बाद लीजिए।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "health.v.tablet",
+      "type": "word",
+      "text": "tablet",
+      "pos": "noun",
+      "gloss": "a small round medicine you swallow",
+      "meanings": {
+        "hi": "गोली, टैबलेट"
+      },
+      "examples": [
+        {
+          "text": "The pharmacist gave me a strip of tablets.",
+          "meanings": {
+            "hi": "दवा वाले ने मुझे गोलियों की एक पत्ती दी।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "health.v.doctor",
+      "type": "word",
+      "text": "doctor",
+      "pos": "noun",
+      "gloss": "a person who treats sick people",
+      "meanings": {
+        "hi": "डॉक्टर"
+      },
+      "examples": [
+        {
+          "text": "I have an appointment with the doctor at five.",
+          "meanings": {
+            "hi": "पाँच बजे डॉक्टर के साथ मेरा अपॉइंटमेंट है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "health.v.pharmacy",
+      "type": "word",
+      "text": "pharmacy",
+      "pos": "noun",
+      "gloss": "a shop that sells medicines",
+      "meanings": {
+        "hi": "दवा की दुकान"
+      },
+      "examples": [
+        {
+          "text": "The pharmacy near my house is open all night.",
+          "meanings": {
+            "hi": "मेरे घर के पास की दवा की दुकान रात भर खुली रहती है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "health.v.ambulance",
+      "type": "word",
+      "text": "ambulance",
+      "pos": "noun",
+      "gloss": "a special vehicle that takes sick people to hospital",
+      "meanings": {
+        "hi": "एम्बुलेंस"
+      },
+      "examples": [
+        {
+          "text": "Please call an ambulance quickly.",
+          "meanings": {
+            "hi": "कृपया जल्दी एम्बुलेंस बुलाइए।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "health.v.emergency",
+      "type": "word",
+      "text": "emergency",
+      "pos": "noun",
+      "gloss": "a sudden dangerous situation that needs fast help",
+      "meanings": {
+        "hi": "आपात स्थिति"
+      },
+      "examples": [
+        {
+          "text": "This is an emergency. Please help us.",
+          "meanings": {
+            "hi": "यह आपात स्थिति है। कृपया हमारी मदद कीजिए।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "health.v.rest",
+      "type": "word",
+      "text": "rest",
+      "pos": "verb",
+      "gloss": "to stop work and relax your body",
+      "meanings": {
+        "hi": "आराम करना"
+      },
+      "examples": [
+        {
+          "text": "You should rest for two days.",
+          "meanings": {
+            "hi": "आपको दो दिन आराम करना चाहिए।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "health.v.hurt",
+      "type": "word",
+      "text": "hurt",
+      "pos": "verb",
+      "gloss": "to cause pain in a part of the body",
+      "meanings": {
+        "hi": "दर्द होना, चोट लगना"
+      },
+      "examples": [
+        {
+          "text": "My knee hurts when I climb the stairs.",
+          "meanings": {
+            "hi": "सीढ़ियाँ चढ़ते समय मेरे घुटने में दर्द होता है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "health.v.allergic",
+      "type": "word",
+      "text": "allergic",
+      "pos": "adjective",
+      "gloss": "made ill by something such as dust or a food",
+      "meanings": {
+        "hi": "एलर्जी वाला"
+      },
+      "examples": [
+        {
+          "text": "I am allergic to peanuts.",
+          "meanings": {
+            "hi": "मुझे मूँगफली से एलर्जी है।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "health.ph.feel_sick",
+      "type": "phrase",
+      "text": "I feel sick.",
+      "pos": "phrase",
+      "gloss": "say that you are not well",
+      "meanings": {
+        "hi": "मुझे बीमार-सा लग रहा है।"
+      },
+      "examples": [
+        {
+          "text": "I feel sick, so I am going home early.",
+          "meanings": {
+            "hi": "मुझे तबीयत ठीक नहीं लग रही, इसलिए मैं जल्दी घर जा रहा हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "health.ph.hurts_here",
+      "type": "phrase",
+      "text": "It hurts here.",
+      "pos": "phrase",
+      "gloss": "show where you have pain",
+      "meanings": {
+        "hi": "यहाँ दर्द हो रहा है।"
+      },
+      "examples": [
+        {
+          "text": "Doctor, it hurts here, in my arm.",
+          "meanings": {
+            "hi": "डॉक्टर साहब, यहाँ दर्द हो रहा है, मेरी बाँह में।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "health.ph.i_have",
+      "type": "phrase",
+      "text": "I have a ___.",
+      "pos": "phrase",
+      "gloss": "name a health problem",
+      "meanings": {
+        "hi": "मुझे ___ है।"
+      },
+      "examples": [
+        {
+          "text": "I have a fever and a cough.",
+          "meanings": {
+            "hi": "मुझे बुखार और खाँसी है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "health.ph.my_hurts",
+      "type": "phrase",
+      "text": "My ___ hurts.",
+      "pos": "phrase",
+      "gloss": "say which body part has pain",
+      "meanings": {
+        "hi": "मेरा/मेरी ___ दर्द कर रहा/रही है।"
+      },
+      "examples": [
+        {
+          "text": "My head hurts and my eyes are tired.",
+          "meanings": {
+            "hi": "मेरा सिर दर्द कर रहा है और आँखें थकी हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "health.ph.feel_dizzy",
+      "type": "phrase",
+      "text": "I feel dizzy.",
+      "pos": "phrase",
+      "gloss": "say that your head is turning",
+      "meanings": {
+        "hi": "मुझे चक्कर आ रहे हैं।"
+      },
+      "examples": [
+        {
+          "text": "I feel dizzy. Can I sit down?",
+          "meanings": {
+            "hi": "मुझे चक्कर आ रहे हैं। क्या मैं बैठ सकता हूँ?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "health.ph.need_doctor",
+      "type": "phrase",
+      "text": "I need a doctor.",
+      "pos": "phrase",
+      "gloss": "ask for a doctor",
+      "meanings": {
+        "hi": "मुझे डॉक्टर की ज़रूरत है।"
+      },
+      "examples": [
+        {
+          "text": "Please help me. I need a doctor.",
+          "meanings": {
+            "hi": "कृपया मेरी मदद कीजिए। मुझे डॉक्टर की ज़रूरत है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "health.ph.call_ambulance",
+      "type": "phrase",
+      "text": "Call an ambulance!",
+      "pos": "phrase",
+      "gloss": "ask someone to call for emergency help",
+      "meanings": {
+        "hi": "एम्बुलेंस बुलाइए!"
+      },
+      "examples": [
+        {
+          "text": "He fell down. Call an ambulance!",
+          "meanings": {
+            "hi": "वह गिर गया है। एम्बुलेंस बुलाइए!"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "health.ph.need_help",
+      "type": "phrase",
+      "text": "I need help.",
+      "pos": "phrase",
+      "gloss": "say you need help now",
+      "meanings": {
+        "hi": "मुझे मदद चाहिए।"
+      },
+      "examples": [
+        {
+          "text": "Excuse me, I need help. My friend is hurt.",
+          "meanings": {
+            "hi": "सुनिए, मुझे मदद चाहिए। मेरा दोस्त घायल है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "health.ph.should_rest",
+      "type": "phrase",
+      "text": "You should rest.",
+      "pos": "phrase",
+      "gloss": "give a friend simple advice",
+      "meanings": {
+        "hi": "आपको आराम करना चाहिए।"
+      },
+      "examples": [
+        {
+          "text": "You have a fever. You should rest.",
+          "meanings": {
+            "hi": "आपको बुखार है। आपको आराम करना चाहिए।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "health.ph.shouldnt",
+      "type": "phrase",
+      "text": "You shouldn't ___.",
+      "pos": "phrase",
+      "gloss": "say what is not a good idea",
+      "meanings": {
+        "hi": "आपको ___ नहीं करना चाहिए।"
+      },
+      "examples": [
+        {
+          "text": "You shouldn't drink very cold water now.",
+          "meanings": {
+            "hi": "आपको अभी बहुत ठंडा पानी नहीं पीना चाहिए।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "health.ph.anything_for",
+      "type": "phrase",
+      "text": "Do you have something for a cough?",
+      "pos": "phrase",
+      "gloss": "ask a pharmacist for help with a small problem",
+      "meanings": {
+        "hi": "क्या आपके पास खाँसी के लिए कुछ है?"
+      },
+      "examples": [
+        {
+          "text": "Excuse me, do you have something for a cough?",
+          "meanings": {
+            "hi": "सुनिए, क्या आपके पास खाँसी के लिए कुछ है?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "health.ph.allergic_to",
+      "type": "phrase",
+      "text": "I am allergic to ___.",
+      "pos": "phrase",
+      "gloss": "tell someone what makes you ill",
+      "meanings": {
+        "hi": "मुझे ___ से एलर्जी है।"
+      },
+      "examples": [
+        {
+          "text": "I am allergic to dust, so I sneeze a lot.",
+          "meanings": {
+            "hi": "मुझे धूल से एलर्जी है, इसलिए मुझे बहुत छींकें आती हैं।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "health.ph.is_it_serious",
+      "type": "phrase",
+      "text": "Is it serious?",
+      "pos": "phrase",
+      "gloss": "ask the doctor if the problem is big",
+      "meanings": {
+        "hi": "क्या यह गंभीर है?"
+      },
+      "examples": [
+        {
+          "text": "Doctor, is it serious?",
+          "meanings": {
+            "hi": "डॉक्टर साहब, क्या यह गंभीर है?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    }
+  ],
+  "patterns": [
+    {
+      "id": "health.p.symptoms",
+      "title": {
+        "en": "I have + problem / My ___ hurts",
+        "hi": "I have + समस्या / My ___ hurts"
+      },
+      "formula": "I have a + symptom  |  My + body part + hurts",
+      "explain": {
+        "en": "Use I have a headache or a fever to name the problem. Use My head hurts to say where it hurts. With two body parts use hurt: My legs hurt.",
+        "hi": "समस्या का नाम बताने के लिए I have a headache या a fever कहते हैं। दर्द की जगह बताने के लिए My head hurts कहते हैं। एक से ज़्यादा अंग हों तो hurt: My legs hurt।"
+      },
+      "examples": [
+        {
+          "text": "I have a fever and a sore throat.",
+          "meanings": {
+            "hi": "मुझे बुखार है और गला खराब है।"
+          }
+        },
+        {
+          "text": "My stomach hurts.",
+          "meanings": {
+            "hi": "मेरे पेट में दर्द है।"
+          }
+        },
+        {
+          "text": "My legs hurt after the long walk.",
+          "meanings": {
+            "hi": "लंबी सैर के बाद मेरी टाँगें दर्द कर रही हैं।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.third_person_s",
+        "gram.articles"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "My head hurt.",
+          "right": "My head hurts."
+        },
+        {
+          "wrong": "I have fever.",
+          "right": "I have a fever."
+        }
+      ]
+    },
+    {
+      "id": "health.p.should",
+      "title": {
+        "en": "should and shouldn't for advice",
+        "hi": "सलाह देने के लिए should और shouldn't"
+      },
+      "formula": "You should / shouldn't + verb",
+      "explain": {
+        "en": "Use should to give friendly advice. Use shouldn't for what is not a good idea. The verb after should does not change: should rest, not should rests.",
+        "hi": "दोस्ताना सलाह के लिए should लगाते हैं, और जो करना ठीक नहीं उसके लिए shouldn't। should के बाद क्रिया नहीं बदलती: should rest, should rests नहीं।"
+      },
+      "examples": [
+        {
+          "text": "You should drink more water.",
+          "meanings": {
+            "hi": "आपको ज़्यादा पानी पीना चाहिए।"
+          }
+        },
+        {
+          "text": "You shouldn't go to work today.",
+          "meanings": {
+            "hi": "आपको आज काम पर नहीं जाना चाहिए।"
+          }
+        },
+        {
+          "text": "She should see a doctor if the fever stays.",
+          "meanings": {
+            "hi": "अगर बुखार बना रहे तो उसे डॉक्टर को दिखाना चाहिए।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.modal"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "You should to rest.",
+          "right": "You should rest."
+        },
+        {
+          "wrong": "He should goes home.",
+          "right": "He should go home."
+        }
+      ]
+    },
+    {
+      "id": "health.p.feel_adjective",
+      "title": {
+        "en": "I feel + word",
+        "hi": "I feel + शब्द (कैसा लग रहा है)"
+      },
+      "formula": "I feel + adjective  |  He / She feels + adjective",
+      "explain": {
+        "en": "After feel, use a describing word such as sick, tired or dizzy. For he, she and it, say feels.",
+        "hi": "feel के बाद sick, tired या dizzy जैसा शब्द लगाते हैं। he, she और it के साथ feels कहा जाता है।"
+      },
+      "examples": [
+        {
+          "text": "I feel tired and weak today.",
+          "meanings": {
+            "hi": "आज मुझे थकान और कमज़ोरी लग रही है।"
+          }
+        },
+        {
+          "text": "My father feels better now.",
+          "meanings": {
+            "hi": "मेरे पिताजी अब बेहतर महसूस कर रहे हैं।"
+          }
+        },
+        {
+          "text": "Do you feel dizzy?",
+          "meanings": {
+            "hi": "क्या आपको चक्कर आ रहे हैं?"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.third_person_s",
+        "gram.be_verb"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "She feel sick.",
+          "right": "She feels sick."
+        },
+        {
+          "wrong": "I am feel tired.",
+          "right": "I feel tired."
+        }
+      ]
+    }
+  ],
+  "listening": [
+    {
+      "id": "health.l.clinic_visit",
+      "title": {
+        "en": "A visit to the clinic"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Good morning. What is the problem?"
+        },
+        {
+          "speaker": "B",
+          "text": "I have a fever and a headache since yesterday."
+        },
+        {
+          "speaker": "A",
+          "text": "Do you have a cough or a sore throat?"
+        },
+        {
+          "speaker": "B",
+          "text": "A little sore throat. I feel very tired."
+        },
+        {
+          "speaker": "A",
+          "text": "You should rest at home and drink a lot of water."
+        },
+        {
+          "speaker": "A",
+          "text": "You shouldn't eat very spicy or cold food. Come back if you feel worse."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "health.l.clinic_visit.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "What problems does the patient have?"
+          },
+          "options": [
+            "Fever and headache",
+            "A stomach ache",
+            "A broken arm"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "health.l.clinic_visit.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What does the doctor say the patient should do?"
+          },
+          "options": [
+            "Rest and drink water",
+            "Run every day",
+            "Go to work"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "health.l.clinic_visit.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "When should the patient come back?"
+          },
+          "options": [
+            "If they feel worse",
+            "Every morning",
+            "Never"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "health.l.pharmacy_chat",
+      "title": {
+        "en": "At the pharmacy counter"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Excuse me, do you have something for a cough?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes. Is it a dry cough or with a cold?"
+        },
+        {
+          "speaker": "A",
+          "text": "A dry cough. I am also allergic to some medicines."
+        },
+        {
+          "speaker": "B",
+          "text": "Then please show this to the doctor first. I cannot choose for you."
+        },
+        {
+          "speaker": "A",
+          "text": "Okay. Can you tell me where the clinic is?"
+        },
+        {
+          "speaker": "B",
+          "text": "It is next door, on the first floor."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "health.l.pharmacy_chat.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "What does the customer ask for?"
+          },
+          "options": [
+            "Something for a cough",
+            "A bandage",
+            "A thermometer"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "health.l.pharmacy_chat.q2",
+          "type": "tf",
+          "tier": "core",
+          "prompt": {
+            "en": "The pharmacist chooses the medicine for the customer."
+          },
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "health.l.pharmacy_chat.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "Why does the pharmacist say to see the doctor?"
+          },
+          "options": [
+            "The customer is allergic to some medicines",
+            "The shop is closed",
+            "The medicine is expensive"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "health.l.emergency_call",
+      "title": {
+        "en": "A call for help"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Hello, please help! My father fell down and he cannot stand up."
+        },
+        {
+          "speaker": "B",
+          "text": "Stay calm. Where are you?"
+        },
+        {
+          "speaker": "A",
+          "text": "Near the old bus stand, in front of the temple."
+        },
+        {
+          "speaker": "B",
+          "text": "Is he awake?"
+        },
+        {
+          "speaker": "A",
+          "text": "Yes, he is awake, but his leg hurts a lot."
+        },
+        {
+          "speaker": "B",
+          "text": "An ambulance is coming. Please stay with him and do not move him."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "health.l.emergency_call.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Who fell down?"
+          },
+          "options": [
+            "The speaker's father",
+            "The speaker's friend",
+            "The speaker's brother"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "health.l.emergency_call.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "Where are they?"
+          },
+          "options": [
+            "Near the old bus stand",
+            "At the hospital",
+            "In a shop"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "health.l.emergency_call.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What does the helper tell the caller to do?"
+          },
+          "options": [
+            "Stay with him and not move him",
+            "Take him home",
+            "Give him food"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "health.l.sick_leave_call",
+      "title": {
+        "en": "Calling the office when you are ill"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Hello, Anita here. I am sorry, I cannot come to work today."
+        },
+        {
+          "speaker": "B",
+          "text": "What is the matter?"
+        },
+        {
+          "speaker": "A",
+          "text": "I have a fever and a bad cough. The doctor says I should rest for two days."
+        },
+        {
+          "speaker": "B",
+          "text": "Okay, take care. Please send me your pending files by email."
+        },
+        {
+          "speaker": "A",
+          "text": "Yes, I will send them in the afternoon. Thank you for understanding."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "health.l.sick_leave_call.q1",
+          "type": "tf",
+          "tier": "support",
+          "prompt": {
+            "en": "Anita is at the office today."
+          },
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "health.l.sick_leave_call.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "How long should Anita rest?"
+          },
+          "options": [
+            "Two days",
+            "One week",
+            "One hour"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "health.l.sick_leave_call.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What will Anita send in the afternoon?"
+          },
+          "options": [
+            "Her pending files",
+            "A medical bill",
+            "Her leave form"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "health.l.ask_for_help_street",
+      "title": {
+        "en": "A person feels dizzy in the market"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Excuse me, I feel dizzy. Can I sit here?"
+        },
+        {
+          "speaker": "B",
+          "text": "Of course. Sit down. Do you want some water?"
+        },
+        {
+          "speaker": "A",
+          "text": "Yes, please. I did not eat anything today."
+        },
+        {
+          "speaker": "B",
+          "text": "You should eat something. There is a tea stall over there."
+        },
+        {
+          "speaker": "A",
+          "text": "Thank you. I will go there after a few minutes."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "health.l.ask_for_help_street.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "How does the person feel?"
+          },
+          "options": [
+            "Dizzy",
+            "Hungry and happy",
+            "Angry"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "health.l.ask_for_help_street.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What does speaker B give or offer?"
+          },
+          "options": [
+            "Water",
+            "Tablets",
+            "A taxi"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "health.l.ask_for_help_street.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "Why does the person feel dizzy?"
+          },
+          "options": [
+            "They did not eat anything",
+            "They ran too fast",
+            "They are cold"
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "health.s.four_symptoms",
+      "tier": "support",
+      "prompt": {
+        "en": "Tell me about four health problems that someone may have, using I have and my ___ hurts."
+      },
+      "frames": [
+        "I have a ___.",
+        "My ___ hurts.",
+        "I feel ___."
+      ],
+      "targetItemIds": [
+        "health.ph.i_have",
+        "health.ph.my_hurts",
+        "health.v.fever"
+      ],
+      "targetPatternIds": [
+        "health.p.symptoms"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "health.s.emergency_phrases",
+      "tier": "support",
+      "prompt": {
+        "en": "Say these emergency phrases clearly and loudly, then tell me when you would use each one: I need help. Call an ambulance. I need a doctor."
+      },
+      "frames": [
+        "I need ___.",
+        "Call ___!"
+      ],
+      "targetItemIds": [
+        "health.ph.need_help",
+        "health.ph.call_ambulance",
+        "health.ph.need_doctor"
+      ],
+      "targetPatternIds": [
+        "health.p.symptoms"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "health.s.advice_friend",
+      "tier": "support",
+      "prompt": {
+        "en": "A friend has a fever. Give three pieces of advice with should and shouldn't."
+      },
+      "frames": [
+        "You should ___.",
+        "You shouldn't ___."
+      ],
+      "targetItemIds": [
+        "health.ph.should_rest",
+        "health.ph.shouldnt",
+        "health.v.rest"
+      ],
+      "targetPatternIds": [
+        "health.p.should"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "health.s.doctor_visit",
+      "tier": "core",
+      "prompt": {
+        "en": "Explain to a doctor how you feel, when it started, and where it hurts. Answer the doctor's questions."
+      },
+      "targetItemIds": [
+        "health.v.pain",
+        "health.ph.hurts_here",
+        "health.v.fever"
+      ],
+      "targetPatternIds": [
+        "health.p.symptoms",
+        "health.p.feel_adjective"
+      ],
+      "expectedTurns": 6,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "health.s.pharmacy_ask",
+      "tier": "core",
+      "prompt": {
+        "en": "At a pharmacy, say what problem you have, ask for something that can help, and tell the pharmacist about an allergy."
+      },
+      "targetItemIds": [
+        "health.ph.anything_for",
+        "health.ph.allergic_to",
+        "health.v.medicine"
+      ],
+      "targetPatternIds": [
+        "health.p.symptoms"
+      ],
+      "expectedTurns": 6,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "health.s.office_call",
+      "tier": "core",
+      "prompt": {
+        "en": "Call your office or college and say you are ill and cannot come. Say how long you will rest."
+      },
+      "targetItemIds": [
+        "health.v.sick",
+        "health.v.rest",
+        "health.v.doctor"
+      ],
+      "targetPatternIds": [
+        "health.p.should",
+        "health.p.symptoms"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "health.s.help_stranger",
+      "tier": "stretch",
+      "prompt": {
+        "en": "You see someone who feels very dizzy on the street. Offer help, ask simple questions, and say what to do next."
+      },
+      "targetItemIds": [
+        "health.ph.feel_dizzy",
+        "health.ph.need_help",
+        "health.v.emergency"
+      ],
+      "targetPatternIds": [
+        "health.p.should",
+        "health.p.feel_adjective"
+      ],
+      "expectedTurns": 7,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "health.s.health_habits",
+      "tier": "stretch",
+      "prompt": {
+        "en": "Tell me what you do to stay healthy and what you should do more. Give two reasons."
+      },
+      "targetItemIds": [
+        "health.v.rest",
+        "health.v.doctor"
+      ],
+      "targetPatternIds": [
+        "health.p.should"
+      ],
+      "expectedTurns": 7,
+      "pronunciationFocus": null
+    }
+  ],
+  "roleplays": [
+    {
+      "id": "health.r.doctor_visit",
+      "title": {
+        "en": "A visit to the doctor"
+      },
+      "aiRole": "doctor",
+      "learnerRole": "patient",
+      "situation": {
+        "en": "You visit a doctor. Explain your problem, answer three questions, and understand the simple advice.",
+        "hi": "आप डॉक्टर के पास जाते हैं। अपनी समस्या बताइए, तीन सवालों के जवाब दीजिए और सरल सलाह समझिए।"
+      },
+      "goalTags": [
+        "daily",
+        "confidence",
+        "travel"
+      ],
+      "openingLine": "Good morning. Please sit down. What is the problem today?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The doctor asks about an allergy you did not expect. You must answer clearly."
+          }
+        }
+      },
+      "objectives": [
+        "say the problem with I have / My ___ hurts",
+        "answer the doctor's questions",
+        "repeat the advice to check"
+      ]
+    },
+    {
+      "id": "health.r.pharmacy_help",
+      "title": {
+        "en": "Asking for help at a pharmacy"
+      },
+      "aiRole": "pharmacist",
+      "learnerRole": "customer",
+      "situation": {
+        "en": "You go to a pharmacy with a small health problem. Ask for help, mention your allergy, and ask where to find a doctor if needed.",
+        "hi": "आप छोटी स्वास्थ्य समस्या लेकर दवा की दुकान पर जाते हैं। मदद माँगिए, अपनी एलर्जी बताइए और ज़रूरत हो तो पूछिए कि डॉक्टर कहाँ मिलेगा।"
+      },
+      "goalTags": [
+        "daily",
+        "work"
+      ],
+      "openingLine": "Hello! How can I help you?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The pharmacist says you should see a doctor first, and you must ask where the clinic is."
+          }
+        }
+      },
+      "objectives": [
+        "name the problem",
+        "ask for help",
+        "mention an allergy"
+      ]
+    },
+    {
+      "id": "health.r.emergency_phone",
+      "title": {
+        "en": "Calling for help in an emergency"
+      },
+      "aiRole": "emergency helper",
+      "learnerRole": "caller",
+      "situation": {
+        "en": "You see an accident near your house. Call for help, say where you are, and say what happened.",
+        "hi": "आप अपने घर के पास एक दुर्घटना देखते हैं। मदद के लिए फ़ोन कीजिए, बताइए कि आप कहाँ हैं और क्या हुआ।"
+      },
+      "goalTags": [
+        "daily",
+        "travel",
+        "confidence"
+      ],
+      "openingLine": "Hello, what is your emergency?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The helper cannot hear you well because of traffic noise, so you must repeat the place slowly."
+          }
+        }
+      },
+      "objectives": [
+        "say the emergency clearly",
+        "give the place",
+        "follow a simple instruction"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "health.x.1",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.headache",
+        "health.v.fever",
+        "health.v.cough",
+        "health.v.stomach_ache",
+        "health.v.sore_throat"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "headache",
+          "right": "सिरदर्द"
+        },
+        {
+          "left": "fever",
+          "right": "बुखार"
+        },
+        {
+          "left": "cough",
+          "right": "खाँसी"
+        },
+        {
+          "left": "stomach ache",
+          "right": "पेट दर्द"
+        },
+        {
+          "left": "sore throat",
+          "right": "गले में दर्द, गला खराब"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "health.x.2",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.pain",
+        "health.v.dizzy",
+        "health.v.sick",
+        "health.v.medicine",
+        "health.v.tablet"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "pain",
+          "right": "दर्द"
+        },
+        {
+          "left": "dizzy",
+          "right": "चक्कर आना, चक्कर महसूस करना"
+        },
+        {
+          "left": "sick",
+          "right": "बीमार"
+        },
+        {
+          "left": "medicine",
+          "right": "दवा"
+        },
+        {
+          "left": "tablet",
+          "right": "गोली, टैबलेट"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "health.x.3",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.doctor",
+        "health.v.pharmacy",
+        "health.v.ambulance",
+        "health.v.emergency",
+        "health.v.rest"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "doctor",
+          "right": "डॉक्टर"
+        },
+        {
+          "left": "pharmacy",
+          "right": "दवा की दुकान"
+        },
+        {
+          "left": "ambulance",
+          "right": "एम्बुलेंस"
+        },
+        {
+          "left": "emergency",
+          "right": "आपात स्थिति"
+        },
+        {
+          "left": "rest",
+          "right": "आराम करना"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "health.x.4",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.hurt",
+        "health.v.allergic",
+        "health.ph.feel_sick",
+        "health.ph.hurts_here",
+        "health.ph.i_have"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "hurt",
+          "right": "दर्द होना, चोट लगना"
+        },
+        {
+          "left": "allergic",
+          "right": "एलर्जी वाला"
+        },
+        {
+          "left": "I feel sick.",
+          "right": "मुझे बीमार-सा लग रहा है।"
+        },
+        {
+          "left": "It hurts here.",
+          "right": "यहाँ दर्द हो रहा है।"
+        },
+        {
+          "left": "I have a ___.",
+          "right": "मुझे ___ है।"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "health.x.5",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.ph.my_hurts",
+        "health.ph.feel_dizzy",
+        "health.ph.need_doctor",
+        "health.ph.call_ambulance",
+        "health.ph.need_help"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "My ___ hurts.",
+          "right": "मेरा/मेरी ___ दर्द कर रहा/रही है।"
+        },
+        {
+          "left": "I feel dizzy.",
+          "right": "मुझे चक्कर आ रहे हैं।"
+        },
+        {
+          "left": "I need a doctor.",
+          "right": "मुझे डॉक्टर की ज़रूरत है।"
+        },
+        {
+          "left": "Call an ambulance!",
+          "right": "एम्बुलेंस बुलाइए!"
+        },
+        {
+          "left": "I need help.",
+          "right": "मुझे मदद चाहिए।"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "health.x.6",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.ph.should_rest",
+        "health.ph.shouldnt",
+        "health.ph.anything_for",
+        "health.ph.allergic_to",
+        "health.ph.is_it_serious"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "You should rest.",
+          "right": "आपको आराम करना चाहिए।"
+        },
+        {
+          "left": "You shouldn't ___.",
+          "right": "आपको ___ नहीं करना चाहिए।"
+        },
+        {
+          "left": "Do you have something for a cough?",
+          "right": "क्या आपके पास खाँसी के लिए कुछ है?"
+        },
+        {
+          "left": "I am allergic to ___.",
+          "right": "मुझे ___ से एलर्जी है।"
+        },
+        {
+          "left": "Is it serious?",
+          "right": "क्या यह गंभीर है?"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "health.x.7",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.headache"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'headache'."
+      },
+      "options": [
+        "आराम करना",
+        "सिरदर्द",
+        "दवा की दुकान"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'headache' means pain in your head.",
+        "hi": "'headache' का मतलब है: सिरदर्द।"
+      }
+    },
+    {
+      "id": "health.x.8",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.fever"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'fever'."
+      },
+      "options": [
+        "डॉक्टर",
+        "बुखार",
+        "चक्कर आना, चक्कर महसूस करना"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'fever' means when your body is too hot because you are ill.",
+        "hi": "'fever' का मतलब है: बुखार।"
+      }
+    },
+    {
+      "id": "health.x.9",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.cough"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'cough'."
+      },
+      "options": [
+        "खाँसी",
+        "पेट दर्द",
+        "दर्द"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'cough' means a sudden noise from your throat when you are ill.",
+        "hi": "'cough' का मतलब है: खाँसी।"
+      }
+    },
+    {
+      "id": "health.x.10",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.stomach_ache"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'stomach ache'."
+      },
+      "options": [
+        "सिरदर्द",
+        "चक्कर आना, चक्कर महसूस करना",
+        "पेट दर्द"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'stomach ache' means pain in your belly.",
+        "hi": "'stomach ache' का मतलब है: पेट दर्द।"
+      }
+    },
+    {
+      "id": "health.x.11",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.sore_throat"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'sore throat'."
+      },
+      "options": [
+        "चक्कर आना, चक्कर महसूस करना",
+        "गले में दर्द, गला खराब",
+        "आराम करना"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'sore throat' means pain in your throat when you swallow.",
+        "hi": "'sore throat' का मतलब है: गले में दर्द, गला खराब।"
+      }
+    },
+    {
+      "id": "health.x.12",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.pain"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'pain'."
+      },
+      "options": [
+        "दर्द",
+        "गोली, टैबलेट",
+        "बीमार"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'pain' means the feeling when something hurts.",
+        "hi": "'pain' का मतलब है: दर्द।"
+      }
+    },
+    {
+      "id": "health.x.13",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.dizzy"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'dizzy'."
+      },
+      "options": [
+        "खाँसी",
+        "दवा की दुकान",
+        "चक्कर आना, चक्कर महसूस करना"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'dizzy' means feeling that everything is turning.",
+        "hi": "'dizzy' का मतलब है: चक्कर आना, चक्कर महसूस करना।"
+      }
+    },
+    {
+      "id": "health.x.14",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.sick"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'sick'."
+      },
+      "options": [
+        "दर्द",
+        "बीमार",
+        "सिरदर्द"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'sick' means not well, ill.",
+        "hi": "'sick' का मतलब है: बीमार।"
+      }
+    },
+    {
+      "id": "health.x.15",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.medicine"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'medicine'."
+      },
+      "options": [
+        "दवा",
+        "डॉक्टर",
+        "गोली, टैबलेट"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'medicine' means something you take to feel better.",
+        "hi": "'medicine' का मतलब है: दवा।"
+      }
+    },
+    {
+      "id": "health.x.16",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.tablet"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'tablet'."
+      },
+      "options": [
+        "गोली, टैबलेट",
+        "बीमार",
+        "एलर्जी वाला"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'tablet' means a small round medicine you swallow.",
+        "hi": "'tablet' का मतलब है: गोली, टैबलेट।"
+      }
+    },
+    {
+      "id": "health.x.17",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.doctor"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'doctor'."
+      },
+      "options": [
+        "डॉक्टर",
+        "बुखार",
+        "सिरदर्द"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'doctor' means a person who treats sick people.",
+        "hi": "'doctor' का मतलब है: डॉक्टर।"
+      }
+    },
+    {
+      "id": "health.x.18",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.pharmacy"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'pharmacy'."
+      },
+      "options": [
+        "दवा की दुकान",
+        "एलर्जी वाला",
+        "गले में दर्द, गला खराब"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'pharmacy' means a shop that sells medicines.",
+        "hi": "'pharmacy' का मतलब है: दवा की दुकान।"
+      }
+    },
+    {
+      "id": "health.x.19",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.ambulance"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'ambulance'."
+      },
+      "options": [
+        "चक्कर आना, चक्कर महसूस करना",
+        "बीमार",
+        "एम्बुलेंस"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'ambulance' means a special vehicle that takes sick people to hospital.",
+        "hi": "'ambulance' का मतलब है: एम्बुलेंस।"
+      }
+    },
+    {
+      "id": "health.x.20",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.emergency"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'emergency'."
+      },
+      "options": [
+        "सिरदर्द",
+        "दवा",
+        "आपात स्थिति"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'emergency' means a sudden dangerous situation that needs fast help.",
+        "hi": "'emergency' का मतलब है: आपात स्थिति।"
+      }
+    },
+    {
+      "id": "health.x.21",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.rest"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'rest'."
+      },
+      "options": [
+        "आराम करना",
+        "खाँसी",
+        "बुखार"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'rest' means to stop work and relax your body.",
+        "hi": "'rest' का मतलब है: आराम करना।"
+      }
+    },
+    {
+      "id": "health.x.22",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.hurt"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'hurt'."
+      },
+      "options": [
+        "दर्द होना, चोट लगना",
+        "खाँसी",
+        "गोली, टैबलेट"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'hurt' means to cause pain in a part of the body.",
+        "hi": "'hurt' का मतलब है: दर्द होना, चोट लगना।"
+      }
+    },
+    {
+      "id": "health.x.23",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.allergic"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'allergic'."
+      },
+      "options": [
+        "खाँसी",
+        "एलर्जी वाला",
+        "आराम करना"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'allergic' means made ill by something such as dust or a food.",
+        "hi": "'allergic' का मतलब है: एलर्जी वाला।"
+      }
+    },
+    {
+      "id": "health.x.24",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.headache",
+        "health.v.fever",
+        "health.v.cough",
+        "health.v.stomach_ache",
+        "health.v.sore_throat"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "headache",
+          "right": "pain in your head"
+        },
+        {
+          "left": "fever",
+          "right": "when your body is too hot because you are ill"
+        },
+        {
+          "left": "cough",
+          "right": "a sudden noise from your throat when you are ill"
+        },
+        {
+          "left": "stomach ache",
+          "right": "pain in your belly"
+        },
+        {
+          "left": "sore throat",
+          "right": "pain in your throat when you swallow"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "health.x.25",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.pain",
+        "health.v.dizzy",
+        "health.v.sick",
+        "health.v.medicine",
+        "health.v.tablet"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "pain",
+          "right": "the feeling when something hurts"
+        },
+        {
+          "left": "dizzy",
+          "right": "feeling that everything is turning"
+        },
+        {
+          "left": "sick",
+          "right": "not well, ill"
+        },
+        {
+          "left": "medicine",
+          "right": "something you take to feel better"
+        },
+        {
+          "left": "tablet",
+          "right": "a small round medicine you swallow"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "health.x.26",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.doctor",
+        "health.v.pharmacy",
+        "health.v.ambulance",
+        "health.v.emergency",
+        "health.v.rest"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "doctor",
+          "right": "a person who treats sick people"
+        },
+        {
+          "left": "pharmacy",
+          "right": "a shop that sells medicines"
+        },
+        {
+          "left": "ambulance",
+          "right": "a special vehicle that takes sick people to hospital"
+        },
+        {
+          "left": "emergency",
+          "right": "a sudden dangerous situation that needs fast help"
+        },
+        {
+          "left": "rest",
+          "right": "to stop work and relax your body"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "health.x.27",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.hurt",
+        "health.v.allergic",
+        "health.ph.feel_sick",
+        "health.ph.hurts_here",
+        "health.ph.i_have"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "hurt",
+          "right": "to cause pain in a part of the body"
+        },
+        {
+          "left": "allergic",
+          "right": "made ill by something such as dust or a food"
+        },
+        {
+          "left": "I feel sick.",
+          "right": "say that you are not well"
+        },
+        {
+          "left": "It hurts here.",
+          "right": "show where you have pain"
+        },
+        {
+          "left": "I have a ___.",
+          "right": "name a health problem"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "health.x.28",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.ph.my_hurts",
+        "health.ph.feel_dizzy",
+        "health.ph.need_doctor",
+        "health.ph.call_ambulance",
+        "health.ph.need_help"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "My ___ hurts.",
+          "right": "say which body part has pain"
+        },
+        {
+          "left": "I feel dizzy.",
+          "right": "say that your head is turning"
+        },
+        {
+          "left": "I need a doctor.",
+          "right": "ask for a doctor"
+        },
+        {
+          "left": "Call an ambulance!",
+          "right": "ask someone to call for emergency help"
+        },
+        {
+          "left": "I need help.",
+          "right": "say you need help now"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "health.x.29",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.ph.should_rest",
+        "health.ph.shouldnt",
+        "health.ph.anything_for",
+        "health.ph.allergic_to",
+        "health.ph.is_it_serious"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "You should rest.",
+          "right": "give a friend simple advice"
+        },
+        {
+          "left": "You shouldn't ___.",
+          "right": "say what is not a good idea"
+        },
+        {
+          "left": "Do you have something for a cough?",
+          "right": "ask a pharmacist for help with a small problem"
+        },
+        {
+          "left": "I am allergic to ___.",
+          "right": "tell someone what makes you ill"
+        },
+        {
+          "left": "Is it serious?",
+          "right": "ask the doctor if the problem is big"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "health.x.30",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.headache"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "I have a ___ after the long bus ride.",
+      "options": [
+        "market",
+        "headache",
+        "holiday"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'headache' fits because it means pain in your head."
+      }
+    },
+    {
+      "id": "health.x.31",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.sick"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "My mother is ___, so I am at home.",
+      "options": [
+        "cheap",
+        "sick",
+        "tasty"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'sick' fits because it means not well, ill."
+      }
+    },
+    {
+      "id": "health.x.32",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.headache",
+        "health.v.fever",
+        "health.v.cough",
+        "health.v.stomach_ache",
+        "health.v.sore_throat"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "सिरदर्द",
+          "right": "headache"
+        },
+        {
+          "left": "बुखार",
+          "right": "fever"
+        },
+        {
+          "left": "खाँसी",
+          "right": "cough"
+        },
+        {
+          "left": "पेट दर्द",
+          "right": "stomach ache"
+        },
+        {
+          "left": "गले में दर्द, गला खराब",
+          "right": "sore throat"
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "health.x.33",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.pain",
+        "health.v.dizzy",
+        "health.v.sick",
+        "health.v.medicine",
+        "health.v.tablet"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "दर्द",
+          "right": "pain"
+        },
+        {
+          "left": "चक्कर आना, चक्कर महसूस करना",
+          "right": "dizzy"
+        },
+        {
+          "left": "बीमार",
+          "right": "sick"
+        },
+        {
+          "left": "दवा",
+          "right": "medicine"
+        },
+        {
+          "left": "गोली, टैबलेट",
+          "right": "tablet"
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "health.x.34",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.doctor",
+        "health.v.pharmacy",
+        "health.v.ambulance",
+        "health.v.emergency",
+        "health.v.rest"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "डॉक्टर",
+          "right": "doctor"
+        },
+        {
+          "left": "दवा की दुकान",
+          "right": "pharmacy"
+        },
+        {
+          "left": "एम्बुलेंस",
+          "right": "ambulance"
+        },
+        {
+          "left": "आपात स्थिति",
+          "right": "emergency"
+        },
+        {
+          "left": "आराम करना",
+          "right": "rest"
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "health.x.35",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.hurt",
+        "health.v.allergic",
+        "health.ph.feel_sick",
+        "health.ph.hurts_here",
+        "health.ph.i_have"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "दर्द होना, चोट लगना",
+          "right": "hurt"
+        },
+        {
+          "left": "एलर्जी वाला",
+          "right": "allergic"
+        },
+        {
+          "left": "मुझे बीमार-सा लग रहा है।",
+          "right": "I feel sick."
+        },
+        {
+          "left": "यहाँ दर्द हो रहा है।",
+          "right": "It hurts here."
+        },
+        {
+          "left": "मुझे ___ है।",
+          "right": "I have a ___."
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "health.x.36",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.ph.my_hurts",
+        "health.ph.feel_dizzy",
+        "health.ph.need_doctor",
+        "health.ph.call_ambulance",
+        "health.ph.need_help"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "मेरा/मेरी ___ दर्द कर रहा/रही है।",
+          "right": "My ___ hurts."
+        },
+        {
+          "left": "मुझे चक्कर आ रहे हैं।",
+          "right": "I feel dizzy."
+        },
+        {
+          "left": "मुझे डॉक्टर की ज़रूरत है।",
+          "right": "I need a doctor."
+        },
+        {
+          "left": "एम्बुलेंस बुलाइए!",
+          "right": "Call an ambulance!"
+        },
+        {
+          "left": "मुझे मदद चाहिए।",
+          "right": "I need help."
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "health.x.37",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.ph.should_rest",
+        "health.ph.shouldnt",
+        "health.ph.anything_for",
+        "health.ph.allergic_to",
+        "health.ph.is_it_serious"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "आपको आराम करना चाहिए।",
+          "right": "You should rest."
+        },
+        {
+          "left": "आपको ___ नहीं करना चाहिए।",
+          "right": "You shouldn't ___."
+        },
+        {
+          "left": "क्या आपके पास खाँसी के लिए कुछ है?",
+          "right": "Do you have something for a cough?"
+        },
+        {
+          "left": "मुझे ___ से एलर्जी है।",
+          "right": "I am allergic to ___."
+        },
+        {
+          "left": "क्या यह गंभीर है?",
+          "right": "Is it serious?"
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "health.x.38",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.headache"
+      ],
+      "prompt": {
+        "en": "What does 'headache' mean?"
+      },
+      "options": [
+        "a small round medicine you swallow",
+        "a special vehicle that takes sick people to hospital",
+        "pain in your head",
+        "a sudden noise from your throat when you are ill"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Example: I have a headache after the long bus ride."
+      }
+    },
+    {
+      "id": "health.x.39",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.fever"
+      ],
+      "prompt": {
+        "en": "What does 'fever' mean?"
+      },
+      "options": [
+        "pain in your belly",
+        "pain in your throat when you swallow",
+        "the feeling when something hurts",
+        "when your body is too hot because you are ill"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Example: My son has a fever since last night."
+      }
+    },
+    {
+      "id": "health.x.40",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.cough"
+      ],
+      "prompt": {
+        "en": "What does 'cough' mean?"
+      },
+      "options": [
+        "a sudden noise from your throat when you are ill",
+        "the feeling when something hurts",
+        "feeling that everything is turning",
+        "something you take to feel better"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: She has a bad cough and a cold."
+      }
+    },
+    {
+      "id": "health.x.41",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.stomach_ache"
+      ],
+      "prompt": {
+        "en": "What does 'stomach ache' mean?"
+      },
+      "options": [
+        "pain in your belly",
+        "a small round medicine you swallow",
+        "a shop that sells medicines",
+        "the feeling when something hurts"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: I have a stomach ache after the street food."
+      }
+    },
+    {
+      "id": "health.x.42",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.sore_throat"
+      ],
+      "prompt": {
+        "en": "What does 'sore throat' mean?"
+      },
+      "options": [
+        "not well, ill",
+        "a person who treats sick people",
+        "pain in your throat when you swallow",
+        "a sudden dangerous situation that needs fast help"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Example: I have a sore throat, so I cannot talk much."
+      }
+    },
+    {
+      "id": "health.x.43",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.pain"
+      ],
+      "prompt": {
+        "en": "What does 'pain' mean?"
+      },
+      "options": [
+        "pain in your head",
+        "a person who treats sick people",
+        "the feeling when something hurts",
+        "a small round medicine you swallow"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Example: I have a pain in my back."
+      }
+    },
+    {
+      "id": "health.x.44",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.dizzy"
+      ],
+      "prompt": {
+        "en": "What does 'dizzy' mean?"
+      },
+      "options": [
+        "a sudden dangerous situation that needs fast help",
+        "feeling that everything is turning",
+        "made ill by something such as dust or a food",
+        "a special vehicle that takes sick people to hospital"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Example: I feel dizzy when I stand up fast."
+      }
+    },
+    {
+      "id": "health.x.45",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.sick"
+      ],
+      "prompt": {
+        "en": "What does 'sick' mean?"
+      },
+      "options": [
+        "not well, ill",
+        "pain in your belly",
+        "a small round medicine you swallow",
+        "a special vehicle that takes sick people to hospital"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: My mother is sick, so I am at home."
+      }
+    },
+    {
+      "id": "health.x.46",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.medicine"
+      ],
+      "prompt": {
+        "en": "What does 'medicine' mean?"
+      },
+      "options": [
+        "something you take to feel better",
+        "made ill by something such as dust or a food",
+        "the feeling when something hurts",
+        "a shop that sells medicines"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: Please take the medicine after food."
+      }
+    },
+    {
+      "id": "health.x.47",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.tablet"
+      ],
+      "prompt": {
+        "en": "What does 'tablet' mean?"
+      },
+      "options": [
+        "a small round medicine you swallow",
+        "made ill by something such as dust or a food",
+        "to stop work and relax your body",
+        "feeling that everything is turning"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: The pharmacist gave me a strip of tablets."
+      }
+    },
+    {
+      "id": "health.x.48",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.doctor"
+      ],
+      "prompt": {
+        "en": "What does 'doctor' mean?"
+      },
+      "options": [
+        "a person who treats sick people",
+        "a sudden noise from your throat when you are ill",
+        "a small round medicine you swallow",
+        "a shop that sells medicines"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: I have an appointment with the doctor at five."
+      }
+    },
+    {
+      "id": "health.x.49",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.pharmacy"
+      ],
+      "prompt": {
+        "en": "What does 'pharmacy' mean?"
+      },
+      "options": [
+        "to cause pain in a part of the body",
+        "a shop that sells medicines",
+        "a person who treats sick people",
+        "something you take to feel better"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Example: The pharmacy near my house is open all night."
+      }
+    },
+    {
+      "id": "health.x.50",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.ambulance"
+      ],
+      "prompt": {
+        "en": "What does 'ambulance' mean?"
+      },
+      "options": [
+        "a special vehicle that takes sick people to hospital",
+        "pain in your throat when you swallow",
+        "a shop that sells medicines",
+        "when your body is too hot because you are ill"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: Please call an ambulance quickly."
+      }
+    },
+    {
+      "id": "health.x.51",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.emergency"
+      ],
+      "prompt": {
+        "en": "What does 'emergency' mean?"
+      },
+      "options": [
+        "a sudden dangerous situation that needs fast help",
+        "pain in your belly",
+        "a small round medicine you swallow",
+        "a shop that sells medicines"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: This is an emergency. Please help us."
+      }
+    },
+    {
+      "id": "health.x.52",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.rest"
+      ],
+      "prompt": {
+        "en": "What does 'rest' mean?"
+      },
+      "options": [
+        "to stop work and relax your body",
+        "a small round medicine you swallow",
+        "the feeling when something hurts",
+        "made ill by something such as dust or a food"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: You should rest for two days."
+      }
+    },
+    {
+      "id": "health.x.53",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.hurt"
+      ],
+      "prompt": {
+        "en": "What does 'hurt' mean?"
+      },
+      "options": [
+        "a sudden dangerous situation that needs fast help",
+        "something you take to feel better",
+        "to cause pain in a part of the body",
+        "feeling that everything is turning"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Example: My knee hurts when I climb the stairs."
+      }
+    },
+    {
+      "id": "health.x.54",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.allergic"
+      ],
+      "prompt": {
+        "en": "What does 'allergic' mean?"
+      },
+      "options": [
+        "made ill by something such as dust or a food",
+        "a special vehicle that takes sick people to hospital",
+        "a small round medicine you swallow",
+        "pain in your head"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: I am allergic to peanuts."
+      }
+    },
+    {
+      "id": "health.x.55",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.headache"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "I have a ___ after the long bus ride.",
+      "options": [
+        "headache",
+        "holiday",
+        "market",
+        "ticket"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'headache' fits because it means pain in your head."
+      }
+    },
+    {
+      "id": "health.x.56",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "health.v.sick"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "My mother is ___, so I am at home.",
+      "options": [
+        "sick",
+        "quiet",
+        "cheap",
+        "tasty"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'sick' fits because it means not well, ill."
+      }
+    },
+    {
+      "id": "health.x.57",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "I ___ a headache.",
+      "options": [
+        "have",
+        "am",
+        "feel"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "We say I have a headache.",
+        "hi": "हम I have a headache कहते हैं।"
+      }
+    },
+    {
+      "id": "health.x.58",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "My head ___.",
+      "options": [
+        "hurts",
+        "hurt",
+        "hurting"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Head is one thing, so use hurts."
+      }
+    },
+    {
+      "id": "health.x.59",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "You ___ rest today.",
+      "options": [
+        "should",
+        "shoulds",
+        "must to"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use should to give advice."
+      }
+    },
+    {
+      "id": "health.x.60",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "She ___ sick today.",
+      "options": [
+        "feels",
+        "feel",
+        "feeling"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "She is one person, so use feels."
+      }
+    },
+    {
+      "id": "health.x.61",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "My legs ___ after the long walk.",
+      "options": [
+        "hurt",
+        "hurts",
+        "is hurt"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Legs is plural, so use hurt."
+      }
+    },
+    {
+      "id": "health.x.62",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "You ___ eat very cold food when you have a cough.",
+      "options": [
+        "shouldn't",
+        "should",
+        "are"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use shouldn't for what is not a good idea."
+      }
+    },
+    {
+      "id": "health.x.63",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "I have ___ fever and a cough.",
+      "options": [
+        "a",
+        "an",
+        "the"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Fever is a countable noun here: a fever."
+      }
+    },
+    {
+      "id": "health.x.64",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "He should ___ to the doctor.",
+      "options": [
+        "go",
+        "goes",
+        "going"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "After should, use the base verb."
+      }
+    },
+    {
+      "id": "health.x.65",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "My brother ___ dizzy when he stands up fast.",
+      "options": [
+        "feels",
+        "feel",
+        "is feel"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "My brother is he, so use feels."
+      }
+    },
+    {
+      "id": "health.x.66",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "I am allergic ___ peanuts, so I do not eat them.",
+      "options": [
+        "to",
+        "with",
+        "for"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "We say allergic to something."
+      }
+    },
+    {
+      "id": "health.x.67",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "If you ___ worse tomorrow, please come back.",
+      "options": [
+        "feel",
+        "will feel",
+        "feeling"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "After if, use the simple present: if you feel worse."
+      }
+    },
+    {
+      "id": "health.x.68",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "You should ___ more water and sleep early.",
+      "options": [
+        "drink",
+        "drinks",
+        "drank"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "After should, use the base form drink."
+      }
+    },
+    {
+      "id": "health.x.69",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "have",
+        "and",
+        "a",
+        "fever",
+        "I",
+        "a",
+        "sore",
+        "throat"
+      ],
+      "answer": [
+        4,
+        0,
+        5,
+        3,
+        1,
+        2,
+        6,
+        7
+      ],
+      "explain": {
+        "en": "Correct sentence: I have a fever and a sore throat."
+      }
+    },
+    {
+      "id": "health.x.70",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "stomach",
+        "hurts",
+        "My"
+      ],
+      "answer": [
+        2,
+        0,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: My stomach hurts."
+      }
+    },
+    {
+      "id": "health.x.71",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "My",
+        "long",
+        "legs",
+        "after",
+        "walk",
+        "hurt",
+        "the"
+      ],
+      "answer": [
+        0,
+        2,
+        5,
+        3,
+        6,
+        1,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: My legs hurt after the long walk."
+      }
+    },
+    {
+      "id": "health.x.72",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "drink",
+        "more",
+        "should",
+        "You",
+        "water"
+      ],
+      "answer": [
+        3,
+        2,
+        0,
+        1,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: You should drink more water."
+      }
+    },
+    {
+      "id": "health.x.73",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "go",
+        "today",
+        "You",
+        "shouldn't",
+        "work",
+        "to"
+      ],
+      "answer": [
+        2,
+        3,
+        0,
+        5,
+        4,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: You shouldn't go to work today."
+      }
+    },
+    {
+      "id": "health.x.74",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "a",
+        "She",
+        "see",
+        "if",
+        "doctor",
+        "the",
+        "should",
+        "fever",
+        "stays"
+      ],
+      "answer": [
+        1,
+        6,
+        2,
+        0,
+        4,
+        3,
+        5,
+        7,
+        8
+      ],
+      "explain": {
+        "en": "Correct sentence: She should see a doctor if the fever stays."
+      }
+    },
+    {
+      "id": "health.x.75",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "weak",
+        "feel",
+        "and",
+        "today",
+        "tired",
+        "I"
+      ],
+      "answer": [
+        5,
+        1,
+        4,
+        2,
+        0,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: I feel tired and weak today."
+      }
+    },
+    {
+      "id": "health.x.76",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "now",
+        "feels",
+        "My",
+        "father",
+        "better"
+      ],
+      "answer": [
+        2,
+        3,
+        1,
+        4,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: My father feels better now."
+      }
+    },
+    {
+      "id": "health.x.77",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "Do",
+        "feel",
+        "dizzy",
+        "you"
+      ],
+      "answer": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "explain": {
+        "en": "Correct sentence: Do you feel dizzy?"
+      }
+    },
+    {
+      "id": "health.x.78",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "health.v.headache"
+      ],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "long",
+        "headache",
+        "a",
+        "ride",
+        "I",
+        "have",
+        "bus",
+        "after",
+        "the"
+      ],
+      "answer": [
+        4,
+        5,
+        2,
+        1,
+        7,
+        8,
+        0,
+        6,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: I have a headache after the long bus ride."
+      }
+    },
+    {
+      "id": "health.x.79",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "health.v.fever"
+      ],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "son",
+        "fever",
+        "a",
+        "My",
+        "last",
+        "since",
+        "has",
+        "night"
+      ],
+      "answer": [
+        3,
+        0,
+        6,
+        2,
+        1,
+        5,
+        4,
+        7
+      ],
+      "explain": {
+        "en": "Correct sentence: My son has a fever since last night."
+      }
+    },
+    {
+      "id": "health.x.80",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "health.v.cough"
+      ],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "a",
+        "cold",
+        "cough",
+        "a",
+        "and",
+        "has",
+        "bad",
+        "She"
+      ],
+      "answer": [
+        7,
+        5,
+        3,
+        6,
+        2,
+        4,
+        0,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: She has a bad cough and a cold."
+      }
+    },
+    {
+      "id": "health.x.81",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [
+        "health.v.pain"
+      ],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "I",
+        "a",
+        "have",
+        "back",
+        "in",
+        "pain",
+        "my"
+      ],
+      "answer": [
+        0,
+        2,
+        1,
+        5,
+        4,
+        6,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: I have a pain in my back."
+      }
+    },
+    {
+      "id": "health.x.82",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [
+        "health.v.medicine"
+      ],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "after",
+        "take",
+        "food",
+        "medicine",
+        "Please",
+        "the"
+      ],
+      "answer": [
+        4,
+        1,
+        5,
+        3,
+        0,
+        2
+      ],
+      "explain": {
+        "en": "Correct sentence: Please take the medicine after food."
+      }
+    },
+    {
+      "id": "health.x.83",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "health.v.ambulance"
+      ],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "Please",
+        "call",
+        "quickly",
+        "ambulance",
+        "an"
+      ],
+      "answer": [
+        0,
+        1,
+        4,
+        3,
+        2
+      ],
+      "explain": {
+        "en": "Correct sentence: Please call an ambulance quickly."
+      }
+    },
+    {
+      "id": "health.x.84",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What is the problem?"
+      },
+      "audio": "I have a fever.",
+      "options": [
+        "A fever",
+        "A cough",
+        "A toothache"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says fever."
+      }
+    },
+    {
+      "id": "health.x.85",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What does the speaker want?"
+      },
+      "audio": "Please call an ambulance.",
+      "options": [
+        "An ambulance",
+        "A taxi",
+        "A doctor to come on Monday"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "An ambulance takes sick people to hospital."
+      }
+    },
+    {
+      "id": "health.x.86",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Where does it hurt?"
+      },
+      "audio": "My stomach hurts and I feel sick.",
+      "options": [
+        "In the stomach",
+        "In the head",
+        "In the leg"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says stomach."
+      }
+    },
+    {
+      "id": "health.x.87",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What is the advice?"
+      },
+      "audio": "You should drink a lot of water and rest.",
+      "options": [
+        "Drink water and rest",
+        "Go for a run",
+        "Eat spicy food"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Should gives advice."
+      }
+    },
+    {
+      "id": "health.x.88",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What should the patient do if it gets worse?"
+      },
+      "audio": "You shouldn't go to work today. Stay at home and come back if it gets worse.",
+      "options": [
+        "Come back to the doctor",
+        "Go to work",
+        "Wait a month"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Come back if it gets worse."
+      }
+    },
+    {
+      "id": "health.x.89",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Why does the speaker sneeze?"
+      },
+      "audio": "I am allergic to dust, so I sneeze a lot in the market.",
+      "options": [
+        "Because of an allergy to dust",
+        "Because of a fever",
+        "Because of cold water"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Allergic to dust."
+      }
+    },
+    {
+      "id": "health.x.90",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "health.l.clinic_visit",
+      "audio": "Good morning. What is the problem? I have a fever and a headache since yesterday. Do you have a cough or a sore throat? A little sore throat. I feel very tired. You should rest at home and drink a lot of water. You shouldn't eat very spicy or cold food. Come back if you feel worse.",
+      "prompt": {
+        "en": "What problems does the patient have?"
+      },
+      "options": [
+        "Fever and headache",
+        "A stomach ache",
+        "A broken arm"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A visit to the clinic' and check the answer."
+      }
+    },
+    {
+      "id": "health.x.91",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "health.l.clinic_visit",
+      "audio": "Good morning. What is the problem? I have a fever and a headache since yesterday. Do you have a cough or a sore throat? A little sore throat. I feel very tired. You should rest at home and drink a lot of water. You shouldn't eat very spicy or cold food. Come back if you feel worse.",
+      "prompt": {
+        "en": "What does the doctor say the patient should do?"
+      },
+      "options": [
+        "Rest and drink water",
+        "Run every day",
+        "Go to work"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A visit to the clinic' and check the answer."
+      }
+    },
+    {
+      "id": "health.x.92",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "health.l.clinic_visit",
+      "audio": "Good morning. What is the problem? I have a fever and a headache since yesterday. Do you have a cough or a sore throat? A little sore throat. I feel very tired. You should rest at home and drink a lot of water. You shouldn't eat very spicy or cold food. Come back if you feel worse.",
+      "prompt": {
+        "en": "When should the patient come back?"
+      },
+      "options": [
+        "If they feel worse",
+        "Every morning",
+        "Never"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A visit to the clinic' and check the answer."
+      }
+    },
+    {
+      "id": "health.x.93",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "health.l.pharmacy_chat",
+      "audio": "Excuse me, do you have something for a cough? Yes. Is it a dry cough or with a cold? A dry cough. I am also allergic to some medicines. Then please show this to the doctor first. I cannot choose for you. Okay. Can you tell me where the clinic is? It is next door, on the first floor.",
+      "prompt": {
+        "en": "What does the customer ask for?"
+      },
+      "options": [
+        "Something for a cough",
+        "A bandage",
+        "A thermometer"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'At the pharmacy counter' and check the answer."
+      }
+    },
+    {
+      "id": "health.x.94",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "health.l.pharmacy_chat",
+      "audio": "Excuse me, do you have something for a cough? Yes. Is it a dry cough or with a cold? A dry cough. I am also allergic to some medicines. Then please show this to the doctor first. I cannot choose for you. Okay. Can you tell me where the clinic is? It is next door, on the first floor.",
+      "prompt": {
+        "en": "The pharmacist chooses the medicine for the customer."
+      },
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Listen again to the script 'At the pharmacy counter' and check the answer."
+      }
+    },
+    {
+      "id": "health.x.95",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "health.l.pharmacy_chat",
+      "audio": "Excuse me, do you have something for a cough? Yes. Is it a dry cough or with a cold? A dry cough. I am also allergic to some medicines. Then please show this to the doctor first. I cannot choose for you. Okay. Can you tell me where the clinic is? It is next door, on the first floor.",
+      "prompt": {
+        "en": "Why does the pharmacist say to see the doctor?"
+      },
+      "options": [
+        "The customer is allergic to some medicines",
+        "The shop is closed",
+        "The medicine is expensive"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'At the pharmacy counter' and check the answer."
+      }
+    },
+    {
+      "id": "health.x.96",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "health.l.emergency_call",
+      "audio": "Hello, please help! My father fell down and he cannot stand up. Stay calm. Where are you? Near the old bus stand, in front of the temple. Is he awake? Yes, he is awake, but his leg hurts a lot. An ambulance is coming. Please stay with him and do not move him.",
+      "prompt": {
+        "en": "Who fell down?"
+      },
+      "options": [
+        "The speaker's father",
+        "The speaker's friend",
+        "The speaker's brother"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A call for help' and check the answer."
+      }
+    },
+    {
+      "id": "health.x.97",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "health.l.emergency_call",
+      "audio": "Hello, please help! My father fell down and he cannot stand up. Stay calm. Where are you? Near the old bus stand, in front of the temple. Is he awake? Yes, he is awake, but his leg hurts a lot. An ambulance is coming. Please stay with him and do not move him.",
+      "prompt": {
+        "en": "Where are they?"
+      },
+      "options": [
+        "Near the old bus stand",
+        "At the hospital",
+        "In a shop"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A call for help' and check the answer."
+      }
+    },
+    {
+      "id": "health.x.98",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "health.l.emergency_call",
+      "audio": "Hello, please help! My father fell down and he cannot stand up. Stay calm. Where are you? Near the old bus stand, in front of the temple. Is he awake? Yes, he is awake, but his leg hurts a lot. An ambulance is coming. Please stay with him and do not move him.",
+      "prompt": {
+        "en": "What does the helper tell the caller to do?"
+      },
+      "options": [
+        "Stay with him and not move him",
+        "Take him home",
+        "Give him food"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A call for help' and check the answer."
+      }
+    },
+    {
+      "id": "health.x.99",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "health.l.sick_leave_call",
+      "audio": "Hello, Anita here. I am sorry, I cannot come to work today. What is the matter? I have a fever and a bad cough. The doctor says I should rest for two days. Okay, take care. Please send me your pending files by email. Yes, I will send them in the afternoon. Thank you for understanding.",
+      "prompt": {
+        "en": "Anita is at the office today."
+      },
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Listen again to the script 'Calling the office when you are ill' and check the answer."
+      }
+    },
+    {
+      "id": "health.x.100",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "health.l.sick_leave_call",
+      "audio": "Hello, Anita here. I am sorry, I cannot come to work today. What is the matter? I have a fever and a bad cough. The doctor says I should rest for two days. Okay, take care. Please send me your pending files by email. Yes, I will send them in the afternoon. Thank you for understanding.",
+      "prompt": {
+        "en": "How long should Anita rest?"
+      },
+      "options": [
+        "Two days",
+        "One week",
+        "One hour"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Calling the office when you are ill' and check the answer."
+      }
+    },
+    {
+      "id": "health.x.101",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "health.l.sick_leave_call",
+      "audio": "Hello, Anita here. I am sorry, I cannot come to work today. What is the matter? I have a fever and a bad cough. The doctor says I should rest for two days. Okay, take care. Please send me your pending files by email. Yes, I will send them in the afternoon. Thank you for understanding.",
+      "prompt": {
+        "en": "What will Anita send in the afternoon?"
+      },
+      "options": [
+        "Her pending files",
+        "A medical bill",
+        "Her leave form"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Calling the office when you are ill' and check the answer."
+      }
+    },
+    {
+      "id": "health.x.102",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "health.l.ask_for_help_street",
+      "audio": "Excuse me, I feel dizzy. Can I sit here? Of course. Sit down. Do you want some water? Yes, please. I did not eat anything today. You should eat something. There is a tea stall over there. Thank you. I will go there after a few minutes.",
+      "prompt": {
+        "en": "How does the person feel?"
+      },
+      "options": [
+        "Dizzy",
+        "Hungry and happy",
+        "Angry"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A person feels dizzy in the market' and check the answer."
+      }
+    },
+    {
+      "id": "health.x.103",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "health.l.ask_for_help_street",
+      "audio": "Excuse me, I feel dizzy. Can I sit here? Of course. Sit down. Do you want some water? Yes, please. I did not eat anything today. You should eat something. There is a tea stall over there. Thank you. I will go there after a few minutes.",
+      "prompt": {
+        "en": "What does speaker B give or offer?"
+      },
+      "options": [
+        "Water",
+        "Tablets",
+        "A taxi"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A person feels dizzy in the market' and check the answer."
+      }
+    },
+    {
+      "id": "health.x.104",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "health.l.ask_for_help_street",
+      "audio": "Excuse me, I feel dizzy. Can I sit here? Of course. Sit down. Do you want some water? Yes, please. I did not eat anything today. You should eat something. There is a tea stall over there. Thank you. I will go there after a few minutes.",
+      "prompt": {
+        "en": "Why does the person feel dizzy?"
+      },
+      "options": [
+        "They did not eat anything",
+        "They ran too fast",
+        "They are cold"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A person feels dizzy in the market' and check the answer."
+      }
+    },
+    {
+      "id": "health.x.105",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "health.ph.feel_dizzy"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I feel dizzy. Can I sit down?",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "health.x.106",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "health.ph.hurts_here"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Doctor, it hurts here, in my arm.",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "health.x.107",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "health.v.ambulance"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Please call an ambulance quickly.",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "health.x.108",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "health.v.rest"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "You should rest for two days.",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "health.x.109",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "health.ph.is_it_serious"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Doctor, is it serious?",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "health.x.110",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "health.v.allergic"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I am allergic to peanuts.",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "health.x.111",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "health.ph.i_have"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I have a fever and a cough.",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "health.x.112",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "health.ph.call_ambulance"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "He fell down. Call an ambulance!",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "health.x.113",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "health.ph.shouldnt"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "You shouldn't drink very cold water now.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "health.x.114",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "health.v.fever"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "My son has a fever since last night.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "health.x.115",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "health.v.emergency"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "This is an emergency. Please help us.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "health.x.116",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "health.ph.should_rest"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "You have a fever. You should rest.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "health.x.117",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "health.ph.need_doctor"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Please help me. I need a doctor.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "health.x.118",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "health.v.cough"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "She has a bad cough and a cold.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "health.x.119",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "health.v.tablet"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "The pharmacist gave me a strip of tablets.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "health.x.120",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "health.v.hurt"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "My knee hurts when I climb the stairs.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "health.x.121",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "health.ph.feel_sick"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I feel sick, so I am going home early.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "health.x.122",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "health.v.headache"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I have a headache after the long bus ride.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "health.x.123",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "health.v.stomach_ache"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I have a stomach ache after the street food.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "health.x.124",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "health.v.doctor"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I have an appointment with the doctor at five.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "health.x.125",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "health.v.sick"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "My mother is sick, so I am at home.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "health.x.126",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "health.v.pharmacy"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "The pharmacy near my house is open all night.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "health.x.127",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "health.ph.allergic_to"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I am allergic to dust, so I sneeze a lot.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "health.x.128",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "health.v.sore_throat"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I have a sore throat, so I cannot talk much.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    }
+  ]
+}

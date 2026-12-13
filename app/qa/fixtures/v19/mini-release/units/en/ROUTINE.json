@@ -1,0 +1,2429 @@
+{
+  "schema": "bolo.unit/1",
+  "version": 1,
+  "lang": "en",
+  "code": "ROUTINE",
+  "status": "draft",
+  "levelBand": "A1",
+  "title": {
+    "en": "Daily routine and time",
+    "hi": "दिनचर्या और समय"
+  },
+  "canDo": {
+    "en": "I can say what I do every day and tell the time."
+  },
+  "sets": [
+    {
+      "key": "habits",
+      "title": {
+        "en": "Habits (I, you, we, they)"
+      },
+      "itemIds": [
+        "routine.v.wake_up",
+        "routine.v.breakfast",
+        "routine.v.bus",
+        "routine.v.study",
+        "routine.v.start",
+        "routine.v.sleep",
+        "routine.v.evening",
+        "routine.v.always",
+        "routine.v.night",
+        "routine.f.on_sundays"
+      ],
+      "patternIds": [
+        "routine.p.present_simple",
+        "routine.p.time_at"
+      ]
+    },
+    {
+      "key": "third_person",
+      "title": {
+        "en": "He, she, it"
+      },
+      "itemIds": [
+        "routine.v.bus",
+        "routine.v.study",
+        "routine.v.start",
+        "routine.v.sleep",
+        "routine.v.evening",
+        "routine.v.always",
+        "routine.f.get_ready",
+        "routine.f.every_day",
+        "routine.v.night",
+        "routine.f.on_sundays"
+      ],
+      "patternIds": [
+        "routine.p.third_person_s"
+      ]
+    },
+    {
+      "key": "time",
+      "title": {
+        "en": "Time and appointments"
+      },
+      "itemIds": [
+        "routine.v.start",
+        "routine.v.sleep",
+        "routine.v.evening",
+        "routine.v.always",
+        "routine.f.get_ready",
+        "routine.f.every_day",
+        "routine.f.what_time_is_it",
+        "routine.f.half_past",
+        "routine.v.night",
+        "routine.f.on_sundays"
+      ],
+      "patternIds": [
+        "routine.p.time_at",
+        "routine.p.present_simple"
+      ]
+    },
+    {
+      "key": "core",
+      "title": {
+        "en": "All items"
+      },
+      "itemIds": [
+        "routine.v.wake_up",
+        "routine.v.breakfast",
+        "routine.v.bus",
+        "routine.v.study",
+        "routine.v.start",
+        "routine.v.sleep",
+        "routine.v.evening",
+        "routine.v.always",
+        "routine.f.get_ready",
+        "routine.f.every_day",
+        "routine.f.what_time_is_it",
+        "routine.f.half_past",
+        "routine.v.night",
+        "routine.f.on_sundays"
+      ],
+      "patternIds": [
+        "routine.p.present_simple",
+        "routine.p.third_person_s",
+        "routine.p.time_at"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "routine.v.wake_up",
+      "type": "word",
+      "text": "wake up",
+      "pos": "verb",
+      "gloss": "to stop sleeping",
+      "meanings": {
+        "hi": "जागना"
+      },
+      "examples": [
+        {
+          "text": "I wake up at six.",
+          "meanings": {
+            "hi": "मैं छह बजे जागता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "routine.v.breakfast",
+      "type": "word",
+      "text": "breakfast",
+      "pos": "noun",
+      "gloss": "the first meal of the day",
+      "meanings": {
+        "hi": "नाश्ता"
+      },
+      "examples": [
+        {
+          "text": "We eat breakfast at eight.",
+          "meanings": {
+            "hi": "हम आठ बजे नाश्ता करते हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "routine.v.bus",
+      "type": "word",
+      "text": "bus",
+      "pos": "noun",
+      "gloss": "a big vehicle for many people",
+      "meanings": {
+        "hi": "बस"
+      },
+      "examples": [
+        {
+          "text": "I go to work by bus.",
+          "meanings": {
+            "hi": "मैं बस से काम पर जाता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "routine.v.study",
+      "type": "word",
+      "text": "study",
+      "pos": "verb",
+      "gloss": "to learn from books",
+      "meanings": {
+        "hi": "पढ़ाई करना"
+      },
+      "examples": [
+        {
+          "text": "I study in the evening.",
+          "meanings": {
+            "hi": "मैं शाम को पढ़ाई करता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "routine.v.start",
+      "type": "word",
+      "text": "start",
+      "pos": "verb",
+      "gloss": "to begin something",
+      "meanings": {
+        "hi": "शुरू करना"
+      },
+      "examples": [
+        {
+          "text": "I start work at nine.",
+          "meanings": {
+            "hi": "मैं नौ बजे काम शुरू करता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "routine.v.sleep",
+      "type": "word",
+      "text": "sleep",
+      "pos": "verb",
+      "gloss": "to rest with closed eyes",
+      "meanings": {
+        "hi": "सोना"
+      },
+      "examples": [
+        {
+          "text": "I sleep at eleven.",
+          "meanings": {
+            "hi": "मैं ग्यारह बजे सोता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "routine.v.evening",
+      "type": "word",
+      "text": "evening",
+      "pos": "noun",
+      "gloss": "the time after the afternoon",
+      "meanings": {
+        "hi": "शाम"
+      },
+      "examples": [
+        {
+          "text": "I drink chai in the evening.",
+          "meanings": {
+            "hi": "मैं शाम को चाय पीता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "routine.v.always",
+      "type": "word",
+      "text": "always",
+      "pos": "adverb",
+      "gloss": "every time, without a break",
+      "meanings": {
+        "hi": "हमेशा"
+      },
+      "examples": [
+        {
+          "text": "I always walk to the market.",
+          "meanings": {
+            "hi": "मैं हमेशा बाज़ार पैदल जाता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "routine.f.get_ready",
+      "type": "phrase",
+      "text": "get ready",
+      "pos": "phrase",
+      "gloss": "to prepare yourself for something",
+      "meanings": {
+        "hi": "तैयार होना"
+      },
+      "examples": [
+        {
+          "text": "I get ready in twenty minutes.",
+          "meanings": {
+            "hi": "मैं बीस मिनट में तैयार हो जाता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "routine.f.every_day",
+      "type": "phrase",
+      "text": "every day",
+      "pos": "phrase",
+      "gloss": "on each day of the week",
+      "meanings": {
+        "hi": "हर दिन"
+      },
+      "examples": [
+        {
+          "text": "I walk every day.",
+          "meanings": {
+            "hi": "मैं हर दिन पैदल चलता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "routine.f.what_time_is_it",
+      "type": "phrase",
+      "text": "what time is it",
+      "pos": "phrase",
+      "gloss": "a question to ask the clock time",
+      "meanings": {
+        "hi": "क्या समय हुआ है?"
+      },
+      "examples": [
+        {
+          "text": "Excuse me, what time is it?",
+          "meanings": {
+            "hi": "सुनिए, क्या समय हुआ है?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "routine.f.half_past",
+      "type": "phrase",
+      "text": "half past",
+      "pos": "phrase",
+      "gloss": "thirty minutes after the hour",
+      "meanings": {
+        "hi": "साढ़े"
+      },
+      "examples": [
+        {
+          "text": "It is half past nine.",
+          "meanings": {
+            "hi": "साढ़े नौ बजे हैं।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "routine.v.night",
+      "type": "word",
+      "text": "night",
+      "pos": "noun",
+      "gloss": "the dark part of the day",
+      "meanings": {
+        "hi": "रात"
+      },
+      "examples": [
+        {
+          "text": "I sleep early at night.",
+          "meanings": {
+            "hi": "मैं रात को जल्दी सोता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": false
+    },
+    {
+      "id": "routine.f.on_sundays",
+      "type": "phrase",
+      "text": "on Sundays",
+      "pos": "phrase",
+      "gloss": "every Sunday of the year",
+      "meanings": {
+        "hi": "रविवार को"
+      },
+      "examples": [
+        {
+          "text": "I rest on Sundays.",
+          "meanings": {
+            "hi": "मैं रविवार को आराम करता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": false
+    }
+  ],
+  "patterns": [
+    {
+      "id": "routine.p.present_simple",
+      "title": {
+        "en": "I / you / we / they + verb"
+      },
+      "formula": "I / You / We / They + verb",
+      "explain": {
+        "en": "For daily habits use the simple present: I wake up at six.",
+        "hi": "रोज़ की आदतों के लिए सिंपल प्रेज़ेंट इस्तेमाल करें।"
+      },
+      "examples": [
+        {
+          "text": "We drink chai every evening.",
+          "meanings": {
+            "hi": "हम हर शाम चाय पीते हैं।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.tense_mix"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I am wake up at six.",
+          "right": "I wake up at six."
+        }
+      ]
+    },
+    {
+      "id": "routine.p.third_person_s",
+      "title": {
+        "en": "He / she / it + verb-s"
+      },
+      "formula": "He / She / It + verb + s",
+      "explain": {
+        "en": "Add -s or -es after he, she and it.",
+        "hi": "he, she, it के साथ क्रिया में -s या -es जोड़ें।"
+      },
+      "examples": [
+        {
+          "text": "She starts work at nine.",
+          "meanings": {
+            "hi": "वह नौ बजे काम शुरू करती है।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.third_person_s"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "He go to college.",
+          "right": "He goes to college."
+        }
+      ]
+    },
+    {
+      "id": "routine.p.time_at",
+      "title": {
+        "en": "at + time"
+      },
+      "formula": "at + clock time",
+      "explain": {
+        "en": "Use at before a clock time: at six, at half past nine.",
+        "hi": "घड़ी के समय से पहले at लगाएँ।"
+      },
+      "examples": [
+        {
+          "text": "The bus leaves at eight.",
+          "meanings": {
+            "hi": "बस आठ बजे निकलती है।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.prepositions"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I wake up in six.",
+          "right": "I wake up at six."
+        }
+      ]
+    }
+  ],
+  "listening": [
+    {
+      "id": "routine.l.three_people",
+      "title": {
+        "en": "Three routines",
+        "hi": "तीन दिनचर्याएँ"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "What time does Ravi start work?"
+        },
+        {
+          "speaker": "B",
+          "text": "He starts at nine. He goes by bus."
+        },
+        {
+          "speaker": "A",
+          "text": "And his sister?"
+        },
+        {
+          "speaker": "B",
+          "text": "She wakes up at six and studies in the evening."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "routine.l.three_people.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "What time does Ravi start work?"
+          },
+          "options": [
+            "Eight",
+            "Nine",
+            "Ten"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "routine.l.three_people.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "How does Ravi go to work?"
+          },
+          "options": [
+            "By car",
+            "On foot",
+            "By bus"
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "routine.l.sunday_plan",
+      "title": {
+        "en": "Sunday plan",
+        "hi": "रविवार की योजना"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "What do you do on Sundays?"
+        },
+        {
+          "speaker": "B",
+          "text": "I sleep late and drink chai with my family."
+        },
+        {
+          "speaker": "A",
+          "text": "Do you study?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, I study for one hour in the evening."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "routine.l.sunday_plan.q1",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What does the speaker drink?"
+          },
+          "options": [
+            "Milk",
+            "Chai",
+            "Juice"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "routine.l.sunday_plan.q2",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "How long does the speaker study?"
+          },
+          "options": [
+            "Two hours",
+            "Thirty minutes",
+            "One hour"
+          ],
+          "answer": 2
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "routine.s.my_morning",
+      "tier": "support",
+      "prompt": {
+        "en": "Tell me what you do in the morning."
+      },
+      "frames": [
+        "I wake up at ___.",
+        "I eat breakfast at ___."
+      ],
+      "targetItemIds": [
+        "routine.v.wake_up",
+        "routine.v.breakfast",
+        "routine.v.start"
+      ],
+      "targetPatternIds": [
+        "routine.p.present_simple"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "routine.s.describe_three",
+      "tier": "core",
+      "prompt": {
+        "en": "Tell me what three people in your family do every day."
+      },
+      "frames": [
+        "My brother ___ at ___."
+      ],
+      "targetItemIds": [
+        "routine.v.start",
+        "routine.f.every_day",
+        "routine.f.what_time_is_it"
+      ],
+      "targetPatternIds": [
+        "routine.p.third_person_s",
+        "routine.p.time_at"
+      ],
+      "expectedTurns": 6,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "routine.s.week_plan",
+      "tier": "stretch",
+      "prompt": {
+        "en": "Describe your week from Monday to Sunday, with times."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "routine.v.study",
+        "routine.v.evening",
+        "routine.f.half_past"
+      ],
+      "targetPatternIds": [
+        "routine.p.present_simple",
+        "routine.p.time_at"
+      ],
+      "expectedTurns": 8,
+      "pronunciationFocus": null
+    }
+  ],
+  "roleplays": [
+    {
+      "id": "routine.r.phone_friend",
+      "title": {
+        "en": "Phone chat with a friend"
+      },
+      "aiRole": "a friend",
+      "learnerRole": "you",
+      "situation": {
+        "en": "You call a friend and talk about what your sister does every day."
+      },
+      "goalTags": [
+        "daily",
+        "study"
+      ],
+      "openingLine": "Hi! What are you doing today?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The other person changes the plan at the last moment."
+          }
+        }
+      },
+      "objectives": [
+        "ask about their day",
+        "use he/she verb-s"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "routine.x.001",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.wake_up"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"wake up\"."
+      },
+      "options": [
+        "to stop sleeping",
+        "the first meal of the day",
+        "a big vehicle for many people",
+        "to learn from books"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"wake up\" means: to stop sleeping."
+      }
+    },
+    {
+      "id": "routine.x.002",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.wake_up"
+      ],
+      "prompt": {
+        "en": "What does \"wake up\" mean in Hindi?"
+      },
+      "options": [
+        "नाश्ता",
+        "जागना",
+        "बस",
+        "पढ़ाई करना"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"wake up\" means जागना. Example: I wake up at six."
+      }
+    },
+    {
+      "id": "routine.x.003",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.wake_up"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I ___ at six.",
+      "options": [
+        "breakfast",
+        "bus",
+        "wake up",
+        "study"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The sentence is: I wake up at six."
+      }
+    },
+    {
+      "id": "routine.x.004",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.breakfast"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"breakfast\"."
+      },
+      "options": [
+        "a big vehicle for many people",
+        "the first meal of the day",
+        "to learn from books",
+        "to begin something"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"breakfast\" means: the first meal of the day."
+      }
+    },
+    {
+      "id": "routine.x.005",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.breakfast"
+      ],
+      "prompt": {
+        "en": "What does \"breakfast\" mean in Hindi?"
+      },
+      "options": [
+        "बस",
+        "पढ़ाई करना",
+        "नाश्ता",
+        "शुरू करना"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"breakfast\" means नाश्ता. Example: We eat breakfast at eight."
+      }
+    },
+    {
+      "id": "routine.x.006",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.breakfast"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "We eat ___ at eight.",
+      "options": [
+        "bus",
+        "study",
+        "start",
+        "breakfast"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "The sentence is: We eat breakfast at eight."
+      }
+    },
+    {
+      "id": "routine.x.007",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.bus"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"bus\"."
+      },
+      "options": [
+        "to learn from books",
+        "to begin something",
+        "a big vehicle for many people",
+        "to rest with closed eyes"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"bus\" means: a big vehicle for many people."
+      }
+    },
+    {
+      "id": "routine.x.008",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.bus"
+      ],
+      "prompt": {
+        "en": "What does \"bus\" mean in Hindi?"
+      },
+      "options": [
+        "पढ़ाई करना",
+        "शुरू करना",
+        "सोना",
+        "बस"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"bus\" means बस. Example: I go to work by bus."
+      }
+    },
+    {
+      "id": "routine.x.009",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.bus"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I go to work by ___.",
+      "options": [
+        "bus",
+        "study",
+        "start",
+        "sleep"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The sentence is: I go to work by bus."
+      }
+    },
+    {
+      "id": "routine.x.010",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.study"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"study\"."
+      },
+      "options": [
+        "to begin something",
+        "to rest with closed eyes",
+        "the time after the afternoon",
+        "to learn from books"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"study\" means: to learn from books."
+      }
+    },
+    {
+      "id": "routine.x.011",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.study"
+      ],
+      "prompt": {
+        "en": "What does \"study\" mean in Hindi?"
+      },
+      "options": [
+        "पढ़ाई करना",
+        "शुरू करना",
+        "सोना",
+        "शाम"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"study\" means पढ़ाई करना. Example: I study in the evening."
+      }
+    },
+    {
+      "id": "routine.x.012",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.study"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I ___ in the evening.",
+      "options": [
+        "start",
+        "study",
+        "sleep",
+        "evening"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The sentence is: I study in the evening."
+      }
+    },
+    {
+      "id": "routine.x.013",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.start"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"start\"."
+      },
+      "options": [
+        "to begin something",
+        "to rest with closed eyes",
+        "the time after the afternoon",
+        "every time, without a break"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"start\" means: to begin something."
+      }
+    },
+    {
+      "id": "routine.x.014",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.start"
+      ],
+      "prompt": {
+        "en": "What does \"start\" mean in Hindi?"
+      },
+      "options": [
+        "सोना",
+        "शुरू करना",
+        "शाम",
+        "हमेशा"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"start\" means शुरू करना. Example: I start work at nine."
+      }
+    },
+    {
+      "id": "routine.x.015",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.start"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I ___ work at nine.",
+      "options": [
+        "sleep",
+        "evening",
+        "start",
+        "always"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The sentence is: I start work at nine."
+      }
+    },
+    {
+      "id": "routine.x.016",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.sleep"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"sleep\"."
+      },
+      "options": [
+        "the time after the afternoon",
+        "to rest with closed eyes",
+        "every time, without a break",
+        "to prepare yourself for something"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"sleep\" means: to rest with closed eyes."
+      }
+    },
+    {
+      "id": "routine.x.017",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.sleep"
+      ],
+      "prompt": {
+        "en": "What does \"sleep\" mean in Hindi?"
+      },
+      "options": [
+        "शाम",
+        "हमेशा",
+        "सोना",
+        "तैयार होना"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"sleep\" means सोना. Example: I sleep at eleven."
+      }
+    },
+    {
+      "id": "routine.x.018",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.sleep"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I ___ at eleven.",
+      "options": [
+        "evening",
+        "always",
+        "get ready",
+        "sleep"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "The sentence is: I sleep at eleven."
+      }
+    },
+    {
+      "id": "routine.x.019",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.evening"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"evening\"."
+      },
+      "options": [
+        "every time, without a break",
+        "to prepare yourself for something",
+        "the time after the afternoon",
+        "on each day of the week"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"evening\" means: the time after the afternoon."
+      }
+    },
+    {
+      "id": "routine.x.020",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.evening"
+      ],
+      "prompt": {
+        "en": "What does \"evening\" mean in Hindi?"
+      },
+      "options": [
+        "हमेशा",
+        "तैयार होना",
+        "हर दिन",
+        "शाम"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"evening\" means शाम. Example: I drink chai in the evening."
+      }
+    },
+    {
+      "id": "routine.x.021",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.evening"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I drink chai in the ___.",
+      "options": [
+        "evening",
+        "always",
+        "get ready",
+        "every day"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The sentence is: I drink chai in the evening."
+      }
+    },
+    {
+      "id": "routine.x.022",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.always"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"always\"."
+      },
+      "options": [
+        "to prepare yourself for something",
+        "on each day of the week",
+        "a question to ask the clock time",
+        "every time, without a break"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"always\" means: every time, without a break."
+      }
+    },
+    {
+      "id": "routine.x.023",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.always"
+      ],
+      "prompt": {
+        "en": "What does \"always\" mean in Hindi?"
+      },
+      "options": [
+        "हमेशा",
+        "तैयार होना",
+        "हर दिन",
+        "क्या समय हुआ है?"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"always\" means हमेशा. Example: I always walk to the market."
+      }
+    },
+    {
+      "id": "routine.x.024",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.always"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I ___ walk to the market.",
+      "options": [
+        "get ready",
+        "always",
+        "every day",
+        "what time is it"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The sentence is: I always walk to the market."
+      }
+    },
+    {
+      "id": "routine.x.025",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.f.get_ready"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"get ready\"."
+      },
+      "options": [
+        "to prepare yourself for something",
+        "on each day of the week",
+        "a question to ask the clock time",
+        "thirty minutes after the hour"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"get ready\" means: to prepare yourself for something."
+      }
+    },
+    {
+      "id": "routine.x.026",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.f.get_ready"
+      ],
+      "prompt": {
+        "en": "What does \"get ready\" mean in Hindi?"
+      },
+      "options": [
+        "हर दिन",
+        "तैयार होना",
+        "क्या समय हुआ है?",
+        "साढ़े"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"get ready\" means तैयार होना. Example: I get ready in twenty minutes."
+      }
+    },
+    {
+      "id": "routine.x.027",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.f.get_ready"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I ___ in twenty minutes.",
+      "options": [
+        "every day",
+        "what time is it",
+        "get ready",
+        "half past"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The sentence is: I get ready in twenty minutes."
+      }
+    },
+    {
+      "id": "routine.x.028",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.f.every_day"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"every day\"."
+      },
+      "options": [
+        "a question to ask the clock time",
+        "on each day of the week",
+        "thirty minutes after the hour",
+        "to stop sleeping"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"every day\" means: on each day of the week."
+      }
+    },
+    {
+      "id": "routine.x.029",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.f.every_day"
+      ],
+      "prompt": {
+        "en": "What does \"every day\" mean in Hindi?"
+      },
+      "options": [
+        "क्या समय हुआ है?",
+        "साढ़े",
+        "हर दिन",
+        "जागना"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"every day\" means हर दिन. Example: I walk every day."
+      }
+    },
+    {
+      "id": "routine.x.030",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.f.every_day"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I walk ___.",
+      "options": [
+        "what time is it",
+        "half past",
+        "wake up",
+        "every day"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "The sentence is: I walk every day."
+      }
+    },
+    {
+      "id": "routine.x.031",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.f.what_time_is_it"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"what time is it\"."
+      },
+      "options": [
+        "thirty minutes after the hour",
+        "to stop sleeping",
+        "a question to ask the clock time",
+        "the first meal of the day"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"what time is it\" means: a question to ask the clock time."
+      }
+    },
+    {
+      "id": "routine.x.032",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.f.what_time_is_it"
+      ],
+      "prompt": {
+        "en": "What does \"what time is it\" mean in Hindi?"
+      },
+      "options": [
+        "साढ़े",
+        "जागना",
+        "नाश्ता",
+        "क्या समय हुआ है?"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"what time is it\" means क्या समय हुआ है?. Example: Excuse me, what time is it?"
+      }
+    },
+    {
+      "id": "routine.x.033",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.f.what_time_is_it"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "Excuse me, ___?",
+      "options": [
+        "what time is it",
+        "half past",
+        "wake up",
+        "breakfast"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The sentence is: Excuse me, what time is it?"
+      }
+    },
+    {
+      "id": "routine.x.034",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.f.half_past"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"half past\"."
+      },
+      "options": [
+        "to stop sleeping",
+        "the first meal of the day",
+        "a big vehicle for many people",
+        "thirty minutes after the hour"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"half past\" means: thirty minutes after the hour."
+      }
+    },
+    {
+      "id": "routine.x.035",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.f.half_past"
+      ],
+      "prompt": {
+        "en": "What does \"half past\" mean in Hindi?"
+      },
+      "options": [
+        "साढ़े",
+        "जागना",
+        "नाश्ता",
+        "बस"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"half past\" means साढ़े. Example: It is half past nine."
+      }
+    },
+    {
+      "id": "routine.x.036",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.f.half_past"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "It is ___ nine.",
+      "options": [
+        "wake up",
+        "half past",
+        "breakfast",
+        "bus"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The sentence is: It is half past nine."
+      }
+    },
+    {
+      "id": "routine.x.037",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.v.wake_up"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "wake up",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"wake up\"."
+      }
+    },
+    {
+      "id": "routine.x.038",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.v.wake_up"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "I wake up at six.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: I wake up at six."
+      }
+    },
+    {
+      "id": "routine.x.039",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.v.wake_up"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "I wake up at six.",
+      "explain": {
+        "en": "Keep a steady rhythm: I wake up at six."
+      }
+    },
+    {
+      "id": "routine.x.040",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.v.breakfast"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "breakfast",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"breakfast\"."
+      }
+    },
+    {
+      "id": "routine.x.041",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.v.breakfast"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "We eat breakfast at eight.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: We eat breakfast at eight."
+      }
+    },
+    {
+      "id": "routine.x.042",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.v.breakfast"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "We eat breakfast at eight.",
+      "explain": {
+        "en": "Keep a steady rhythm: We eat breakfast at eight."
+      }
+    },
+    {
+      "id": "routine.x.043",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.v.bus"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "bus",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"bus\"."
+      }
+    },
+    {
+      "id": "routine.x.044",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.v.bus"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "I go to work by bus.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: I go to work by bus."
+      }
+    },
+    {
+      "id": "routine.x.045",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.v.bus"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "I go to work by bus.",
+      "explain": {
+        "en": "Keep a steady rhythm: I go to work by bus."
+      }
+    },
+    {
+      "id": "routine.x.046",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.v.study"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "study",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"study\"."
+      }
+    },
+    {
+      "id": "routine.x.047",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.v.study"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "I study in the evening.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: I study in the evening."
+      }
+    },
+    {
+      "id": "routine.x.048",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.v.study"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "I study in the evening.",
+      "explain": {
+        "en": "Keep a steady rhythm: I study in the evening."
+      }
+    },
+    {
+      "id": "routine.x.049",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.v.start"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "start",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"start\"."
+      }
+    },
+    {
+      "id": "routine.x.050",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.v.start"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "I start work at nine.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: I start work at nine."
+      }
+    },
+    {
+      "id": "routine.x.051",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.v.start"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "I start work at nine.",
+      "explain": {
+        "en": "Keep a steady rhythm: I start work at nine."
+      }
+    },
+    {
+      "id": "routine.x.052",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.v.sleep"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "sleep",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"sleep\"."
+      }
+    },
+    {
+      "id": "routine.x.053",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.v.sleep"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "I sleep at eleven.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: I sleep at eleven."
+      }
+    },
+    {
+      "id": "routine.x.054",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.v.sleep"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "I sleep at eleven.",
+      "explain": {
+        "en": "Keep a steady rhythm: I sleep at eleven."
+      }
+    },
+    {
+      "id": "routine.x.055",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.v.evening"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "evening",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"evening\"."
+      }
+    },
+    {
+      "id": "routine.x.056",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.v.evening"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "I drink chai in the evening.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: I drink chai in the evening."
+      }
+    },
+    {
+      "id": "routine.x.057",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.v.evening"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "I drink chai in the evening.",
+      "explain": {
+        "en": "Keep a steady rhythm: I drink chai in the evening."
+      }
+    },
+    {
+      "id": "routine.x.058",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.v.always"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "always",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"always\"."
+      }
+    },
+    {
+      "id": "routine.x.059",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.v.always"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "I always walk to the market.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: I always walk to the market."
+      }
+    },
+    {
+      "id": "routine.x.060",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.v.always"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "I always walk to the market.",
+      "explain": {
+        "en": "Keep a steady rhythm: I always walk to the market."
+      }
+    },
+    {
+      "id": "routine.x.061",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.f.get_ready"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "get ready",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"get ready\"."
+      }
+    },
+    {
+      "id": "routine.x.062",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.f.get_ready"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "I get ready in twenty minutes.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: I get ready in twenty minutes."
+      }
+    },
+    {
+      "id": "routine.x.063",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.f.get_ready"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "I get ready in twenty minutes.",
+      "explain": {
+        "en": "Keep a steady rhythm: I get ready in twenty minutes."
+      }
+    },
+    {
+      "id": "routine.x.064",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.f.every_day"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "every day",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"every day\"."
+      }
+    },
+    {
+      "id": "routine.x.065",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.f.every_day"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "I walk every day.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: I walk every day."
+      }
+    },
+    {
+      "id": "routine.x.066",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.f.every_day"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "I walk every day.",
+      "explain": {
+        "en": "Keep a steady rhythm: I walk every day."
+      }
+    },
+    {
+      "id": "routine.x.067",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.f.what_time_is_it"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "what time is it",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"what time is it\"."
+      }
+    },
+    {
+      "id": "routine.x.068",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.f.what_time_is_it"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "Excuse me, what time is it?",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: Excuse me, what time is it?"
+      }
+    },
+    {
+      "id": "routine.x.069",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.f.what_time_is_it"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "Excuse me, what time is it?",
+      "explain": {
+        "en": "Keep a steady rhythm: Excuse me, what time is it?"
+      }
+    },
+    {
+      "id": "routine.x.070",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.f.half_past"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "half past",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"half past\"."
+      }
+    },
+    {
+      "id": "routine.x.071",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.f.half_past"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "It is half past nine.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: It is half past nine."
+      }
+    },
+    {
+      "id": "routine.x.072",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.f.half_past"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "It is half past nine.",
+      "explain": {
+        "en": "Keep a steady rhythm: It is half past nine."
+      }
+    },
+    {
+      "id": "routine.x.073",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "routine.v.wake_up"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "wake up",
+      "options": [
+        "wake up",
+        "breakfast",
+        "bus",
+        "study"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "You should hear: \"wake up\"."
+      }
+    },
+    {
+      "id": "routine.x.074",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "routine.v.sleep"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "sleep",
+      "options": [
+        "evening",
+        "always",
+        "sleep",
+        "get ready"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "You should hear: \"sleep\"."
+      }
+    },
+    {
+      "id": "routine.x.075",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "routine.v.study"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "study",
+      "options": [
+        "start",
+        "sleep",
+        "evening",
+        "study"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "You should hear: \"study\"."
+      }
+    },
+    {
+      "id": "routine.x.076",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "routine.f.get_ready"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "get ready",
+      "options": [
+        "every day",
+        "get ready",
+        "what time is it",
+        "half past"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "You should hear: \"get ready\"."
+      }
+    },
+    {
+      "id": "routine.x.077",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "routine.v.evening"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "evening",
+      "options": [
+        "always",
+        "get ready",
+        "evening",
+        "every day"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "You should hear: \"evening\"."
+      }
+    },
+    {
+      "id": "routine.x.078",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "routine.f.half_past"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "half past",
+      "options": [
+        "half past",
+        "wake up",
+        "breakfast",
+        "bus"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "You should hear: \"half past\"."
+      }
+    },
+    {
+      "id": "routine.x.079",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I ___ up at six.",
+      "options": [
+        "wake",
+        "wakes",
+        "waking"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "With he, she and it, the verb takes -s or -es: she goes, he starts."
+      }
+    },
+    {
+      "id": "routine.x.080",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "The bus leaves ___ eight.",
+      "options": [
+        "in",
+        "at",
+        "on"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Use at for clock time and places, in for cities and buildings, from for the home place."
+      }
+    },
+    {
+      "id": "routine.x.081",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "She ___ breakfast at nine.",
+      "options": [
+        "eat",
+        "eating",
+        "eats"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "With he, she and it, the verb takes -s or -es: she goes, he starts."
+      }
+    },
+    {
+      "id": "routine.x.082",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "We ___ chai every evening.",
+      "options": [
+        "drink",
+        "drinks",
+        "drinking"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Keep one tense in a sentence. For daily habits use the simple present."
+      }
+    },
+    {
+      "id": "routine.x.083",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "He ___ to college by bus.",
+      "options": [
+        "go",
+        "goes",
+        "going"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "With he, she and it, the verb takes -s or -es: she goes, he starts."
+      }
+    },
+    {
+      "id": "routine.x.084",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "My father ___ work at ten.",
+      "options": [
+        "start",
+        "starting",
+        "starts"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "With he, she and it, the verb takes -s or -es: she goes, he starts."
+      }
+    },
+    {
+      "id": "routine.x.085",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "wake",
+        "up",
+        "at",
+        "six.",
+        "I"
+      ],
+      "answer": [
+        4,
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": {
+        "en": "Correct order: I wake up at six."
+      }
+    },
+    {
+      "id": "routine.x.086",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "starts",
+        "work",
+        "at",
+        "nine.",
+        "She"
+      ],
+      "answer": [
+        4,
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": {
+        "en": "Correct order: She starts work at nine."
+      }
+    },
+    {
+      "id": "routine.x.087",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "goes",
+        "to",
+        "college",
+        "by",
+        "bus",
+        "every",
+        "day.",
+        "He"
+      ],
+      "answer": [
+        7,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "explain": {
+        "en": "Correct order: He goes to college by bus every day."
+      }
+    }
+  ]
+}

@@ -105,6 +105,27 @@ Start: `node server/index.js` (API on port 8787). It listens on `127.0.0.1` only
 | `mithi/mithi_server.py` | The optional local Python voice engine. |
 | `DEPLOY.md`, `README-V4.md` | Deploy guide and v4 server notes. |
 
+### Adaptive Learning (`server/learning/`, all switches off by default; contract `features/adaptive-learning-CONTRACT.md`)
+| File | What it does |
+|---|---|
+| `index.js` | `mountLearning(app, deps)`: `GET /api/features`, registers the eraser and exporter, mounts the route files of every feature that is on. |
+| `config.js`, `gate.js` | The switches (`PROGRAMS_ON`, `LEARNER_ON`, `VISION_ON`, `EXCHANGE_ON`) and `featureState()` (`OFF_BY_SWITCH`, `MYSQL_NOT_CONFIGURED`, `AGE_GATE_REQUIRED`, `OK`); `adultsOnly` (launch 18+). |
+| `loader.js` | Loads every `*.routes.js` under `server/learning/**` and calls `mount(router, deps)` only for features that are on. |
+| `rules.js` | The rules and program files plus admin overrides (`ADMIN_EDITABLE`, ranges). No threshold is written in code. |
+| `clock.js` | `now()` / `istDay()`; `BOLO_TEST_NOW` moves time outside production. |
+| `llm.js`, `prompts.js` | The only door to the AI (`ai.chat()`), with a test stub (`BOLO_TEST_LLM=stub`); prompt templates (skeleton). |
+| `signals.js`, `erase.js` | Learner signals (allowed keys only); delete and export of this account's learning rows. |
+| `repo/*.js` | One small repository per table group (content, learner, enrollment, assessment and audit). |
+| `content/` | `programs/`, `rules/`, `banned-phrases.json` (M1) and the units, day cards and bank (M2/M3). |
+| `programs/*.routes.js` + `programs/*.js` | Guided 20/30/45-day programs: recommend and enroll (`roadmap.js`, `recommend.js`), level check (`assessment.js`), the daily plan (`planner.js`, rules R1-R10), lesson blocks and tutor turn (`day.routes.js`, `blocks.js`, `tutor.js`), revision (`revision.js`, FSRS), missed days (`catchup.js`, `extra-days.js`), checkpoints and stage tests (`milestones.js`, `gates.js`), final report (`report.js`), path switch and pause (`switch.js`). |
+| `scoring.js` | Skill and topic score formulas (contract 6). The only place scores are computed; the server grades every answer. |
+| `learner/*.js` | One learner profile for programs, camera and exchange: profile, summary, recommendations (max 3), error patterns, retention jobs (`jobs.js`). |
+| `vision/*.js` | Smart Vision: `vision.routes.js` (status, scan, ask, lessons, wrong), `strikes.js` (refused photos, camera pause), `lessons.js` (shared word explanations), `adapters/cloudflare.js`, image checks, adapter registry, test stub. The photo lives in memory for one request only; `VISION_PROVIDER=cloudflare`, or `pending`. Release checklist: `prd/smart-camera-vision-release.md`. |
+| `exchange/*.js` | Human Language Exchange: profile and matching, invitations (one open per pair), sessions and report, hints, call captions and corrections, cases and appeals, erase/export, topic cards. Call hooks into `community.js`. |
+| `admin/*.routes.js` | Admin Learning and Exchange tabs routes (content, releases, rules, analytics, learners, exchange cases). Behind `X-Admin-Key`. |
+| `src/screens/journey/`, `src/screens/vision/`, `src/screens/exchange/`, `src/lib/learning*.ts`, `src/lib/exchange-api.ts`, `src/lib/vision/` | Web app screens and API clients for the journey (start, day, catch-up, report, learner summary), the camera and the exchange. Shown only when `GET /api/features` says the part is on. |
+| `tools/validate-content.mjs`, `tools/seed-content.mjs`, `tools/lib/` | Content validator (rules V1-V20) and the idempotent, versioned seed into MySQL (`--dry-run`, `--env-file`). |
+
 ### Minor safe mode (FEAT-007): where it is enforced
 
 Only with `AGE_GATE=1`, for a 13-17 account. The server enforces; the screens only explain.
@@ -176,6 +197,10 @@ Run from the app folder: `node qa/<name>.mjs`. Read the top comment first; some 
 | `v4-games.mjs`, `v4-call.mjs`, `v4-screens.mjs`, `v4-plan.mjs`, `v4-survey.mjs`, `v4-leaderboard.mjs`, `v4-noaudio.mjs`, `v4-ghost.mjs`, `v4-latency.mjs`, `v4-lib.mjs` | Older real-browser and latency checks for games, calls, screens, plan and leaderboard. `v4-lib.mjs` is the shared helper. |
 | `v5-flow-*.mjs`, `v5-cg-*.mjs`, `v5-int-*.mjs` | Real-browser flows, design rules, calls and games, sign-out integration. Reports: `V5-QA-FLOWS.md`, `V5-QA-CALLS-GAMES.md`, `V5-REGRESSION.md`. |
 | `flow.mjs`, `login.mjs`, `langs.mjs`, `live.mjs`, `livecall.mjs`, `stuck.mjs` | Quick smoke tests: full first run, sign-in, every language tile, tutor talk, community call. |
+| `_v19-lib.mjs`, `_v19-seed.mjs`, `_v19-exchange-lib.mjs`, `_v19-m6.mjs` | Shared helpers of the Adaptive Learning tests: ports 8970-8999 only, fresh temp data folders, throwaway MySQL database `bolo_test_*`, test accounts 90000xxxxx. |
+| `v19-foundation`, `-content`, `-scoring`, `-planner`, `-enroll`, `-assess`, `-day`, `-revision`, `-catchup`, `-milestones`, `-paths`, `-vision`, `-exchange`, `-exchange-ws`, `-intel`, `-admin`, `-security` | Adaptive Learning API and unit tests, one script per area (see `features/adaptive-learning-TEST-PLAN.md`). |
+| `v19-ui-journey`, `-ui-day`, `-ui-m6`, `-ui-exchange` | Adaptive Learning screens in a headless Chrome or Edge at 360 px (needs `puppeteer-core` and a browser). |
+| `v19-all.mjs` (`npm run test:v19`) | Runs all of the above one after another, waits for ports, prints one table, exit 1 on any failure. `--no-ui`, `--only a,b`, `--env-file`. |
 | `api-check.py` | End-to-end check of an API: sign-in, tutor reply, time to first sound, speech to text. |
 | `quizbank-check.mjs` | Validates `src/lib/quizbank.ts`. |
 | `admin-load.mjs`, `admin-bigui.mjs`, `admin-shots.mjs`, `admin-growth-*.mjs`, `seed-admin-demo.mjs`, `seed-growth-cases.mjs` | Admin speed and screenshots, and fictional demo data seeds. Seed into a fresh folder, never real data. |
@@ -206,3 +231,7 @@ Build scripts set `VITE_API_BASE` (default `https://bolo.bsoft.ltd`). They do no
 | `DESIGN-BRIEF.md`, `STYLE.md` | Visual rules. Older: `DESIGN-BRIEF.md` is the Sky restyle brief; `STYLE.md` is the "Clean Pro" brief. |
 | `Bolo-Verification/REPORT.md` (in the folder that holds the `bolo-app` folder, next to it) | The full verification report, with the "wow" roadmap and "foundations first". |
 | `../BOLO-V4-REPORT.md` | Historical v4 report. Not kept up to date. |
+
+## App language
+
+`app/src/lib/i18n.ts` + `app/src/locales/` (screen text), `app/src/lib/dataText.ts` + `locales/app-data.ts` (data.ts text), `app/server/applang.js` (server text). New screen text goes in a phrase book; `node qa/i18n-check.mjs` fails otherwise.

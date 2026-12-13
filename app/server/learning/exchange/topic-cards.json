@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "lang": "en",
+  "note": "Static library for exchange sessions: authored text, English only for now. Hindi meanings help an Indian learner; they are meanings, not promises of any result.",
+  "plans": {
+    "25": { "warmup": 3, "first": 10, "second": 10, "wrapup": 2 },
+    "15": { "warmup": 2, "first": 5, "second": 5, "wrapup": 3 }
+  },
+  "levels": { "easy": ["A1", "A2"], "mid": ["B1", "B2", "C1", "C2"] },
+  "topics": [
+    { "code": "intro", "title": "Meeting someone new",
+      "openers": { "easy": ["Hello! My name is ... What is your name?", "Nice to meet you. Where do you live?"], "mid": ["Tell me a little about yourself and what you do.", "What made you want to practise this language?"] },
+      "questions": { "easy": ["Where are you from?", "What do you do?", "Do you like your city?", "What do you do on Sundays?"], "mid": ["What is a typical day like for you?", "What are you proud of this year?", "What are you looking forward to?", "How did you start learning languages?"] },
+      "vocab": [ { "text": "hometown", "meaning": "गृहनगर" }, { "text": "occupation", "meaning": "पेशा" }, { "text": "hobby", "meaning": "शौक" }, { "text": "neighbourhood", "meaning": "मोहल्ला" } ] },
+    { "code": "family", "title": "Family and friends",
+      "openers": { "easy": ["Do you have brothers or sisters?", "Who lives in your house?"], "mid": ["Describe someone in your family you admire.", "How do you usually spend time with friends?"] },
+      "questions": { "easy": ["How many people are in your family?", "What is your mother's favourite food?", "Do you have a best friend?", "What do you do together?"], "mid": ["What traditions does your family keep?", "Who do you ask for advice, and why?", "How have your friendships changed over the years?", "What do you miss about being a child?"] },
+      "vocab": [ { "text": "relative", "meaning": "रिश्तेदार" }, { "text": "grandparents", "meaning": "दादा-दादी / नाना-नानी" }, { "text": "to get along", "meaning": "मेल-जोल से रहना" }, { "text": "close", "meaning": "करीबी" } ] },
+    { "code": "food", "title": "Food and cooking",
+      "openers": { "easy": ["What did you eat today?", "What is your favourite food?"], "mid": ["Describe a dish from your city that everyone should try.", "Do you cook? What is the last thing you made?"] },
+      "questions": { "easy": ["Do you like spicy food?", "What do you eat for breakfast?", "Who cooks at home?", "What fruit do you like?"], "mid": ["How do you make your favourite dish?", "What food reminds you of a festival?", "What would you cook for a guest from another country?", "How has the food in your city changed?"] },
+      "vocab": [ { "text": "ingredient", "meaning": "सामग्री" }, { "text": "recipe", "meaning": "विधि" }, { "text": "to taste", "meaning": "चखना / स्वाद होना" }, { "text": "leftovers", "meaning": "बचा हुआ खाना" } ] },
+    { "code": "travel", "title": "Travel and places",
+      "openers": { "easy": ["Do you like to travel?", "What place do you want to visit?"], "mid": ["Tell me about a trip you will never forget.", "If you could live in another country, which would it be?"] },
+      "questions": { "easy": ["How do you go to work or college?", "Do you like trains or buses?", "What is near your house?", "What is the weather like today?"], "mid": ["What do you pack first for a long trip?", "What surprised you the most when you visited a new place?", "How do you plan a trip on a small budget?", "What should a visitor to your city not miss?"] },
+      "vocab": [ { "text": "journey", "meaning": "यात्रा" }, { "text": "luggage", "meaning": "सामान" }, { "text": "to book", "meaning": "बुक करना" }, { "text": "sightseeing", "meaning": "घूमना-देखना" } ] },
+    { "code": "work", "title": "Work and study",
+      "openers": { "easy": ["What do you do: work or study?", "What is your favourite subject or task?"], "mid": ["Describe your work or studies and what you enjoy most.", "What skill do you want to improve for your career?"] },
+      "questions": { "easy": ["What time do you start?", "Do you work with a team?", "Is your work or study hard?", "What do you want to be?"], "mid": ["How do you prepare for an interview or an exam?", "What was your hardest week at work or college?", "What advice would you give to a new colleague?", "How do you stay focused?"] },
+      "vocab": [ { "text": "deadline", "meaning": "अंतिम तिथि" }, { "text": "colleague", "meaning": "सहकर्मी" }, { "text": "to apply for", "meaning": "आवेदन करना" }, { "text": "experience", "meaning": "अनुभव" } ] },
+    { "code": "hobbies", "title": "Hobbies and free time",
+      "openers": { "easy": ["What do you do in your free time?", "Do you like music?"], "mid": ["What hobby would you recommend to a friend, and why?", "Tell me about something you do just for fun."] },
+      "questions": { "easy": ["Do you play any sport?", "What films do you like?", "Do you read books?", "What do you do on holidays?"], "mid": ["How did you get into your hobby?", "What is the last good film or series you watched?", "Do you prefer being outdoors or at home?", "What would you try if you had more free time?"] },
+      "vocab": [ { "text": "to be into", "meaning": "किसी चीज़ का शौकीन होना" }, { "text": "pastime", "meaning": "मनोरंजन का साधन" }, { "text": "to relax", "meaning": "आराम करना" }, { "text": "favourite", "meaning": "पसंदीदा" } ] },
+    { "code": "city", "title": "Your city and daily life",
+      "openers": { "easy": ["Is your city big or small?", "What is the best place in your city?"], "mid": ["Describe the place in your city you go to when you want to relax.", "What is one thing you would change in your city?"] },
+      "questions": { "easy": ["Is there a market near you?", "How is the traffic?", "What do you buy there?", "Is it hot in summer?"], "mid": ["How is life in your city different from a village?", "What festival is the best to see in your city?", "What do visitors usually get wrong about your city?", "How has your neighbourhood changed?"] },
+      "vocab": [ { "text": "crowded", "meaning": "भीड़-भाड़ वाला" }, { "text": "public transport", "meaning": "सार्वजनिक परिवहन" }, { "text": "landmark", "meaning": "प्रसिद्ध स्थान" }, { "text": "local", "meaning": "स्थानीय" } ] },
+    { "code": "goals", "title": "Goals and plans",
+      "openers": { "easy": ["What do you want to do this year?", "What do you want to learn?"], "mid": ["What is one goal you are working on right now?", "Where do you see yourself in five years?"] },
+      "questions": { "easy": ["Why do you learn this language?", "How often do you practise?", "What is hard for you?", "What is easy for you?"], "mid": ["What helps you keep a habit going?", "Tell me about a plan that did not work, and what you learned.", "How do you measure your own progress?", "What would you like to be able to say next month?"] },
+      "vocab": [ { "text": "goal", "meaning": "लक्ष्य" }, { "text": "habit", "meaning": "आदत" }, { "text": "progress", "meaning": "प्रगति" }, { "text": "to improve", "meaning": "सुधारना" } ] }
+  ],
+  "hints": {
+    "phrase": {
+      "easy": ["Could you say that again, please?", "How do you say ... in your language?", "I do not understand. Please speak slowly.", "I think ..."],
+      "mid": ["What I meant was ...", "Could you give me an example?", "Let me rephrase that.", "In my opinion ..."]
+    },
+    "question": {
+      "easy": ["What about you?", "Why?", "Can you tell me more?"],
+      "mid": ["How would you describe it?", "What was that like for you?", "Could you explain why?"]
+    },
+    "segments": {
+      "warmup": "Say hello and use the opening question.",
+      "first": "Person one practises. The partner speaks their own language and helps gently.",
+      "second": "Swap. The other person practises now.",
+      "wrapup": "Each person says one thing they learned."
+    }
+  }
+}

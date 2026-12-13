@@ -62,4 +62,7 @@
     <!-- The reminders plugin adds this itself; Bolo does not want exact alarms (Play policy, extra user switch), so it is removed from the merged manifest -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
+    <!-- Smart Vision (camera): asked only when the learner opens the camera; the app also works on phones without one -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
 </manifest>

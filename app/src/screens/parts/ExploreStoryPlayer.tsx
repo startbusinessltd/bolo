@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom';
 import { Chip, Screen, Skeleton, Wave, spring } from '@/components/ui';
 import { MiniOrb, Orb } from '@/components/Orb';
 import { STORY, companionById } from '@/lib/data';
+import { useTd } from '@/lib/dataText';
 import { useStore } from '@/lib/store';
 import { useT, type Key } from '@/lib/i18n';
 import { micLevel, outLevel, useConversation } from '@/lib/voice';
@@ -18,6 +19,7 @@ const STATUS: Record<'idle' | 'speaking' | 'listening' | 'thinking' | 'paused', 
 export default function StoryPlayer({ index, onExit }: { index: number; onExit: () => void }) {
   const navigate = useNavigate();
   const t = useT();
+  const td = useTd();
   const episode = STORY.episodes[index];
   const learnLang = useStore((s) => s.learnLang);
   const narrator = companionById('lumi');
@@ -68,8 +70,8 @@ export default function StoryPlayer({ index, onExit }: { index: number; onExit: 
         <HeroPhoto image={episode.image} alt="" height={280} onBack={exit}
           right={<motion.button type="button" whileTap={{ scale: 0.95 }} transition={spring} onClick={finish} className="h-11 px-4 rounded-full bg-black/40 text-white text-[13px] font-semibold backdrop-blur-sm">{t('storyplayer.end')}</motion.button>}>
           <div className="inline-flex items-center h-6 px-2.5 rounded-full bg-amber text-black/85 text-[11px] font-extrabold tracking-[0.08em] uppercase">{t('storyplayer.seasonEp', { s: episode.season, n: episode.number })}</div>
-          <h1 className="font-display font-extrabold text-[30px] leading-[1.05] tracking-tight mt-1">{episode.title}</h1>
-          <p className="text-[13px] text-ink/70 mt-1 leading-snug line-clamp-2"><span className="font-semibold">{t('storyplayer.previously')} </span>{episode.previously}</p>
+          <h1 className="font-display font-extrabold text-[30px] leading-[1.05] tracking-tight mt-1">{td(episode.title)}</h1>
+          <p className="text-[13px] text-ink/70 mt-1 leading-snug line-clamp-2"><span className="font-semibold">{t('storyplayer.previously')} </span>{td(episode.previously)}</p>
         </HeroPhoto>
         <span aria-hidden className="absolute inset-x-0 -bottom-px h-[3px] bg-bg pointer-events-none" />
         </div>

@@ -1,0 +1,4415 @@
+{
+  "schema": "bolo.days/1",
+  "version": 1,
+  "lang": "en",
+  "program": "p45",
+  "days": [
+    {
+      "day": 1,
+      "type": "LESSON",
+      "phase": "s1",
+      "title": {
+        "en": "Greetings, Names and the Alphabet"
+      },
+      "objective": {
+        "en": "I can use the key words and sentences of \"Greetings, Names and the Alphabet\" in simple talk."
+      },
+      "unitRefs": [
+        {
+          "unit": "GREET",
+          "set": "core",
+          "role": "primary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "greet.v.morning",
+          "greet.v.thanks",
+          "greet.v.sorry",
+          "greet.v.welcome"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "greet.p.my_name_is",
+          "greet.p.how_are_you"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Greet three people in English and tell each one your name. Theme: Greetings, Names and the Alphabet."
+        },
+        "promptIds": [
+          "greet.s.meet_friend"
+        ],
+        "pronunciationFocus": {
+          "en": "Clear vowels in hello and thanks."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Hear short greetings and pick the right reply for each one. Theme: Greetings, Names and the Alphabet."
+        },
+        "scriptIds": [
+          "greet.l.bus_stop"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Use My name is to tell your name."
+        },
+        "patternIds": [
+          "greet.p.my_name_is",
+          "greet.p.how_are_you"
+        ],
+        "drill": {
+          "exerciseKind": "gap_fill",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Meet a new classmate and share your name and how you feel. Theme: Greetings, Names and the Alphabet."
+        },
+        "roleplayId": "greet.r.meet_maya",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Write six greeting lines you can use tomorrow. Theme: Greetings, Names and the Alphabet."
+        },
+        "extensionTask": {
+          "en": "Optional: write a short paragraph and read it aloud twice."
+        }
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Greetings, Names and the Alphabet with simple, clear sentences."
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 2,
+      "type": "LESSON",
+      "phase": "s1",
+      "title": {
+        "en": "Numbers, Age and Phone Numbers"
+      },
+      "objective": {
+        "en": "I can use the key words and sentences of \"Numbers, Age and Phone Numbers\" in simple talk."
+      },
+      "unitRefs": [
+        {
+          "unit": "PERSON",
+          "set": "numbers",
+          "role": "primary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "person.f.years_old",
+          "person.f.i_work_in",
+          "person.f.i_study_at",
+          "person.v.teacher"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "person.p.how_old"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Introduce yourself in six clear sentences with numbers. Theme: Numbers, Age and Phone Numbers."
+        },
+        "promptIds": [
+          "person.s.intro_60"
+        ],
+        "pronunciationFocus": {
+          "en": "The -ty ending in twenty and the r in country."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Listen for ages, cities and jobs in a short talk. Theme: Numbers, Age and Phone Numbers."
+        },
+        "scriptIds": [
+          "person.l.new_classmate"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Ask the age of a person with How old are you?"
+        },
+        "patternIds": [
+          "person.p.how_old"
+        ],
+        "drill": {
+          "exerciseKind": "order_words",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Fill a simple form by answering a clerk about yourself. Theme: Numbers, Age and Phone Numbers."
+        },
+        "roleplayId": "person.r.new_colleague",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Record or say your self-introduction two times and fix one mistake. Theme: Numbers, Age and Phone Numbers."
+        },
+        "extensionTask": {
+          "en": "Optional: record one extra answer and listen to it once."
+        }
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Numbers, Age and Phone Numbers with simple, clear sentences."
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 3,
+      "type": "LESSON",
+      "phase": "s1",
+      "title": {
+        "en": "About Me: Country, Languages, Work or Study"
+      },
+      "objective": {
+        "en": "I can use the key words and sentences of \"About Me: Country, Languages, Work or Study\" in simple talk."
+      },
+      "unitRefs": [
+        {
+          "unit": "PERSON",
+          "set": "facts",
+          "role": "primary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "person.v.age",
+          "person.v.student",
+          "person.v.teacher",
+          "person.v.work"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "person.p.i_am",
+          "person.p.i_work_in"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Give a short self-introduction and ask one question back. Theme: About Me: Country, Languages, Work or Study."
+        },
+        "promptIds": [
+          "person.s.my_facts"
+        ],
+        "pronunciationFocus": {
+          "en": "The -ty ending in twenty and the r in country."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Hear a phone number and write the digits you catch. Theme: About Me: Country, Languages, Work or Study."
+        },
+        "scriptIds": [
+          "person.l.phone_number"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Use I am to say your job or your age."
+        },
+        "patternIds": [
+          "person.p.i_am",
+          "person.p.i_work_in"
+        ],
+        "drill": {
+          "exerciseKind": "gap_fill",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Talk to a new friend at college about your study. Theme: About Me: Country, Languages, Work or Study."
+        },
+        "roleplayId": "person.r.new_colleague",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Write the numbers from one to twenty in words. Theme: About Me: Country, Languages, Work or Study."
+        },
+        "extensionTask": {
+          "en": "Optional: say your answers aloud for five more minutes."
+        }
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for About Me: Country, Languages, Work or Study with simple, clear sentences."
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 4,
+      "type": "LESSON",
+      "phase": "s1",
+      "title": {
+        "en": "My Self-Introduction (60 Seconds)"
+      },
+      "objective": {
+        "en": "I can use the key words and sentences of \"My Self-Introduction (60 Seconds)\" in simple talk."
+      },
+      "unitRefs": [
+        {
+          "unit": "PERSON",
+          "set": "self_intro",
+          "role": "primary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "person.f.i_am_from",
+          "person.f.years_old",
+          "person.f.i_work_in",
+          "person.f.i_study_at"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "person.p.i_am",
+          "person.p.i_work_in"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Tell a partner your name, age, country and work or study. Theme: My Self-Introduction (60 Seconds)."
+        },
+        "promptIds": [
+          "person.s.my_work"
+        ],
+        "pronunciationFocus": {
+          "en": "The -ty ending in twenty and the r in country."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Hear two people share facts about themselves and match the details. Theme: My Self-Introduction (60 Seconds)."
+        },
+        "scriptIds": [
+          "person.l.new_classmate"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Use I am to say your job or your age."
+        },
+        "patternIds": [
+          "person.p.i_am",
+          "person.p.i_work_in"
+        ],
+        "drill": {
+          "exerciseKind": "order_words",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Meet a new colleague and exchange your age, city and work. Theme: My Self-Introduction (60 Seconds)."
+        },
+        "roleplayId": "person.r.new_colleague",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Write six sentences about yourself with your age and work or study. Theme: My Self-Introduction (60 Seconds)."
+        },
+        "extensionTask": {
+          "en": "Optional: write a short paragraph and read it aloud twice."
+        }
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for My Self-Introduction (60 Seconds) with simple, clear sentences."
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 5,
+      "type": "LESSON",
+      "phase": "s1",
+      "title": {
+        "en": "Things Around Me: This, That, These, Those"
+      },
+      "objective": {
+        "en": "I can use the key words and sentences of \"Things Around Me: This, That, These, Those\" in simple talk."
+      },
+      "unitRefs": [
+        {
+          "unit": "PERSON",
+          "set": "facts",
+          "role": "primary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "person.v.ten",
+          "person.v.country",
+          "person.v.age",
+          "person.v.student"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "person.p.i_am",
+          "person.p.i_work_in"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Introduce yourself in six clear sentences with numbers. Theme: Things Around Me: This, That, These, Those."
+        },
+        "promptIds": [
+          "person.s.intro_60"
+        ],
+        "pronunciationFocus": {
+          "en": "The -ty ending in twenty and the r in country."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Listen for ages, cities and jobs in a short talk. Theme: Things Around Me: This, That, These, Those."
+        },
+        "scriptIds": [
+          "person.l.phone_number"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Use I am to say your job or your age."
+        },
+        "patternIds": [
+          "person.p.i_am",
+          "person.p.i_work_in"
+        ],
+        "drill": {
+          "exerciseKind": "gap_fill",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Fill a simple form by answering a clerk about yourself. Theme: Things Around Me: This, That, These, Those."
+        },
+        "roleplayId": "person.r.new_colleague",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": {
+          "en": "The partner changes the plan at the last moment."
+        }
+      },
+      "homework": {
+        "task": {
+          "en": "Record or say your self-introduction two times and fix one mistake. Theme: Things Around Me: This, That, These, Those."
+        },
+        "extensionTask": {
+          "en": "Optional: record one extra answer and listen to it once."
+        }
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Things Around Me: This, That, These, Those with simple, clear sentences."
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 6,
+      "type": "LESSON",
+      "phase": "s1",
+      "title": {
+        "en": "Family and Friends (Day 6)"
+      },
+      "objective": {
+        "en": "I can use the key words and sentences of \"Family and Friends\" in simple talk."
+      },
+      "unitRefs": [
+        {
+          "unit": "PERSON",
+          "set": "numbers",
+          "role": "primary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "person.v.teacher",
+          "person.v.work",
+          "person.v.number",
+          "person.v.twenty"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "person.p.how_old"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Give a short self-introduction and ask one question back. Theme: Family and Friends."
+        },
+        "promptIds": [
+          "person.s.my_facts"
+        ],
+        "pronunciationFocus": {
+          "en": "The -ty ending in twenty and the r in country."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Hear a phone number and write the digits you catch. Theme: Family and Friends."
+        },
+        "scriptIds": [
+          "person.l.new_classmate"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Ask the age of a person with How old are you?"
+        },
+        "patternIds": [
+          "person.p.how_old"
+        ],
+        "drill": {
+          "exerciseKind": "order_words",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Talk to a new friend at college about your study. Theme: Family and Friends."
+        },
+        "roleplayId": "person.r.new_colleague",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Write the numbers from one to twenty in words. Theme: Family and Friends."
+        },
+        "extensionTask": {
+          "en": "Optional: say your answers aloud for five more minutes."
+        }
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Family and Friends with simple, clear sentences."
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 7,
+      "type": "LESSON",
+      "phase": "s1",
+      "title": {
+        "en": "Daily Routine I: I, You, We, They"
+      },
+      "objective": {
+        "en": "I can use the key words and sentences of \"Daily Routine I: I, You, We, They\" in simple talk."
+      },
+      "unitRefs": [
+        {
+          "unit": "ROUTINE",
+          "set": "habits",
+          "role": "primary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "routine.v.sleep",
+          "routine.v.evening",
+          "routine.v.always",
+          "routine.v.wake_up"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "routine.p.present_simple",
+          "routine.p.time_at"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Describe your own day from morning to night with clock times. Theme: Daily Routine I: I, You, We, They."
+        },
+        "promptIds": [
+          "routine.s.describe_three"
+        ],
+        "pronunciationFocus": {
+          "en": "The -s ending in starts and goes."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Hear three short routines and match each one to a person. Theme: Daily Routine I: I, You, We, They."
+        },
+        "scriptIds": [
+          "routine.l.sunday_plan"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "For daily habits use the simple present: I wake up at six."
+        },
+        "patternIds": [
+          "routine.p.present_simple",
+          "routine.p.time_at"
+        ],
+        "drill": {
+          "exerciseKind": "gap_fill",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Phone a friend and tell them what your sister does every day. Theme: Daily Routine I: I, You, We, They."
+        },
+        "roleplayId": "routine.r.phone_friend",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Write six sentences about a friend's day with clock times. Theme: Daily Routine I: I, You, We, They."
+        },
+        "extensionTask": {
+          "en": "Optional: write a short paragraph and read it aloud twice."
+        }
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Daily Routine I: I, You, We, They with simple, clear sentences."
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 8,
+      "type": "LESSON",
+      "phase": "s1",
+      "title": {
+        "en": "Daily Routine II: He, She, It and Time"
+      },
+      "objective": {
+        "en": "I can use the key words and sentences of \"Daily Routine II: He, She, It and Time\" in simple talk."
+      },
+      "unitRefs": [
+        {
+          "unit": "ROUTINE",
+          "set": "third_person",
+          "role": "primary"
+        },
+        {
+          "unit": "ROUTINE",
+          "set": "time",
+          "role": "secondary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "routine.v.bus",
+          "routine.v.study",
+          "routine.v.start",
+          "routine.v.sleep"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "routine.p.third_person_s"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Describe the routine of three family members or friends. Theme: Daily Routine II: He, She, It and Time."
+        },
+        "promptIds": [
+          "routine.s.week_plan"
+        ],
+        "pronunciationFocus": {
+          "en": "The -s ending in starts and goes."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Listen for clock times in a talk about a busy day. Theme: Daily Routine II: He, She, It and Time."
+        },
+        "scriptIds": [
+          "routine.l.three_people"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Add -s or -es after he, she and it."
+        },
+        "patternIds": [
+          "routine.p.third_person_s"
+        ],
+        "drill": {
+          "exerciseKind": "order_words",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Plan a meeting time with a friend for later this week. Theme: Daily Routine II: He, She, It and Time."
+        },
+        "roleplayId": "routine.r.phone_friend",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Write your own day in eight short sentences. Theme: Daily Routine II: He, She, It and Time."
+        },
+        "extensionTask": {
+          "en": "Optional: record one extra answer and listen to it once."
+        }
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Daily Routine II: He, She, It and Time with simple, clear sentences."
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 9,
+      "type": "REVIEW_STAGE",
+      "phase": "s1",
+      "title": {
+        "en": "Review + Stage 1 Assessment: Foundation"
+      },
+      "objective": {
+        "en": "I can review my weak items and repair mistakes on day 9."
+      },
+      "unitRefs": [
+        {
+          "unit": "GREET",
+          "set": "core",
+          "role": "review"
+        },
+        {
+          "unit": "PERSON",
+          "set": "facts",
+          "role": "review"
+        },
+        {
+          "unit": "ROUTINE",
+          "set": "habits",
+          "role": "review"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [],
+        "exposureItemIds": [],
+        "patternIds": [
+          "greet.p.my_name_is",
+          "greet.p.how_are_you"
+        ],
+        "adaptive": {
+          "kind": "weak_items",
+          "count": 25
+        }
+      },
+      "speaking": {
+        "task": {
+          "en": "Say hello, ask how the other person is, and say goodbye politely. Review focus: Review + Stage 1 Assessment: Foundation."
+        },
+        "promptIds": [
+          "greet.s.say_hello"
+        ],
+        "pronunciationFocus": {
+          "en": "Clear vowels in hello and thanks."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Hear a morning chat and answer two short questions. Review focus: Review + Stage 1 Assessment: Foundation."
+        },
+        "scriptIds": [
+          "greet.l.bus_stop"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Use My name is to tell your name."
+        },
+        "patternIds": [
+          "greet.p.my_name_is",
+          "greet.p.how_are_you"
+        ],
+        "drill": {
+          "exerciseKind": "gap_fill",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Welcome a guest at your door and offer chai politely. Review focus: Review + Stage 1 Assessment: Foundation."
+        },
+        "roleplayId": "greet.r.meet_maya",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Say your name and one greeting aloud five times. Theme: Review + Stage 1 Assessment: Foundation."
+        },
+        "extensionTask": null
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Review + Stage 1 Assessment: Foundation with simple, clear sentences. Target: speaking and listening at the path level for stage1."
+      },
+      "milestone": {
+        "key": "stage1"
+      },
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 10,
+      "type": "LESSON",
+      "phase": "s2",
+      "title": {
+        "en": "Asking Questions: Yes/No and Wh-"
+      },
+      "objective": {
+        "en": "I can use the key words and sentences of \"Asking Questions: Yes/No and Wh-\" in simple talk."
+      },
+      "unitRefs": [
+        {
+          "unit": "QUESTIONS",
+          "set": "core",
+          "role": "primary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "questions.v.ask",
+          "questions.v.answer",
+          "questions.f.how_much",
+          "questions.f.how_many"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "questions.p.wh_question",
+          "questions.p.do_question"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Ask five different questions with who, what, where, when and why. Theme: Asking Questions: Yes/No and Wh-."
+        },
+        "promptIds": [
+          "questions.s.ask_station"
+        ],
+        "pronunciationFocus": {
+          "en": "A rising tone at the end of yes-no questions."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Hear short questions at a station and pick the right answer. Theme: Asking Questions: Yes/No and Wh-."
+        },
+        "scriptIds": [
+          "questions.l.at_station"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Put the question word first, then is or are: Where is the bus stop?"
+        },
+        "patternIds": [
+          "questions.p.wh_question",
+          "questions.p.do_question"
+        ],
+        "drill": {
+          "exerciseKind": "order_words",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Ask a ticket clerk for the bus, the time and the price. Theme: Asking Questions: Yes/No and Wh-."
+        },
+        "roleplayId": "questions.r.ticket_counter",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": {
+          "en": "The partner changes the plan at the last moment."
+        }
+      },
+      "homework": {
+        "task": {
+          "en": "Write ten questions you could ask a stranger at a station. Theme: Asking Questions: Yes/No and Wh-."
+        },
+        "extensionTask": {
+          "en": "Optional: write a short paragraph and read it aloud twice."
+        }
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Asking Questions: Yes/No and Wh- with simple, clear sentences."
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 11,
+      "type": "LESSON",
+      "phase": "s2",
+      "title": {
+        "en": "Food, Drink and Ordering"
+      },
+      "objective": {
+        "en": "I can use the key words and sentences of \"Food, Drink and Ordering\" in simple talk."
+      },
+      "unitRefs": [
+        {
+          "unit": "GREET",
+          "set": "core",
+          "role": "primary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "greet.v.hello",
+          "greet.v.name",
+          "greet.v.friend",
+          "greet.v.morning"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "greet.p.my_name_is",
+          "greet.p.how_are_you"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Role-play a polite first meeting and use two greeting phrases. Theme: Food, Drink and Ordering."
+        },
+        "promptIds": [
+          "greet.s.polite_chat"
+        ],
+        "pronunciationFocus": {
+          "en": "Clear vowels in hello and thanks."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Listen to two people meet and note their names. Theme: Food, Drink and Ordering."
+        },
+        "scriptIds": [
+          "greet.l.bus_stop"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Use My name is to tell your name."
+        },
+        "patternIds": [
+          "greet.p.my_name_is",
+          "greet.p.how_are_you"
+        ],
+        "drill": {
+          "exerciseKind": "gap_fill",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Greet a neighbour in the morning and ask about their day. Theme: Food, Drink and Ordering."
+        },
+        "roleplayId": "greet.r.meet_maya",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Write a short message that greets a friend and asks how they are. Theme: Food, Drink and Ordering."
+        },
+        "extensionTask": {
+          "en": "Optional: record one extra answer and listen to it once."
+        }
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Food, Drink and Ordering with simple, clear sentences."
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 12,
+      "type": "LESSON",
+      "phase": "s2",
+      "title": {
+        "en": "Shopping, Money and Prices"
+      },
+      "objective": {
+        "en": "I can use the key words and sentences of \"Shopping, Money and Prices\" in simple talk."
+      },
+      "unitRefs": [
+        {
+          "unit": "PERSON",
+          "set": "numbers",
+          "role": "primary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "person.v.teacher",
+          "person.v.work",
+          "person.v.number",
+          "person.v.twenty"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "person.p.how_old"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Give a short self-introduction and ask one question back. Theme: Shopping, Money and Prices."
+        },
+        "promptIds": [
+          "person.s.my_facts"
+        ],
+        "pronunciationFocus": {
+          "en": "The -ty ending in twenty and the r in country."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Hear a phone number and write the digits you catch. Theme: Shopping, Money and Prices."
+        },
+        "scriptIds": [
+          "person.l.new_classmate"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Ask the age of a person with How old are you?"
+        },
+        "patternIds": [
+          "person.p.how_old"
+        ],
+        "drill": {
+          "exerciseKind": "order_words",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Talk to a new friend at college about your study. Theme: Shopping, Money and Prices."
+        },
+        "roleplayId": "person.r.new_colleague",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Write the numbers from one to twenty in words. Theme: Shopping, Money and Prices."
+        },
+        "extensionTask": {
+          "en": "Optional: say your answers aloud for five more minutes."
+        }
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Shopping, Money and Prices with simple, clear sentences."
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 13,
+      "type": "LESSON",
+      "phase": "s2",
+      "title": {
+        "en": "Places, Directions and Maps"
+      },
+      "objective": {
+        "en": "I can use the key words and sentences of \"Places, Directions and Maps\" in simple talk."
+      },
+      "unitRefs": [
+        {
+          "unit": "QUESTIONS",
+          "set": "core",
+          "role": "primary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "questions.v.when",
+          "questions.v.why",
+          "questions.v.which",
+          "questions.v.ask"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "questions.p.wh_question",
+          "questions.p.do_question"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Ask five different questions with who, what, where, when and why. Theme: Places, Directions and Maps."
+        },
+        "promptIds": [
+          "questions.s.ask_station"
+        ],
+        "pronunciationFocus": {
+          "en": "A rising tone at the end of yes-no questions."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Hear short questions at a station and pick the right answer. Theme: Places, Directions and Maps."
+        },
+        "scriptIds": [
+          "questions.l.chai_stall"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Put the question word first, then is or are: Where is the bus stop?"
+        },
+        "patternIds": [
+          "questions.p.wh_question",
+          "questions.p.do_question"
+        ],
+        "drill": {
+          "exerciseKind": "gap_fill",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Ask a ticket clerk for the bus, the time and the price. Theme: Places, Directions and Maps."
+        },
+        "roleplayId": "questions.r.ticket_counter",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Write ten questions you could ask a stranger at a station. Theme: Places, Directions and Maps."
+        },
+        "extensionTask": {
+          "en": "Optional: write a short paragraph and read it aloud twice."
+        }
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Places, Directions and Maps with simple, clear sentences."
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 14,
+      "type": "LESSON",
+      "phase": "s2",
+      "title": {
+        "en": "Transport and Travel (Day 14)"
+      },
+      "objective": {
+        "en": "I can use the key words and sentences of \"Transport and Travel\" in simple talk."
+      },
+      "unitRefs": [
+        {
+          "unit": "ROUTINE",
+          "set": "time",
+          "role": "primary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "routine.v.evening",
+          "routine.v.always",
+          "routine.f.get_ready",
+          "routine.f.every_day"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "routine.p.time_at",
+          "routine.p.present_simple"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Describe the routine of three family members or friends. Theme: Transport and Travel."
+        },
+        "promptIds": [
+          "routine.s.week_plan"
+        ],
+        "pronunciationFocus": {
+          "en": "The -s ending in starts and goes."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Listen for clock times in a talk about a busy day. Theme: Transport and Travel."
+        },
+        "scriptIds": [
+          "routine.l.three_people"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Use at before a clock time: at six, at half past nine."
+        },
+        "patternIds": [
+          "routine.p.time_at",
+          "routine.p.present_simple"
+        ],
+        "drill": {
+          "exerciseKind": "order_words",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Plan a meeting time with a friend for later this week. Theme: Transport and Travel."
+        },
+        "roleplayId": "routine.r.phone_friend",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Write your own day in eight short sentences. Theme: Transport and Travel."
+        },
+        "extensionTask": {
+          "en": "Optional: record one extra answer and listen to it once."
+        }
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Transport and Travel with simple, clear sentences."
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 15,
+      "type": "LESSON",
+      "phase": "s2",
+      "title": {
+        "en": "Health and Emergencies (Day 15)"
+      },
+      "objective": {
+        "en": "I can use the key words and sentences of \"Health and Emergencies\" in simple talk."
+      },
+      "unitRefs": [
+        {
+          "unit": "ROUTINE",
+          "set": "habits",
+          "role": "primary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "routine.v.sleep",
+          "routine.v.evening",
+          "routine.v.always",
+          "routine.v.wake_up"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "routine.p.present_simple",
+          "routine.p.time_at"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Tell a partner what you do every day after work or college. Theme: Health and Emergencies."
+        },
+        "promptIds": [
+          "routine.s.my_morning"
+        ],
+        "pronunciationFocus": {
+          "en": "The -s ending in starts and goes."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Hear a weekend plan and answer two short questions. Theme: Health and Emergencies."
+        },
+        "scriptIds": [
+          "routine.l.sunday_plan"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "For daily habits use the simple present: I wake up at six."
+        },
+        "patternIds": [
+          "routine.p.present_simple",
+          "routine.p.time_at"
+        ],
+        "drill": {
+          "exerciseKind": "gap_fill",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Compare your morning with a classmate who wakes up early. Theme: Health and Emergencies."
+        },
+        "roleplayId": "routine.r.phone_friend",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": {
+          "en": "The partner changes the plan at the last moment."
+        }
+      },
+      "homework": {
+        "task": {
+          "en": "Tell a family member your plan for tomorrow with times. Theme: Health and Emergencies."
+        },
+        "extensionTask": {
+          "en": "Optional: say your answers aloud for five more minutes."
+        }
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Health and Emergencies with simple, clear sentences."
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 16,
+      "type": "LESSON",
+      "phase": "s2",
+      "title": {
+        "en": "Phone Calls and Making Plans"
+      },
+      "objective": {
+        "en": "I can use the key words and sentences of \"Phone Calls and Making Plans\" in simple talk."
+      },
+      "unitRefs": [
+        {
+          "unit": "QUESTIONS",
+          "set": "core",
+          "role": "primary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "questions.v.who",
+          "questions.v.what",
+          "questions.v.where",
+          "questions.v.when"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "questions.p.wh_question",
+          "questions.p.do_question"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Ask five different questions with who, what, where, when and why. Theme: Phone Calls and Making Plans."
+        },
+        "promptIds": [
+          "questions.s.ask_station"
+        ],
+        "pronunciationFocus": {
+          "en": "A rising tone at the end of yes-no questions."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Hear short questions at a station and pick the right answer. Theme: Phone Calls and Making Plans."
+        },
+        "scriptIds": [
+          "questions.l.at_station"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Put the question word first, then is or are: Where is the bus stop?"
+        },
+        "patternIds": [
+          "questions.p.wh_question",
+          "questions.p.do_question"
+        ],
+        "drill": {
+          "exerciseKind": "order_words",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Ask a ticket clerk for the bus, the time and the price. Theme: Phone Calls and Making Plans."
+        },
+        "roleplayId": "questions.r.ticket_counter",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Write ten questions you could ask a stranger at a station. Theme: Phone Calls and Making Plans."
+        },
+        "extensionTask": {
+          "en": "Optional: write a short paragraph and read it aloud twice."
+        }
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Phone Calls and Making Plans with simple, clear sentences."
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 17,
+      "type": "LESSON",
+      "phase": "s2",
+      "title": {
+        "en": "Past Simple: Yesterday and Last Weekend"
+      },
+      "objective": {
+        "en": "I can use the key words and sentences of \"Past Simple: Yesterday and Last Weekend\" in simple talk."
+      },
+      "unitRefs": [
+        {
+          "unit": "ROUTINE",
+          "set": "third_person",
+          "role": "primary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "routine.v.sleep",
+          "routine.v.evening",
+          "routine.v.always",
+          "routine.f.get_ready"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "routine.p.third_person_s"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Describe the routine of three family members or friends. Theme: Past Simple: Yesterday and Last Weekend."
+        },
+        "promptIds": [
+          "routine.s.week_plan"
+        ],
+        "pronunciationFocus": {
+          "en": "The -s ending in starts and goes."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Listen for clock times in a talk about a busy day. Theme: Past Simple: Yesterday and Last Weekend."
+        },
+        "scriptIds": [
+          "routine.l.sunday_plan"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Add -s or -es after he, she and it."
+        },
+        "patternIds": [
+          "routine.p.third_person_s"
+        ],
+        "drill": {
+          "exerciseKind": "gap_fill",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Plan a meeting time with a friend for later this week. Theme: Past Simple: Yesterday and Last Weekend."
+        },
+        "roleplayId": "routine.r.phone_friend",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Write your own day in eight short sentences. Theme: Past Simple: Yesterday and Last Weekend."
+        },
+        "extensionTask": {
+          "en": "Optional: record one extra answer and listen to it once."
+        }
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Past Simple: Yesterday and Last Weekend with simple, clear sentences."
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 18,
+      "type": "REVIEW_STAGE",
+      "phase": "s2",
+      "title": {
+        "en": "Review + Stage 2 Assessment: Everyday Conversations"
+      },
+      "objective": {
+        "en": "I can review my weak items and repair mistakes on day 18."
+      },
+      "unitRefs": [
+        {
+          "unit": "GREET",
+          "set": "core",
+          "role": "review"
+        },
+        {
+          "unit": "PERSON",
+          "set": "facts",
+          "role": "review"
+        },
+        {
+          "unit": "ROUTINE",
+          "set": "habits",
+          "role": "review"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [],
+        "exposureItemIds": [],
+        "patternIds": [
+          "greet.p.my_name_is",
+          "greet.p.how_are_you"
+        ],
+        "adaptive": {
+          "kind": "weak_items",
+          "count": 30
+        }
+      },
+      "speaking": {
+        "task": {
+          "en": "Say hello, ask how the other person is, and say goodbye politely. Review focus: Review + Stage 2 Assessment: Everyday Conversations."
+        },
+        "promptIds": [
+          "greet.s.say_hello"
+        ],
+        "pronunciationFocus": {
+          "en": "Clear vowels in hello and thanks."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Hear a morning chat and answer two short questions. Review focus: Review + Stage 2 Assessment: Everyday Conversations."
+        },
+        "scriptIds": [
+          "greet.l.meet_asha"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Use My name is to tell your name."
+        },
+        "patternIds": [
+          "greet.p.my_name_is",
+          "greet.p.how_are_you"
+        ],
+        "drill": {
+          "exerciseKind": "order_words",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Welcome a guest at your door and offer chai politely. Review focus: Review + Stage 2 Assessment: Everyday Conversations."
+        },
+        "roleplayId": "greet.r.meet_maya",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Say your name and one greeting aloud five times. Theme: Review + Stage 2 Assessment: Everyday Conversations."
+        },
+        "extensionTask": null
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Review + Stage 2 Assessment: Everyday Conversations with simple, clear sentences. Target: speaking and listening at the path level for stage2."
+      },
+      "milestone": {
+        "key": "stage2"
+      },
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 19,
+      "type": "LESSON",
+      "phase": "s3",
+      "title": {
+        "en": "Describing People and Places"
+      },
+      "objective": {
+        "en": "I can use the key words and sentences of \"Describing People and Places\" in simple talk."
+      },
+      "unitRefs": [
+        {
+          "unit": "PERSON",
+          "set": "facts",
+          "role": "primary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "person.v.age",
+          "person.v.student",
+          "person.v.teacher",
+          "person.v.work"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "person.p.i_am",
+          "person.p.i_work_in"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Tell a partner your name, age, country and work or study. Theme: Describing People and Places."
+        },
+        "promptIds": [
+          "person.s.my_work"
+        ],
+        "pronunciationFocus": {
+          "en": "The -ty ending in twenty and the r in country."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Hear two people share facts about themselves and match the details. Theme: Describing People and Places."
+        },
+        "scriptIds": [
+          "person.l.phone_number"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Use I am to say your job or your age."
+        },
+        "patternIds": [
+          "person.p.i_am",
+          "person.p.i_work_in"
+        ],
+        "drill": {
+          "exerciseKind": "gap_fill",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Meet a new colleague and exchange your age, city and work. Theme: Describing People and Places."
+        },
+        "roleplayId": "person.r.new_colleague",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Write six sentences about yourself with your age and work or study. Theme: Describing People and Places."
+        },
+        "extensionTask": {
+          "en": "Optional: write a short paragraph and read it aloud twice."
+        }
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Describing People and Places with simple, clear sentences."
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 20,
+      "type": "LESSON",
+      "phase": "s3",
+      "title": {
+        "en": "Likes, Preferences and Opinions"
+      },
+      "objective": {
+        "en": "I can use the key words and sentences of \"Likes, Preferences and Opinions\" in simple talk."
+      },
+      "unitRefs": [
+        {
+          "unit": "OPENCONV",
+          "set": "open_chat",
+          "role": "primary"
+        },
+        {
+          "unit": "QUESTIONS",
+          "set": "core",
+          "role": "secondary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "openconv.f.in_my_opinion",
+          "openconv.f.for_example",
+          "openconv.f.sorry_can_you_repeat",
+          "openconv.f.let_me_think"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "questions.p.wh_question",
+          "questions.p.do_question"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Share your opinion on a topic and answer a follow-up question. Theme: Likes, Preferences and Opinions."
+        },
+        "promptIds": [
+          "openconv.s.topic_future"
+        ],
+        "pronunciationFocus": {
+          "en": "Slow, clear pauses between linked ideas."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Listen to a ticket counter chat and note the problem. Theme: Likes, Preferences and Opinions."
+        },
+        "scriptIds": [
+          "openconv.l.clinic_visit"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Put the question word first, then is or are: Where is the bus stop?"
+        },
+        "patternIds": [
+          "questions.p.wh_question",
+          "questions.p.do_question"
+        ],
+        "drill": {
+          "exerciseKind": "order_words",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Buy two bus tickets and ask the clerk to repeat the time. Theme: Likes, Preferences and Opinions."
+        },
+        "roleplayId": "openconv.r.job_chat",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": {
+          "en": "The partner changes the plan at the last moment."
+        }
+      },
+      "homework": {
+        "task": {
+          "en": "Prepare a one-minute talk about your goal for this month. Theme: Likes, Preferences and Opinions."
+        },
+        "extensionTask": {
+          "en": "Optional: record one extra answer and listen to it once."
+        }
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Likes, Preferences and Opinions with simple, clear sentences."
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 21,
+      "type": "LESSON",
+      "phase": "s3",
+      "title": {
+        "en": "Future Plans and Goals"
+      },
+      "objective": {
+        "en": "I can use the key words and sentences of \"Future Plans and Goals\" in simple talk."
+      },
+      "unitRefs": [
+        {
+          "unit": "ROUTINE",
+          "set": "time",
+          "role": "primary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "routine.f.half_past",
+          "routine.v.start",
+          "routine.v.sleep",
+          "routine.v.evening"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "routine.p.time_at",
+          "routine.p.present_simple"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Tell a partner what you do every day after work or college. Theme: Future Plans and Goals."
+        },
+        "promptIds": [
+          "routine.s.my_morning"
+        ],
+        "pronunciationFocus": {
+          "en": "The -s ending in starts and goes."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Hear a weekend plan and answer two short questions. Theme: Future Plans and Goals."
+        },
+        "scriptIds": [
+          "routine.l.sunday_plan"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Use at before a clock time: at six, at half past nine."
+        },
+        "patternIds": [
+          "routine.p.time_at",
+          "routine.p.present_simple"
+        ],
+        "drill": {
+          "exerciseKind": "gap_fill",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Compare your morning with a classmate who wakes up early. Theme: Future Plans and Goals."
+        },
+        "roleplayId": "routine.r.phone_friend",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Tell a family member your plan for tomorrow with times. Theme: Future Plans and Goals."
+        },
+        "extensionTask": {
+          "en": "Optional: say your answers aloud for five more minutes."
+        }
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Future Plans and Goals with simple, clear sentences."
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 22,
+      "type": "LESSON",
+      "phase": "s3",
+      "title": {
+        "en": "Telling a Story I: Sequencing"
+      },
+      "objective": {
+        "en": "I can use the key words and sentences of \"Telling a Story I: Sequencing\" in simple talk."
+      },
+      "unitRefs": [
+        {
+          "unit": "ROUTINE",
+          "set": "habits",
+          "role": "primary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "routine.v.bus",
+          "routine.v.study",
+          "routine.v.start",
+          "routine.v.sleep"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "routine.p.present_simple",
+          "routine.p.time_at"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Describe your own day from morning to night with clock times. Theme: Telling a Story I: Sequencing."
+        },
+        "promptIds": [
+          "routine.s.describe_three"
+        ],
+        "pronunciationFocus": {
+          "en": "The -s ending in starts and goes."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Hear three short routines and match each one to a person. Theme: Telling a Story I: Sequencing."
+        },
+        "scriptIds": [
+          "routine.l.three_people"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "For daily habits use the simple present: I wake up at six."
+        },
+        "patternIds": [
+          "routine.p.present_simple",
+          "routine.p.time_at"
+        ],
+        "drill": {
+          "exerciseKind": "order_words",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Phone a friend and tell them what your sister does every day. Theme: Telling a Story I: Sequencing."
+        },
+        "roleplayId": "routine.r.phone_friend",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Write six sentences about a friend's day with clock times. Theme: Telling a Story I: Sequencing."
+        },
+        "extensionTask": {
+          "en": "Optional: write a short paragraph and read it aloud twice."
+        }
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Telling a Story I: Sequencing with simple, clear sentences."
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 23,
+      "type": "LESSON",
+      "phase": "s3",
+      "title": {
+        "en": "Telling a Story II: Past Continuous"
+      },
+      "objective": {
+        "en": "I can use the key words and sentences of \"Telling a Story II: Past Continuous\" in simple talk."
+      },
+      "unitRefs": [
+        {
+          "unit": "ROUTINE",
+          "set": "third_person",
+          "role": "primary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "routine.v.always",
+          "routine.f.get_ready",
+          "routine.f.every_day",
+          "routine.v.bus"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "routine.p.third_person_s"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Describe the routine of three family members or friends. Theme: Telling a Story II: Past Continuous."
+        },
+        "promptIds": [
+          "routine.s.week_plan"
+        ],
+        "pronunciationFocus": {
+          "en": "The -s ending in starts and goes."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Listen for clock times in a talk about a busy day. Theme: Telling a Story II: Past Continuous."
+        },
+        "scriptIds": [
+          "routine.l.sunday_plan"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Add -s or -es after he, she and it."
+        },
+        "patternIds": [
+          "routine.p.third_person_s"
+        ],
+        "drill": {
+          "exerciseKind": "gap_fill",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Plan a meeting time with a friend for later this week. Theme: Telling a Story II: Past Continuous."
+        },
+        "roleplayId": "routine.r.phone_friend",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Write your own day in eight short sentences. Theme: Telling a Story II: Past Continuous."
+        },
+        "extensionTask": {
+          "en": "Optional: record one extra answer and listen to it once."
+        }
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Telling a Story II: Past Continuous with simple, clear sentences."
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 24,
+      "type": "LESSON",
+      "phase": "s3",
+      "title": {
+        "en": "Follow-up Questions and Keeping a Conversation Going"
+      },
+      "objective": {
+        "en": "I can use the key words and sentences of \"Follow-up Questions and Keeping a Conversation Going\" in simple talk."
+      },
+      "unitRefs": [
+        {
+          "unit": "QUESTIONS",
+          "set": "core",
+          "role": "primary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "questions.v.who",
+          "questions.v.what",
+          "questions.v.where",
+          "questions.v.when"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "questions.p.wh_question",
+          "questions.p.do_question"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Ask for a place, a time and a price in one short talk. Theme: Follow-up Questions and Keeping a Conversation Going."
+        },
+        "promptIds": [
+          "questions.s.ask_basic"
+        ],
+        "pronunciationFocus": {
+          "en": "A rising tone at the end of yes-no questions."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Hear four questions and match each with its answer. Theme: Follow-up Questions and Keeping a Conversation Going."
+        },
+        "scriptIds": [
+          "questions.l.at_station"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Put the question word first, then is or are: Where is the bus stop?"
+        },
+        "patternIds": [
+          "questions.p.wh_question",
+          "questions.p.do_question"
+        ],
+        "drill": {
+          "exerciseKind": "order_words",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Interview a new student and ask five clear questions. Theme: Follow-up Questions and Keeping a Conversation Going."
+        },
+        "roleplayId": "questions.r.ticket_counter",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Ask three people a question today and note their answers. Theme: Follow-up Questions and Keeping a Conversation Going."
+        },
+        "extensionTask": {
+          "en": "Optional: say your answers aloud for five more minutes."
+        }
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Follow-up Questions and Keeping a Conversation Going with simple, clear sentences."
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 25,
+      "type": "LESSON",
+      "phase": "s3",
+      "title": {
+        "en": "Connected Speech and Natural Rhythm"
+      },
+      "objective": {
+        "en": "I can use the key words and sentences of \"Connected Speech and Natural Rhythm\" in simple talk."
+      },
+      "unitRefs": [
+        {
+          "unit": "GREET",
+          "set": "core",
+          "role": "primary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "greet.f.nice_to_meet_you",
+          "greet.f.my_name_is",
+          "greet.v.hello",
+          "greet.v.name"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "greet.p.my_name_is",
+          "greet.p.how_are_you"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Greet three people in English and tell each one your name. Theme: Connected Speech and Natural Rhythm."
+        },
+        "promptIds": [
+          "greet.s.meet_friend"
+        ],
+        "pronunciationFocus": {
+          "en": "Clear vowels in hello and thanks."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Hear short greetings and pick the right reply for each one. Theme: Connected Speech and Natural Rhythm."
+        },
+        "scriptIds": [
+          "greet.l.bus_stop"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Use My name is to tell your name."
+        },
+        "patternIds": [
+          "greet.p.my_name_is",
+          "greet.p.how_are_you"
+        ],
+        "drill": {
+          "exerciseKind": "gap_fill",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Meet a new classmate and share your name and how you feel. Theme: Connected Speech and Natural Rhythm."
+        },
+        "roleplayId": "greet.r.meet_maya",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": {
+          "en": "The partner changes the plan at the last moment."
+        }
+      },
+      "homework": {
+        "task": {
+          "en": "Write six greeting lines you can use tomorrow. Theme: Connected Speech and Natural Rhythm."
+        },
+        "extensionTask": {
+          "en": "Optional: write a short paragraph and read it aloud twice."
+        }
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Connected Speech and Natural Rhythm with simple, clear sentences."
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 26,
+      "type": "LESSON",
+      "phase": "s3",
+      "title": {
+        "en": "Comparing, Choosing and Deciding"
+      },
+      "objective": {
+        "en": "I can use the key words and sentences of \"Comparing, Choosing and Deciding\" in simple talk."
+      },
+      "unitRefs": [
+        {
+          "unit": "OPENCONV",
+          "set": "open_chat",
+          "role": "primary"
+        },
+        {
+          "unit": "QUESTIONS",
+          "set": "core",
+          "role": "secondary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "openconv.f.sorry_can_you_repeat",
+          "openconv.f.let_me_think",
+          "openconv.v.problem",
+          "openconv.v.explain"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "questions.p.wh_question",
+          "questions.p.do_question"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Share your opinion on a topic and answer a follow-up question. Theme: Comparing, Choosing and Deciding."
+        },
+        "promptIds": [
+          "openconv.s.topic_future"
+        ],
+        "pronunciationFocus": {
+          "en": "Slow, clear pauses between linked ideas."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Listen to a ticket counter chat and note the problem. Theme: Comparing, Choosing and Deciding."
+        },
+        "scriptIds": [
+          "openconv.l.clinic_visit"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Put the question word first, then is or are: Where is the bus stop?"
+        },
+        "patternIds": [
+          "questions.p.wh_question",
+          "questions.p.do_question"
+        ],
+        "drill": {
+          "exerciseKind": "order_words",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Buy two bus tickets and ask the clerk to repeat the time. Theme: Comparing, Choosing and Deciding."
+        },
+        "roleplayId": "openconv.r.job_chat",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Prepare a one-minute talk about your goal for this month. Theme: Comparing, Choosing and Deciding."
+        },
+        "extensionTask": {
+          "en": "Optional: record one extra answer and listen to it once."
+        }
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Comparing, Choosing and Deciding with simple, clear sentences."
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 27,
+      "type": "REVIEW_STAGE",
+      "phase": "s3",
+      "title": {
+        "en": "Review + Stage 3 Assessment: Storytelling and Opinion"
+      },
+      "objective": {
+        "en": "I can review my weak items and repair mistakes on day 27."
+      },
+      "unitRefs": [
+        {
+          "unit": "GREET",
+          "set": "core",
+          "role": "review"
+        },
+        {
+          "unit": "PERSON",
+          "set": "facts",
+          "role": "review"
+        },
+        {
+          "unit": "ROUTINE",
+          "set": "habits",
+          "role": "review"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [],
+        "exposureItemIds": [],
+        "patternIds": [
+          "greet.p.my_name_is",
+          "greet.p.how_are_you"
+        ],
+        "adaptive": {
+          "kind": "weak_items",
+          "count": 30
+        }
+      },
+      "speaking": {
+        "task": {
+          "en": "Say hello, ask how the other person is, and say goodbye politely. Review focus: Review + Stage 3 Assessment: Storytelling and Opinion."
+        },
+        "promptIds": [
+          "greet.s.say_hello"
+        ],
+        "pronunciationFocus": {
+          "en": "Clear vowels in hello and thanks."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Hear a morning chat and answer two short questions. Review focus: Review + Stage 3 Assessment: Storytelling and Opinion."
+        },
+        "scriptIds": [
+          "greet.l.bus_stop"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Use My name is to tell your name."
+        },
+        "patternIds": [
+          "greet.p.my_name_is",
+          "greet.p.how_are_you"
+        ],
+        "drill": {
+          "exerciseKind": "gap_fill",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Welcome a guest at your door and offer chai politely. Review focus: Review + Stage 3 Assessment: Storytelling and Opinion."
+        },
+        "roleplayId": "greet.r.meet_maya",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Say your name and one greeting aloud five times. Theme: Review + Stage 3 Assessment: Storytelling and Opinion."
+        },
+        "extensionTask": null
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Review + Stage 3 Assessment: Storytelling and Opinion with simple, clear sentences. Target: speaking and listening at the path level for stage3."
+      },
+      "milestone": {
+        "key": "stage3"
+      },
+      "optional": {
+        "vision": null,
+        "humanPartner": true
+      }
+    },
+    {
+      "day": 28,
+      "type": "LESSON",
+      "phase": "s4",
+      "title": {
+        "en": "Job Interview I: About You"
+      },
+      "objective": {
+        "en": "I can use the key words and sentences of \"Job Interview I: About You\" in simple talk."
+      },
+      "unitRefs": [
+        {
+          "unit": "PERSON",
+          "set": "self_intro",
+          "role": "primary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "person.f.i_am_from",
+          "person.f.years_old",
+          "person.f.i_work_in",
+          "person.f.i_study_at"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "person.p.i_am",
+          "person.p.i_work_in"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Tell a partner your name, age, country and work or study. Theme: Job Interview I: About You."
+        },
+        "promptIds": [
+          "person.s.my_work"
+        ],
+        "pronunciationFocus": {
+          "en": "The -ty ending in twenty and the r in country."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Hear two people share facts about themselves and match the details. Theme: Job Interview I: About You."
+        },
+        "scriptIds": [
+          "person.l.new_classmate"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Use I am to say your job or your age."
+        },
+        "patternIds": [
+          "person.p.i_am",
+          "person.p.i_work_in"
+        ],
+        "drill": {
+          "exerciseKind": "order_words",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Meet a new colleague and exchange your age, city and work. Theme: Job Interview I: About You."
+        },
+        "roleplayId": "person.r.new_colleague",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Write six sentences about yourself with your age and work or study. Theme: Job Interview I: About You."
+        },
+        "extensionTask": {
+          "en": "Optional: write a short paragraph and read it aloud twice."
+        }
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Job Interview I: About You with simple, clear sentences."
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 29,
+      "type": "LESSON",
+      "phase": "s4",
+      "title": {
+        "en": "Job Interview II: Experience and Why This Job"
+      },
+      "objective": {
+        "en": "I can use the key words and sentences of \"Job Interview II: Experience and Why This Job\" in simple talk."
+      },
+      "unitRefs": [
+        {
+          "unit": "PERSON",
+          "set": "self_intro",
+          "role": "primary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "person.f.i_study_at",
+          "person.v.work",
+          "person.v.number",
+          "person.v.twenty"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "person.p.i_am",
+          "person.p.i_work_in"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Introduce yourself in six clear sentences with numbers. Theme: Job Interview II: Experience and Why This Job."
+        },
+        "promptIds": [
+          "person.s.intro_60"
+        ],
+        "pronunciationFocus": {
+          "en": "The -ty ending in twenty and the r in country."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Listen for ages, cities and jobs in a short talk. Theme: Job Interview II: Experience and Why This Job."
+        },
+        "scriptIds": [
+          "person.l.phone_number"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Use I am to say your job or your age."
+        },
+        "patternIds": [
+          "person.p.i_am",
+          "person.p.i_work_in"
+        ],
+        "drill": {
+          "exerciseKind": "gap_fill",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Fill a simple form by answering a clerk about yourself. Theme: Job Interview II: Experience and Why This Job."
+        },
+        "roleplayId": "person.r.new_colleague",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Record or say your self-introduction two times and fix one mistake. Theme: Job Interview II: Experience and Why This Job."
+        },
+        "extensionTask": {
+          "en": "Optional: record one extra answer and listen to it once."
+        }
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Job Interview II: Experience and Why This Job with simple, clear sentences."
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 30,
+      "type": "LESSON",
+      "phase": "s4",
+      "title": {
+        "en": "Workplace Communication (Day 30)"
+      },
+      "objective": {
+        "en": "I can use the key words and sentences of \"Workplace Communication\" in simple talk."
+      },
+      "unitRefs": [
+        {
+          "unit": "ROUTINE",
+          "set": "habits",
+          "role": "primary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "routine.v.bus",
+          "routine.v.study",
+          "routine.v.start",
+          "routine.v.sleep"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "routine.p.present_simple",
+          "routine.p.time_at"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Tell a partner what you do every day after work or college. Theme: Workplace Communication."
+        },
+        "promptIds": [
+          "routine.s.my_morning"
+        ],
+        "pronunciationFocus": {
+          "en": "The -s ending in starts and goes."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Hear a weekend plan and answer two short questions. Theme: Workplace Communication."
+        },
+        "scriptIds": [
+          "routine.l.three_people"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "For daily habits use the simple present: I wake up at six."
+        },
+        "patternIds": [
+          "routine.p.present_simple",
+          "routine.p.time_at"
+        ],
+        "drill": {
+          "exerciseKind": "order_words",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Compare your morning with a classmate who wakes up early. Theme: Workplace Communication."
+        },
+        "roleplayId": "routine.r.phone_friend",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": {
+          "en": "The partner changes the plan at the last moment."
+        }
+      },
+      "homework": {
+        "task": {
+          "en": "Tell a family member your plan for tomorrow with times. Theme: Workplace Communication."
+        },
+        "extensionTask": {
+          "en": "Optional: say your answers aloud for five more minutes."
+        }
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Workplace Communication with simple, clear sentences."
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 31,
+      "type": "LESSON",
+      "phase": "s4",
+      "title": {
+        "en": "Group Discussions (Day 31)"
+      },
+      "objective": {
+        "en": "I can use the key words and sentences of \"Group Discussions\" in simple talk."
+      },
+      "unitRefs": [
+        {
+          "unit": "OPENCONV",
+          "set": "open_chat",
+          "role": "primary"
+        },
+        {
+          "unit": "QUESTIONS",
+          "set": "core",
+          "role": "secondary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "openconv.f.for_example",
+          "openconv.f.sorry_can_you_repeat",
+          "openconv.f.let_me_think",
+          "openconv.v.problem"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "questions.p.wh_question",
+          "questions.p.do_question"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Talk about one topic for two minutes and give an example. Theme: Group Discussions."
+        },
+        "promptIds": [
+          "openconv.s.topic_city"
+        ],
+        "pronunciationFocus": {
+          "en": "Slow, clear pauses between linked ideas."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Hear a clinic visit and answer three detail questions. Theme: Group Discussions."
+        },
+        "scriptIds": [
+          "openconv.l.ticket_counter"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Put the question word first, then is or are: Where is the bus stop?"
+        },
+        "patternIds": [
+          "questions.p.wh_question",
+          "questions.p.do_question"
+        ],
+        "drill": {
+          "exerciseKind": "gap_fill",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Visit a clinic, explain your problem and answer questions. Theme: Group Discussions."
+        },
+        "roleplayId": "openconv.r.ticket_counter",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Write three opinions on topics you like with one example each. Theme: Group Discussions."
+        },
+        "extensionTask": {
+          "en": "Optional: write a short paragraph and read it aloud twice."
+        }
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Group Discussions with simple, clear sentences."
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": true
+      }
+    },
+    {
+      "day": 32,
+      "type": "LESSON",
+      "phase": "s4",
+      "title": {
+        "en": "Short Presentation I: Structure"
+      },
+      "objective": {
+        "en": "I can use the key words and sentences of \"Short Presentation I: Structure\" in simple talk."
+      },
+      "unitRefs": [
+        {
+          "unit": "PERSON",
+          "set": "self_intro",
+          "role": "primary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "person.v.work",
+          "person.v.number",
+          "person.v.twenty",
+          "person.v.ten"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "person.p.i_am",
+          "person.p.i_work_in"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Introduce yourself in six clear sentences with numbers. Theme: Short Presentation I: Structure."
+        },
+        "promptIds": [
+          "person.s.intro_60"
+        ],
+        "pronunciationFocus": {
+          "en": "The -ty ending in twenty and the r in country."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Listen for ages, cities and jobs in a short talk. Theme: Short Presentation I: Structure."
+        },
+        "scriptIds": [
+          "person.l.new_classmate"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Use I am to say your job or your age."
+        },
+        "patternIds": [
+          "person.p.i_am",
+          "person.p.i_work_in"
+        ],
+        "drill": {
+          "exerciseKind": "order_words",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Fill a simple form by answering a clerk about yourself. Theme: Short Presentation I: Structure."
+        },
+        "roleplayId": "person.r.new_colleague",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Record or say your self-introduction two times and fix one mistake. Theme: Short Presentation I: Structure."
+        },
+        "extensionTask": {
+          "en": "Optional: record one extra answer and listen to it once."
+        }
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Short Presentation I: Structure with simple, clear sentences."
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 33,
+      "type": "LESSON",
+      "phase": "s4",
+      "title": {
+        "en": "Short Presentation II: Delivery and Questions"
+      },
+      "objective": {
+        "en": "I can use the key words and sentences of \"Short Presentation II: Delivery and Questions\" in simple talk."
+      },
+      "unitRefs": [
+        {
+          "unit": "PERSON",
+          "set": "facts",
+          "role": "primary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "person.v.teacher",
+          "person.v.work",
+          "person.v.number",
+          "person.v.twenty"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "person.p.i_am",
+          "person.p.i_work_in"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Give a short self-introduction and ask one question back. Theme: Short Presentation II: Delivery and Questions."
+        },
+        "promptIds": [
+          "person.s.my_facts"
+        ],
+        "pronunciationFocus": {
+          "en": "The -ty ending in twenty and the r in country."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Hear a phone number and write the digits you catch. Theme: Short Presentation II: Delivery and Questions."
+        },
+        "scriptIds": [
+          "person.l.phone_number"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Use I am to say your job or your age."
+        },
+        "patternIds": [
+          "person.p.i_am",
+          "person.p.i_work_in"
+        ],
+        "drill": {
+          "exerciseKind": "gap_fill",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Talk to a new friend at college about your study. Theme: Short Presentation II: Delivery and Questions."
+        },
+        "roleplayId": "person.r.new_colleague",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Write the numbers from one to twenty in words. Theme: Short Presentation II: Delivery and Questions."
+        },
+        "extensionTask": {
+          "en": "Optional: say your answers aloud for five more minutes."
+        }
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Short Presentation II: Delivery and Questions with simple, clear sentences."
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 34,
+      "type": "LESSON",
+      "phase": "s4",
+      "title": {
+        "en": "Customer Service and Problem Solving"
+      },
+      "objective": {
+        "en": "I can use the key words and sentences of \"Customer Service and Problem Solving\" in simple talk."
+      },
+      "unitRefs": [
+        {
+          "unit": "QUESTIONS",
+          "set": "core",
+          "role": "primary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "questions.v.ask",
+          "questions.v.answer",
+          "questions.f.how_much",
+          "questions.f.how_many"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "questions.p.wh_question",
+          "questions.p.do_question"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Ask five different questions with who, what, where, when and why. Theme: Customer Service and Problem Solving."
+        },
+        "promptIds": [
+          "questions.s.ask_station"
+        ],
+        "pronunciationFocus": {
+          "en": "A rising tone at the end of yes-no questions."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Hear short questions at a station and pick the right answer. Theme: Customer Service and Problem Solving."
+        },
+        "scriptIds": [
+          "questions.l.at_station"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Put the question word first, then is or are: Where is the bus stop?"
+        },
+        "patternIds": [
+          "questions.p.wh_question",
+          "questions.p.do_question"
+        ],
+        "drill": {
+          "exerciseKind": "order_words",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Ask a ticket clerk for the bus, the time and the price. Theme: Customer Service and Problem Solving."
+        },
+        "roleplayId": "questions.r.ticket_counter",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Write ten questions you could ask a stranger at a station. Theme: Customer Service and Problem Solving."
+        },
+        "extensionTask": {
+          "en": "Optional: write a short paragraph and read it aloud twice."
+        }
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Customer Service and Problem Solving with simple, clear sentences."
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 35,
+      "type": "LESSON",
+      "phase": "s4",
+      "title": {
+        "en": "Giving Advice and Instructions"
+      },
+      "objective": {
+        "en": "I can use the key words and sentences of \"Giving Advice and Instructions\" in simple talk."
+      },
+      "unitRefs": [
+        {
+          "unit": "ROUTINE",
+          "set": "time",
+          "role": "primary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "routine.v.sleep",
+          "routine.v.evening",
+          "routine.v.always",
+          "routine.f.get_ready"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "routine.p.time_at",
+          "routine.p.present_simple"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Describe the routine of three family members or friends. Theme: Giving Advice and Instructions."
+        },
+        "promptIds": [
+          "routine.s.week_plan"
+        ],
+        "pronunciationFocus": {
+          "en": "The -s ending in starts and goes."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Listen for clock times in a talk about a busy day. Theme: Giving Advice and Instructions."
+        },
+        "scriptIds": [
+          "routine.l.sunday_plan"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Use at before a clock time: at six, at half past nine."
+        },
+        "patternIds": [
+          "routine.p.time_at",
+          "routine.p.present_simple"
+        ],
+        "drill": {
+          "exerciseKind": "gap_fill",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Plan a meeting time with a friend for later this week. Theme: Giving Advice and Instructions."
+        },
+        "roleplayId": "routine.r.phone_friend",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": {
+          "en": "The partner changes the plan at the last moment."
+        }
+      },
+      "homework": {
+        "task": {
+          "en": "Write your own day in eight short sentences. Theme: Giving Advice and Instructions."
+        },
+        "extensionTask": {
+          "en": "Optional: record one extra answer and listen to it once."
+        }
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Giving Advice and Instructions with simple, clear sentences."
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 36,
+      "type": "REVIEW_STAGE",
+      "phase": "s4",
+      "title": {
+        "en": "Review + Stage 4 Assessment: Interview and Presentation"
+      },
+      "objective": {
+        "en": "I can review my weak items and repair mistakes on day 36."
+      },
+      "unitRefs": [
+        {
+          "unit": "GREET",
+          "set": "core",
+          "role": "review"
+        },
+        {
+          "unit": "PERSON",
+          "set": "facts",
+          "role": "review"
+        },
+        {
+          "unit": "ROUTINE",
+          "set": "habits",
+          "role": "review"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [],
+        "exposureItemIds": [],
+        "patternIds": [
+          "greet.p.my_name_is",
+          "greet.p.how_are_you"
+        ],
+        "adaptive": {
+          "kind": "weak_items",
+          "count": 30
+        }
+      },
+      "speaking": {
+        "task": {
+          "en": "Say hello, ask how the other person is, and say goodbye politely. Review focus: Review + Stage 4 Assessment: Interview and Presentation."
+        },
+        "promptIds": [
+          "greet.s.say_hello"
+        ],
+        "pronunciationFocus": {
+          "en": "Clear vowels in hello and thanks."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Hear a morning chat and answer two short questions. Review focus: Review + Stage 4 Assessment: Interview and Presentation."
+        },
+        "scriptIds": [
+          "greet.l.meet_asha"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Use My name is to tell your name."
+        },
+        "patternIds": [
+          "greet.p.my_name_is",
+          "greet.p.how_are_you"
+        ],
+        "drill": {
+          "exerciseKind": "order_words",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Welcome a guest at your door and offer chai politely. Review focus: Review + Stage 4 Assessment: Interview and Presentation."
+        },
+        "roleplayId": "greet.r.meet_maya",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Say your name and one greeting aloud five times. Theme: Review + Stage 4 Assessment: Interview and Presentation."
+        },
+        "extensionTask": null
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Review + Stage 4 Assessment: Interview and Presentation with simple, clear sentences. Target: speaking and listening at the path level for stage4."
+      },
+      "milestone": {
+        "key": "stage4"
+      },
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 37,
+      "type": "LESSON",
+      "phase": "s5",
+      "title": {
+        "en": "Roleplay I: Travel Problems"
+      },
+      "objective": {
+        "en": "I can use the key words and sentences of \"Roleplay I: Travel Problems\" in simple talk."
+      },
+      "unitRefs": [
+        {
+          "unit": "QUESTIONS",
+          "set": "core",
+          "role": "primary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "questions.v.when",
+          "questions.v.why",
+          "questions.v.which",
+          "questions.v.ask"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "questions.p.wh_question",
+          "questions.p.do_question"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Ask five different questions with who, what, where, when and why. Theme: Roleplay I: Travel Problems."
+        },
+        "promptIds": [
+          "questions.s.ask_station"
+        ],
+        "pronunciationFocus": {
+          "en": "A rising tone at the end of yes-no questions."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Hear short questions at a station and pick the right answer. Theme: Roleplay I: Travel Problems."
+        },
+        "scriptIds": [
+          "questions.l.chai_stall"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Put the question word first, then is or are: Where is the bus stop?"
+        },
+        "patternIds": [
+          "questions.p.wh_question",
+          "questions.p.do_question"
+        ],
+        "drill": {
+          "exerciseKind": "gap_fill",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Ask a ticket clerk for the bus, the time and the price. Theme: Roleplay I: Travel Problems."
+        },
+        "roleplayId": "questions.r.ticket_counter",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Write ten questions you could ask a stranger at a station. Theme: Roleplay I: Travel Problems."
+        },
+        "extensionTask": {
+          "en": "Optional: write a short paragraph and read it aloud twice."
+        }
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Roleplay I: Travel Problems with simple, clear sentences."
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 38,
+      "type": "LESSON",
+      "phase": "s5",
+      "title": {
+        "en": "Roleplay II: Settling in a New City"
+      },
+      "objective": {
+        "en": "I can use the key words and sentences of \"Roleplay II: Settling in a New City\" in simple talk."
+      },
+      "unitRefs": [
+        {
+          "unit": "PERSON",
+          "set": "facts",
+          "role": "primary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "person.v.student",
+          "person.v.teacher",
+          "person.v.work",
+          "person.v.number"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "person.p.i_am",
+          "person.p.i_work_in"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Introduce yourself in six clear sentences with numbers. Theme: Roleplay II: Settling in a New City."
+        },
+        "promptIds": [
+          "person.s.intro_60"
+        ],
+        "pronunciationFocus": {
+          "en": "The -ty ending in twenty and the r in country."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Listen for ages, cities and jobs in a short talk. Theme: Roleplay II: Settling in a New City."
+        },
+        "scriptIds": [
+          "person.l.new_classmate"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Use I am to say your job or your age."
+        },
+        "patternIds": [
+          "person.p.i_am",
+          "person.p.i_work_in"
+        ],
+        "drill": {
+          "exerciseKind": "order_words",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Fill a simple form by answering a clerk about yourself. Theme: Roleplay II: Settling in a New City."
+        },
+        "roleplayId": "person.r.new_colleague",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Record or say your self-introduction two times and fix one mistake. Theme: Roleplay II: Settling in a New City."
+        },
+        "extensionTask": {
+          "en": "Optional: record one extra answer and listen to it once."
+        }
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Roleplay II: Settling in a New City with simple, clear sentences."
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 39,
+      "type": "LESSON",
+      "phase": "s5",
+      "title": {
+        "en": "Debate Basics I: State Your Position"
+      },
+      "objective": {
+        "en": "I can use the key words and sentences of \"Debate Basics I: State Your Position\" in simple talk."
+      },
+      "unitRefs": [
+        {
+          "unit": "OPENCONV",
+          "set": "open_chat",
+          "role": "primary"
+        },
+        {
+          "unit": "QUESTIONS",
+          "set": "core",
+          "role": "secondary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "openconv.f.for_example",
+          "openconv.f.sorry_can_you_repeat",
+          "openconv.f.let_me_think",
+          "openconv.v.problem"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "questions.p.wh_question",
+          "questions.p.do_question"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Speak freely about a plan and ask for repetition when needed. Theme: Debate Basics I: State Your Position."
+        },
+        "promptIds": [
+          "openconv.s.topic_chai"
+        ],
+        "pronunciationFocus": {
+          "en": "Slow, clear pauses between linked ideas."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Hear a short opinion talk and find the main idea. Theme: Debate Basics I: State Your Position."
+        },
+        "scriptIds": [
+          "openconv.l.ticket_counter"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Put the question word first, then is or are: Where is the bus stop?"
+        },
+        "patternIds": [
+          "questions.p.wh_question",
+          "questions.p.do_question"
+        ],
+        "drill": {
+          "exerciseKind": "gap_fill",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Join a short job chat and talk about your goal. Theme: Debate Basics I: State Your Position."
+        },
+        "roleplayId": "openconv.r.clinic_visit",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "List five phrases that help you keep a conversation going. Theme: Debate Basics I: State Your Position."
+        },
+        "extensionTask": {
+          "en": "Optional: say your answers aloud for five more minutes."
+        }
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Debate Basics I: State Your Position with simple, clear sentences."
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 40,
+      "type": "LESSON",
+      "phase": "s5",
+      "title": {
+        "en": "Debate Basics II: Respond and Rebut Politely"
+      },
+      "objective": {
+        "en": "I can use the key words and sentences of \"Debate Basics II: Respond and Rebut Politely\" in simple talk."
+      },
+      "unitRefs": [
+        {
+          "unit": "OPENCONV",
+          "set": "open_chat",
+          "role": "primary"
+        },
+        {
+          "unit": "QUESTIONS",
+          "set": "core",
+          "role": "secondary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "openconv.v.problem",
+          "openconv.v.explain",
+          "openconv.v.example",
+          "openconv.v.repeat"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "questions.p.wh_question",
+          "questions.p.do_question"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Talk about one topic for two minutes and give an example. Theme: Debate Basics II: Respond and Rebut Politely."
+        },
+        "promptIds": [
+          "openconv.s.topic_city"
+        ],
+        "pronunciationFocus": {
+          "en": "Slow, clear pauses between linked ideas."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Hear a clinic visit and answer three detail questions. Theme: Debate Basics II: Respond and Rebut Politely."
+        },
+        "scriptIds": [
+          "openconv.l.clinic_visit"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Put the question word first, then is or are: Where is the bus stop?"
+        },
+        "patternIds": [
+          "questions.p.wh_question",
+          "questions.p.do_question"
+        ],
+        "drill": {
+          "exerciseKind": "order_words",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Visit a clinic, explain your problem and answer questions. Theme: Debate Basics II: Respond and Rebut Politely."
+        },
+        "roleplayId": "openconv.r.ticket_counter",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": {
+          "en": "The partner changes the plan at the last moment."
+        }
+      },
+      "homework": {
+        "task": {
+          "en": "Write three opinions on topics you like with one example each. Theme: Debate Basics II: Respond and Rebut Politely."
+        },
+        "extensionTask": {
+          "en": "Optional: write a short paragraph and read it aloud twice."
+        }
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Debate Basics II: Respond and Rebut Politely with simple, clear sentences."
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": true
+      }
+    },
+    {
+      "day": 41,
+      "type": "LESSON",
+      "phase": "s5",
+      "title": {
+        "en": "Explaining Complex Things Simply"
+      },
+      "objective": {
+        "en": "I can use the key words and sentences of \"Explaining Complex Things Simply\" in simple talk."
+      },
+      "unitRefs": [
+        {
+          "unit": "ROUTINE",
+          "set": "third_person",
+          "role": "primary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "routine.v.sleep",
+          "routine.v.evening",
+          "routine.v.always",
+          "routine.f.get_ready"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "routine.p.third_person_s"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Describe the routine of three family members or friends. Theme: Explaining Complex Things Simply."
+        },
+        "promptIds": [
+          "routine.s.week_plan"
+        ],
+        "pronunciationFocus": {
+          "en": "The -s ending in starts and goes."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Listen for clock times in a talk about a busy day. Theme: Explaining Complex Things Simply."
+        },
+        "scriptIds": [
+          "routine.l.sunday_plan"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Add -s or -es after he, she and it."
+        },
+        "patternIds": [
+          "routine.p.third_person_s"
+        ],
+        "drill": {
+          "exerciseKind": "gap_fill",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Plan a meeting time with a friend for later this week. Theme: Explaining Complex Things Simply."
+        },
+        "roleplayId": "routine.r.phone_friend",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Write your own day in eight short sentences. Theme: Explaining Complex Things Simply."
+        },
+        "extensionTask": {
+          "en": "Optional: record one extra answer and listen to it once."
+        }
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Explaining Complex Things Simply with simple, clear sentences."
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 42,
+      "type": "LESSON",
+      "phase": "s5",
+      "title": {
+        "en": "Handling Misunderstandings and Natural Phrases"
+      },
+      "objective": {
+        "en": "I can use the key words and sentences of \"Handling Misunderstandings and Natural Phrases\" in simple talk."
+      },
+      "unitRefs": [
+        {
+          "unit": "GREET",
+          "set": "core",
+          "role": "primary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "greet.v.sorry",
+          "greet.v.welcome",
+          "greet.f.good_morning",
+          "greet.f.how_are_you"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "greet.p.my_name_is",
+          "greet.p.how_are_you"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Say hello, ask how the other person is, and say goodbye politely. Theme: Handling Misunderstandings and Natural Phrases."
+        },
+        "promptIds": [
+          "greet.s.say_hello"
+        ],
+        "pronunciationFocus": {
+          "en": "Clear vowels in hello and thanks."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Hear a morning chat and answer two short questions. Theme: Handling Misunderstandings and Natural Phrases."
+        },
+        "scriptIds": [
+          "greet.l.meet_asha"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Use My name is to tell your name."
+        },
+        "patternIds": [
+          "greet.p.my_name_is",
+          "greet.p.how_are_you"
+        ],
+        "drill": {
+          "exerciseKind": "order_words",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Welcome a guest at your door and offer chai politely. Theme: Handling Misunderstandings and Natural Phrases."
+        },
+        "roleplayId": "greet.r.meet_maya",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Say your name and one greeting aloud five times. Theme: Handling Misunderstandings and Natural Phrases."
+        },
+        "extensionTask": {
+          "en": "Optional: say your answers aloud for five more minutes."
+        }
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Handling Misunderstandings and Natural Phrases with simple, clear sentences."
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 43,
+      "type": "LESSON",
+      "phase": "s5",
+      "title": {
+        "en": "Real-World Listening: News, Podcasts and Voice Notes"
+      },
+      "objective": {
+        "en": "I can use the key words and sentences of \"Real-World Listening: News, Podcasts and Voice Notes\" in simple talk."
+      },
+      "unitRefs": [
+        {
+          "unit": "QUESTIONS",
+          "set": "core",
+          "role": "primary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "questions.f.how_many",
+          "questions.f.can_i_ask",
+          "questions.f.do_you_speak",
+          "questions.v.who"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "questions.p.wh_question",
+          "questions.p.do_question"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Ask five different questions with who, what, where, when and why. Theme: Real-World Listening: News, Podcasts and Voice Notes."
+        },
+        "promptIds": [
+          "questions.s.ask_station"
+        ],
+        "pronunciationFocus": {
+          "en": "A rising tone at the end of yes-no questions."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Hear short questions at a station and pick the right answer. Theme: Real-World Listening: News, Podcasts and Voice Notes."
+        },
+        "scriptIds": [
+          "questions.l.chai_stall"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Put the question word first, then is or are: Where is the bus stop?"
+        },
+        "patternIds": [
+          "questions.p.wh_question",
+          "questions.p.do_question"
+        ],
+        "drill": {
+          "exerciseKind": "gap_fill",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Ask a ticket clerk for the bus, the time and the price. Theme: Real-World Listening: News, Podcasts and Voice Notes."
+        },
+        "roleplayId": "questions.r.ticket_counter",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Write ten questions you could ask a stranger at a station. Theme: Real-World Listening: News, Podcasts and Voice Notes."
+        },
+        "extensionTask": {
+          "en": "Optional: write a short paragraph and read it aloud twice."
+        }
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Real-World Listening: News, Podcasts and Voice Notes with simple, clear sentences."
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 44,
+      "type": "LESSON",
+      "phase": "s5",
+      "title": {
+        "en": "Full Mock Conversation Day"
+      },
+      "objective": {
+        "en": "I can use the key words and sentences of \"Full Mock Conversation Day\" in simple talk."
+      },
+      "unitRefs": [
+        {
+          "unit": "OPENCONV",
+          "set": "mock",
+          "role": "primary"
+        },
+        {
+          "unit": "GREET",
+          "set": "core",
+          "role": "secondary"
+        },
+        {
+          "unit": "QUESTIONS",
+          "set": "core",
+          "role": "secondary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "openconv.v.goal",
+          "openconv.v.topic",
+          "openconv.v.opinion",
+          "openconv.v.plan"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "questions.p.wh_question",
+          "questions.p.do_question"
+        ],
+        "adaptive": {
+          "kind": "weak_items",
+          "count": 35
+        }
+      },
+      "speaking": {
+        "task": {
+          "en": "Share your opinion on a topic and answer a follow-up question. Theme: Full Mock Conversation Day."
+        },
+        "promptIds": [
+          "openconv.s.topic_future"
+        ],
+        "pronunciationFocus": {
+          "en": "Slow, clear pauses between linked ideas."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Listen to a ticket counter chat and note the problem. Theme: Full Mock Conversation Day."
+        },
+        "scriptIds": [
+          "openconv.l.clinic_visit"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Put the question word first, then is or are: Where is the bus stop?"
+        },
+        "patternIds": [
+          "questions.p.wh_question",
+          "questions.p.do_question"
+        ],
+        "drill": {
+          "exerciseKind": "order_words",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Buy two bus tickets and ask the clerk to repeat the time. Theme: Full Mock Conversation Day."
+        },
+        "roleplayId": "openconv.r.job_chat",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Prepare a one-minute talk about your goal for this month. Theme: Full Mock Conversation Day."
+        },
+        "extensionTask": {
+          "en": "Optional: record one extra answer and listen to it once."
+        }
+      },
+      "expectedOutcome": {
+        "en": "I can finish the tasks for Full Mock Conversation Day with simple, clear sentences."
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 45,
+      "type": "FINAL",
+      "phase": "s5",
+      "title": {
+        "en": "Final Performance Assessment and Learning Report"
+      },
+      "objective": {
+        "en": "I can show what I learned in speaking and listening tasks."
+      },
+      "unitRefs": [
+        {
+          "unit": "OPENCONV",
+          "set": "final",
+          "role": "primary"
+        },
+        {
+          "unit": "PERSON",
+          "set": "facts",
+          "role": "review"
+        },
+        {
+          "unit": "QUESTIONS",
+          "set": "core",
+          "role": "secondary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [],
+        "exposureItemIds": [],
+        "patternIds": [
+          "questions.p.wh_question",
+          "questions.p.do_question"
+        ],
+        "adaptive": {
+          "kind": "weak_items",
+          "count": 30
+        }
+      },
+      "speaking": {
+        "task": {
+          "en": "Speak freely about a plan and ask for repetition when needed. Review focus: Final Performance Assessment and Learning Report."
+        },
+        "promptIds": [
+          "openconv.s.topic_chai"
+        ],
+        "pronunciationFocus": {
+          "en": "Slow, clear pauses between linked ideas."
+        },
+        "targetSeconds": 75
+      },
+      "listening": {
+        "task": {
+          "en": "Hear a short opinion talk and find the main idea. Review focus: Final Performance Assessment and Learning Report."
+        },
+        "scriptIds": [
+          "openconv.l.ticket_counter"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Put the question word first, then is or are: Where is the bus stop?"
+        },
+        "patternIds": [
+          "questions.p.wh_question",
+          "questions.p.do_question"
+        ],
+        "drill": {
+          "exerciseKind": "gap_fill",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Join a short job chat and talk about your goal. Review focus: Final Performance Assessment and Learning Report."
+        },
+        "roleplayId": "openconv.r.clinic_visit",
+        "aiPersona": {
+          "en": "A friendly and patient partner."
+        },
+        "turns": 8,
+        "twist": {
+          "en": "The partner changes the plan at the last moment."
+        }
+      },
+      "homework": {
+        "task": {
+          "en": "List five phrases that help you keep a conversation going. Theme: Final Performance Assessment and Learning Report."
+        },
+        "extensionTask": null
+      },
+      "expectedOutcome": {
+        "en": "I can finish the final tasks and read my learning report. Speak clearly for the whole task and listen for the main idea."
+      },
+      "milestone": {
+        "key": "final"
+      },
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    }
+  ]
+}

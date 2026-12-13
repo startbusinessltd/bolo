@@ -260,7 +260,7 @@ export default function Progress() {
                   <span className="font-display font-extrabold text-[16px]">{t('progress.minutesSpoken')}</span>
                   <span className="font-display font-extrabold text-[22px] text-mint tabular-nums">{total} <span className="text-[12px] font-bold text-muted">{range === 'week' ? t('progress.thisWeek') : t('progress.thisMonth')}</span></span>
                 </div>
-                <div className="mt-3"><MinutesBars key={range} {...chart} /></div>
+                <div className="mt-3"><MinutesBars key={range} {...chart} unit={t('progress.min')} /></div>
               </Card>
             </motion.div>
 
@@ -303,7 +303,7 @@ export default function Progress() {
             <Card className="!rounded-[24px] flex items-center gap-3">
               <span className="w-10 h-10 rounded-full grid place-items-center bg-rose/10 text-rose shrink-0"><WifiOff size={18} /></span>
               <div className="flex-1 min-w-0">
-                <div className="font-display font-bold text-[15px]">{failCopy(why, 'Your full numbers').title}</div>
+                <div className="font-display font-bold text-[15px]">{failCopy(why, t('play.progress.what')).title}</div>
                 <div className="text-[13px] text-muted">{why === 'unavailable' ? t('progress.failUnavailable') : why === 'offline' ? t('progress.failOffline') : t('progress.failUnreachable')} {t('progress.failSaved')}</div>
               </div>
               <Chip icon={<RotateCcw size={15} />} onClick={() => setTries((n) => n + 1)}>{t('progress.retry')}</Chip>

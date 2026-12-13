@@ -1,7 +1,7 @@
 // DPDP consent log: what each account agreed to, for which purpose, to which version of the notice, and when.
 //
 // Stored in the users record (users.json, never the cloud document), newest last:
-//   users[m].consents = [{ purpose: 'service'|'memory'|'analytics', granted: true|false, version, at, source }]
+//   users[m].consents = [{ purpose: 'service'|'memory'|'analytics'|'vision', granted: true|false, version, at, source }]
 // Because it lives in the users record it goes with the account: account deletion removes it (account.js removeUser +
 // users.json.bak scrub), and the data export lists it (account.js). Nothing else keeps a copy.
 //
@@ -10,6 +10,8 @@
 //              Withdrawing it means "stop using my data at all": the answer tells the app to delete the account (useDelete: true).
 //   memory     optional: Kai remembers things about the learner (server/memory.js). OFF unless granted.
 //   analytics  optional: anonymous usage counting (server/events.js). OFF unless granted.
+//   vision     optional: photos scanned with the camera go to an outside AI (Cloudflare). Asked on the camera screen, with its own version
+//              (VISION_CONSENT_VERSION) so that changed camera wording asks again without asking everyone to re-accept the whole notice.
 // An account with no record for a purpose has NOT consented to it (older accounts too).
 //
 //   GET  /api/consents   signed in -> { version, needed, consents: { service, memory, analytics }, history: [...] }
@@ -21,8 +23,11 @@ import { flushUsers, limit, requireAuth, userRecord } from './auth.js';
 
 /** The version of the Privacy Notice text a consent is given to. Change it when the notice changes in a way people must agree to again. */
 export const CONSENT_VERSION = String(process.env.PRIVACY_NOTICE_VERSION || '2026-12-v1').trim().slice(0, 40) || '2026-12-v1';
-export const PURPOSES = ['service', 'memory', 'analytics'];
-const SOURCES = ['signup', 'login', 'sheet', 'settings'];
+export const PURPOSES = ['service', 'memory', 'analytics', 'vision'];
+/** The version of the camera consent wording (src/locales/vision.ts 'vision.consent.*'). Change it when that wording changes in substance. */
+export const VISION_CONSENT_VERSION = '2026-12-camera-1';
+const versionOf = (purpose) => (purpose === 'vision' ? VISION_CONSENT_VERSION : CONSENT_VERSION);
+const SOURCES = ['signup', 'login', 'sheet', 'settings', 'camera'];
 const MAX_HISTORY = 60;                       // per account; the oldest rows go first (the newest per purpose always stays)
 
 const rows = (mobile) => { const c = userRecord(mobile)?.consents; return Array.isArray(c) ? c : []; };
@@ -36,7 +41,13 @@ export function latestConsent(mobile, purpose) {
 /** True only when the newest answer for this purpose is a yes. No answer = no. */
 export const consented = (mobile, purpose) => latestConsent(mobile, purpose)?.granted === true;
 
-/** { service, memory, analytics } as booleans. */
+/** True only for a yes to the camera wording of today. */
+export function visionConsented(mobile) {
+  const c = latestConsent(mobile, 'vision');
+  return c?.granted === true && c.version === VISION_CONSENT_VERSION;
+}
+
+/** { service, memory, analytics, vision } as booleans. */
 export function consentFlags(mobile) {
   return Object.fromEntries(PURPOSES.map((p) => [p, consented(mobile, p)]));
 }
@@ -67,7 +78,7 @@ export async function recordConsents(mobile, entries, { source = 'settings', eff
   const before = Array.isArray(u.consents) ? u.consents : undefined;
   const was = consentFlags(mobile);
   const at = new Date(now).toISOString();
-  const add = clean.map((e) => ({ purpose: e.purpose, granted: e.granted, version: CONSENT_VERSION, at, source: SOURCES.includes(source) ? source : 'settings' }));
+  const add = clean.map((e) => ({ purpose: e.purpose, granted: e.granted, version: versionOf(e.purpose), at, source: SOURCES.includes(source) ? source : 'settings' }));
   u.consents = trim([...(before || []), ...add]);
   try { await flushUsers(); } catch (e) { if (before === undefined) delete u.consents; else u.consents = before; throw e; }
   const changed = [...new Set(clean.filter((e) => was[e.purpose] !== e.granted).map((e) => e.purpose))];

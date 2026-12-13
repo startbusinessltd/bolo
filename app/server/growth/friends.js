@@ -19,6 +19,7 @@
 //     a username only), an avatar id, their own streak and week XP.
 // Routes (switch FRIENDS=1, else 404): see mountFriends.
 import crypto from 'node:crypto';
+import { pageLang } from '../applang.js';
 import { fingerprint, limit, requireAuth, userRecord } from '../auth.js';
 import { bandOf, gateOn, guardCode } from '../age.js';
 import { avatarOf, peekProfile, profileOf } from '../community.js';
@@ -221,10 +222,15 @@ export function exportFriends(mobile) {
 }
 
 // ---------------------------------------------------------------- the link page (opened without the app)
-function linkPage(ok) {
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Practise with me on Bolo</title>
+const LINK_TEXT = {
+  en: { title: 'Practise with me on Bolo', okHead: 'A friend invited you to practise on Bolo', open: 'Open this link on your phone with the Bolo app installed, then tap <b>Accept</b>.', get: 'No Bolo yet? Get it from Google Play, sign in, then open this link again.', oldHead: 'This invite has expired', old: 'Ask your friend to send a new link from Bolo.' },
+  hi: { title: 'Bolo पर मेरे साथ प्रैक्टिस करें', okHead: 'आपके दोस्त ने आपको Bolo पर साथ प्रैक्टिस करने बुलाया है', open: 'जिस फ़ोन में Bolo ऐप है, उसमें यह लिंक खोलिए और <b>स्वीकार करें</b> दबाइए।', get: 'Bolo अभी नहीं है? Google Play से लीजिए, साइन इन कीजिए, फिर यह लिंक दोबारा खोलिए।', oldHead: 'यह न्योता अब काम नहीं करता', old: 'अपने दोस्त से कहिए कि Bolo से नया लिंक भेजें।' },
+};
+function linkPage(ok, lang = 'en') {
+  const t = LINK_TEXT[lang];
+  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${t.title}</title>
 <style>body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1430;color:#eef3ff;display:grid;place-items:center;min-height:100vh}main{max-width:400px;margin:16px;padding:28px 22px;border-radius:24px;background:linear-gradient(160deg,#5b4bff,#8b74ff);text-align:center}h1{font-size:24px;margin:0 0 10px}p{line-height:1.45;margin:8px 0}</style></head>
-<body><main>${ok ? `<h1>${escapeHtml('A friend invited you to practise on Bolo')}</h1><p>Open this link on your phone with the Bolo app installed, then tap <b>Accept</b>.</p><p>No Bolo yet? Get it from Google Play, sign in, then open this link again.</p>` : '<h1>This invite has expired</h1><p>Ask your friend to send a new link from Bolo.</p>'}</main></body></html>`;
+<body><main>${ok ? `<h1>${escapeHtml(t.okHead)}</h1><p>${t.open}</p><p>${t.get}</p>` : `<h1>${t.oldHead}</h1><p>${t.old}</p>`}</main></body></html>`;
 }
 
 // ---------------------------------------------------------------- routes
@@ -268,6 +274,7 @@ export function mountFriends(app) {
     const f = findInvite(req.params.code);
     res.setHeader('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'");
     res.setHeader('X-Robots-Tag', 'noindex, nofollow');
-    res.status(f.error ? 404 : 200).type('html').send(linkPage(!f.error));
+    res.setHeader('Vary', 'Accept-Language');
+    res.status(f.error ? 404 : 200).type('html').send(linkPage(!f.error, pageLang(req)));
   });
 }

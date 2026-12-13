@@ -1,0 +1,5939 @@
+{
+  "schema": "bolo.unit/1",
+  "version": 1,
+  "lang": "en",
+  "code": "OPINION",
+  "status": "draft",
+  "levelBand": "A2",
+  "title": {
+    "en": "Opinions, likes, describing, comparing and deciding",
+    "hi": "राय, पसंद, वर्णन, तुलना और निर्णय"
+  },
+  "canDo": {
+    "en": "I can give an opinion with a reason and an example, describe people, places and photos, compare two options, and explain a decision.",
+    "hi": "मैं कारण और उदाहरण के साथ अपनी राय दे सकता/सकती हूँ, लोगों, जगहों और तस्वीरों का वर्णन कर सकता/सकती हूँ, दो विकल्पों की तुलना कर सकता/सकती हूँ और अपना निर्णय समझा सकता/सकती हूँ।"
+  },
+  "sets": [
+    {
+      "key": "core",
+      "title": {
+        "en": "Opinions, describing, comparing, deciding",
+        "hi": "राय, वर्णन, तुलना, निर्णय"
+      },
+      "itemIds": [
+        "opinion.v.favourite",
+        "opinion.v.interesting",
+        "opinion.v.boring",
+        "opinion.v.beautiful",
+        "opinion.v.friendly",
+        "opinion.v.quiet",
+        "opinion.v.noisy",
+        "opinion.v.crowded",
+        "opinion.v.clean",
+        "opinion.v.modern",
+        "opinion.v.tall",
+        "opinion.v.important",
+        "opinion.v.useful",
+        "opinion.v.better",
+        "opinion.v.worse",
+        "opinion.v.best",
+        "opinion.v.prefer",
+        "opinion.v.agree",
+        "opinion.v.disagree",
+        "opinion.v.opinion",
+        "opinion.v.reason",
+        "opinion.v.example",
+        "opinion.v.background",
+        "opinion.ph.i_think",
+        "opinion.ph.in_my_opinion",
+        "opinion.ph.like_because",
+        "opinion.ph.i_agree",
+        "opinion.ph.i_dont_agree",
+        "opinion.ph.for_example",
+        "opinion.ph.what_think",
+        "opinion.ph.good_point_but",
+        "opinion.ph.he_looks",
+        "opinion.ph.there_is_front",
+        "opinion.ph.on_one_hand",
+        "opinion.ph.id_rather",
+        "opinion.ph.ive_decided",
+        "opinion.ph.prefer_to",
+        "opinion.ph.in_photo_see",
+        "opinion.ph.in_background",
+        "opinion.ph.looks_like"
+      ],
+      "patternIds": [
+        "opinion.p.adjectives",
+        "opinion.p.look_feel",
+        "opinion.p.there_is_are",
+        "opinion.p.opinion_reason",
+        "opinion.p.prefer_rather",
+        "opinion.p.comparatives"
+      ]
+    },
+    {
+      "key": "describe",
+      "title": {
+        "en": "Describing people and places",
+        "hi": "लोगों और जगहों का वर्णन"
+      },
+      "itemIds": [
+        "opinion.v.beautiful",
+        "opinion.v.friendly",
+        "opinion.v.quiet",
+        "opinion.v.noisy",
+        "opinion.v.crowded",
+        "opinion.v.clean",
+        "opinion.v.modern",
+        "opinion.v.tall",
+        "opinion.ph.he_looks",
+        "opinion.ph.there_is_front"
+      ],
+      "patternIds": [
+        "opinion.p.adjectives",
+        "opinion.p.look_feel",
+        "opinion.p.there_is_are"
+      ]
+    },
+    {
+      "key": "opinions",
+      "title": {
+        "en": "Likes, preferences and opinions",
+        "hi": "पसंद, तरजीह और राय"
+      },
+      "itemIds": [
+        "opinion.v.favourite",
+        "opinion.v.interesting",
+        "opinion.v.boring",
+        "opinion.v.important",
+        "opinion.v.useful",
+        "opinion.v.prefer",
+        "opinion.v.agree",
+        "opinion.v.disagree",
+        "opinion.v.opinion",
+        "opinion.v.reason",
+        "opinion.v.example",
+        "opinion.ph.i_think",
+        "opinion.ph.in_my_opinion",
+        "opinion.ph.like_because",
+        "opinion.ph.i_agree",
+        "opinion.ph.i_dont_agree",
+        "opinion.ph.for_example",
+        "opinion.ph.what_think",
+        "opinion.ph.good_point_but",
+        "opinion.ph.prefer_to"
+      ],
+      "patternIds": [
+        "opinion.p.opinion_reason",
+        "opinion.p.prefer_rather"
+      ]
+    },
+    {
+      "key": "compare",
+      "title": {
+        "en": "Comparing, choosing and deciding",
+        "hi": "तुलना, चुनाव और निर्णय"
+      },
+      "itemIds": [
+        "opinion.v.better",
+        "opinion.v.worse",
+        "opinion.v.best",
+        "opinion.v.prefer",
+        "opinion.ph.on_one_hand",
+        "opinion.ph.id_rather",
+        "opinion.ph.ive_decided",
+        "opinion.ph.prefer_to"
+      ],
+      "patternIds": [
+        "opinion.p.comparatives",
+        "opinion.p.prefer_rather",
+        "opinion.p.opinion_reason"
+      ]
+    },
+    {
+      "key": "describe_photo",
+      "title": {
+        "en": "Describing a photo",
+        "hi": "तस्वीर का वर्णन"
+      },
+      "itemIds": [
+        "opinion.v.beautiful",
+        "opinion.v.quiet",
+        "opinion.v.crowded",
+        "opinion.v.modern",
+        "opinion.v.background",
+        "opinion.ph.there_is_front",
+        "opinion.ph.in_photo_see",
+        "opinion.ph.in_background",
+        "opinion.ph.looks_like"
+      ],
+      "patternIds": [
+        "opinion.p.there_is_are",
+        "opinion.p.adjectives"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "opinion.v.favourite",
+      "type": "word",
+      "text": "favourite",
+      "pos": "adjective",
+      "gloss": "liked more than all others",
+      "meanings": {
+        "hi": "पसंदीदा"
+      },
+      "examples": [
+        {
+          "text": "Cricket is my favourite sport.",
+          "meanings": {
+            "hi": "क्रिकेट मेरा पसंदीदा खेल है।"
+          }
+        },
+        {
+          "text": "What is your favourite festival?",
+          "meanings": {
+            "hi": "आपका पसंदीदा त्योहार कौन-सा है?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "opinion.v.interesting",
+      "type": "word",
+      "text": "interesting",
+      "pos": "adjective",
+      "gloss": "making you want to know more",
+      "meanings": {
+        "hi": "दिलचस्प"
+      },
+      "examples": [
+        {
+          "text": "The film was really interesting.",
+          "meanings": {
+            "hi": "फ़िल्म सचमुच दिलचस्प थी।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "opinion.v.boring",
+      "type": "word",
+      "text": "boring",
+      "pos": "adjective",
+      "gloss": "not interesting, makes you tired",
+      "meanings": {
+        "hi": "उबाऊ, नीरस"
+      },
+      "examples": [
+        {
+          "text": "I found the speech boring.",
+          "meanings": {
+            "hi": "मुझे वह भाषण उबाऊ लगा।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "opinion.v.beautiful",
+      "type": "word",
+      "text": "beautiful",
+      "pos": "adjective",
+      "gloss": "very nice to look at",
+      "meanings": {
+        "hi": "सुंदर"
+      },
+      "examples": [
+        {
+          "text": "The lake looks beautiful in the morning.",
+          "meanings": {
+            "hi": "झील सुबह बहुत सुंदर दिखती है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "opinion.v.friendly",
+      "type": "word",
+      "text": "friendly",
+      "pos": "adjective",
+      "gloss": "kind and easy to talk to",
+      "meanings": {
+        "hi": "मिलनसार, दोस्ताना"
+      },
+      "examples": [
+        {
+          "text": "My new neighbour is very friendly.",
+          "meanings": {
+            "hi": "मेरा नया पड़ोसी बहुत मिलनसार है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "opinion.v.quiet",
+      "type": "word",
+      "text": "quiet",
+      "pos": "adjective",
+      "gloss": "with little or no noise",
+      "meanings": {
+        "hi": "शांत"
+      },
+      "examples": [
+        {
+          "text": "I like quiet places for study.",
+          "meanings": {
+            "hi": "मुझे पढ़ाई के लिए शांत जगहें पसंद हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "opinion.v.noisy",
+      "type": "word",
+      "text": "noisy",
+      "pos": "adjective",
+      "gloss": "with a lot of loud sound",
+      "meanings": {
+        "hi": "शोरगुल वाला"
+      },
+      "examples": [
+        {
+          "text": "The market is noisy in the evening.",
+          "meanings": {
+            "hi": "शाम को बाज़ार में बहुत शोर रहता है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "opinion.v.crowded",
+      "type": "word",
+      "text": "crowded",
+      "pos": "adjective",
+      "gloss": "full of people",
+      "meanings": {
+        "hi": "भीड़भाड़ वाला"
+      },
+      "examples": [
+        {
+          "text": "The train was crowded on Monday morning.",
+          "meanings": {
+            "hi": "सोमवार सुबह ट्रेन में बहुत भीड़ थी।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "opinion.v.clean",
+      "type": "word",
+      "text": "clean",
+      "pos": "adjective",
+      "gloss": "not dirty",
+      "meanings": {
+        "hi": "साफ़"
+      },
+      "examples": [
+        {
+          "text": "Their house is always clean.",
+          "meanings": {
+            "hi": "उनका घर हमेशा साफ़ रहता है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "opinion.v.modern",
+      "type": "word",
+      "text": "modern",
+      "pos": "adjective",
+      "gloss": "new in style, not old",
+      "meanings": {
+        "hi": "आधुनिक"
+      },
+      "examples": [
+        {
+          "text": "She lives in a modern flat near the metro.",
+          "meanings": {
+            "hi": "वह मेट्रो के पास एक आधुनिक फ़्लैट में रहती है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "opinion.v.tall",
+      "type": "word",
+      "text": "tall",
+      "pos": "adjective",
+      "gloss": "high, bigger than usual in height",
+      "meanings": {
+        "hi": "लंबा"
+      },
+      "examples": [
+        {
+          "text": "My brother is tall and thin.",
+          "meanings": {
+            "hi": "मेरा भाई लंबा और पतला है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "opinion.v.important",
+      "type": "word",
+      "text": "important",
+      "pos": "adjective",
+      "gloss": "needed or valuable",
+      "meanings": {
+        "hi": "महत्वपूर्ण, ज़रूरी"
+      },
+      "examples": [
+        {
+          "text": "Sleep is important for students.",
+          "meanings": {
+            "hi": "विद्यार्थियों के लिए नींद ज़रूरी है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "opinion.v.useful",
+      "type": "word",
+      "text": "useful",
+      "pos": "adjective",
+      "gloss": "helpful, good to use",
+      "meanings": {
+        "hi": "उपयोगी, काम का"
+      },
+      "examples": [
+        {
+          "text": "A good dictionary is very useful.",
+          "meanings": {
+            "hi": "एक अच्छी डिक्शनरी बहुत उपयोगी होती है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "opinion.v.better",
+      "type": "word",
+      "text": "better",
+      "pos": "adjective",
+      "gloss": "more good than something else",
+      "meanings": {
+        "hi": "बेहतर"
+      },
+      "examples": [
+        {
+          "text": "The second phone is better than the first.",
+          "meanings": {
+            "hi": "दूसरा फ़ोन पहले से बेहतर है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "opinion.v.worse",
+      "type": "word",
+      "text": "worse",
+      "pos": "adjective",
+      "gloss": "more bad than something else",
+      "meanings": {
+        "hi": "ज़्यादा खराब"
+      },
+      "examples": [
+        {
+          "text": "The traffic is worse in the rainy season.",
+          "meanings": {
+            "hi": "बरसात में ट्रैफ़िक और खराब हो जाता है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "opinion.v.best",
+      "type": "word",
+      "text": "best",
+      "pos": "adjective",
+      "gloss": "the most good of all",
+      "meanings": {
+        "hi": "सबसे अच्छा"
+      },
+      "examples": [
+        {
+          "text": "This is the best dhaba on the highway.",
+          "meanings": {
+            "hi": "यह हाईवे का सबसे अच्छा ढाबा है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "opinion.v.prefer",
+      "type": "word",
+      "text": "prefer",
+      "pos": "verb",
+      "gloss": "to like one thing more than another",
+      "meanings": {
+        "hi": "ज़्यादा पसंद करना"
+      },
+      "examples": [
+        {
+          "text": "I prefer tea to coffee.",
+          "meanings": {
+            "hi": "मुझे कॉफ़ी से ज़्यादा चाय पसंद है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "opinion.v.agree",
+      "type": "word",
+      "text": "agree",
+      "pos": "verb",
+      "gloss": "to have the same opinion",
+      "meanings": {
+        "hi": "सहमत होना"
+      },
+      "examples": [
+        {
+          "text": "I agree with you about the film.",
+          "meanings": {
+            "hi": "फ़िल्म के बारे में मैं आपसे सहमत हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "opinion.v.disagree",
+      "type": "word",
+      "text": "disagree",
+      "pos": "verb",
+      "gloss": "to have a different opinion",
+      "meanings": {
+        "hi": "असहमत होना"
+      },
+      "examples": [
+        {
+          "text": "I disagree, but I understand your point.",
+          "meanings": {
+            "hi": "मैं असहमत हूँ, पर आपकी बात समझता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "opinion.v.opinion",
+      "type": "word",
+      "text": "opinion",
+      "pos": "noun",
+      "gloss": "what you think about something",
+      "meanings": {
+        "hi": "राय, विचार"
+      },
+      "examples": [
+        {
+          "text": "Everyone has a different opinion about this film.",
+          "meanings": {
+            "hi": "इस फ़िल्म के बारे में हर किसी की अलग राय है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "opinion.v.reason",
+      "type": "word",
+      "text": "reason",
+      "pos": "noun",
+      "gloss": "the answer to why",
+      "meanings": {
+        "hi": "कारण"
+      },
+      "examples": [
+        {
+          "text": "Give me one reason for your choice.",
+          "meanings": {
+            "hi": "अपनी पसंद का एक कारण बताइए।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "opinion.v.example",
+      "type": "word",
+      "text": "example",
+      "pos": "noun",
+      "gloss": "something that shows what you mean",
+      "meanings": {
+        "hi": "उदाहरण"
+      },
+      "examples": [
+        {
+          "text": "Can you give an example?",
+          "meanings": {
+            "hi": "क्या आप कोई उदाहरण दे सकते हैं?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "opinion.v.background",
+      "type": "word",
+      "text": "background",
+      "pos": "noun",
+      "gloss": "the part of a picture behind the main thing",
+      "meanings": {
+        "hi": "पृष्ठभूमि, पीछे का हिस्सा"
+      },
+      "examples": [
+        {
+          "text": "There are mountains in the background of the photo.",
+          "meanings": {
+            "hi": "तस्वीर के पीछे की ओर पहाड़ हैं।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "opinion.ph.i_think",
+      "type": "phrase",
+      "text": "I think ___.",
+      "pos": "phrase",
+      "gloss": "start to give your opinion",
+      "meanings": {
+        "hi": "मुझे लगता है कि ___।"
+      },
+      "examples": [
+        {
+          "text": "I think this restaurant is too noisy.",
+          "meanings": {
+            "hi": "मुझे लगता है कि यह रेस्तरां बहुत शोर वाला है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "opinion.ph.in_my_opinion",
+      "type": "phrase",
+      "text": "In my opinion, ___.",
+      "pos": "phrase",
+      "gloss": "give your opinion in a slightly formal way",
+      "meanings": {
+        "hi": "मेरी राय में ___।"
+      },
+      "examples": [
+        {
+          "text": "In my opinion, village life is quieter and healthier.",
+          "meanings": {
+            "hi": "मेरी राय में गाँव का जीवन शांत और ज़्यादा स्वस्थ होता है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "opinion.ph.like_because",
+      "type": "phrase",
+      "text": "I like ___ because ___.",
+      "pos": "phrase",
+      "gloss": "say what you like and give a reason",
+      "meanings": {
+        "hi": "मुझे ___ पसंद है क्योंकि ___।"
+      },
+      "examples": [
+        {
+          "text": "I like Mumbai because it never sleeps.",
+          "meanings": {
+            "hi": "मुझे मुंबई पसंद है क्योंकि वह कभी सोता नहीं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "opinion.ph.i_agree",
+      "type": "phrase",
+      "text": "I agree.",
+      "pos": "phrase",
+      "gloss": "say you have the same opinion",
+      "meanings": {
+        "hi": "मैं सहमत हूँ।"
+      },
+      "examples": [
+        {
+          "text": "You said the food was great, and I agree.",
+          "meanings": {
+            "hi": "आपने कहा कि खाना बढ़िया था, और मैं सहमत हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "opinion.ph.i_dont_agree",
+      "type": "phrase",
+      "text": "I don't agree.",
+      "pos": "phrase",
+      "gloss": "say you have a different opinion",
+      "meanings": {
+        "hi": "मैं सहमत नहीं हूँ।"
+      },
+      "examples": [
+        {
+          "text": "I don't agree. I think the ending was weak.",
+          "meanings": {
+            "hi": "मैं सहमत नहीं हूँ। मुझे लगता है अंत कमज़ोर था।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "opinion.ph.for_example",
+      "type": "phrase",
+      "text": "For example, ___.",
+      "pos": "phrase",
+      "gloss": "give an example to support your idea",
+      "meanings": {
+        "hi": "उदाहरण के लिए, ___।"
+      },
+      "examples": [
+        {
+          "text": "Cities have many jobs. For example, my cousin found work in a week.",
+          "meanings": {
+            "hi": "शहरों में बहुत नौकरियाँ होती हैं। उदाहरण के लिए, मेरे चचेरे भाई को एक हफ़्ते में काम मिल गया।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "opinion.ph.what_think",
+      "type": "phrase",
+      "text": "What do you think?",
+      "pos": "phrase",
+      "gloss": "ask for the other person's opinion",
+      "meanings": {
+        "hi": "आपको क्या लगता है?"
+      },
+      "examples": [
+        {
+          "text": "I like this plan. What do you think?",
+          "meanings": {
+            "hi": "मुझे यह योजना पसंद है। आपको क्या लगता है?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "opinion.ph.good_point_but",
+      "type": "phrase",
+      "text": "That's a good point, but ___.",
+      "pos": "phrase",
+      "gloss": "disagree politely",
+      "meanings": {
+        "hi": "यह अच्छी बात है, लेकिन ___।"
+      },
+      "examples": [
+        {
+          "text": "That's a good point, but the train is cheaper.",
+          "meanings": {
+            "hi": "यह अच्छी बात है, लेकिन ट्रेन सस्ती है।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "opinion.ph.he_looks",
+      "type": "phrase",
+      "text": "He / She looks ___.",
+      "pos": "phrase",
+      "gloss": "describe how a person seems",
+      "meanings": {
+        "hi": "वह ___ दिखता/दिखती है।"
+      },
+      "examples": [
+        {
+          "text": "She looks very happy today.",
+          "meanings": {
+            "hi": "वह आज बहुत खुश दिख रही है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "opinion.ph.there_is_front",
+      "type": "phrase",
+      "text": "There is a ___ in front of ___.",
+      "pos": "phrase",
+      "gloss": "describe where something is",
+      "meanings": {
+        "hi": "___ के सामने एक ___ है।"
+      },
+      "examples": [
+        {
+          "text": "There is a small garden in front of the house.",
+          "meanings": {
+            "hi": "घर के सामने एक छोटा बगीचा है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "opinion.ph.on_one_hand",
+      "type": "phrase",
+      "text": "On the one hand, ___. On the other hand, ___.",
+      "pos": "phrase",
+      "gloss": "show two sides of a choice",
+      "meanings": {
+        "hi": "एक तरफ़ ___; दूसरी तरफ़ ___।"
+      },
+      "examples": [
+        {
+          "text": "On the one hand, the flat is cheap. On the other hand, it is far.",
+          "meanings": {
+            "hi": "एक तरफ़ फ़्लैट सस्ता है। दूसरी तरफ़ वह दूर है।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "opinion.ph.id_rather",
+      "type": "phrase",
+      "text": "I'd rather ___.",
+      "pos": "phrase",
+      "gloss": "say what you prefer to do",
+      "meanings": {
+        "hi": "मैं ___ करना पसंद करूँगा/करूँगी।"
+      },
+      "examples": [
+        {
+          "text": "I'd rather stay at home than go out in the rain.",
+          "meanings": {
+            "hi": "मैं बारिश में बाहर जाने के बजाय घर पर रहना पसंद करूँगा।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "opinion.ph.ive_decided",
+      "type": "phrase",
+      "text": "I've decided to ___.",
+      "pos": "phrase",
+      "gloss": "tell your final choice",
+      "meanings": {
+        "hi": "मैंने ___ करने का फ़ैसला किया है।"
+      },
+      "examples": [
+        {
+          "text": "I've decided to take the cheaper phone.",
+          "meanings": {
+            "hi": "मैंने सस्ता फ़ोन लेने का फ़ैसला किया है।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "opinion.ph.prefer_to",
+      "type": "phrase",
+      "text": "I prefer ___ to ___.",
+      "pos": "phrase",
+      "gloss": "compare two things you like",
+      "meanings": {
+        "hi": "मुझे ___ के मुकाबले ___ ज़्यादा पसंद है।"
+      },
+      "examples": [
+        {
+          "text": "I prefer travelling by train to travelling by bus.",
+          "meanings": {
+            "hi": "मुझे बस के मुकाबले ट्रेन से सफ़र करना ज़्यादा पसंद है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "opinion.ph.in_photo_see",
+      "type": "phrase",
+      "text": "In the photo, I can see ___.",
+      "pos": "phrase",
+      "gloss": "start to describe a picture",
+      "meanings": {
+        "hi": "तस्वीर में मुझे ___ दिखता है।"
+      },
+      "examples": [
+        {
+          "text": "In the photo, I can see two children and a dog.",
+          "meanings": {
+            "hi": "तस्वीर में मुझे दो बच्चे और एक कुत्ता दिखता है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "opinion.ph.in_background",
+      "type": "phrase",
+      "text": "In the background, there is ___.",
+      "pos": "phrase",
+      "gloss": "describe what is behind in a picture",
+      "meanings": {
+        "hi": "पीछे की ओर ___ है।"
+      },
+      "examples": [
+        {
+          "text": "In the background, there is a tall building.",
+          "meanings": {
+            "hi": "पीछे की ओर एक ऊँची इमारत है।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "opinion.ph.looks_like",
+      "type": "phrase",
+      "text": "It looks like ___.",
+      "pos": "phrase",
+      "gloss": "say what you think something is",
+      "meanings": {
+        "hi": "यह ___ जैसा लगता है।"
+      },
+      "examples": [
+        {
+          "text": "It looks like a wedding or a festival.",
+          "meanings": {
+            "hi": "यह शादी या त्योहार जैसा लगता है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    }
+  ],
+  "patterns": [
+    {
+      "id": "opinion.p.adjectives",
+      "title": {
+        "en": "Adjectives before nouns",
+        "hi": "संज्ञा से पहले विशेषण"
+      },
+      "formula": "a / an + adjective + noun",
+      "explain": {
+        "en": "In English the adjective comes before the noun and does not change: a big house, two big houses. With more than one adjective, opinion words (beautiful) usually come before facts (old, red).",
+        "hi": "अंग्रेज़ी में विशेषण संज्ञा से पहले आता है और बदलता नहीं: a big house, two big houses। एक से ज़्यादा विशेषण हों तो राय वाले शब्द (beautiful) आम तौर पर तथ्य वाले शब्दों (old, red) से पहले आते हैं।"
+      },
+      "examples": [
+        {
+          "text": "She has a small, quiet house.",
+          "meanings": {
+            "hi": "उसका एक छोटा, शांत घर है।"
+          }
+        },
+        {
+          "text": "I saw a beautiful old temple.",
+          "meanings": {
+            "hi": "मैंने एक सुंदर पुराना मंदिर देखा।"
+          }
+        },
+        {
+          "text": "He is a tall, friendly man.",
+          "meanings": {
+            "hi": "वह एक लंबा, मिलनसार आदमी है।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.word_order",
+        "gram.articles"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "She has a house small.",
+          "right": "She has a small house."
+        },
+        {
+          "wrong": "It is a old building.",
+          "right": "It is an old building."
+        }
+      ]
+    },
+    {
+      "id": "opinion.p.look_feel",
+      "title": {
+        "en": "look, feel and seem + adjective",
+        "hi": "look, feel और seem + विशेषण"
+      },
+      "formula": "look / feel / seem + adjective",
+      "explain": {
+        "en": "After look, feel and seem use an adjective, not an adverb. For he, she and it add -s: She looks tired.",
+        "hi": "look, feel और seem के बाद विशेषण आता है, क्रिया-विशेषण नहीं। he, she और it के साथ -s लगाएँ: She looks tired।"
+      },
+      "examples": [
+        {
+          "text": "The old market looks crowded today.",
+          "meanings": {
+            "hi": "पुराना बाज़ार आज भीड़भाड़ वाला लग रहा है।"
+          }
+        },
+        {
+          "text": "He seems friendly, but a little shy.",
+          "meanings": {
+            "hi": "वह मिलनसार लगता है, पर थोड़ा शर्मीला।"
+          }
+        },
+        {
+          "text": "I feel happy after the long walk.",
+          "meanings": {
+            "hi": "लंबी सैर के बाद मैं खुश महसूस कर रहा हूँ।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.third_person_s",
+        "gram.be_verb"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "She look tired.",
+          "right": "She looks tired."
+        },
+        {
+          "wrong": "It seems happily.",
+          "right": "It seems happy."
+        }
+      ]
+    },
+    {
+      "id": "opinion.p.there_is_are",
+      "title": {
+        "en": "There is / There are",
+        "hi": "There is / There are"
+      },
+      "formula": "There is + one thing  |  There are + many things",
+      "explain": {
+        "en": "Use there is for one thing and there are for many things. Use them to describe what you can see in a place or a photo.",
+        "hi": "एक चीज़ के लिए there is और कई चीज़ों के लिए there are लगाते हैं। किसी जगह या तस्वीर में जो दिखता है उसका वर्णन करने के लिए इनका प्रयोग करें।"
+      },
+      "examples": [
+        {
+          "text": "There is a temple near my house.",
+          "meanings": {
+            "hi": "मेरे घर के पास एक मंदिर है।"
+          }
+        },
+        {
+          "text": "There are many small shops on this road.",
+          "meanings": {
+            "hi": "इस सड़क पर बहुत सारी छोटी दुकानें हैं।"
+          }
+        },
+        {
+          "text": "In the photo, there is a boy in front of the bus.",
+          "meanings": {
+            "hi": "तस्वीर में बस के सामने एक लड़का है।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.be_verb",
+        "gram.plural_s"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "There is many people here.",
+          "right": "There are many people here."
+        },
+        {
+          "wrong": "There are a tree.",
+          "right": "There is a tree."
+        }
+      ]
+    },
+    {
+      "id": "opinion.p.opinion_reason",
+      "title": {
+        "en": "I think, because, so, but, for example",
+        "hi": "I think, because, so, but, for example"
+      },
+      "formula": "I think + sentence. Reason: because. Result: so. Contrast: but. Example: for example",
+      "explain": {
+        "en": "Say your opinion with I think. Give a reason with because. Use so for a result and but for a difference. Add for example to make the idea clear. Put a comma after for example.",
+        "hi": "अपनी राय I think से शुरू करें। कारण because से दें। नतीजे के लिए so और अंतर के लिए but लगाएँ। विचार साफ़ करने के लिए for example जोड़ें, और उसके बाद अल्पविराम लगाएँ।"
+      },
+      "examples": [
+        {
+          "text": "I think cities are better for young people because there are more jobs.",
+          "meanings": {
+            "hi": "मुझे लगता है कि शहर युवाओं के लिए बेहतर हैं क्योंकि वहाँ ज़्यादा नौकरियाँ हैं।"
+          }
+        },
+        {
+          "text": "The village is quiet, but there are few hospitals.",
+          "meanings": {
+            "hi": "गाँव शांत है, लेकिन वहाँ अस्पताल कम हैं।"
+          }
+        },
+        {
+          "text": "Cricket is exciting. For example, the last over can change the match.",
+          "meanings": {
+            "hi": "क्रिकेट रोमांचक है। उदाहरण के लिए, आखिरी ओवर मैच बदल सकता है।"
+          }
+        },
+        {
+          "text": "It was raining, so we stayed at home.",
+          "meanings": {
+            "hi": "बारिश हो रही थी, इसलिए हम घर पर रहे।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.word_order",
+        "gram.tense_mix"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I think it is good, because good.",
+          "right": "I think it is good because it is useful."
+        },
+        {
+          "wrong": "I think that he is not agree.",
+          "right": "I think he does not agree."
+        }
+      ]
+    },
+    {
+      "id": "opinion.p.prefer_rather",
+      "title": {
+        "en": "prefer ... to and would rather",
+        "hi": "prefer ... to और would rather"
+      },
+      "formula": "prefer + noun / -ing + to + noun / -ing  |  would rather + base verb",
+      "explain": {
+        "en": "Use prefer ... to to compare two things you like. Use would rather with the base verb: I'd rather walk. The word than joins the two parts: I'd rather walk than take a bus.",
+        "hi": "दो पसंदीदा चीज़ों की तुलना के लिए prefer ... to लगाते हैं। would rather के बाद क्रिया का मूल रूप आता है: I'd rather walk। दोनों हिस्सों को than जोड़ता है: I'd rather walk than take a bus।"
+      },
+      "examples": [
+        {
+          "text": "I prefer chai to coffee.",
+          "meanings": {
+            "hi": "मुझे कॉफ़ी से ज़्यादा चाय पसंद है।"
+          }
+        },
+        {
+          "text": "I'd rather walk than take a crowded bus.",
+          "meanings": {
+            "hi": "मैं भीड़ वाली बस लेने के बजाय पैदल चलना पसंद करूँगा।"
+          }
+        },
+        {
+          "text": "She prefers reading books to watching films.",
+          "meanings": {
+            "hi": "उसे फ़िल्में देखने से ज़्यादा किताबें पढ़ना पसंद है।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.third_person_s",
+        "gram.modal"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I prefer tea than coffee.",
+          "right": "I prefer tea to coffee."
+        },
+        {
+          "wrong": "I'd rather to stay home.",
+          "right": "I'd rather stay home."
+        }
+      ]
+    },
+    {
+      "id": "opinion.p.comparatives",
+      "title": {
+        "en": "Comparing: -er, more and the -est",
+        "hi": "तुलना: -er, more और the -est"
+      },
+      "formula": "short adjective + er + than  |  more + long adjective + than  |  the + -est / the most",
+      "explain": {
+        "en": "For short adjectives add -er and use than: cheaper than. For long adjectives use more: more expensive than. For the top one, use the -est or the most. Good, better, best and bad, worse, worst are special.",
+        "hi": "छोटे विशेषणों में -er जोड़कर than लगाएँ: cheaper than। लंबे विशेषणों के साथ more लगाएँ: more expensive than। सबसे ऊपर वाले के लिए the -est या the most। good, better, best और bad, worse, worst खास रूप हैं।"
+      },
+      "examples": [
+        {
+          "text": "A scooter is cheaper than a car.",
+          "meanings": {
+            "hi": "स्कूटर कार से सस्ता होता है।"
+          }
+        },
+        {
+          "text": "The metro is more comfortable than the bus.",
+          "meanings": {
+            "hi": "मेट्रो बस से ज़्यादा आरामदायक है।"
+          }
+        },
+        {
+          "text": "This is the best biryani in our area.",
+          "meanings": {
+            "hi": "यह हमारे इलाके की सबसे अच्छी बिरयानी है।"
+          }
+        },
+        {
+          "text": "The traffic is worse than last year.",
+          "meanings": {
+            "hi": "ट्रैफ़िक पिछले साल से भी खराब है।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.word_order"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "This is more better than that.",
+          "right": "This is better than that."
+        },
+        {
+          "wrong": "He is the most tall boy.",
+          "right": "He is the tallest boy."
+        }
+      ]
+    }
+  ],
+  "listening": [
+    {
+      "id": "opinion.l.film_disagree",
+      "title": {
+        "en": "Two friends disagree about a film"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Did you like the film last night?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, I loved it. I think the story was interesting and the songs were beautiful."
+        },
+        {
+          "speaker": "A",
+          "text": "Really? I don't agree. I found it a little boring in the middle."
+        },
+        {
+          "speaker": "B",
+          "text": "That's a good point, but the ending was great. What do you think about the actor?"
+        },
+        {
+          "speaker": "A",
+          "text": "I think he was good. I liked him more than the film."
+        },
+        {
+          "speaker": "B",
+          "text": "Fair enough. Let us watch another film next week."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "opinion.l.film_disagree.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Who liked the film?"
+          },
+          "options": [
+            "Speaker B",
+            "Speaker A",
+            "Both of them equally"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "opinion.l.film_disagree.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "Why does A not like the film completely?"
+          },
+          "options": [
+            "It was boring in the middle",
+            "The songs were bad",
+            "The actor was bad"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "opinion.l.film_disagree.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What do they decide at the end?"
+          },
+          "options": [
+            "To watch another film next week",
+            "To watch the same film again",
+            "To stop going to films"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "opinion.l.holiday_choice",
+      "title": {
+        "en": "Choosing a holiday place"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Let us decide on the holiday. I prefer the mountains to the beach."
+        },
+        {
+          "speaker": "B",
+          "text": "Why? I think the beach is more fun because we can swim."
+        },
+        {
+          "speaker": "A",
+          "text": "The mountains are quieter and cleaner. And the weather is cooler."
+        },
+        {
+          "speaker": "B",
+          "text": "On the one hand, you are right. On the other hand, the hotel at the beach is cheaper."
+        },
+        {
+          "speaker": "A",
+          "text": "Hmm. That is true. Let me check the prices."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "opinion.l.holiday_choice.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "What does A prefer?"
+          },
+          "options": [
+            "The mountains",
+            "The beach",
+            "A city"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "opinion.l.holiday_choice.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "Why does B like the beach?"
+          },
+          "options": [
+            "They can swim",
+            "It is quiet",
+            "It is cool"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "opinion.l.holiday_choice.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What point does B make for the beach?"
+          },
+          "options": [
+            "The hotel is cheaper",
+            "The food is better",
+            "It is closer"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "opinion.l.compare_flats",
+      "title": {
+        "en": "Comparing two flats"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "I saw two flats today. The first is bigger, but it is further from my office."
+        },
+        {
+          "speaker": "B",
+          "text": "And the second one?"
+        },
+        {
+          "speaker": "A",
+          "text": "It is smaller and more expensive, but it is near the metro. The area is very quiet."
+        },
+        {
+          "speaker": "B",
+          "text": "What is the rent?"
+        },
+        {
+          "speaker": "A",
+          "text": "The first is twelve thousand and the second is fifteen thousand."
+        },
+        {
+          "speaker": "B",
+          "text": "So which one will you take?"
+        },
+        {
+          "speaker": "A",
+          "text": "I have decided to take the second one. I will save time every day."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "opinion.l.compare_flats.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Which flat is bigger?"
+          },
+          "options": [
+            "The first one",
+            "The second one",
+            "They are the same"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "opinion.l.compare_flats.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What is good about the second flat?"
+          },
+          "options": [
+            "It is near the metro",
+            "It is cheaper",
+            "It is bigger"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "opinion.l.compare_flats.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "Why does A choose the second flat?"
+          },
+          "options": [
+            "To save time every day",
+            "Because it is cheaper",
+            "Because friends live there"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "opinion.l.describe_friend",
+      "title": {
+        "en": "Describing a lost friend to a security guard"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Excuse me, I cannot find my friend. Can you help me?"
+        },
+        {
+          "speaker": "B",
+          "text": "Of course. What does she look like?"
+        },
+        {
+          "speaker": "A",
+          "text": "She is tall, with long black hair. She is wearing a yellow kurta."
+        },
+        {
+          "speaker": "B",
+          "text": "Does she have a bag?"
+        },
+        {
+          "speaker": "A",
+          "text": "Yes, a small blue bag. She looks friendly and always smiles."
+        },
+        {
+          "speaker": "B",
+          "text": "I think I saw her near the main gate. Please come with me."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "opinion.l.describe_friend.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "What colour is the kurta?"
+          },
+          "options": [
+            "Yellow",
+            "Blue",
+            "Black"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "opinion.l.describe_friend.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What does her bag look like?"
+          },
+          "options": [
+            "Small and blue",
+            "Big and black",
+            "Small and red"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "opinion.l.describe_friend.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "Where did the guard see her?"
+          },
+          "options": [
+            "Near the main gate",
+            "In the market",
+            "At the bus stop"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "opinion.l.city_or_village",
+      "title": {
+        "en": "Opinions on city and village life"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "I think the city is better. There are more jobs, schools and hospitals."
+        },
+        {
+          "speaker": "B",
+          "text": "I agree, but the city is crowded and noisy. In my opinion, the village is better for family life."
+        },
+        {
+          "speaker": "A",
+          "text": "Why do you think so?"
+        },
+        {
+          "speaker": "B",
+          "text": "The air is cleaner. For example, my children can play outside safely."
+        },
+        {
+          "speaker": "A",
+          "text": "That is a good point, but young people need more chances. I would rather live in the city for ten years."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "opinion.l.city_or_village.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Who prefers the village?"
+          },
+          "options": [
+            "Speaker B",
+            "Speaker A",
+            "Neither"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "opinion.l.city_or_village.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What example does B give?"
+          },
+          "options": [
+            "Children can play outside safely",
+            "There are many jobs",
+            "The roads are wide"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "opinion.l.city_or_village.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "Why does A prefer the city?"
+          },
+          "options": [
+            "Young people get more chances",
+            "It is cheaper",
+            "It is quieter"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "opinion.l.describe_hometown",
+      "title": {
+        "en": "A person describes their hometown"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "My hometown is a small city near a river. It is quiet and clean."
+        },
+        {
+          "speaker": "A",
+          "text": "In the centre there is an old fort. In front of the fort there is a big market."
+        },
+        {
+          "speaker": "A",
+          "text": "The market is crowded in the evening, but the food is delicious."
+        },
+        {
+          "speaker": "A",
+          "text": "The people are friendly. I think it is the best place to grow up."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "opinion.l.describe_hometown.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "What is the hometown near?"
+          },
+          "options": [
+            "A river",
+            "A mountain",
+            "The sea"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "opinion.l.describe_hometown.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What is in front of the fort?"
+          },
+          "options": [
+            "A big market",
+            "A school",
+            "A park"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "opinion.l.describe_hometown.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What is the speaker's opinion?"
+          },
+          "options": [
+            "It is the best place to grow up",
+            "It is too noisy",
+            "It is too small"
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "opinion.s.three_opinions",
+      "tier": "support",
+      "prompt": {
+        "en": "Give your opinion on three topics: food, your city and a film. For each, say I think, and give a reason with because."
+      },
+      "frames": [
+        "I think ___ is ___ because ___.",
+        "I like ___ because ___."
+      ],
+      "targetItemIds": [
+        "opinion.ph.i_think",
+        "opinion.ph.like_because",
+        "opinion.v.favourite"
+      ],
+      "targetPatternIds": [
+        "opinion.p.opinion_reason"
+      ],
+      "expectedTurns": 6,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "opinion.s.describe_person",
+      "tier": "support",
+      "prompt": {
+        "en": "Describe a person you know with four adjectives. Say what he or she looks like and one thing about the character."
+      },
+      "frames": [
+        "He / She is ___ and ___.",
+        "He / She looks ___.",
+        "I like him / her because ___."
+      ],
+      "targetItemIds": [
+        "opinion.ph.he_looks",
+        "opinion.v.tall",
+        "opinion.v.friendly"
+      ],
+      "targetPatternIds": [
+        "opinion.p.adjectives",
+        "opinion.p.look_feel"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "opinion.s.describe_place",
+      "tier": "support",
+      "prompt": {
+        "en": "Describe your favourite place with four adjectives. Say where it is and what there is in front of it."
+      },
+      "frames": [
+        "It is a ___ place.",
+        "There is a ___ in front of ___."
+      ],
+      "targetItemIds": [
+        "opinion.ph.there_is_front",
+        "opinion.v.beautiful",
+        "opinion.v.quiet"
+      ],
+      "targetPatternIds": [
+        "opinion.p.there_is_are",
+        "opinion.p.adjectives"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "opinion.s.prefer_two",
+      "tier": "core",
+      "prompt": {
+        "en": "Compare two things you know: for example tea and coffee, train and bus, city and village. Say what you prefer and give two reasons."
+      },
+      "targetItemIds": [
+        "opinion.v.prefer",
+        "opinion.ph.prefer_to",
+        "opinion.v.reason"
+      ],
+      "targetPatternIds": [
+        "opinion.p.prefer_rather",
+        "opinion.p.opinion_reason"
+      ],
+      "expectedTurns": 6,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "opinion.s.photo_describe",
+      "tier": "core",
+      "prompt": {
+        "en": "Look at any photo on your phone or in your house. Say what you can see, where things are, and what the photo looks like."
+      },
+      "targetItemIds": [
+        "opinion.ph.in_photo_see",
+        "opinion.ph.in_background",
+        "opinion.ph.looks_like"
+      ],
+      "targetPatternIds": [
+        "opinion.p.there_is_are",
+        "opinion.p.look_feel"
+      ],
+      "expectedTurns": 6,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "opinion.s.agree_politely",
+      "tier": "core",
+      "prompt": {
+        "en": "I will give you three opinions. Agree with one, and disagree politely with two. Give a reason each time."
+      },
+      "targetItemIds": [
+        "opinion.ph.i_agree",
+        "opinion.ph.good_point_but",
+        "opinion.ph.i_dont_agree"
+      ],
+      "targetPatternIds": [
+        "opinion.p.opinion_reason"
+      ],
+      "expectedTurns": 6,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "opinion.s.ninety_seconds",
+      "tier": "core",
+      "prompt": {
+        "en": "Give a 90-second talk about My favourite place. Pause between ideas and try not to repeat the same word."
+      },
+      "targetItemIds": [
+        "opinion.v.favourite",
+        "opinion.v.beautiful",
+        "opinion.ph.for_example"
+      ],
+      "targetPatternIds": [
+        "opinion.p.adjectives",
+        "opinion.p.opinion_reason"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "opinion.s.compare_three_pairs",
+      "tier": "stretch",
+      "prompt": {
+        "en": "Compare three pairs, such as two phones, two cities and two jobs. Say which is better and then justify one decision in six sentences."
+      },
+      "targetItemIds": [
+        "opinion.v.better",
+        "opinion.v.best",
+        "opinion.ph.on_one_hand",
+        "opinion.ph.ive_decided"
+      ],
+      "targetPatternIds": [
+        "opinion.p.comparatives",
+        "opinion.p.prefer_rather"
+      ],
+      "expectedTurns": 8,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "opinion.s.city_vs_village",
+      "tier": "stretch",
+      "prompt": {
+        "en": "Debate city life against village life. Say your position, give two reasons and one example, then answer a different view politely."
+      },
+      "targetItemIds": [
+        "opinion.ph.in_my_opinion",
+        "opinion.ph.for_example",
+        "opinion.ph.good_point_but"
+      ],
+      "targetPatternIds": [
+        "opinion.p.opinion_reason",
+        "opinion.p.comparatives"
+      ],
+      "expectedTurns": 8,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "opinion.s.two_minute_talk",
+      "tier": "stretch",
+      "prompt": {
+        "en": "Give a two-minute opinion talk on this question: Should phones be allowed in classrooms? Use an opening sentence, two reasons, an example and a closing sentence."
+      },
+      "targetItemIds": [
+        "opinion.v.opinion",
+        "opinion.v.reason",
+        "opinion.v.example",
+        "opinion.v.disagree"
+      ],
+      "targetPatternIds": [
+        "opinion.p.opinion_reason"
+      ],
+      "expectedTurns": 8,
+      "pronunciationFocus": null
+    }
+  ],
+  "roleplays": [
+    {
+      "id": "opinion.r.holiday_debate",
+      "title": {
+        "en": "A friendly debate about a holiday place"
+      },
+      "aiRole": "friend",
+      "learnerRole": "you",
+      "situation": {
+        "en": "You and a friend choose between two holiday places. Each of you gives two or three reasons, and you agree on one place.",
+        "hi": "आप और आपका दोस्त दो छुट्टी की जगहों में से एक चुनते हैं। दोनों दो-तीन कारण देते हैं और एक जगह पर सहमत होते हैं।"
+      },
+      "goalTags": [
+        "daily",
+        "travel",
+        "confidence"
+      ],
+      "openingLine": "We have to choose: the mountains or the beach. Which one do you prefer?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "Your friend finds a cheaper hotel at the other place, so you must decide again."
+          }
+        }
+      },
+      "objectives": [
+        "give an opinion with a reason",
+        "respond to the other view",
+        "agree on a final choice"
+      ]
+    },
+    {
+      "id": "opinion.r.lost_friend",
+      "title": {
+        "en": "Describing a lost friend"
+      },
+      "aiRole": "security guard",
+      "learnerRole": "visitor",
+      "situation": {
+        "en": "You are at a crowded mela. Describe your lost friend to a security guard: how tall, clothes, bag and character.",
+        "hi": "आप भीड़ वाले मेले में हैं। सुरक्षा गार्ड को अपने खोए हुए दोस्त का वर्णन कीजिए: कद, कपड़े, बैग और स्वभाव।"
+      },
+      "goalTags": [
+        "daily",
+        "travel"
+      ],
+      "openingLine": "Excuse me, you look worried. What is the matter?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The guard asks for one more detail you did not mention, and you must add it."
+          }
+        }
+      },
+      "objectives": [
+        "describe the person with adjectives",
+        "use look and wear",
+        "answer the guard's questions"
+      ]
+    },
+    {
+      "id": "opinion.r.choose_flat",
+      "title": {
+        "en": "Choosing a flat or a phone with a friend"
+      },
+      "aiRole": "friend",
+      "learnerRole": "you",
+      "situation": {
+        "en": "You and a friend compare two flats (or two phones). Each of you gives three reasons, and you make a decision together.",
+        "hi": "आप और आपका दोस्त दो फ़्लैटों (या दो फ़ोनों) की तुलना करते हैं। दोनों तीन-तीन कारण बताते हैं और साथ मिलकर फ़ैसला करते हैं।"
+      },
+      "goalTags": [
+        "work",
+        "daily",
+        "study"
+      ],
+      "openingLine": "I saw two flats today. Shall I tell you about them?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "Your friend suddenly gets a smaller budget, so you must choose again."
+          }
+        }
+      },
+      "objectives": [
+        "compare with -er and more",
+        "give three reasons",
+        "say I have decided to"
+      ]
+    },
+    {
+      "id": "opinion.r.film_talk",
+      "title": {
+        "en": "Talking about a film with a colleague"
+      },
+      "aiRole": "colleague",
+      "learnerRole": "you",
+      "situation": {
+        "en": "A colleague asks your opinion about a film or a cricket match. Say what you think, agree or disagree politely, and give an example.",
+        "hi": "एक सहकर्मी किसी फ़िल्म या क्रिकेट मैच के बारे में आपकी राय पूछता है। अपनी राय बताइए, विनम्रता से सहमत या असहमत होइए और उदाहरण दीजिए।"
+      },
+      "goalTags": [
+        "work",
+        "daily",
+        "confidence"
+      ],
+      "openingLine": "Did you watch the match yesterday? What did you think?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The colleague strongly disagrees with you, and you must stay polite."
+          }
+        }
+      },
+      "objectives": [
+        "say an opinion with because",
+        "agree or disagree politely",
+        "give an example"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "opinion.x.1",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.favourite",
+        "opinion.v.interesting",
+        "opinion.v.boring",
+        "opinion.v.beautiful",
+        "opinion.v.friendly"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "favourite",
+          "right": "पसंदीदा"
+        },
+        {
+          "left": "interesting",
+          "right": "दिलचस्प"
+        },
+        {
+          "left": "boring",
+          "right": "उबाऊ, नीरस"
+        },
+        {
+          "left": "beautiful",
+          "right": "सुंदर"
+        },
+        {
+          "left": "friendly",
+          "right": "मिलनसार, दोस्ताना"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "opinion.x.2",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.quiet",
+        "opinion.v.noisy",
+        "opinion.v.crowded",
+        "opinion.v.clean",
+        "opinion.v.modern"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "quiet",
+          "right": "शांत"
+        },
+        {
+          "left": "noisy",
+          "right": "शोरगुल वाला"
+        },
+        {
+          "left": "crowded",
+          "right": "भीड़भाड़ वाला"
+        },
+        {
+          "left": "clean",
+          "right": "साफ़"
+        },
+        {
+          "left": "modern",
+          "right": "आधुनिक"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "opinion.x.3",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.tall",
+        "opinion.v.important",
+        "opinion.v.useful",
+        "opinion.v.better",
+        "opinion.v.worse"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "tall",
+          "right": "लंबा"
+        },
+        {
+          "left": "important",
+          "right": "महत्वपूर्ण, ज़रूरी"
+        },
+        {
+          "left": "useful",
+          "right": "उपयोगी, काम का"
+        },
+        {
+          "left": "better",
+          "right": "बेहतर"
+        },
+        {
+          "left": "worse",
+          "right": "ज़्यादा खराब"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "opinion.x.4",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.best",
+        "opinion.v.prefer",
+        "opinion.v.agree",
+        "opinion.v.disagree",
+        "opinion.v.opinion"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "best",
+          "right": "सबसे अच्छा"
+        },
+        {
+          "left": "prefer",
+          "right": "ज़्यादा पसंद करना"
+        },
+        {
+          "left": "agree",
+          "right": "सहमत होना"
+        },
+        {
+          "left": "disagree",
+          "right": "असहमत होना"
+        },
+        {
+          "left": "opinion",
+          "right": "राय, विचार"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "opinion.x.5",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.reason",
+        "opinion.v.example",
+        "opinion.v.background",
+        "opinion.ph.i_think",
+        "opinion.ph.in_my_opinion"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "reason",
+          "right": "कारण"
+        },
+        {
+          "left": "example",
+          "right": "उदाहरण"
+        },
+        {
+          "left": "background",
+          "right": "पृष्ठभूमि, पीछे का हिस्सा"
+        },
+        {
+          "left": "I think ___.",
+          "right": "मुझे लगता है कि ___।"
+        },
+        {
+          "left": "In my opinion, ___.",
+          "right": "मेरी राय में ___।"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "opinion.x.6",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.ph.like_because",
+        "opinion.ph.i_agree",
+        "opinion.ph.i_dont_agree",
+        "opinion.ph.for_example",
+        "opinion.ph.what_think"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "I like ___ because ___.",
+          "right": "मुझे ___ पसंद है क्योंकि ___।"
+        },
+        {
+          "left": "I agree.",
+          "right": "मैं सहमत हूँ।"
+        },
+        {
+          "left": "I don't agree.",
+          "right": "मैं सहमत नहीं हूँ।"
+        },
+        {
+          "left": "For example, ___.",
+          "right": "उदाहरण के लिए, ___।"
+        },
+        {
+          "left": "What do you think?",
+          "right": "आपको क्या लगता है?"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "opinion.x.7",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.ph.good_point_but",
+        "opinion.ph.he_looks",
+        "opinion.ph.there_is_front",
+        "opinion.ph.on_one_hand",
+        "opinion.ph.id_rather"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "That's a good point, but ___.",
+          "right": "यह अच्छी बात है, लेकिन ___।"
+        },
+        {
+          "left": "He / She looks ___.",
+          "right": "वह ___ दिखता/दिखती है।"
+        },
+        {
+          "left": "There is a ___ in front of ___.",
+          "right": "___ के सामने एक ___ है।"
+        },
+        {
+          "left": "On the one hand, ___. On the other hand, ___.",
+          "right": "एक तरफ़ ___; दूसरी तरफ़ ___।"
+        },
+        {
+          "left": "I'd rather ___.",
+          "right": "मैं ___ करना पसंद करूँगा/करूँगी।"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "opinion.x.8",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.ph.ive_decided",
+        "opinion.ph.prefer_to",
+        "opinion.ph.in_photo_see",
+        "opinion.ph.in_background",
+        "opinion.ph.looks_like"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "I've decided to ___.",
+          "right": "मैंने ___ करने का फ़ैसला किया है।"
+        },
+        {
+          "left": "I prefer ___ to ___.",
+          "right": "मुझे ___ के मुकाबले ___ ज़्यादा पसंद है।"
+        },
+        {
+          "left": "In the photo, I can see ___.",
+          "right": "तस्वीर में मुझे ___ दिखता है।"
+        },
+        {
+          "left": "In the background, there is ___.",
+          "right": "पीछे की ओर ___ है।"
+        },
+        {
+          "left": "It looks like ___.",
+          "right": "यह ___ जैसा लगता है।"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "opinion.x.9",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.favourite"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'favourite'."
+      },
+      "options": [
+        "कारण",
+        "महत्वपूर्ण, ज़रूरी",
+        "पसंदीदा"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'favourite' means liked more than all others.",
+        "hi": "'favourite' का मतलब है: पसंदीदा।"
+      }
+    },
+    {
+      "id": "opinion.x.10",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.interesting"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'interesting'."
+      },
+      "options": [
+        "पृष्ठभूमि, पीछे का हिस्सा",
+        "दिलचस्प",
+        "असहमत होना"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'interesting' means making you want to know more.",
+        "hi": "'interesting' का मतलब है: दिलचस्प।"
+      }
+    },
+    {
+      "id": "opinion.x.11",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.boring"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'boring'."
+      },
+      "options": [
+        "सहमत होना",
+        "उबाऊ, नीरस",
+        "शांत"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'boring' means not interesting, makes you tired.",
+        "hi": "'boring' का मतलब है: उबाऊ, नीरस।"
+      }
+    },
+    {
+      "id": "opinion.x.12",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.beautiful"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'beautiful'."
+      },
+      "options": [
+        "सुंदर",
+        "पृष्ठभूमि, पीछे का हिस्सा",
+        "उदाहरण"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'beautiful' means very nice to look at.",
+        "hi": "'beautiful' का मतलब है: सुंदर।"
+      }
+    },
+    {
+      "id": "opinion.x.13",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.friendly"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'friendly'."
+      },
+      "options": [
+        "सबसे अच्छा",
+        "लंबा",
+        "मिलनसार, दोस्ताना"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'friendly' means kind and easy to talk to.",
+        "hi": "'friendly' का मतलब है: मिलनसार, दोस्ताना।"
+      }
+    },
+    {
+      "id": "opinion.x.14",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.quiet"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'quiet'."
+      },
+      "options": [
+        "शांत",
+        "ज़्यादा पसंद करना",
+        "भीड़भाड़ वाला"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'quiet' means with little or no noise.",
+        "hi": "'quiet' का मतलब है: शांत।"
+      }
+    },
+    {
+      "id": "opinion.x.15",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.noisy"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'noisy'."
+      },
+      "options": [
+        "शोरगुल वाला",
+        "सहमत होना",
+        "राय, विचार"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'noisy' means with a lot of loud sound.",
+        "hi": "'noisy' का मतलब है: शोरगुल वाला।"
+      }
+    },
+    {
+      "id": "opinion.x.16",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.crowded"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'crowded'."
+      },
+      "options": [
+        "लंबा",
+        "शांत",
+        "भीड़भाड़ वाला"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'crowded' means full of people.",
+        "hi": "'crowded' का मतलब है: भीड़भाड़ वाला।"
+      }
+    },
+    {
+      "id": "opinion.x.17",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.clean"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'clean'."
+      },
+      "options": [
+        "पसंदीदा",
+        "साफ़",
+        "भीड़भाड़ वाला"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'clean' means not dirty.",
+        "hi": "'clean' का मतलब है: साफ़।"
+      }
+    },
+    {
+      "id": "opinion.x.18",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.modern"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'modern'."
+      },
+      "options": [
+        "आधुनिक",
+        "शोरगुल वाला",
+        "उबाऊ, नीरस"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'modern' means new in style, not old.",
+        "hi": "'modern' का मतलब है: आधुनिक।"
+      }
+    },
+    {
+      "id": "opinion.x.19",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.tall"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'tall'."
+      },
+      "options": [
+        "उदाहरण",
+        "लंबा",
+        "मिलनसार, दोस्ताना"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'tall' means high, bigger than usual in height.",
+        "hi": "'tall' का मतलब है: लंबा।"
+      }
+    },
+    {
+      "id": "opinion.x.20",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.important"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'important'."
+      },
+      "options": [
+        "महत्वपूर्ण, ज़रूरी",
+        "कारण",
+        "उदाहरण"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'important' means needed or valuable.",
+        "hi": "'important' का मतलब है: महत्वपूर्ण, ज़रूरी।"
+      }
+    },
+    {
+      "id": "opinion.x.21",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.useful"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'useful'."
+      },
+      "options": [
+        "उपयोगी, काम का",
+        "असहमत होना",
+        "साफ़"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'useful' means helpful, good to use.",
+        "hi": "'useful' का मतलब है: उपयोगी, काम का।"
+      }
+    },
+    {
+      "id": "opinion.x.22",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.better"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'better'."
+      },
+      "options": [
+        "उदाहरण",
+        "राय, विचार",
+        "बेहतर"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'better' means more good than something else.",
+        "hi": "'better' का मतलब है: बेहतर।"
+      }
+    },
+    {
+      "id": "opinion.x.23",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.worse"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'worse'."
+      },
+      "options": [
+        "लंबा",
+        "शांत",
+        "ज़्यादा खराब"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'worse' means more bad than something else.",
+        "hi": "'worse' का मतलब है: ज़्यादा खराब।"
+      }
+    },
+    {
+      "id": "opinion.x.24",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.best"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'best'."
+      },
+      "options": [
+        "शोरगुल वाला",
+        "असहमत होना",
+        "सबसे अच्छा"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'best' means the most good of all.",
+        "hi": "'best' का मतलब है: सबसे अच्छा।"
+      }
+    },
+    {
+      "id": "opinion.x.25",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.prefer"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'prefer'."
+      },
+      "options": [
+        "सुंदर",
+        "ज़्यादा पसंद करना",
+        "महत्वपूर्ण, ज़रूरी"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'prefer' means to like one thing more than another.",
+        "hi": "'prefer' का मतलब है: ज़्यादा पसंद करना।"
+      }
+    },
+    {
+      "id": "opinion.x.26",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.agree"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'agree'."
+      },
+      "options": [
+        "सहमत होना",
+        "पृष्ठभूमि, पीछे का हिस्सा",
+        "भीड़भाड़ वाला"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'agree' means to have the same opinion.",
+        "hi": "'agree' का मतलब है: सहमत होना।"
+      }
+    },
+    {
+      "id": "opinion.x.27",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.disagree"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'disagree'."
+      },
+      "options": [
+        "ज़्यादा पसंद करना",
+        "भीड़भाड़ वाला",
+        "असहमत होना"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'disagree' means to have a different opinion.",
+        "hi": "'disagree' का मतलब है: असहमत होना।"
+      }
+    },
+    {
+      "id": "opinion.x.28",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.opinion"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'opinion'."
+      },
+      "options": [
+        "उपयोगी, काम का",
+        "उदाहरण",
+        "राय, विचार"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'opinion' means what you think about something.",
+        "hi": "'opinion' का मतलब है: राय, विचार।"
+      }
+    },
+    {
+      "id": "opinion.x.29",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.reason"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'reason'."
+      },
+      "options": [
+        "कारण",
+        "सुंदर",
+        "आधुनिक"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'reason' means the answer to why.",
+        "hi": "'reason' का मतलब है: कारण।"
+      }
+    },
+    {
+      "id": "opinion.x.30",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.example"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'example'."
+      },
+      "options": [
+        "मिलनसार, दोस्ताना",
+        "उदाहरण",
+        "साफ़"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'example' means something that shows what you mean.",
+        "hi": "'example' का मतलब है: उदाहरण।"
+      }
+    },
+    {
+      "id": "opinion.x.31",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.background"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'background'."
+      },
+      "options": [
+        "बेहतर",
+        "महत्वपूर्ण, ज़रूरी",
+        "पृष्ठभूमि, पीछे का हिस्सा"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'background' means the part of a picture behind the main thing.",
+        "hi": "'background' का मतलब है: पृष्ठभूमि, पीछे का हिस्सा।"
+      }
+    },
+    {
+      "id": "opinion.x.32",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.favourite",
+        "opinion.v.interesting",
+        "opinion.v.boring",
+        "opinion.v.beautiful",
+        "opinion.v.friendly"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "favourite",
+          "right": "liked more than all others"
+        },
+        {
+          "left": "interesting",
+          "right": "making you want to know more"
+        },
+        {
+          "left": "boring",
+          "right": "not interesting, makes you tired"
+        },
+        {
+          "left": "beautiful",
+          "right": "very nice to look at"
+        },
+        {
+          "left": "friendly",
+          "right": "kind and easy to talk to"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "opinion.x.33",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.quiet",
+        "opinion.v.noisy",
+        "opinion.v.crowded",
+        "opinion.v.clean",
+        "opinion.v.modern"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "quiet",
+          "right": "with little or no noise"
+        },
+        {
+          "left": "noisy",
+          "right": "with a lot of loud sound"
+        },
+        {
+          "left": "crowded",
+          "right": "full of people"
+        },
+        {
+          "left": "clean",
+          "right": "not dirty"
+        },
+        {
+          "left": "modern",
+          "right": "new in style, not old"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "opinion.x.34",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.tall",
+        "opinion.v.important",
+        "opinion.v.useful",
+        "opinion.v.better",
+        "opinion.v.worse"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "tall",
+          "right": "high, bigger than usual in height"
+        },
+        {
+          "left": "important",
+          "right": "needed or valuable"
+        },
+        {
+          "left": "useful",
+          "right": "helpful, good to use"
+        },
+        {
+          "left": "better",
+          "right": "more good than something else"
+        },
+        {
+          "left": "worse",
+          "right": "more bad than something else"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "opinion.x.35",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.best",
+        "opinion.v.prefer",
+        "opinion.v.agree",
+        "opinion.v.disagree",
+        "opinion.v.opinion"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "best",
+          "right": "the most good of all"
+        },
+        {
+          "left": "prefer",
+          "right": "to like one thing more than another"
+        },
+        {
+          "left": "agree",
+          "right": "to have the same opinion"
+        },
+        {
+          "left": "disagree",
+          "right": "to have a different opinion"
+        },
+        {
+          "left": "opinion",
+          "right": "what you think about something"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "opinion.x.36",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.reason",
+        "opinion.v.example",
+        "opinion.v.background",
+        "opinion.ph.i_think",
+        "opinion.ph.in_my_opinion"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "reason",
+          "right": "the answer to why"
+        },
+        {
+          "left": "example",
+          "right": "something that shows what you mean"
+        },
+        {
+          "left": "background",
+          "right": "the part of a picture behind the main thing"
+        },
+        {
+          "left": "I think ___.",
+          "right": "start to give your opinion"
+        },
+        {
+          "left": "In my opinion, ___.",
+          "right": "give your opinion in a slightly formal way"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "opinion.x.37",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.ph.like_because",
+        "opinion.ph.i_agree",
+        "opinion.ph.i_dont_agree",
+        "opinion.ph.for_example",
+        "opinion.ph.what_think"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "I like ___ because ___.",
+          "right": "say what you like and give a reason"
+        },
+        {
+          "left": "I agree.",
+          "right": "say you have the same opinion"
+        },
+        {
+          "left": "I don't agree.",
+          "right": "say you have a different opinion"
+        },
+        {
+          "left": "For example, ___.",
+          "right": "give an example to support your idea"
+        },
+        {
+          "left": "What do you think?",
+          "right": "ask for the other person's opinion"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "opinion.x.38",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.ph.good_point_but",
+        "opinion.ph.he_looks",
+        "opinion.ph.there_is_front",
+        "opinion.ph.on_one_hand",
+        "opinion.ph.id_rather"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "That's a good point, but ___.",
+          "right": "disagree politely"
+        },
+        {
+          "left": "He / She looks ___.",
+          "right": "describe how a person seems"
+        },
+        {
+          "left": "There is a ___ in front of ___.",
+          "right": "describe where something is"
+        },
+        {
+          "left": "On the one hand, ___. On the other hand, ___.",
+          "right": "show two sides of a choice"
+        },
+        {
+          "left": "I'd rather ___.",
+          "right": "say what you prefer to do"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "opinion.x.39",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.ph.ive_decided",
+        "opinion.ph.prefer_to",
+        "opinion.ph.in_photo_see",
+        "opinion.ph.in_background",
+        "opinion.ph.looks_like"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "I've decided to ___.",
+          "right": "tell your final choice"
+        },
+        {
+          "left": "I prefer ___ to ___.",
+          "right": "compare two things you like"
+        },
+        {
+          "left": "In the photo, I can see ___.",
+          "right": "start to describe a picture"
+        },
+        {
+          "left": "In the background, there is ___.",
+          "right": "describe what is behind in a picture"
+        },
+        {
+          "left": "It looks like ___.",
+          "right": "say what you think something is"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "opinion.x.40",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.favourite"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "Cricket is my ___ sport.",
+      "options": [
+        "crowded",
+        "favourite",
+        "tall"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'favourite' fits because it means liked more than all others."
+      }
+    },
+    {
+      "id": "opinion.x.41",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.boring"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "I found the speech ___.",
+      "options": [
+        "heavy",
+        "boring",
+        "tall"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'boring' fits because it means not interesting, makes you tired."
+      }
+    },
+    {
+      "id": "opinion.x.42",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.friendly"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "My new neighbour is very ___.",
+      "options": [
+        "friendly",
+        "heavy",
+        "sweet"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'friendly' fits because it means kind and easy to talk to."
+      }
+    },
+    {
+      "id": "opinion.x.43",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.crowded"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "The train was ___ on Monday morning.",
+      "options": [
+        "crowded",
+        "heavy",
+        "tasty"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'crowded' fits because it means full of people."
+      }
+    },
+    {
+      "id": "opinion.x.44",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.agree"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "I ___ with you about the film.",
+      "options": [
+        "agree",
+        "prefer",
+        "cancel"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'agree' fits because it means to have the same opinion."
+      }
+    },
+    {
+      "id": "opinion.x.45",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.favourite",
+        "opinion.v.interesting",
+        "opinion.v.boring",
+        "opinion.v.beautiful",
+        "opinion.v.friendly"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "पसंदीदा",
+          "right": "favourite"
+        },
+        {
+          "left": "दिलचस्प",
+          "right": "interesting"
+        },
+        {
+          "left": "उबाऊ, नीरस",
+          "right": "boring"
+        },
+        {
+          "left": "सुंदर",
+          "right": "beautiful"
+        },
+        {
+          "left": "मिलनसार, दोस्ताना",
+          "right": "friendly"
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "opinion.x.46",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.quiet",
+        "opinion.v.noisy",
+        "opinion.v.crowded",
+        "opinion.v.clean",
+        "opinion.v.modern"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "शांत",
+          "right": "quiet"
+        },
+        {
+          "left": "शोरगुल वाला",
+          "right": "noisy"
+        },
+        {
+          "left": "भीड़भाड़ वाला",
+          "right": "crowded"
+        },
+        {
+          "left": "साफ़",
+          "right": "clean"
+        },
+        {
+          "left": "आधुनिक",
+          "right": "modern"
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "opinion.x.47",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.tall",
+        "opinion.v.important",
+        "opinion.v.useful",
+        "opinion.v.better",
+        "opinion.v.worse"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "लंबा",
+          "right": "tall"
+        },
+        {
+          "left": "महत्वपूर्ण, ज़रूरी",
+          "right": "important"
+        },
+        {
+          "left": "उपयोगी, काम का",
+          "right": "useful"
+        },
+        {
+          "left": "बेहतर",
+          "right": "better"
+        },
+        {
+          "left": "ज़्यादा खराब",
+          "right": "worse"
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "opinion.x.48",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.best",
+        "opinion.v.prefer",
+        "opinion.v.agree",
+        "opinion.v.disagree",
+        "opinion.v.opinion"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "सबसे अच्छा",
+          "right": "best"
+        },
+        {
+          "left": "ज़्यादा पसंद करना",
+          "right": "prefer"
+        },
+        {
+          "left": "सहमत होना",
+          "right": "agree"
+        },
+        {
+          "left": "असहमत होना",
+          "right": "disagree"
+        },
+        {
+          "left": "राय, विचार",
+          "right": "opinion"
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "opinion.x.49",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.reason",
+        "opinion.v.example",
+        "opinion.v.background",
+        "opinion.ph.i_think",
+        "opinion.ph.in_my_opinion"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "कारण",
+          "right": "reason"
+        },
+        {
+          "left": "उदाहरण",
+          "right": "example"
+        },
+        {
+          "left": "पृष्ठभूमि, पीछे का हिस्सा",
+          "right": "background"
+        },
+        {
+          "left": "मुझे लगता है कि ___।",
+          "right": "I think ___."
+        },
+        {
+          "left": "मेरी राय में ___।",
+          "right": "In my opinion, ___."
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "opinion.x.50",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.ph.like_because",
+        "opinion.ph.i_agree",
+        "opinion.ph.i_dont_agree",
+        "opinion.ph.for_example",
+        "opinion.ph.what_think"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "मुझे ___ पसंद है क्योंकि ___।",
+          "right": "I like ___ because ___."
+        },
+        {
+          "left": "मैं सहमत हूँ।",
+          "right": "I agree."
+        },
+        {
+          "left": "मैं सहमत नहीं हूँ।",
+          "right": "I don't agree."
+        },
+        {
+          "left": "उदाहरण के लिए, ___।",
+          "right": "For example, ___."
+        },
+        {
+          "left": "आपको क्या लगता है?",
+          "right": "What do you think?"
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "opinion.x.51",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.ph.good_point_but",
+        "opinion.ph.he_looks",
+        "opinion.ph.there_is_front",
+        "opinion.ph.on_one_hand",
+        "opinion.ph.id_rather"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "यह अच्छी बात है, लेकिन ___।",
+          "right": "That's a good point, but ___."
+        },
+        {
+          "left": "वह ___ दिखता/दिखती है।",
+          "right": "He / She looks ___."
+        },
+        {
+          "left": "___ के सामने एक ___ है।",
+          "right": "There is a ___ in front of ___."
+        },
+        {
+          "left": "एक तरफ़ ___; दूसरी तरफ़ ___।",
+          "right": "On the one hand, ___. On the other hand, ___."
+        },
+        {
+          "left": "मैं ___ करना पसंद करूँगा/करूँगी।",
+          "right": "I'd rather ___."
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "opinion.x.52",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.ph.ive_decided",
+        "opinion.ph.prefer_to",
+        "opinion.ph.in_photo_see",
+        "opinion.ph.in_background",
+        "opinion.ph.looks_like"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "मैंने ___ करने का फ़ैसला किया है।",
+          "right": "I've decided to ___."
+        },
+        {
+          "left": "मुझे ___ के मुकाबले ___ ज़्यादा पसंद है।",
+          "right": "I prefer ___ to ___."
+        },
+        {
+          "left": "तस्वीर में मुझे ___ दिखता है।",
+          "right": "In the photo, I can see ___."
+        },
+        {
+          "left": "पीछे की ओर ___ है।",
+          "right": "In the background, there is ___."
+        },
+        {
+          "left": "यह ___ जैसा लगता है।",
+          "right": "It looks like ___."
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "opinion.x.53",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.favourite"
+      ],
+      "prompt": {
+        "en": "What does 'favourite' mean?"
+      },
+      "options": [
+        "with a lot of loud sound",
+        "not interesting, makes you tired",
+        "liked more than all others",
+        "with little or no noise"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Example: Cricket is my favourite sport."
+      }
+    },
+    {
+      "id": "opinion.x.54",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.interesting"
+      ],
+      "prompt": {
+        "en": "What does 'interesting' mean?"
+      },
+      "options": [
+        "full of people",
+        "high, bigger than usual in height",
+        "needed or valuable",
+        "making you want to know more"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Example: The film was really interesting."
+      }
+    },
+    {
+      "id": "opinion.x.55",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.boring"
+      ],
+      "prompt": {
+        "en": "What does 'boring' mean?"
+      },
+      "options": [
+        "not interesting, makes you tired",
+        "the answer to why",
+        "kind and easy to talk to",
+        "liked more than all others"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: I found the speech boring."
+      }
+    },
+    {
+      "id": "opinion.x.56",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.beautiful"
+      ],
+      "prompt": {
+        "en": "What does 'beautiful' mean?"
+      },
+      "options": [
+        "with little or no noise",
+        "not interesting, makes you tired",
+        "very nice to look at",
+        "liked more than all others"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Example: The lake looks beautiful in the morning."
+      }
+    },
+    {
+      "id": "opinion.x.57",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.friendly"
+      ],
+      "prompt": {
+        "en": "What does 'friendly' mean?"
+      },
+      "options": [
+        "kind and easy to talk to",
+        "high, bigger than usual in height",
+        "more bad than something else",
+        "full of people"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: My new neighbour is very friendly."
+      }
+    },
+    {
+      "id": "opinion.x.58",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.quiet"
+      ],
+      "prompt": {
+        "en": "What does 'quiet' mean?"
+      },
+      "options": [
+        "helpful, good to use",
+        "not dirty",
+        "what you think about something",
+        "with little or no noise"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Example: I like quiet places for study."
+      }
+    },
+    {
+      "id": "opinion.x.59",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.noisy"
+      ],
+      "prompt": {
+        "en": "What does 'noisy' mean?"
+      },
+      "options": [
+        "high, bigger than usual in height",
+        "very nice to look at",
+        "making you want to know more",
+        "with a lot of loud sound"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Example: The market is noisy in the evening."
+      }
+    },
+    {
+      "id": "opinion.x.60",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.crowded"
+      ],
+      "prompt": {
+        "en": "What does 'crowded' mean?"
+      },
+      "options": [
+        "needed or valuable",
+        "high, bigger than usual in height",
+        "full of people",
+        "more bad than something else"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Example: The train was crowded on Monday morning."
+      }
+    },
+    {
+      "id": "opinion.x.61",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.clean"
+      ],
+      "prompt": {
+        "en": "What does 'clean' mean?"
+      },
+      "options": [
+        "not dirty",
+        "helpful, good to use",
+        "needed or valuable",
+        "the part of a picture behind the main thing"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: Their house is always clean."
+      }
+    },
+    {
+      "id": "opinion.x.62",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.modern"
+      ],
+      "prompt": {
+        "en": "What does 'modern' mean?"
+      },
+      "options": [
+        "new in style, not old",
+        "the most good of all",
+        "kind and easy to talk to",
+        "needed or valuable"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: She lives in a modern flat near the metro."
+      }
+    },
+    {
+      "id": "opinion.x.63",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.tall"
+      ],
+      "prompt": {
+        "en": "What does 'tall' mean?"
+      },
+      "options": [
+        "kind and easy to talk to",
+        "helpful, good to use",
+        "high, bigger than usual in height",
+        "with little or no noise"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Example: My brother is tall and thin."
+      }
+    },
+    {
+      "id": "opinion.x.64",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.important"
+      ],
+      "prompt": {
+        "en": "What does 'important' mean?"
+      },
+      "options": [
+        "high, bigger than usual in height",
+        "needed or valuable",
+        "not interesting, makes you tired",
+        "what you think about something"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Example: Sleep is important for students."
+      }
+    },
+    {
+      "id": "opinion.x.65",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.useful"
+      ],
+      "prompt": {
+        "en": "What does 'useful' mean?"
+      },
+      "options": [
+        "helpful, good to use",
+        "liked more than all others",
+        "the part of a picture behind the main thing",
+        "kind and easy to talk to"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: A good dictionary is very useful."
+      }
+    },
+    {
+      "id": "opinion.x.66",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.better"
+      ],
+      "prompt": {
+        "en": "What does 'better' mean?"
+      },
+      "options": [
+        "full of people",
+        "kind and easy to talk to",
+        "new in style, not old",
+        "more good than something else"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Example: The second phone is better than the first."
+      }
+    },
+    {
+      "id": "opinion.x.67",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.worse"
+      ],
+      "prompt": {
+        "en": "What does 'worse' mean?"
+      },
+      "options": [
+        "not dirty",
+        "the part of a picture behind the main thing",
+        "the most good of all",
+        "more bad than something else"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Example: The traffic is worse in the rainy season."
+      }
+    },
+    {
+      "id": "opinion.x.68",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.best"
+      ],
+      "prompt": {
+        "en": "What does 'best' mean?"
+      },
+      "options": [
+        "more bad than something else",
+        "the part of a picture behind the main thing",
+        "the most good of all",
+        "needed or valuable"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Example: This is the best dhaba on the highway."
+      }
+    },
+    {
+      "id": "opinion.x.69",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.prefer"
+      ],
+      "prompt": {
+        "en": "What does 'prefer' mean?"
+      },
+      "options": [
+        "to like one thing more than another",
+        "with a lot of loud sound",
+        "with little or no noise",
+        "what you think about something"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: I prefer tea to coffee."
+      }
+    },
+    {
+      "id": "opinion.x.70",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.agree"
+      ],
+      "prompt": {
+        "en": "What does 'agree' mean?"
+      },
+      "options": [
+        "needed or valuable",
+        "the answer to why",
+        "more bad than something else",
+        "to have the same opinion"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Example: I agree with you about the film."
+      }
+    },
+    {
+      "id": "opinion.x.71",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.disagree"
+      ],
+      "prompt": {
+        "en": "What does 'disagree' mean?"
+      },
+      "options": [
+        "something that shows what you mean",
+        "helpful, good to use",
+        "to like one thing more than another",
+        "to have a different opinion"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Example: I disagree, but I understand your point."
+      }
+    },
+    {
+      "id": "opinion.x.72",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.opinion"
+      ],
+      "prompt": {
+        "en": "What does 'opinion' mean?"
+      },
+      "options": [
+        "more good than something else",
+        "the part of a picture behind the main thing",
+        "helpful, good to use",
+        "what you think about something"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Example: Everyone has a different opinion about this film."
+      }
+    },
+    {
+      "id": "opinion.x.73",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.reason"
+      ],
+      "prompt": {
+        "en": "What does 'reason' mean?"
+      },
+      "options": [
+        "very nice to look at",
+        "new in style, not old",
+        "helpful, good to use",
+        "the answer to why"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Example: Give me one reason for your choice."
+      }
+    },
+    {
+      "id": "opinion.x.74",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.example"
+      ],
+      "prompt": {
+        "en": "What does 'example' mean?"
+      },
+      "options": [
+        "something that shows what you mean",
+        "kind and easy to talk to",
+        "very nice to look at",
+        "needed or valuable"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: Can you give an example?"
+      }
+    },
+    {
+      "id": "opinion.x.75",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.background"
+      ],
+      "prompt": {
+        "en": "What does 'background' mean?"
+      },
+      "options": [
+        "high, bigger than usual in height",
+        "something that shows what you mean",
+        "the most good of all",
+        "the part of a picture behind the main thing"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Example: There are mountains in the background of the photo."
+      }
+    },
+    {
+      "id": "opinion.x.76",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.favourite"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "Cricket is my ___ sport.",
+      "options": [
+        "favourite",
+        "crowded",
+        "tall",
+        "clean"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'favourite' fits because it means liked more than all others."
+      }
+    },
+    {
+      "id": "opinion.x.77",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.boring"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "I found the speech ___.",
+      "options": [
+        "boring",
+        "heavy",
+        "cheap",
+        "tall"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'boring' fits because it means not interesting, makes you tired."
+      }
+    },
+    {
+      "id": "opinion.x.78",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.friendly"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "My new neighbour is very ___.",
+      "options": [
+        "heavy",
+        "round",
+        "sweet",
+        "friendly"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "'friendly' fits because it means kind and easy to talk to."
+      }
+    },
+    {
+      "id": "opinion.x.79",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.crowded"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "The train was ___ on Monday morning.",
+      "options": [
+        "heavy",
+        "round",
+        "tasty",
+        "crowded"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "'crowded' fits because it means full of people."
+      }
+    },
+    {
+      "id": "opinion.x.80",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "opinion.v.agree"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "I ___ with you about the film.",
+      "options": [
+        "prefer",
+        "order",
+        "agree",
+        "cancel"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'agree' fits because it means to have the same opinion."
+      }
+    },
+    {
+      "id": "opinion.x.81",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "I like biryani ___ it is tasty.",
+      "options": [
+        "because",
+        "so",
+        "but"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Because gives the reason.",
+        "hi": "because कारण बताता है।"
+      }
+    },
+    {
+      "id": "opinion.x.82",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "She has a ___ house.",
+      "options": [
+        "small",
+        "smally",
+        "smaller than"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The adjective small comes before the noun."
+      }
+    },
+    {
+      "id": "opinion.x.83",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "There ___ a temple near my house.",
+      "options": [
+        "is",
+        "are",
+        "am"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "One temple: there is."
+      }
+    },
+    {
+      "id": "opinion.x.84",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "I ___ with you. That is a good idea.",
+      "options": [
+        "agree",
+        "agrees",
+        "am agree"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Say I agree, without am."
+      }
+    },
+    {
+      "id": "opinion.x.85",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "My brother ___ tired after work.",
+      "options": [
+        "looks",
+        "look",
+        "looking"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "My brother is he, so use looks."
+      }
+    },
+    {
+      "id": "opinion.x.86",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "There ___ many shops on this road.",
+      "options": [
+        "are",
+        "is",
+        "be"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Shops is plural, so use there are."
+      }
+    },
+    {
+      "id": "opinion.x.87",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "I prefer tea ___ coffee.",
+      "options": [
+        "to",
+        "than",
+        "from"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "We say prefer something to something."
+      }
+    },
+    {
+      "id": "opinion.x.88",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "A scooter is ___ than a car.",
+      "options": [
+        "cheaper",
+        "cheap",
+        "more cheap"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Add -er to cheap and use than."
+      }
+    },
+    {
+      "id": "opinion.x.89",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "I'd rather ___ than take a crowded bus.",
+      "options": [
+        "walk",
+        "to walk",
+        "walking"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "After would rather, use the base verb."
+      }
+    },
+    {
+      "id": "opinion.x.90",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "This is the ___ dhaba on the highway.",
+      "options": [
+        "best",
+        "better",
+        "most good"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use the best for the top one."
+      }
+    },
+    {
+      "id": "opinion.x.91",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "The metro is ___ comfortable than the bus.",
+      "options": [
+        "more",
+        "most",
+        "very"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Long adjectives use more... than."
+      }
+    },
+    {
+      "id": "opinion.x.92",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "That's a good point, ___ I still prefer the beach.",
+      "options": [
+        "but",
+        "because",
+        "so"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "But shows a different view."
+      }
+    },
+    {
+      "id": "opinion.x.93",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "She",
+        "small,",
+        "quiet",
+        "has",
+        "house",
+        "a"
+      ],
+      "answer": [
+        0,
+        3,
+        5,
+        1,
+        2,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: She has a small, quiet house."
+      }
+    },
+    {
+      "id": "opinion.x.94",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "temple",
+        "a",
+        "beautiful",
+        "I",
+        "old",
+        "saw"
+      ],
+      "answer": [
+        3,
+        5,
+        1,
+        2,
+        4,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: I saw a beautiful old temple."
+      }
+    },
+    {
+      "id": "opinion.x.95",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "is",
+        "a",
+        "friendly",
+        "man",
+        "He",
+        "tall,"
+      ],
+      "answer": [
+        4,
+        0,
+        1,
+        5,
+        2,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: He is a tall, friendly man."
+      }
+    },
+    {
+      "id": "opinion.x.96",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "looks",
+        "today",
+        "market",
+        "crowded",
+        "The",
+        "old"
+      ],
+      "answer": [
+        4,
+        5,
+        2,
+        0,
+        3,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: The old market looks crowded today."
+      }
+    },
+    {
+      "id": "opinion.x.97",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "but",
+        "friendly,",
+        "seems",
+        "a",
+        "shy",
+        "little",
+        "He"
+      ],
+      "answer": [
+        6,
+        2,
+        1,
+        0,
+        3,
+        5,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: He seems friendly, but a little shy."
+      }
+    },
+    {
+      "id": "opinion.x.98",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "this",
+        "on",
+        "road",
+        "small",
+        "are",
+        "There",
+        "many",
+        "shops"
+      ],
+      "answer": [
+        5,
+        4,
+        6,
+        3,
+        7,
+        1,
+        0,
+        2
+      ],
+      "explain": {
+        "en": "Correct sentence: There are many small shops on this road."
+      }
+    },
+    {
+      "id": "opinion.x.99",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "in",
+        "In",
+        "the",
+        "the",
+        "photo,",
+        "front",
+        "a",
+        "of",
+        "bus",
+        "is",
+        "boy",
+        "there"
+      ],
+      "answer": [
+        1,
+        2,
+        4,
+        11,
+        9,
+        6,
+        10,
+        0,
+        5,
+        7,
+        3,
+        8
+      ],
+      "explain": {
+        "en": "Correct sentence: In the photo, there is a boy in front of the bus."
+      }
+    },
+    {
+      "id": "opinion.x.100",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "more",
+        "for",
+        "jobs",
+        "think",
+        "are",
+        "cities",
+        "are",
+        "because",
+        "I",
+        "better",
+        "people",
+        "there",
+        "young"
+      ],
+      "answer": [
+        8,
+        3,
+        5,
+        4,
+        9,
+        1,
+        12,
+        10,
+        7,
+        11,
+        6,
+        0,
+        2
+      ],
+      "explain": {
+        "en": "Correct sentence: I think cities are better for young people because there are more jobs."
+      }
+    },
+    {
+      "id": "opinion.x.101",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "quiet,",
+        "are",
+        "is",
+        "few",
+        "there",
+        "village",
+        "hospitals",
+        "The",
+        "but"
+      ],
+      "answer": [
+        7,
+        5,
+        2,
+        0,
+        8,
+        4,
+        1,
+        3,
+        6
+      ],
+      "explain": {
+        "en": "Correct sentence: The village is quiet, but there are few hospitals."
+      }
+    },
+    {
+      "id": "opinion.x.102",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "last",
+        "exciting.",
+        "match",
+        "can",
+        "Cricket",
+        "example,",
+        "over",
+        "change",
+        "is",
+        "the",
+        "For",
+        "the"
+      ],
+      "answer": [
+        4,
+        8,
+        1,
+        10,
+        5,
+        9,
+        0,
+        6,
+        3,
+        7,
+        11,
+        2
+      ],
+      "explain": {
+        "en": "Correct sentence: Cricket is exciting. For example, the last over can change the match."
+      }
+    },
+    {
+      "id": "opinion.x.103",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "chai",
+        "prefer",
+        "I",
+        "to",
+        "coffee"
+      ],
+      "answer": [
+        2,
+        1,
+        0,
+        3,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: I prefer chai to coffee."
+      }
+    },
+    {
+      "id": "opinion.x.104",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "opinion.v.favourite"
+      ],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "favourite",
+        "sport",
+        "Cricket",
+        "is",
+        "my"
+      ],
+      "answer": [
+        2,
+        3,
+        4,
+        0,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: Cricket is my favourite sport."
+      }
+    },
+    {
+      "id": "opinion.x.105",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "opinion.v.favourite"
+      ],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "favourite",
+        "What",
+        "festival",
+        "your",
+        "is"
+      ],
+      "answer": [
+        1,
+        4,
+        3,
+        0,
+        2
+      ],
+      "explain": {
+        "en": "Correct sentence: What is your favourite festival?"
+      }
+    },
+    {
+      "id": "opinion.x.106",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "opinion.v.interesting"
+      ],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "The",
+        "film",
+        "was",
+        "interesting",
+        "really"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        4,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: The film was really interesting."
+      }
+    },
+    {
+      "id": "opinion.x.107",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "opinion.v.boring"
+      ],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "the",
+        "boring",
+        "speech",
+        "I",
+        "found"
+      ],
+      "answer": [
+        3,
+        4,
+        0,
+        2,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: I found the speech boring."
+      }
+    },
+    {
+      "id": "opinion.x.108",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What does the speaker think?"
+      },
+      "audio": "I think the food was very good.",
+      "options": [
+        "The food was good",
+        "The food was bad",
+        "The food was cold"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "I think... gives an opinion."
+      }
+    },
+    {
+      "id": "opinion.x.109",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What is she like?"
+      },
+      "audio": "She is tall and friendly.",
+      "options": [
+        "Tall and friendly",
+        "Short and quiet",
+        "Tall and shy"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says tall and friendly."
+      }
+    },
+    {
+      "id": "opinion.x.110",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Why does the speaker prefer the train?"
+      },
+      "audio": "I prefer the train to the bus because it is faster.",
+      "options": [
+        "It is faster",
+        "It is cheaper",
+        "It is closer"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Because gives the reason."
+      }
+    },
+    {
+      "id": "opinion.x.111",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What does the speaker think?"
+      },
+      "audio": "I don't agree. I think the first phone is better.",
+      "options": [
+        "The first phone is better",
+        "They agree",
+        "Both phones are bad"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "I don't agree shows a different view."
+      }
+    },
+    {
+      "id": "opinion.x.112",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What is the problem with the flat?"
+      },
+      "audio": "On the one hand the flat is big. On the other hand it is very far from my office.",
+      "options": [
+        "It is far from the office",
+        "It is small",
+        "It is noisy"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "On the other hand introduces the second side."
+      }
+    },
+    {
+      "id": "opinion.x.113",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What did the speaker decide?"
+      },
+      "audio": "I've decided to take the second flat because it is near the metro.",
+      "options": [
+        "To take the second flat",
+        "To take the first flat",
+        "To wait"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "I've decided shows the final choice."
+      }
+    },
+    {
+      "id": "opinion.x.114",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "opinion.l.film_disagree",
+      "audio": "Did you like the film last night? Yes, I loved it. I think the story was interesting and the songs were beautiful. Really? I don't agree. I found it a little boring in the middle. That's a good point, but the ending was great. What do you think about the actor? I think he was good. I liked him more than the film. Fair enough. Let us watch another film next week.",
+      "prompt": {
+        "en": "Who liked the film?"
+      },
+      "options": [
+        "Speaker B",
+        "Speaker A",
+        "Both of them equally"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Two friends disagree about a film' and check the answer."
+      }
+    },
+    {
+      "id": "opinion.x.115",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "opinion.l.film_disagree",
+      "audio": "Did you like the film last night? Yes, I loved it. I think the story was interesting and the songs were beautiful. Really? I don't agree. I found it a little boring in the middle. That's a good point, but the ending was great. What do you think about the actor? I think he was good. I liked him more than the film. Fair enough. Let us watch another film next week.",
+      "prompt": {
+        "en": "Why does A not like the film completely?"
+      },
+      "options": [
+        "It was boring in the middle",
+        "The songs were bad",
+        "The actor was bad"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Two friends disagree about a film' and check the answer."
+      }
+    },
+    {
+      "id": "opinion.x.116",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "opinion.l.film_disagree",
+      "audio": "Did you like the film last night? Yes, I loved it. I think the story was interesting and the songs were beautiful. Really? I don't agree. I found it a little boring in the middle. That's a good point, but the ending was great. What do you think about the actor? I think he was good. I liked him more than the film. Fair enough. Let us watch another film next week.",
+      "prompt": {
+        "en": "What do they decide at the end?"
+      },
+      "options": [
+        "To watch another film next week",
+        "To watch the same film again",
+        "To stop going to films"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Two friends disagree about a film' and check the answer."
+      }
+    },
+    {
+      "id": "opinion.x.117",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "opinion.l.holiday_choice",
+      "audio": "Let us decide on the holiday. I prefer the mountains to the beach. Why? I think the beach is more fun because we can swim. The mountains are quieter and cleaner. And the weather is cooler. On the one hand, you are right. On the other hand, the hotel at the beach is cheaper. Hmm. That is true. Let me check the prices.",
+      "prompt": {
+        "en": "What does A prefer?"
+      },
+      "options": [
+        "The mountains",
+        "The beach",
+        "A city"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Choosing a holiday place' and check the answer."
+      }
+    },
+    {
+      "id": "opinion.x.118",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "opinion.l.holiday_choice",
+      "audio": "Let us decide on the holiday. I prefer the mountains to the beach. Why? I think the beach is more fun because we can swim. The mountains are quieter and cleaner. And the weather is cooler. On the one hand, you are right. On the other hand, the hotel at the beach is cheaper. Hmm. That is true. Let me check the prices.",
+      "prompt": {
+        "en": "Why does B like the beach?"
+      },
+      "options": [
+        "They can swim",
+        "It is quiet",
+        "It is cool"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Choosing a holiday place' and check the answer."
+      }
+    },
+    {
+      "id": "opinion.x.119",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "opinion.l.holiday_choice",
+      "audio": "Let us decide on the holiday. I prefer the mountains to the beach. Why? I think the beach is more fun because we can swim. The mountains are quieter and cleaner. And the weather is cooler. On the one hand, you are right. On the other hand, the hotel at the beach is cheaper. Hmm. That is true. Let me check the prices.",
+      "prompt": {
+        "en": "What point does B make for the beach?"
+      },
+      "options": [
+        "The hotel is cheaper",
+        "The food is better",
+        "It is closer"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Choosing a holiday place' and check the answer."
+      }
+    },
+    {
+      "id": "opinion.x.120",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "opinion.l.compare_flats",
+      "audio": "I saw two flats today. The first is bigger, but it is further from my office. And the second one? It is smaller and more expensive, but it is near the metro. The area is very quiet. What is the rent? The first is twelve thousand and the second is fifteen thousand. So which one will you take? I have decided to take the second one. I will save time every day.",
+      "prompt": {
+        "en": "Which flat is bigger?"
+      },
+      "options": [
+        "The first one",
+        "The second one",
+        "They are the same"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Comparing two flats' and check the answer."
+      }
+    },
+    {
+      "id": "opinion.x.121",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "opinion.l.compare_flats",
+      "audio": "I saw two flats today. The first is bigger, but it is further from my office. And the second one? It is smaller and more expensive, but it is near the metro. The area is very quiet. What is the rent? The first is twelve thousand and the second is fifteen thousand. So which one will you take? I have decided to take the second one. I will save time every day.",
+      "prompt": {
+        "en": "What is good about the second flat?"
+      },
+      "options": [
+        "It is near the metro",
+        "It is cheaper",
+        "It is bigger"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Comparing two flats' and check the answer."
+      }
+    },
+    {
+      "id": "opinion.x.122",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "opinion.l.compare_flats",
+      "audio": "I saw two flats today. The first is bigger, but it is further from my office. And the second one? It is smaller and more expensive, but it is near the metro. The area is very quiet. What is the rent? The first is twelve thousand and the second is fifteen thousand. So which one will you take? I have decided to take the second one. I will save time every day.",
+      "prompt": {
+        "en": "Why does A choose the second flat?"
+      },
+      "options": [
+        "To save time every day",
+        "Because it is cheaper",
+        "Because friends live there"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Comparing two flats' and check the answer."
+      }
+    },
+    {
+      "id": "opinion.x.123",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "opinion.l.describe_friend",
+      "audio": "Excuse me, I cannot find my friend. Can you help me? Of course. What does she look like? She is tall, with long black hair. She is wearing a yellow kurta. Does she have a bag? Yes, a small blue bag. She looks friendly and always smiles. I think I saw her near the main gate. Please come with me.",
+      "prompt": {
+        "en": "What colour is the kurta?"
+      },
+      "options": [
+        "Yellow",
+        "Blue",
+        "Black"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Describing a lost friend to a security guard' and check the answer."
+      }
+    },
+    {
+      "id": "opinion.x.124",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "opinion.l.describe_friend",
+      "audio": "Excuse me, I cannot find my friend. Can you help me? Of course. What does she look like? She is tall, with long black hair. She is wearing a yellow kurta. Does she have a bag? Yes, a small blue bag. She looks friendly and always smiles. I think I saw her near the main gate. Please come with me.",
+      "prompt": {
+        "en": "What does her bag look like?"
+      },
+      "options": [
+        "Small and blue",
+        "Big and black",
+        "Small and red"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Describing a lost friend to a security guard' and check the answer."
+      }
+    },
+    {
+      "id": "opinion.x.125",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "opinion.l.describe_friend",
+      "audio": "Excuse me, I cannot find my friend. Can you help me? Of course. What does she look like? She is tall, with long black hair. She is wearing a yellow kurta. Does she have a bag? Yes, a small blue bag. She looks friendly and always smiles. I think I saw her near the main gate. Please come with me.",
+      "prompt": {
+        "en": "Where did the guard see her?"
+      },
+      "options": [
+        "Near the main gate",
+        "In the market",
+        "At the bus stop"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Describing a lost friend to a security guard' and check the answer."
+      }
+    },
+    {
+      "id": "opinion.x.126",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "opinion.l.city_or_village",
+      "audio": "I think the city is better. There are more jobs, schools and hospitals. I agree, but the city is crowded and noisy. In my opinion, the village is better for family life. Why do you think so? The air is cleaner. For example, my children can play outside safely. That is a good point, but young people need more chances. I would rather live in the city for ten years.",
+      "prompt": {
+        "en": "Who prefers the village?"
+      },
+      "options": [
+        "Speaker B",
+        "Speaker A",
+        "Neither"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Opinions on city and village life' and check the answer."
+      }
+    },
+    {
+      "id": "opinion.x.127",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "opinion.l.city_or_village",
+      "audio": "I think the city is better. There are more jobs, schools and hospitals. I agree, but the city is crowded and noisy. In my opinion, the village is better for family life. Why do you think so? The air is cleaner. For example, my children can play outside safely. That is a good point, but young people need more chances. I would rather live in the city for ten years.",
+      "prompt": {
+        "en": "What example does B give?"
+      },
+      "options": [
+        "Children can play outside safely",
+        "There are many jobs",
+        "The roads are wide"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Opinions on city and village life' and check the answer."
+      }
+    },
+    {
+      "id": "opinion.x.128",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "opinion.l.city_or_village",
+      "audio": "I think the city is better. There are more jobs, schools and hospitals. I agree, but the city is crowded and noisy. In my opinion, the village is better for family life. Why do you think so? The air is cleaner. For example, my children can play outside safely. That is a good point, but young people need more chances. I would rather live in the city for ten years.",
+      "prompt": {
+        "en": "Why does A prefer the city?"
+      },
+      "options": [
+        "Young people get more chances",
+        "It is cheaper",
+        "It is quieter"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Opinions on city and village life' and check the answer."
+      }
+    },
+    {
+      "id": "opinion.x.129",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "opinion.l.describe_hometown",
+      "audio": "My hometown is a small city near a river. It is quiet and clean. In the centre there is an old fort. In front of the fort there is a big market. The market is crowded in the evening, but the food is delicious. The people are friendly. I think it is the best place to grow up.",
+      "prompt": {
+        "en": "What is the hometown near?"
+      },
+      "options": [
+        "A river",
+        "A mountain",
+        "The sea"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A person describes their hometown' and check the answer."
+      }
+    },
+    {
+      "id": "opinion.x.130",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "opinion.l.describe_hometown",
+      "audio": "My hometown is a small city near a river. It is quiet and clean. In the centre there is an old fort. In front of the fort there is a big market. The market is crowded in the evening, but the food is delicious. The people are friendly. I think it is the best place to grow up.",
+      "prompt": {
+        "en": "What is in front of the fort?"
+      },
+      "options": [
+        "A big market",
+        "A school",
+        "A park"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A person describes their hometown' and check the answer."
+      }
+    },
+    {
+      "id": "opinion.x.131",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "opinion.l.describe_hometown",
+      "audio": "My hometown is a small city near a river. It is quiet and clean. In the centre there is an old fort. In front of the fort there is a big market. The market is crowded in the evening, but the food is delicious. The people are friendly. I think it is the best place to grow up.",
+      "prompt": {
+        "en": "What is the speaker's opinion?"
+      },
+      "options": [
+        "It is the best place to grow up",
+        "It is too noisy",
+        "It is too small"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A person describes their hometown' and check the answer."
+      }
+    },
+    {
+      "id": "opinion.x.132",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "opinion.v.example"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Can you give an example?",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "opinion.x.133",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "opinion.v.interesting"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "The film was really interesting.",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "opinion.x.134",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "opinion.v.favourite"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "What is your favourite festival?",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "opinion.x.135",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "opinion.v.useful"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "A good dictionary is very useful.",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "opinion.x.136",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "opinion.v.clean"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Their house is always clean.",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "opinion.x.137",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "opinion.ph.he_looks"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "She looks very happy today.",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "opinion.x.138",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "opinion.v.prefer"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I prefer tea to coffee.",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "opinion.x.139",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "opinion.v.favourite"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Cricket is my favourite sport.",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "opinion.x.140",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "opinion.ph.ive_decided"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I've decided to take the cheaper phone.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "opinion.x.141",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "opinion.v.crowded"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "The train was crowded on Monday morning.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "opinion.x.142",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "opinion.ph.what_think"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I like this plan. What do you think?",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "opinion.x.143",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "opinion.ph.i_think"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I think this restaurant is too noisy.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "opinion.x.144",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "opinion.v.agree"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I agree with you about the film.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "opinion.x.145",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "opinion.v.disagree"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I disagree, but I understand your point.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "opinion.x.146",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "opinion.ph.like_because"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I like Mumbai because it never sleeps.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "opinion.x.147",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "opinion.v.reason"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Give me one reason for your choice.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "opinion.x.148",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "opinion.ph.good_point_but"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "That's a good point, but the train is cheaper.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "opinion.x.149",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "opinion.v.background"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "There are mountains in the background of the photo.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "opinion.x.150",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "opinion.ph.i_agree"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "You said the food was great, and I agree.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "opinion.x.151",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "opinion.ph.there_is_front"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "There is a small garden in front of the house.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "opinion.x.152",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "opinion.ph.id_rather"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I'd rather stay at home than go out in the rain.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "opinion.x.153",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "opinion.ph.in_photo_see"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "In the photo, I can see two children and a dog.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "opinion.x.154",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "opinion.ph.for_example"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Cities have many jobs. For example, my cousin found work in a week.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "opinion.x.155",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "opinion.ph.on_one_hand"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "On the one hand, the flat is cheap. On the other hand, it is far.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    }
+  ]
+}

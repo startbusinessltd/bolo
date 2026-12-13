@@ -1,0 +1,4529 @@
+{
+  "schema": "bolo.unit/1",
+  "version": 1,
+  "lang": "en",
+  "code": "PHONE",
+  "status": "draft",
+  "levelBand": "A2",
+  "title": {
+    "en": "Phone calls, invitations and plans",
+    "hi": "फ़ोन कॉल, निमंत्रण और योजनाएँ"
+  },
+  "canDo": {
+    "en": "I can make and answer a short phone call, invite someone, accept or politely refuse, and leave or understand a simple message.",
+    "hi": "मैं छोटा फ़ोन कॉल कर और उठा सकता/सकती हूँ, किसी को बुला सकता/सकती हूँ, विनम्रता से हाँ या ना कह सकता/सकती हूँ और सरल संदेश छोड़ या समझ सकता/सकती हूँ।"
+  },
+  "sets": [
+    {
+      "key": "core",
+      "title": {
+        "en": "Calls, invitations and plans",
+        "hi": "कॉल, निमंत्रण और योजनाएँ"
+      },
+      "itemIds": [
+        "phone.v.call",
+        "phone.v.message",
+        "phone.v.voicemail",
+        "phone.v.invite",
+        "phone.v.free",
+        "phone.v.busy",
+        "phone.v.meet",
+        "phone.v.plan",
+        "phone.v.appointment",
+        "phone.v.cancel",
+        "phone.v.number",
+        "phone.v.network",
+        "phone.v.weekend",
+        "phone.v.late",
+        "phone.ph.are_you_free",
+        "phone.ph.lets_meet",
+        "phone.ph.sorry_cant",
+        "phone.ph.how_about",
+        "phone.ph.leave_message",
+        "phone.ph.hold_on",
+        "phone.ph.who_calling",
+        "phone.ph.speaking",
+        "phone.ph.speak_to",
+        "phone.ph.call_back",
+        "phone.ph.cant_hear",
+        "phone.ph.repeat_please",
+        "phone.ph.see_you_then",
+        "phone.ph.running_late"
+      ],
+      "patternIds": [
+        "phone.p.suggestions",
+        "phone.p.can_cant",
+        "phone.p.phone_requests",
+        "phone.p.time_prepositions"
+      ]
+    },
+    {
+      "key": "appointments",
+      "title": {
+        "en": "Booking and changing appointments by phone",
+        "hi": "फ़ोन पर अपॉइंटमेंट लेना और बदलना"
+      },
+      "itemIds": [
+        "phone.v.appointment",
+        "phone.v.cancel",
+        "phone.v.busy",
+        "phone.v.free",
+        "phone.v.late",
+        "phone.v.call",
+        "phone.v.number",
+        "phone.ph.are_you_free",
+        "phone.ph.how_about",
+        "phone.ph.speak_to",
+        "phone.ph.who_calling",
+        "phone.ph.speaking",
+        "phone.ph.repeat_please",
+        "phone.ph.see_you_then",
+        "phone.ph.running_late"
+      ],
+      "patternIds": [
+        "phone.p.time_prepositions",
+        "phone.p.phone_requests"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "phone.v.call",
+      "type": "word",
+      "text": "call",
+      "pos": "verb",
+      "gloss": "to phone someone",
+      "meanings": {
+        "hi": "फ़ोन करना, कॉल करना"
+      },
+      "examples": [
+        {
+          "text": "I will call you after dinner.",
+          "meanings": {
+            "hi": "मैं खाने के बाद आपको फ़ोन करूँगा।"
+          }
+        },
+        {
+          "text": "Can you call me tomorrow morning?",
+          "meanings": {
+            "hi": "क्या आप कल सुबह मुझे फ़ोन कर सकते हैं?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "phone.v.message",
+      "type": "word",
+      "text": "message",
+      "pos": "noun",
+      "gloss": "words you send or leave for someone",
+      "meanings": {
+        "hi": "संदेश, मैसेज"
+      },
+      "examples": [
+        {
+          "text": "I sent you a message this morning.",
+          "meanings": {
+            "hi": "मैंने आपको आज सुबह संदेश भेजा था।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "phone.v.voicemail",
+      "type": "word",
+      "text": "voicemail",
+      "pos": "noun",
+      "gloss": "a spoken message left on a phone",
+      "meanings": {
+        "hi": "वॉइसमेल, रिकॉर्ड किया संदेश"
+      },
+      "examples": [
+        {
+          "text": "She left a voicemail about the meeting.",
+          "meanings": {
+            "hi": "उसने मीटिंग के बारे में वॉइसमेल छोड़ा।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "phone.v.invite",
+      "type": "word",
+      "text": "invite",
+      "pos": "verb",
+      "gloss": "to ask someone to come to an event",
+      "meanings": {
+        "hi": "बुलाना, न्योता देना"
+      },
+      "examples": [
+        {
+          "text": "I want to invite you to my brother's wedding.",
+          "meanings": {
+            "hi": "मैं आपको अपने भाई की शादी में बुलाना चाहता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "phone.v.free",
+      "type": "word",
+      "text": "free",
+      "pos": "adjective",
+      "gloss": "not busy, with time to spare",
+      "meanings": {
+        "hi": "खाली, फ़ुर्सत में"
+      },
+      "examples": [
+        {
+          "text": "Are you free on Sunday afternoon?",
+          "meanings": {
+            "hi": "क्या आप रविवार दोपहर को खाली हैं?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "phone.v.busy",
+      "type": "word",
+      "text": "busy",
+      "pos": "adjective",
+      "gloss": "having a lot to do",
+      "meanings": {
+        "hi": "व्यस्त"
+      },
+      "examples": [
+        {
+          "text": "Sorry, I am busy until six.",
+          "meanings": {
+            "hi": "माफ़ कीजिए, मैं छह बजे तक व्यस्त हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "phone.v.meet",
+      "type": "word",
+      "text": "meet",
+      "pos": "verb",
+      "gloss": "to come together with someone",
+      "meanings": {
+        "hi": "मिलना"
+      },
+      "examples": [
+        {
+          "text": "Let's meet at the metro station.",
+          "meanings": {
+            "hi": "चलिए मेट्रो स्टेशन पर मिलते हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "phone.v.plan",
+      "type": "word",
+      "text": "plan",
+      "pos": "noun",
+      "gloss": "an idea of what you will do",
+      "meanings": {
+        "hi": "योजना, कार्यक्रम"
+      },
+      "examples": [
+        {
+          "text": "What is your plan for Saturday?",
+          "meanings": {
+            "hi": "शनिवार के लिए आपका क्या कार्यक्रम है?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "phone.v.appointment",
+      "type": "word",
+      "text": "appointment",
+      "pos": "noun",
+      "gloss": "a fixed time to meet someone like a doctor",
+      "meanings": {
+        "hi": "अपॉइंटमेंट, तय समय"
+      },
+      "examples": [
+        {
+          "text": "I have an appointment at the bank at ten.",
+          "meanings": {
+            "hi": "दस बजे बैंक में मेरा अपॉइंटमेंट है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "phone.v.cancel",
+      "type": "word",
+      "text": "cancel",
+      "pos": "verb",
+      "gloss": "to say that a plan will not happen",
+      "meanings": {
+        "hi": "रद्द करना"
+      },
+      "examples": [
+        {
+          "text": "I have to cancel our meeting today.",
+          "meanings": {
+            "hi": "मुझे आज हमारी मीटिंग रद्द करनी पड़ेगी।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "phone.v.number",
+      "type": "word",
+      "text": "number",
+      "pos": "noun",
+      "gloss": "the digits you press to call someone",
+      "meanings": {
+        "hi": "नंबर"
+      },
+      "examples": [
+        {
+          "text": "Can you give me your number?",
+          "meanings": {
+            "hi": "क्या आप मुझे अपना नंबर दे सकते हैं?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "phone.v.network",
+      "type": "word",
+      "text": "network",
+      "pos": "noun",
+      "gloss": "the phone signal in a place",
+      "meanings": {
+        "hi": "नेटवर्क"
+      },
+      "examples": [
+        {
+          "text": "The network is very weak in this building.",
+          "meanings": {
+            "hi": "इस इमारत में नेटवर्क बहुत कमज़ोर है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "phone.v.weekend",
+      "type": "word",
+      "text": "weekend",
+      "pos": "noun",
+      "gloss": "Saturday and Sunday",
+      "meanings": {
+        "hi": "सप्ताहांत, शनिवार-रविवार"
+      },
+      "examples": [
+        {
+          "text": "What are you doing this weekend?",
+          "meanings": {
+            "hi": "आप इस सप्ताहांत क्या कर रहे हैं?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "phone.v.late",
+      "type": "word",
+      "text": "late",
+      "pos": "adjective",
+      "gloss": "after the right time",
+      "meanings": {
+        "hi": "देर से, लेट"
+      },
+      "examples": [
+        {
+          "text": "Sorry, I am late. The bus is slow.",
+          "meanings": {
+            "hi": "माफ़ कीजिए, मुझे देर हो गई। बस धीमी है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "phone.ph.are_you_free",
+      "type": "phrase",
+      "text": "Are you free on ___?",
+      "pos": "phrase",
+      "gloss": "ask if someone has time on a day",
+      "meanings": {
+        "hi": "क्या आप ___ को खाली हैं?"
+      },
+      "examples": [
+        {
+          "text": "Are you free on Saturday evening?",
+          "meanings": {
+            "hi": "क्या आप शनिवार शाम को खाली हैं?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "phone.ph.lets_meet",
+      "type": "phrase",
+      "text": "Let's meet at ___.",
+      "pos": "phrase",
+      "gloss": "suggest a place or time to meet",
+      "meanings": {
+        "hi": "चलिए ___ पर मिलते हैं।"
+      },
+      "examples": [
+        {
+          "text": "Let's meet at five o'clock at the coffee shop.",
+          "meanings": {
+            "hi": "चलिए शाम पाँच बजे कॉफ़ी शॉप पर मिलते हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "phone.ph.sorry_cant",
+      "type": "phrase",
+      "text": "Sorry, I can't.",
+      "pos": "phrase",
+      "gloss": "refuse an invitation politely",
+      "meanings": {
+        "hi": "माफ़ कीजिए, मैं नहीं आ पाऊँगा/पाऊँगी।"
+      },
+      "examples": [
+        {
+          "text": "Sorry, I can't come on Friday. I have work.",
+          "meanings": {
+            "hi": "माफ़ कीजिए, मैं शुक्रवार को नहीं आ पाऊँगा। मुझे काम है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "phone.ph.how_about",
+      "type": "phrase",
+      "text": "How about ___?",
+      "pos": "phrase",
+      "gloss": "suggest another idea or time",
+      "meanings": {
+        "hi": "___ कैसा रहेगा?"
+      },
+      "examples": [
+        {
+          "text": "How about Sunday morning instead?",
+          "meanings": {
+            "hi": "इसके बजाय रविवार सुबह कैसा रहेगा?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "phone.ph.leave_message",
+      "type": "phrase",
+      "text": "Can I leave a message?",
+      "pos": "phrase",
+      "gloss": "ask to leave a message for someone",
+      "meanings": {
+        "hi": "क्या मैं संदेश छोड़ सकता/सकती हूँ?"
+      },
+      "examples": [
+        {
+          "text": "He is not here. Can I leave a message?",
+          "meanings": {
+            "hi": "वे यहाँ नहीं हैं। क्या मैं संदेश छोड़ सकता हूँ?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "phone.ph.hold_on",
+      "type": "phrase",
+      "text": "Hold on, please.",
+      "pos": "phrase",
+      "gloss": "ask someone to wait on the phone",
+      "meanings": {
+        "hi": "कृपया रुकिए, लाइन पर रहिए।"
+      },
+      "examples": [
+        {
+          "text": "Hold on, please. I will call him.",
+          "meanings": {
+            "hi": "कृपया रुकिए। मैं उन्हें बुलाता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "phone.ph.who_calling",
+      "type": "phrase",
+      "text": "Who is calling, please?",
+      "pos": "phrase",
+      "gloss": "ask the name of the caller",
+      "meanings": {
+        "hi": "कौन बोल रहा है, कृपया?"
+      },
+      "examples": [
+        {
+          "text": "Hello? Who is calling, please?",
+          "meanings": {
+            "hi": "हैलो? कौन बोल रहा है, कृपया?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "phone.ph.speaking",
+      "type": "phrase",
+      "text": "This is ___ speaking.",
+      "pos": "phrase",
+      "gloss": "say who you are on the phone",
+      "meanings": {
+        "hi": "मैं ___ बोल रहा/रही हूँ।"
+      },
+      "examples": [
+        {
+          "text": "Good morning. This is Rohit speaking.",
+          "meanings": {
+            "hi": "नमस्कार। मैं रोहित बोल रहा हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "phone.ph.speak_to",
+      "type": "phrase",
+      "text": "Can I speak to ___?",
+      "pos": "phrase",
+      "gloss": "ask for a person when you call",
+      "meanings": {
+        "hi": "क्या मैं ___ से बात कर सकता/सकती हूँ?"
+      },
+      "examples": [
+        {
+          "text": "Hello, can I speak to Mr Sharma?",
+          "meanings": {
+            "hi": "हैलो, क्या मैं शर्मा जी से बात कर सकता हूँ?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "phone.ph.call_back",
+      "type": "phrase",
+      "text": "I'll call you back.",
+      "pos": "phrase",
+      "gloss": "promise to phone again later",
+      "meanings": {
+        "hi": "मैं आपको वापस फ़ोन करूँगा/करूँगी।"
+      },
+      "examples": [
+        {
+          "text": "I'm in a meeting now. I'll call you back.",
+          "meanings": {
+            "hi": "मैं अभी मीटिंग में हूँ। मैं आपको वापस फ़ोन करूँगा।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "phone.ph.cant_hear",
+      "type": "phrase",
+      "text": "I can't hear you.",
+      "pos": "phrase",
+      "gloss": "say the sound is not clear",
+      "meanings": {
+        "hi": "मुझे आपकी आवाज़ नहीं आ रही।"
+      },
+      "examples": [
+        {
+          "text": "Sorry, I can't hear you. The network is bad.",
+          "meanings": {
+            "hi": "माफ़ कीजिए, मुझे आपकी आवाज़ नहीं आ रही। नेटवर्क खराब है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "phone.ph.repeat_please",
+      "type": "phrase",
+      "text": "Could you repeat that, please?",
+      "pos": "phrase",
+      "gloss": "ask someone to say it again",
+      "meanings": {
+        "hi": "क्या आप दोहरा सकते हैं, कृपया?"
+      },
+      "examples": [
+        {
+          "text": "Could you repeat that, please? I missed the time.",
+          "meanings": {
+            "hi": "क्या आप दोहरा सकते हैं, कृपया? मैं समय सुन नहीं पाया।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "phone.ph.see_you_then",
+      "type": "phrase",
+      "text": "See you then.",
+      "pos": "phrase",
+      "gloss": "end a call after making a plan",
+      "meanings": {
+        "hi": "तो तब मिलते हैं।"
+      },
+      "examples": [
+        {
+          "text": "Okay, Saturday at six. See you then.",
+          "meanings": {
+            "hi": "ठीक है, शनिवार शाम छह बजे। तो तब मिलते हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "phone.ph.running_late",
+      "type": "phrase",
+      "text": "I'm running late.",
+      "pos": "phrase",
+      "gloss": "say you will arrive after the planned time",
+      "meanings": {
+        "hi": "मुझे देर हो रही है।"
+      },
+      "examples": [
+        {
+          "text": "I'm running late. Please wait ten minutes.",
+          "meanings": {
+            "hi": "मुझे देर हो रही है। कृपया दस मिनट रुकिए।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    }
+  ],
+  "patterns": [
+    {
+      "id": "phone.p.suggestions",
+      "title": {
+        "en": "Let's and How about + -ing",
+        "hi": "Let's और How about + -ing"
+      },
+      "formula": "Let's + verb  |  How about + verb-ing / noun?",
+      "explain": {
+        "en": "Use Let's and a base verb to suggest an idea: Let's meet. Use How about with a verb ending in -ing or a noun to offer another idea.",
+        "hi": "कोई सुझाव देने के लिए Let's के बाद क्रिया का मूल रूप लगाते हैं: Let's meet। दूसरा विकल्प सुझाने के लिए How about के बाद -ing वाली क्रिया या संज्ञा लगाते हैं।"
+      },
+      "examples": [
+        {
+          "text": "Let's meet at the station at six.",
+          "meanings": {
+            "hi": "चलिए छह बजे स्टेशन पर मिलते हैं।"
+          }
+        },
+        {
+          "text": "How about going for a movie on Sunday?",
+          "meanings": {
+            "hi": "रविवार को फ़िल्म देखने चलें, कैसा रहेगा?"
+          }
+        },
+        {
+          "text": "How about Thursday evening?",
+          "meanings": {
+            "hi": "गुरुवार शाम कैसी रहेगी?"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.word_order"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "Let's to meet at six.",
+          "right": "Let's meet at six."
+        },
+        {
+          "wrong": "How about go for tea?",
+          "right": "How about going for tea?"
+        }
+      ]
+    },
+    {
+      "id": "phone.p.can_cant",
+      "title": {
+        "en": "can and can't",
+        "hi": "can और can't"
+      },
+      "formula": "can / can't + verb",
+      "explain": {
+        "en": "Use can for ability, permission or a request. Use can't to say no politely, and give a short reason. The verb after can does not change.",
+        "hi": "क्षमता, अनुमति या अनुरोध के लिए can लगाते हैं। विनम्रता से मना करने के लिए can't लगाइए और छोटा कारण दीजिए। can के बाद क्रिया नहीं बदलती।"
+      },
+      "examples": [
+        {
+          "text": "I can come on Saturday, but I can't come on Sunday.",
+          "meanings": {
+            "hi": "मैं शनिवार को आ सकता हूँ, पर रविवार को नहीं आ सकता।"
+          }
+        },
+        {
+          "text": "Sorry, I can't talk now. I'm driving.",
+          "meanings": {
+            "hi": "माफ़ कीजिए, मैं अभी बात नहीं कर सकता। मैं गाड़ी चला रहा हूँ।"
+          }
+        },
+        {
+          "text": "Can you send me the address?",
+          "meanings": {
+            "hi": "क्या आप मुझे पता भेज सकते हैं?"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.modal"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I can to come at six.",
+          "right": "I can come at six."
+        },
+        {
+          "wrong": "She cans meet us.",
+          "right": "She can meet us."
+        }
+      ]
+    },
+    {
+      "id": "phone.p.phone_requests",
+      "title": {
+        "en": "Can I / Could you on the phone",
+        "hi": "फ़ोन पर Can I / Could you"
+      },
+      "formula": "Can I speak to ...?  |  Could you + verb ...?",
+      "explain": {
+        "en": "Can I speak to is the usual way to ask for a person. Could you is softer and politer when you ask someone to do something, such as repeat or wait.",
+        "hi": "किसी व्यक्ति से बात करने के लिए Can I speak to... कहते हैं। कुछ करने को कहना हो, जैसे दोहराना या रुकना, तो Could you ज़्यादा विनम्र है।"
+      },
+      "examples": [
+        {
+          "text": "Can I speak to the manager, please?",
+          "meanings": {
+            "hi": "क्या मैं मैनेजर से बात कर सकता हूँ, कृपया?"
+          }
+        },
+        {
+          "text": "Could you speak a little slower, please?",
+          "meanings": {
+            "hi": "क्या आप थोड़ा धीरे बोल सकते हैं, कृपया?"
+          }
+        },
+        {
+          "text": "Could you ask him to call me back?",
+          "meanings": {
+            "hi": "क्या आप उनसे कह सकते हैं कि वे मुझे वापस फ़ोन करें?"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.modal",
+        "gram.question_form"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "Could you to repeat?",
+          "right": "Could you repeat that?"
+        },
+        {
+          "wrong": "I can speak to Raj?",
+          "right": "Can I speak to Raj?"
+        }
+      ]
+    },
+    {
+      "id": "phone.p.time_prepositions",
+      "title": {
+        "en": "on, at and in for days and times",
+        "hi": "दिन और समय के लिए on, at और in"
+      },
+      "formula": "on + day  |  at + clock time  |  in + part of day",
+      "explain": {
+        "en": "Use on with days, at with clock times and in with the morning, afternoon or evening. For night, use at night.",
+        "hi": "दिनों के साथ on, घड़ी के समय के साथ at, और सुबह, दोपहर या शाम के साथ in लगाते हैं। रात के लिए at night कहते हैं।"
+      },
+      "examples": [
+        {
+          "text": "The appointment is on Tuesday at four.",
+          "meanings": {
+            "hi": "अपॉइंटमेंट मंगलवार को चार बजे है।"
+          }
+        },
+        {
+          "text": "I am free in the evening.",
+          "meanings": {
+            "hi": "मैं शाम को खाली हूँ।"
+          }
+        },
+        {
+          "text": "She calls her mother at night.",
+          "meanings": {
+            "hi": "वह रात को अपनी माँ को फ़ोन करती है।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.prepositions"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "See you in Saturday.",
+          "right": "See you on Saturday."
+        },
+        {
+          "wrong": "Meet me on five o'clock.",
+          "right": "Meet me at five o'clock."
+        }
+      ]
+    }
+  ],
+  "listening": [
+    {
+      "id": "phone.l.voicemail_friend",
+      "title": {
+        "en": "A voicemail from a friend"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Hi Neha, this is Karan. Are you free on Saturday?"
+        },
+        {
+          "speaker": "A",
+          "text": "Let us meet at the Sector 15 market at four in the afternoon."
+        },
+        {
+          "speaker": "A",
+          "text": "We can have chai and then watch a movie. Please call me back or send a message."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "phone.l.voicemail_friend.q1",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "When does Karan want to meet?"
+          },
+          "options": [
+            "Saturday at four",
+            "Sunday at four",
+            "Friday at six"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "phone.l.voicemail_friend.q2",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Where do they meet?"
+          },
+          "options": [
+            "At the market",
+            "At the station",
+            "At a cinema hall"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "phone.l.voicemail_friend.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What does Karan ask Neha to do?"
+          },
+          "options": [
+            "Call back or send a message",
+            "Come without calling",
+            "Bring tickets"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "phone.l.voicemail_clinic",
+      "title": {
+        "en": "A voicemail from a clinic"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Good morning. This message is for Mr Verma from the clinic."
+        },
+        {
+          "speaker": "A",
+          "text": "Your appointment is on Wednesday at half past ten."
+        },
+        {
+          "speaker": "A",
+          "text": "Please come ten minutes early. If you cannot come, please call us."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "phone.l.voicemail_clinic.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Which day is the appointment?"
+          },
+          "options": [
+            "Wednesday",
+            "Monday",
+            "Saturday"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "phone.l.voicemail_clinic.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What time is the appointment?"
+          },
+          "options": [
+            "10:30",
+            "10:00",
+            "11:30"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "phone.l.voicemail_clinic.q3",
+          "type": "tf",
+          "tier": "stretch",
+          "prompt": {
+            "en": "The patient must come late."
+          },
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "phone.l.voicemail_cancel",
+      "title": {
+        "en": "A voicemail that cancels a plan"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Hi Priya, it is Arjun. I am sorry, I have to cancel dinner tonight."
+        },
+        {
+          "speaker": "A",
+          "text": "My boss wants me at the office until late. How about Sunday at one o'clock?"
+        },
+        {
+          "speaker": "A",
+          "text": "It will be at the same restaurant near the park. Let me know."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "phone.l.voicemail_cancel.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "What does Arjun cancel?"
+          },
+          "options": [
+            "Dinner tonight",
+            "A movie",
+            "A class"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "phone.l.voicemail_cancel.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What new time does Arjun suggest?"
+          },
+          "options": [
+            "Sunday at one",
+            "Monday at eight",
+            "Friday at nine"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "phone.l.voicemail_cancel.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "Why does Arjun cancel?"
+          },
+          "options": [
+            "He must work late",
+            "He is ill",
+            "The restaurant is closed"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "phone.l.negotiate_time",
+      "title": {
+        "en": "Two friends change a plan on the phone"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Hello, Sana? Are you free on Saturday evening?"
+        },
+        {
+          "speaker": "B",
+          "text": "Hi! Sorry, I can't at seven. I have a class until eight."
+        },
+        {
+          "speaker": "A",
+          "text": "How about nine o'clock then? We can have dinner."
+        },
+        {
+          "speaker": "B",
+          "text": "Nine is a bit late. Can we meet at half past eight?"
+        },
+        {
+          "speaker": "A",
+          "text": "Okay, let's meet at half past eight at the dhaba near the college."
+        },
+        {
+          "speaker": "B",
+          "text": "Perfect. See you then!"
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "phone.l.negotiate_time.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Why can Sana not meet at seven?"
+          },
+          "options": [
+            "She has a class",
+            "She is ill",
+            "She is travelling"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "phone.l.negotiate_time.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What time do they agree?"
+          },
+          "options": [
+            "Half past eight",
+            "Nine",
+            "Seven"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "phone.l.negotiate_time.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "Where will they meet?"
+          },
+          "options": [
+            "At a dhaba near the college",
+            "At Sana's house",
+            "At the station"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "phone.l.wrong_number",
+      "title": {
+        "en": "A wrong number call"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Hello, can I speak to Mr Gupta, please?"
+        },
+        {
+          "speaker": "B",
+          "text": "I think you have the wrong number. There is no Mr Gupta here."
+        },
+        {
+          "speaker": "A",
+          "text": "Oh, I am sorry. Is this 98-76?"
+        },
+        {
+          "speaker": "B",
+          "text": "No, this is a different number. No problem."
+        },
+        {
+          "speaker": "A",
+          "text": "Sorry for the trouble. Have a nice day."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "phone.l.wrong_number.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Who does the caller want?"
+          },
+          "options": [
+            "Mr Gupta",
+            "Mr Sharma",
+            "Mrs Rao"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "phone.l.wrong_number.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What is the problem?"
+          },
+          "options": [
+            "It is a wrong number",
+            "The line is bad",
+            "Mr Gupta is busy"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "phone.l.wrong_number.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "How does speaker B react?"
+          },
+          "options": [
+            "Politely: no problem",
+            "Angrily",
+            "He hangs up without a word"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "phone.l.book_appointment",
+      "title": {
+        "en": "Booking an appointment by phone"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Good afternoon. This is Meena speaking from the dental clinic."
+        },
+        {
+          "speaker": "B",
+          "text": "Hello. I would like to book an appointment for next week."
+        },
+        {
+          "speaker": "A",
+          "text": "Sure. Are you free on Tuesday or Thursday?"
+        },
+        {
+          "speaker": "B",
+          "text": "Thursday is better. Do you have a time in the morning?"
+        },
+        {
+          "speaker": "A",
+          "text": "Yes, ten o'clock. Can I have your name and number, please?"
+        },
+        {
+          "speaker": "B",
+          "text": "My name is Ritu Das. The number is nine-zero-zero-zero-zero, one-two-three-four-five."
+        },
+        {
+          "speaker": "A",
+          "text": "Thank you. See you on Thursday at ten."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "phone.l.book_appointment.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Which day does the caller choose?"
+          },
+          "options": [
+            "Thursday",
+            "Tuesday",
+            "Saturday"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "phone.l.book_appointment.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What time is the appointment?"
+          },
+          "options": [
+            "Ten in the morning",
+            "Ten at night",
+            "Four in the afternoon"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "phone.l.book_appointment.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What does the clinic ask for?"
+          },
+          "options": [
+            "Name and number",
+            "Address and photo",
+            "Age and job"
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "phone.s.make_invitation",
+      "tier": "support",
+      "prompt": {
+        "en": "Call a friend and invite them to your house for tea on Sunday. Say the day, the time and the place."
+      },
+      "frames": [
+        "Hello, are you free on ___?",
+        "Let's meet at ___.",
+        "See you then."
+      ],
+      "targetItemIds": [
+        "phone.ph.are_you_free",
+        "phone.ph.lets_meet",
+        "phone.ph.see_you_then"
+      ],
+      "targetPatternIds": [
+        "phone.p.suggestions"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "phone.s.refuse_politely",
+      "tier": "support",
+      "prompt": {
+        "en": "A friend invites you to a party on a day you are busy. Say you can't come, give a short reason, and suggest another day."
+      },
+      "frames": [
+        "Sorry, I can't.",
+        "I am busy ___.",
+        "How about ___?"
+      ],
+      "targetItemIds": [
+        "phone.ph.sorry_cant",
+        "phone.ph.how_about",
+        "phone.v.busy"
+      ],
+      "targetPatternIds": [
+        "phone.p.can_cant",
+        "phone.p.suggestions"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "phone.s.answer_call",
+      "tier": "support",
+      "prompt": {
+        "en": "Answer a phone call at work or at home. Say who you are, ask who is calling, and ask the caller to hold on."
+      },
+      "frames": [
+        "Hello, this is ___ speaking.",
+        "Who is calling, please?",
+        "Hold on, please."
+      ],
+      "targetItemIds": [
+        "phone.ph.speaking",
+        "phone.ph.who_calling",
+        "phone.ph.hold_on"
+      ],
+      "targetPatternIds": [
+        "phone.p.phone_requests"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "phone.s.leave_voicemail",
+      "tier": "core",
+      "prompt": {
+        "en": "Leave a 20-second voice message for a friend. Say who you are, why you are calling, the day, the time and the place."
+      },
+      "targetItemIds": [
+        "phone.v.voicemail",
+        "phone.ph.lets_meet",
+        "phone.ph.call_back"
+      ],
+      "targetPatternIds": [
+        "phone.p.suggestions",
+        "phone.p.time_prepositions"
+      ],
+      "expectedTurns": 3,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "phone.s.bad_network",
+      "tier": "core",
+      "prompt": {
+        "en": "The network is bad during a call. Say that you cannot hear, ask the other person to repeat, and say you will call back."
+      },
+      "targetItemIds": [
+        "phone.ph.cant_hear",
+        "phone.ph.repeat_please",
+        "phone.ph.call_back",
+        "phone.v.network"
+      ],
+      "targetPatternIds": [
+        "phone.p.phone_requests"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "phone.s.change_appointment",
+      "tier": "core",
+      "prompt": {
+        "en": "Call a clinic and change your appointment to another day. Give two possible days and ask which time is free."
+      },
+      "targetItemIds": [
+        "phone.v.appointment",
+        "phone.v.cancel",
+        "phone.ph.how_about"
+      ],
+      "targetPatternIds": [
+        "phone.p.time_prepositions",
+        "phone.p.phone_requests"
+      ],
+      "expectedTurns": 6,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "phone.s.weekend_plan",
+      "tier": "stretch",
+      "prompt": {
+        "en": "Your friend wants to meet on Saturday but you have other work. Negotiate a time that works for both, with at least two suggestions."
+      },
+      "targetItemIds": [
+        "phone.ph.how_about",
+        "phone.v.free",
+        "phone.v.plan"
+      ],
+      "targetPatternIds": [
+        "phone.p.suggestions",
+        "phone.p.can_cant"
+      ],
+      "expectedTurns": 7,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "phone.s.late_call",
+      "tier": "stretch",
+      "prompt": {
+        "en": "You are going to be late for an important meeting. Call to say why, how late you will be, and ask if they can start without you."
+      },
+      "targetItemIds": [
+        "phone.ph.running_late",
+        "phone.v.late",
+        "phone.v.message"
+      ],
+      "targetPatternIds": [
+        "phone.p.phone_requests",
+        "phone.p.can_cant"
+      ],
+      "expectedTurns": 7,
+      "pronunciationFocus": null
+    }
+  ],
+  "roleplays": [
+    {
+      "id": "phone.r.plan_saturday",
+      "title": {
+        "en": "Planning a Saturday meeting"
+      },
+      "aiRole": "friend",
+      "learnerRole": "you",
+      "situation": {
+        "en": "You call a friend to arrange a meeting on Saturday. Your friend suggests a different time and you agree on a final plan.",
+        "hi": "आप शनिवार को मिलने के लिए दोस्त को फ़ोन करते हैं। दोस्त दूसरा समय सुझाता है और आप अंतिम योजना तय करते हैं।"
+      },
+      "goalTags": [
+        "daily",
+        "confidence",
+        "study"
+      ],
+      "openingLine": "Hello! Oh, hi. What is up?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "Your friend says the first place is too far, so you must find a new meeting place too."
+          }
+        }
+      },
+      "objectives": [
+        "invite with Are you free...?",
+        "suggest a time and place",
+        "accept or refuse a new idea",
+        "confirm the plan"
+      ]
+    },
+    {
+      "id": "phone.r.office_call",
+      "title": {
+        "en": "A call at work"
+      },
+      "aiRole": "caller",
+      "learnerRole": "office staff member",
+      "situation": {
+        "en": "You answer the office phone. The caller wants to speak to a colleague who is out. Take a message with the name, the number and the reason.",
+        "hi": "आप ऑफ़िस का फ़ोन उठाते हैं। कॉल करने वाला एक सहकर्मी से बात करना चाहता है जो बाहर है। नाम, नंबर और कारण के साथ संदेश लीजिए।"
+      },
+      "goalTags": [
+        "work",
+        "daily"
+      ],
+      "openingLine": "Hello, can I speak to Ms Nair, please?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The caller speaks fast and the line is bad, so you must ask them to repeat twice."
+          }
+        }
+      },
+      "objectives": [
+        "say who is speaking",
+        "ask who is calling",
+        "take a message",
+        "repeat the number"
+      ]
+    },
+    {
+      "id": "phone.r.book_visit",
+      "title": {
+        "en": "Booking an appointment by phone"
+      },
+      "aiRole": "clinic receptionist",
+      "learnerRole": "caller",
+      "situation": {
+        "en": "You phone a clinic to book an appointment. Give two possible days, choose a time, and give your name and number.",
+        "hi": "आप अपॉइंटमेंट लेने के लिए क्लिनिक को फ़ोन करते हैं। दो संभावित दिन बताइए, समय चुनिए और अपना नाम व नंबर बताइए।"
+      },
+      "goalTags": [
+        "daily",
+        "work",
+        "travel"
+      ],
+      "openingLine": "Good morning. How can I help you?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The day you wanted is full, so you must pick another day."
+          }
+        }
+      },
+      "objectives": [
+        "say why you are calling",
+        "give days and times",
+        "spell or say the number clearly"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "phone.x.1",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.v.call",
+        "phone.v.message",
+        "phone.v.voicemail",
+        "phone.v.invite",
+        "phone.v.free"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "call",
+          "right": "फ़ोन करना, कॉल करना"
+        },
+        {
+          "left": "message",
+          "right": "संदेश, मैसेज"
+        },
+        {
+          "left": "voicemail",
+          "right": "वॉइसमेल, रिकॉर्ड किया संदेश"
+        },
+        {
+          "left": "invite",
+          "right": "बुलाना, न्योता देना"
+        },
+        {
+          "left": "free",
+          "right": "खाली, फ़ुर्सत में"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "phone.x.2",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.v.busy",
+        "phone.v.meet",
+        "phone.v.plan",
+        "phone.v.appointment",
+        "phone.v.cancel"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "busy",
+          "right": "व्यस्त"
+        },
+        {
+          "left": "meet",
+          "right": "मिलना"
+        },
+        {
+          "left": "plan",
+          "right": "योजना, कार्यक्रम"
+        },
+        {
+          "left": "appointment",
+          "right": "अपॉइंटमेंट, तय समय"
+        },
+        {
+          "left": "cancel",
+          "right": "रद्द करना"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "phone.x.3",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.v.number",
+        "phone.v.network",
+        "phone.v.weekend",
+        "phone.v.late",
+        "phone.ph.are_you_free"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "number",
+          "right": "नंबर"
+        },
+        {
+          "left": "network",
+          "right": "नेटवर्क"
+        },
+        {
+          "left": "weekend",
+          "right": "सप्ताहांत, शनिवार-रविवार"
+        },
+        {
+          "left": "late",
+          "right": "देर से, लेट"
+        },
+        {
+          "left": "Are you free on ___?",
+          "right": "क्या आप ___ को खाली हैं?"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "phone.x.4",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.ph.lets_meet",
+        "phone.ph.sorry_cant",
+        "phone.ph.how_about",
+        "phone.ph.leave_message",
+        "phone.ph.hold_on"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "Let's meet at ___.",
+          "right": "चलिए ___ पर मिलते हैं।"
+        },
+        {
+          "left": "Sorry, I can't.",
+          "right": "माफ़ कीजिए, मैं नहीं आ पाऊँगा/पाऊँगी।"
+        },
+        {
+          "left": "How about ___?",
+          "right": "___ कैसा रहेगा?"
+        },
+        {
+          "left": "Can I leave a message?",
+          "right": "क्या मैं संदेश छोड़ सकता/सकती हूँ?"
+        },
+        {
+          "left": "Hold on, please.",
+          "right": "कृपया रुकिए, लाइन पर रहिए।"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "phone.x.5",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.ph.who_calling",
+        "phone.ph.speaking",
+        "phone.ph.speak_to",
+        "phone.ph.call_back",
+        "phone.ph.cant_hear"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "Who is calling, please?",
+          "right": "कौन बोल रहा है, कृपया?"
+        },
+        {
+          "left": "This is ___ speaking.",
+          "right": "मैं ___ बोल रहा/रही हूँ।"
+        },
+        {
+          "left": "Can I speak to ___?",
+          "right": "क्या मैं ___ से बात कर सकता/सकती हूँ?"
+        },
+        {
+          "left": "I'll call you back.",
+          "right": "मैं आपको वापस फ़ोन करूँगा/करूँगी।"
+        },
+        {
+          "left": "I can't hear you.",
+          "right": "मुझे आपकी आवाज़ नहीं आ रही।"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "phone.x.6",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.ph.repeat_please",
+        "phone.ph.see_you_then",
+        "phone.ph.running_late"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "Could you repeat that, please?",
+          "right": "क्या आप दोहरा सकते हैं, कृपया?"
+        },
+        {
+          "left": "See you then.",
+          "right": "तो तब मिलते हैं।"
+        },
+        {
+          "left": "I'm running late.",
+          "right": "मुझे देर हो रही है।"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "phone.x.7",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.v.call"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'call'."
+      },
+      "options": [
+        "फ़ोन करना, कॉल करना",
+        "संदेश, मैसेज",
+        "बुलाना, न्योता देना"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'call' means to phone someone.",
+        "hi": "'call' का मतलब है: फ़ोन करना, कॉल करना।"
+      }
+    },
+    {
+      "id": "phone.x.8",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.v.message"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'message'."
+      },
+      "options": [
+        "संदेश, मैसेज",
+        "फ़ोन करना, कॉल करना",
+        "नंबर"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'message' means words you send or leave for someone.",
+        "hi": "'message' का मतलब है: संदेश, मैसेज।"
+      }
+    },
+    {
+      "id": "phone.x.9",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.v.voicemail"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'voicemail'."
+      },
+      "options": [
+        "खाली, फ़ुर्सत में",
+        "बुलाना, न्योता देना",
+        "वॉइसमेल, रिकॉर्ड किया संदेश"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'voicemail' means a spoken message left on a phone.",
+        "hi": "'voicemail' का मतलब है: वॉइसमेल, रिकॉर्ड किया संदेश।"
+      }
+    },
+    {
+      "id": "phone.x.10",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.v.invite"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'invite'."
+      },
+      "options": [
+        "खाली, फ़ुर्सत में",
+        "योजना, कार्यक्रम",
+        "बुलाना, न्योता देना"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'invite' means to ask someone to come to an event.",
+        "hi": "'invite' का मतलब है: बुलाना, न्योता देना।"
+      }
+    },
+    {
+      "id": "phone.x.11",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.v.free"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'free'."
+      },
+      "options": [
+        "अपॉइंटमेंट, तय समय",
+        "सप्ताहांत, शनिवार-रविवार",
+        "खाली, फ़ुर्सत में"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'free' means not busy, with time to spare.",
+        "hi": "'free' का मतलब है: खाली, फ़ुर्सत में।"
+      }
+    },
+    {
+      "id": "phone.x.12",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.v.busy"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'busy'."
+      },
+      "options": [
+        "अपॉइंटमेंट, तय समय",
+        "व्यस्त",
+        "नंबर"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'busy' means having a lot to do.",
+        "hi": "'busy' का मतलब है: व्यस्त।"
+      }
+    },
+    {
+      "id": "phone.x.13",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.v.meet"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'meet'."
+      },
+      "options": [
+        "फ़ोन करना, कॉल करना",
+        "अपॉइंटमेंट, तय समय",
+        "मिलना"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'meet' means to come together with someone.",
+        "hi": "'meet' का मतलब है: मिलना।"
+      }
+    },
+    {
+      "id": "phone.x.14",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.v.plan"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'plan'."
+      },
+      "options": [
+        "योजना, कार्यक्रम",
+        "नेटवर्क",
+        "व्यस्त"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'plan' means an idea of what you will do.",
+        "hi": "'plan' का मतलब है: योजना, कार्यक्रम।"
+      }
+    },
+    {
+      "id": "phone.x.15",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.v.appointment"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'appointment'."
+      },
+      "options": [
+        "वॉइसमेल, रिकॉर्ड किया संदेश",
+        "अपॉइंटमेंट, तय समय",
+        "योजना, कार्यक्रम"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'appointment' means a fixed time to meet someone like a doctor.",
+        "hi": "'appointment' का मतलब है: अपॉइंटमेंट, तय समय।"
+      }
+    },
+    {
+      "id": "phone.x.16",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.v.cancel"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'cancel'."
+      },
+      "options": [
+        "व्यस्त",
+        "नेटवर्क",
+        "रद्द करना"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'cancel' means to say that a plan will not happen.",
+        "hi": "'cancel' का मतलब है: रद्द करना।"
+      }
+    },
+    {
+      "id": "phone.x.17",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.v.number"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'number'."
+      },
+      "options": [
+        "वॉइसमेल, रिकॉर्ड किया संदेश",
+        "बुलाना, न्योता देना",
+        "नंबर"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'number' means the digits you press to call someone.",
+        "hi": "'number' का मतलब है: नंबर।"
+      }
+    },
+    {
+      "id": "phone.x.18",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.v.network"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'network'."
+      },
+      "options": [
+        "फ़ोन करना, कॉल करना",
+        "मिलना",
+        "नेटवर्क"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'network' means the phone signal in a place.",
+        "hi": "'network' का मतलब है: नेटवर्क।"
+      }
+    },
+    {
+      "id": "phone.x.19",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.v.weekend"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'weekend'."
+      },
+      "options": [
+        "नेटवर्क",
+        "सप्ताहांत, शनिवार-रविवार",
+        "संदेश, मैसेज"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'weekend' means Saturday and Sunday.",
+        "hi": "'weekend' का मतलब है: सप्ताहांत, शनिवार-रविवार।"
+      }
+    },
+    {
+      "id": "phone.x.20",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.v.late"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'late'."
+      },
+      "options": [
+        "वॉइसमेल, रिकॉर्ड किया संदेश",
+        "व्यस्त",
+        "देर से, लेट"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'late' means after the right time.",
+        "hi": "'late' का मतलब है: देर से, लेट।"
+      }
+    },
+    {
+      "id": "phone.x.21",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.v.call",
+        "phone.v.message",
+        "phone.v.voicemail",
+        "phone.v.invite",
+        "phone.v.free"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "call",
+          "right": "to phone someone"
+        },
+        {
+          "left": "message",
+          "right": "words you send or leave for someone"
+        },
+        {
+          "left": "voicemail",
+          "right": "a spoken message left on a phone"
+        },
+        {
+          "left": "invite",
+          "right": "to ask someone to come to an event"
+        },
+        {
+          "left": "free",
+          "right": "not busy, with time to spare"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "phone.x.22",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.v.busy",
+        "phone.v.meet",
+        "phone.v.plan",
+        "phone.v.appointment",
+        "phone.v.cancel"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "busy",
+          "right": "having a lot to do"
+        },
+        {
+          "left": "meet",
+          "right": "to come together with someone"
+        },
+        {
+          "left": "plan",
+          "right": "an idea of what you will do"
+        },
+        {
+          "left": "appointment",
+          "right": "a fixed time to meet someone like a doctor"
+        },
+        {
+          "left": "cancel",
+          "right": "to say that a plan will not happen"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "phone.x.23",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.v.number",
+        "phone.v.network",
+        "phone.v.weekend",
+        "phone.v.late",
+        "phone.ph.are_you_free"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "number",
+          "right": "the digits you press to call someone"
+        },
+        {
+          "left": "network",
+          "right": "the phone signal in a place"
+        },
+        {
+          "left": "weekend",
+          "right": "Saturday and Sunday"
+        },
+        {
+          "left": "late",
+          "right": "after the right time"
+        },
+        {
+          "left": "Are you free on ___?",
+          "right": "ask if someone has time on a day"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "phone.x.24",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.ph.lets_meet",
+        "phone.ph.sorry_cant",
+        "phone.ph.how_about",
+        "phone.ph.leave_message",
+        "phone.ph.hold_on"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "Let's meet at ___.",
+          "right": "suggest a place or time to meet"
+        },
+        {
+          "left": "Sorry, I can't.",
+          "right": "refuse an invitation politely"
+        },
+        {
+          "left": "How about ___?",
+          "right": "suggest another idea or time"
+        },
+        {
+          "left": "Can I leave a message?",
+          "right": "ask to leave a message for someone"
+        },
+        {
+          "left": "Hold on, please.",
+          "right": "ask someone to wait on the phone"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "phone.x.25",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.ph.who_calling",
+        "phone.ph.speaking",
+        "phone.ph.speak_to",
+        "phone.ph.call_back",
+        "phone.ph.cant_hear"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "Who is calling, please?",
+          "right": "ask the name of the caller"
+        },
+        {
+          "left": "This is ___ speaking.",
+          "right": "say who you are on the phone"
+        },
+        {
+          "left": "Can I speak to ___?",
+          "right": "ask for a person when you call"
+        },
+        {
+          "left": "I'll call you back.",
+          "right": "promise to phone again later"
+        },
+        {
+          "left": "I can't hear you.",
+          "right": "say the sound is not clear"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "phone.x.26",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.ph.repeat_please",
+        "phone.ph.see_you_then",
+        "phone.ph.running_late"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "Could you repeat that, please?",
+          "right": "ask someone to say it again"
+        },
+        {
+          "left": "See you then.",
+          "right": "end a call after making a plan"
+        },
+        {
+          "left": "I'm running late.",
+          "right": "say you will arrive after the planned time"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "phone.x.27",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.v.call"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "I will ___ you after dinner.",
+      "options": [
+        "call",
+        "eat",
+        "walk"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'call' fits because it means to phone someone."
+      }
+    },
+    {
+      "id": "phone.x.28",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.v.free"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "Are you ___ on Sunday afternoon?",
+      "options": [
+        "tasty",
+        "free",
+        "cheap"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'free' fits because it means not busy, with time to spare."
+      }
+    },
+    {
+      "id": "phone.x.29",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.v.call",
+        "phone.v.message",
+        "phone.v.voicemail",
+        "phone.v.invite",
+        "phone.v.free"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "फ़ोन करना, कॉल करना",
+          "right": "call"
+        },
+        {
+          "left": "संदेश, मैसेज",
+          "right": "message"
+        },
+        {
+          "left": "वॉइसमेल, रिकॉर्ड किया संदेश",
+          "right": "voicemail"
+        },
+        {
+          "left": "बुलाना, न्योता देना",
+          "right": "invite"
+        },
+        {
+          "left": "खाली, फ़ुर्सत में",
+          "right": "free"
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "phone.x.30",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.v.busy",
+        "phone.v.meet",
+        "phone.v.plan",
+        "phone.v.appointment",
+        "phone.v.cancel"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "व्यस्त",
+          "right": "busy"
+        },
+        {
+          "left": "मिलना",
+          "right": "meet"
+        },
+        {
+          "left": "योजना, कार्यक्रम",
+          "right": "plan"
+        },
+        {
+          "left": "अपॉइंटमेंट, तय समय",
+          "right": "appointment"
+        },
+        {
+          "left": "रद्द करना",
+          "right": "cancel"
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "phone.x.31",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.v.number",
+        "phone.v.network",
+        "phone.v.weekend",
+        "phone.v.late",
+        "phone.ph.are_you_free"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "नंबर",
+          "right": "number"
+        },
+        {
+          "left": "नेटवर्क",
+          "right": "network"
+        },
+        {
+          "left": "सप्ताहांत, शनिवार-रविवार",
+          "right": "weekend"
+        },
+        {
+          "left": "देर से, लेट",
+          "right": "late"
+        },
+        {
+          "left": "क्या आप ___ को खाली हैं?",
+          "right": "Are you free on ___?"
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "phone.x.32",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.ph.lets_meet",
+        "phone.ph.sorry_cant",
+        "phone.ph.how_about",
+        "phone.ph.leave_message",
+        "phone.ph.hold_on"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "चलिए ___ पर मिलते हैं।",
+          "right": "Let's meet at ___."
+        },
+        {
+          "left": "माफ़ कीजिए, मैं नहीं आ पाऊँगा/पाऊँगी।",
+          "right": "Sorry, I can't."
+        },
+        {
+          "left": "___ कैसा रहेगा?",
+          "right": "How about ___?"
+        },
+        {
+          "left": "क्या मैं संदेश छोड़ सकता/सकती हूँ?",
+          "right": "Can I leave a message?"
+        },
+        {
+          "left": "कृपया रुकिए, लाइन पर रहिए।",
+          "right": "Hold on, please."
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "phone.x.33",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.ph.who_calling",
+        "phone.ph.speaking",
+        "phone.ph.speak_to",
+        "phone.ph.call_back",
+        "phone.ph.cant_hear"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "कौन बोल रहा है, कृपया?",
+          "right": "Who is calling, please?"
+        },
+        {
+          "left": "मैं ___ बोल रहा/रही हूँ।",
+          "right": "This is ___ speaking."
+        },
+        {
+          "left": "क्या मैं ___ से बात कर सकता/सकती हूँ?",
+          "right": "Can I speak to ___?"
+        },
+        {
+          "left": "मैं आपको वापस फ़ोन करूँगा/करूँगी।",
+          "right": "I'll call you back."
+        },
+        {
+          "left": "मुझे आपकी आवाज़ नहीं आ रही।",
+          "right": "I can't hear you."
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "phone.x.34",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.ph.repeat_please",
+        "phone.ph.see_you_then",
+        "phone.ph.running_late"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "क्या आप दोहरा सकते हैं, कृपया?",
+          "right": "Could you repeat that, please?"
+        },
+        {
+          "left": "तो तब मिलते हैं।",
+          "right": "See you then."
+        },
+        {
+          "left": "मुझे देर हो रही है।",
+          "right": "I'm running late."
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "phone.x.35",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.v.call"
+      ],
+      "prompt": {
+        "en": "What does 'call' mean?"
+      },
+      "options": [
+        "to phone someone",
+        "to come together with someone",
+        "an idea of what you will do",
+        "to ask someone to come to an event"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: I will call you after dinner."
+      }
+    },
+    {
+      "id": "phone.x.36",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.v.message"
+      ],
+      "prompt": {
+        "en": "What does 'message' mean?"
+      },
+      "options": [
+        "words you send or leave for someone",
+        "the phone signal in a place",
+        "an idea of what you will do",
+        "a fixed time to meet someone like a doctor"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: I sent you a message this morning."
+      }
+    },
+    {
+      "id": "phone.x.37",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.v.voicemail"
+      ],
+      "prompt": {
+        "en": "What does 'voicemail' mean?"
+      },
+      "options": [
+        "words you send or leave for someone",
+        "having a lot to do",
+        "Saturday and Sunday",
+        "a spoken message left on a phone"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Example: She left a voicemail about the meeting."
+      }
+    },
+    {
+      "id": "phone.x.38",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.v.invite"
+      ],
+      "prompt": {
+        "en": "What does 'invite' mean?"
+      },
+      "options": [
+        "an idea of what you will do",
+        "to ask someone to come to an event",
+        "to phone someone",
+        "having a lot to do"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Example: I want to invite you to my brother's wedding."
+      }
+    },
+    {
+      "id": "phone.x.39",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.v.free"
+      ],
+      "prompt": {
+        "en": "What does 'free' mean?"
+      },
+      "options": [
+        "to phone someone",
+        "having a lot to do",
+        "not busy, with time to spare",
+        "the phone signal in a place"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Example: Are you free on Sunday afternoon?"
+      }
+    },
+    {
+      "id": "phone.x.40",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.v.busy"
+      ],
+      "prompt": {
+        "en": "What does 'busy' mean?"
+      },
+      "options": [
+        "the digits you press to call someone",
+        "not busy, with time to spare",
+        "Saturday and Sunday",
+        "having a lot to do"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Example: Sorry, I am busy until six."
+      }
+    },
+    {
+      "id": "phone.x.41",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.v.meet"
+      ],
+      "prompt": {
+        "en": "What does 'meet' mean?"
+      },
+      "options": [
+        "to say that a plan will not happen",
+        "to come together with someone",
+        "the phone signal in a place",
+        "not busy, with time to spare"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Example: Let's meet at the metro station."
+      }
+    },
+    {
+      "id": "phone.x.42",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.v.plan"
+      ],
+      "prompt": {
+        "en": "What does 'plan' mean?"
+      },
+      "options": [
+        "a spoken message left on a phone",
+        "an idea of what you will do",
+        "Saturday and Sunday",
+        "not busy, with time to spare"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Example: What is your plan for Saturday?"
+      }
+    },
+    {
+      "id": "phone.x.43",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.v.appointment"
+      ],
+      "prompt": {
+        "en": "What does 'appointment' mean?"
+      },
+      "options": [
+        "words you send or leave for someone",
+        "to ask someone to come to an event",
+        "a fixed time to meet someone like a doctor",
+        "to come together with someone"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Example: I have an appointment at the bank at ten."
+      }
+    },
+    {
+      "id": "phone.x.44",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.v.cancel"
+      ],
+      "prompt": {
+        "en": "What does 'cancel' mean?"
+      },
+      "options": [
+        "the phone signal in a place",
+        "a spoken message left on a phone",
+        "to phone someone",
+        "to say that a plan will not happen"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Example: I have to cancel our meeting today."
+      }
+    },
+    {
+      "id": "phone.x.45",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.v.number"
+      ],
+      "prompt": {
+        "en": "What does 'number' mean?"
+      },
+      "options": [
+        "the phone signal in a place",
+        "Saturday and Sunday",
+        "to come together with someone",
+        "the digits you press to call someone"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Example: Can you give me your number?"
+      }
+    },
+    {
+      "id": "phone.x.46",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.v.network"
+      ],
+      "prompt": {
+        "en": "What does 'network' mean?"
+      },
+      "options": [
+        "Saturday and Sunday",
+        "after the right time",
+        "the phone signal in a place",
+        "an idea of what you will do"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Example: The network is very weak in this building."
+      }
+    },
+    {
+      "id": "phone.x.47",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.v.weekend"
+      ],
+      "prompt": {
+        "en": "What does 'weekend' mean?"
+      },
+      "options": [
+        "Saturday and Sunday",
+        "a spoken message left on a phone",
+        "the phone signal in a place",
+        "not busy, with time to spare"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: What are you doing this weekend?"
+      }
+    },
+    {
+      "id": "phone.x.48",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.v.late"
+      ],
+      "prompt": {
+        "en": "What does 'late' mean?"
+      },
+      "options": [
+        "having a lot to do",
+        "a spoken message left on a phone",
+        "the digits you press to call someone",
+        "after the right time"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Example: Sorry, I am late. The bus is slow."
+      }
+    },
+    {
+      "id": "phone.x.49",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.v.call"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "I will ___ you after dinner.",
+      "options": [
+        "walk",
+        "cook",
+        "call",
+        "eat"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'call' fits because it means to phone someone."
+      }
+    },
+    {
+      "id": "phone.x.50",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "phone.v.free"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "Are you ___ on Sunday afternoon?",
+      "options": [
+        "round",
+        "tasty",
+        "free",
+        "cheap"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'free' fits because it means not busy, with time to spare."
+      }
+    },
+    {
+      "id": "phone.x.51",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "Let's ___ at six.",
+      "options": [
+        "meet",
+        "meets",
+        "meeting"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "After Let's, use the base verb."
+      }
+    },
+    {
+      "id": "phone.x.52",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "Are you ___ on Saturday?",
+      "options": [
+        "free",
+        "cheap",
+        "tasty"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Free means you have time."
+      }
+    },
+    {
+      "id": "phone.x.53",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "The meeting is ___ Monday.",
+      "options": [
+        "on",
+        "at",
+        "in"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use on with days.",
+        "hi": "दिनों के साथ on लगाते हैं।"
+      }
+    },
+    {
+      "id": "phone.x.54",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "Sorry, I ___ come on Sunday.",
+      "options": [
+        "can't",
+        "can",
+        "cans"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use can't to say no politely."
+      }
+    },
+    {
+      "id": "phone.x.55",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "How about ___ for a walk after dinner?",
+      "options": [
+        "going",
+        "go",
+        "goes"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "After How about, use the -ing form."
+      }
+    },
+    {
+      "id": "phone.x.56",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "I'll see you ___ five o'clock.",
+      "options": [
+        "at",
+        "on",
+        "in"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use at with clock times."
+      }
+    },
+    {
+      "id": "phone.x.57",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "Could you ___ that, please? I did not hear it.",
+      "options": [
+        "repeat",
+        "repeating",
+        "repeats"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "After could you, use the base verb."
+      }
+    },
+    {
+      "id": "phone.x.58",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "Hello. ___ I speak to Mr Rao, please?",
+      "options": [
+        "Can",
+        "Do",
+        "Am"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Can I speak to... is the common phone question."
+      }
+    },
+    {
+      "id": "phone.x.59",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "I am free ___ the evening but busy in the afternoon.",
+      "options": [
+        "in",
+        "at",
+        "on"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use in with the evening, morning or afternoon."
+      }
+    },
+    {
+      "id": "phone.x.60",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "Sorry, I ___ talk now. I am in a meeting; I'll call you back.",
+      "options": [
+        "can't",
+        "am not",
+        "don't"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use can't talk for not being able to talk now."
+      }
+    },
+    {
+      "id": "phone.x.61",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "How about ___ on Thursday instead of Wednesday?",
+      "options": [
+        "meeting",
+        "meet",
+        "to meet"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "How about is followed by the -ing form."
+      }
+    },
+    {
+      "id": "phone.x.62",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "She ___ come tomorrow because she has an exam.",
+      "options": [
+        "can't",
+        "cans",
+        "don't can"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use can't for she. Can does not take -s."
+      }
+    },
+    {
+      "id": "phone.x.63",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "at",
+        "meet",
+        "the",
+        "six",
+        "at",
+        "Let's",
+        "station"
+      ],
+      "answer": [
+        5,
+        1,
+        4,
+        2,
+        6,
+        0,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: Let's meet at the station at six."
+      }
+    },
+    {
+      "id": "phone.x.64",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "about",
+        "Sunday",
+        "How",
+        "movie",
+        "a",
+        "for",
+        "going",
+        "on"
+      ],
+      "answer": [
+        2,
+        0,
+        6,
+        5,
+        4,
+        3,
+        7,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: How about going for a movie on Sunday?"
+      }
+    },
+    {
+      "id": "phone.x.65",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "Thursday",
+        "about",
+        "evening",
+        "How"
+      ],
+      "answer": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "explain": {
+        "en": "Correct sentence: How about Thursday evening?"
+      }
+    },
+    {
+      "id": "phone.x.66",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "can't",
+        "I",
+        "on",
+        "but",
+        "Sunday",
+        "come",
+        "Saturday,",
+        "can",
+        "I",
+        "on",
+        "come"
+      ],
+      "answer": [
+        8,
+        7,
+        10,
+        9,
+        6,
+        3,
+        1,
+        0,
+        5,
+        2,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: I can come on Saturday, but I can't come on Sunday."
+      }
+    },
+    {
+      "id": "phone.x.67",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "talk",
+        "driving",
+        "can't",
+        "Sorry,",
+        "now.",
+        "I",
+        "I'm"
+      ],
+      "answer": [
+        3,
+        5,
+        2,
+        0,
+        4,
+        6,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: Sorry, I can't talk now. I'm driving."
+      }
+    },
+    {
+      "id": "phone.x.68",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "me",
+        "send",
+        "you",
+        "Can",
+        "the",
+        "address"
+      ],
+      "answer": [
+        3,
+        2,
+        1,
+        0,
+        4,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: Can you send me the address?"
+      }
+    },
+    {
+      "id": "phone.x.69",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "I",
+        "please",
+        "manager,",
+        "Can",
+        "the",
+        "speak",
+        "to"
+      ],
+      "answer": [
+        3,
+        0,
+        5,
+        6,
+        4,
+        2,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: Can I speak to the manager, please?"
+      }
+    },
+    {
+      "id": "phone.x.70",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "Could",
+        "please",
+        "you",
+        "speak",
+        "slower,",
+        "a",
+        "little"
+      ],
+      "answer": [
+        0,
+        2,
+        3,
+        5,
+        6,
+        4,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: Could you speak a little slower, please?"
+      }
+    },
+    {
+      "id": "phone.x.71",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "you",
+        "call",
+        "Could",
+        "back",
+        "to",
+        "ask",
+        "me",
+        "him"
+      ],
+      "answer": [
+        2,
+        0,
+        5,
+        7,
+        4,
+        1,
+        6,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: Could you ask him to call me back?"
+      }
+    },
+    {
+      "id": "phone.x.72",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "phone.v.invite"
+      ],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "invite",
+        "my",
+        "to",
+        "to",
+        "wedding",
+        "want",
+        "brother's",
+        "I",
+        "you"
+      ],
+      "answer": [
+        7,
+        5,
+        3,
+        0,
+        8,
+        2,
+        1,
+        6,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: I want to invite you to my brother's wedding."
+      }
+    },
+    {
+      "id": "phone.x.73",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "phone.v.appointment"
+      ],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "have",
+        "at",
+        "the",
+        "at",
+        "I",
+        "ten",
+        "bank",
+        "an",
+        "appointment"
+      ],
+      "answer": [
+        4,
+        0,
+        7,
+        8,
+        1,
+        2,
+        6,
+        3,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: I have an appointment at the bank at ten."
+      }
+    },
+    {
+      "id": "phone.x.74",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "phone.ph.how_about"
+      ],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "Sunday",
+        "about",
+        "instead",
+        "morning",
+        "How"
+      ],
+      "answer": [
+        4,
+        1,
+        0,
+        3,
+        2
+      ],
+      "explain": {
+        "en": "Correct sentence: How about Sunday morning instead?"
+      }
+    },
+    {
+      "id": "phone.x.75",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "phone.ph.who_calling"
+      ],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "is",
+        "Hello?",
+        "calling,",
+        "please",
+        "Who"
+      ],
+      "answer": [
+        1,
+        4,
+        0,
+        2,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: Hello? Who is calling, please?"
+      }
+    },
+    {
+      "id": "phone.x.76",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What does the speaker ask you to do?"
+      },
+      "audio": "Hold on, please.",
+      "options": [
+        "Wait",
+        "Hang up",
+        "Call tomorrow"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Hold on means wait."
+      }
+    },
+    {
+      "id": "phone.x.77",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What is the plan?"
+      },
+      "audio": "Let's meet at six.",
+      "options": [
+        "To meet at six",
+        "To call at six",
+        "To leave at six"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Let's meet at six."
+      }
+    },
+    {
+      "id": "phone.x.78",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What does the speaker suggest?"
+      },
+      "audio": "Sorry, I can't come on Friday. How about Saturday?",
+      "options": [
+        "Saturday",
+        "Friday",
+        "Sunday"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "How about suggests another day."
+      }
+    },
+    {
+      "id": "phone.x.79",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What is the problem?"
+      },
+      "audio": "I'm running late. I will be there in twenty minutes.",
+      "options": [
+        "The speaker will be late",
+        "The speaker is ill",
+        "The speaker is lost"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Running late means arriving after the time."
+      }
+    },
+    {
+      "id": "phone.x.80",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What is the new time?"
+      },
+      "audio": "This is the dentist's clinic. Your appointment is moved from Monday ten to Tuesday eleven. Please call us if that is a problem.",
+      "options": [
+        "Tuesday at eleven",
+        "Monday at ten",
+        "Tuesday at ten"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The appointment was moved."
+      }
+    },
+    {
+      "id": "phone.x.81",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What does the speaker want?"
+      },
+      "audio": "Sorry, you are breaking up. Could you say the address again, slowly?",
+      "options": [
+        "The address again, slowly",
+        "A new phone",
+        "To end the call"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Breaking up means the sound is not clear."
+      }
+    },
+    {
+      "id": "phone.x.82",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "phone.l.voicemail_friend",
+      "audio": "Hi Neha, this is Karan. Are you free on Saturday? Let us meet at the Sector 15 market at four in the afternoon. We can have chai and then watch a movie. Please call me back or send a message.",
+      "prompt": {
+        "en": "When does Karan want to meet?"
+      },
+      "options": [
+        "Saturday at four",
+        "Sunday at four",
+        "Friday at six"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A voicemail from a friend' and check the answer."
+      }
+    },
+    {
+      "id": "phone.x.83",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "phone.l.voicemail_friend",
+      "audio": "Hi Neha, this is Karan. Are you free on Saturday? Let us meet at the Sector 15 market at four in the afternoon. We can have chai and then watch a movie. Please call me back or send a message.",
+      "prompt": {
+        "en": "Where do they meet?"
+      },
+      "options": [
+        "At the market",
+        "At the station",
+        "At a cinema hall"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A voicemail from a friend' and check the answer."
+      }
+    },
+    {
+      "id": "phone.x.84",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "phone.l.voicemail_friend",
+      "audio": "Hi Neha, this is Karan. Are you free on Saturday? Let us meet at the Sector 15 market at four in the afternoon. We can have chai and then watch a movie. Please call me back or send a message.",
+      "prompt": {
+        "en": "What does Karan ask Neha to do?"
+      },
+      "options": [
+        "Call back or send a message",
+        "Come without calling",
+        "Bring tickets"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A voicemail from a friend' and check the answer."
+      }
+    },
+    {
+      "id": "phone.x.85",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "phone.l.voicemail_clinic",
+      "audio": "Good morning. This message is for Mr Verma from the clinic. Your appointment is on Wednesday at half past ten. Please come ten minutes early. If you cannot come, please call us.",
+      "prompt": {
+        "en": "Which day is the appointment?"
+      },
+      "options": [
+        "Wednesday",
+        "Monday",
+        "Saturday"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A voicemail from a clinic' and check the answer."
+      }
+    },
+    {
+      "id": "phone.x.86",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "phone.l.voicemail_clinic",
+      "audio": "Good morning. This message is for Mr Verma from the clinic. Your appointment is on Wednesday at half past ten. Please come ten minutes early. If you cannot come, please call us.",
+      "prompt": {
+        "en": "What time is the appointment?"
+      },
+      "options": [
+        "10:30",
+        "10:00",
+        "11:30"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A voicemail from a clinic' and check the answer."
+      }
+    },
+    {
+      "id": "phone.x.87",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "phone.l.voicemail_clinic",
+      "audio": "Good morning. This message is for Mr Verma from the clinic. Your appointment is on Wednesday at half past ten. Please come ten minutes early. If you cannot come, please call us.",
+      "prompt": {
+        "en": "The patient must come late."
+      },
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Listen again to the script 'A voicemail from a clinic' and check the answer."
+      }
+    },
+    {
+      "id": "phone.x.88",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "phone.l.voicemail_cancel",
+      "audio": "Hi Priya, it is Arjun. I am sorry, I have to cancel dinner tonight. My boss wants me at the office until late. How about Sunday at one o'clock? It will be at the same restaurant near the park. Let me know.",
+      "prompt": {
+        "en": "What does Arjun cancel?"
+      },
+      "options": [
+        "Dinner tonight",
+        "A movie",
+        "A class"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A voicemail that cancels a plan' and check the answer."
+      }
+    },
+    {
+      "id": "phone.x.89",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "phone.l.voicemail_cancel",
+      "audio": "Hi Priya, it is Arjun. I am sorry, I have to cancel dinner tonight. My boss wants me at the office until late. How about Sunday at one o'clock? It will be at the same restaurant near the park. Let me know.",
+      "prompt": {
+        "en": "What new time does Arjun suggest?"
+      },
+      "options": [
+        "Sunday at one",
+        "Monday at eight",
+        "Friday at nine"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A voicemail that cancels a plan' and check the answer."
+      }
+    },
+    {
+      "id": "phone.x.90",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "phone.l.voicemail_cancel",
+      "audio": "Hi Priya, it is Arjun. I am sorry, I have to cancel dinner tonight. My boss wants me at the office until late. How about Sunday at one o'clock? It will be at the same restaurant near the park. Let me know.",
+      "prompt": {
+        "en": "Why does Arjun cancel?"
+      },
+      "options": [
+        "He must work late",
+        "He is ill",
+        "The restaurant is closed"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A voicemail that cancels a plan' and check the answer."
+      }
+    },
+    {
+      "id": "phone.x.91",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "phone.l.negotiate_time",
+      "audio": "Hello, Sana? Are you free on Saturday evening? Hi! Sorry, I can't at seven. I have a class until eight. How about nine o'clock then? We can have dinner. Nine is a bit late. Can we meet at half past eight? Okay, let's meet at half past eight at the dhaba near the college. Perfect. See you then!",
+      "prompt": {
+        "en": "Why can Sana not meet at seven?"
+      },
+      "options": [
+        "She has a class",
+        "She is ill",
+        "She is travelling"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Two friends change a plan on the phone' and check the answer."
+      }
+    },
+    {
+      "id": "phone.x.92",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "phone.l.negotiate_time",
+      "audio": "Hello, Sana? Are you free on Saturday evening? Hi! Sorry, I can't at seven. I have a class until eight. How about nine o'clock then? We can have dinner. Nine is a bit late. Can we meet at half past eight? Okay, let's meet at half past eight at the dhaba near the college. Perfect. See you then!",
+      "prompt": {
+        "en": "What time do they agree?"
+      },
+      "options": [
+        "Half past eight",
+        "Nine",
+        "Seven"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Two friends change a plan on the phone' and check the answer."
+      }
+    },
+    {
+      "id": "phone.x.93",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "phone.l.negotiate_time",
+      "audio": "Hello, Sana? Are you free on Saturday evening? Hi! Sorry, I can't at seven. I have a class until eight. How about nine o'clock then? We can have dinner. Nine is a bit late. Can we meet at half past eight? Okay, let's meet at half past eight at the dhaba near the college. Perfect. See you then!",
+      "prompt": {
+        "en": "Where will they meet?"
+      },
+      "options": [
+        "At a dhaba near the college",
+        "At Sana's house",
+        "At the station"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Two friends change a plan on the phone' and check the answer."
+      }
+    },
+    {
+      "id": "phone.x.94",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "phone.l.wrong_number",
+      "audio": "Hello, can I speak to Mr Gupta, please? I think you have the wrong number. There is no Mr Gupta here. Oh, I am sorry. Is this 98-76? No, this is a different number. No problem. Sorry for the trouble. Have a nice day.",
+      "prompt": {
+        "en": "Who does the caller want?"
+      },
+      "options": [
+        "Mr Gupta",
+        "Mr Sharma",
+        "Mrs Rao"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A wrong number call' and check the answer."
+      }
+    },
+    {
+      "id": "phone.x.95",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "phone.l.wrong_number",
+      "audio": "Hello, can I speak to Mr Gupta, please? I think you have the wrong number. There is no Mr Gupta here. Oh, I am sorry. Is this 98-76? No, this is a different number. No problem. Sorry for the trouble. Have a nice day.",
+      "prompt": {
+        "en": "What is the problem?"
+      },
+      "options": [
+        "It is a wrong number",
+        "The line is bad",
+        "Mr Gupta is busy"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A wrong number call' and check the answer."
+      }
+    },
+    {
+      "id": "phone.x.96",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "phone.l.wrong_number",
+      "audio": "Hello, can I speak to Mr Gupta, please? I think you have the wrong number. There is no Mr Gupta here. Oh, I am sorry. Is this 98-76? No, this is a different number. No problem. Sorry for the trouble. Have a nice day.",
+      "prompt": {
+        "en": "How does speaker B react?"
+      },
+      "options": [
+        "Politely: no problem",
+        "Angrily",
+        "He hangs up without a word"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A wrong number call' and check the answer."
+      }
+    },
+    {
+      "id": "phone.x.97",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "phone.l.book_appointment",
+      "audio": "Good afternoon. This is Meena speaking from the dental clinic. Hello. I would like to book an appointment for next week. Sure. Are you free on Tuesday or Thursday? Thursday is better. Do you have a time in the morning? Yes, ten o'clock. Can I have your name and number, please? My name is Ritu Das. The number is nine-zero-zero-zero-zero, one-two-three-four-five. Thank you. See you on Thursday at ten.",
+      "prompt": {
+        "en": "Which day does the caller choose?"
+      },
+      "options": [
+        "Thursday",
+        "Tuesday",
+        "Saturday"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Booking an appointment by phone' and check the answer."
+      }
+    },
+    {
+      "id": "phone.x.98",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "phone.l.book_appointment",
+      "audio": "Good afternoon. This is Meena speaking from the dental clinic. Hello. I would like to book an appointment for next week. Sure. Are you free on Tuesday or Thursday? Thursday is better. Do you have a time in the morning? Yes, ten o'clock. Can I have your name and number, please? My name is Ritu Das. The number is nine-zero-zero-zero-zero, one-two-three-four-five. Thank you. See you on Thursday at ten.",
+      "prompt": {
+        "en": "What time is the appointment?"
+      },
+      "options": [
+        "Ten in the morning",
+        "Ten at night",
+        "Four in the afternoon"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Booking an appointment by phone' and check the answer."
+      }
+    },
+    {
+      "id": "phone.x.99",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "phone.l.book_appointment",
+      "audio": "Good afternoon. This is Meena speaking from the dental clinic. Hello. I would like to book an appointment for next week. Sure. Are you free on Tuesday or Thursday? Thursday is better. Do you have a time in the morning? Yes, ten o'clock. Can I have your name and number, please? My name is Ritu Das. The number is nine-zero-zero-zero-zero, one-two-three-four-five. Thank you. See you on Thursday at ten.",
+      "prompt": {
+        "en": "What does the clinic ask for?"
+      },
+      "options": [
+        "Name and number",
+        "Address and photo",
+        "Age and job"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Booking an appointment by phone' and check the answer."
+      }
+    },
+    {
+      "id": "phone.x.100",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "phone.v.number"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Can you give me your number?",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "phone.x.101",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "phone.ph.are_you_free"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Are you free on Saturday evening?",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "phone.x.102",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "phone.v.call"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Can you call me tomorrow morning?",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "phone.x.103",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "phone.ph.who_calling"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Hello? Who is calling, please?",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "phone.x.104",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "phone.ph.how_about"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "How about Sunday morning instead?",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "phone.x.105",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "phone.ph.speaking"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Good morning. This is Rohit speaking.",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "phone.x.106",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "phone.v.call"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I will call you after dinner.",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "phone.x.107",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "phone.v.free"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Are you free on Sunday afternoon?",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "phone.x.108",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "phone.v.plan"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "What is your plan for Saturday?",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "phone.x.109",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "phone.v.message"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I sent you a message this morning.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "phone.x.110",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "phone.v.weekend"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "What are you doing this weekend?",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "phone.x.111",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "phone.v.busy"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Sorry, I am busy until six.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "phone.x.112",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "phone.ph.speak_to"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Hello, can I speak to Mr Sharma?",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "phone.x.113",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "phone.ph.running_late"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I'm running late. Please wait ten minutes.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "phone.x.114",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "phone.ph.see_you_then"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Okay, Saturday at six. See you then.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "phone.x.115",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "phone.ph.hold_on"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Hold on, please. I will call him.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "phone.x.116",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "phone.ph.repeat_please"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Could you repeat that, please? I missed the time.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "phone.x.117",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "phone.ph.leave_message"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "He is not here. Can I leave a message?",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "phone.x.118",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "phone.v.appointment"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I have an appointment at the bank at ten.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "phone.x.119",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "phone.v.invite"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I want to invite you to my brother's wedding.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "phone.x.120",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "phone.ph.call_back"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I'm in a meeting now. I'll call you back.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "phone.x.121",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "phone.ph.lets_meet"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Let's meet at five o'clock at the coffee shop.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "phone.x.122",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "phone.ph.sorry_cant"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Sorry, I can't come on Friday. I have work.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "phone.x.123",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "phone.ph.cant_hear"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Sorry, I can't hear you. The network is bad.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    }
+  ]
+}

@@ -343,6 +343,8 @@ export function Twister({ ctx, resumeTick }: GameProps) {
 }
 
 // ---------------------------------------------------------------- Quick Debate
+const DEBATE_PRAISE = 'Nice effort. You kept talking and made your point.';
+const DEBATE_TIP = 'Next time, add one real example from your own life.';
 const TOPICS = [{ topic: 'Cats are better pets than dogs', side: 'for' }, { topic: 'Working from home is better than the office', side: 'against' }, { topic: 'Tea is better than coffee', side: 'for' }, { topic: 'Everyone should learn to cook', side: 'for' }, { topic: 'Mobile phones should be banned in classrooms', side: 'against' }, { topic: 'Summer is better than winter', side: 'against' }];
 
 export function Debate({ ctx, resumeTick }: GameProps) {
@@ -390,9 +392,9 @@ export function Debate({ ctx, resumeTick }: GameProps) {
     const words = g.said.split(/\s+/).filter(Boolean).length;
     const score = Math.max(0, Math.min(100, Math.round(typeof r?.score === 'number' ? r.score : Math.min(88, 35 + words))));
     const local = typeof r?.praise !== 'string' || !r.praise.trim();
-    g.result = { score, praise: local ? 'Nice effort. You kept talking and made your point.' : r!.praise!.trim(), tip: typeof r?.tip === 'string' && r.tip.trim() ? r.tip.trim() : 'Next time, add one real example from your own life.' };
+    g.result = { score, praise: local ? DEBATE_PRAISE : r!.praise!.trim(), tip: typeof r?.tip === 'string' && r.tip.trim() ? r.tip.trim() : DEBATE_TIP };
     g.judging = false;
-    ctx.addScore(Math.round(score * 1.5)); ctx.setRing(score, String(score)); ctx.log('assistant', g.result.praise); ctx.setHint(g.result.tip); ctx.onTap(null);
+    ctx.addScore(Math.round(score * 1.5)); ctx.setRing(score, String(score)); ctx.log('assistant', g.result.praise); ctx.setHint(g.result.tip === DEBATE_TIP ? t('gamex.tip') : g.result.tip); ctx.onTap(null);
     begin(() => ctx.setOrb('idle')); bump();
     await ctx.say(g.result.praise, { lang: local ? 'en' : ctx.lang });
   }
@@ -414,7 +416,7 @@ export function Debate({ ctx, resumeTick }: GameProps) {
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="glass rounded-2xl border-2 p-4 space-y-3">
           <div className="flex items-center gap-4">
             <Ring value={g.result.score} size={84} stroke={8} />
-            <div className="min-w-0"><p className="text-[15px] font-medium leading-snug">{g.result.praise}</p><p className="text-[13px] text-muted mt-1.5 leading-snug">{t('exgames.tip', { tip: g.result.tip })}</p></div>
+            <div className="min-w-0"><p className="text-[15px] font-medium leading-snug">{g.result.praise === DEBATE_PRAISE ? t('gamex.praise') : g.result.praise}</p><p className="text-[13px] text-muted mt-1.5 leading-snug">{t('exgames.tip', { tip: g.result.tip === DEBATE_TIP ? t('gamex.tip') : g.result.tip })}</p></div>
           </div>
           <div className="flex justify-end"><ToneButton tone="mint" className="!w-auto !min-h-[48px] !px-5" icon={<Flag size={16} />} onClick={ctx.end}>{t('lesson.finish')}</ToneButton></div>
         </motion.div>

@@ -301,9 +301,9 @@ section('the admin page');
 fs.mkdirSync(path.join(root, 'page'), { recursive: true }); srv = spawnServer(8871, path.join(root, 'page')); await up(srv);
 const page = await req(8871, 'GET', '/api/admin');
 check('page has no innerHTML / outerHTML / insertAdjacentHTML, no TODO, no external resource', !/innerHTML|outerHTML|insertAdjacentHTML/.test(page.text) && !/TODO|FIXME/.test(page.text) && !/(src|href)=["']https?:/i.test(page.text) && !/https?:\/\/(?!www\.w3\.org)/.test(page.text.replace(/<!--[\s\S]*?-->/g, '')));
-check('page is under 175 KB and has the Product page', page.text.length < 175000 && page.text.includes('pageProduct'), page.text.length);
+check('page is under 200 KB and has the Product page', page.text.length < 200000 && page.text.includes('pageProduct'), page.text.length);
 check('the page rules are unchanged: same CSP (inline script only, connect to self)', /script-src 'unsafe-inline'; connect-src 'self'/.test(page.headers.get('content-security-policy') || ''));
-info(`admin page size ${page.text.length} bytes (${(page.text.length / 1024).toFixed(1)} KB; limit 175 KB; raised from 150 when the Plans and Grievances pages were added)`);
+info(`admin page size ${page.text.length} bytes (${(page.text.length / 1024).toFixed(1)} KB; limit 200 KB; raised from 150 when the Plans and Grievances pages were added, and from 175 when the Learning and Exchange admin tabs were added)`);
 const evTs = fs.readFileSync(path.join(ROOT, 'src', 'lib', 'events.ts'), 'utf8');
 check('client: VITE_EVENTS=off, setEventsEnabled, queue of 100, batch 20, 20 s flush, keepalive on page hide are in events.ts', /VITE_EVENTS/.test(evTs) && /setEventsEnabled/.test(evTs) && /MAX_WAITING = 100/.test(evTs) && /BATCH = 20/.test(evTs) && /EVERY_MS = 20000/.test(evTs) && /pagehide/.test(evTs) && /keepalive/.test(evTs));
 await stop(srv);
@@ -311,7 +311,7 @@ await stop(srv);
 // ================================================================ the Product page in headless Edge
 async function ui() {
   const puppeteer = (await import('puppeteer-core')).default;
-  const EDGE = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
+  const EDGE = ['C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'].find((x) => fs.existsSync(x)) || 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';   // Chrome first: Edge in headless mode exits at once on some machines
   fs.mkdirSync(SHOTS, { recursive: true });
   const pop = path.join(root, 'ui-pop'); fs.mkdirSync(pop);
   const nu = Date.now();

@@ -7,11 +7,13 @@ import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { Button, Card, Chip, Img, Pill, Screen, Segmented, Title, fadeUp, item, stagger } from '@/components/ui';
 import { useOldServer, useOnline } from '@/components/Safety';
 import { api, whyFailed, type FailKind } from '@/lib/api';
-import { CEFR, LANGUAGES, companionById, langByCode } from '@/lib/data';
+import { CEFR, LANGUAGES, companionById } from '@/lib/data';
+import { useLangName } from '@/lib/dataText';
 import { lastFindOptions, useCall, type FindOptions, type MatchPref } from '@/lib/rtc';
 import { callReady, haptic, measuredLevel, useStore } from '@/lib/store';
 import { NameSheet } from './parts/NameSheet';
-import { translate, translateRich, uiLangFor, type Key, type Params } from '@/lib/i18n';
+import ExchangeEntryCard from './exchange/EntryCard';
+import { translate, translateRich, uiLangOf, type Key, type Params } from '@/lib/i18n';
 import { CallBlocked, CountdownRing, ERROR_COPY, PeerAvatar, PrefPicker, Radar, RulesSheet, mmss, startersFor } from './parts/CallParts';
 
 type Level = (typeof CEFR)[number];
@@ -38,7 +40,8 @@ export default function CallLobby() {
   const minor = useStore((s) => s.ageGate && s.ageBand === '13-17');
   const ageNeeded = useStore((s) => s.ageGate && s.ageNeeded);
   const companionId = useStore((s) => s.companionId);
-  const appLang = useStore((s) => uiLangFor(s.explainLang));
+  const appLang = useStore(uiLangOf);
+  const ln = useLangName();
   const tm = (k: Key, p?: Params) => translate(appLang, k, p);
   const tr = (k: Key, p?: Record<string, ReactNode>) => translateRich(appLang, k, p);
   const ready = callReady({ username, adult, gender, needsUsername });
@@ -305,7 +308,7 @@ export default function CallLobby() {
             <CountdownRing left={expires} total={total}><PeerAvatar avatar={peer.avatar} username={peer.username} size={108} /></CountdownRing>
             <h1 className="font-display font-extrabold text-[30px] leading-tight tracking-tight break-all">{peer.username}</h1>
             <div className="flex flex-wrap justify-center gap-2">
-              <Pill icon={<Languages size={14} className="text-cyan" aria-hidden />}>{langByCode(peerLang).name}</Pill>
+              <Pill icon={<Languages size={14} className="text-cyan" aria-hidden />}>{ln(peerLang)}</Pill>
               {peer.level && <Pill>{tm('lobby.level', { level: peer.level })}</Pill>}
               {mode === 'challenge' && <Pill tone="amber" icon={<Swords size={14} aria-hidden />}>{tm('lobby.challengePill')}</Pill>}
             </div>
@@ -318,7 +321,7 @@ export default function CallLobby() {
             </p>
           </Card>
 
-          <TipCard label={native ? tm('lobby.tip.sayFirst') : tm('lobby.tip.sayIn', { lang: langByCode(peerLang).name })} line={topics[0].lines[0]} lang={native ? peerLang : 'en'} />
+          <TipCard label={native ? tm('lobby.tip.sayFirst') : tm('lobby.tip.sayIn', { lang: ln(peerLang) })} line={topics[0].lines[0]} lang={native ? peerLang : 'en'} />
         </motion.div>
       </Screen>
     );
@@ -343,7 +346,7 @@ export default function CallLobby() {
             <Radar />
             <h1 className="font-display font-extrabold text-[26px] leading-tight tracking-tight" aria-live="polite">{starting ? tm('lobby.starting') : status === 'connecting' ? tm('lobby.gettingReady') : tm('lobby.looking')}</h1>
             <div className="flex flex-wrap justify-center gap-2">
-              <Pill icon={<Languages size={14} className="text-cyan" aria-hidden />}>{langByCode(o.lang).name} · {o.level || tm('lobby.anyLevel')}</Pill>
+              <Pill icon={<Languages size={14} className="text-cyan" aria-hidden />}>{ln(o.lang)} · {o.level || tm('lobby.anyLevel')}</Pill>
               {!starting && <Pill icon={<Clock size={14} className="text-cyan" aria-hidden />}><span className="tabular-nums">{mmss(elapsed)}</span></Pill>}
               {!starting && waiting > 0 && <Pill tone="mint" icon={<Users size={14} aria-hidden />}>{tm('lobby.waitingCount', { n: waiting })}</Pill>}
             </div>
@@ -360,7 +363,7 @@ export default function CallLobby() {
               </AnimatePresence>
             </div>
           </div>
-          {!starting && <TipCard label={native ? tm('lobby.tip.startWith') : tm('lobby.tip.sayIn', { lang: langByCode(o.lang).name })} line={topics[0].lines[0]} lang={native ? o.lang : 'en'} />}
+          {!starting && <TipCard label={native ? tm('lobby.tip.startWith') : tm('lobby.tip.sayIn', { lang: ln(o.lang) })} line={topics[0].lines[0]} lang={native ? o.lang : 'en'} />}
         </div>
       </Screen>
     );
@@ -420,7 +423,7 @@ export default function CallLobby() {
             <section aria-label={tm('lobby.langLabel')}>
               <h2 className="eyebrow mb-2.5">{tm('lobby.langLabel')}</h2>
               <div className="-mx-5 px-5 flex gap-2 overflow-x-auto no-scrollbar">
-                {languages.map((l) => <Chip key={l.code} active={l.code === lang} onClick={() => setLang(l.code)} className="shrink-0">{l.name}</Chip>)}
+                {languages.map((l) => <Chip key={l.code} active={l.code === lang} onClick={() => setLang(l.code)} className="shrink-0">{ln(l.code)}</Chip>)}
               </div>
             </section>
 
@@ -440,6 +443,8 @@ export default function CallLobby() {
             </section>
           </Card>
         </motion.div>
+
+        <motion.div variants={item} className="mt-5"><ExchangeEntryCard /></motion.div>
 
         <motion.section variants={item} className="mt-6" aria-label={tm('lobby.howItWorks')}>
           <h2 className="eyebrow mb-2.5">{tm('lobby.howItWorks')}</h2>

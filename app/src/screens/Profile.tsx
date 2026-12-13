@@ -9,7 +9,8 @@ import { Button, Screen, Sheet, Stepper, goToLogin, item, stagger } from '@/comp
 import { api } from '@/lib/api';
 import { serverIsOld } from '@/lib/config';
 import { flushBeforeLeaving } from '@/lib/owed';
-import { PLANS, companionById, langByCode } from '@/lib/data';
+import { PLANS, companionById } from '@/lib/data';
+import { useLangName, useTd } from '@/lib/dataText';
 import { callReady, haptic, levelFromXp, measuredLevel, useStore } from '@/lib/store';
 import { clearAccount } from '@/lib/sync';
 import { flushCloud, isCloudSaved } from '@/lib/cloud';
@@ -27,6 +28,8 @@ export default function Profile() {
   const lv = levelFromXp(s.xp);
   // The whole screen uses the phrase book (useT also claims <html lang>).
   const tl = useT();
+  const td = useTd();
+  const ln = useLangName();
   const appLang = tl.lang;
   const planRaw = PLANS.find((p) => p.id === s.plan)?.name ?? 'Free';
   const planName = planRaw === 'Free' ? tl('profile.planFree') : planRaw === 'Family' ? tl('profile.planFamily') : planRaw;
@@ -73,7 +76,7 @@ export default function Profile() {
   const voiceLabel = !tutorVoice ? tl('profile.voiceOwn', { name: companion.name }) : voiceName === undefined ? tl('profile.loading') : voiceName ?? tutorVoice[0].toUpperCase() + tutorVoice.slice(1);
 
   const level = measuredLevel(s.dna);
-  const meta = [langByCode(s.learnLang).name, level || null, tl('profile.level', { n: lv.level }), s.streak > 0 ? tl('profile.streakDays', { n: s.streak }) : null, s.plansOn ? planName : null].filter(Boolean).join(' · ');
+  const meta = [ln(s.learnLang), level || null, tl('profile.level', { n: lv.level }), s.streak > 0 ? tl('profile.streakDays', { n: s.streak }) : null, s.plansOn ? planName : null].filter(Boolean).join(' · ');
 
   return (
     <Screen nav>
@@ -126,7 +129,7 @@ export default function Profile() {
         <Group>{tl('profile.tutor')}</Group>
         <Row icon={<MiniOrb image={companion.image} size={44}>{companion.name[0]}</MiniOrb>} tint="" title={tl.plural('profile.remembers', s.memory.length, { name: companion.name })} sub={tl('profile.remembersSub')} onClick={() => setMemOpen(true)} right={<span className="text-[14px] font-display font-extrabold text-amber shrink-0">{tl('profile.manage')}</span>} />
         <RowCard>
-          <Row flat icon={<Sparkles size={19} />} tint="bg-violet/15 text-violet" title={companion.name} sub={companion.role} onClick={() => navigate('/explore')} />
+          <Row flat icon={<Sparkles size={19} />} tint="bg-violet/15 text-violet" title={companion.name} sub={td(companion.role)} onClick={() => navigate('/explore')} />
           <Row flat icon={<AudioLines size={19} />} tint="bg-cyan/10 text-cyan" title={tl('profile.voice')} sub={voiceLabel} onClick={() => navigate('/voices')} />
           <Row flat icon={<PhoneIncoming size={19} />} tint="bg-mint/15 text-mint" title={tl('profile.callPreview')} sub={tl('profile.callPreviewSub', { name: companion.name })} onClick={() => navigate('/call')} />
         </RowCard>

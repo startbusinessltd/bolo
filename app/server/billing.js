@@ -27,8 +27,8 @@ const SCOPE = 'https://www.googleapis.com/auth/androidpublisher';
 
 export const PLANS_ON = env('PLANS_ON', '0') === '1';
 /** Free launch (PLANS_ON=0): everyone gets small DAILY_* defaults (about 15 minutes of AI talk a day). With plans on, pro and family keep the larger ones. Free: the smaller FREE_DAILY_*. */
-export const PRO_LIMITS = Object.freeze({ chat: count('DAILY_CHAT', PLANS_ON ? 400 : 60), stt: count('DAILY_STT', PLANS_ON ? 400 : 60), tts: count('DAILY_TTS', PLANS_ON ? 1200 : 600), other: count('DAILY_OTHER', PLANS_ON ? 150 : 40) });
-export const FREE_LIMITS = Object.freeze({ chat: count('FREE_DAILY_CHAT', 25), stt: count('FREE_DAILY_STT', 25), tts: count('FREE_DAILY_TTS', 80), other: count('FREE_DAILY_OTHER', 20) });
+export const PRO_LIMITS = Object.freeze({ chat: count('DAILY_CHAT', PLANS_ON ? 400 : 60), stt: count('DAILY_STT', PLANS_ON ? 400 : 60), tts: count('DAILY_TTS', PLANS_ON ? 1200 : 600), other: count('DAILY_OTHER', PLANS_ON ? 150 : 40), lesson: count('DAILY_LESSON', 90), vision: count('DAILY_VISION', 10), visionask: count('DAILY_VISION_ASK', 30) });
+export const FREE_LIMITS = Object.freeze({ chat: count('FREE_DAILY_CHAT', 25), stt: count('FREE_DAILY_STT', 25), tts: count('FREE_DAILY_TTS', 80), other: count('FREE_DAILY_OTHER', 20), lesson: count('FREE_DAILY_LESSON', 60), vision: count('FREE_DAILY_VISION', 3), visionask: count('FREE_DAILY_VISION_ASK', 8) });
 const PRODUCTS = { pro: env('PLAY_PRODUCT_PRO', 'bolo_pro'), family: env('PLAY_PRODUCT_FAMILY', 'bolo_family') };
 const BASE_PLANS = { month: 'monthly', year: 'yearly' };
 const PRICES = {
@@ -78,7 +78,7 @@ export function planOf(mobile) {
   maybeRecheck(mobile);
   return liveEntry(mobile)?.plan || 'free';
 }
-/** This account's daily AI limits: { chat, stt, tts, other }. */
+/** This account's daily AI limits: { chat, stt, tts, other, lesson, vision }. */
 export const limitsOf = (mobile) => ({ ...(planOf(mobile) === 'free' ? FREE_LIMITS : PRO_LIMITS) });
 
 /** Answer of GET /api/billing (and of the verify and admin plan routes). */

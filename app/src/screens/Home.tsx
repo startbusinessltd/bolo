@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { courseText } from './parts/PathParts';
 import { BookOpen, CalendarCheck, Check, ChevronDown, ChevronRight, Flame, Gamepad2, MessagesSquare, Phone, Route, Search, Snowflake, Star, Users, X, Zap } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -8,15 +9,17 @@ import { useOldServer } from '@/components/Safety';
 import { api, whyFailed, type FailKind, type Plan } from '@/lib/api';
 import { COMPANIONS, STORY, companionById, scenariosFor } from '@/lib/data';
 import { BEGINNER_PATH, PLAY_BUILD } from '@/lib/config';
-import { useT } from '@/lib/i18n';
+import { fmtNum, useT, type Key } from '@/lib/i18n';
+import { useTd } from '@/lib/dataText';
 import skeletonJson from '@/lib/course/skeleton.json';
 import { currentUnit, nextLesson, totalStars } from '@/lib/course/progress';
 import type { CourseProgress, Skeleton as CourseSkeleton } from '@/lib/course/types';
 import { dueVocab, haptic, levelFromXp, minutesTodayOf, useStore, weekMinutes } from '@/lib/store';
 import { PLAN_KIND, isPlan, nextPlanDay } from './parts/TutorParts';
 import WeekCard from './parts/WeekCard';
-import { LoopCard } from './parts/LoopCard';
+import { LoopCard, useTopicText } from './parts/LoopCard';
 import { GrowthHome } from './growth/GrowthCards';
+import { JourneyHomeCard } from './journey/HomeCard';
 
 const SKELETON = skeletonJson as unknown as CourseSkeleton;
 // The "Continue your course" card strings live in src/locales (course.*), in the app language.
@@ -40,7 +43,7 @@ function CourseCard({ course, onOpen }: { course: CourseProgress; onOpen: () => 
       <span className="flex-1 min-w-0">
         <span className="block text-[11px] font-extrabold tracking-[0.08em] uppercase text-cyan truncate">{t('course.eyebrow', { u })}</span>
         <span className="block font-display font-extrabold text-[17px] leading-tight">{title}</span>
-        <span className="block mt-0.5 text-[13px] text-muted truncate">{next ? t('course.lesson', { n: li, t: unit.lessons.length, title: next.lesson.titleGloss }) : t('course.finished')}</span>
+        <span className="block mt-0.5 text-[13px] text-muted truncate">{next ? t('course.lesson', { n: li, t: unit.lessons.length, title: courseText(t.lang, next.lesson.id, next.lesson.titleGloss) }) : t('course.finished')}</span>
         <span className="mt-2 flex items-center gap-2">
           <Bar value={(doneInUnit / unit.lessons.length) * 100} color="rgb(var(--mint))" className="flex-1 !h-2" />
           <span className="shrink-0 inline-flex items-center gap-1 text-[12px] font-extrabold text-amber tabular-nums" data-course-stars={stars}><Star size={13} fill="currentColor" aria-hidden />{t('course.stars', { n: stars })}</span>
@@ -77,13 +80,16 @@ function FreezeNotice() {
   );
 }
 
-function greeting() {
+function greeting(): Key {
   const h = new Date().getHours();
-  return h < 5 ? 'Good night' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+  return h < 5 ? 'home.greet.night' : h < 12 ? 'home.greet.morning' : h < 17 ? 'home.greet.afternoon' : 'home.greet.evening';
 }
 
 export default function Home() {
   const navigate = useNavigate();
+  const t = useT();
+  const td = useTd();
+  const topicText = useTopicText();
   const name = useStore((s) => s.name);
   const streak = useStore((s) => s.streak);
   const dailyGoal = useStore((s) => s.dailyGoal);
@@ -140,18 +146,18 @@ export default function Home() {
   const lv = levelFromXp(xp);
   const goalPct = dailyGoal > 0 ? Math.min(100, (mins / dailyGoal) * 100) : 0;
   const weekMins = useMemo(() => weekMinutes(sessions), [sessions]);       // real minutes per day, 6 days ago ... today
-  const weekDays = useMemo(() => weekMins.map((m, i) => ({ m, label: 'SMTWTFS'[new Date(Date.now() - (6 - i) * 86400000).getDay()], today: i === 6 })), [weekMins]);
+  const weekDays = useMemo(() => weekMins.map((m, i) => ({ m, label: t(`progress.day${new Date(Date.now() - (6 - i) * 86400000).getDay()}` as Key), today: i === 6 })), [weekMins, t]);
   const activeDays = weekMins.filter((m) => m > 0).length;
   const go = (to: string) => { haptic(); navigate(to); };
 
   // Day-1 checklist: only real tasks that are still open. The first call is the hero above (never listed twice), and
   // setup choices such as the call time are not ticked here as if they were today's work.
   const firstTasks = [
-    { title: 'Learn 3 words from it', sub: vocab.length ? `Vocabulary Studio · ${Math.min(vocab.length, 3)} of 3` : 'Vocabulary Studio · 1 min', done: vocab.length >= 3, to: '/vocab' },
-  ].filter((t) => !t.done);
+    { title: t('home.task3'), sub: vocab.length ? t('home.task3Sub', { n: Math.min(vocab.length, 3) }) : t('home.task3Time'), done: vocab.length >= 3, to: '/vocab' },
+  ].filter((task) => !task.done);
 
   const toGo = Math.max(1, dailyGoal - mins);
-  const line = firstDay ? companion.intro : memory ? `Tell me more about: ${memory}` : 'Tell me about your day';
+  const line = firstDay ? companion.intro : memory ? t('home.tellMore', { memory }) : t('home.tellDay');   // the intro is the companion speaking (the language being learned)
 
   return (
     <Screen nav>
@@ -159,20 +165,20 @@ export default function Home() {
         <div className="flex flex-col gap-3">
           {/* header: profile avatar, greeting, streak and XP */}
           <motion.div variants={item} className="flex items-center gap-3">
-            <button onClick={() => go('/profile')} aria-label="Open your profile" className="shrink-0 w-11 h-11 rounded-full grad-btn grid place-items-center font-display font-extrabold text-[17px]">
-              {(name || 'F')[0].toUpperCase()}
+            <button onClick={() => go('/profile')} aria-label={t('home.openProfile')} className="shrink-0 w-11 h-11 rounded-full grad-btn grid place-items-center font-display font-extrabold text-[17px]">
+              {(name || t('home.friend'))[0].toUpperCase()}
             </button>
             <div className="flex-1 min-w-0">
-              <p className="text-[12px] font-semibold text-muted truncate">{firstDay ? 'Day 1 · welcome!' : greeting()}</p>
-              <h1 className="font-display font-extrabold text-[20px] leading-tight tracking-tight truncate">{firstDay ? "Let's start small" : (name || 'Friend')}</h1>
+              <p className="text-[12px] font-semibold text-muted truncate">{firstDay ? t('home.day1') : t(greeting())}</p>
+              <h1 className="font-display font-extrabold text-[20px] leading-tight tracking-tight truncate">{firstDay ? t('home.startSmall') : (name || t('home.friend'))}</h1>
             </div>
             <div className="flex items-center gap-3 shrink-0 font-display font-extrabold text-[15px] tabular-nums">
-              <span role="img" aria-label={`${streak} day streak`} className="inline-flex items-center gap-1 text-amber">
+              <span role="img" aria-label={t('home.streakAria', { n: streak })} className="inline-flex items-center gap-1 text-amber">
                 <Flame size={17} fill="currentColor" />{streak}
               </span>
               {!firstDay && (
                 <span role="img" aria-label={`${xp} XP`} className="inline-flex items-center gap-1 text-cyan">
-                  <Zap size={17} fill="currentColor" />{xp.toLocaleString()}
+                  <Zap size={17} fill="currentColor" />{fmtNum(t.lang, xp)}
                 </span>
               )}
             </div>
@@ -188,8 +194,11 @@ export default function Home() {
             </motion.div>
           )}
 
+          {/* Adaptive learning: ONE card, only when the server has programs on (renders nothing otherwise) */}
+          <JourneyHomeCard />
+
           {/* the tutor stage: speaking comes first. Long press opens the tutor switcher. */}
-          <motion.section variants={item} aria-label={`Talk with ${companion.name}`} onPointerDown={pressStart} onPointerUp={pressEnd} onPointerLeave={pressEnd} onPointerCancel={pressEnd} onContextMenu={(e) => e.preventDefault()}
+          <motion.section variants={item} aria-label={t('home.talkWithName', { name: companion.name })} onPointerDown={pressStart} onPointerUp={pressEnd} onPointerLeave={pressEnd} onPointerCancel={pressEnd} onContextMenu={(e) => e.preventDefault()}
             className="relative isolate overflow-hidden rounded-xl3 bg-[#101B45] text-white select-none touch-manipulation">
             <div className="relative min-h-[160px] px-4 pt-3 pb-3 flex flex-col">
               <span aria-hidden className="absolute -z-10 top-0 bottom-0 right-0 w-[52%] bg-[#22306B]">
@@ -197,24 +206,24 @@ export default function Home() {
                 <span className="absolute inset-0" style={{ background: 'linear-gradient(90deg, #101B45 0%, rgba(16,27,69,0) 60%)' }} />
               </span>
               {firstDay ? (
-                <span className="text-[12px] font-bold text-[#8FE9C6]">Your first call</span>
+                <span className="text-[12px] font-bold text-[#8FE9C6]">{t('home.firstCall')}</span>
               ) : (
-                <button onClick={openSwitch} aria-label="Switch companion" className="self-start min-h-[44px] -mt-2 inline-flex items-center gap-1.5 text-[13px] font-extrabold text-[#8FE9C6]">
+                <button onClick={openSwitch} aria-label={t('home.switch')} className="self-start min-h-[44px] -mt-2 inline-flex items-center gap-1.5 text-[13px] font-extrabold text-[#8FE9C6]">
                   <span className="w-2 h-2 rounded-full bg-[#34E0A1]" />{companion.name}<ChevronDown size={15} strokeWidth={3} />
                 </button>
               )}
               <p className="mt-1 w-[62%] font-display font-extrabold text-[21px] leading-[1.25] tracking-tight line-clamp-4">“{line}”</p>
-              <p className="mt-auto pt-3 w-[62%] text-[12px] text-white/70 truncate">{!firstDay && memory ? `${companion.name} remembers this` : companion.role}</p>
+              <p className="mt-auto pt-3 w-[62%] text-[12px] text-white/70 truncate">{!firstDay && memory ? t('home.remembers', { name: companion.name }) : td(companion.role)}</p>
             </div>
             <div className="px-4 pb-3">
-              <motion.button whileTap={{ scale: 0.97 }} transition={spring} onClick={talk} aria-label={`Talk to ${companion.name}`}
+              <motion.button whileTap={{ scale: 0.97 }} transition={spring} onClick={talk} aria-label={t('home.talkTo', { name: companion.name })}
                 className="btn-mint w-full min-h-[52px] rounded-2xl inline-flex items-center justify-center gap-2 font-display font-extrabold text-[17px]">
-                <Phone size={20} fill="currentColor" strokeWidth={0} />{firstDay ? 'Start your first call' : 'Start talking'}
+                <Phone size={20} fill="currentColor" strokeWidth={0} />{firstDay ? t('home.startFirstCall') : t('home.startTalking')}
               </motion.button>
               {!firstDay && (
-                <div role="progressbar" aria-label="Daily goal" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(goalPct)} className="mt-3 flex items-baseline justify-between gap-3 text-[13px]">
-                  <span className="font-display font-extrabold tabular-nums whitespace-nowrap">{mins} / {dailyGoal} min today</span>
-                  <span className="text-white/70 truncate">{goalPct >= 100 ? 'Daily goal reached' : `${toGo} min to go`}</span>
+                <div role="progressbar" aria-label={t('home.dailyGoal')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(goalPct)} className="mt-3 flex items-baseline justify-between gap-3 text-[13px]">
+                  <span className="font-display font-extrabold tabular-nums whitespace-nowrap">{t('home.minToday', { mins, g: dailyGoal })}</span>
+                  <span className="text-white/70 truncate">{goalPct >= 100 ? t('home.goalReached') : t('home.minToGo', { n: toGo })}</span>
                 </div>
               )}
             </div>
@@ -231,26 +240,26 @@ export default function Home() {
         {firstDay ? (
           <motion.div variants={item} className="glass rounded-xl2 divide-y divide-ink/10">
             {/* the whole row is the tap target; these tasks award no fixed XP, so no XP label */}
-            {firstTasks.map((t) => (
-              <Row key={t.title} icon={<BookOpen size={19} />} title={t.title} sub={t.sub} onClick={() => go(t.to)} />
+            {firstTasks.map((task) => (
+              <Row key={task.title} icon={<BookOpen size={19} />} title={task.title} sub={task.sub} onClick={() => go(task.to)} />
             ))}
-            <Row icon={<Img src={episode.image} className="w-full h-full object-cover" />} title="Tonight: your first story" sub={`Best after your first call · ${episode.title}`} onClick={() => go('/story')} />
+            <Row icon={<Img src={episode.image} className="w-full h-full object-cover" />} title={t('home.tonight')} sub={t('home.tonightSub', { title: td(episode.title) })} onClick={() => go('/story')} />
           </motion.div>
         ) : (
-          <motion.section variants={item} aria-label="Also today">
-            <Head title="Also today" />
+          <motion.section variants={item} aria-label={t('home.also')}>
+            <Head title={t('home.also')} />
             <div className="glass rounded-xl2 divide-y divide-ink/10">
               {week === undefined ? (
                 <div className="p-3"><Skeleton className="h-11 w-full" /></div>
               ) : (
-                <Row icon={<NextIcon size={19} />} onClick={() => go('/plan')} ariaLabel="Continue learning: open your plan"
-                  title={nextDay ? nextDay.title : week ? 'Week complete — build the next one' : 'Your weekly plan'}
-                  sub={nextDay ? `Day ${nextDay.day} · ${nextDay.minutes} min${week?.focus ? ` · ${week.focus}` : ''}` : week ? 'Every day done. Nice work.' : planWhy === 'offline' ? 'You are offline · open a sample week' : planWhy === 'unreachable' ? 'Could not load · open a sample week' : 'Not available right now · sample week'} />
+                <Row icon={<NextIcon size={19} />} onClick={() => go('/plan')} ariaLabel={t('home.planAria')}
+                  title={nextDay ? topicText(nextDay.title) : week ? t('home.weekDone') : t('home.weekPlan')}
+                  sub={nextDay ? `${t('home.planDay', { day: nextDay.day, n: nextDay.minutes })}${week?.focus ? ` · ${topicText(week.focus)}` : ''}` : week ? t('home.allDone') : planWhy === 'offline' ? t('home.planOffline') : planWhy === 'unreachable' ? t('home.planUnreachable') : t('home.planUnavailable')} />
               )}
-              <Row icon={due.length === 0 && vocab.length > 0 ? <Check size={19} strokeWidth={3} /> : <BookOpen size={19} />} onClick={() => go('/vocab')} title="Practice words"
-                sub={due.length ? `${due.length} ${due.length === 1 ? 'word' : 'words'} due today · ${vocab.length} learned` : vocab.length ? `All caught up · ${vocab.length} learned` : 'Talk to collect words'}
+              <Row icon={due.length === 0 && vocab.length > 0 ? <Check size={19} strokeWidth={3} /> : <BookOpen size={19} />} onClick={() => go('/vocab')} title={t('home.practiceWords')}
+                sub={due.length ? t.plural('home.dueWords', due.length, { learned: vocab.length }) : vocab.length ? t('home.caughtUp', { learned: vocab.length }) : t('home.collect')}
                 badge={due.length || undefined} />
-              <Row icon={<CalendarCheck size={19} />} onClick={() => go('/quiz/daily')} title="Daily challenge" sub="One topic, one minute" />
+              <Row icon={<CalendarCheck size={19} />} onClick={() => go('/quiz/daily')} title={t('home.challenge')} sub={t('home.challengeSub')} />
             </div>
           </motion.section>
         )}
@@ -264,9 +273,9 @@ export default function Home() {
 
         {/* progress: the last 7 days from real sessions, and the level */}
         {!firstDay && (
-          <motion.section variants={item} aria-label="Your progress">
-            <Head title={showCourse ? 'Days you practised' : 'This week'} note={`${activeDays} of 7 days`} />
-            <div className="grid grid-cols-7 gap-1.5" role="img" aria-label={`You practised on ${activeDays} of the last 7 days`}>
+          <motion.section variants={item} aria-label={t('home.progress')}>
+            <Head title={showCourse ? t('home.daysPractised') : t('home.thisWeek')} note={t('home.ofDays', { n: activeDays })} />
+            <div className="grid grid-cols-7 gap-1.5" role="img" aria-label={t('home.practisedAria', { n: activeDays })}>
               {weekDays.map((d, i) => (
                 <div key={i} className="flex flex-col items-center gap-1.5">
                   <span className={`w-full h-10 rounded-xl grid place-items-center ${d.m > 0 ? 'bg-mint text-surface' : d.today ? 'border-2 border-dashed border-cyan' : 'bg-ink/[0.07]'}`}>
@@ -277,7 +286,7 @@ export default function Home() {
               ))}
             </div>
             <div className="mt-3 flex items-center gap-3">
-              <span className="font-display font-extrabold text-[14px] whitespace-nowrap">Level {lv.level}</span>
+              <span className="font-display font-extrabold text-[14px] whitespace-nowrap">{t('home.level', { n: lv.level })}</span>
               <Bar value={(lv.into / lv.need) * 100} className="flex-1" />
               <span className="text-[12px] font-bold text-muted tabular-nums whitespace-nowrap">{lv.into} / {lv.need} XP</span>
             </div>
@@ -286,31 +295,31 @@ export default function Home() {
 
         {/* day 1 stays short: scenes and explore come after the first call */}
         {!firstDay && (
-          <motion.section variants={item} aria-label="Practise a real situation">
-            <Head title="Practise a real situation" onMore={() => go('/explore')} />
+          <motion.section variants={item} aria-label={t('home.situation')}>
+            <Head title={t('home.situation')} onMore={() => go('/explore')} />
             <div className="-mx-5 px-5 flex gap-3 overflow-x-auto no-scrollbar snap-x scroll-px-5">
-              {featured && <LessonCard image={featured.image} meta={`${featured.level} · ${featured.minutes} min`} title={featured.title} onClick={() => go(`/scenario/${featured.id}`)} />}
-              <LessonCard image={episode.image} meta={`Story · S${episode.season} E${episode.number}`} title={episode.title} onClick={() => go('/story')} />
+              {featured && <LessonCard image={featured.image} meta={`${featured.level} · ${t('goal.minutes', { n: featured.minutes })}`} title={td(featured.title)} onClick={() => go(`/scenario/${featured.id}`)} />}
+              <LessonCard image={episode.image} meta={t('home.storyMeta', { s: episode.season, e: episode.number })} title={td(episode.title)} onClick={() => go('/story')} />
               {quick.slice(1).map((s) => (
-                <LessonCard key={s.id} image={s.image} meta={`${s.level} · ${s.minutes} min`} title={s.title} onClick={() => go(`/scenario/${s.id}`)} />
+                <LessonCard key={s.id} image={s.image} meta={`${s.level} · ${t('goal.minutes', { n: s.minutes })}`} title={td(s.title)} onClick={() => go(`/scenario/${s.id}`)} />
               ))}
             </div>
           </motion.section>
         )}
 
         {!firstDay && (
-          <motion.section variants={item} aria-label="Explore">
-            <motion.button whileTap={{ scale: 0.98 }} transition={spring} onClick={() => go('/explore')} aria-label="Explore role-plays, games, stories and tutors"
+          <motion.section variants={item} aria-label={t('home.explore')}>
+            <motion.button whileTap={{ scale: 0.98 }} transition={spring} onClick={() => go('/explore')} aria-label={t('home.exploreAria')}
               className="w-full min-h-[52px] rounded-2xl bg-ink/[0.06] px-4 flex items-center gap-3 text-left">
               <Search size={19} className="text-dim shrink-0" />
-              <span className="flex-1 min-w-0 text-[14px] text-muted truncate">Explore role-plays, games, stories…</span>
+              <span className="flex-1 min-w-0 text-[14px] text-muted truncate">{t('home.exploreHint')}</span>
             </motion.button>
             <div className="mt-3 grid grid-cols-4">
               {[
-                { label: 'Role-plays', to: '/explore', Icon: MessagesSquare },
-                { label: 'Studio', to: '/studio', Icon: BookOpen },
-                { label: 'Games', to: '/games', Icon: Gamepad2 },
-                { label: 'People', to: oldServer ? '/explore' : '/community', Icon: Users },
+                { label: t('home.cat.roleplays'), to: '/explore', Icon: MessagesSquare },
+                { label: t('home.cat.studio'), to: '/studio', Icon: BookOpen },
+                { label: t('home.cat.games'), to: '/games', Icon: Gamepad2 },
+                { label: t('home.cat.people'), to: oldServer ? '/explore' : '/community', Icon: Users },
               ].map(({ label, to, Icon }) => (
                 <motion.button key={label} whileTap={{ scale: 0.94 }} transition={spring} onClick={() => go(to)} aria-label={label} className="min-h-[76px] flex flex-col items-center justify-center gap-2">
                   <span className="glass w-12 h-12 rounded-2xl grid place-items-center text-cyan"><Icon size={22} /></span>
@@ -325,8 +334,8 @@ export default function Home() {
         {!firstDay && <GrowthHome />}
       </motion.div>
 
-      <Sheet open={switchOpen} onClose={() => setSwitchOpen(false)} title="Talk with">
-        <div className="font-display font-extrabold text-[19px] mb-3">Who do you want to talk to now?</div>
+      <Sheet open={switchOpen} onClose={() => setSwitchOpen(false)} title={t('home.sheetTitle')}>
+        <div className="font-display font-extrabold text-[19px] mb-3">{t('home.sheetHeading')}</div>
         <div className="space-y-2 pb-1">
           {COMPANIONS.map((c) => {
             const on = c.id === companion.id;
@@ -338,9 +347,9 @@ export default function Home() {
                 <MiniOrb size={46} image={c.image} ring={on}>{c.name[0]}</MiniOrb>
                 <div className="flex-1 min-w-0">
                   <div className="font-display font-bold text-[16px]">{c.name}</div>
-                  <div className="text-[13px] text-muted truncate">{c.role}</div>
+                  <div className="text-[13px] text-muted truncate">{td(c.role)}</div>
                 </div>
-                {on ? <Check size={20} className="text-cyan" /> : locked && !PLAY_BUILD ? <Pill tone="amber">Pro preview</Pill> : null}
+                {on ? <Check size={20} className="text-cyan" /> : locked && !PLAY_BUILD ? <Pill tone="amber">{t('tutor.proPreview')}</Pill> : null}
               </motion.button>
             );
           })}
@@ -351,11 +360,12 @@ export default function Home() {
 }
 
 function Head({ title, note, onMore }: { title: string; note?: string; onMore?: () => void }) {
+  const t = useT();
   return (
     <div className="flex items-center justify-between gap-3 mb-2.5">
       <h2 className="font-display font-extrabold text-[17px] leading-tight">{title}</h2>
       {note && <span className="text-[13px] font-bold text-muted tabular-nums">{note}</span>}
-      {onMore && <button onClick={onMore} className="shrink-0 min-h-[44px] -my-3 pl-3 inline-flex items-center gap-0.5 text-[13px] font-bold text-cyan">See all<ChevronRight size={16} /></button>}
+      {onMore && <button onClick={onMore} className="shrink-0 min-h-[44px] -my-3 pl-3 inline-flex items-center gap-0.5 text-[13px] font-bold text-cyan">{t('home.seeAll')}<ChevronRight size={16} /></button>}
     </div>
   );
 }

@@ -8,6 +8,7 @@ import { jsonStore } from './store.js';
 import { daily } from './usage.js';
 import { track } from './events.js';
 import { isMinor } from './age.js';
+import { learnerLangs } from './applang.js';
 
 const DAY = 86400000;
 const IST = 5.5 * 3600000;                                   // days are Indian calendar days (Asia/Kolkata, no DST)
@@ -129,6 +130,12 @@ function apply(r, ev, today, now, call) {
     if (sec >= CALL_MIN_S) r.longCalls++;                                        // only these count toward the confidence badge
     if (sec >= CALL_MIN_S && d.calls < 5) { d.calls++; raw = Math.floor(Math.min(sec, 1200) / 60 * 3); }       // 5 rewarded calls a day
     else if (sec >= CALL_MIN_S) capped.push('calls');
+  } else if (ev.kind === 'journey') {                                    // Journey lessons (server/learning/programs): built by journeyItem/journeyDay below, never accepted from the phone (not in KINDS)
+    raw = int(ev.xp, 0, 200);
+    if (ev.pairs > 0 || ev.perfectMatch) {                              // cumulative match counters for the match badges (kept in the progress record, no new table)
+      const j = (r.jx ||= { pairs: 0, perfect: 0 });
+      j.pairs += int(ev.pairs, 0, 20); if (ev.perfectMatch) j.perfect++;
+    }
   } else if (ev.kind === 'vocab') {
     const words = int(ev.words, 0, 50);
     const paid = Math.min(words, 20 - d.vocab);                          // 20 rewarded words a day
@@ -148,6 +155,10 @@ function badgesFor(r) {
     pronunciation: r.pron80 >= 5,
     grammar: r.gram80 >= 10,
     conversation: s.sessions >= 20,
+    first_match: (r.jx?.pairs || 0) >= 1,                                // Journey matching: first-try pairs, counted by the server from the attempts
+    matches_5: (r.jx?.pairs || 0) >= 5,
+    matches_10: (r.jx?.pairs || 0) >= 10,
+    perfect_match: (r.jx?.perfect || 0) >= 1,
   };
   const fresh = Object.keys(earned).filter((id) => earned[id] && !r.badges.some((b) => b.id === id));
   for (const id of fresh) r.badges.push({ id, at: Date.now() });
@@ -234,9 +245,77 @@ export function recordEvent(mobile, ev, now = Date.now(), lookup = callFor) {
   return { gained, ...(reason ? { reason } : {}), ...why, progress: progressOf(mobile, now), newBadges, medal };
 }
 
+// ---------------------------------------------------------------- Journey rewards (docs/prd/engaging-learning-feedback.md)
+// Same economy as everywhere: the easy rate per first-try correct item, the same daily cap, the same de-duplication by event id.
+export const JOURNEY = { item: MULT.easy, streakBonus: 2, perfectBonus: 6, dayBonus: 20, runOf: 3, perfectMin: 3 };
+/** Kill switch: JOURNEY_XP_ON=0 (or false/off/no) stops Journey XP; the lessons themselves are not affected. Read at call time. */
+export const journeyXpOn = () => !['0', 'false', 'off', 'no'].includes(String(process.env.JOURNEY_XP_ON ?? '').trim().toLowerCase());
+const noReward = (streak = 0) => ({ gained: 0, bonus: { streak: 0, perfect: 0 }, capped: false, badges: [], streak });
+export const zeroReward = (mobile) => noReward(journeyXpOn() ? progressOf(mobile).streak : 0);
+function shape(out, bonus) {
+  return { gained: out.gained, bonus, capped: Array.isArray(out.capped) && out.capped.includes('xp'), badges: out.newBadges, streak: out.progress.streak };
+}
+/**
+ * One graded exercise of a Journey day. pay = { items, firstTry, order: [bool per item in the order it was first tried], match: bool } as built by the
+ * server's own grading (never from the phone). Pays firstTry x easy rate, +2 per run of 3 first-try items, +6 for a perfect exercise of 3 or more items.
+ * `id` makes it pay once (recordEvent de-duplicates). Returns { gained, bonus: { streak, perfect }, capped, badges, streak }.
+ */
+export async function journeyItem(mobile, id, pay, now = Date.now()) {
+  if (!journeyXpOn() || !pay || !(pay.firstTry > 0)) return zeroReward(mobile);
+  let run = 0; let runs = 0;
+  for (const ok of pay.order || []) { if (ok) { run++; if (run === JOURNEY.runOf) { runs++; run = 0; } } else run = 0; }
+  const perfect = pay.items >= JOURNEY.perfectMin && pay.firstTry === pay.items;
+  const bonus = { streak: runs * JOURNEY.streakBonus, perfect: perfect ? JOURNEY.perfectBonus : 0 };
+  const xp = pay.firstTry * JOURNEY.item + bonus.streak + bonus.perfect;
+  const out = recordEvent(mobile, { id, kind: 'journey', xp, pairs: pay.match ? pay.firstTry : 0, perfectMatch: !!(pay.match && perfect) }, now);
+  await db.flush();
+  return shape(out, bonus);
+}
+/** A finished Journey day: +20 once (id jd-<enrollmentId>-<seq>). */
+export async function journeyDay(mobile, id, now = Date.now()) {
+  if (!journeyXpOn()) return noReward(0);
+  const out = recordEvent(mobile, { id, kind: 'journey', xp: JOURNEY.dayBonus }, now);
+  await db.flush();
+  return shape(out, { streak: 0, perfect: 0 });
+}
+export const xpTodayOf = (mobile) => progressOf(mobile).todayXp;
+
 // ---------------------------------------------------------------- 7-day plan
 const SCENARIO = { student: ['group-discussion', 'Group discussion practice'], jobseeker: ['hr-round', 'HR round: tell me about yourself'], professional: ['team-standup', 'Team stand-up meeting'], daily: ['shopping-trip', 'Shopping at a store'], career: ['job-interview', 'Job interview practice'], travel: ['airport-check-in', 'At the airport'], exams: ['speaking-test', 'IELTS speaking warm-up'], relationships: ['meeting-new-people', 'Meeting new people'], culture: ['festival-chat', 'Talking about festivals'] };
 const FOCUS_WORDS = { vocabulary: 'vocabulary', grammar: 'grammar', pronunciation: 'pronunciation', listening: 'listening', speaking: 'speaking', conversation: 'conversation' };
+
+// The plan's titles and focus are shown on the app's screens, so they are written in the app language (en | hi). ref values stay as they are.
+const SKILL_HI = { vocabulary: 'शब्दावली', grammar: 'व्याकरण', pronunciation: 'उच्चारण', listening: 'सुनने', speaking: 'बोलने', conversation: 'बातचीत' };
+const GOAL_HI = { career: 'करियर', travel: 'यात्रा', exams: 'परीक्षा', confidence: 'आत्मविश्वास', culture: 'संस्कृति', relationships: 'रिश्तों', student: 'पढ़ाई', jobseeker: 'नौकरी', professional: 'काम', daily: 'रोज़मर्रा' };
+const INTEREST_HI = { Movies: 'फ़िल्में', Music: 'संगीत', Cricket: 'क्रिकेट', Food: 'खाना', Travel: 'घूमना', Technology: 'टेक्नोलॉजी', Business: 'बिज़नेस', Fitness: 'फ़िटनेस', Books: 'किताबें', Gaming: 'गेमिंग', Fashion: 'फ़ैशन', Family: 'परिवार', News: 'समाचार', Science: 'विज्ञान', Art: 'कला', Spirituality: 'अध्यात्म' };
+const SCENARIO_HI = { 'group-discussion': 'ग्रुप डिस्कशन की प्रैक्टिस', 'hr-round': 'HR राउंड: अपने बारे में बताएँ', 'team-standup': 'टीम की स्टैंड-अप मीटिंग', 'shopping-trip': 'दुकान पर ख़रीदारी', 'job-interview': 'नौकरी के इंटरव्यू की प्रैक्टिस', 'airport-check-in': 'एयरपोर्ट पर', 'speaking-test': 'IELTS स्पीकिंग वार्म-अप', 'meeting-new-people': 'नए लोगों से मिलना', 'festival-chat': 'त्योहारों की बातें', 'ordering-food': 'खाना ऑर्डर करना' };
+const hiInterest = (v) => (Object.hasOwn(INTEREST_HI, v) ? INTEREST_HI[v] : v);
+const cap = (w) => `${w[0].toUpperCase()}${w.slice(1)}`;
+const WORDS = {
+  en: {
+    intro: 'Introduce yourself', assessment: 'Weekly speaking assessment', confidence: 'speaking confidence',
+    skill: (s) => FOCUS_WORDS[s], goal: (g) => `${g} speaking`, vocab: (x) => `Words for ${x}`, talk: (x) => `Talk about ${x}`,
+    quiz: (s) => `Quick ${s} quiz`, challenge: (s) => `${cap(s)} challenge`,
+    scenario: (ref) => Object.values(SCENARIO).find((v) => v[0] === ref)?.[1] || (ref === 'ordering-food' ? 'Ordering food' : 'Role-play practice'),
+  },
+  hi: {
+    intro: 'अपना परिचय दें', assessment: 'हफ़्ते का स्पीकिंग टेस्ट', confidence: 'बोलने का आत्मविश्वास',
+    skill: (s) => SKILL_HI[s], goal: (g) => (Object.hasOwn(GOAL_HI, g) ? `${GOAL_HI[g]} के लिए बोलना` : 'बोलने का आत्मविश्वास'),
+    vocab: (x) => (x === 'your day' ? 'रोज़ के काम के शब्द' : `${hiInterest(x)} के शब्द`), talk: (x) => (x === 'your day' ? 'अपने दिन के बारे में बताएँ' : `${hiInterest(x)} पर बात करें`),
+    quiz: (s) => `${SKILL_HI[s]} की छोटी क्विज़`, challenge: (s) => `${SKILL_HI[s]} चैलेंज`,
+    scenario: (ref) => (Object.hasOwn(SCENARIO_HI, ref) ? SCENARIO_HI[ref] : 'रोल-प्ले प्रैक्टिस'),
+  },
+};
+const wordsFor = (ui) => (ui === 'hi' ? WORDS.hi : WORDS.en);
+
+/** A saved plan written in the other language: the same days (kind, ref, minutes, done) with titles in `ui`. The saved plan is not changed. */
+export function planIn(plan, ui, skill = null) {
+  if (!plan || !Array.isArray(plan.days) || (plan.lang || 'en') === ui) return plan;
+  const w = wordsFor(ui);
+  const title = (d) => (d.kind === 'assessment' ? w.assessment : d.kind === 'scenario' ? w.scenario(d.ref) : d.kind === 'vocab' ? w.vocab(d.ref)
+    : d.kind === 'quiz' ? w.quiz(SKILLS.includes(d.ref) ? d.ref : 'grammar') : d.ref === 'introduce-yourself' ? w.intro : w.talk(d.ref));
+  return { ...plan, lang: ui, focus: skill ? w.skill(skill) : w.confidence, days: plan.days.map((d) => ({ ...d, title: title(d) })) };
+}
 
 /** The skill with the lowest accuracy so far (needs at least 3 answers), or null. */
 export function weakestSkill(bySkill = {}) {
@@ -258,27 +337,28 @@ function planInput(mobile, profile) {
   return { level: text(p.level, 4) || c?.level || 'B1', learnLang: text(p.learnLang, 3) || c?.learnLang || 'en', goals, interests: interests.length ? interests : (c?.interests || []).slice(0, 8) };
 }
 
-export function fallbackPlan(input, skill) {
-  const focus = skill ? FOCUS_WORDS[skill] : input.goals[0] ? `${input.goals[0]} speaking` : 'speaking confidence';
+export function fallbackPlan(input, skill, ui = 'en') {
+  const w = wordsFor(ui);
+  const focus = skill ? w.skill(skill) : input.goals[0] ? w.goal(input.goals[0]) : w.confidence;
   const quizSkill = skill || 'grammar';
   const second = quizSkill === 'listening' ? 'vocabulary' : 'listening';
   const interest = input.interests[0] || 'your day';
   // goals are the client's words: only an own key of SCENARIO counts ("constructor" or "toString" is not a scenario)
-  const [sref, stitle] = SCENARIO[input.goals.find((g) => Object.hasOwn(SCENARIO, g))] || ['ordering-food', 'Ordering food'];
+  const [sref] = SCENARIO[input.goals.find((g) => Object.hasOwn(SCENARIO, g))] || ['ordering-food'];
   const day = (n, title, kind, ref, minutes) => ({ day: n, title, kind, ref, minutes, done: false });
   return { focus, days: [
-    day(1, 'Introduce yourself', 'talk', 'introduce-yourself', 8),
-    day(2, `Words for ${interest}`, 'vocab', interest, 6),
-    day(3, `Quick ${quizSkill} quiz`, 'quiz', quizSkill, 6),
-    day(4, stitle, 'scenario', sref, 10),
-    day(5, `Talk about ${interest}`, 'talk', interest, 10),
-    day(6, `${second[0].toUpperCase()}${second.slice(1)} challenge`, 'quiz', second, 8),
-    day(7, 'Weekly speaking assessment', 'assessment', 'weekly', 10),
+    day(1, w.intro, 'talk', 'introduce-yourself', 8),
+    day(2, w.vocab(interest), 'vocab', interest, 6),
+    day(3, w.quiz(quizSkill), 'quiz', quizSkill, 6),
+    day(4, w.scenario(sref), 'scenario', sref, 10),
+    day(5, w.talk(interest), 'talk', interest, 10),
+    day(6, w.challenge(second), 'quiz', second, 8),
+    day(7, w.assessment, 'assessment', 'weekly', 10),
   ] };
 }
 
 /** Accept an LLM plan only when it is complete and well-formed; otherwise null (the template is used). */
-export function cleanPlan(j) {
+export function cleanPlan(j, ui = 'en') {
   if (!j || typeof j !== 'object' || !Array.isArray(j.days) || j.days.length < 7) return null;
   const days = [];
   for (let i = 0; i < 7; i++) {
@@ -288,7 +368,7 @@ export function cleanPlan(j) {
     days.push({ day: i + 1, title, kind: x.kind, ref: ref || title.toLowerCase(), minutes: int(x.minutes, 3, 30), done: false });
   }
   days[0] = { ...days[0], kind: 'talk' };
-  days[6] = { day: 7, title: 'Weekly speaking assessment', kind: 'assessment', ref: 'weekly', minutes: int(days[6].minutes, 5, 30), done: false };
+  days[6] = { day: 7, title: wordsFor(ui).assessment, kind: 'assessment', ref: 'weekly', minutes: int(days[6].minutes, 5, 30), done: false };
   for (const d of days) if (d.kind === 'quiz' && !SKILLS.includes(d.ref)) d.ref = 'grammar';
   return { focus: text(j.focus, 60), days };
 }
@@ -297,20 +377,22 @@ async function buildPlan(mobile, profile, { llm, parseJson } = {}) {
   const r = rec(mobile);
   const input = planInput(mobile, profile);
   const skill = weakestSkill(r.stats.bySkill);
+  const { ui } = await learnerLangs(mobile, profile);
+  const language = ui === 'hi' ? 'simple Hindi (Devanagari script)' : 'simple English';
   let made = null;
   if (llm && parseJson) {
     try {
       const sys = `You plan one week of spoken-language practice for a learner in the voice app "Bolo". Level CEFR ${input.level}, learning language code "${input.learnLang}". Goals: ${input.goals.join(', ') || 'confidence'}. Interests: ${input.interests.join(', ') || 'everyday life'}. ${skill ? `Their weakest skill is ${skill}; make it the focus.` : ''}
-Day 1 is "Introduce yourself" (kind talk). Day 7 is "Weekly speaking assessment" (kind assessment). Days 2-6 mix kinds and use the learner's interests. Titles are at most 5 words, in English.
+Day 1 is "Introduce yourself" (kind talk). Day 7 is "Weekly speaking assessment" (kind assessment). Days 2-6 mix kinds and use the learner's interests. Titles are at most 5 words, written in ${language}; "focus" is written in ${language} too. Every "ref" stays in English.
 kind is one of talk, vocab, quiz, scenario, assessment. ref: for talk and vocab the topic in a few words; for quiz one of ${SKILLS.join(', ')}; for scenario a short slug like job-interview; for assessment "weekly". minutes 5-15.
 Return ONLY JSON: {"focus": "max 4 words", "days": [7 of {"title": string, "kind": string, "ref": string, "minutes": number}]}`;
       const out = await Promise.race([llm([{ role: 'system', content: sys }, { role: 'user', content: 'Make my plan for this week.' }], { temperature: 0.6, maxTokens: 700 }), new Promise((_, no) => setTimeout(() => no(new Error('plan timeout')), 15000).unref())]);
-      made = cleanPlan(parseJson(out));
+      made = cleanPlan(parseJson(out), ui);
     } catch { /* no provider or a bad answer: the template below */ }
   }
-  const base = fallbackPlan(input, skill);
+  const base = fallbackPlan(input, skill, ui);
   r.plans = (r.plans || 0) + 1;
-  r.plan = { week: r.plans, createdAt: Date.now(), focus: (skill ? base.focus : made?.focus) || base.focus, days: (made || base).days };
+  r.plan = { week: r.plans, createdAt: Date.now(), lang: ui, focus: (skill ? base.focus : made?.focus) || base.focus, days: (made || base).days };
   db.save();
   return r.plan;
 }
@@ -406,20 +488,22 @@ export function mountProgress(app, deps = {}) {
   // Reading a saved plan costs nothing; making a new one is an AI call and is charged like every other AI route (daily('other')).
   const chargeIfMaking = (req, res, next) => (rec(req.user.mobile).plan ? next() : chargeOther(req, res, next));
   const chargeOther = daily('other');
+  // the saved plan as this app language reads it
+  const shown = async (req, p, asked) => planIn(p, (await learnerLangs(req.user.mobile, { uiLang: asked })).ui, weakestSkill(rec(req.user.mobile).stats.bySkill));
   app.get('/api/plan', auth, limit('plan', 30), chargeIfMaking, async (req, res) => {
     const r = rec(req.user.mobile);
-    res.json({ plan: r.plan || await plan(req.user.mobile, null) });
+    res.json({ plan: await shown(req, r.plan || await plan(req.user.mobile, { uiLang: req.query.uiLang }), req.query.uiLang) });
   });
   app.post('/api/plan/refresh', auth, limit('planmake', 6), daily('other'), async (req, res) => res.json({ plan: await plan(req.user.mobile, req.body.profile) }));
   app.post('/api/plan/done', auth, limit('plan', 30), async (req, res) => {
     const day = req.body.day;
     if (!Number.isInteger(day) || day < 1 || day > 7) return bad(res);
     const r = rec(req.user.mobile);
-    const p = r.plan || await plan(req.user.mobile, null);
+    const p = r.plan || await plan(req.user.mobile, { uiLang: req.body.uiLang });
     const d = Array.isArray(p?.days) ? p.days[day - 1] : null;
     if (!d) return bad(res);                                             // a stored plan with fewer days (never written by this server)
     d.done = true;
     await db.flush();
-    res.json({ plan: p });
+    res.json({ plan: await shown(req, p, req.body.uiLang) });
   });
 }

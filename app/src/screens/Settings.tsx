@@ -18,6 +18,7 @@ import { CorrectionList } from './parts/IdentityParts';
 import { HoldButton } from './parts/ProgressHold';
 import { CORR_TEXT, Group, LinkRow, REMIND_TIMES, REMIND_TIMES_MINOR, Row, RowCard, STYLE_HINT, Seg, SwitchRow, clockLabel, dayLabel } from './parts/SettingsParts';
 import { DeleteAccountSheet } from './parts/DeleteAccountSheet';
+import { useLangName } from '@/lib/dataText';
 
 /** `ok` = the API answered; the three flags say whether each service is configured / reachable from the server. */
 type Health = { ok: boolean; llm: boolean; stt: boolean; mithi: boolean };
@@ -29,6 +30,7 @@ export default function Settings() {
   const [remindPerm, askRemind] = useReminderPermission();   // reminders: the phone's notification permission (web: nothing)
   const companion = companionById(s.companionId);
   const tl = useT();
+  const ln = useLangName();
   const appLang = tl.lang;
   const corrText = (id: CorrectionMode) => ({ label: tl(CORR_TEXT[id][0]), sub: tl(CORR_TEXT[id][1]) });
   const minor = s.ageGate && s.ageBand === '13-17';
@@ -103,6 +105,7 @@ export default function Settings() {
           <SwitchRow icon={<Captions size={19} />} tint="bg-cyan/10 text-cyan" label={tl('profile.subtitles')} sub={tl('profile.subtitlesSub')} on={settings.subtitles} onChange={(v) => setSettings({ subtitles: v })} />
           <SwitchRow icon={<HeartPulse size={19} />} tint="bg-rose/10 text-rose" label={tl('profile.emotion')} sub={tl('profile.emotionSub')} on={settings.emotionAdaptive} onChange={(v) => setSettings({ emotionAdaptive: v })} />
           <SwitchRow icon={<Vibrate size={19} />} tint="bg-mint/15 text-mint" label={tl('profile.haptics')} sub={tl('profile.hapticsSub')} on={settings.haptics} onChange={(v) => setSettings({ haptics: v })} />
+          <SwitchRow icon={<Volume2 size={19} />} tint="bg-amber/15 text-amber" label={tl('profile.sound')} sub={tl('profile.soundSub')} on={settings.sound !== false} onChange={(v) => setSettings({ sound: v })} />
         </RowCard>
         <motion.div variants={item}>
           <div className="glass rounded-[22px] p-4 flex flex-col gap-2.5">
@@ -147,11 +150,11 @@ export default function Settings() {
             </div>
             <div className="text-[12px] font-bold text-muted mt-1">{tl('profile.learningLang')}</div>
             <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4" role="group" aria-label={tl('profile.learningLangAria')}>
-              {LANGUAGES.map((l) => <Chip key={l.code} active={s.learnLang === l.code} onClick={() => s.set({ learnLang: l.code })} className="shrink-0">{l.name}</Chip>)}
+              {LANGUAGES.map((l) => <Chip key={l.code} active={s.learnLang === l.code} onClick={() => s.set({ learnLang: l.code })} className="shrink-0">{ln(l.code)}</Chip>)}
             </div>
             <div className="text-[12px] font-bold text-muted mt-1">{tl('profile.explainIn')}</div>
             <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4" role="group" aria-label={tl('profile.explainAria')}>
-              {EXPLAIN_LANGS.map((c) => <Chip key={c} active={s.explainLang === c} onClick={() => s.set({ explainLang: c })} className="shrink-0">{langByCode(c).native}</Chip>)}
+              {EXPLAIN_LANGS.map((c) => <Chip key={c} active={s.explainLang === c} onClick={() => s.set({ explainLang: c })} className="shrink-0">{langByCode(c).native /* each language under its own name */}</Chip>)}
             </div>
           </div>
         </motion.div>

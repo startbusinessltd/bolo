@@ -1,0 +1,5272 @@
+{
+  "schema": "bolo.unit/1",
+  "version": 1,
+  "lang": "en",
+  "code": "DIRECT",
+  "status": "draft",
+  "levelBand": "A2",
+  "title": {
+    "en": "Places, directions and transport",
+    "hi": "जगहें, रास्ते और यातायात"
+  },
+  "canDo": {
+    "en": "I can ask for and give simple directions, buy a ticket, and understand a short travel announcement.",
+    "hi": "मैं रास्ता पूछ और बता सकता/सकती हूँ, टिकट खरीद सकता/सकती हूँ और यात्रा की छोटी घोषणा समझ सकता/सकती हूँ।"
+  },
+  "sets": [
+    {
+      "key": "core",
+      "title": {
+        "en": "Places, directions and transport",
+        "hi": "जगहें, रास्ते और यातायात"
+      },
+      "itemIds": [
+        "direct.v.bank",
+        "direct.v.hospital",
+        "direct.v.pharmacy",
+        "direct.v.market",
+        "direct.v.post_office",
+        "direct.v.bus_stop",
+        "direct.v.station",
+        "direct.v.corner",
+        "direct.v.road",
+        "direct.v.signal",
+        "direct.v.bridge",
+        "direct.v.ticket",
+        "direct.v.platform",
+        "direct.v.delay",
+        "direct.v.luggage",
+        "direct.v.taxi",
+        "direct.v.metro",
+        "direct.v.left",
+        "direct.v.right",
+        "direct.v.straight",
+        "direct.ph.where_is",
+        "direct.ph.could_you_tell",
+        "direct.ph.turn_left",
+        "direct.ph.turn_right",
+        "direct.ph.go_straight",
+        "direct.ph.next_to",
+        "direct.ph.opposite",
+        "direct.ph.between",
+        "direct.ph.how_far",
+        "direct.ph.cant_miss",
+        "direct.ph.one_ticket",
+        "direct.ph.what_time_leave",
+        "direct.ph.which_platform",
+        "direct.ph.how_long_take",
+        "direct.ph.right_bus"
+      ],
+      "patternIds": [
+        "direct.p.prepositions",
+        "direct.p.imperatives",
+        "direct.p.polite_openers",
+        "direct.p.present_continuous",
+        "direct.p.going_to_travel"
+      ]
+    },
+    {
+      "key": "places",
+      "title": {
+        "en": "Places and asking the way",
+        "hi": "जगहें और रास्ता पूछना"
+      },
+      "itemIds": [
+        "direct.v.bank",
+        "direct.v.hospital",
+        "direct.v.pharmacy",
+        "direct.v.market",
+        "direct.v.post_office",
+        "direct.v.bus_stop",
+        "direct.v.station",
+        "direct.v.corner",
+        "direct.v.road",
+        "direct.v.signal",
+        "direct.v.bridge",
+        "direct.v.left",
+        "direct.v.right",
+        "direct.v.straight",
+        "direct.ph.where_is",
+        "direct.ph.could_you_tell",
+        "direct.ph.turn_left",
+        "direct.ph.turn_right",
+        "direct.ph.go_straight",
+        "direct.ph.next_to",
+        "direct.ph.opposite",
+        "direct.ph.between",
+        "direct.ph.how_far",
+        "direct.ph.cant_miss"
+      ],
+      "patternIds": [
+        "direct.p.prepositions",
+        "direct.p.imperatives",
+        "direct.p.polite_openers"
+      ]
+    },
+    {
+      "key": "transport",
+      "title": {
+        "en": "Tickets, stations and announcements",
+        "hi": "टिकट, स्टेशन और घोषणाएँ"
+      },
+      "itemIds": [
+        "direct.v.ticket",
+        "direct.v.platform",
+        "direct.v.delay",
+        "direct.v.luggage",
+        "direct.v.taxi",
+        "direct.v.metro",
+        "direct.v.station",
+        "direct.v.bus_stop",
+        "direct.ph.one_ticket",
+        "direct.ph.what_time_leave",
+        "direct.ph.which_platform",
+        "direct.ph.how_long_take",
+        "direct.ph.right_bus",
+        "direct.ph.how_far"
+      ],
+      "patternIds": [
+        "direct.p.present_continuous",
+        "direct.p.going_to_travel"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "direct.v.bank",
+      "type": "word",
+      "text": "bank",
+      "pos": "noun",
+      "gloss": "a place that keeps your money",
+      "meanings": {
+        "hi": "बैंक"
+      },
+      "examples": [
+        {
+          "text": "The bank is next to the market.",
+          "meanings": {
+            "hi": "बैंक बाज़ार के बगल में है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "direct.v.hospital",
+      "type": "word",
+      "text": "hospital",
+      "pos": "noun",
+      "gloss": "a place where sick people get care",
+      "meanings": {
+        "hi": "अस्पताल"
+      },
+      "examples": [
+        {
+          "text": "The hospital is opposite the bus stop.",
+          "meanings": {
+            "hi": "अस्पताल बस स्टॉप के सामने है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "direct.v.pharmacy",
+      "type": "word",
+      "text": "pharmacy",
+      "pos": "noun",
+      "gloss": "a shop that sells medicines",
+      "meanings": {
+        "hi": "दवा की दुकान, फ़ार्मेसी"
+      },
+      "examples": [
+        {
+          "text": "Excuse me, where is the pharmacy?",
+          "meanings": {
+            "hi": "सुनिए, दवा की दुकान कहाँ है?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "direct.v.market",
+      "type": "word",
+      "text": "market",
+      "pos": "noun",
+      "gloss": "a place with many small shops",
+      "meanings": {
+        "hi": "बाज़ार"
+      },
+      "examples": [
+        {
+          "text": "I buy vegetables from the market every Sunday.",
+          "meanings": {
+            "hi": "मैं हर रविवार बाज़ार से सब्ज़ियाँ खरीदता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "direct.v.post_office",
+      "type": "word",
+      "text": "post office",
+      "pos": "noun",
+      "gloss": "a place to send letters and parcels",
+      "meanings": {
+        "hi": "डाकघर"
+      },
+      "examples": [
+        {
+          "text": "The post office is between the school and the bank.",
+          "meanings": {
+            "hi": "डाकघर स्कूल और बैंक के बीच में है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "direct.v.bus_stop",
+      "type": "word",
+      "text": "bus stop",
+      "pos": "noun",
+      "gloss": "a place where a bus stops for people",
+      "meanings": {
+        "hi": "बस स्टॉप"
+      },
+      "examples": [
+        {
+          "text": "I wait for the bus at the bus stop.",
+          "meanings": {
+            "hi": "मैं बस स्टॉप पर बस का इंतज़ार करता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "direct.v.station",
+      "type": "word",
+      "text": "station",
+      "pos": "noun",
+      "gloss": "a place where trains stop",
+      "meanings": {
+        "hi": "स्टेशन"
+      },
+      "examples": [
+        {
+          "text": "How far is the station from here?",
+          "meanings": {
+            "hi": "यहाँ से स्टेशन कितनी दूर है?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "direct.v.corner",
+      "type": "word",
+      "text": "corner",
+      "pos": "noun",
+      "gloss": "the place where two roads meet",
+      "meanings": {
+        "hi": "नुक्कड़, मोड़"
+      },
+      "examples": [
+        {
+          "text": "The tea shop is on the corner.",
+          "meanings": {
+            "hi": "चाय की दुकान नुक्कड़ पर है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "direct.v.road",
+      "type": "word",
+      "text": "road",
+      "pos": "noun",
+      "gloss": "a way for cars and buses",
+      "meanings": {
+        "hi": "सड़क"
+      },
+      "examples": [
+        {
+          "text": "Walk along this road for five minutes.",
+          "meanings": {
+            "hi": "इस सड़क पर पाँच मिनट चलिए।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "direct.v.signal",
+      "type": "word",
+      "text": "signal",
+      "pos": "noun",
+      "gloss": "the red, yellow and green lights on a road",
+      "meanings": {
+        "hi": "ट्रैफ़िक सिग्नल, बत्ती"
+      },
+      "examples": [
+        {
+          "text": "Turn left at the signal.",
+          "meanings": {
+            "hi": "सिग्नल पर बाएँ मुड़िए।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "direct.v.bridge",
+      "type": "word",
+      "text": "bridge",
+      "pos": "noun",
+      "gloss": "a road over a river or road",
+      "meanings": {
+        "hi": "पुल"
+      },
+      "examples": [
+        {
+          "text": "Cross the bridge and you will see the temple.",
+          "meanings": {
+            "hi": "पुल पार कीजिए, आपको मंदिर दिखेगा।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "direct.v.ticket",
+      "type": "word",
+      "text": "ticket",
+      "pos": "noun",
+      "gloss": "a paper or message that lets you travel",
+      "meanings": {
+        "hi": "टिकट"
+      },
+      "examples": [
+        {
+          "text": "I need one ticket to Pune.",
+          "meanings": {
+            "hi": "मुझे पुणे का एक टिकट चाहिए।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "direct.v.platform",
+      "type": "word",
+      "text": "platform",
+      "pos": "noun",
+      "gloss": "the place where you wait for a train",
+      "meanings": {
+        "hi": "प्लेटफ़ॉर्म"
+      },
+      "examples": [
+        {
+          "text": "The train is on platform four.",
+          "meanings": {
+            "hi": "ट्रेन प्लेटफ़ॉर्म चार पर है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "direct.v.delay",
+      "type": "word",
+      "text": "delay",
+      "pos": "noun",
+      "gloss": "a time when something is late",
+      "meanings": {
+        "hi": "देरी"
+      },
+      "examples": [
+        {
+          "text": "There is a delay of twenty minutes.",
+          "meanings": {
+            "hi": "बीस मिनट की देरी है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "direct.v.luggage",
+      "type": "word",
+      "text": "luggage",
+      "pos": "noun",
+      "gloss": "bags and cases that you take on a trip",
+      "meanings": {
+        "hi": "सामान, बैग"
+      },
+      "examples": [
+        {
+          "text": "Please keep your luggage near you.",
+          "meanings": {
+            "hi": "कृपया अपना सामान अपने पास रखिए।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "direct.v.taxi",
+      "type": "word",
+      "text": "taxi",
+      "pos": "noun",
+      "gloss": "a car and driver you pay for a ride",
+      "meanings": {
+        "hi": "टैक्सी"
+      },
+      "examples": [
+        {
+          "text": "Shall we take a taxi to the airport?",
+          "meanings": {
+            "hi": "क्या हम हवाई अड्डे तक टैक्सी लें?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "direct.v.metro",
+      "type": "word",
+      "text": "metro",
+      "pos": "noun",
+      "gloss": "an underground or raised city train",
+      "meanings": {
+        "hi": "मेट्रो"
+      },
+      "examples": [
+        {
+          "text": "The metro is faster than the bus.",
+          "meanings": {
+            "hi": "मेट्रो बस से तेज़ है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "direct.v.left",
+      "type": "word",
+      "text": "left",
+      "pos": "adverb",
+      "gloss": "toward the side where your heart is",
+      "meanings": {
+        "hi": "बाएँ"
+      },
+      "examples": [
+        {
+          "text": "Turn left at the next corner.",
+          "meanings": {
+            "hi": "अगले नुक्कड़ पर बाएँ मुड़िए।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "direct.v.right",
+      "type": "word",
+      "text": "right",
+      "pos": "adverb",
+      "gloss": "toward the side of your right hand",
+      "meanings": {
+        "hi": "दाएँ"
+      },
+      "examples": [
+        {
+          "text": "The pharmacy is on the right.",
+          "meanings": {
+            "hi": "दवा की दुकान दाएँ तरफ़ है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "direct.v.straight",
+      "type": "word",
+      "text": "straight",
+      "pos": "adverb",
+      "gloss": "without turning",
+      "meanings": {
+        "hi": "सीधे"
+      },
+      "examples": [
+        {
+          "text": "Go straight for two minutes.",
+          "meanings": {
+            "hi": "दो मिनट सीधे जाइए।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "direct.ph.where_is",
+      "type": "phrase",
+      "text": "Where is the ___?",
+      "pos": "phrase",
+      "gloss": "ask where a place is",
+      "meanings": {
+        "hi": "___ कहाँ है?"
+      },
+      "examples": [
+        {
+          "text": "Excuse me, where is the post office?",
+          "meanings": {
+            "hi": "सुनिए, डाकघर कहाँ है?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "direct.ph.could_you_tell",
+      "type": "phrase",
+      "text": "Could you tell me the way to ___?",
+      "pos": "phrase",
+      "gloss": "a polite way to ask for directions",
+      "meanings": {
+        "hi": "क्या आप मुझे ___ का रास्ता बता सकते हैं?"
+      },
+      "examples": [
+        {
+          "text": "Could you tell me the way to the station?",
+          "meanings": {
+            "hi": "क्या आप मुझे स्टेशन का रास्ता बता सकते हैं?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "direct.ph.turn_left",
+      "type": "phrase",
+      "text": "Turn left.",
+      "pos": "phrase",
+      "gloss": "tell someone to go to the left",
+      "meanings": {
+        "hi": "बाएँ मुड़िए।"
+      },
+      "examples": [
+        {
+          "text": "Turn left at the bank.",
+          "meanings": {
+            "hi": "बैंक पर बाएँ मुड़िए।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "direct.ph.turn_right",
+      "type": "phrase",
+      "text": "Turn right.",
+      "pos": "phrase",
+      "gloss": "tell someone to go to the right",
+      "meanings": {
+        "hi": "दाएँ मुड़िए।"
+      },
+      "examples": [
+        {
+          "text": "After the bridge, turn right.",
+          "meanings": {
+            "hi": "पुल के बाद दाएँ मुड़िए।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "direct.ph.go_straight",
+      "type": "phrase",
+      "text": "Go straight.",
+      "pos": "phrase",
+      "gloss": "tell someone to keep going forward",
+      "meanings": {
+        "hi": "सीधे जाइए।"
+      },
+      "examples": [
+        {
+          "text": "Go straight until the signal.",
+          "meanings": {
+            "hi": "सिग्नल तक सीधे जाइए।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "direct.ph.next_to",
+      "type": "phrase",
+      "text": "It's next to the ___.",
+      "pos": "phrase",
+      "gloss": "say a place is beside another place",
+      "meanings": {
+        "hi": "यह ___ के बगल में है।"
+      },
+      "examples": [
+        {
+          "text": "It's next to the pharmacy.",
+          "meanings": {
+            "hi": "यह दवा की दुकान के बगल में है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "direct.ph.opposite",
+      "type": "phrase",
+      "text": "It's opposite the ___.",
+      "pos": "phrase",
+      "gloss": "say a place is across the road",
+      "meanings": {
+        "hi": "यह ___ के सामने (सड़क के उस पार) है।"
+      },
+      "examples": [
+        {
+          "text": "It's opposite the hospital gate.",
+          "meanings": {
+            "hi": "यह अस्पताल के गेट के सामने है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "direct.ph.between",
+      "type": "phrase",
+      "text": "It's between ___ and ___.",
+      "pos": "phrase",
+      "gloss": "say a place is in the middle of two places",
+      "meanings": {
+        "hi": "यह ___ और ___ के बीच में है।"
+      },
+      "examples": [
+        {
+          "text": "It's between the bank and the market.",
+          "meanings": {
+            "hi": "यह बैंक और बाज़ार के बीच में है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "direct.ph.how_far",
+      "type": "phrase",
+      "text": "How far is it?",
+      "pos": "phrase",
+      "gloss": "ask about the distance",
+      "meanings": {
+        "hi": "यह कितनी दूर है?"
+      },
+      "examples": [
+        {
+          "text": "The station? How far is it from here?",
+          "meanings": {
+            "hi": "स्टेशन? यहाँ से यह कितनी दूर है?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "direct.ph.cant_miss",
+      "type": "phrase",
+      "text": "You can't miss it.",
+      "pos": "phrase",
+      "gloss": "say that a place is very easy to find",
+      "meanings": {
+        "hi": "आप इसे देखे बिना नहीं रहेंगे, यह आसानी से दिख जाएगा।"
+      },
+      "examples": [
+        {
+          "text": "Look for the big red building. You can't miss it.",
+          "meanings": {
+            "hi": "बड़ी लाल इमारत देखिए। यह आसानी से दिख जाएगा।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "direct.ph.one_ticket",
+      "type": "phrase",
+      "text": "One ticket to ___, please.",
+      "pos": "phrase",
+      "gloss": "ask to buy a ticket",
+      "meanings": {
+        "hi": "___ का एक टिकट, कृपया।"
+      },
+      "examples": [
+        {
+          "text": "One ticket to Jaipur, please.",
+          "meanings": {
+            "hi": "जयपुर का एक टिकट, कृपया।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "direct.ph.what_time_leave",
+      "type": "phrase",
+      "text": "What time does it leave?",
+      "pos": "phrase",
+      "gloss": "ask when a bus or train goes",
+      "meanings": {
+        "hi": "यह कितने बजे जाएगी?"
+      },
+      "examples": [
+        {
+          "text": "What time does it leave? I need to be there by noon.",
+          "meanings": {
+            "hi": "यह कितने बजे जाएगी? मुझे दोपहर तक वहाँ पहुँचना है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "direct.ph.which_platform",
+      "type": "phrase",
+      "text": "Which platform?",
+      "pos": "phrase",
+      "gloss": "ask where to wait for a train",
+      "meanings": {
+        "hi": "कौन-सा प्लेटफ़ॉर्म?"
+      },
+      "examples": [
+        {
+          "text": "The train to Delhi, please. Which platform?",
+          "meanings": {
+            "hi": "दिल्ली की ट्रेन। कौन-सा प्लेटफ़ॉर्म?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "direct.ph.how_long_take",
+      "type": "phrase",
+      "text": "How long does it take?",
+      "pos": "phrase",
+      "gloss": "ask about the length of a journey",
+      "meanings": {
+        "hi": "इसमें कितना समय लगता है?"
+      },
+      "examples": [
+        {
+          "text": "How long does it take by bus?",
+          "meanings": {
+            "hi": "बस से इसमें कितना समय लगता है?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "direct.ph.right_bus",
+      "type": "phrase",
+      "text": "Is this the right bus for ___?",
+      "pos": "phrase",
+      "gloss": "check that you are on the correct bus",
+      "meanings": {
+        "hi": "क्या यह ___ की सही बस है?"
+      },
+      "examples": [
+        {
+          "text": "Is this the right bus for the railway station?",
+          "meanings": {
+            "hi": "क्या यह रेलवे स्टेशन की सही बस है?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    }
+  ],
+  "patterns": [
+    {
+      "id": "direct.p.prepositions",
+      "title": {
+        "en": "next to, opposite, between",
+        "hi": "next to, opposite और between"
+      },
+      "formula": "The + place + is + next to / opposite / between + place",
+      "explain": {
+        "en": "Use next to for beside, opposite for across the road, and between for in the middle of two places.",
+        "hi": "next to का मतलब बगल में, opposite का मतलब सड़क के उस पार या सामने, और between का मतलब दो जगहों के बीच में।"
+      },
+      "examples": [
+        {
+          "text": "The bank is next to the pharmacy.",
+          "meanings": {
+            "hi": "बैंक दवा की दुकान के बगल में है।"
+          }
+        },
+        {
+          "text": "The station is opposite the market.",
+          "meanings": {
+            "hi": "स्टेशन बाज़ार के सामने है।"
+          }
+        },
+        {
+          "text": "The post office is between the school and the bank.",
+          "meanings": {
+            "hi": "डाकघर स्कूल और बैंक के बीच में है।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.prepositions"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "The bank is in front the school.",
+          "right": "The bank is in front of the school."
+        },
+        {
+          "wrong": "It is between the bank.",
+          "right": "It is between the bank and the market."
+        }
+      ]
+    },
+    {
+      "id": "direct.p.imperatives",
+      "title": {
+        "en": "Directions with commands",
+        "hi": "आदेश वाले वाक्य से रास्ता बताना"
+      },
+      "formula": "Verb + place / direction (no \"you\")",
+      "explain": {
+        "en": "To give directions, start with the verb. Do not say you. Add please or then to make it softer and clearer.",
+        "hi": "रास्ता बताने के लिए वाक्य क्रिया से शुरू करें, you न लगाएँ। please या then जोड़ने से बात नरम और साफ़ होती है।"
+      },
+      "examples": [
+        {
+          "text": "Go straight and turn left at the signal.",
+          "meanings": {
+            "hi": "सीधे जाइए और सिग्नल पर बाएँ मुड़िए।"
+          }
+        },
+        {
+          "text": "Cross the bridge, then turn right.",
+          "meanings": {
+            "hi": "पुल पार कीजिए, फिर दाएँ मुड़िए।"
+          }
+        },
+        {
+          "text": "Please take the second road on the left.",
+          "meanings": {
+            "hi": "कृपया बाईं ओर की दूसरी सड़क लीजिए।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.word_order"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "You go straight and you turn left.",
+          "right": "Go straight and turn left."
+        }
+      ]
+    },
+    {
+      "id": "direct.p.polite_openers",
+      "title": {
+        "en": "Excuse me, could you tell me ...?",
+        "hi": "Excuse me, could you tell me ...?"
+      },
+      "formula": "Excuse me, could you tell me + where / the way to + place?",
+      "explain": {
+        "en": "Start with Excuse me, then ask with Could you tell me. After where, the sentence is not a question: say where the station is, not where is the station.",
+        "hi": "पहले Excuse me कहें, फिर Could you tell me से पूछें। where के बाद वाक्य सीधा रहता है: where the station is, न कि where is the station।"
+      },
+      "examples": [
+        {
+          "text": "Excuse me, could you tell me where the bank is?",
+          "meanings": {
+            "hi": "सुनिए, क्या आप बता सकते हैं कि बैंक कहाँ है?"
+          }
+        },
+        {
+          "text": "Excuse me, could you tell me the way to the hospital?",
+          "meanings": {
+            "hi": "सुनिए, क्या आप मुझे अस्पताल का रास्ता बता सकते हैं?"
+          }
+        },
+        {
+          "text": "Could you tell me how far the station is?",
+          "meanings": {
+            "hi": "क्या आप बता सकते हैं कि स्टेशन कितनी दूर है?"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.question_form",
+        "gram.word_order"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "Could you tell me where is the bank?",
+          "right": "Could you tell me where the bank is?"
+        }
+      ]
+    },
+    {
+      "id": "direct.p.present_continuous",
+      "title": {
+        "en": "The train is coming",
+        "hi": "ट्रेन आ रही है (अभी हो रहा काम)"
+      },
+      "formula": "is / are + verb-ing",
+      "explain": {
+        "en": "Use is or are with a verb ending in -ing for something that is happening now. It is good for announcements and travel updates.",
+        "hi": "अभी जो हो रहा है उसके लिए is या are के साथ -ing वाली क्रिया लगाते हैं। घोषणाओं और यात्रा की जानकारी में यह बहुत आता है।"
+      },
+      "examples": [
+        {
+          "text": "The train is coming to platform two.",
+          "meanings": {
+            "hi": "ट्रेन प्लेटफ़ॉर्म दो पर आ रही है।"
+          }
+        },
+        {
+          "text": "The passengers are waiting on the platform.",
+          "meanings": {
+            "hi": "यात्री प्लेटफ़ॉर्म पर इंतज़ार कर रहे हैं।"
+          }
+        },
+        {
+          "text": "The bus is leaving now.",
+          "meanings": {
+            "hi": "बस अभी जा रही है।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.be_verb",
+        "gram.tense_mix"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "The train coming now.",
+          "right": "The train is coming now."
+        },
+        {
+          "wrong": "The bus are leaving.",
+          "right": "The bus is leaving."
+        }
+      ]
+    },
+    {
+      "id": "direct.p.going_to_travel",
+      "title": {
+        "en": "I am going to travel",
+        "hi": "मैं यात्रा करने वाला/वाली हूँ"
+      },
+      "formula": "am / is / are + going to + verb",
+      "explain": {
+        "en": "Use going to for a plan you have already made. First, then and finally help to order the steps of a trip.",
+        "hi": "पहले से बनाई योजना के लिए going to लगाते हैं। यात्रा के कदम क्रम में बताने के लिए first, then और finally काम आते हैं।"
+      },
+      "examples": [
+        {
+          "text": "I am going to take the metro to the station.",
+          "meanings": {
+            "hi": "मैं स्टेशन तक मेट्रो लेने वाला हूँ।"
+          }
+        },
+        {
+          "text": "First, we are going to visit the fort, then we will have lunch.",
+          "meanings": {
+            "hi": "पहले हम किला देखने जाएँगे, फिर दोपहर का खाना खाएँगे।"
+          }
+        },
+        {
+          "text": "She is going to buy a ticket tomorrow.",
+          "meanings": {
+            "hi": "वह कल टिकट खरीदने वाली है।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.tense_mix"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I going to take a taxi.",
+          "right": "I am going to take a taxi."
+        }
+      ]
+    }
+  ],
+  "listening": [
+    {
+      "id": "direct.l.clip_pharmacy",
+      "title": {
+        "en": "Directions to the pharmacy"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Excuse me, where is the pharmacy?"
+        },
+        {
+          "speaker": "B",
+          "text": "Go straight on this road. Turn left at the signal."
+        },
+        {
+          "speaker": "B",
+          "text": "The pharmacy is next to the bank, on the right."
+        },
+        {
+          "speaker": "A",
+          "text": "Is it far?"
+        },
+        {
+          "speaker": "B",
+          "text": "No, only five minutes on foot."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "direct.l.clip_pharmacy.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Where must the person turn left?"
+          },
+          "options": [
+            "At the signal",
+            "At the bridge",
+            "At the station"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "direct.l.clip_pharmacy.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What is the pharmacy next to?"
+          },
+          "options": [
+            "The bank",
+            "The school",
+            "The market"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "direct.l.clip_pharmacy.q3",
+          "type": "tf",
+          "tier": "stretch",
+          "prompt": {
+            "en": "The pharmacy is more than twenty minutes away."
+          },
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "direct.l.clip_post_office",
+      "title": {
+        "en": "Directions to the post office"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Hello, could you tell me the way to the post office?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes. Cross the bridge and then take the second road on the right."
+        },
+        {
+          "speaker": "B",
+          "text": "It is between a small temple and a sweet shop."
+        },
+        {
+          "speaker": "A",
+          "text": "The second road on the right, between a temple and a sweet shop?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, that is correct. You can't miss it."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "direct.l.clip_post_office.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "What must the person cross first?"
+          },
+          "options": [
+            "A bridge",
+            "A market",
+            "A railway line"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "direct.l.clip_post_office.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "Which road must the person take?"
+          },
+          "options": [
+            "The second on the right",
+            "The first on the left",
+            "The second on the left"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "direct.l.clip_post_office.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What is the post office between?"
+          },
+          "options": [
+            "A temple and a sweet shop",
+            "A bank and a school",
+            "A market and a bus stop"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "direct.l.clip_station_landmark",
+      "title": {
+        "en": "The way to the station with a landmark"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Excuse me, how do I get to the station?"
+        },
+        {
+          "speaker": "B",
+          "text": "Walk straight to the big hospital. Then turn right."
+        },
+        {
+          "speaker": "B",
+          "text": "Walk to the end of the road. The station is opposite the market."
+        },
+        {
+          "speaker": "A",
+          "text": "How long does it take?"
+        },
+        {
+          "speaker": "B",
+          "text": "About ten minutes. Take an auto if you have luggage."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "direct.l.clip_station_landmark.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Where does the person turn right?"
+          },
+          "options": [
+            "At the hospital",
+            "At the bank",
+            "At the market"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "direct.l.clip_station_landmark.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "How long does it take to walk?"
+          },
+          "options": [
+            "About ten minutes",
+            "About one hour",
+            "About two minutes"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "direct.l.clip_station_landmark.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "When does speaker B suggest an auto?"
+          },
+          "options": [
+            "If you have luggage",
+            "If it rains",
+            "If it is night"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "direct.l.railway_announcement",
+      "title": {
+        "en": "A railway announcement"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Attention, please. The train to Lucknow is late by thirty minutes."
+        },
+        {
+          "speaker": "A",
+          "text": "The new time is ten forty-five."
+        },
+        {
+          "speaker": "A",
+          "text": "The train will now arrive on platform five, not platform two."
+        },
+        {
+          "speaker": "A",
+          "text": "Passengers must not leave their luggage alone. Thank you."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "direct.l.railway_announcement.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "How late is the train?"
+          },
+          "options": [
+            "Thirty minutes",
+            "Ten minutes",
+            "One hour"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "direct.l.railway_announcement.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "Which platform will the train use now?"
+          },
+          "options": [
+            "Platform five",
+            "Platform two",
+            "Platform four"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "direct.l.railway_announcement.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What is the new time?"
+          },
+          "options": [
+            "10:45",
+            "10:15",
+            "11:00"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "direct.l.bus_announcement",
+      "title": {
+        "en": "A bus station announcement"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "The bus to Jaipur is leaving from gate three."
+        },
+        {
+          "speaker": "A",
+          "text": "Please show your ticket to the conductor before you get on."
+        },
+        {
+          "speaker": "A",
+          "text": "The bus is leaving in five minutes."
+        },
+        {
+          "speaker": "A",
+          "text": "The seven o'clock bus to Agra is cancelled. Please go to the counter for your money back."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "direct.l.bus_announcement.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Which bus is leaving now?"
+          },
+          "options": [
+            "The bus to Jaipur",
+            "The bus to Agra",
+            "The bus to Pune"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "direct.l.bus_announcement.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "Which gate does the bus use?"
+          },
+          "options": [
+            "Gate three",
+            "Gate five",
+            "Gate one"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "direct.l.bus_announcement.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What must passengers of the Agra bus do?"
+          },
+          "options": [
+            "Go to the counter",
+            "Wait at gate two",
+            "Take a taxi"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "direct.l.sold_out",
+      "title": {
+        "en": "A sold-out train at the ticket counter"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "One ticket to Nagpur for tonight, please."
+        },
+        {
+          "speaker": "B",
+          "text": "Sorry, the night train is sold out."
+        },
+        {
+          "speaker": "A",
+          "text": "Oh no. What time is the next train?"
+        },
+        {
+          "speaker": "B",
+          "text": "There is one at six tomorrow morning. It is cheaper too."
+        },
+        {
+          "speaker": "A",
+          "text": "How long does it take?"
+        },
+        {
+          "speaker": "B",
+          "text": "About eight hours. It leaves from platform three."
+        },
+        {
+          "speaker": "A",
+          "text": "Okay. One ticket for that train, please."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "direct.l.sold_out.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Why can the person not take the night train?"
+          },
+          "options": [
+            "It is sold out",
+            "It is too expensive",
+            "It is cancelled"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "direct.l.sold_out.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "When does the next train leave?"
+          },
+          "options": [
+            "Six tomorrow morning",
+            "Six tonight",
+            "Eight tomorrow night"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "direct.l.sold_out.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "Which platform does the new train use?"
+          },
+          "options": [
+            "Platform three",
+            "Platform six",
+            "Platform eight"
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "direct.s.ask_pharmacy",
+      "tier": "support",
+      "prompt": {
+        "en": "Imagine you are on a busy road. Ask a stranger politely where the pharmacy is, then repeat the answer."
+      },
+      "frames": [
+        "Excuse me, where is the ___?",
+        "Thank you. So I turn ___ at the ___."
+      ],
+      "targetItemIds": [
+        "direct.ph.where_is",
+        "direct.v.pharmacy",
+        "direct.ph.turn_left"
+      ],
+      "targetPatternIds": [
+        "direct.p.polite_openers"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "direct.s.map_five_steps",
+      "tier": "support",
+      "prompt": {
+        "en": "Look at your own street. Give directions from your home to the nearest bus stop in five short steps."
+      },
+      "frames": [
+        "Go straight.",
+        "Turn ___ at the ___.",
+        "It is next to the ___."
+      ],
+      "targetItemIds": [
+        "direct.ph.go_straight",
+        "direct.ph.turn_right",
+        "direct.ph.next_to"
+      ],
+      "targetPatternIds": [
+        "direct.p.imperatives"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "direct.s.buy_ticket",
+      "tier": "support",
+      "prompt": {
+        "en": "Buy a ticket in four turns: ask for the ticket, the time, the platform and how long it takes."
+      },
+      "frames": [
+        "One ticket to ___, please.",
+        "What time does it leave?",
+        "Which platform?"
+      ],
+      "targetItemIds": [
+        "direct.ph.one_ticket",
+        "direct.ph.what_time_leave",
+        "direct.ph.which_platform"
+      ],
+      "targetPatternIds": [
+        "direct.p.present_continuous"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "direct.s.route_to_market",
+      "tier": "core",
+      "prompt": {
+        "en": "Describe the way from your home to the nearest market in six sentences. Use left, right, straight and one landmark."
+      },
+      "targetItemIds": [
+        "direct.v.market",
+        "direct.v.left",
+        "direct.v.right",
+        "direct.v.signal"
+      ],
+      "targetPatternIds": [
+        "direct.p.imperatives",
+        "direct.p.prepositions"
+      ],
+      "expectedTurns": 6,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "direct.s.announcement_read",
+      "tier": "core",
+      "prompt": {
+        "en": "Read four announcement sentences aloud, such as the train is coming, the bus is leaving. Then make two of your own."
+      },
+      "targetItemIds": [
+        "direct.v.platform",
+        "direct.v.delay"
+      ],
+      "targetPatternIds": [
+        "direct.p.present_continuous"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": {
+        "soundTag": "s_endings",
+        "words": [
+          "platform",
+          "ticket"
+        ]
+      }
+    },
+    {
+      "id": "direct.s.three_stop_trip",
+      "tier": "core",
+      "prompt": {
+        "en": "Plan a trip with three stops. Say First, Then and Finally, and say which transport you will take."
+      },
+      "targetItemIds": [
+        "direct.v.metro",
+        "direct.v.taxi",
+        "direct.v.ticket"
+      ],
+      "targetPatternIds": [
+        "direct.p.going_to_travel"
+      ],
+      "expectedTurns": 6,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "direct.s.lost_tourist",
+      "tier": "stretch",
+      "prompt": {
+        "en": "A tourist is lost near the station. Explain the way to the market with two landmarks and tell them how long it will take."
+      },
+      "targetItemIds": [
+        "direct.ph.cant_miss",
+        "direct.ph.opposite",
+        "direct.ph.between"
+      ],
+      "targetPatternIds": [
+        "direct.p.prepositions",
+        "direct.p.imperatives"
+      ],
+      "expectedTurns": 7,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "direct.s.travel_problem_story",
+      "tier": "stretch",
+      "prompt": {
+        "en": "Your train is delayed and the platform changes. Explain to a friend on the phone what the announcement said and what you are going to do."
+      },
+      "targetItemIds": [
+        "direct.v.delay",
+        "direct.v.platform",
+        "direct.v.luggage"
+      ],
+      "targetPatternIds": [
+        "direct.p.present_continuous",
+        "direct.p.going_to_travel"
+      ],
+      "expectedTurns": 8,
+      "pronunciationFocus": null
+    }
+  ],
+  "roleplays": [
+    {
+      "id": "direct.r.tourist_station",
+      "title": {
+        "en": "A tourist asks the way to the station"
+      },
+      "aiRole": "tourist",
+      "learnerRole": "local helper",
+      "situation": {
+        "en": "A tourist stops you and asks the way to the station. Give clear directions with a landmark.",
+        "hi": "एक पर्यटक आपको रोककर स्टेशन का रास्ता पूछता है। किसी निशानी के साथ साफ़ रास्ता बताइए।"
+      },
+      "goalTags": [
+        "travel",
+        "daily"
+      ],
+      "openingLine": "Excuse me, could you tell me the way to the railway station?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The tourist did not understand the first direction, so you must say it another way."
+          }
+        }
+      },
+      "objectives": [
+        "give directions with left, right and straight",
+        "use one landmark",
+        "say how far it is"
+      ]
+    },
+    {
+      "id": "direct.r.ticket_counter",
+      "title": {
+        "en": "A sold-out train at the ticket counter"
+      },
+      "aiRole": "ticket clerk",
+      "learnerRole": "passenger",
+      "situation": {
+        "en": "You want a train ticket. The first train is sold out, so ask about another train, its time and its platform.",
+        "hi": "आपको ट्रेन का टिकट चाहिए। पहली ट्रेन का टिकट खत्म है, इसलिए दूसरी ट्रेन, उसका समय और प्लेटफ़ॉर्म पूछिए।"
+      },
+      "goalTags": [
+        "travel",
+        "daily",
+        "work"
+      ],
+      "openingLine": "Next, please. Where would you like to go?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The second train is also nearly full, and the only seats are on a more expensive train."
+          }
+        }
+      },
+      "objectives": [
+        "ask for a ticket",
+        "ask what time it leaves",
+        "ask which platform",
+        "choose another option"
+      ]
+    },
+    {
+      "id": "direct.r.auto_driver",
+      "title": {
+        "en": "Going to the hospital by auto"
+      },
+      "aiRole": "auto driver",
+      "learnerRole": "passenger",
+      "situation": {
+        "en": "You take an auto to a hospital. Tell the driver where to go, ask how long it takes and give directions from the main road.",
+        "hi": "आप ऑटो से अस्पताल जा रहे हैं। ड्राइवर को बताइए कहाँ जाना है, पूछिए कितना समय लगेगा और मुख्य सड़क से रास्ता बताइए।"
+      },
+      "goalTags": [
+        "daily",
+        "travel"
+      ],
+      "openingLine": "Namaste. Where to?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The road ahead is closed, so you must choose a different route together."
+          }
+        }
+      },
+      "objectives": [
+        "say the destination",
+        "ask how long it takes",
+        "give simple directions"
+      ]
+    },
+    {
+      "id": "direct.r.metro_help",
+      "title": {
+        "en": "Asking for help at a metro station"
+      },
+      "aiRole": "station staff member",
+      "learnerRole": "traveller",
+      "situation": {
+        "en": "You are new in a city and need to reach a hotel by metro. Ask which line to take, where to change, and how long it takes.",
+        "hi": "आप शहर में नए हैं और मेट्रो से होटल पहुँचना है। पूछिए कौन-सी लाइन लेनी है, कहाँ बदलनी है और कितना समय लगेगा।"
+      },
+      "goalTags": [
+        "travel",
+        "work",
+        "study"
+      ],
+      "openingLine": "Hello, can I help you? Where are you going today?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "Your stop is closed today, so the staff member suggests a bus for the last part."
+          }
+        }
+      },
+      "objectives": [
+        "say where you want to go",
+        "ask which platform",
+        "repeat the directions to check"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "direct.x.1",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.bank",
+        "direct.v.hospital",
+        "direct.v.pharmacy",
+        "direct.v.market",
+        "direct.v.post_office"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "bank",
+          "right": "बैंक"
+        },
+        {
+          "left": "hospital",
+          "right": "अस्पताल"
+        },
+        {
+          "left": "pharmacy",
+          "right": "दवा की दुकान, फ़ार्मेसी"
+        },
+        {
+          "left": "market",
+          "right": "बाज़ार"
+        },
+        {
+          "left": "post office",
+          "right": "डाकघर"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "direct.x.2",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.bus_stop",
+        "direct.v.station",
+        "direct.v.corner",
+        "direct.v.road",
+        "direct.v.signal"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "bus stop",
+          "right": "बस स्टॉप"
+        },
+        {
+          "left": "station",
+          "right": "स्टेशन"
+        },
+        {
+          "left": "corner",
+          "right": "नुक्कड़, मोड़"
+        },
+        {
+          "left": "road",
+          "right": "सड़क"
+        },
+        {
+          "left": "signal",
+          "right": "ट्रैफ़िक सिग्नल, बत्ती"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "direct.x.3",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.bridge",
+        "direct.v.ticket",
+        "direct.v.platform",
+        "direct.v.delay",
+        "direct.v.luggage"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "bridge",
+          "right": "पुल"
+        },
+        {
+          "left": "ticket",
+          "right": "टिकट"
+        },
+        {
+          "left": "platform",
+          "right": "प्लेटफ़ॉर्म"
+        },
+        {
+          "left": "delay",
+          "right": "देरी"
+        },
+        {
+          "left": "luggage",
+          "right": "सामान, बैग"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "direct.x.4",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.taxi",
+        "direct.v.metro",
+        "direct.v.left",
+        "direct.v.right",
+        "direct.v.straight"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "taxi",
+          "right": "टैक्सी"
+        },
+        {
+          "left": "metro",
+          "right": "मेट्रो"
+        },
+        {
+          "left": "left",
+          "right": "बाएँ"
+        },
+        {
+          "left": "right",
+          "right": "दाएँ"
+        },
+        {
+          "left": "straight",
+          "right": "सीधे"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "direct.x.5",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.ph.where_is",
+        "direct.ph.could_you_tell",
+        "direct.ph.turn_left",
+        "direct.ph.turn_right",
+        "direct.ph.go_straight"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "Where is the ___?",
+          "right": "___ कहाँ है?"
+        },
+        {
+          "left": "Could you tell me the way to ___?",
+          "right": "क्या आप मुझे ___ का रास्ता बता सकते हैं?"
+        },
+        {
+          "left": "Turn left.",
+          "right": "बाएँ मुड़िए।"
+        },
+        {
+          "left": "Turn right.",
+          "right": "दाएँ मुड़िए।"
+        },
+        {
+          "left": "Go straight.",
+          "right": "सीधे जाइए।"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "direct.x.6",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.ph.next_to",
+        "direct.ph.opposite",
+        "direct.ph.between",
+        "direct.ph.how_far",
+        "direct.ph.cant_miss"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "It's next to the ___.",
+          "right": "यह ___ के बगल में है।"
+        },
+        {
+          "left": "It's opposite the ___.",
+          "right": "यह ___ के सामने (सड़क के उस पार) है।"
+        },
+        {
+          "left": "It's between ___ and ___.",
+          "right": "यह ___ और ___ के बीच में है।"
+        },
+        {
+          "left": "How far is it?",
+          "right": "यह कितनी दूर है?"
+        },
+        {
+          "left": "You can't miss it.",
+          "right": "आप इसे देखे बिना नहीं रहेंगे, यह आसानी से दिख जाएगा।"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "direct.x.7",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.ph.one_ticket",
+        "direct.ph.what_time_leave",
+        "direct.ph.which_platform",
+        "direct.ph.how_long_take",
+        "direct.ph.right_bus"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "One ticket to ___, please.",
+          "right": "___ का एक टिकट, कृपया।"
+        },
+        {
+          "left": "What time does it leave?",
+          "right": "यह कितने बजे जाएगी?"
+        },
+        {
+          "left": "Which platform?",
+          "right": "कौन-सा प्लेटफ़ॉर्म?"
+        },
+        {
+          "left": "How long does it take?",
+          "right": "इसमें कितना समय लगता है?"
+        },
+        {
+          "left": "Is this the right bus for ___?",
+          "right": "क्या यह ___ की सही बस है?"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "direct.x.8",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.bank"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'bank'."
+      },
+      "options": [
+        "बैंक",
+        "बाज़ार",
+        "देरी"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'bank' means a place that keeps your money.",
+        "hi": "'bank' का मतलब है: बैंक।"
+      }
+    },
+    {
+      "id": "direct.x.9",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.hospital"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'hospital'."
+      },
+      "options": [
+        "टिकट",
+        "बाज़ार",
+        "अस्पताल"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'hospital' means a place where sick people get care.",
+        "hi": "'hospital' का मतलब है: अस्पताल।"
+      }
+    },
+    {
+      "id": "direct.x.10",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.pharmacy"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'pharmacy'."
+      },
+      "options": [
+        "अस्पताल",
+        "टैक्सी",
+        "दवा की दुकान, फ़ार्मेसी"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'pharmacy' means a shop that sells medicines.",
+        "hi": "'pharmacy' का मतलब है: दवा की दुकान, फ़ार्मेसी।"
+      }
+    },
+    {
+      "id": "direct.x.11",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.market"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'market'."
+      },
+      "options": [
+        "टिकट",
+        "सीधे",
+        "बाज़ार"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'market' means a place with many small shops.",
+        "hi": "'market' का मतलब है: बाज़ार।"
+      }
+    },
+    {
+      "id": "direct.x.12",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.post_office"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'post office'."
+      },
+      "options": [
+        "सामान, बैग",
+        "प्लेटफ़ॉर्म",
+        "डाकघर"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'post office' means a place to send letters and parcels.",
+        "hi": "'post office' का मतलब है: डाकघर।"
+      }
+    },
+    {
+      "id": "direct.x.13",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.bus_stop"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'bus stop'."
+      },
+      "options": [
+        "पुल",
+        "टैक्सी",
+        "बस स्टॉप"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'bus stop' means a place where a bus stops for people.",
+        "hi": "'bus stop' का मतलब है: बस स्टॉप।"
+      }
+    },
+    {
+      "id": "direct.x.14",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.station"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'station'."
+      },
+      "options": [
+        "दाएँ",
+        "स्टेशन",
+        "प्लेटफ़ॉर्म"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'station' means a place where trains stop.",
+        "hi": "'station' का मतलब है: स्टेशन।"
+      }
+    },
+    {
+      "id": "direct.x.15",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.corner"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'corner'."
+      },
+      "options": [
+        "नुक्कड़, मोड़",
+        "बस स्टॉप",
+        "दाएँ"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'corner' means the place where two roads meet.",
+        "hi": "'corner' का मतलब है: नुक्कड़, मोड़।"
+      }
+    },
+    {
+      "id": "direct.x.16",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.road"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'road'."
+      },
+      "options": [
+        "देरी",
+        "बैंक",
+        "सड़क"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'road' means a way for cars and buses.",
+        "hi": "'road' का मतलब है: सड़क।"
+      }
+    },
+    {
+      "id": "direct.x.17",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.signal"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'signal'."
+      },
+      "options": [
+        "ट्रैफ़िक सिग्नल, बत्ती",
+        "बाज़ार",
+        "पुल"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'signal' means the red, yellow and green lights on a road.",
+        "hi": "'signal' का मतलब है: ट्रैफ़िक सिग्नल, बत्ती।"
+      }
+    },
+    {
+      "id": "direct.x.18",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.bridge"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'bridge'."
+      },
+      "options": [
+        "अस्पताल",
+        "पुल",
+        "बाज़ार"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'bridge' means a road over a river or road.",
+        "hi": "'bridge' का मतलब है: पुल।"
+      }
+    },
+    {
+      "id": "direct.x.19",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.ticket"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'ticket'."
+      },
+      "options": [
+        "ट्रैफ़िक सिग्नल, बत्ती",
+        "नुक्कड़, मोड़",
+        "टिकट"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'ticket' means a paper or message that lets you travel.",
+        "hi": "'ticket' का मतलब है: टिकट।"
+      }
+    },
+    {
+      "id": "direct.x.20",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.platform"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'platform'."
+      },
+      "options": [
+        "बाएँ",
+        "बस स्टॉप",
+        "प्लेटफ़ॉर्म"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'platform' means the place where you wait for a train.",
+        "hi": "'platform' का मतलब है: प्लेटफ़ॉर्म।"
+      }
+    },
+    {
+      "id": "direct.x.21",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.delay"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'delay'."
+      },
+      "options": [
+        "देरी",
+        "टैक्सी",
+        "पुल"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'delay' means a time when something is late.",
+        "hi": "'delay' का मतलब है: देरी।"
+      }
+    },
+    {
+      "id": "direct.x.22",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.luggage"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'luggage'."
+      },
+      "options": [
+        "सामान, बैग",
+        "डाकघर",
+        "देरी"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'luggage' means bags and cases that you take on a trip.",
+        "hi": "'luggage' का मतलब है: सामान, बैग।"
+      }
+    },
+    {
+      "id": "direct.x.23",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.taxi"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'taxi'."
+      },
+      "options": [
+        "बस स्टॉप",
+        "टैक्सी",
+        "पुल"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'taxi' means a car and driver you pay for a ride.",
+        "hi": "'taxi' का मतलब है: टैक्सी।"
+      }
+    },
+    {
+      "id": "direct.x.24",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.metro"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'metro'."
+      },
+      "options": [
+        "दाएँ",
+        "मेट्रो",
+        "दवा की दुकान, फ़ार्मेसी"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'metro' means an underground or raised city train.",
+        "hi": "'metro' का मतलब है: मेट्रो।"
+      }
+    },
+    {
+      "id": "direct.x.25",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.left"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'left'."
+      },
+      "options": [
+        "बाज़ार",
+        "बाएँ",
+        "बैंक"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'left' means toward the side where your heart is.",
+        "hi": "'left' का मतलब है: बाएँ।"
+      }
+    },
+    {
+      "id": "direct.x.26",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.right"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'right'."
+      },
+      "options": [
+        "दाएँ",
+        "बाज़ार",
+        "सड़क"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'right' means toward the side of your right hand.",
+        "hi": "'right' का मतलब है: दाएँ।"
+      }
+    },
+    {
+      "id": "direct.x.27",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.straight"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'straight'."
+      },
+      "options": [
+        "डाकघर",
+        "मेट्रो",
+        "सीधे"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'straight' means without turning.",
+        "hi": "'straight' का मतलब है: सीधे।"
+      }
+    },
+    {
+      "id": "direct.x.28",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.bank",
+        "direct.v.hospital",
+        "direct.v.pharmacy",
+        "direct.v.market",
+        "direct.v.post_office"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "bank",
+          "right": "a place that keeps your money"
+        },
+        {
+          "left": "hospital",
+          "right": "a place where sick people get care"
+        },
+        {
+          "left": "pharmacy",
+          "right": "a shop that sells medicines"
+        },
+        {
+          "left": "market",
+          "right": "a place with many small shops"
+        },
+        {
+          "left": "post office",
+          "right": "a place to send letters and parcels"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "direct.x.29",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.bus_stop",
+        "direct.v.station",
+        "direct.v.corner",
+        "direct.v.road",
+        "direct.v.signal"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "bus stop",
+          "right": "a place where a bus stops for people"
+        },
+        {
+          "left": "station",
+          "right": "a place where trains stop"
+        },
+        {
+          "left": "corner",
+          "right": "the place where two roads meet"
+        },
+        {
+          "left": "road",
+          "right": "a way for cars and buses"
+        },
+        {
+          "left": "signal",
+          "right": "the red, yellow and green lights on a road"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "direct.x.30",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.bridge",
+        "direct.v.ticket",
+        "direct.v.platform",
+        "direct.v.delay",
+        "direct.v.luggage"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "bridge",
+          "right": "a road over a river or road"
+        },
+        {
+          "left": "ticket",
+          "right": "a paper or message that lets you travel"
+        },
+        {
+          "left": "platform",
+          "right": "the place where you wait for a train"
+        },
+        {
+          "left": "delay",
+          "right": "a time when something is late"
+        },
+        {
+          "left": "luggage",
+          "right": "bags and cases that you take on a trip"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "direct.x.31",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.taxi",
+        "direct.v.metro",
+        "direct.v.left",
+        "direct.v.right",
+        "direct.v.straight"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "taxi",
+          "right": "a car and driver you pay for a ride"
+        },
+        {
+          "left": "metro",
+          "right": "an underground or raised city train"
+        },
+        {
+          "left": "left",
+          "right": "toward the side where your heart is"
+        },
+        {
+          "left": "right",
+          "right": "toward the side of your right hand"
+        },
+        {
+          "left": "straight",
+          "right": "without turning"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "direct.x.32",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.ph.where_is",
+        "direct.ph.could_you_tell",
+        "direct.ph.turn_left",
+        "direct.ph.turn_right",
+        "direct.ph.go_straight"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "Where is the ___?",
+          "right": "ask where a place is"
+        },
+        {
+          "left": "Could you tell me the way to ___?",
+          "right": "a polite way to ask for directions"
+        },
+        {
+          "left": "Turn left.",
+          "right": "tell someone to go to the left"
+        },
+        {
+          "left": "Turn right.",
+          "right": "tell someone to go to the right"
+        },
+        {
+          "left": "Go straight.",
+          "right": "tell someone to keep going forward"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "direct.x.33",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.ph.next_to",
+        "direct.ph.opposite",
+        "direct.ph.between",
+        "direct.ph.how_far",
+        "direct.ph.cant_miss"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "It's next to the ___.",
+          "right": "say a place is beside another place"
+        },
+        {
+          "left": "It's opposite the ___.",
+          "right": "say a place is across the road"
+        },
+        {
+          "left": "It's between ___ and ___.",
+          "right": "say a place is in the middle of two places"
+        },
+        {
+          "left": "How far is it?",
+          "right": "ask about the distance"
+        },
+        {
+          "left": "You can't miss it.",
+          "right": "say that a place is very easy to find"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "direct.x.34",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.ph.one_ticket",
+        "direct.ph.what_time_leave",
+        "direct.ph.which_platform",
+        "direct.ph.how_long_take",
+        "direct.ph.right_bus"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "One ticket to ___, please.",
+          "right": "ask to buy a ticket"
+        },
+        {
+          "left": "What time does it leave?",
+          "right": "ask when a bus or train goes"
+        },
+        {
+          "left": "Which platform?",
+          "right": "ask where to wait for a train"
+        },
+        {
+          "left": "How long does it take?",
+          "right": "ask about the length of a journey"
+        },
+        {
+          "left": "Is this the right bus for ___?",
+          "right": "check that you are on the correct bus"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "direct.x.35",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.bank"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "The ___ is next to the market.",
+      "options": [
+        "smell",
+        "bank",
+        "holiday"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'bank' fits because it means a place that keeps your money."
+      }
+    },
+    {
+      "id": "direct.x.36",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.ticket"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "I need one ___ to Pune.",
+      "options": [
+        "platform",
+        "luggage",
+        "ticket"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'ticket' fits because it means a paper or message that lets you travel."
+      }
+    },
+    {
+      "id": "direct.x.37",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.bank",
+        "direct.v.hospital",
+        "direct.v.pharmacy",
+        "direct.v.market",
+        "direct.v.post_office"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "बैंक",
+          "right": "bank"
+        },
+        {
+          "left": "अस्पताल",
+          "right": "hospital"
+        },
+        {
+          "left": "दवा की दुकान, फ़ार्मेसी",
+          "right": "pharmacy"
+        },
+        {
+          "left": "बाज़ार",
+          "right": "market"
+        },
+        {
+          "left": "डाकघर",
+          "right": "post office"
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "direct.x.38",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.bus_stop",
+        "direct.v.station",
+        "direct.v.corner",
+        "direct.v.road",
+        "direct.v.signal"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "बस स्टॉप",
+          "right": "bus stop"
+        },
+        {
+          "left": "स्टेशन",
+          "right": "station"
+        },
+        {
+          "left": "नुक्कड़, मोड़",
+          "right": "corner"
+        },
+        {
+          "left": "सड़क",
+          "right": "road"
+        },
+        {
+          "left": "ट्रैफ़िक सिग्नल, बत्ती",
+          "right": "signal"
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "direct.x.39",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.bridge",
+        "direct.v.ticket",
+        "direct.v.platform",
+        "direct.v.delay",
+        "direct.v.luggage"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "पुल",
+          "right": "bridge"
+        },
+        {
+          "left": "टिकट",
+          "right": "ticket"
+        },
+        {
+          "left": "प्लेटफ़ॉर्म",
+          "right": "platform"
+        },
+        {
+          "left": "देरी",
+          "right": "delay"
+        },
+        {
+          "left": "सामान, बैग",
+          "right": "luggage"
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "direct.x.40",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.taxi",
+        "direct.v.metro",
+        "direct.v.left",
+        "direct.v.right",
+        "direct.v.straight"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "टैक्सी",
+          "right": "taxi"
+        },
+        {
+          "left": "मेट्रो",
+          "right": "metro"
+        },
+        {
+          "left": "बाएँ",
+          "right": "left"
+        },
+        {
+          "left": "दाएँ",
+          "right": "right"
+        },
+        {
+          "left": "सीधे",
+          "right": "straight"
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "direct.x.41",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.ph.where_is",
+        "direct.ph.could_you_tell",
+        "direct.ph.turn_left",
+        "direct.ph.turn_right",
+        "direct.ph.go_straight"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "___ कहाँ है?",
+          "right": "Where is the ___?"
+        },
+        {
+          "left": "क्या आप मुझे ___ का रास्ता बता सकते हैं?",
+          "right": "Could you tell me the way to ___?"
+        },
+        {
+          "left": "बाएँ मुड़िए।",
+          "right": "Turn left."
+        },
+        {
+          "left": "दाएँ मुड़िए।",
+          "right": "Turn right."
+        },
+        {
+          "left": "सीधे जाइए।",
+          "right": "Go straight."
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "direct.x.42",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.ph.next_to",
+        "direct.ph.opposite",
+        "direct.ph.between",
+        "direct.ph.how_far",
+        "direct.ph.cant_miss"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "यह ___ के बगल में है।",
+          "right": "It's next to the ___."
+        },
+        {
+          "left": "यह ___ के सामने (सड़क के उस पार) है।",
+          "right": "It's opposite the ___."
+        },
+        {
+          "left": "यह ___ और ___ के बीच में है।",
+          "right": "It's between ___ and ___."
+        },
+        {
+          "left": "यह कितनी दूर है?",
+          "right": "How far is it?"
+        },
+        {
+          "left": "आप इसे देखे बिना नहीं रहेंगे, यह आसानी से दिख जाएगा।",
+          "right": "You can't miss it."
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "direct.x.43",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.ph.one_ticket",
+        "direct.ph.what_time_leave",
+        "direct.ph.which_platform",
+        "direct.ph.how_long_take",
+        "direct.ph.right_bus"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "___ का एक टिकट, कृपया।",
+          "right": "One ticket to ___, please."
+        },
+        {
+          "left": "यह कितने बजे जाएगी?",
+          "right": "What time does it leave?"
+        },
+        {
+          "left": "कौन-सा प्लेटफ़ॉर्म?",
+          "right": "Which platform?"
+        },
+        {
+          "left": "इसमें कितना समय लगता है?",
+          "right": "How long does it take?"
+        },
+        {
+          "left": "क्या यह ___ की सही बस है?",
+          "right": "Is this the right bus for ___?"
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "direct.x.44",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.bank"
+      ],
+      "prompt": {
+        "en": "What does 'bank' mean?"
+      },
+      "options": [
+        "a paper or message that lets you travel",
+        "a way for cars and buses",
+        "a place that keeps your money",
+        "a car and driver you pay for a ride"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Example: The bank is next to the market."
+      }
+    },
+    {
+      "id": "direct.x.45",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.hospital"
+      ],
+      "prompt": {
+        "en": "What does 'hospital' mean?"
+      },
+      "options": [
+        "a place where sick people get care",
+        "a road over a river or road",
+        "a way for cars and buses",
+        "toward the side where your heart is"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: The hospital is opposite the bus stop."
+      }
+    },
+    {
+      "id": "direct.x.46",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.pharmacy"
+      ],
+      "prompt": {
+        "en": "What does 'pharmacy' mean?"
+      },
+      "options": [
+        "a shop that sells medicines",
+        "bags and cases that you take on a trip",
+        "a place where a bus stops for people",
+        "the red, yellow and green lights on a road"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: Excuse me, where is the pharmacy?"
+      }
+    },
+    {
+      "id": "direct.x.47",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.market"
+      ],
+      "prompt": {
+        "en": "What does 'market' mean?"
+      },
+      "options": [
+        "a way for cars and buses",
+        "a place with many small shops",
+        "toward the side where your heart is",
+        "the red, yellow and green lights on a road"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Example: I buy vegetables from the market every Sunday."
+      }
+    },
+    {
+      "id": "direct.x.48",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.post_office"
+      ],
+      "prompt": {
+        "en": "What does 'post office' mean?"
+      },
+      "options": [
+        "a place to send letters and parcels",
+        "without turning",
+        "the red, yellow and green lights on a road",
+        "a paper or message that lets you travel"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: The post office is between the school and the bank."
+      }
+    },
+    {
+      "id": "direct.x.49",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.bus_stop"
+      ],
+      "prompt": {
+        "en": "What does 'bus stop' mean?"
+      },
+      "options": [
+        "a place where a bus stops for people",
+        "a car and driver you pay for a ride",
+        "a way for cars and buses",
+        "a shop that sells medicines"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: I wait for the bus at the bus stop."
+      }
+    },
+    {
+      "id": "direct.x.50",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.station"
+      ],
+      "prompt": {
+        "en": "What does 'station' mean?"
+      },
+      "options": [
+        "bags and cases that you take on a trip",
+        "a place where trains stop",
+        "the red, yellow and green lights on a road",
+        "a shop that sells medicines"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Example: How far is the station from here?"
+      }
+    },
+    {
+      "id": "direct.x.51",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.corner"
+      ],
+      "prompt": {
+        "en": "What does 'corner' mean?"
+      },
+      "options": [
+        "a way for cars and buses",
+        "the place where two roads meet",
+        "toward the side where your heart is",
+        "a shop that sells medicines"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Example: The tea shop is on the corner."
+      }
+    },
+    {
+      "id": "direct.x.52",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.road"
+      ],
+      "prompt": {
+        "en": "What does 'road' mean?"
+      },
+      "options": [
+        "a place that keeps your money",
+        "the red, yellow and green lights on a road",
+        "a way for cars and buses",
+        "a place to send letters and parcels"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Example: Walk along this road for five minutes."
+      }
+    },
+    {
+      "id": "direct.x.53",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.signal"
+      ],
+      "prompt": {
+        "en": "What does 'signal' mean?"
+      },
+      "options": [
+        "the place where you wait for a train",
+        "the red, yellow and green lights on a road",
+        "a way for cars and buses",
+        "a time when something is late"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Example: Turn left at the signal."
+      }
+    },
+    {
+      "id": "direct.x.54",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.bridge"
+      ],
+      "prompt": {
+        "en": "What does 'bridge' mean?"
+      },
+      "options": [
+        "toward the side where your heart is",
+        "an underground or raised city train",
+        "a road over a river or road",
+        "a place where a bus stops for people"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Example: Cross the bridge and you will see the temple."
+      }
+    },
+    {
+      "id": "direct.x.55",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.ticket"
+      ],
+      "prompt": {
+        "en": "What does 'ticket' mean?"
+      },
+      "options": [
+        "a place where sick people get care",
+        "a place that keeps your money",
+        "a place with many small shops",
+        "a paper or message that lets you travel"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Example: I need one ticket to Pune."
+      }
+    },
+    {
+      "id": "direct.x.56",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.platform"
+      ],
+      "prompt": {
+        "en": "What does 'platform' mean?"
+      },
+      "options": [
+        "the place where you wait for a train",
+        "a road over a river or road",
+        "a way for cars and buses",
+        "toward the side of your right hand"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: The train is on platform four."
+      }
+    },
+    {
+      "id": "direct.x.57",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.delay"
+      ],
+      "prompt": {
+        "en": "What does 'delay' mean?"
+      },
+      "options": [
+        "a time when something is late",
+        "without turning",
+        "a place with many small shops",
+        "bags and cases that you take on a trip"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: There is a delay of twenty minutes."
+      }
+    },
+    {
+      "id": "direct.x.58",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.luggage"
+      ],
+      "prompt": {
+        "en": "What does 'luggage' mean?"
+      },
+      "options": [
+        "a place with many small shops",
+        "bags and cases that you take on a trip",
+        "a place that keeps your money",
+        "the place where you wait for a train"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Example: Please keep your luggage near you."
+      }
+    },
+    {
+      "id": "direct.x.59",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.taxi"
+      ],
+      "prompt": {
+        "en": "What does 'taxi' mean?"
+      },
+      "options": [
+        "a place where sick people get care",
+        "a car and driver you pay for a ride",
+        "a road over a river or road",
+        "a way for cars and buses"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Example: Shall we take a taxi to the airport?"
+      }
+    },
+    {
+      "id": "direct.x.60",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.metro"
+      ],
+      "prompt": {
+        "en": "What does 'metro' mean?"
+      },
+      "options": [
+        "the red, yellow and green lights on a road",
+        "a paper or message that lets you travel",
+        "an underground or raised city train",
+        "a shop that sells medicines"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Example: The metro is faster than the bus."
+      }
+    },
+    {
+      "id": "direct.x.61",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.left"
+      ],
+      "prompt": {
+        "en": "What does 'left' mean?"
+      },
+      "options": [
+        "a way for cars and buses",
+        "a shop that sells medicines",
+        "an underground or raised city train",
+        "toward the side where your heart is"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Example: Turn left at the next corner."
+      }
+    },
+    {
+      "id": "direct.x.62",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.right"
+      ],
+      "prompt": {
+        "en": "What does 'right' mean?"
+      },
+      "options": [
+        "toward the side of your right hand",
+        "a place with many small shops",
+        "the red, yellow and green lights on a road",
+        "the place where two roads meet"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: The pharmacy is on the right."
+      }
+    },
+    {
+      "id": "direct.x.63",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.straight"
+      ],
+      "prompt": {
+        "en": "What does 'straight' mean?"
+      },
+      "options": [
+        "a shop that sells medicines",
+        "a place where sick people get care",
+        "without turning",
+        "bags and cases that you take on a trip"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Example: Go straight for two minutes."
+      }
+    },
+    {
+      "id": "direct.x.64",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.bank"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "The ___ is next to the market.",
+      "options": [
+        "story",
+        "smell",
+        "holiday",
+        "bank"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "'bank' fits because it means a place that keeps your money."
+      }
+    },
+    {
+      "id": "direct.x.65",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "direct.v.ticket"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "I need one ___ to Pune.",
+      "options": [
+        "delay",
+        "platform",
+        "luggage",
+        "ticket"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "'ticket' fits because it means a paper or message that lets you travel."
+      }
+    },
+    {
+      "id": "direct.x.66",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "The bank is ___ the pharmacy. They are side by side.",
+      "options": [
+        "next to",
+        "opposite",
+        "between"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Next to means beside.",
+        "hi": "next to का मतलब बगल में।"
+      }
+    },
+    {
+      "id": "direct.x.67",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "Go ___ and turn left at the signal.",
+      "options": [
+        "straight",
+        "bridge",
+        "ticket"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Straight means without turning."
+      }
+    },
+    {
+      "id": "direct.x.68",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "The train ___ coming now.",
+      "options": [
+        "is",
+        "are",
+        "am"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The train is one thing, so use is."
+      }
+    },
+    {
+      "id": "direct.x.69",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "One ___ to Jaipur, please.",
+      "options": [
+        "ticket",
+        "corner",
+        "road"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "You buy a ticket to travel."
+      }
+    },
+    {
+      "id": "direct.x.70",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "The hospital is ___ the market. It is across the road.",
+      "options": [
+        "opposite",
+        "next to",
+        "between"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Opposite means across the road."
+      }
+    },
+    {
+      "id": "direct.x.71",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "Excuse me, could you tell me where the station ___?",
+      "options": [
+        "is",
+        "are",
+        "is it"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "After where in a polite question, the order is the station is."
+      }
+    },
+    {
+      "id": "direct.x.72",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "___ left at the signal, then go straight.",
+      "options": [
+        "Turn",
+        "Turning",
+        "You turns"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Directions start with the verb: Turn left."
+      }
+    },
+    {
+      "id": "direct.x.73",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "The passengers ___ waiting on platform four.",
+      "options": [
+        "are",
+        "is",
+        "be"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Passengers is plural, so use are."
+      }
+    },
+    {
+      "id": "direct.x.74",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "The post office is ___ the bank and the school.",
+      "options": [
+        "between",
+        "opposite",
+        "next"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Between is for two places on either side."
+      }
+    },
+    {
+      "id": "direct.x.75",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "First, I am ___ to take the metro, then I will walk.",
+      "options": [
+        "going",
+        "go",
+        "goes"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use am going to for a plan."
+      }
+    },
+    {
+      "id": "direct.x.76",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "Could you tell me ___ the nearest bus stop is?",
+      "options": [
+        "where",
+        "where is",
+        "is where"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "After could you tell me, use where the stop is."
+      }
+    },
+    {
+      "id": "direct.x.77",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "The bus ___ now. Please hurry.",
+      "options": [
+        "is leaving",
+        "leaving",
+        "leave"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use is leaving for something that is happening now."
+      }
+    },
+    {
+      "id": "direct.x.78",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "bank",
+        "The",
+        "to",
+        "next",
+        "the",
+        "is",
+        "pharmacy"
+      ],
+      "answer": [
+        1,
+        0,
+        5,
+        3,
+        2,
+        4,
+        6
+      ],
+      "explain": {
+        "en": "Correct sentence: The bank is next to the pharmacy."
+      }
+    },
+    {
+      "id": "direct.x.79",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "The",
+        "is",
+        "station",
+        "market",
+        "opposite",
+        "the"
+      ],
+      "answer": [
+        0,
+        2,
+        1,
+        4,
+        5,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: The station is opposite the market."
+      }
+    },
+    {
+      "id": "direct.x.80",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "the",
+        "between",
+        "office",
+        "is",
+        "post",
+        "and",
+        "The",
+        "bank",
+        "school",
+        "the"
+      ],
+      "answer": [
+        6,
+        4,
+        2,
+        3,
+        1,
+        9,
+        8,
+        5,
+        0,
+        7
+      ],
+      "explain": {
+        "en": "Correct sentence: The post office is between the school and the bank."
+      }
+    },
+    {
+      "id": "direct.x.81",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "and",
+        "Go",
+        "left",
+        "at",
+        "the",
+        "turn",
+        "straight",
+        "signal"
+      ],
+      "answer": [
+        1,
+        6,
+        0,
+        5,
+        2,
+        3,
+        4,
+        7
+      ],
+      "explain": {
+        "en": "Correct sentence: Go straight and turn left at the signal."
+      }
+    },
+    {
+      "id": "direct.x.82",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "bridge,",
+        "right",
+        "then",
+        "the",
+        "turn",
+        "Cross"
+      ],
+      "answer": [
+        5,
+        3,
+        0,
+        2,
+        4,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: Cross the bridge, then turn right."
+      }
+    },
+    {
+      "id": "direct.x.83",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "second",
+        "road",
+        "the",
+        "take",
+        "on",
+        "left",
+        "the",
+        "Please"
+      ],
+      "answer": [
+        7,
+        3,
+        6,
+        0,
+        1,
+        4,
+        2,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: Please take the second road on the left."
+      }
+    },
+    {
+      "id": "direct.x.84",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "you",
+        "me",
+        "where",
+        "is",
+        "Excuse",
+        "tell",
+        "the",
+        "me,",
+        "bank",
+        "could"
+      ],
+      "answer": [
+        4,
+        7,
+        9,
+        0,
+        5,
+        1,
+        2,
+        6,
+        8,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: Excuse me, could you tell me where the bank is?"
+      }
+    },
+    {
+      "id": "direct.x.85",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "tell",
+        "hospital",
+        "you",
+        "to",
+        "way",
+        "the",
+        "Excuse",
+        "could",
+        "me",
+        "the",
+        "me,"
+      ],
+      "answer": [
+        6,
+        10,
+        7,
+        2,
+        0,
+        8,
+        9,
+        4,
+        3,
+        5,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: Excuse me, could you tell me the way to the hospital?"
+      }
+    },
+    {
+      "id": "direct.x.86",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "to",
+        "is",
+        "two",
+        "The",
+        "train",
+        "coming",
+        "platform"
+      ],
+      "answer": [
+        3,
+        4,
+        1,
+        5,
+        0,
+        6,
+        2
+      ],
+      "explain": {
+        "en": "Correct sentence: The train is coming to platform two."
+      }
+    },
+    {
+      "id": "direct.x.87",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "platform",
+        "are",
+        "The",
+        "waiting",
+        "passengers",
+        "on",
+        "the"
+      ],
+      "answer": [
+        2,
+        4,
+        1,
+        3,
+        5,
+        6,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: The passengers are waiting on the platform."
+      }
+    },
+    {
+      "id": "direct.x.88",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "The",
+        "bus",
+        "now",
+        "is",
+        "leaving"
+      ],
+      "answer": [
+        0,
+        1,
+        3,
+        4,
+        2
+      ],
+      "explain": {
+        "en": "Correct sentence: The bus is leaving now."
+      }
+    },
+    {
+      "id": "direct.x.89",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "direct.v.signal"
+      ],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "signal",
+        "at",
+        "left",
+        "Turn",
+        "the"
+      ],
+      "answer": [
+        3,
+        2,
+        1,
+        4,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: Turn left at the signal."
+      }
+    },
+    {
+      "id": "direct.x.90",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "direct.v.straight"
+      ],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "two",
+        "for",
+        "Go",
+        "minutes",
+        "straight"
+      ],
+      "answer": [
+        2,
+        4,
+        1,
+        0,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: Go straight for two minutes."
+      }
+    },
+    {
+      "id": "direct.x.91",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "direct.ph.turn_left"
+      ],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "bank",
+        "at",
+        "left",
+        "the",
+        "Turn"
+      ],
+      "answer": [
+        4,
+        2,
+        1,
+        3,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: Turn left at the bank."
+      }
+    },
+    {
+      "id": "direct.x.92",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "direct.ph.turn_right"
+      ],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "right",
+        "turn",
+        "the",
+        "bridge,",
+        "After"
+      ],
+      "answer": [
+        4,
+        2,
+        3,
+        1,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: After the bridge, turn right."
+      }
+    },
+    {
+      "id": "direct.x.93",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Which way must you turn?"
+      },
+      "audio": "Turn left at the bank.",
+      "options": [
+        "Left",
+        "Right",
+        "Straight"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Left is the first word."
+      }
+    },
+    {
+      "id": "direct.x.94",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Which platform?"
+      },
+      "audio": "The train is coming to platform two.",
+      "options": [
+        "Platform two",
+        "Platform four",
+        "Platform one"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says two."
+      }
+    },
+    {
+      "id": "direct.x.95",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What is the problem?"
+      },
+      "audio": "The bus to Delhi is delayed by half an hour.",
+      "options": [
+        "The bus is late",
+        "The bus is full",
+        "The bus is cancelled"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Delayed means late."
+      }
+    },
+    {
+      "id": "direct.x.96",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Where is the station?"
+      },
+      "audio": "The station is opposite the market, next to the big temple.",
+      "options": [
+        "Across from the market",
+        "Inside the market",
+        "Behind the temple"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Opposite means across the road."
+      }
+    },
+    {
+      "id": "direct.x.97",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Where is the hospital?"
+      },
+      "audio": "Go straight for two roads, turn right at the bridge, and the hospital is on your left.",
+      "options": [
+        "On the left after the bridge turn",
+        "On the right at the bridge",
+        "Before the first road"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Follow the steps in order."
+      }
+    },
+    {
+      "id": "direct.x.98",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What has changed?"
+      },
+      "audio": "The ten-thirty train has changed platforms. It will now leave from platform six.",
+      "options": [
+        "The platform",
+        "The time",
+        "The city"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "It has changed platforms."
+      }
+    },
+    {
+      "id": "direct.x.99",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "direct.l.clip_pharmacy",
+      "audio": "Excuse me, where is the pharmacy? Go straight on this road. Turn left at the signal. The pharmacy is next to the bank, on the right. Is it far? No, only five minutes on foot.",
+      "prompt": {
+        "en": "Where must the person turn left?"
+      },
+      "options": [
+        "At the signal",
+        "At the bridge",
+        "At the station"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Directions to the pharmacy' and check the answer."
+      }
+    },
+    {
+      "id": "direct.x.100",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "direct.l.clip_pharmacy",
+      "audio": "Excuse me, where is the pharmacy? Go straight on this road. Turn left at the signal. The pharmacy is next to the bank, on the right. Is it far? No, only five minutes on foot.",
+      "prompt": {
+        "en": "What is the pharmacy next to?"
+      },
+      "options": [
+        "The bank",
+        "The school",
+        "The market"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Directions to the pharmacy' and check the answer."
+      }
+    },
+    {
+      "id": "direct.x.101",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "direct.l.clip_pharmacy",
+      "audio": "Excuse me, where is the pharmacy? Go straight on this road. Turn left at the signal. The pharmacy is next to the bank, on the right. Is it far? No, only five minutes on foot.",
+      "prompt": {
+        "en": "The pharmacy is more than twenty minutes away."
+      },
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Listen again to the script 'Directions to the pharmacy' and check the answer."
+      }
+    },
+    {
+      "id": "direct.x.102",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "direct.l.clip_post_office",
+      "audio": "Hello, could you tell me the way to the post office? Yes. Cross the bridge and then take the second road on the right. It is between a small temple and a sweet shop. The second road on the right, between a temple and a sweet shop? Yes, that is correct. You can't miss it.",
+      "prompt": {
+        "en": "What must the person cross first?"
+      },
+      "options": [
+        "A bridge",
+        "A market",
+        "A railway line"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Directions to the post office' and check the answer."
+      }
+    },
+    {
+      "id": "direct.x.103",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "direct.l.clip_post_office",
+      "audio": "Hello, could you tell me the way to the post office? Yes. Cross the bridge and then take the second road on the right. It is between a small temple and a sweet shop. The second road on the right, between a temple and a sweet shop? Yes, that is correct. You can't miss it.",
+      "prompt": {
+        "en": "Which road must the person take?"
+      },
+      "options": [
+        "The second on the right",
+        "The first on the left",
+        "The second on the left"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Directions to the post office' and check the answer."
+      }
+    },
+    {
+      "id": "direct.x.104",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "direct.l.clip_post_office",
+      "audio": "Hello, could you tell me the way to the post office? Yes. Cross the bridge and then take the second road on the right. It is between a small temple and a sweet shop. The second road on the right, between a temple and a sweet shop? Yes, that is correct. You can't miss it.",
+      "prompt": {
+        "en": "What is the post office between?"
+      },
+      "options": [
+        "A temple and a sweet shop",
+        "A bank and a school",
+        "A market and a bus stop"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Directions to the post office' and check the answer."
+      }
+    },
+    {
+      "id": "direct.x.105",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "direct.l.clip_station_landmark",
+      "audio": "Excuse me, how do I get to the station? Walk straight to the big hospital. Then turn right. Walk to the end of the road. The station is opposite the market. How long does it take? About ten minutes. Take an auto if you have luggage.",
+      "prompt": {
+        "en": "Where does the person turn right?"
+      },
+      "options": [
+        "At the hospital",
+        "At the bank",
+        "At the market"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'The way to the station with a landmark' and check the answer."
+      }
+    },
+    {
+      "id": "direct.x.106",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "direct.l.clip_station_landmark",
+      "audio": "Excuse me, how do I get to the station? Walk straight to the big hospital. Then turn right. Walk to the end of the road. The station is opposite the market. How long does it take? About ten minutes. Take an auto if you have luggage.",
+      "prompt": {
+        "en": "How long does it take to walk?"
+      },
+      "options": [
+        "About ten minutes",
+        "About one hour",
+        "About two minutes"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'The way to the station with a landmark' and check the answer."
+      }
+    },
+    {
+      "id": "direct.x.107",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "direct.l.clip_station_landmark",
+      "audio": "Excuse me, how do I get to the station? Walk straight to the big hospital. Then turn right. Walk to the end of the road. The station is opposite the market. How long does it take? About ten minutes. Take an auto if you have luggage.",
+      "prompt": {
+        "en": "When does speaker B suggest an auto?"
+      },
+      "options": [
+        "If you have luggage",
+        "If it rains",
+        "If it is night"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'The way to the station with a landmark' and check the answer."
+      }
+    },
+    {
+      "id": "direct.x.108",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "direct.l.railway_announcement",
+      "audio": "Attention, please. The train to Lucknow is late by thirty minutes. The new time is ten forty-five. The train will now arrive on platform five, not platform two. Passengers must not leave their luggage alone. Thank you.",
+      "prompt": {
+        "en": "How late is the train?"
+      },
+      "options": [
+        "Thirty minutes",
+        "Ten minutes",
+        "One hour"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A railway announcement' and check the answer."
+      }
+    },
+    {
+      "id": "direct.x.109",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "direct.l.railway_announcement",
+      "audio": "Attention, please. The train to Lucknow is late by thirty minutes. The new time is ten forty-five. The train will now arrive on platform five, not platform two. Passengers must not leave their luggage alone. Thank you.",
+      "prompt": {
+        "en": "Which platform will the train use now?"
+      },
+      "options": [
+        "Platform five",
+        "Platform two",
+        "Platform four"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A railway announcement' and check the answer."
+      }
+    },
+    {
+      "id": "direct.x.110",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "direct.l.railway_announcement",
+      "audio": "Attention, please. The train to Lucknow is late by thirty minutes. The new time is ten forty-five. The train will now arrive on platform five, not platform two. Passengers must not leave their luggage alone. Thank you.",
+      "prompt": {
+        "en": "What is the new time?"
+      },
+      "options": [
+        "10:45",
+        "10:15",
+        "11:00"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A railway announcement' and check the answer."
+      }
+    },
+    {
+      "id": "direct.x.111",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "direct.l.bus_announcement",
+      "audio": "The bus to Jaipur is leaving from gate three. Please show your ticket to the conductor before you get on. The bus is leaving in five minutes. The seven o'clock bus to Agra is cancelled. Please go to the counter for your money back.",
+      "prompt": {
+        "en": "Which bus is leaving now?"
+      },
+      "options": [
+        "The bus to Jaipur",
+        "The bus to Agra",
+        "The bus to Pune"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A bus station announcement' and check the answer."
+      }
+    },
+    {
+      "id": "direct.x.112",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "direct.l.bus_announcement",
+      "audio": "The bus to Jaipur is leaving from gate three. Please show your ticket to the conductor before you get on. The bus is leaving in five minutes. The seven o'clock bus to Agra is cancelled. Please go to the counter for your money back.",
+      "prompt": {
+        "en": "Which gate does the bus use?"
+      },
+      "options": [
+        "Gate three",
+        "Gate five",
+        "Gate one"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A bus station announcement' and check the answer."
+      }
+    },
+    {
+      "id": "direct.x.113",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "direct.l.bus_announcement",
+      "audio": "The bus to Jaipur is leaving from gate three. Please show your ticket to the conductor before you get on. The bus is leaving in five minutes. The seven o'clock bus to Agra is cancelled. Please go to the counter for your money back.",
+      "prompt": {
+        "en": "What must passengers of the Agra bus do?"
+      },
+      "options": [
+        "Go to the counter",
+        "Wait at gate two",
+        "Take a taxi"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A bus station announcement' and check the answer."
+      }
+    },
+    {
+      "id": "direct.x.114",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "direct.l.sold_out",
+      "audio": "One ticket to Nagpur for tonight, please. Sorry, the night train is sold out. Oh no. What time is the next train? There is one at six tomorrow morning. It is cheaper too. How long does it take? About eight hours. It leaves from platform three. Okay. One ticket for that train, please.",
+      "prompt": {
+        "en": "Why can the person not take the night train?"
+      },
+      "options": [
+        "It is sold out",
+        "It is too expensive",
+        "It is cancelled"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A sold-out train at the ticket counter' and check the answer."
+      }
+    },
+    {
+      "id": "direct.x.115",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "direct.l.sold_out",
+      "audio": "One ticket to Nagpur for tonight, please. Sorry, the night train is sold out. Oh no. What time is the next train? There is one at six tomorrow morning. It is cheaper too. How long does it take? About eight hours. It leaves from platform three. Okay. One ticket for that train, please.",
+      "prompt": {
+        "en": "When does the next train leave?"
+      },
+      "options": [
+        "Six tomorrow morning",
+        "Six tonight",
+        "Eight tomorrow night"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A sold-out train at the ticket counter' and check the answer."
+      }
+    },
+    {
+      "id": "direct.x.116",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "direct.l.sold_out",
+      "audio": "One ticket to Nagpur for tonight, please. Sorry, the night train is sold out. Oh no. What time is the next train? There is one at six tomorrow morning. It is cheaper too. How long does it take? About eight hours. It leaves from platform three. Okay. One ticket for that train, please.",
+      "prompt": {
+        "en": "Which platform does the new train use?"
+      },
+      "options": [
+        "Platform three",
+        "Platform six",
+        "Platform eight"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A sold-out train at the ticket counter' and check the answer."
+      }
+    },
+    {
+      "id": "direct.x.117",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "direct.v.straight"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Go straight for two minutes.",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "direct.x.118",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "direct.ph.next_to"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "It's next to the pharmacy.",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "direct.x.119",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "direct.ph.one_ticket"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "One ticket to Jaipur, please.",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "direct.x.120",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "direct.v.signal"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Turn left at the signal.",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "direct.x.121",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "direct.ph.turn_left"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Turn left at the bank.",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "direct.x.122",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "direct.ph.turn_right"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "After the bridge, turn right.",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "direct.x.123",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "direct.ph.go_straight"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Go straight until the signal.",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "direct.x.124",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "direct.v.pharmacy"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Excuse me, where is the pharmacy?",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "direct.x.125",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "direct.v.station"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "How far is the station from here?",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "direct.x.126",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "direct.v.corner"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "The tea shop is on the corner.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "direct.x.127",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "direct.ph.where_is"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Excuse me, where is the post office?",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "direct.x.128",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "direct.v.platform"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "The train is on platform four.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "direct.x.129",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "direct.v.left"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Turn left at the next corner.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "direct.x.130",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "direct.v.right"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "The pharmacy is on the right.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "direct.x.131",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "direct.v.hospital"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "The hospital is opposite the bus stop.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "direct.x.132",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "direct.v.metro"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "The metro is faster than the bus.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "direct.x.133",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "direct.ph.how_far"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "The station? How far is it from here?",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "direct.x.134",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "direct.ph.could_you_tell"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Could you tell me the way to the station?",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "direct.x.135",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "direct.v.bridge"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Cross the bridge and you will see the temple.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "direct.x.136",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "direct.v.bus_stop"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I wait for the bus at the bus stop.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "direct.x.137",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "direct.ph.right_bus"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Is this the right bus for the railway station?",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "direct.x.138",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "direct.ph.cant_miss"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Look for the big red building. You can't miss it.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "direct.x.139",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "direct.v.post_office"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "The post office is between the school and the bank.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "direct.x.140",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "direct.ph.what_time_leave"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "What time does it leave? I need to be there by noon.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    }
+  ]
+}

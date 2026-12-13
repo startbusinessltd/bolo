@@ -1,0 +1,6450 @@
+{
+  "schema": "bolo.unit/1",
+  "version": 1,
+  "lang": "en",
+  "code": "TRAVELP",
+  "status": "draft",
+  "levelBand": "B1",
+  "title": {
+    "en": "Travel problems, hotel and settling in",
+    "hi": "यात्रा की समस्याएँ, होटल और नई जगह बसना"
+  },
+  "canDo": {
+    "en": "I can explain a travel or hotel problem politely, ask for a solution and handle the first days in a new city.",
+    "hi": "मैं यात्रा या होटल की समस्या विनम्रता से बता सकता/सकती हूँ, हल माँग सकता/सकती हूँ और नए शहर के शुरुआती दिन सँभाल सकता/सकती हूँ।"
+  },
+  "sets": [
+    {
+      "key": "core",
+      "title": {
+        "en": "Travel problems and the front desk"
+      },
+      "itemIds": [
+        "travelp.v.delay",
+        "travelp.v.cancelled",
+        "travelp.v.refund",
+        "travelp.v.luggage",
+        "travelp.v.stranded",
+        "travelp.v.connection",
+        "travelp.v.apologise",
+        "travelp.v.inconvenience",
+        "travelp.v.available",
+        "travelp.ph.rebook",
+        "travelp.ph.next_available",
+        "travelp.ph.luggage_missing",
+        "travelp.ph.afraid_problem",
+        "travelp.ph.how_long_delay",
+        "travelp.ph.other_option",
+        "travelp.ph.speak_manager",
+        "travelp.ph.in_writing",
+        "travelp.v.compensation"
+      ],
+      "patternIds": [
+        "travelp.p.polite_request",
+        "travelp.p.recent_problem"
+      ]
+    },
+    {
+      "key": "sim",
+      "title": {
+        "en": "First day in a new city"
+      },
+      "itemIds": [
+        "travelp.v.reservation",
+        "travelp.v.receptionist",
+        "travelp.v.available",
+        "travelp.v.damaged",
+        "travelp.v.platform",
+        "travelp.ph.breakfast_included",
+        "travelp.ph.ac_not_working",
+        "travelp.ph.room_change",
+        "travelp.ph.new_to_city",
+        "travelp.ph.safe_area",
+        "travelp.v.neighbourhood",
+        "travelp.v.recharge",
+        "travelp.v.cancelled"
+      ],
+      "patternIds": [
+        "travelp.p.polite_request",
+        "travelp.p.indirect_question"
+      ]
+    },
+    {
+      "key": "settle",
+      "title": {
+        "en": "Settling in: rent, bank and SIM"
+      },
+      "itemIds": [
+        "travelp.v.deposit",
+        "travelp.v.landlord",
+        "travelp.v.rent",
+        "travelp.v.agreement",
+        "travelp.v.neighbourhood",
+        "travelp.v.recharge",
+        "travelp.ph.bank_account",
+        "travelp.ph.rent_due",
+        "travelp.v.documents",
+        "travelp.ph.documents_needed",
+        "travelp.ph.safe_area",
+        "travelp.ph.new_to_city",
+        "travelp.ph.in_writing",
+        "travelp.v.receptionist"
+      ],
+      "patternIds": [
+        "travelp.p.indirect_question",
+        "travelp.p.polite_request"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "travelp.v.delay",
+      "type": "word",
+      "text": "delay",
+      "pos": "noun",
+      "gloss": "a time when something is late",
+      "meanings": {
+        "hi": "देरी"
+      },
+      "examples": [
+        {
+          "text": "The train has a delay of two hours.",
+          "meanings": {
+            "hi": "ट्रेन दो घंटे देरी से चल रही है।"
+          }
+        },
+        {
+          "text": "Because of fog, there was a long delay at the airport.",
+          "meanings": {
+            "hi": "कोहरे की वजह से हवाई अड्डे पर लंबी देरी हुई।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "travelp.v.cancelled",
+      "type": "word",
+      "text": "cancelled",
+      "pos": "adjective",
+      "gloss": "stopped and not happening now",
+      "meanings": {
+        "hi": "रद्द"
+      },
+      "examples": [
+        {
+          "text": "Our flight to Delhi was cancelled this morning.",
+          "meanings": {
+            "hi": "दिल्ली की हमारी उड़ान आज सुबह रद्द हो गई।"
+          }
+        },
+        {
+          "text": "The bus has been cancelled because of the strike.",
+          "meanings": {
+            "hi": "हड़ताल की वजह से बस रद्द कर दी गई है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "travelp.v.refund",
+      "type": "word",
+      "text": "refund",
+      "pos": "noun",
+      "gloss": "money given back to you",
+      "meanings": {
+        "hi": "पैसे की वापसी"
+      },
+      "examples": [
+        {
+          "text": "I want a full refund for this ticket.",
+          "meanings": {
+            "hi": "मुझे इस टिकट का पूरा पैसा वापस चाहिए।"
+          }
+        },
+        {
+          "text": "The refund will come to your account in five days.",
+          "meanings": {
+            "hi": "पैसे पाँच दिन में आपके खाते में वापस आ जाएँगे।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "travelp.v.luggage",
+      "type": "word",
+      "text": "luggage",
+      "pos": "noun",
+      "gloss": "bags and cases you travel with",
+      "meanings": {
+        "hi": "सामान"
+      },
+      "examples": [
+        {
+          "text": "My luggage did not arrive with the flight.",
+          "meanings": {
+            "hi": "मेरा सामान उड़ान के साथ नहीं पहुँचा।"
+          }
+        },
+        {
+          "text": "Please keep your luggage near you at the station.",
+          "meanings": {
+            "hi": "कृपया स्टेशन पर अपना सामान अपने पास रखें।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "travelp.v.compensation",
+      "type": "word",
+      "text": "compensation",
+      "pos": "noun",
+      "gloss": "money paid for a problem",
+      "meanings": {
+        "hi": "मुआवज़ा"
+      },
+      "examples": [
+        {
+          "text": "The airline offered us compensation for the late flight.",
+          "meanings": {
+            "hi": "एयरलाइन ने देर से उड़ान के लिए हमें मुआवज़ा देने की बात कही।"
+          }
+        },
+        {
+          "text": "Can I get any compensation for my damaged bag?",
+          "meanings": {
+            "hi": "क्या मुझे अपने टूटे हुए बैग के लिए कोई मुआवज़ा मिल सकता है?"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "travelp.v.reservation",
+      "type": "word",
+      "text": "reservation",
+      "pos": "noun",
+      "gloss": "a room or seat kept for you",
+      "meanings": {
+        "hi": "आरक्षण, बुकिंग"
+      },
+      "examples": [
+        {
+          "text": "I have a reservation under the name Sharma.",
+          "meanings": {
+            "hi": "मेरे नाम शर्मा से एक बुकिंग है।"
+          }
+        },
+        {
+          "text": "The hotel could not find my reservation on the system.",
+          "meanings": {
+            "hi": "होटल को सिस्टम में मेरी बुकिंग नहीं मिली।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "travelp.v.receptionist",
+      "type": "word",
+      "text": "receptionist",
+      "pos": "noun",
+      "gloss": "person who works at the front desk",
+      "meanings": {
+        "hi": "रिसेप्शन पर बैठा कर्मचारी"
+      },
+      "examples": [
+        {
+          "text": "The receptionist gave us two room keys.",
+          "meanings": {
+            "hi": "रिसेप्शन वाले ने हमें कमरे की दो चाबियाँ दीं।"
+          }
+        },
+        {
+          "text": "Please ask the receptionist about the checkout time.",
+          "meanings": {
+            "hi": "कृपया चेक-आउट के समय के बारे में रिसेप्शन पर पूछिए।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "travelp.v.platform",
+      "type": "word",
+      "text": "platform",
+      "pos": "noun",
+      "gloss": "the place where passengers wait for a train",
+      "meanings": {
+        "hi": "प्लेटफ़ॉर्म"
+      },
+      "examples": [
+        {
+          "text": "The Jaipur train will arrive at platform number six.",
+          "meanings": {
+            "hi": "जयपुर वाली ट्रेन छह नंबर प्लेटफ़ॉर्म पर आएगी।"
+          }
+        },
+        {
+          "text": "The platform was full of people because of the delay.",
+          "meanings": {
+            "hi": "देरी की वजह से प्लेटफ़ॉर्म पर बहुत भीड़ थी।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "travelp.v.connection",
+      "type": "word",
+      "text": "connection",
+      "pos": "noun",
+      "gloss": "a train or flight you change to",
+      "meanings": {
+        "hi": "कनेक्शन, अगली ट्रेन या उड़ान"
+      },
+      "examples": [
+        {
+          "text": "I missed my connection in Mumbai.",
+          "meanings": {
+            "hi": "मुंबई में मेरा कनेक्शन छूट गया।"
+          }
+        },
+        {
+          "text": "There is a connection to Goa at four o'clock.",
+          "meanings": {
+            "hi": "चार बजे गोवा के लिए कनेक्शन है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "travelp.v.stranded",
+      "type": "word",
+      "text": "stranded",
+      "pos": "adjective",
+      "gloss": "stuck and unable to leave",
+      "meanings": {
+        "hi": "फँसा हुआ"
+      },
+      "examples": [
+        {
+          "text": "We were stranded at the bus stand for five hours.",
+          "meanings": {
+            "hi": "हम बस स्टैंड पर पाँच घंटे फँसे रहे।"
+          }
+        },
+        {
+          "text": "Many passengers were stranded after the flights stopped.",
+          "meanings": {
+            "hi": "उड़ानें रुकने के बाद कई यात्री फँस गए।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "travelp.v.deposit",
+      "type": "word",
+      "text": "deposit",
+      "pos": "noun",
+      "gloss": "money paid first to keep something",
+      "meanings": {
+        "hi": "जमा राशि, अग्रिम राशि"
+      },
+      "examples": [
+        {
+          "text": "The landlord asked for a deposit of two months' rent.",
+          "meanings": {
+            "hi": "मकान मालिक ने दो महीने के किराये की जमा राशि माँगी।"
+          }
+        },
+        {
+          "text": "You will get the deposit back when you leave the flat.",
+          "meanings": {
+            "hi": "फ़्लैट छोड़ते समय आपको जमा राशि वापस मिल जाएगी।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "travelp.v.landlord",
+      "type": "word",
+      "text": "landlord",
+      "pos": "noun",
+      "gloss": "the person who owns a rented home",
+      "meanings": {
+        "hi": "मकान मालिक"
+      },
+      "examples": [
+        {
+          "text": "Our landlord lives on the ground floor.",
+          "meanings": {
+            "hi": "हमारे मकान मालिक भूतल पर रहते हैं।"
+          }
+        },
+        {
+          "text": "I called my landlord because the tap was leaking.",
+          "meanings": {
+            "hi": "नल टपक रहा था, इसलिए मैंने मकान मालिक को फ़ोन किया।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "travelp.v.rent",
+      "type": "word",
+      "text": "rent",
+      "pos": "noun",
+      "gloss": "money paid every month for a home",
+      "meanings": {
+        "hi": "किराया"
+      },
+      "examples": [
+        {
+          "text": "The rent for this one-room flat is eight thousand rupees.",
+          "meanings": {
+            "hi": "इस एक कमरे के फ़्लैट का किराया आठ हज़ार रुपये है।"
+          }
+        },
+        {
+          "text": "I pay the rent by UPI on the first of every month.",
+          "meanings": {
+            "hi": "मैं हर महीने की पहली तारीख़ को यूपीआई से किराया देता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "travelp.v.agreement",
+      "type": "word",
+      "text": "agreement",
+      "pos": "noun",
+      "gloss": "a written promise signed by both sides",
+      "meanings": {
+        "hi": "समझौता, अनुबंध"
+      },
+      "examples": [
+        {
+          "text": "Please read the rent agreement before you sign it.",
+          "meanings": {
+            "hi": "साइन करने से पहले कृपया किराया समझौता पढ़ लीजिए।"
+          }
+        },
+        {
+          "text": "We made an agreement for eleven months.",
+          "meanings": {
+            "hi": "हमने ग्यारह महीने का समझौता किया।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "travelp.v.apologise",
+      "type": "word",
+      "text": "apologise",
+      "pos": "verb",
+      "gloss": "to say sorry politely",
+      "meanings": {
+        "hi": "माफ़ी माँगना"
+      },
+      "examples": [
+        {
+          "text": "The manager apologised for the mistake.",
+          "meanings": {
+            "hi": "मैनेजर ने गलती के लिए माफ़ी माँगी।"
+          }
+        },
+        {
+          "text": "We apologise for the delay and thank you for waiting.",
+          "meanings": {
+            "hi": "देरी के लिए हम माफ़ी चाहते हैं और इंतज़ार के लिए धन्यवाद।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "travelp.v.inconvenience",
+      "type": "word",
+      "text": "inconvenience",
+      "pos": "noun",
+      "gloss": "trouble or difficulty for someone",
+      "meanings": {
+        "hi": "असुविधा"
+      },
+      "examples": [
+        {
+          "text": "We are sorry for the inconvenience.",
+          "meanings": {
+            "hi": "असुविधा के लिए हमें खेद है।"
+          }
+        },
+        {
+          "text": "The long queue caused a lot of inconvenience to passengers.",
+          "meanings": {
+            "hi": "लंबी कतार से यात्रियों को बहुत असुविधा हुई।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "travelp.v.available",
+      "type": "word",
+      "text": "available",
+      "pos": "adjective",
+      "gloss": "free to use or to buy",
+      "meanings": {
+        "hi": "उपलब्ध"
+      },
+      "examples": [
+        {
+          "text": "Is a double room available for tonight?",
+          "meanings": {
+            "hi": "क्या आज रात के लिए डबल रूम उपलब्ध है?"
+          }
+        },
+        {
+          "text": "No seats are available on the evening train.",
+          "meanings": {
+            "hi": "शाम की ट्रेन में कोई सीट उपलब्ध नहीं है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "travelp.v.damaged",
+      "type": "word",
+      "text": "damaged",
+      "pos": "adjective",
+      "gloss": "broken or spoiled",
+      "meanings": {
+        "hi": "टूटा-फूटा, क्षतिग्रस्त"
+      },
+      "examples": [
+        {
+          "text": "My suitcase was damaged during the flight.",
+          "meanings": {
+            "hi": "उड़ान के दौरान मेरा सूटकेस टूट गया।"
+          }
+        },
+        {
+          "text": "The damaged chair in the room was changed in ten minutes.",
+          "meanings": {
+            "hi": "कमरे की टूटी हुई कुर्सी दस मिनट में बदल दी गई।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "travelp.v.neighbourhood",
+      "type": "word",
+      "text": "neighbourhood",
+      "pos": "noun",
+      "gloss": "the area near your home",
+      "meanings": {
+        "hi": "मोहल्ला, इलाका"
+      },
+      "examples": [
+        {
+          "text": "This neighbourhood is quiet and close to the metro.",
+          "meanings": {
+            "hi": "यह इलाका शांत है और मेट्रो के पास है।"
+          }
+        },
+        {
+          "text": "I want a neighbourhood with a market and a clinic.",
+          "meanings": {
+            "hi": "मुझे ऐसा इलाका चाहिए जहाँ बाज़ार और क्लिनिक हो।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "travelp.v.recharge",
+      "type": "word",
+      "text": "recharge",
+      "pos": "verb",
+      "gloss": "to add money to a phone plan",
+      "meanings": {
+        "hi": "रिचार्ज करना"
+      },
+      "examples": [
+        {
+          "text": "I need to recharge my new SIM card today.",
+          "meanings": {
+            "hi": "मुझे आज अपना नया सिम रिचार्ज करना है।"
+          }
+        },
+        {
+          "text": "The shopkeeper can recharge your phone for two hundred rupees.",
+          "meanings": {
+            "hi": "दुकानदार दो सौ रुपये में आपका फ़ोन रिचार्ज कर सकता है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "travelp.v.documents",
+      "type": "word",
+      "text": "documents",
+      "pos": "noun",
+      "gloss": "official papers such as ID or forms",
+      "meanings": {
+        "hi": "दस्तावेज़"
+      },
+      "examples": [
+        {
+          "text": "Do you have all your documents with you?",
+          "meanings": {
+            "hi": "क्या आपके सारे दस्तावेज़ आपके पास हैं?"
+          }
+        },
+        {
+          "text": "The bank asked for two documents and one photo.",
+          "meanings": {
+            "hi": "बैंक ने दो दस्तावेज़ और एक फ़ोटो माँगी।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "travelp.ph.rebook",
+      "type": "phrase",
+      "text": "rebook my ticket",
+      "pos": "phrase",
+      "gloss": "ask for a new travel date",
+      "meanings": {
+        "hi": "टिकट की तारीख़ बदलवाना"
+      },
+      "examples": [
+        {
+          "text": "My train was cancelled, so I need to rebook my ticket.",
+          "meanings": {
+            "hi": "मेरी ट्रेन रद्द हो गई, इसलिए मुझे टिकट दोबारा बुक करना है।"
+          }
+        },
+        {
+          "text": "Could you help me rebook my ticket for tomorrow morning?",
+          "meanings": {
+            "hi": "क्या आप कल सुबह के लिए मेरा टिकट दोबारा बुक करने में मदद कर सकते हैं?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "travelp.ph.next_available",
+      "type": "phrase",
+      "text": "the next available flight",
+      "pos": "phrase",
+      "gloss": "the first flight that has seats",
+      "meanings": {
+        "hi": "अगली उपलब्ध उड़ान"
+      },
+      "examples": [
+        {
+          "text": "Could you check the next available flight to Pune, please?",
+          "meanings": {
+            "hi": "क्या आप कृपया पुणे की अगली उपलब्ध उड़ान देख सकते हैं?"
+          }
+        },
+        {
+          "text": "There is a seat on the next available flight at nine.",
+          "meanings": {
+            "hi": "नौ बजे की अगली उपलब्ध उड़ान में एक सीट है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "travelp.ph.luggage_missing",
+      "type": "phrase",
+      "text": "My luggage has not arrived.",
+      "pos": "phrase",
+      "gloss": "say your bags did not reach you",
+      "meanings": {
+        "hi": "मेरा सामान नहीं पहुँचा है।"
+      },
+      "examples": [
+        {
+          "text": "Excuse me, my luggage has not arrived. Where can I report it?",
+          "meanings": {
+            "hi": "सुनिए, मेरा सामान नहीं पहुँचा है। मैं इसकी शिकायत कहाँ करूँ?"
+          }
+        },
+        {
+          "text": "My luggage has not arrived and the flight landed two hours ago.",
+          "meanings": {
+            "hi": "मेरा सामान नहीं पहुँचा है और उड़ान को उतरे दो घंटे हो गए।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "travelp.ph.afraid_problem",
+      "type": "phrase",
+      "text": "I'm afraid there's a problem.",
+      "pos": "phrase",
+      "gloss": "start telling someone bad news politely",
+      "meanings": {
+        "hi": "माफ़ कीजिए, एक समस्या है।"
+      },
+      "examples": [
+        {
+          "text": "I'm afraid there's a problem with my booking.",
+          "meanings": {
+            "hi": "माफ़ कीजिए, मेरी बुकिंग में एक समस्या है।"
+          }
+        },
+        {
+          "text": "I'm afraid there's a problem with the Wi-Fi in my room.",
+          "meanings": {
+            "hi": "माफ़ कीजिए, मेरे कमरे के वाई-फ़ाई में समस्या है।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "travelp.ph.how_long_delay",
+      "type": "phrase",
+      "text": "How long will the delay be?",
+      "pos": "phrase",
+      "gloss": "ask how late something will be",
+      "meanings": {
+        "hi": "देरी कितनी देर की होगी?"
+      },
+      "examples": [
+        {
+          "text": "The board says \"delayed\". How long will the delay be?",
+          "meanings": {
+            "hi": "बोर्ड पर \"देरी\" लिखा है। देरी कितनी देर की होगी?"
+          }
+        },
+        {
+          "text": "How long will the delay be? We have a connection at five.",
+          "meanings": {
+            "hi": "देरी कितनी देर की होगी? पाँच बजे हमारा कनेक्शन है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "travelp.ph.other_option",
+      "type": "phrase",
+      "text": "Is there any other option?",
+      "pos": "phrase",
+      "gloss": "ask if something else is possible",
+      "meanings": {
+        "hi": "क्या कोई और विकल्प है?"
+      },
+      "examples": [
+        {
+          "text": "The 6 pm train is full. Is there any other option?",
+          "meanings": {
+            "hi": "शाम छह बजे की ट्रेन भरी है। क्या कोई और विकल्प है?"
+          }
+        },
+        {
+          "text": "If the flight is full, is there any other option for us?",
+          "meanings": {
+            "hi": "अगर उड़ान भरी है तो क्या हमारे लिए कोई और विकल्प है?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "travelp.ph.speak_manager",
+      "type": "phrase",
+      "text": "I'd like to speak to the manager.",
+      "pos": "phrase",
+      "gloss": "ask to talk to the person in charge",
+      "meanings": {
+        "hi": "मैं मैनेजर से बात करना चाहूँगा/चाहूँगी।"
+      },
+      "examples": [
+        {
+          "text": "Nobody is helping me, so I'd like to speak to the manager.",
+          "meanings": {
+            "hi": "कोई मेरी मदद नहीं कर रहा, इसलिए मैं मैनेजर से बात करना चाहूँगा।"
+          }
+        },
+        {
+          "text": "I'd like to speak to the manager about the room charges.",
+          "meanings": {
+            "hi": "मैं कमरे के शुल्क के बारे में मैनेजर से बात करना चाहूँगा।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "travelp.ph.in_writing",
+      "type": "phrase",
+      "text": "Could you put that in writing?",
+      "pos": "phrase",
+      "gloss": "ask someone to write it down officially",
+      "meanings": {
+        "hi": "क्या आप इसे लिखित में दे सकते हैं?"
+      },
+      "examples": [
+        {
+          "text": "The hotel promised a refund. Could you put that in writing?",
+          "meanings": {
+            "hi": "होटल ने पैसे वापस करने का वादा किया है। क्या आप इसे लिखित में दे सकते हैं?"
+          }
+        },
+        {
+          "text": "Before I sign, could you put that in writing, please?",
+          "meanings": {
+            "hi": "साइन करने से पहले, कृपया क्या आप इसे लिखित में दे सकते हैं?"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "travelp.ph.breakfast_included",
+      "type": "phrase",
+      "text": "Is breakfast included?",
+      "pos": "phrase",
+      "gloss": "ask if a meal is part of the price",
+      "meanings": {
+        "hi": "क्या नाश्ता शामिल है?"
+      },
+      "examples": [
+        {
+          "text": "The room is three thousand rupees. Is breakfast included?",
+          "meanings": {
+            "hi": "कमरा तीन हज़ार रुपये का है। क्या नाश्ता शामिल है?"
+          }
+        },
+        {
+          "text": "Is breakfast included, or do we pay separately at the café?",
+          "meanings": {
+            "hi": "क्या नाश्ता शामिल है या कैफ़े में अलग से देना होगा?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "travelp.ph.ac_not_working",
+      "type": "phrase",
+      "text": "The air conditioner isn't working.",
+      "pos": "phrase",
+      "gloss": "say the AC does not work",
+      "meanings": {
+        "hi": "एसी काम नहीं कर रहा है।"
+      },
+      "examples": [
+        {
+          "text": "It is very hot in here. The air conditioner isn't working.",
+          "meanings": {
+            "hi": "यहाँ बहुत गर्मी है। एसी काम नहीं कर रहा है।"
+          }
+        },
+        {
+          "text": "The air conditioner isn't working, and the fan is very noisy.",
+          "meanings": {
+            "hi": "एसी काम नहीं कर रहा है और पंखा बहुत शोर कर रहा है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "travelp.ph.room_change",
+      "type": "phrase",
+      "text": "Could I get a different room?",
+      "pos": "phrase",
+      "gloss": "ask for another room",
+      "meanings": {
+        "hi": "क्या मुझे दूसरा कमरा मिल सकता है?"
+      },
+      "examples": [
+        {
+          "text": "The room smells of smoke. Could I get a different room?",
+          "meanings": {
+            "hi": "कमरे में धुएँ की बदबू है। क्या मुझे दूसरा कमरा मिल सकता है?"
+          }
+        },
+        {
+          "text": "Could I get a different room, preferably on a higher floor?",
+          "meanings": {
+            "hi": "क्या मुझे दूसरा कमरा मिल सकता है, हो सके तो ऊपर की मंज़िल पर?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "travelp.ph.new_to_city",
+      "type": "phrase",
+      "text": "I'm new to this city.",
+      "pos": "phrase",
+      "gloss": "say you have just come to live here",
+      "meanings": {
+        "hi": "मैं इस शहर में नया/नई हूँ।"
+      },
+      "examples": [
+        {
+          "text": "I'm new to this city. Could you recommend a good area?",
+          "meanings": {
+            "hi": "मैं इस शहर में नया हूँ। क्या आप कोई अच्छा इलाका बता सकते हैं?"
+          }
+        },
+        {
+          "text": "I'm new to this city, so I don't know the bus routes yet.",
+          "meanings": {
+            "hi": "मैं इस शहर में नया हूँ, इसलिए मुझे अभी बस के रास्ते नहीं पता।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "travelp.ph.safe_area",
+      "type": "phrase",
+      "text": "Could you recommend a safe area?",
+      "pos": "phrase",
+      "gloss": "ask for a safe place to live",
+      "meanings": {
+        "hi": "क्या आप कोई सुरक्षित इलाका बता सकते हैं?"
+      },
+      "examples": [
+        {
+          "text": "I will work near the station. Could you recommend a safe area to rent a room?",
+          "meanings": {
+            "hi": "मैं स्टेशन के पास काम करूँगा। क्या आप किराये के कमरे के लिए कोई सुरक्षित इलाका बता सकते हैं?"
+          }
+        },
+        {
+          "text": "Could you recommend a safe area for girls who work at night?",
+          "meanings": {
+            "hi": "क्या आप रात में काम करने वाली लड़कियों के लिए कोई सुरक्षित इलाका बता सकते हैं?"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "travelp.ph.bank_account",
+      "type": "phrase",
+      "text": "I'd like to open a bank account.",
+      "pos": "phrase",
+      "gloss": "say you want a new bank account",
+      "meanings": {
+        "hi": "मैं बैंक में खाता खुलवाना चाहूँगा/चाहूँगी।"
+      },
+      "examples": [
+        {
+          "text": "I have just moved here, and I'd like to open a bank account.",
+          "meanings": {
+            "hi": "मैं अभी यहाँ आया हूँ और बैंक में खाता खुलवाना चाहूँगा।"
+          }
+        },
+        {
+          "text": "Good morning, I'd like to open a bank account for my salary.",
+          "meanings": {
+            "hi": "सुप्रभात, मैं अपनी तनख़्वाह के लिए बैंक में खाता खुलवाना चाहूँगा।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "travelp.ph.rent_due",
+      "type": "phrase",
+      "text": "When is the rent due?",
+      "pos": "phrase",
+      "gloss": "ask on which day rent must be paid",
+      "meanings": {
+        "hi": "किराया कब तक देना है?"
+      },
+      "examples": [
+        {
+          "text": "Before I move in, when is the rent due?",
+          "meanings": {
+            "hi": "आने से पहले बताइए, किराया कब तक देना है?"
+          }
+        },
+        {
+          "text": "When is the rent due, and can I pay by UPI?",
+          "meanings": {
+            "hi": "किराया कब तक देना है, और क्या मैं यूपीआई से दे सकता हूँ?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "travelp.ph.documents_needed",
+      "type": "phrase",
+      "text": "What documents do I need?",
+      "pos": "phrase",
+      "gloss": "ask which papers are required",
+      "meanings": {
+        "hi": "मुझे कौन-से दस्तावेज़ चाहिए?"
+      },
+      "examples": [
+        {
+          "text": "I want a SIM card. What documents do I need?",
+          "meanings": {
+            "hi": "मुझे सिम कार्ड चाहिए। मुझे कौन-से दस्तावेज़ चाहिए?"
+          }
+        },
+        {
+          "text": "What documents do I need to rent this flat?",
+          "meanings": {
+            "hi": "इस फ़्लैट को किराये पर लेने के लिए मुझे कौन-से दस्तावेज़ चाहिए?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    }
+  ],
+  "patterns": [
+    {
+      "id": "travelp.p.polite_request",
+      "title": {
+        "en": "Polite requests: Could you / Would you mind"
+      },
+      "formula": "Could you + verb? / Would you mind + verb-ing?",
+      "explain": {
+        "en": "Use \"Could you\" with a plain verb, and \"Would you mind\" with verb-ing. Both sound polite at a desk or counter.",
+        "hi": "\"Could you\" के बाद सादी क्रिया आती है और \"Would you mind\" के बाद क्रिया में -ing लगती है। काउंटर या रिसेप्शन पर ये दोनों विनम्र लगते हैं।"
+      },
+      "examples": [
+        {
+          "text": "Could you check the next flight, please?",
+          "meanings": {
+            "hi": "क्या आप कृपया अगली उड़ान देख सकते हैं?"
+          }
+        },
+        {
+          "text": "Would you mind waiting a few minutes?",
+          "meanings": {
+            "hi": "क्या आपको कुछ मिनट इंतज़ार करने में एतराज़ होगा?"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.modal"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "Could you checking my booking?",
+          "right": "Could you check my booking?"
+        },
+        {
+          "wrong": "Would you mind to wait?",
+          "right": "Would you mind waiting?"
+        }
+      ]
+    },
+    {
+      "id": "travelp.p.recent_problem",
+      "title": {
+        "en": "Present perfect for a recent problem"
+      },
+      "formula": "has / have + past participle",
+      "explain": {
+        "en": "Use has/have + past participle to report a problem that is true now: \"has been cancelled\", \"has not arrived\", \"I have lost\".",
+        "hi": "अभी तक चल रही समस्या बताने के लिए has/have + क्रिया का तीसरा रूप लगाइए: \"has been cancelled\", \"has not arrived\", \"I have lost\"।"
+      },
+      "examples": [
+        {
+          "text": "The train has been cancelled.",
+          "meanings": {
+            "hi": "ट्रेन रद्द कर दी गई है।"
+          }
+        },
+        {
+          "text": "My bags have not arrived yet.",
+          "meanings": {
+            "hi": "मेरे बैग अभी तक नहीं पहुँचे हैं।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.tense_mix",
+        "gram.be_verb"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "My luggage is not arrive.",
+          "right": "My luggage has not arrived."
+        },
+        {
+          "wrong": "The flight have cancelled.",
+          "right": "The flight has been cancelled."
+        }
+      ]
+    },
+    {
+      "id": "travelp.p.indirect_question",
+      "title": {
+        "en": "Polite indirect questions"
+      },
+      "formula": "Could you tell me + where / when / if + subject + verb?",
+      "explain": {
+        "en": "After \"Could you tell me\" keep normal statement order: subject first, then the verb. Do not use do/does.",
+        "hi": "\"Could you tell me\" के बाद सामान्य वाक्य का क्रम रखिए: पहले कर्ता, फिर क्रिया। do/does मत लगाइए।"
+      },
+      "examples": [
+        {
+          "text": "Could you tell me where the lift is?",
+          "meanings": {
+            "hi": "क्या आप बता सकते हैं कि लिफ़्ट कहाँ है?"
+          }
+        },
+        {
+          "text": "Do you know what time the bus leaves?",
+          "meanings": {
+            "hi": "क्या आपको पता है कि बस कितने बजे चलती है?"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.question_form",
+        "gram.word_order"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "Could you tell me where is the lift?",
+          "right": "Could you tell me where the lift is?"
+        },
+        {
+          "wrong": "Do you know what time does the bus leave?",
+          "right": "Do you know what time the bus leaves?"
+        }
+      ]
+    }
+  ],
+  "listening": [
+    {
+      "id": "travelp.l.cancelled_train",
+      "title": {
+        "en": "A cancelled train"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Excuse me, the 6 pm train to Jaipur is not on the board. What happened?"
+        },
+        {
+          "speaker": "B",
+          "text": "I'm afraid it has been cancelled because of a signal problem."
+        },
+        {
+          "speaker": "A",
+          "text": "Oh no. Is there any other option?"
+        },
+        {
+          "speaker": "B",
+          "text": "There is a night train at ten, and some seats are still available."
+        },
+        {
+          "speaker": "A",
+          "text": "Could I get a refund for this ticket instead?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, you can, but the counter will charge a small fee. You can also change the date for free."
+        },
+        {
+          "speaker": "A",
+          "text": "Then I will rebook for tomorrow morning, please."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "travelp.l.cancelled_train.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Why is the train not on the board?"
+          },
+          "options": [
+            "It has been cancelled.",
+            "It is full.",
+            "It left early."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "travelp.l.cancelled_train.q2",
+          "type": "tf",
+          "tier": "core",
+          "prompt": {
+            "en": "The clerk says a night train has no seats."
+          },
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "travelp.l.cancelled_train.q3",
+          "type": "gist",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What does the passenger decide?"
+          },
+          "options": [
+            "To rebook for tomorrow morning",
+            "To take the night train",
+            "To ask for compensation"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "travelp.l.lost_luggage",
+      "title": {
+        "en": "At the lost luggage desk"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Good evening. My luggage has not arrived from Bengaluru."
+        },
+        {
+          "speaker": "B",
+          "text": "I'm sorry about that. Could I have your baggage tag, please?"
+        },
+        {
+          "speaker": "A",
+          "text": "Here it is. It is a blue suitcase with a red belt."
+        },
+        {
+          "speaker": "B",
+          "text": "Thank you. It went to Hyderabad by mistake. It will come on the morning flight."
+        },
+        {
+          "speaker": "A",
+          "text": "Can you send it to my hotel? I leave for a meeting at nine."
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, we will deliver it by noon. We apologise for the inconvenience."
+        },
+        {
+          "speaker": "A",
+          "text": "Could you give me that in writing, please?"
+        },
+        {
+          "speaker": "B",
+          "text": "Of course. I will print a form for you."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "travelp.l.lost_luggage.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "What colour is the suitcase?"
+          },
+          "options": [
+            "Blue with a red belt",
+            "Red with a blue belt",
+            "Black"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "travelp.l.lost_luggage.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "Where did the suitcase go by mistake?"
+          },
+          "options": [
+            "Hyderabad",
+            "Bengaluru",
+            "Delhi"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "travelp.l.lost_luggage.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What does the passenger ask at the end?"
+          },
+          "options": [
+            "For the promise in writing",
+            "For a refund",
+            "For a taxi"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "travelp.l.hotel_desk",
+      "title": {
+        "en": "A problem at the hotel front desk"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Good morning. I'm afraid there's a problem with my room."
+        },
+        {
+          "speaker": "B",
+          "text": "I'm sorry to hear that. What is the problem, sir?"
+        },
+        {
+          "speaker": "A",
+          "text": "The air conditioner isn't working, and the room is very hot."
+        },
+        {
+          "speaker": "B",
+          "text": "I will send someone now. If it is not fixed in twenty minutes, we will change your room."
+        },
+        {
+          "speaker": "A",
+          "text": "Could I get a different room on a higher floor?"
+        },
+        {
+          "speaker": "B",
+          "text": "Room 305 is available. Would you mind waiting ten minutes while we clean it?"
+        },
+        {
+          "speaker": "A",
+          "text": "That is fine. Is breakfast still included?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, it is, from seven to ten."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "travelp.l.hotel_desk.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "What is the problem in the room?"
+          },
+          "options": [
+            "The AC does not work.",
+            "The bed is broken.",
+            "The window is open."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "travelp.l.hotel_desk.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "Which room is available?"
+          },
+          "options": [
+            "305",
+            "503",
+            "350"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "travelp.l.hotel_desk.q3",
+          "type": "tf",
+          "tier": "stretch",
+          "prompt": {
+            "en": "The guest must pay extra for breakfast."
+          },
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "travelp.l.rent_call",
+      "title": {
+        "en": "Calling a landlord about a flat"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Hello, I saw your ad for the one-room flat near the metro. Is it still available?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, it is. The rent is nine thousand rupees, and the deposit is two months."
+        },
+        {
+          "speaker": "A",
+          "text": "Is electricity included?"
+        },
+        {
+          "speaker": "B",
+          "text": "No, you pay it separately. It is usually five hundred rupees a month."
+        },
+        {
+          "speaker": "A",
+          "text": "When is the rent due every month?"
+        },
+        {
+          "speaker": "B",
+          "text": "By the fifth. You can pay by UPI."
+        },
+        {
+          "speaker": "A",
+          "text": "I'm new to this city. Could you tell me what documents I need?"
+        },
+        {
+          "speaker": "B",
+          "text": "Bring your ID card, two photos, and a letter from your office."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "travelp.l.rent_call.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "How much is the rent?"
+          },
+          "options": [
+            "9,000 rupees",
+            "5,000 rupees",
+            "2,000 rupees"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "travelp.l.rent_call.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "When is the rent due?"
+          },
+          "options": [
+            "By the fifth",
+            "On the first",
+            "At the end of the month"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "travelp.l.rent_call.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "Which thing is NOT asked for?"
+          },
+          "options": [
+            "A bank statement",
+            "An ID card",
+            "A letter from the office"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "travelp.l.sim_bank",
+      "title": {
+        "en": "SIM card and bank account"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Hello, I just moved to Pune. I need a new SIM card."
+        },
+        {
+          "speaker": "B",
+          "text": "Sure. What documents do you have with you?"
+        },
+        {
+          "speaker": "A",
+          "text": "I have my Aadhaar card and one photo."
+        },
+        {
+          "speaker": "B",
+          "text": "That is enough. I will activate it in an hour. You can recharge for a month for two hundred rupees."
+        },
+        {
+          "speaker": "A",
+          "text": "Thank you. Also, where is the nearest bank? I'd like to open an account."
+        },
+        {
+          "speaker": "B",
+          "text": "There is one next to the bus stop. Go straight, and it is on your left."
+        },
+        {
+          "speaker": "A",
+          "text": "Could you tell me when it closes?"
+        },
+        {
+          "speaker": "B",
+          "text": "At four o'clock, so please go before that."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "travelp.l.sim_bank.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "What does the customer want first?"
+          },
+          "options": [
+            "A new SIM card",
+            "A bank account",
+            "A hotel room"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "travelp.l.sim_bank.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "Where is the bank?"
+          },
+          "options": [
+            "Next to the bus stop",
+            "Behind the station",
+            "Opposite the market"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "travelp.l.sim_bank.q3",
+          "type": "gist",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What is the shopkeeper's main advice?"
+          },
+          "options": [
+            "Reach the bank before four",
+            "Recharge the SIM today",
+            "Bring two photos"
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "travelp.s.report_delay",
+      "tier": "support",
+      "prompt": {
+        "en": "You are at a station. Your train is late. Tell the clerk about the problem and ask how long the delay will be."
+      },
+      "frames": [
+        "Excuse me, my train ___.",
+        "How long will ___?"
+      ],
+      "targetItemIds": [
+        "travelp.v.delay",
+        "travelp.ph.how_long_delay"
+      ],
+      "targetPatternIds": [
+        "travelp.p.recent_problem"
+      ],
+      "expectedTurns": 3,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "travelp.s.hotel_ac",
+      "tier": "support",
+      "prompt": {
+        "en": "Your hotel room is hot. Tell the receptionist the AC is not working and ask for a different room."
+      },
+      "frames": [
+        "I'm afraid there's ___.",
+        "Could I get ___?"
+      ],
+      "targetItemIds": [
+        "travelp.ph.ac_not_working",
+        "travelp.ph.room_change"
+      ],
+      "targetPatternIds": [
+        "travelp.p.polite_request"
+      ],
+      "expectedTurns": 3,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "travelp.s.luggage_report",
+      "tier": "core",
+      "prompt": {
+        "en": "Your luggage did not arrive. Explain what happened, describe the bag and ask when it will be delivered."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "travelp.v.luggage",
+        "travelp.ph.luggage_missing",
+        "travelp.v.apologise"
+      ],
+      "targetPatternIds": [
+        "travelp.p.recent_problem",
+        "travelp.p.polite_request"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "travelp.s.cancelled_options",
+      "tier": "core",
+      "prompt": {
+        "en": "Your flight is cancelled. Ask for another option, a refund or the next available flight."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "travelp.v.cancelled",
+        "travelp.v.refund",
+        "travelp.ph.other_option",
+        "travelp.ph.next_available"
+      ],
+      "targetPatternIds": [
+        "travelp.p.polite_request"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "travelp.s.ask_safe_area",
+      "tier": "core",
+      "prompt": {
+        "en": "You are new in a city. Ask a colleague to recommend a safe area to rent a room and what documents you need."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "travelp.ph.new_to_city",
+        "travelp.ph.safe_area",
+        "travelp.ph.documents_needed"
+      ],
+      "targetPatternIds": [
+        "travelp.p.indirect_question"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "travelp.s.complaint_manager",
+      "tier": "stretch",
+      "prompt": {
+        "en": "You waited an hour and nobody helped you. Calmly complain, ask for the manager and say what you want as a solution."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "travelp.v.inconvenience",
+        "travelp.ph.speak_manager",
+        "travelp.v.compensation",
+        "travelp.ph.in_writing"
+      ],
+      "targetPatternIds": [
+        "travelp.p.recent_problem",
+        "travelp.p.polite_request"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "travelp.s.first_week",
+      "tier": "stretch",
+      "prompt": {
+        "en": "Tell a friend about your first week in a new city: where you stay, how you found the flat, and one problem you solved."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "travelp.v.rent",
+        "travelp.v.landlord",
+        "travelp.v.deposit",
+        "travelp.v.neighbourhood"
+      ],
+      "targetPatternIds": [
+        "travelp.p.recent_problem"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "travelp.s.two_problems",
+      "tier": "stretch",
+      "prompt": {
+        "en": "Your train is cancelled and then you find your bag is damaged. Explain both problems politely and agree on what the station will do."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "travelp.v.cancelled",
+        "travelp.v.damaged",
+        "travelp.v.compensation",
+        "travelp.ph.other_option"
+      ],
+      "targetPatternIds": [
+        "travelp.p.recent_problem",
+        "travelp.p.indirect_question"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    }
+  ],
+  "roleplays": [
+    {
+      "id": "travelp.r.train_cancelled",
+      "title": {
+        "en": "Cancelled train at the station"
+      },
+      "aiRole": "ticket clerk",
+      "learnerRole": "passenger",
+      "situation": {
+        "en": "Your evening train is cancelled. Ask for a refund or another option.",
+        "hi": "शाम की आपकी ट्रेन रद्द हो गई है। पैसे वापस या कोई और विकल्प माँगिए।"
+      },
+      "goalTags": [
+        "travel",
+        "daily"
+      ],
+      "openingLine": "Good evening. How can I help you?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The next train is also full, so you must find a second solution."
+          }
+        }
+      },
+      "objectives": [
+        "say what the problem is politely",
+        "ask for another option or a refund",
+        "ask how long you must wait"
+      ]
+    },
+    {
+      "id": "travelp.r.lost_bag_desk",
+      "title": {
+        "en": "Lost luggage at the airport"
+      },
+      "aiRole": "airline staff member",
+      "learnerRole": "passenger",
+      "situation": {
+        "en": "Your bag did not arrive. Report it and ask for delivery to your hotel.",
+        "hi": "आपका बैग नहीं पहुँचा। उसकी रिपोर्ट कीजिए और होटल में डिलीवरी माँगिए।"
+      },
+      "goalTags": [
+        "travel"
+      ],
+      "openingLine": "Hello. I understand you have a luggage problem?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "You also need medicine that was inside the bag."
+          }
+        }
+      },
+      "objectives": [
+        "describe the bag",
+        "ask for delivery to the hotel",
+        "ask for a written confirmation"
+      ]
+    },
+    {
+      "id": "travelp.r.hotel_problem",
+      "title": {
+        "en": "A problem with your hotel room"
+      },
+      "aiRole": "hotel receptionist",
+      "learnerRole": "guest",
+      "situation": {
+        "en": "The AC in your room does not work. Ask for help or another room.",
+        "hi": "आपके कमरे का एसी काम नहीं कर रहा। मदद या दूसरा कमरा माँगिए।"
+      },
+      "goalTags": [
+        "travel",
+        "confidence"
+      ],
+      "openingLine": "Good morning, how may I help you?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The receptionist says no rooms are available until evening."
+          }
+        }
+      },
+      "objectives": [
+        "explain the problem clearly",
+        "ask for a different room",
+        "check that breakfast is included"
+      ]
+    },
+    {
+      "id": "travelp.r.new_city_first_day",
+      "title": {
+        "en": "First day in a new city"
+      },
+      "aiRole": "friendly landlord",
+      "learnerRole": "new tenant",
+      "situation": {
+        "en": "You are new in the city. Ask about rent, the deposit, documents and a safe area.",
+        "hi": "आप शहर में नए हैं। किराया, जमा राशि, दस्तावेज़ और सुरक्षित इलाके के बारे में पूछिए।"
+      },
+      "goalTags": [
+        "daily",
+        "work",
+        "study"
+      ],
+      "openingLine": "Hello, welcome. You are looking for a room?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The landlord wants three months' deposit, and you must negotiate politely."
+          }
+        }
+      },
+      "objectives": [
+        "ask about rent and deposit",
+        "ask which documents you need",
+        "ask about the neighbourhood"
+      ]
+    },
+    {
+      "id": "travelp.r.bank_sim_visit",
+      "title": {
+        "en": "SIM card and bank account"
+      },
+      "aiRole": "bank clerk",
+      "learnerRole": "new customer",
+      "situation": {
+        "en": "You are new to the city and want a bank account and a working phone number.",
+        "hi": "आप शहर में नए हैं और आपको बैंक खाता और चालू फ़ोन नंबर चाहिए।"
+      },
+      "goalTags": [
+        "daily",
+        "work"
+      ],
+      "openingLine": "Good afternoon. What can I do for you today?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "You forgot one document at home and must ask for another way."
+          }
+        }
+      },
+      "objectives": [
+        "say you want to open an account",
+        "ask what documents you need",
+        "ask when the account will be ready"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "travelp.x.vs1",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.delay"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"delay\"."
+      },
+      "options": [
+        "the person who owns a rented home",
+        "a time when something is late",
+        "bags and cases you travel with",
+        "the place where passengers wait for a train"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"delay\" means a time when something is late.",
+        "hi": "\"delay\" का मतलब है देरी।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "travelp.x.vc2",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.delay"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The train has a ___ of two hours.",
+      "options": [
+        "delay",
+        "fare",
+        "seat",
+        "ticket"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: The train has a delay of two hours.",
+        "hi": "ट्रेन दो घंटे देरी से चल रही है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "travelp.x.vs3",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.delay"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "there",
+        "was",
+        "long",
+        "at",
+        "of",
+        "fog,",
+        "airport.",
+        "a",
+        "delay",
+        "the",
+        "Because"
+      ],
+      "answer": [
+        10,
+        4,
+        5,
+        0,
+        1,
+        7,
+        2,
+        8,
+        3,
+        9,
+        6
+      ],
+      "explain": {
+        "en": "Correct sentence: Because of fog, there was a long delay at the airport.",
+        "hi": "कोहरे की वजह से हवाई अड्डे पर लंबी देरी हुई।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "travelp.x.vs4",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.cancelled"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"cancelled\"."
+      },
+      "options": [
+        "a train or flight you change to",
+        "money paid every month for a home",
+        "stopped and not happening now",
+        "money paid for a problem"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"cancelled\" means stopped and not happening now.",
+        "hi": "\"cancelled\" का मतलब है रद्द।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "travelp.x.vc5",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.cancelled"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Our flight to Delhi was ___ this morning.",
+      "options": [
+        "washed",
+        "cancelled",
+        "painted",
+        "decorated"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: Our flight to Delhi was cancelled this morning.",
+        "hi": "दिल्ली की हमारी उड़ान आज सुबह रद्द हो गई।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "travelp.x.vs6",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.cancelled"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "the",
+        "cancelled",
+        "bus",
+        "strike.",
+        "has",
+        "The",
+        "been",
+        "of",
+        "because"
+      ],
+      "answer": [
+        5,
+        2,
+        4,
+        6,
+        1,
+        8,
+        7,
+        0,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: The bus has been cancelled because of the strike.",
+        "hi": "हड़ताल की वजह से बस रद्द कर दी गई है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "travelp.x.vs7",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.refund"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"refund\"."
+      },
+      "options": [
+        "a room or seat kept for you",
+        "stuck and unable to leave",
+        "a written promise signed by both sides",
+        "money given back to you"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"refund\" means money given back to you.",
+        "hi": "\"refund\" का मतलब है पैसे की वापसी।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vc8",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.refund"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I want a full ___ for this ticket.",
+      "options": [
+        "reply",
+        "reason",
+        "refund",
+        "review"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: I want a full refund for this ticket.",
+        "hi": "मुझे इस टिकट का पूरा पैसा वापस चाहिए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs9",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.refund"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "five",
+        "your",
+        "in",
+        "to",
+        "The",
+        "refund",
+        "will",
+        "account",
+        "days.",
+        "come"
+      ],
+      "answer": [
+        4,
+        5,
+        6,
+        9,
+        3,
+        1,
+        7,
+        2,
+        0,
+        8
+      ],
+      "explain": {
+        "en": "Correct sentence: The refund will come to your account in five days.",
+        "hi": "पैसे पाँच दिन में आपके खाते में वापस आ जाएँगे।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs10",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.luggage"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"luggage\"."
+      },
+      "options": [
+        "person who works at the front desk",
+        "money paid first to keep something",
+        "to say sorry politely",
+        "bags and cases you travel with"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"luggage\" means bags and cases you travel with.",
+        "hi": "\"luggage\" का मतलब है सामान।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "travelp.x.vc11",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.luggage"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "My ___ did not arrive with the flight.",
+      "options": [
+        "luggage",
+        "platform",
+        "refund",
+        "delay"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: My luggage did not arrive with the flight.",
+        "hi": "मेरा सामान उड़ान के साथ नहीं पहुँचा।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "travelp.x.vs12",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.luggage"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "luggage",
+        "your",
+        "you",
+        "Please",
+        "at",
+        "the",
+        "keep",
+        "near",
+        "station."
+      ],
+      "answer": [
+        3,
+        6,
+        1,
+        0,
+        7,
+        2,
+        4,
+        5,
+        8
+      ],
+      "explain": {
+        "en": "Correct sentence: Please keep your luggage near you at the station.",
+        "hi": "कृपया स्टेशन पर अपना सामान अपने पास रखें।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "travelp.x.vs13",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.compensation"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"compensation\"."
+      },
+      "options": [
+        "the person who owns a rented home",
+        "trouble or difficulty for someone",
+        "money paid for a problem",
+        "the place where passengers wait for a train"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"compensation\" means money paid for a problem.",
+        "hi": "\"compensation\" का मतलब है मुआवज़ा।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "travelp.x.vc14",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.compensation"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The airline offered us ___ for the late flight.",
+      "options": [
+        "competition",
+        "communication",
+        "compassion",
+        "compensation"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: The airline offered us compensation for the late flight.",
+        "hi": "एयरलाइन ने देर से उड़ान के लिए हमें मुआवज़ा देने की बात कही।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "travelp.x.vs15",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.compensation"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "for",
+        "I",
+        "damaged",
+        "compensation",
+        "get",
+        "bag?",
+        "any",
+        "my",
+        "Can"
+      ],
+      "answer": [
+        8,
+        1,
+        4,
+        6,
+        3,
+        0,
+        7,
+        2,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: Can I get any compensation for my damaged bag?",
+        "hi": "क्या मुझे अपने टूटे हुए बैग के लिए कोई मुआवज़ा मिल सकता है?"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "travelp.x.vs16",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.reservation"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"reservation\"."
+      },
+      "options": [
+        "free to use or to buy",
+        "a room or seat kept for you",
+        "a train or flight you change to",
+        "money paid every month for a home"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"reservation\" means a room or seat kept for you.",
+        "hi": "\"reservation\" का मतलब है आरक्षण, बुकिंग।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vc17",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.reservation"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I have a ___ under the name Sharma.",
+      "options": [
+        "restriction",
+        "resignation",
+        "reservation",
+        "recommendation"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: I have a reservation under the name Sharma.",
+        "hi": "मेरे नाम शर्मा से एक बुकिंग है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs18",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.reservation"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "on",
+        "the",
+        "find",
+        "hotel",
+        "system.",
+        "The",
+        "could",
+        "not",
+        "reservation",
+        "my"
+      ],
+      "answer": [
+        5,
+        3,
+        6,
+        7,
+        2,
+        9,
+        8,
+        0,
+        1,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: The hotel could not find my reservation on the system.",
+        "hi": "होटल को सिस्टम में मेरी बुकिंग नहीं मिली।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs19",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.receptionist"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"receptionist\"."
+      },
+      "options": [
+        "person who works at the front desk",
+        "stuck and unable to leave",
+        "a written promise signed by both sides",
+        "broken or spoiled"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"receptionist\" means person who works at the front desk.",
+        "hi": "\"receptionist\" का मतलब है रिसेप्शन पर बैठा कर्मचारी।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vc20",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.receptionist"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The ___ gave us two room keys.",
+      "options": [
+        "receptionist",
+        "ticket",
+        "platform",
+        "luggage"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: The receptionist gave us two room keys.",
+        "hi": "रिसेप्शन वाले ने हमें कमरे की दो चाबियाँ दीं।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs21",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.receptionist"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "time.",
+        "ask",
+        "the",
+        "the",
+        "Please",
+        "checkout",
+        "receptionist",
+        "about"
+      ],
+      "answer": [
+        4,
+        1,
+        2,
+        6,
+        7,
+        3,
+        5,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: Please ask the receptionist about the checkout time.",
+        "hi": "कृपया चेक-आउट के समय के बारे में रिसेप्शन पर पूछिए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs22",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.platform"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"platform\"."
+      },
+      "options": [
+        "to say sorry politely",
+        "the area near your home",
+        "the place where passengers wait for a train",
+        "money paid first to keep something"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"platform\" means the place where passengers wait for a train.",
+        "hi": "\"platform\" का मतलब है प्लेटफ़ॉर्म।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "travelp.x.vc23",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.platform"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The Jaipur train will arrive at ___ number six.",
+      "options": [
+        "pocket",
+        "platform",
+        "parcel",
+        "pillow"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: The Jaipur train will arrive at platform number six.",
+        "hi": "जयपुर वाली ट्रेन छह नंबर प्लेटफ़ॉर्म पर आएगी।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "travelp.x.vs24",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.platform"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "the",
+        "was",
+        "of",
+        "people",
+        "The",
+        "of",
+        "because",
+        "delay.",
+        "full",
+        "platform"
+      ],
+      "answer": [
+        4,
+        9,
+        1,
+        8,
+        5,
+        3,
+        6,
+        2,
+        0,
+        7
+      ],
+      "explain": {
+        "en": "Correct sentence: The platform was full of people because of the delay.",
+        "hi": "देरी की वजह से प्लेटफ़ॉर्म पर बहुत भीड़ थी।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "travelp.x.vs25",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.connection"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"connection\"."
+      },
+      "options": [
+        "the person who owns a rented home",
+        "trouble or difficulty for someone",
+        "to add money to a phone plan",
+        "a train or flight you change to"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"connection\" means a train or flight you change to.",
+        "hi": "\"connection\" का मतलब है कनेक्शन, अगली ट्रेन या उड़ान।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vc26",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.connection"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I missed my ___ in Mumbai.",
+      "options": [
+        "correction",
+        "conversation",
+        "connection",
+        "collection"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: I missed my connection in Mumbai.",
+        "hi": "मुंबई में मेरा कनेक्शन छूट गया।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs27",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.connection"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "connection",
+        "There",
+        "o'clock.",
+        "at",
+        "to",
+        "is",
+        "a",
+        "four",
+        "Goa"
+      ],
+      "answer": [
+        1,
+        5,
+        6,
+        0,
+        4,
+        8,
+        3,
+        7,
+        2
+      ],
+      "explain": {
+        "en": "Correct sentence: There is a connection to Goa at four o'clock.",
+        "hi": "चार बजे गोवा के लिए कनेक्शन है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs28",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.stranded"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"stranded\"."
+      },
+      "options": [
+        "stuck and unable to leave",
+        "money paid every month for a home",
+        "free to use or to buy",
+        "official papers such as ID or forms"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"stranded\" means stuck and unable to leave.",
+        "hi": "\"stranded\" का मतलब है फँसा हुआ।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "travelp.x.vc29",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.stranded"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "We were ___ at the bus stand for five hours.",
+      "options": [
+        "stranger",
+        "strained",
+        "started",
+        "stranded"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: We were stranded at the bus stand for five hours.",
+        "hi": "हम बस स्टैंड पर पाँच घंटे फँसे रहे।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "travelp.x.vs30",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.stranded"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "the",
+        "passengers",
+        "were",
+        "Many",
+        "flights",
+        "after",
+        "stopped.",
+        "stranded"
+      ],
+      "answer": [
+        3,
+        1,
+        2,
+        7,
+        5,
+        0,
+        4,
+        6
+      ],
+      "explain": {
+        "en": "Correct sentence: Many passengers were stranded after the flights stopped.",
+        "hi": "उड़ानें रुकने के बाद कई यात्री फँस गए।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "travelp.x.vs31",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.deposit"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"deposit\"."
+      },
+      "options": [
+        "broken or spoiled",
+        "ask for a new travel date",
+        "money paid first to keep something",
+        "a written promise signed by both sides"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"deposit\" means money paid first to keep something.",
+        "hi": "\"deposit\" का मतलब है जमा राशि, अग्रिम राशि।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vc32",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.deposit"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The landlord asked for a ___ of two months' rent.",
+      "options": [
+        "dessert",
+        "detail",
+        "decision",
+        "deposit"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: The landlord asked for a deposit of two months' rent.",
+        "hi": "मकान मालिक ने दो महीने के किराये की जमा राशि माँगी।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs33",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.deposit"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "flat.",
+        "deposit",
+        "back",
+        "You",
+        "will",
+        "you",
+        "get",
+        "the",
+        "when",
+        "leave",
+        "the"
+      ],
+      "answer": [
+        3,
+        4,
+        6,
+        7,
+        1,
+        2,
+        8,
+        5,
+        9,
+        10,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: You will get the deposit back when you leave the flat.",
+        "hi": "फ़्लैट छोड़ते समय आपको जमा राशि वापस मिल जाएगी।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs34",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.landlord"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"landlord\"."
+      },
+      "options": [
+        "the first flight that has seats",
+        "the person who owns a rented home",
+        "to say sorry politely",
+        "the area near your home"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"landlord\" means the person who owns a rented home.",
+        "hi": "\"landlord\" का मतलब है मकान मालिक।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vc35",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.landlord"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Our ___ lives on the ground floor.",
+      "options": [
+        "refund",
+        "delay",
+        "landlord",
+        "platform"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: Our landlord lives on the ground floor.",
+        "hi": "हमारे मकान मालिक भूतल पर रहते हैं।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs36",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.landlord"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "my",
+        "leaking.",
+        "I",
+        "the",
+        "landlord",
+        "was",
+        "called",
+        "tap",
+        "because"
+      ],
+      "answer": [
+        2,
+        6,
+        0,
+        4,
+        8,
+        3,
+        7,
+        5,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: I called my landlord because the tap was leaking.",
+        "hi": "नल टपक रहा था, इसलिए मैंने मकान मालिक को फ़ोन किया।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs37",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.rent"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"rent\"."
+      },
+      "options": [
+        "money paid every month for a home",
+        "trouble or difficulty for someone",
+        "to add money to a phone plan",
+        "say your bags did not reach you"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"rent\" means money paid every month for a home.",
+        "hi": "\"rent\" का मतलब है किराया।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "travelp.x.vc38",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.rent"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The ___ for this one-room flat is eight thousand rupees.",
+      "options": [
+        "road",
+        "rent",
+        "rest",
+        "ring"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: The rent for this one-room flat is eight thousand rupees.",
+        "hi": "इस एक कमरे के फ़्लैट का किराया आठ हज़ार रुपये है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "travelp.x.vs39",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.rent"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "by",
+        "every",
+        "the",
+        "I",
+        "UPI",
+        "the",
+        "month.",
+        "of",
+        "first",
+        "rent",
+        "pay",
+        "on"
+      ],
+      "answer": [
+        3,
+        10,
+        2,
+        9,
+        0,
+        4,
+        11,
+        5,
+        8,
+        7,
+        1,
+        6
+      ],
+      "explain": {
+        "en": "Correct sentence: I pay the rent by UPI on the first of every month.",
+        "hi": "मैं हर महीने की पहली तारीख़ को यूपीआई से किराया देता हूँ।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "travelp.x.vs40",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.agreement"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"agreement\"."
+      },
+      "options": [
+        "official papers such as ID or forms",
+        "start telling someone bad news politely",
+        "a written promise signed by both sides",
+        "free to use or to buy"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"agreement\" means a written promise signed by both sides.",
+        "hi": "\"agreement\" का मतलब है समझौता, अनुबंध।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vc41",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.agreement"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Please read the rent ___ before you sign it.",
+      "options": [
+        "accident",
+        "agreement",
+        "argument",
+        "announcement"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: Please read the rent agreement before you sign it.",
+        "hi": "साइन करने से पहले कृपया किराया समझौता पढ़ लीजिए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs42",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.agreement"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "made",
+        "We",
+        "for",
+        "months.",
+        "an",
+        "agreement",
+        "eleven"
+      ],
+      "answer": [
+        1,
+        0,
+        4,
+        5,
+        2,
+        6,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: We made an agreement for eleven months.",
+        "hi": "हमने ग्यारह महीने का समझौता किया।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs43",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.apologise"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"apologise\"."
+      },
+      "options": [
+        "broken or spoiled",
+        "ask for a new travel date",
+        "ask how late something will be",
+        "to say sorry politely"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"apologise\" means to say sorry politely.",
+        "hi": "\"apologise\" का मतलब है माफ़ी माँगना।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vc44",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.apologise"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The manager ___d for the mistake.",
+      "options": [
+        "appear",
+        "argue",
+        "apologise",
+        "apply"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: The manager apologised for the mistake.",
+        "hi": "मैनेजर ने गलती के लिए माफ़ी माँगी।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs45",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.apologise"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "thank",
+        "delay",
+        "We",
+        "for",
+        "apologise",
+        "for",
+        "the",
+        "waiting.",
+        "you",
+        "and"
+      ],
+      "answer": [
+        2,
+        4,
+        3,
+        6,
+        1,
+        9,
+        0,
+        8,
+        5,
+        7
+      ],
+      "explain": {
+        "en": "Correct sentence: We apologise for the delay and thank you for waiting.",
+        "hi": "देरी के लिए हम माफ़ी चाहते हैं और इंतज़ार के लिए धन्यवाद।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs46",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.inconvenience"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"inconvenience\"."
+      },
+      "options": [
+        "trouble or difficulty for someone",
+        "the area near your home",
+        "the first flight that has seats",
+        "ask if something else is possible"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"inconvenience\" means trouble or difficulty for someone.",
+        "hi": "\"inconvenience\" का मतलब है असुविधा।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "travelp.x.vc47",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.inconvenience"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "We are sorry for the ___.",
+      "options": [
+        "invitation",
+        "introduction",
+        "information",
+        "inconvenience"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: We are sorry for the inconvenience.",
+        "hi": "असुविधा के लिए हमें खेद है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "travelp.x.vs48",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.inconvenience"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "queue",
+        "a",
+        "passengers.",
+        "of",
+        "long",
+        "inconvenience",
+        "The",
+        "to",
+        "caused",
+        "lot"
+      ],
+      "answer": [
+        6,
+        4,
+        0,
+        8,
+        1,
+        9,
+        3,
+        5,
+        7,
+        2
+      ],
+      "explain": {
+        "en": "Correct sentence: The long queue caused a lot of inconvenience to passengers.",
+        "hi": "लंबी कतार से यात्रियों को बहुत असुविधा हुई।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "travelp.x.vs49",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.available"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"available\"."
+      },
+      "options": [
+        "ask to talk to the person in charge",
+        "free to use or to buy",
+        "to add money to a phone plan",
+        "say your bags did not reach you"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"available\" means free to use or to buy.",
+        "hi": "\"available\" का मतलब है उपलब्ध।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vc50",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.available"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Is a double room ___ for tonight?",
+      "options": [
+        "valuable",
+        "careful",
+        "visible",
+        "available"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: Is a double room available for tonight?",
+        "hi": "क्या आज रात के लिए डबल रूम उपलब्ध है?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs51",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.available"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "on",
+        "seats",
+        "No",
+        "evening",
+        "train.",
+        "available",
+        "the",
+        "are"
+      ],
+      "answer": [
+        2,
+        1,
+        7,
+        5,
+        0,
+        6,
+        3,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: No seats are available on the evening train.",
+        "hi": "शाम की ट्रेन में कोई सीट उपलब्ध नहीं है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs52",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.damaged"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"damaged\"."
+      },
+      "options": [
+        "ask someone to write it down officially",
+        "broken or spoiled",
+        "official papers such as ID or forms",
+        "start telling someone bad news politely"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"damaged\" means broken or spoiled.",
+        "hi": "\"damaged\" का मतलब है टूटा-फूटा, क्षतिग्रस्त।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vc53",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.damaged"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "My suitcase was ___ during the flight.",
+      "options": [
+        "decorated",
+        "delivered",
+        "damaged",
+        "dangerous"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: My suitcase was damaged during the flight.",
+        "hi": "उड़ान के दौरान मेरा सूटकेस टूट गया।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs54",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.damaged"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "chair",
+        "ten",
+        "was",
+        "The",
+        "in",
+        "changed",
+        "room",
+        "damaged",
+        "minutes.",
+        "in",
+        "the"
+      ],
+      "answer": [
+        3,
+        7,
+        0,
+        4,
+        10,
+        6,
+        2,
+        5,
+        9,
+        1,
+        8
+      ],
+      "explain": {
+        "en": "Correct sentence: The damaged chair in the room was changed in ten minutes.",
+        "hi": "कमरे की टूटी हुई कुर्सी दस मिनट में बदल दी गई।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs55",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.neighbourhood"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"neighbourhood\"."
+      },
+      "options": [
+        "the area near your home",
+        "ask for a new travel date",
+        "ask how late something will be",
+        "ask if a meal is part of the price"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"neighbourhood\" means the area near your home.",
+        "hi": "\"neighbourhood\" का मतलब है मोहल्ला, इलाका।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vc56",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.neighbourhood"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "This ___ is quiet and close to the metro.",
+      "options": [
+        "newspaper",
+        "neighbourhood",
+        "neighbour",
+        "nightmare"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: This neighbourhood is quiet and close to the metro.",
+        "hi": "यह इलाका शांत है और मेट्रो के पास है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs57",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.neighbourhood"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "want",
+        "a",
+        "clinic.",
+        "market",
+        "with",
+        "I",
+        "a",
+        "a",
+        "neighbourhood",
+        "and"
+      ],
+      "answer": [
+        5,
+        0,
+        6,
+        8,
+        4,
+        7,
+        3,
+        9,
+        1,
+        2
+      ],
+      "explain": {
+        "en": "Correct sentence: I want a neighbourhood with a market and a clinic.",
+        "hi": "मुझे ऐसा इलाका चाहिए जहाँ बाज़ार और क्लिनिक हो।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs58",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.recharge"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"recharge\"."
+      },
+      "options": [
+        "the first flight that has seats",
+        "ask if something else is possible",
+        "say the AC does not work",
+        "to add money to a phone plan"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"recharge\" means to add money to a phone plan.",
+        "hi": "\"recharge\" का मतलब है रिचार्ज करना।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vc59",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.recharge"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I need to ___ my new SIM card today.",
+      "options": [
+        "recharge",
+        "remember",
+        "rebook",
+        "rename"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: I need to recharge my new SIM card today.",
+        "hi": "मुझे आज अपना नया सिम रिचार्ज करना है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs60",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.recharge"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "shopkeeper",
+        "for",
+        "The",
+        "rupees.",
+        "hundred",
+        "two",
+        "your",
+        "phone",
+        "recharge",
+        "can"
+      ],
+      "answer": [
+        2,
+        0,
+        9,
+        8,
+        6,
+        7,
+        1,
+        5,
+        4,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: The shopkeeper can recharge your phone for two hundred rupees.",
+        "hi": "दुकानदार दो सौ रुपये में आपका फ़ोन रिचार्ज कर सकता है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs61",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.documents"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"documents\"."
+      },
+      "options": [
+        "say your bags did not reach you",
+        "ask to talk to the person in charge",
+        "ask for another room",
+        "official papers such as ID or forms"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"documents\" means official papers such as ID or forms.",
+        "hi": "\"documents\" का मतलब है दस्तावेज़।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vc62",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.documents"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Do you have all your ___ with you?",
+      "options": [
+        "doctors",
+        "dinners",
+        "documents",
+        "decisions"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: Do you have all your documents with you?",
+        "hi": "क्या आपके सारे दस्तावेज़ आपके पास हैं?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs63",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.v.documents"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "asked",
+        "documents",
+        "for",
+        "The",
+        "bank",
+        "two",
+        "and",
+        "one",
+        "photo."
+      ],
+      "answer": [
+        3,
+        4,
+        0,
+        2,
+        5,
+        1,
+        6,
+        7,
+        8
+      ],
+      "explain": {
+        "en": "Correct sentence: The bank asked for two documents and one photo.",
+        "hi": "बैंक ने दो दस्तावेज़ और एक फ़ोटो माँगी।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs64",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.rebook"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"rebook my ticket\"."
+      },
+      "options": [
+        "ask for a new travel date",
+        "start telling someone bad news politely",
+        "ask someone to write it down officially",
+        "say you have just come to live here"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"rebook my ticket\" means ask for a new travel date.",
+        "hi": "\"rebook my ticket\" का मतलब है टिकट की तारीख़ बदलवाना।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vc65",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.rebook"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "My train was cancelled, so I need to ___.",
+      "options": [
+        "open a window",
+        "pay the rent",
+        "recharge the card",
+        "rebook my ticket"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: My train was cancelled, so I need to rebook my ticket.",
+        "hi": "मेरी ट्रेन रद्द हो गई, इसलिए मुझे टिकट दोबारा बुक करना है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs66",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.rebook"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "rebook",
+        "for",
+        "you",
+        "tomorrow",
+        "my",
+        "ticket",
+        "morning?",
+        "help",
+        "me",
+        "Could"
+      ],
+      "answer": [
+        9,
+        2,
+        7,
+        8,
+        0,
+        4,
+        5,
+        1,
+        3,
+        6
+      ],
+      "explain": {
+        "en": "Correct sentence: Could you help me rebook my ticket for tomorrow morning?",
+        "hi": "क्या आप कल सुबह के लिए मेरा टिकट दोबारा बुक करने में मदद कर सकते हैं?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs67",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.next_available"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"the next available flight\"."
+      },
+      "options": [
+        "ask for a safe place to live",
+        "the first flight that has seats",
+        "ask how late something will be",
+        "ask if a meal is part of the price"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"the next available flight\" means the first flight that has seats.",
+        "hi": "\"the next available flight\" का मतलब है अगली उपलब्ध उड़ान।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vc68",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.next_available"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Could you check ___ to Pune, please?",
+      "options": [
+        "the next available flight",
+        "the last cancelled flight",
+        "my damaged luggage",
+        "the hotel lift"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: Could you check the next available flight to Pune, please?",
+        "hi": "क्या आप कृपया पुणे की अगली उपलब्ध उड़ान देख सकते हैं?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs69",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.next_available"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "next",
+        "is",
+        "at",
+        "on",
+        "flight",
+        "nine.",
+        "a",
+        "available",
+        "There",
+        "the",
+        "seat"
+      ],
+      "answer": [
+        8,
+        1,
+        6,
+        10,
+        3,
+        9,
+        0,
+        7,
+        4,
+        2,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: There is a seat on the next available flight at nine.",
+        "hi": "नौ बजे की अगली उपलब्ध उड़ान में एक सीट है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs70",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.luggage_missing"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"My luggage has not arrived.\"."
+      },
+      "options": [
+        "say you want a new bank account",
+        "say your bags did not reach you",
+        "ask if something else is possible",
+        "say the AC does not work"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"My luggage has not arrived.\" means say your bags did not reach you.",
+        "hi": "\"My luggage has not arrived.\" का मतलब है मेरा सामान नहीं पहुँचा है।।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vc71",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.luggage_missing"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Excuse me, ___. Where can I report it?",
+      "options": [
+        "my train is on time",
+        "my breakfast is included",
+        "my luggage has not arrived",
+        "my room is very nice"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: Excuse me, my luggage has not arrived. Where can I report it?",
+        "hi": "सुनिए, मेरा सामान नहीं पहुँचा है। मैं इसकी शिकायत कहाँ करूँ?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs72",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.luggage_missing"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "arrived",
+        "two",
+        "not",
+        "flight",
+        "the",
+        "ago.",
+        "and",
+        "hours",
+        "luggage",
+        "My",
+        "landed",
+        "has"
+      ],
+      "answer": [
+        9,
+        8,
+        11,
+        2,
+        0,
+        6,
+        4,
+        3,
+        10,
+        1,
+        7,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: My luggage has not arrived and the flight landed two hours ago.",
+        "hi": "मेरा सामान नहीं पहुँचा है और उड़ान को उतरे दो घंटे हो गए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs73",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.afraid_problem"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"I'm afraid there's a problem.\"."
+      },
+      "options": [
+        "start telling someone bad news politely",
+        "ask to talk to the person in charge",
+        "ask for another room",
+        "ask on which day rent must be paid"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"I'm afraid there's a problem.\" means start telling someone bad news politely.",
+        "hi": "\"I'm afraid there's a problem.\" का मतलब है माफ़ कीजिए, एक समस्या है।।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "travelp.x.vc74",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.afraid_problem"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "___ with my booking.",
+      "options": [
+        "What a lovely room.",
+        "I'm afraid there's a problem",
+        "Thank you, that is very kind.",
+        "Have a nice trip."
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: I'm afraid there's a problem with my booking.",
+        "hi": "माफ़ कीजिए, मेरी बुकिंग में एक समस्या है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "travelp.x.vs75",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.afraid_problem"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "afraid",
+        "in",
+        "with",
+        "there's",
+        "problem",
+        "Wi-Fi",
+        "room.",
+        "the",
+        "I'm",
+        "my",
+        "a"
+      ],
+      "answer": [
+        8,
+        0,
+        3,
+        10,
+        4,
+        2,
+        7,
+        5,
+        1,
+        9,
+        6
+      ],
+      "explain": {
+        "en": "Correct sentence: I'm afraid there's a problem with the Wi-Fi in my room.",
+        "hi": "माफ़ कीजिए, मेरे कमरे के वाई-फ़ाई में समस्या है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "travelp.x.vs76",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.how_long_delay"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"How long will the delay be?\"."
+      },
+      "options": [
+        "ask someone to write it down officially",
+        "say you have just come to live here",
+        "ask which papers are required",
+        "ask how late something will be"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"How long will the delay be?\" means ask how late something will be.",
+        "hi": "\"How long will the delay be?\" का मतलब है देरी कितनी देर की होगी?।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vc77",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.how_long_delay"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The board says \"delayed\". ___",
+      "options": [
+        "How long will the delay be?",
+        "How much is the rent?",
+        "Where is the platform?",
+        "Who is the manager?"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: The board says \"delayed\". How long will the delay be?",
+        "hi": "बोर्ड पर \"देरी\" लिखा है। देरी कितनी देर की होगी?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs78",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.how_long_delay"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "will",
+        "delay",
+        "How",
+        "connection",
+        "at",
+        "be?",
+        "the",
+        "have",
+        "long",
+        "five.",
+        "a",
+        "We"
+      ],
+      "answer": [
+        2,
+        8,
+        0,
+        6,
+        1,
+        5,
+        11,
+        7,
+        10,
+        3,
+        4,
+        9
+      ],
+      "explain": {
+        "en": "Correct sentence: How long will the delay be? We have a connection at five.",
+        "hi": "देरी कितनी देर की होगी? पाँच बजे हमारा कनेक्शन है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs79",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.other_option"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"Is there any other option?\"."
+      },
+      "options": [
+        "ask for a safe place to live",
+        "a time when something is late",
+        "ask if something else is possible",
+        "ask if a meal is part of the price"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"Is there any other option?\" means ask if something else is possible.",
+        "hi": "\"Is there any other option?\" का मतलब है क्या कोई और विकल्प है?।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vc80",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.other_option"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The 6 pm train is full. ___",
+      "options": [
+        "Could I see the menu?",
+        "Is the lift working?",
+        "Is there any other option?",
+        "Is breakfast included?"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: The 6 pm train is full. Is there any other option?",
+        "hi": "शाम छह बजे की ट्रेन भरी है। क्या कोई और विकल्प है?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs81",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.other_option"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "full,",
+        "flight",
+        "the",
+        "us?",
+        "is",
+        "there",
+        "other",
+        "option",
+        "any",
+        "is",
+        "for",
+        "If"
+      ],
+      "answer": [
+        11,
+        2,
+        1,
+        4,
+        0,
+        9,
+        5,
+        8,
+        6,
+        7,
+        10,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: If the flight is full, is there any other option for us?",
+        "hi": "अगर उड़ान भरी है तो क्या हमारे लिए कोई और विकल्प है?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs82",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.speak_manager"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"I'd like to speak to the manager.\"."
+      },
+      "options": [
+        "ask to talk to the person in charge",
+        "say the AC does not work",
+        "say you want a new bank account",
+        "stopped and not happening now"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"I'd like to speak to the manager.\" means ask to talk to the person in charge.",
+        "hi": "\"I'd like to speak to the manager.\" का मतलब है मैं मैनेजर से बात करना चाहूँगा/चाहूँगी।।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vc83",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.speak_manager"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Nobody is helping me, so ___",
+      "options": [
+        "I'd like to pay the deposit.",
+        "I'd like some tea.",
+        "I'd like to sit near the window.",
+        "I'd like to speak to the manager."
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: Nobody is helping me, so I'd like to speak to the manager.",
+        "hi": "कोई मेरी मदद नहीं कर रहा, इसलिए मैं मैनेजर से बात करना चाहूँगा।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs84",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.speak_manager"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "room",
+        "the",
+        "to",
+        "speak",
+        "like",
+        "charges.",
+        "to",
+        "the",
+        "about",
+        "I'd",
+        "manager"
+      ],
+      "answer": [
+        9,
+        4,
+        6,
+        3,
+        2,
+        1,
+        10,
+        8,
+        7,
+        0,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: I'd like to speak to the manager about the room charges.",
+        "hi": "मैं कमरे के शुल्क के बारे में मैनेजर से बात करना चाहूँगा।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs85",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.in_writing"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"Could you put that in writing?\"."
+      },
+      "options": [
+        "money given back to you",
+        "ask someone to write it down officially",
+        "ask for another room",
+        "ask on which day rent must be paid"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"Could you put that in writing?\" means ask someone to write it down officially.",
+        "hi": "\"Could you put that in writing?\" का मतलब है क्या आप इसे लिखित में दे सकते हैं?।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "travelp.x.vc86",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.in_writing"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The hotel promised a refund. ___",
+      "options": [
+        "Could you put that in writing?",
+        "Could you open the window?",
+        "Could you carry my bag?",
+        "Could you show me the pool?"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: The hotel promised a refund. Could you put that in writing?",
+        "hi": "होटल ने पैसे वापस करने का वादा किया है। क्या आप इसे लिखित में दे सकते हैं?"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "travelp.x.vs87",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.in_writing"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "you",
+        "in",
+        "that",
+        "please?",
+        "put",
+        "I",
+        "could",
+        "writing,",
+        "sign,",
+        "Before"
+      ],
+      "answer": [
+        9,
+        5,
+        8,
+        6,
+        0,
+        4,
+        2,
+        1,
+        7,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: Before I sign, could you put that in writing, please?",
+        "hi": "साइन करने से पहले, कृपया क्या आप इसे लिखित में दे सकते हैं?"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "travelp.x.vs88",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.breakfast_included"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"Is breakfast included?\"."
+      },
+      "options": [
+        "ask which papers are required",
+        "bags and cases you travel with",
+        "ask if a meal is part of the price",
+        "say you have just come to live here"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"Is breakfast included?\" means ask if a meal is part of the price.",
+        "hi": "\"Is breakfast included?\" का मतलब है क्या नाश्ता शामिल है?।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "travelp.x.vc89",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.breakfast_included"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The room is three thousand rupees. ___",
+      "options": [
+        "Is my bag damaged?",
+        "Is breakfast included?",
+        "Is the lift broken?",
+        "Is the train late?"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: The room is three thousand rupees. Is breakfast included?",
+        "hi": "कमरा तीन हज़ार रुपये का है। क्या नाश्ता शामिल है?"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "travelp.x.vs90",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.breakfast_included"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "separately",
+        "at",
+        "included,",
+        "the",
+        "café?",
+        "or",
+        "do",
+        "we",
+        "breakfast",
+        "Is",
+        "pay"
+      ],
+      "answer": [
+        9,
+        8,
+        2,
+        5,
+        6,
+        7,
+        10,
+        0,
+        1,
+        3,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: Is breakfast included, or do we pay separately at the café?",
+        "hi": "क्या नाश्ता शामिल है या कैफ़े में अलग से देना होगा?"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "travelp.x.vs91",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.ac_not_working"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"The air conditioner isn't working.\"."
+      },
+      "options": [
+        "say the AC does not work",
+        "ask for a safe place to live",
+        "a time when something is late",
+        "money paid for a problem"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"The air conditioner isn't working.\" means say the AC does not work.",
+        "hi": "\"The air conditioner isn't working.\" का मतलब है एसी काम नहीं कर रहा है।।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vc92",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.ac_not_working"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "It is very hot in here. ___",
+      "options": [
+        "The bill is ready.",
+        "The air conditioner isn't working.",
+        "The breakfast is very good.",
+        "The room has a nice view."
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: It is very hot in here. The air conditioner isn't working.",
+        "hi": "यहाँ बहुत गर्मी है। एसी काम नहीं कर रहा है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs93",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.ac_not_working"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "is",
+        "very",
+        "conditioner",
+        "fan",
+        "working,",
+        "isn't",
+        "noisy.",
+        "The",
+        "the",
+        "air",
+        "and"
+      ],
+      "answer": [
+        7,
+        9,
+        2,
+        5,
+        4,
+        10,
+        8,
+        3,
+        0,
+        1,
+        6
+      ],
+      "explain": {
+        "en": "Correct sentence: The air conditioner isn't working, and the fan is very noisy.",
+        "hi": "एसी काम नहीं कर रहा है और पंखा बहुत शोर कर रहा है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs94",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.room_change"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"Could I get a different room?\"."
+      },
+      "options": [
+        "say you want a new bank account",
+        "stopped and not happening now",
+        "a room or seat kept for you",
+        "ask for another room"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"Could I get a different room?\" means ask for another room.",
+        "hi": "\"Could I get a different room?\" का मतलब है क्या मुझे दूसरा कमरा मिल सकता है?।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vc95",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.room_change"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The room smells of smoke. ___",
+      "options": [
+        "Could I get a different room?",
+        "Could I get the receipt?",
+        "Could I get a refund coupon?",
+        "Could I get a map?"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: The room smells of smoke. Could I get a different room?",
+        "hi": "कमरे में धुएँ की बदबू है। क्या मुझे दूसरा कमरा मिल सकता है?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs96",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.room_change"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "floor?",
+        "get",
+        "preferably",
+        "I",
+        "a",
+        "different",
+        "room,",
+        "Could",
+        "on",
+        "a",
+        "higher"
+      ],
+      "answer": [
+        7,
+        3,
+        1,
+        9,
+        5,
+        6,
+        2,
+        8,
+        4,
+        10,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: Could I get a different room, preferably on a higher floor?",
+        "hi": "क्या मुझे दूसरा कमरा मिल सकता है, हो सके तो ऊपर की मंज़िल पर?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs97",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.new_to_city"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"I'm new to this city.\"."
+      },
+      "options": [
+        "money given back to you",
+        "person who works at the front desk",
+        "say you have just come to live here",
+        "ask on which day rent must be paid"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"I'm new to this city.\" means say you have just come to live here.",
+        "hi": "\"I'm new to this city.\" का मतलब है मैं इस शहर में नया/नई हूँ।।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vc98",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.new_to_city"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "___ Could you recommend a good area?",
+      "options": [
+        "I'm sorry for the delay.",
+        "I'm late for my train.",
+        "I'm afraid I have no change.",
+        "I'm new to this city."
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: I'm new to this city. Could you recommend a good area?",
+        "hi": "मैं इस शहर में नया हूँ। क्या आप कोई अच्छा इलाका बता सकते हैं?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs99",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.new_to_city"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "bus",
+        "new",
+        "I'm",
+        "know",
+        "I",
+        "to",
+        "the",
+        "don't",
+        "this",
+        "routes",
+        "city,",
+        "so",
+        "yet."
+      ],
+      "answer": [
+        2,
+        1,
+        5,
+        8,
+        10,
+        11,
+        4,
+        7,
+        3,
+        6,
+        0,
+        9,
+        12
+      ],
+      "explain": {
+        "en": "Correct sentence: I'm new to this city, so I don't know the bus routes yet.",
+        "hi": "मैं इस शहर में नया हूँ, इसलिए मुझे अभी बस के रास्ते नहीं पता।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs100",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.safe_area"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"Could you recommend a safe area?\"."
+      },
+      "options": [
+        "the place where passengers wait for a train",
+        "ask for a safe place to live",
+        "ask which papers are required",
+        "bags and cases you travel with"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"Could you recommend a safe area?\" means ask for a safe place to live.",
+        "hi": "\"Could you recommend a safe area?\" का मतलब है क्या आप कोई सुरक्षित इलाका बता सकते हैं?।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "travelp.x.vc101",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.safe_area"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I will work near the station. ___ to rent a room?",
+      "options": [
+        "Could you recommend a seat",
+        "Could you recommend a delay",
+        "Could you recommend a safe area",
+        "Could you recommend a cheap ticket"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: I will work near the station. Could you recommend a safe area to rent a room?",
+        "hi": "मैं स्टेशन के पास काम करूँगा। क्या आप किराये के कमरे के लिए कोई सुरक्षित इलाका बता सकते हैं?"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "travelp.x.vs102",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.safe_area"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "girls",
+        "at",
+        "work",
+        "night?",
+        "area",
+        "you",
+        "safe",
+        "Could",
+        "who",
+        "a",
+        "recommend",
+        "for"
+      ],
+      "answer": [
+        7,
+        5,
+        10,
+        9,
+        6,
+        4,
+        11,
+        0,
+        8,
+        2,
+        1,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: Could you recommend a safe area for girls who work at night?",
+        "hi": "क्या आप रात में काम करने वाली लड़कियों के लिए कोई सुरक्षित इलाका बता सकते हैं?"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "travelp.x.vs103",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.bank_account"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"I'd like to open a bank account.\"."
+      },
+      "options": [
+        "say you want a new bank account",
+        "a time when something is late",
+        "money paid for a problem",
+        "a train or flight you change to"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"I'd like to open a bank account.\" means say you want a new bank account.",
+        "hi": "\"I'd like to open a bank account.\" का मतलब है मैं बैंक में खाता खुलवाना चाहूँगा/चाहूँगी।।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "travelp.x.vc104",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.bank_account"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I have just moved here, and ___.",
+      "options": [
+        "I'd like to cancel my train",
+        "I'd like to open a bank account",
+        "I'd like to apologise",
+        "I'd like a window seat"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: I have just moved here, and I'd like to open a bank account.",
+        "hi": "मैं अभी यहाँ आया हूँ और बैंक में खाता खुलवाना चाहूँगा।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "travelp.x.vs105",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.bank_account"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "to",
+        "a",
+        "bank",
+        "salary.",
+        "my",
+        "account",
+        "like",
+        "open",
+        "Good",
+        "I'd",
+        "morning,",
+        "for"
+      ],
+      "answer": [
+        8,
+        10,
+        9,
+        6,
+        0,
+        7,
+        1,
+        2,
+        5,
+        11,
+        4,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: Good morning, I'd like to open a bank account for my salary.",
+        "hi": "सुप्रभात, मैं अपनी तनख़्वाह के लिए बैंक में खाता खुलवाना चाहूँगा।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "travelp.x.vs106",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.rent_due"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"When is the rent due?\"."
+      },
+      "options": [
+        "stopped and not happening now",
+        "a room or seat kept for you",
+        "stuck and unable to leave",
+        "ask on which day rent must be paid"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"When is the rent due?\" means ask on which day rent must be paid.",
+        "hi": "\"When is the rent due?\" का मतलब है किराया कब तक देना है?।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vc107",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.rent_due"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Before I move in, ___?",
+      "options": [
+        "when is the rent due",
+        "when the rent is due",
+        "when is due the rent",
+        "when rent is due is"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: Before I move in, when is the rent due?",
+        "hi": "आने से पहले बताइए, किराया कब तक देना है?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs108",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.rent_due"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "due,",
+        "is",
+        "can",
+        "UPI?",
+        "the",
+        "I",
+        "pay",
+        "and",
+        "When",
+        "by",
+        "rent"
+      ],
+      "answer": [
+        8,
+        1,
+        4,
+        10,
+        0,
+        7,
+        2,
+        5,
+        6,
+        9,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: When is the rent due, and can I pay by UPI?",
+        "hi": "किराया कब तक देना है, और क्या मैं यूपीआई से दे सकता हूँ?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs109",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.documents_needed"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"What documents do I need?\"."
+      },
+      "options": [
+        "person who works at the front desk",
+        "money paid first to keep something",
+        "ask which papers are required",
+        "money given back to you"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"What documents do I need?\" means ask which papers are required.",
+        "hi": "\"What documents do I need?\" का मतलब है मुझे कौन-से दस्तावेज़ चाहिए?।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vc110",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.documents_needed"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I want a SIM card. ___",
+      "options": [
+        "What documents do I need?",
+        "What time is checkout?",
+        "What a lovely flat!",
+        "What happened to the train?"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: I want a SIM card. What documents do I need?",
+        "hi": "मुझे सिम कार्ड चाहिए। मुझे कौन-से दस्तावेज़ चाहिए?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.vs111",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "travelp.ph.documents_needed"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "to",
+        "need",
+        "flat?",
+        "rent",
+        "I",
+        "do",
+        "documents",
+        "What",
+        "this"
+      ],
+      "answer": [
+        7,
+        6,
+        5,
+        4,
+        1,
+        0,
+        3,
+        8,
+        2
+      ],
+      "explain": {
+        "en": "Correct sentence: What documents do I need to rent this flat?",
+        "hi": "इस फ़्लैट को किराये पर लेने के लिए मुझे कौन-से दस्तावेज़ चाहिए?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.gs1",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "Could you ___ me the way to platform four?",
+      "options": [
+        "show",
+        "showing",
+        "shows"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "After \"Could you\" use the plain verb.",
+        "hi": "\"Could you\" के बाद सादी क्रिया लगती है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "travelp.x.gs2",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "___ you tell me where the ticket counter is?",
+      "options": [
+        "Does",
+        "Could",
+        "Are"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Start a polite question with \"Could you\".",
+        "hi": "विनम्र सवाल \"Could you\" से शुरू कीजिए।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "travelp.x.gs3",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "My train ___ cancelled.",
+      "options": [
+        "have been",
+        "has be",
+        "has been"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Singular subject: has been + cancelled.",
+        "hi": "एकवचन कर्ता के साथ has been आता है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "travelp.x.gs4",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "I'd like ___ my ticket.",
+      "options": [
+        "changing",
+        "to change",
+        "change"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"I'd like\" is followed by to + verb.",
+        "hi": "\"I'd like\" के बाद to + क्रिया आती है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "travelp.x.gs5",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "Excuse me, ___ you mind opening the window?",
+      "options": [
+        "can",
+        "will",
+        "would"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"Would you mind\" is the polite fixed form.",
+        "hi": "\"Would you mind\" विनम्र स्थायी रूप है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "travelp.x.gs6",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "My bags ___ arrived yet.",
+      "options": [
+        "haven't",
+        "hasn't",
+        "aren't"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Bags is plural, so use haven't.",
+        "hi": "Bags बहुवचन है, इसलिए haven't आता है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "travelp.x.gc7",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "Could you tell me where ___?",
+      "options": [
+        "the lift is",
+        "is the lift",
+        "the lift"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "In an indirect question keep the statement order: the lift is.",
+        "hi": "अप्रत्यक्ष सवाल में सामान्य क्रम रहता है: the lift is।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.gc8",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "Our flight has been ___ because of fog.",
+      "options": [
+        "cancel",
+        "cancelling",
+        "cancelled"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "After has been use the past participle.",
+        "hi": "has been के बाद क्रिया का तीसरा रूप आता है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.gc9",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "I ___ my passport at the hotel. Can you check?",
+      "options": [
+        "have left",
+        "has left",
+        "am leaving"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The problem is true now, so use the present perfect: have left.",
+        "hi": "समस्या अभी भी है, इसलिए present perfect: have left।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.gc10",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "Would you mind ___ my bag for a minute?",
+      "options": [
+        "watching",
+        "watch",
+        "to watch"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "After \"Would you mind\" use verb-ing.",
+        "hi": "\"Would you mind\" के बाद क्रिया में -ing लगती है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.gc11",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "Do you know what time ___?",
+      "options": [
+        "does the bus leave",
+        "leaves the bus",
+        "the bus leaves"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "No do/does inside an indirect question.",
+        "hi": "अप्रत्यक्ष सवाल के अंदर do/does नहीं लगता।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.gc12",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "when",
+        "Could",
+        "the",
+        "train",
+        "next",
+        "me",
+        "leaves?",
+        "you",
+        "tell"
+      ],
+      "answer": [
+        1,
+        7,
+        8,
+        5,
+        0,
+        2,
+        4,
+        3,
+        6
+      ],
+      "explain": {
+        "en": "Statement order after \"tell me\": when the next train leaves.",
+        "hi": "\"tell me\" के बाद सामान्य क्रम रहता है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.gs13",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "yet.",
+        "the",
+        "afraid",
+        "room",
+        "I'm",
+        "booked",
+        "has",
+        "cleaned",
+        "been",
+        "I",
+        "not"
+      ],
+      "answer": [
+        4,
+        2,
+        1,
+        3,
+        9,
+        5,
+        6,
+        10,
+        8,
+        7,
+        0
+      ],
+      "explain": {
+        "en": "Has not been + past participle for a problem that is still true.",
+        "hi": "अभी भी बनी समस्या के लिए has not been + तीसरा रूप।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "travelp.x.gs14",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "I have been waiting for an hour, ___ nobody has told me anything.",
+      "options": [
+        "so",
+        "because",
+        "but"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"But\" shows the contrast between waiting and no information.",
+        "hi": "\"But\" इंतज़ार और जानकारी की कमी का विरोध दिखाता है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "travelp.x.gs15",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "Would you mind ___ me a refund for the cancelled ticket?",
+      "options": [
+        "to give",
+        "giving",
+        "give"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Would you mind + verb-ing.",
+        "hi": "Would you mind + क्रिया-ing।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "travelp.x.gs16",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "any",
+        "available",
+        "let",
+        "you",
+        "rooms",
+        "if",
+        "tonight?",
+        "are",
+        "know",
+        "Could",
+        "there",
+        "me"
+      ],
+      "answer": [
+        9,
+        3,
+        2,
+        11,
+        8,
+        5,
+        10,
+        7,
+        0,
+        4,
+        1,
+        6
+      ],
+      "explain": {
+        "en": "Indirect question with \"if\": subject + verb order.",
+        "hi": "\"if\" वाले अप्रत्यक्ष सवाल में कर्ता + क्रिया का क्रम रहता है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "travelp.x.gs17",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "She asked me ___ I had a reservation.",
+      "options": [
+        "if",
+        "that",
+        "what"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use \"if\" for a yes/no question in reported speech.",
+        "hi": "हाँ/ना वाले सवाल को बताने के लिए \"if\" लगता है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "travelp.x.gs18",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "be",
+        "could",
+        "if",
+        "grateful",
+        "check",
+        "again.",
+        "you",
+        "I",
+        "would"
+      ],
+      "answer": [
+        7,
+        8,
+        0,
+        3,
+        2,
+        6,
+        1,
+        4,
+        5
+      ],
+      "explain": {
+        "en": "A very polite request: I would be grateful if you could + verb.",
+        "hi": "बहुत विनम्र निवेदन: I would be grateful if you could + क्रिया।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "travelp.x.ls1",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What happened to the train?"
+      },
+      "target": "The 6 pm train to Jaipur is cancelled.",
+      "options": [
+        "It is full.",
+        "It was cancelled.",
+        "It is on time."
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"The 6 pm train to Jaipur is cancelled.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "travelp.x.ls2",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "How long is the delay?"
+      },
+      "target": "Your flight is delayed by two hours.",
+      "options": [
+        "Two hours",
+        "Twenty minutes",
+        "Twelve hours"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"Your flight is delayed by two hours.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "travelp.x.ls3",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What is the room number?"
+      },
+      "target": "Your room number is three one four.",
+      "options": [
+        "413",
+        "340",
+        "314"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"Your room number is three one four.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "travelp.x.ls4",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "When is breakfast?"
+      },
+      "target": "Breakfast is from seven to ten in the morning.",
+      "options": [
+        "7 to 10 am",
+        "8 to 10 am",
+        "7 to 11 am"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"Breakfast is from seven to ten in the morning.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "travelp.x.ls5",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What must you show?"
+      },
+      "target": "Please show your boarding pass at gate five.",
+      "options": [
+        "Your hotel key",
+        "Your bus ticket",
+        "Your boarding pass"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"Please show your boarding pass at gate five.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "travelp.x.ls6",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "How much is the deposit?"
+      },
+      "target": "The deposit is ten thousand rupees.",
+      "options": [
+        "Rs 100,000",
+        "Rs 10,000",
+        "Rs 1,000"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"The deposit is ten thousand rupees.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "travelp.x.lc7",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "When will the bag reach the hotel?"
+      },
+      "target": "I'm afraid your luggage went to Mumbai by mistake. We will send it to your hotel tomorrow.",
+      "options": [
+        "This afternoon",
+        "Tomorrow",
+        "Tonight"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"I'm afraid your luggage went to Mumbai by mistake. We will send it to your hotel tomorrow.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.lc8",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Why is the guest moved?"
+      },
+      "target": "The AC in room 208 is not working, so we will move you to room 305.",
+      "options": [
+        "The room is dirty.",
+        "The room is too small.",
+        "The AC is broken."
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"The AC in room 208 is not working, so we will move you to room 305.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.lc9",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Which platform now?"
+      },
+      "target": "Platform four has changed. The train now leaves from platform seven.",
+      "options": [
+        "Eleven",
+        "Seven",
+        "Four"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"Platform four has changed. The train now leaves from platform seven.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.lc10",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What is true?"
+      },
+      "target": "I can refund the ticket, but there will be a small cancellation charge.",
+      "options": [
+        "The refund is free.",
+        "No refund is possible.",
+        "There is a small charge."
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"I can refund the ticket, but there will be a small cancellation charge.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.lc11",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "When is the rent due?"
+      },
+      "target": "The landlord said the rent is due on the fifth of every month.",
+      "options": [
+        "The 5th of the month",
+        "The 15th of the month",
+        "The end of the month"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"The landlord said the rent is due on the fifth of every month.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.lc12",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "How many photos do you need?"
+      },
+      "target": "You need two photos, your Aadhaar card and the form to open the account.",
+      "options": [
+        "Three",
+        "Two",
+        "One"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"You need two photos, your Aadhaar card and the form to open the account.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.ls13",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Why did he not call earlier?"
+      },
+      "target": "I would have called earlier, but the network was down all morning.",
+      "options": [
+        "The network was down.",
+        "He was asleep.",
+        "He forgot the number."
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"I would have called earlier, but the network was down all morning.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "travelp.x.ls14",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What does the clerk suggest?"
+      },
+      "target": "There are no seats on the evening train, but there is a bus at nine that arrives only an hour later.",
+      "options": [
+        "Book a taxi.",
+        "Take the nine o'clock bus.",
+        "Wait for the evening train."
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"There are no seats on the evening train, but there is a bus at nine that arrives only an hour later.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "travelp.x.ls15",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "When can you ask for a meal voucher?"
+      },
+      "target": "If the delay is more than three hours, you can ask for a meal voucher at the counter.",
+      "options": [
+        "After any delay",
+        "Only if the flight is cancelled",
+        "After a delay of over three hours"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"If the delay is more than three hours, you can ask for a meal voucher at the counter.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "travelp.x.ls16",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What does the speaker want?"
+      },
+      "target": "I'm sorry for the trouble. Could you wait ten minutes? The manager will see you shortly.",
+      "options": [
+        "You to wait ten minutes",
+        "You to leave the hotel",
+        "You to pay the bill now"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"I'm sorry for the trouble. Could you wait ten minutes? The manager will see you shortly.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "travelp.x.ls17",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Where do they meet now?"
+      },
+      "target": "The meeting point has changed. We will now meet at the main gate, not at the cafe.",
+      "options": [
+        "On the platform",
+        "At the main gate",
+        "At the cafe"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"The meeting point has changed. We will now meet at the main gate, not at the cafe.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "travelp.x.ls18",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "When will she arrive?"
+      },
+      "target": "She said her flight had been cancelled, so she would arrive a day later.",
+      "options": [
+        "On the same day",
+        "A day later",
+        "Earlier than planned"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"She said her flight had been cancelled, so she would arrive a day later.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "travelp.x.ps1",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "My luggage has not arrived.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "travelp.x.ps2",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Is breakfast included?",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "travelp.x.ps3",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "I'd like to rebook my ticket.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "travelp.x.ps4",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "How long will the delay be?",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "travelp.x.ps5",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Where is platform five?",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "travelp.x.ps6",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Thank you for your help.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "travelp.x.pc7",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Could you check the next available flight, please?",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.pc8",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "I'm afraid there is a problem with my reservation.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.pc9",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "The air conditioner in my room isn't working.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.pc10",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Could you recommend a safe area to rent a flat?",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.pc11",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "I booked a room for two nights, but I cannot find my name.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.pc12",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "When is the rent due every month?",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "travelp.x.ps13",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "I'm sorry to trouble you, but could you tell me if there is any other option?",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "travelp.x.ps14",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Our train has been cancelled, so we would like a full refund, please.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "travelp.x.ps15",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "I would be grateful if you could put the new rules in writing.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "travelp.x.ps16",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "I have been waiting for an hour, and nobody has told me what is happening.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "travelp.x.ps17",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Could you tell me what documents I need to open a bank account?",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "travelp.x.ps18",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Although the flight was delayed, the airline arranged a hotel for the night.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    }
+  ]
+}

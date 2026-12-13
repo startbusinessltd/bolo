@@ -7,7 +7,7 @@ import { useNavigate } from 'react-router-dom';
 import { Button, Card, Chip, Pill, Screen, Sheet, Wave, fadeUp, spring } from '@/components/ui';
 import { Flag as LangFlag } from '@/components/Flag';
 import { api } from '@/lib/api';
-import { langByCode } from '@/lib/data';
+import { useLangName } from '@/lib/dataText';
 import { lastFindOptions, localLevel, remoteLevel, useCall, type CallCredit, type EndedCall, type Peer } from '@/lib/rtc';
 import { haptic } from '@/lib/store';
 import { useT, type Key } from '@/lib/i18n';
@@ -54,6 +54,7 @@ type WakeLockLike = { request: (type: 'screen') => Promise<{ release: () => Prom
 
 export default function CallRoom() {
   const tl = useT();
+  const ln = useLangName();
   const navigate = useNavigate();
   const status = useCall((s) => s.status);
   const peer = useCall((s) => s.peer);
@@ -218,7 +219,7 @@ export default function CallRoom() {
   // ---------- live call ----------
   const live = status === 'live';
   const lang = p.lang || lastFindOptions()?.lang || 'en';
-  const langName = langByCode(lang).name;
+  const langName = ln(lang);
   const { topics, native } = startersFor(lang);
   const open = starter ? topics.find((t) => t.id === starter.id) : undefined;
   return (

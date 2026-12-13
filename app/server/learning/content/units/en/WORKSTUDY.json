@@ -1,0 +1,7307 @@
+{
+  "schema": "bolo.unit/1",
+  "version": 1,
+  "lang": "en",
+  "code": "WORKSTUDY",
+  "status": "draft",
+  "levelBand": "B1",
+  "title": {
+    "en": "Work and study situations, interviews, customer service",
+    "hi": "काम और पढ़ाई की स्थितियाँ, इंटरव्यू, ग्राहक सेवा"
+  },
+  "canDo": {
+    "en": "I can answer common interview questions, join a work meeting, handle a customer problem and talk to a college office.",
+    "hi": "मैं इंटरव्यू के आम सवालों के जवाब दे सकता/सकती हूँ, मीटिंग में बोल सकता/सकती हूँ, ग्राहक की समस्या सँभाल सकता/सकती हूँ और कॉलेज ऑफ़िस से बात कर सकता/सकती हूँ।"
+  },
+  "sets": [
+    {
+      "key": "core",
+      "title": {
+        "en": "Interview and college-office basics"
+      },
+      "itemIds": [
+        "workstudy.v.interview",
+        "workstudy.v.experience",
+        "workstudy.v.qualification",
+        "workstudy.v.strength",
+        "workstudy.v.salary",
+        "workstudy.v.deadline",
+        "workstudy.v.assignment",
+        "workstudy.v.admission",
+        "workstudy.v.lecture",
+        "workstudy.ph.tell_me",
+        "workstudy.ph.years_exp",
+        "workstudy.ph.last_date"
+      ],
+      "patternIds": [
+        "workstudy.p.present_perfect",
+        "workstudy.p.interview_answer"
+      ]
+    },
+    {
+      "key": "interview1",
+      "title": {
+        "en": "Job interview I: about you"
+      },
+      "itemIds": [
+        "workstudy.v.candidate",
+        "workstudy.v.interview",
+        "workstudy.v.qualification",
+        "workstudy.v.strength",
+        "workstudy.v.weakness",
+        "workstudy.v.internship",
+        "workstudy.ph.tell_me",
+        "workstudy.ph.biggest_strength",
+        "workstudy.ph.interested",
+        "workstudy.ph.want_job"
+      ],
+      "patternIds": [
+        "workstudy.p.interview_answer",
+        "workstudy.p.past_simple_exp"
+      ]
+    },
+    {
+      "key": "interview2",
+      "title": {
+        "en": "Job interview II: experience and why this job"
+      },
+      "itemIds": [
+        "workstudy.v.experience",
+        "workstudy.v.responsibility",
+        "workstudy.v.salary",
+        "workstudy.v.improve",
+        "workstudy.ph.years_exp",
+        "workstudy.ph.working_since",
+        "workstudy.ph.responsible_for",
+        "workstudy.ph.want_job",
+        "workstudy.v.internship"
+      ],
+      "patternIds": [
+        "workstudy.p.present_perfect",
+        "workstudy.p.past_simple_exp"
+      ]
+    },
+    {
+      "key": "workplace",
+      "title": {
+        "en": "Workplace communication"
+      },
+      "itemIds": [
+        "workstudy.v.colleague",
+        "workstudy.v.meeting",
+        "workstudy.v.schedule",
+        "workstudy.v.deadline",
+        "workstudy.v.update",
+        "workstudy.v.supervisor",
+        "workstudy.v.attend",
+        "workstudy.v.submit",
+        "workstudy.ph.reschedule",
+        "workstudy.ph.send_update",
+        "workstudy.ph.extension",
+        "workstudy.ph.follow_up",
+        "workstudy.ph.send_details"
+      ],
+      "patternIds": [
+        "workstudy.p.polite_workplace",
+        "workstudy.p.offer_promise"
+      ]
+    },
+    {
+      "key": "service",
+      "title": {
+        "en": "Customer service and problem solving"
+      },
+      "itemIds": [
+        "workstudy.v.customer",
+        "workstudy.v.complaint",
+        "workstudy.v.solution",
+        "workstudy.v.handle",
+        "workstudy.ph.concern",
+        "workstudy.ph.apologise_mistake",
+        "workstudy.ph.help_today",
+        "workstudy.ph.sort_out",
+        "workstudy.ph.get_back",
+        "workstudy.v.update"
+      ],
+      "patternIds": [
+        "workstudy.p.offer_promise",
+        "workstudy.p.polite_workplace"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "workstudy.v.interview",
+      "type": "word",
+      "text": "interview",
+      "pos": "noun",
+      "gloss": "a formal meeting to test a candidate",
+      "meanings": {
+        "hi": "साक्षात्कार, इंटरव्यू"
+      },
+      "examples": [
+        {
+          "text": "My interview is at ten tomorrow morning.",
+          "meanings": {
+            "hi": "मेरा इंटरव्यू कल सुबह दस बजे है।"
+          }
+        },
+        {
+          "text": "I felt nervous before the interview, but it went well.",
+          "meanings": {
+            "hi": "इंटरव्यू से पहले मैं घबराया हुआ था, पर वह अच्छा रहा।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "workstudy.v.experience",
+      "type": "word",
+      "text": "experience",
+      "pos": "noun",
+      "gloss": "knowledge you get from doing a job",
+      "meanings": {
+        "hi": "अनुभव"
+      },
+      "examples": [
+        {
+          "text": "I have three years of experience in customer support.",
+          "meanings": {
+            "hi": "मुझे कस्टमर सपोर्ट में तीन साल का अनुभव है।"
+          }
+        },
+        {
+          "text": "She has little work history, but she learns very fast.",
+          "meanings": {
+            "hi": "उसका काम का अनुभव कम है, पर वह बहुत जल्दी सीखती है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "workstudy.v.qualification",
+      "type": "word",
+      "text": "qualification",
+      "pos": "noun",
+      "gloss": "a degree or course needed for a job",
+      "meanings": {
+        "hi": "योग्यता"
+      },
+      "examples": [
+        {
+          "text": "My qualification is a B.Com degree from Pune.",
+          "meanings": {
+            "hi": "मेरी योग्यता पुणे से बी.कॉम की डिग्री है।"
+          }
+        },
+        {
+          "text": "Her main qualification is a diploma in nursing.",
+          "meanings": {
+            "hi": "उसकी मुख्य योग्यता नर्सिंग का डिप्लोमा है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "workstudy.v.strength",
+      "type": "word",
+      "text": "strength",
+      "pos": "noun",
+      "gloss": "something you do very well",
+      "meanings": {
+        "hi": "ताक़त, ख़ूबी"
+      },
+      "examples": [
+        {
+          "text": "My strength is that I stay calm under pressure.",
+          "meanings": {
+            "hi": "मेरी ख़ूबी यह है कि मैं दबाव में शांत रहता हूँ।"
+          }
+        },
+        {
+          "text": "Her biggest strength is teamwork, and everyone likes working with her.",
+          "meanings": {
+            "hi": "उसकी सबसे बड़ी ख़ूबी टीमवर्क है और सब उसके साथ काम करना पसंद करते हैं।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "workstudy.v.weakness",
+      "type": "word",
+      "text": "weakness",
+      "pos": "noun",
+      "gloss": "something you are not yet good at",
+      "meanings": {
+        "hi": "कमज़ोरी"
+      },
+      "examples": [
+        {
+          "text": "My weakness is public speaking, so I practise every day.",
+          "meanings": {
+            "hi": "मेरी कमज़ोरी सबके सामने बोलना है, इसलिए मैं रोज़ अभ्यास करता हूँ।"
+          }
+        },
+        {
+          "text": "He told the panel honestly about his weakness.",
+          "meanings": {
+            "hi": "उसने पैनल को अपनी कमज़ोरी के बारे में ईमानदारी से बताया।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "workstudy.v.deadline",
+      "type": "word",
+      "text": "deadline",
+      "pos": "noun",
+      "gloss": "the last time to finish something",
+      "meanings": {
+        "hi": "समय-सीमा, आख़िरी तारीख़"
+      },
+      "examples": [
+        {
+          "text": "The deadline for the project is Friday evening.",
+          "meanings": {
+            "hi": "प्रोजेक्ट की समय-सीमा शुक्रवार शाम है।"
+          }
+        },
+        {
+          "text": "We missed the deadline because the file was not ready.",
+          "meanings": {
+            "hi": "फ़ाइल तैयार नहीं थी, इसलिए हम समय-सीमा चूक गए।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "workstudy.v.colleague",
+      "type": "word",
+      "text": "colleague",
+      "pos": "noun",
+      "gloss": "a person you work with",
+      "meanings": {
+        "hi": "सहकर्मी"
+      },
+      "examples": [
+        {
+          "text": "My colleague shares her tiffin with me every day.",
+          "meanings": {
+            "hi": "मेरी सहकर्मी रोज़ मेरे साथ अपना टिफ़िन बाँटती है।"
+          }
+        },
+        {
+          "text": "I asked a coworker to check my report before sending it.",
+          "meanings": {
+            "hi": "मैंने भेजने से पहले एक सहकर्मी से अपनी रिपोर्ट देखने को कहा।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "workstudy.v.meeting",
+      "type": "word",
+      "text": "meeting",
+      "pos": "noun",
+      "gloss": "a gathering to discuss work",
+      "meanings": {
+        "hi": "बैठक, मीटिंग"
+      },
+      "examples": [
+        {
+          "text": "We have a team meeting at eleven every Monday.",
+          "meanings": {
+            "hi": "हमारी टीम मीटिंग हर सोमवार ग्यारह बजे होती है।"
+          }
+        },
+        {
+          "text": "The meeting finished early, so we all had chai.",
+          "meanings": {
+            "hi": "मीटिंग जल्दी ख़त्म हो गई, तो हम सबने चाय पी।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "workstudy.v.schedule",
+      "type": "word",
+      "text": "schedule",
+      "pos": "noun",
+      "gloss": "a plan with dates and times",
+      "meanings": {
+        "hi": "समय-सारणी, कार्यक्रम"
+      },
+      "examples": [
+        {
+          "text": "Please check the schedule before you book the room.",
+          "meanings": {
+            "hi": "कमरा बुक करने से पहले कृपया समय-सारणी देख लीजिए।"
+          }
+        },
+        {
+          "text": "My schedule is full this week, so can we meet on Monday?",
+          "meanings": {
+            "hi": "इस हफ़्ते मेरा कार्यक्रम भरा है, तो क्या हम सोमवार को मिल सकते हैं?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "workstudy.v.responsibility",
+      "type": "word",
+      "text": "responsibility",
+      "pos": "noun",
+      "gloss": "a duty that you must do",
+      "meanings": {
+        "hi": "ज़िम्मेदारी"
+      },
+      "examples": [
+        {
+          "text": "Taking care of the cash counter is my responsibility.",
+          "meanings": {
+            "hi": "कैश काउंटर सँभालना मेरी ज़िम्मेदारी है।"
+          }
+        },
+        {
+          "text": "A new job often brings new responsibility.",
+          "meanings": {
+            "hi": "नई नौकरी अक्सर नई ज़िम्मेदारी लाती है।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "workstudy.v.customer",
+      "type": "word",
+      "text": "customer",
+      "pos": "noun",
+      "gloss": "a person who buys or uses a service",
+      "meanings": {
+        "hi": "ग्राहक"
+      },
+      "examples": [
+        {
+          "text": "The customer wants to return the shirt.",
+          "meanings": {
+            "hi": "ग्राहक यह कमीज़ लौटाना चाहता है।"
+          }
+        },
+        {
+          "text": "A happy customer will come back to the shop again.",
+          "meanings": {
+            "hi": "ख़ुश ग्राहक दुकान पर फिर आएगा।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "workstudy.v.complaint",
+      "type": "word",
+      "text": "complaint",
+      "pos": "noun",
+      "gloss": "a statement that you are not happy",
+      "meanings": {
+        "hi": "शिकायत"
+      },
+      "examples": [
+        {
+          "text": "She made a complaint about the slow service.",
+          "meanings": {
+            "hi": "उसने धीमी सेवा की शिकायत की।"
+          }
+        },
+        {
+          "text": "We received five complaints about the lift today.",
+          "meanings": {
+            "hi": "आज हमें लिफ़्ट के बारे में पाँच शिकायतें मिलीं।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "workstudy.v.solution",
+      "type": "word",
+      "text": "solution",
+      "pos": "noun",
+      "gloss": "an answer to a problem",
+      "meanings": {
+        "hi": "समाधान, हल"
+      },
+      "examples": [
+        {
+          "text": "We need a quick solution to this billing problem.",
+          "meanings": {
+            "hi": "हमें इस बिलिंग समस्या का जल्दी हल चाहिए।"
+          }
+        },
+        {
+          "text": "The manager found a simple fix in ten minutes.",
+          "meanings": {
+            "hi": "मैनेजर ने दस मिनट में एक आसान हल निकाल लिया।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "workstudy.v.candidate",
+      "type": "word",
+      "text": "candidate",
+      "pos": "noun",
+      "gloss": "a person who applies for a job",
+      "meanings": {
+        "hi": "उम्मीदवार"
+      },
+      "examples": [
+        {
+          "text": "The best candidate will get a call tomorrow.",
+          "meanings": {
+            "hi": "सबसे अच्छे उम्मीदवार को कल फ़ोन आएगा।"
+          }
+        },
+        {
+          "text": "Six candidates came for the interview on Saturday.",
+          "meanings": {
+            "hi": "शनिवार को इंटरव्यू के लिए छह उम्मीदवार आए।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "workstudy.v.salary",
+      "type": "word",
+      "text": "salary",
+      "pos": "noun",
+      "gloss": "money paid every month for work",
+      "meanings": {
+        "hi": "वेतन, तनख़्वाह"
+      },
+      "examples": [
+        {
+          "text": "My salary comes into my account on the last day.",
+          "meanings": {
+            "hi": "मेरी तनख़्वाह महीने के आख़िरी दिन खाते में आती है।"
+          }
+        },
+        {
+          "text": "He asked about the pay at the end of the interview.",
+          "meanings": {
+            "hi": "उसने इंटरव्यू के अंत में वेतन के बारे में पूछा।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "workstudy.v.internship",
+      "type": "word",
+      "text": "internship",
+      "pos": "noun",
+      "gloss": "a short job to learn skills",
+      "meanings": {
+        "hi": "इंटर्नशिप"
+      },
+      "examples": [
+        {
+          "text": "I did a two-month internship at a small bank.",
+          "meanings": {
+            "hi": "मैंने एक छोटे बैंक में दो महीने की इंटर्नशिप की।"
+          }
+        },
+        {
+          "text": "An internship helps students understand real office work.",
+          "meanings": {
+            "hi": "इंटर्नशिप से छात्रों को दफ़्तर का असली काम समझ आता है।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "workstudy.v.update",
+      "type": "word",
+      "text": "update",
+      "pos": "noun",
+      "gloss": "the latest news about your work",
+      "meanings": {
+        "hi": "ताज़ा जानकारी, अपडेट"
+      },
+      "examples": [
+        {
+          "text": "Please send me a short update on the project.",
+          "meanings": {
+            "hi": "कृपया मुझे प्रोजेक्ट पर एक छोटा अपडेट भेजिए।"
+          }
+        },
+        {
+          "text": "I will give you an update after lunch.",
+          "meanings": {
+            "hi": "मैं खाने के बाद आपको अपडेट दूँगा।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "workstudy.v.submit",
+      "type": "word",
+      "text": "submit",
+      "pos": "verb",
+      "gloss": "to give work to someone to check",
+      "meanings": {
+        "hi": "जमा करना"
+      },
+      "examples": [
+        {
+          "text": "You must submit the form before Friday.",
+          "meanings": {
+            "hi": "आपको शुक्रवार से पहले फ़ॉर्म जमा करना होगा।"
+          }
+        },
+        {
+          "text": "She handed in her assignment ten minutes before the deadline.",
+          "meanings": {
+            "hi": "उसने समय-सीमा से दस मिनट पहले अपना असाइनमेंट जमा कर दिया।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "workstudy.v.attend",
+      "type": "word",
+      "text": "attend",
+      "pos": "verb",
+      "gloss": "to be present at an event",
+      "meanings": {
+        "hi": "उपस्थित होना, शामिल होना"
+      },
+      "examples": [
+        {
+          "text": "All students must attend the orientation on Monday.",
+          "meanings": {
+            "hi": "सभी छात्रों को सोमवार के ओरिएंटेशन में शामिल होना होगा।"
+          }
+        },
+        {
+          "text": "I could not come to the meeting because I was ill.",
+          "meanings": {
+            "hi": "मैं बीमार था, इसलिए मीटिंग में नहीं आ सका।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "workstudy.v.handle",
+      "type": "word",
+      "text": "handle",
+      "pos": "verb",
+      "gloss": "to deal with something",
+      "meanings": {
+        "hi": "सँभालना, निपटना"
+      },
+      "examples": [
+        {
+          "text": "Can you handle this customer while I make a call?",
+          "meanings": {
+            "hi": "क्या आप इस ग्राहक को सँभाल लेंगे, जब तक मैं फ़ोन करता हूँ?"
+          }
+        },
+        {
+          "text": "She handles all the bank queries at the front desk.",
+          "meanings": {
+            "hi": "वह फ़्रंट डेस्क पर बैंक के सारे सवाल सँभालती है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "workstudy.v.improve",
+      "type": "word",
+      "text": "improve",
+      "pos": "verb",
+      "gloss": "to become or make better",
+      "meanings": {
+        "hi": "बेहतर होना या करना"
+      },
+      "examples": [
+        {
+          "text": "I want to improve my presentation skills this year.",
+          "meanings": {
+            "hi": "मैं इस साल अपनी प्रेज़ेंटेशन की कला बेहतर करना चाहता हूँ।"
+          }
+        },
+        {
+          "text": "Her English got better after she joined the speaking club.",
+          "meanings": {
+            "hi": "स्पीकिंग क्लब में आने के बाद उसकी अंग्रेज़ी बेहतर हो गई।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "workstudy.v.assignment",
+      "type": "word",
+      "text": "assignment",
+      "pos": "noun",
+      "gloss": "a piece of work given to students",
+      "meanings": {
+        "hi": "असाइनमेंट, गृहकार्य"
+      },
+      "examples": [
+        {
+          "text": "Our group assignment is due on Thursday.",
+          "meanings": {
+            "hi": "हमारा ग्रुप असाइनमेंट गुरुवार तक जमा करना है।"
+          }
+        },
+        {
+          "text": "The teacher gave us a difficult task about water.",
+          "meanings": {
+            "hi": "टीचर ने हमें पानी पर एक कठिन काम दिया।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "workstudy.v.supervisor",
+      "type": "word",
+      "text": "supervisor",
+      "pos": "noun",
+      "gloss": "a person who manages your work",
+      "meanings": {
+        "hi": "पर्यवेक्षक, सुपरवाइज़र"
+      },
+      "examples": [
+        {
+          "text": "My supervisor checks my work every evening.",
+          "meanings": {
+            "hi": "मेरे सुपरवाइज़र हर शाम मेरा काम देखते हैं।"
+          }
+        },
+        {
+          "text": "Please ask your boss to sign this leave form.",
+          "meanings": {
+            "hi": "कृपया अपने बॉस से इस छुट्टी के फ़ॉर्म पर हस्ताक्षर करवाइए।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "workstudy.v.lecture",
+      "type": "word",
+      "text": "lecture",
+      "pos": "noun",
+      "gloss": "a talk given to students",
+      "meanings": {
+        "hi": "व्याख्यान, लेक्चर"
+      },
+      "examples": [
+        {
+          "text": "The lecture on marketing starts at nine.",
+          "meanings": {
+            "hi": "मार्केटिंग का लेक्चर नौ बजे शुरू होता है।"
+          }
+        },
+        {
+          "text": "I took notes during the whole lecture.",
+          "meanings": {
+            "hi": "मैंने पूरे लेक्चर में नोट्स बनाए।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "workstudy.v.admission",
+      "type": "word",
+      "text": "admission",
+      "pos": "noun",
+      "gloss": "being accepted into a college",
+      "meanings": {
+        "hi": "प्रवेश, दाख़िला"
+      },
+      "examples": [
+        {
+          "text": "She got admission to a good college in Delhi.",
+          "meanings": {
+            "hi": "उसे दिल्ली के एक अच्छे कॉलेज में दाख़िला मिल गया।"
+          }
+        },
+        {
+          "text": "The last date for admission is the tenth of June.",
+          "meanings": {
+            "hi": "दाख़िले की आख़िरी तारीख़ दस जून है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "workstudy.ph.tell_me",
+      "type": "phrase",
+      "text": "tell me about yourself",
+      "pos": "phrase",
+      "gloss": "a common opening request at interviews",
+      "meanings": {
+        "hi": "अपने बारे में बताइए"
+      },
+      "examples": [
+        {
+          "text": "The first question was easy: please tell me about yourself.",
+          "meanings": {
+            "hi": "पहला सवाल आसान था: कृपया अपने बारे में बताइए।"
+          }
+        },
+        {
+          "text": "Please tell me about yourself in one minute.",
+          "meanings": {
+            "hi": "कृपया एक मिनट में अपने बारे में बताइए।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "workstudy.ph.years_exp",
+      "type": "phrase",
+      "text": "I have two years of experience",
+      "pos": "phrase",
+      "gloss": "say how long you have worked",
+      "meanings": {
+        "hi": "मुझे दो साल का अनुभव है"
+      },
+      "examples": [
+        {
+          "text": "For the sales job, I have two years of experience in a mobile shop.",
+          "meanings": {
+            "hi": "सेल्स की नौकरी के लिए मुझे मोबाइल की दुकान में दो साल का अनुभव है।"
+          }
+        },
+        {
+          "text": "I have two years of experience, and I want to grow here.",
+          "meanings": {
+            "hi": "मुझे दो साल का अनुभव है और मैं यहाँ आगे बढ़ना चाहता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "workstudy.ph.biggest_strength",
+      "type": "phrase",
+      "text": "my biggest strength is",
+      "pos": "phrase",
+      "gloss": "start to say what you do best",
+      "meanings": {
+        "hi": "मेरी सबसे बड़ी ख़ूबी यह है"
+      },
+      "examples": [
+        {
+          "text": "The panel asked what I do best. I said my biggest strength is teamwork.",
+          "meanings": {
+            "hi": "पैनल ने पूछा कि मैं क्या सबसे अच्छा करता हूँ। मैंने कहा, मेरी सबसे बड़ी ख़ूबी टीमवर्क है।"
+          }
+        },
+        {
+          "text": "My biggest strength is that I listen carefully to customers.",
+          "meanings": {
+            "hi": "मेरी सबसे बड़ी ख़ूबी यह है कि मैं ग्राहकों की बात ध्यान से सुनता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "workstudy.ph.interested",
+      "type": "phrase",
+      "text": "I am interested in this position",
+      "pos": "phrase",
+      "gloss": "say that you want this job",
+      "meanings": {
+        "hi": "मुझे इस पद में रुचि है"
+      },
+      "examples": [
+        {
+          "text": "I saw your advertisement, and I am interested in this position.",
+          "meanings": {
+            "hi": "मैंने आपका विज्ञापन देखा और मुझे इस पद में रुचि है।"
+          }
+        },
+        {
+          "text": "I am interested in this position because it matches my studies.",
+          "meanings": {
+            "hi": "मुझे इस पद में रुचि है क्योंकि यह मेरी पढ़ाई से मेल खाता है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "workstudy.ph.want_job",
+      "type": "phrase",
+      "text": "I want this job because",
+      "pos": "phrase",
+      "gloss": "start to give your reason for applying",
+      "meanings": {
+        "hi": "मैं यह नौकरी इसलिए चाहता हूँ क्योंकि"
+      },
+      "examples": [
+        {
+          "text": "They asked why I applied. I said, I want this job because I enjoy helping people.",
+          "meanings": {
+            "hi": "उन्होंने पूछा कि मैंने आवेदन क्यों किया। मैंने कहा, मैं यह नौकरी इसलिए चाहता हूँ क्योंकि मुझे लोगों की मदद करना पसंद है।"
+          }
+        },
+        {
+          "text": "I want this job because it will help me learn new skills.",
+          "meanings": {
+            "hi": "मैं यह नौकरी इसलिए चाहता हूँ क्योंकि इससे मैं नई कुशलताएँ सीखूँगा।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "workstudy.ph.working_since",
+      "type": "phrase",
+      "text": "I have been working here since",
+      "pos": "phrase",
+      "gloss": "say when you started a job",
+      "meanings": {
+        "hi": "मैं तब से यहाँ काम कर रहा हूँ"
+      },
+      "examples": [
+        {
+          "text": "I joined this bank in 2021, so I have been working here since 2021.",
+          "meanings": {
+            "hi": "मैं 2021 में इस बैंक में आया था, तब से यहीं काम कर रहा हूँ।"
+          }
+        },
+        {
+          "text": "She has been working here since April.",
+          "meanings": {
+            "hi": "वह अप्रैल से यहाँ काम कर रही है।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "workstudy.ph.reschedule",
+      "type": "phrase",
+      "text": "Could we reschedule the meeting",
+      "pos": "phrase",
+      "gloss": "ask to change the meeting time",
+      "meanings": {
+        "hi": "क्या हम मीटिंग का समय बदल सकते हैं"
+      },
+      "examples": [
+        {
+          "text": "I am free only after five. Could we reschedule the meeting?",
+          "meanings": {
+            "hi": "मैं पाँच बजे के बाद ही ख़ाली हूँ। क्या हम मीटिंग का समय बदल सकते हैं?"
+          }
+        },
+        {
+          "text": "Could we reschedule the meeting for Thursday morning?",
+          "meanings": {
+            "hi": "क्या हम मीटिंग गुरुवार सुबह के लिए रख सकते हैं?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "workstudy.ph.send_update",
+      "type": "phrase",
+      "text": "I'll send you an update by",
+      "pos": "phrase",
+      "gloss": "promise to share news by a time",
+      "meanings": {
+        "hi": "मैं आपको ... तक अपडेट भेज दूँगा"
+      },
+      "examples": [
+        {
+          "text": "The report is not finished. I'll send you an update by tomorrow noon.",
+          "meanings": {
+            "hi": "रिपोर्ट अभी पूरी नहीं हुई। मैं आपको कल दोपहर तक अपडेट भेज दूँगा।"
+          }
+        },
+        {
+          "text": "I'll send you an update by five o'clock today.",
+          "meanings": {
+            "hi": "मैं आपको आज पाँच बजे तक अपडेट भेज दूँगा।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "workstudy.ph.extension",
+      "type": "phrase",
+      "text": "Could I have an extension",
+      "pos": "phrase",
+      "gloss": "ask for more time to finish",
+      "meanings": {
+        "hi": "क्या मुझे थोड़ा और समय मिल सकता है"
+      },
+      "examples": [
+        {
+          "text": "My laptop crashed yesterday. Could I have an extension until Monday?",
+          "meanings": {
+            "hi": "मेरा लैपटॉप कल बंद हो गया। क्या मुझे सोमवार तक का समय मिल सकता है?"
+          }
+        },
+        {
+          "text": "Could I have an extension for the assignment, please?",
+          "meanings": {
+            "hi": "क्या मुझे असाइनमेंट के लिए थोड़ा और समय मिल सकता है?"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "workstudy.ph.get_back",
+      "type": "phrase",
+      "text": "Let me check and get back to you",
+      "pos": "phrase",
+      "gloss": "promise to answer you later",
+      "meanings": {
+        "hi": "मैं देखकर आपको बताता हूँ"
+      },
+      "examples": [
+        {
+          "text": "I do not know the price now. Let me check and get back to you.",
+          "meanings": {
+            "hi": "मुझे अभी दाम नहीं पता। मैं देखकर आपको बताता हूँ।"
+          }
+        },
+        {
+          "text": "Let me check and get back to you after the meeting.",
+          "meanings": {
+            "hi": "मैं देखकर मीटिंग के बाद आपको बताता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "workstudy.ph.concern",
+      "type": "phrase",
+      "text": "I understand your concern",
+      "pos": "phrase",
+      "gloss": "show that you hear the customer's worry",
+      "meanings": {
+        "hi": "मैं आपकी चिंता समझता हूँ"
+      },
+      "examples": [
+        {
+          "text": "The customer was angry about the late delivery. I said, I understand your concern.",
+          "meanings": {
+            "hi": "ग्राहक देर से हुई डिलीवरी पर नाराज़ था। मैंने कहा, मैं आपकी चिंता समझता हूँ।"
+          }
+        },
+        {
+          "text": "I understand your concern, and I will look into it now.",
+          "meanings": {
+            "hi": "मैं आपकी चिंता समझता हूँ और अभी इसे देखता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "workstudy.ph.apologise_mistake",
+      "type": "phrase",
+      "text": "I apologise for the mistake",
+      "pos": "phrase",
+      "gloss": "say sorry for an error",
+      "meanings": {
+        "hi": "गलती के लिए माफ़ी चाहता हूँ"
+      },
+      "examples": [
+        {
+          "text": "The bill was wrong, so the cashier said, I apologise for the mistake.",
+          "meanings": {
+            "hi": "बिल गलत था, इसलिए कैशियर ने कहा, गलती के लिए माफ़ी चाहता हूँ।"
+          }
+        },
+        {
+          "text": "I apologise for the mistake in your order.",
+          "meanings": {
+            "hi": "आपके ऑर्डर में हुई गलती के लिए मैं माफ़ी चाहता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "workstudy.ph.help_today",
+      "type": "phrase",
+      "text": "How can I help you today",
+      "pos": "phrase",
+      "gloss": "ask what a customer needs",
+      "meanings": {
+        "hi": "मैं आपकी क्या मदद कर सकता हूँ"
+      },
+      "examples": [
+        {
+          "text": "A customer came to the counter, and the clerk asked, how can I help you today?",
+          "meanings": {
+            "hi": "एक ग्राहक काउंटर पर आया और क्लर्क ने पूछा, मैं आपकी क्या मदद कर सकता हूँ?"
+          }
+        },
+        {
+          "text": "Good morning! How can I help you today?",
+          "meanings": {
+            "hi": "सुप्रभात! मैं आपकी क्या मदद कर सकता हूँ?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "workstudy.ph.sort_out",
+      "type": "phrase",
+      "text": "I'll sort this out for you",
+      "pos": "phrase",
+      "gloss": "promise to fix a problem",
+      "meanings": {
+        "hi": "मैं इसे आपके लिए ठीक कर देता हूँ"
+      },
+      "examples": [
+        {
+          "text": "Your order has a wrong item? Don't worry. I'll sort this out for you.",
+          "meanings": {
+            "hi": "आपके ऑर्डर में गलत सामान आया है? चिंता मत कीजिए। मैं इसे ठीक कर देता हूँ।"
+          }
+        },
+        {
+          "text": "I'll sort this out for you before you leave the shop.",
+          "meanings": {
+            "hi": "आपके दुकान से निकलने से पहले मैं इसे ठीक कर दूँगा।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "workstudy.ph.send_details",
+      "type": "phrase",
+      "text": "Could you send me the details",
+      "pos": "phrase",
+      "gloss": "ask for information in writing",
+      "meanings": {
+        "hi": "क्या आप मुझे जानकारी भेज सकते हैं"
+      },
+      "examples": [
+        {
+          "text": "I want to join the course. Could you send me the details by email?",
+          "meanings": {
+            "hi": "मैं कोर्स में शामिल होना चाहता हूँ। क्या आप मुझे जानकारी ईमेल से भेज सकते हैं?"
+          }
+        },
+        {
+          "text": "Could you send me the details of the fees, please?",
+          "meanings": {
+            "hi": "क्या आप कृपया मुझे फ़ीस की जानकारी भेज सकते हैं?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "workstudy.ph.follow_up",
+      "type": "phrase",
+      "text": "I'll follow up with an email",
+      "pos": "phrase",
+      "gloss": "promise to write again later",
+      "meanings": {
+        "hi": "मैं बाद में ईमेल भेजकर बात आगे बढ़ाऊँगा"
+      },
+      "examples": [
+        {
+          "text": "We talked on the phone today. I'll follow up with an email tonight.",
+          "meanings": {
+            "hi": "आज हमारी फ़ोन पर बात हुई। मैं रात को ईमेल भेजूँगा।"
+          }
+        },
+        {
+          "text": "I'll follow up with an email after I speak to my team.",
+          "meanings": {
+            "hi": "अपनी टीम से बात करके मैं ईमेल भेजूँगा।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "workstudy.ph.responsible_for",
+      "type": "phrase",
+      "text": "I'm responsible for",
+      "pos": "phrase",
+      "gloss": "say what your job duty is",
+      "meanings": {
+        "hi": "मेरी ज़िम्मेदारी ... की है"
+      },
+      "examples": [
+        {
+          "text": "At the clinic, I'm responsible for patient files and appointments.",
+          "meanings": {
+            "hi": "क्लिनिक में मरीज़ों की फ़ाइलें और अपॉइंटमेंट मेरी ज़िम्मेदारी हैं।"
+          }
+        },
+        {
+          "text": "I'm responsible for training the new staff.",
+          "meanings": {
+            "hi": "नए स्टाफ़ को प्रशिक्षण देना मेरी ज़िम्मेदारी है।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "workstudy.ph.last_date",
+      "type": "phrase",
+      "text": "I would like to know the last date",
+      "pos": "phrase",
+      "gloss": "ask the final day to apply",
+      "meanings": {
+        "hi": "मैं आख़िरी तारीख़ जानना चाहूँगा"
+      },
+      "examples": [
+        {
+          "text": "Before I fill the form, I would like to know the last date to apply.",
+          "meanings": {
+            "hi": "फ़ॉर्म भरने से पहले मैं आवेदन की आख़िरी तारीख़ जानना चाहूँगा।"
+          }
+        },
+        {
+          "text": "I would like to know the last date for the fee payment.",
+          "meanings": {
+            "hi": "मैं फ़ीस जमा करने की आख़िरी तारीख़ जानना चाहूँगा।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    }
+  ],
+  "patterns": [
+    {
+      "id": "workstudy.p.present_perfect",
+      "title": {
+        "en": "Present perfect with for and since"
+      },
+      "formula": "have/has + past participle + for (time) / since (start)",
+      "explain": {
+        "en": "Use have/has + past participle for something that started in the past and is still true. Use \"for\" with a length of time and \"since\" with a starting point.",
+        "hi": "जो काम पहले शुरू हुआ और अब भी जारी है, उसके लिए have/has + क्रिया का तीसरा रूप लगाइए। समय की लंबाई के साथ \"for\" और शुरुआत के साथ \"since\" आता है।"
+      },
+      "examples": [
+        {
+          "text": "I have worked here for three years.",
+          "meanings": {
+            "hi": "मैं यहाँ तीन साल से काम कर रहा हूँ।"
+          }
+        },
+        {
+          "text": "She has been a nurse since 2019.",
+          "meanings": {
+            "hi": "वह 2019 से नर्स है।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.tense_mix"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I work here since 2021.",
+          "right": "I have worked here since 2021."
+        },
+        {
+          "wrong": "I am working here for two years.",
+          "right": "I have been working here for two years."
+        }
+      ]
+    },
+    {
+      "id": "workstudy.p.interview_answer",
+      "title": {
+        "en": "Interview answer: statement, reason, example"
+      },
+      "formula": "I am good at + noun. This is because + reason. For example, + short story.",
+      "explain": {
+        "en": "Give a short claim first, then a reason, then one real example. Use \"good at\" (not \"good in\") before a skill.",
+        "hi": "पहले छोटा दावा, फिर कारण, फिर एक सच्चा उदाहरण दीजिए। किसी हुनर से पहले \"good at\" लगाइए, \"good in\" नहीं।"
+      },
+      "examples": [
+        {
+          "text": "I am good at teamwork. For example, I led our college project group.",
+          "meanings": {
+            "hi": "मैं टीमवर्क में अच्छा हूँ। जैसे, मैंने अपने कॉलेज के प्रोजेक्ट ग्रुप का नेतृत्व किया।"
+          }
+        },
+        {
+          "text": "I work well under pressure because I plan my day.",
+          "meanings": {
+            "hi": "मैं दबाव में अच्छा काम करता हूँ क्योंकि मैं अपना दिन पहले से तय करता हूँ।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.prepositions"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I am good in communication.",
+          "right": "I am good at communication."
+        },
+        {
+          "wrong": "I am interested for this job.",
+          "right": "I am interested in this job."
+        }
+      ]
+    },
+    {
+      "id": "workstudy.p.past_simple_exp",
+      "title": {
+        "en": "Past simple for finished work experience"
+      },
+      "formula": "Subject + past verb + finished time",
+      "explain": {
+        "en": "For a job or project that is finished, use the past simple with a time like \"in 2020\" or \"last year\". Do not use have + past participle with a finished time.",
+        "hi": "ख़त्म हो चुके काम या प्रोजेक्ट के लिए past simple लगाइए, जैसे \"in 2020\" या \"last year\" के साथ। पूरे हो चुके समय के साथ have + तीसरा रूप मत लगाइए।"
+      },
+      "examples": [
+        {
+          "text": "I worked at a call centre in 2020.",
+          "meanings": {
+            "hi": "मैंने 2020 में एक कॉल सेंटर में काम किया।"
+          }
+        },
+        {
+          "text": "Last year I managed a team of four.",
+          "meanings": {
+            "hi": "पिछले साल मैंने चार लोगों की टीम सँभाली।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.past_simple"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "Last year I manage the shop.",
+          "right": "Last year I managed the shop."
+        },
+        {
+          "wrong": "I have worked there in 2019.",
+          "right": "I worked there in 2019."
+        }
+      ]
+    },
+    {
+      "id": "workstudy.p.polite_workplace",
+      "title": {
+        "en": "Polite requests at work"
+      },
+      "formula": "Could you / Would it be possible to + verb?",
+      "explain": {
+        "en": "Use \"Could you + verb\" for a request. Use \"Would it be possible to + verb\" when you ask for something bigger, like more time.",
+        "hi": "सामान्य निवेदन के लिए \"Could you + क्रिया\" लगाइए। ज़्यादा बड़ी माँग, जैसे और समय, के लिए \"Would it be possible to + क्रिया\" लगाइए।"
+      },
+      "examples": [
+        {
+          "text": "Could you send me the file today?",
+          "meanings": {
+            "hi": "क्या आप आज मुझे फ़ाइल भेज सकते हैं?"
+          }
+        },
+        {
+          "text": "Would it be possible to move the meeting to Friday?",
+          "meanings": {
+            "hi": "क्या मीटिंग शुक्रवार को रखना संभव होगा?"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.modal"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "Would it be possible moving the meeting?",
+          "right": "Would it be possible to move the meeting?"
+        },
+        {
+          "wrong": "Could you to send the file?",
+          "right": "Could you send the file?"
+        }
+      ]
+    },
+    {
+      "id": "workstudy.p.offer_promise",
+      "title": {
+        "en": "Offers and promises: I'll and Let me"
+      },
+      "formula": "I'll + verb / Let me + verb",
+      "explain": {
+        "en": "Use \"I'll + verb\" for a promise you decide now. Use \"Let me + verb\" to offer help. Both are followed by a plain verb, never \"to\".",
+        "hi": "अभी लिया गया वादा बताने के लिए \"I'll + क्रिया\" लगाइए। मदद की पेशकश के लिए \"Let me + क्रिया\" लगाइए। दोनों के बाद सादी क्रिया आती है, \"to\" नहीं।"
+      },
+      "examples": [
+        {
+          "text": "I'll call you back in ten minutes.",
+          "meanings": {
+            "hi": "मैं दस मिनट में आपको वापस फ़ोन करता हूँ।"
+          }
+        },
+        {
+          "text": "Let me check the order for you.",
+          "meanings": {
+            "hi": "मैं आपके लिए ऑर्डर देखता हूँ।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.modal"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I will to send it.",
+          "right": "I'll send it."
+        },
+        {
+          "wrong": "Let me to check.",
+          "right": "Let me check."
+        }
+      ]
+    }
+  ],
+  "listening": [
+    {
+      "id": "workstudy.l.interview_opening",
+      "title": {
+        "en": "The start of a job interview"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Good morning, Priya. Please sit down. Tell me about yourself."
+        },
+        {
+          "speaker": "B",
+          "text": "Good morning. I finished my B.Com last year, and I did a two-month internship at a bank."
+        },
+        {
+          "speaker": "A",
+          "text": "What is your biggest strength?"
+        },
+        {
+          "speaker": "B",
+          "text": "I stay calm with customers. For example, once a customer shouted at me, and I solved his problem in ten minutes."
+        },
+        {
+          "speaker": "A",
+          "text": "Good. And a weakness?"
+        },
+        {
+          "speaker": "B",
+          "text": "I get nervous when I speak in front of many people, so I practise with my friends every week."
+        },
+        {
+          "speaker": "A",
+          "text": "Thank you. Why do you want this job?"
+        },
+        {
+          "speaker": "B",
+          "text": "I want this job because I enjoy helping people, and I want to learn banking."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "workstudy.l.interview_opening.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "What did Priya study?"
+          },
+          "options": [
+            "Commerce",
+            "Medicine",
+            "Law"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "workstudy.l.interview_opening.q2",
+          "type": "tf",
+          "tier": "core",
+          "prompt": {
+            "en": "Priya says her weakness is speaking to large groups."
+          },
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "workstudy.l.interview_opening.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "How is she trying to improve her weakness?"
+          },
+          "options": [
+            "She practises with friends every week.",
+            "She takes a long holiday.",
+            "She avoids meetings."
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "workstudy.l.college_office",
+      "title": {
+        "en": "At the college office"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Excuse me, I would like to know the last date for admission to the B.Sc course."
+        },
+        {
+          "speaker": "B",
+          "text": "The last date is the tenth of June. Have you filled the online form?"
+        },
+        {
+          "speaker": "A",
+          "text": "Not yet. Could you tell me what documents I need?"
+        },
+        {
+          "speaker": "B",
+          "text": "You need your marksheet, two photos and your ID card."
+        },
+        {
+          "speaker": "A",
+          "text": "Do I have to pay the fee today?"
+        },
+        {
+          "speaker": "B",
+          "text": "No, you can pay within five days, by UPI or at the cash counter."
+        },
+        {
+          "speaker": "A",
+          "text": "Thank you. And is there a lecture on Saturday?"
+        },
+        {
+          "speaker": "B",
+          "text": "No, the college is closed on Saturday. Please come on Monday."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "workstudy.l.college_office.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "What is the last date for admission?"
+          },
+          "options": [
+            "10 June",
+            "5 June",
+            "20 June"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "workstudy.l.college_office.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "Which document is NOT mentioned?"
+          },
+          "options": [
+            "A bank passbook",
+            "A marksheet",
+            "Two photos"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "workstudy.l.college_office.q3",
+          "type": "gist",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What does the clerk say about the fee?"
+          },
+          "options": [
+            "It can be paid within five days.",
+            "It must be paid today.",
+            "There is no fee."
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "workstudy.l.team_meeting",
+      "title": {
+        "en": "Moving a team meeting"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Hi Anil, could we reschedule tomorrow's meeting? I have a client call at three."
+        },
+        {
+          "speaker": "B",
+          "text": "Sure. When are you free?"
+        },
+        {
+          "speaker": "A",
+          "text": "I am free after five, or on Thursday morning."
+        },
+        {
+          "speaker": "B",
+          "text": "Thursday morning is better. Let us say ten o'clock."
+        },
+        {
+          "speaker": "A",
+          "text": "Great. Shall I send the invitation?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, and please send me the schedule for the week as well."
+        },
+        {
+          "speaker": "A",
+          "text": "Of course. I'll send you an update by tonight."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "workstudy.l.team_meeting.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Why does she want to move the meeting?"
+          },
+          "options": [
+            "She has a client call.",
+            "She is ill.",
+            "She is on leave."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "workstudy.l.team_meeting.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What time is the new meeting?"
+          },
+          "options": [
+            "Thursday at 10",
+            "Tomorrow at 3",
+            "Thursday at 5"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "workstudy.l.team_meeting.q3",
+          "type": "tf",
+          "tier": "stretch",
+          "prompt": {
+            "en": "Anil asks her to send the weekly schedule."
+          },
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "workstudy.l.angry_customer",
+      "title": {
+        "en": "A customer calls with a complaint"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Hello, I ordered a phone cover three days ago, and I got a wrong colour."
+        },
+        {
+          "speaker": "B",
+          "text": "Good afternoon. I understand your concern, and I apologise for the mistake. May I have your order number?"
+        },
+        {
+          "speaker": "A",
+          "text": "It is 4471. This is the second time this has happened."
+        },
+        {
+          "speaker": "B",
+          "text": "I'm sorry about that. I'll sort this out for you. Would you like a new cover or a full refund?"
+        },
+        {
+          "speaker": "A",
+          "text": "A new cover, please, but I need it before Saturday."
+        },
+        {
+          "speaker": "B",
+          "text": "I will send it by express delivery, and I'll follow up with a message once it leaves our shop."
+        },
+        {
+          "speaker": "A",
+          "text": "Thank you. Please do not make me call again."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "workstudy.l.angry_customer.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "What is wrong with the order?"
+          },
+          "options": [
+            "The colour is wrong.",
+            "It never arrived.",
+            "It is broken."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "workstudy.l.angry_customer.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What does the customer choose?"
+          },
+          "options": [
+            "A new cover",
+            "A full refund",
+            "A discount"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "workstudy.l.angry_customer.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What will the agent do after the cover leaves the shop?"
+          },
+          "options": [
+            "Send a follow-up message",
+            "Call the manager",
+            "Close the order"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "workstudy.l.second_interview",
+      "title": {
+        "en": "An interview about experience"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "You have been working at a mobile shop since 2022, correct?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes. I have worked there for three years. I'm responsible for sales and customer queries."
+        },
+        {
+          "speaker": "A",
+          "text": "What did you do before that?"
+        },
+        {
+          "speaker": "B",
+          "text": "Before that, I studied. In 2021 I did a computer course and a short internship."
+        },
+        {
+          "speaker": "A",
+          "text": "Why do you want to leave your current job?"
+        },
+        {
+          "speaker": "B",
+          "text": "I want to grow. I have learned a lot, but I want more responsibility, and this position is a good step."
+        },
+        {
+          "speaker": "A",
+          "text": "What salary do you expect?"
+        },
+        {
+          "speaker": "B",
+          "text": "I expect a fair salary for my experience, and I am open to discuss it."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "workstudy.l.second_interview.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "How long has he worked at the shop?"
+          },
+          "options": [
+            "Three years",
+            "Three months",
+            "Ten years"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "workstudy.l.second_interview.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "Why does he want a new job?"
+          },
+          "options": [
+            "He wants more responsibility.",
+            "He dislikes his colleagues.",
+            "He wants a holiday."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "workstudy.l.second_interview.q3",
+          "type": "tf",
+          "tier": "stretch",
+          "prompt": {
+            "en": "He gives an exact salary figure."
+          },
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "workstudy.l.extension_request",
+      "title": {
+        "en": "Asking a manager for more time"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Madam, could I have an extension for the sales report?"
+        },
+        {
+          "speaker": "B",
+          "text": "What is the problem, Rohit?"
+        },
+        {
+          "speaker": "A",
+          "text": "Two branches sent their numbers late, so I cannot finish today."
+        },
+        {
+          "speaker": "B",
+          "text": "When will you get the numbers?"
+        },
+        {
+          "speaker": "A",
+          "text": "By tomorrow noon. I'll finish the report by evening."
+        },
+        {
+          "speaker": "B",
+          "text": "Alright. Please send me a short update tomorrow at noon, and the deadline is moved to six."
+        },
+        {
+          "speaker": "A",
+          "text": "Thank you, Madam. I'll send the update on time."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "workstudy.l.extension_request.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "What does Rohit ask for?"
+          },
+          "options": [
+            "More time",
+            "A holiday",
+            "A higher salary"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "workstudy.l.extension_request.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "Why is the report late?"
+          },
+          "options": [
+            "Two branches sent numbers late.",
+            "His laptop is broken.",
+            "He is ill."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "workstudy.l.extension_request.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What is the new deadline?"
+          },
+          "options": [
+            "Tomorrow at six",
+            "Today at six",
+            "Tomorrow at noon"
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "workstudy.s.intro_interview",
+      "tier": "support",
+      "prompt": {
+        "en": "You are at a job interview. The interviewer says, \"Tell me about yourself.\" Answer in four or five short sentences."
+      },
+      "frames": [
+        "My name is ___ and I studied ___.",
+        "My biggest strength is ___."
+      ],
+      "targetItemIds": [
+        "workstudy.ph.tell_me",
+        "workstudy.ph.biggest_strength",
+        "workstudy.v.qualification"
+      ],
+      "targetPatternIds": [
+        "workstudy.p.interview_answer"
+      ],
+      "expectedTurns": 3,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "workstudy.s.ask_college_office",
+      "tier": "support",
+      "prompt": {
+        "en": "You are at the college office. Ask for the last date for admission and the documents you need."
+      },
+      "frames": [
+        "I would like to know ___.",
+        "What documents ___?"
+      ],
+      "targetItemIds": [
+        "workstudy.ph.last_date",
+        "workstudy.v.admission"
+      ],
+      "targetPatternIds": [
+        "workstudy.p.polite_workplace"
+      ],
+      "expectedTurns": 3,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "workstudy.s.work_history",
+      "tier": "core",
+      "prompt": {
+        "en": "Describe your work or study experience: what you did, how long you have done it, and what you are responsible for."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "workstudy.ph.years_exp",
+        "workstudy.ph.working_since",
+        "workstudy.ph.responsible_for"
+      ],
+      "targetPatternIds": [
+        "workstudy.p.present_perfect",
+        "workstudy.p.past_simple_exp"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "workstudy.s.why_this_job",
+      "tier": "core",
+      "prompt": {
+        "en": "Explain why you want this job and give one reason, one strength and one example from your life."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "workstudy.ph.want_job",
+        "workstudy.ph.interested",
+        "workstudy.v.strength"
+      ],
+      "targetPatternIds": [
+        "workstudy.p.interview_answer"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "workstudy.s.reschedule_call",
+      "tier": "core",
+      "prompt": {
+        "en": "Phone a colleague. Ask to change tomorrow's meeting, suggest a new time and promise to send an update."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "workstudy.ph.reschedule",
+        "workstudy.ph.send_update",
+        "workstudy.v.schedule"
+      ],
+      "targetPatternIds": [
+        "workstudy.p.polite_workplace",
+        "workstudy.p.offer_promise"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "workstudy.s.weakness_answer",
+      "tier": "stretch",
+      "prompt": {
+        "en": "The interviewer asks about your weakness. Answer honestly, say what you are doing to improve, and give an example."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "workstudy.v.weakness",
+        "workstudy.v.improve"
+      ],
+      "targetPatternIds": [
+        "workstudy.p.interview_answer"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "workstudy.s.handle_complaint",
+      "tier": "stretch",
+      "prompt": {
+        "en": "A customer is angry about a late order. Show you understand, apologise, offer two solutions and promise a follow-up."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "workstudy.ph.concern",
+        "workstudy.ph.apologise_mistake",
+        "workstudy.ph.sort_out",
+        "workstudy.ph.follow_up"
+      ],
+      "targetPatternIds": [
+        "workstudy.p.offer_promise"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "workstudy.s.ask_extension",
+      "tier": "stretch",
+      "prompt": {
+        "en": "Your supervisor expects a report today, but you need more time. Explain why, ask for an extension and offer an update."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "workstudy.ph.extension",
+        "workstudy.v.deadline",
+        "workstudy.v.update",
+        "workstudy.v.supervisor"
+      ],
+      "targetPatternIds": [
+        "workstudy.p.polite_workplace",
+        "workstudy.p.offer_promise"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "workstudy.s.internship_story",
+      "tier": "core",
+      "prompt": {
+        "en": "Tell the interviewer about an internship, college project or part-time job. What did you do and what did you learn?"
+      },
+      "frames": [],
+      "targetItemIds": [
+        "workstudy.v.internship",
+        "workstudy.v.assignment"
+      ],
+      "targetPatternIds": [
+        "workstudy.p.past_simple_exp"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    }
+  ],
+  "roleplays": [
+    {
+      "id": "workstudy.r.job_interview",
+      "title": {
+        "en": "A job interview at a small company"
+      },
+      "aiRole": "interviewer",
+      "learnerRole": "candidate",
+      "situation": {
+        "en": "You are at an interview for an office assistant job. Answer questions about yourself, your experience and why you want the job.",
+        "hi": "आप ऑफ़िस असिस्टेंट की नौकरी के इंटरव्यू में हैं। अपने बारे में, अपने अनुभव के बारे में और नौकरी चाहने के कारण के बारे में जवाब दीजिए।"
+      },
+      "goalTags": [
+        "work",
+        "confidence"
+      ],
+      "openingLine": "Good morning. Please sit down. Tell me about yourself.",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The interviewer asks about a gap in your work history."
+          }
+        }
+      },
+      "objectives": [
+        "give a short introduction",
+        "say a strength with an example",
+        "explain why you want the job"
+      ]
+    },
+    {
+      "id": "workstudy.r.college_office",
+      "title": {
+        "en": "Admission at the college office"
+      },
+      "aiRole": "office clerk",
+      "learnerRole": "student",
+      "situation": {
+        "en": "You want admission to a course. Ask about the last date, documents and fees.",
+        "hi": "आपको किसी कोर्स में दाख़िला लेना है। आख़िरी तारीख़, दस्तावेज़ और फ़ीस के बारे में पूछिए।"
+      },
+      "goalTags": [
+        "study",
+        "daily"
+      ],
+      "openingLine": "Yes, how can I help you today?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "You forgot one document, and the clerk says the office closes in ten minutes."
+          }
+        }
+      },
+      "objectives": [
+        "ask the last date to apply",
+        "ask which documents you need",
+        "ask how to pay the fee"
+      ]
+    },
+    {
+      "id": "workstudy.r.team_meeting_move",
+      "title": {
+        "en": "Changing a meeting time"
+      },
+      "aiRole": "team colleague",
+      "learnerRole": "team member",
+      "situation": {
+        "en": "You cannot attend tomorrow's team meeting. Politely ask to change it and agree on a new time.",
+        "hi": "आप कल की टीम मीटिंग में नहीं आ सकते। विनम्रता से उसे बदलने को कहिए और नया समय तय कीजिए।"
+      },
+      "goalTags": [
+        "work"
+      ],
+      "openingLine": "Hi, you wanted to talk about tomorrow's meeting?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The new time clashes with your colleague's class, so you must suggest another time."
+          }
+        }
+      },
+      "objectives": [
+        "explain why you cannot attend",
+        "suggest a new time",
+        "promise to send an update"
+      ]
+    },
+    {
+      "id": "workstudy.r.customer_complaint",
+      "title": {
+        "en": "Handling a customer complaint"
+      },
+      "aiRole": "unhappy customer",
+      "learnerRole": "shop or bank staff member",
+      "situation": {
+        "en": "A customer is unhappy about a mistake in an order or a bill. Listen, apologise and solve the problem.",
+        "hi": "किसी ऑर्डर या बिल में हुई गलती से ग्राहक नाराज़ है। उसकी बात सुनिए, माफ़ी माँगिए और समस्या हल कीजिए।"
+      },
+      "goalTags": [
+        "work",
+        "daily"
+      ],
+      "openingLine": "This is the second time you have made a mistake with my bill!",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The customer asks for the manager and a written promise."
+          }
+        }
+      },
+      "objectives": [
+        "show you understand the concern",
+        "apologise and offer a solution",
+        "promise a follow-up"
+      ]
+    },
+    {
+      "id": "workstudy.r.ask_supervisor_time",
+      "title": {
+        "en": "Asking your supervisor for more time"
+      },
+      "aiRole": "supervisor",
+      "learnerRole": "employee",
+      "situation": {
+        "en": "You cannot finish an important report by the deadline. Explain the reason and ask for an extension.",
+        "hi": "आप एक ज़रूरी रिपोर्ट समय-सीमा तक पूरी नहीं कर सकते। कारण बताइए और और समय माँगिए।"
+      },
+      "goalTags": [
+        "work",
+        "confidence"
+      ],
+      "openingLine": "You wanted to see me. Is it about the report?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The supervisor says the client needs the report today and asks for a smaller version."
+          }
+        }
+      },
+      "objectives": [
+        "explain the reason clearly",
+        "ask for an extension politely",
+        "offer an update and a new date"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "workstudy.x.vs1",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.interview"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"interview\"."
+      },
+      "options": [
+        "something you do very well",
+        "a gathering to discuss work",
+        "a statement that you are not happy",
+        "a formal meeting to test a candidate"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"interview\" means a formal meeting to test a candidate.",
+        "hi": "\"interview\" का मतलब है साक्षात्कार, इंटरव्यू।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "workstudy.x.vc2",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.interview"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "My ___ is at ten tomorrow morning.",
+      "options": [
+        "receipt",
+        "salary",
+        "interview",
+        "invoice"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: My interview is at ten tomorrow morning.",
+        "hi": "मेरा इंटरव्यू कल सुबह दस बजे है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "workstudy.x.vs3",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.interview"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "before",
+        "but",
+        "felt",
+        "it",
+        "went",
+        "interview,",
+        "I",
+        "the",
+        "nervous",
+        "well."
+      ],
+      "answer": [
+        6,
+        2,
+        8,
+        0,
+        7,
+        5,
+        1,
+        3,
+        4,
+        9
+      ],
+      "explain": {
+        "en": "Correct sentence: I felt nervous before the interview, but it went well.",
+        "hi": "इंटरव्यू से पहले मैं घबराया हुआ था, पर वह अच्छा रहा।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "workstudy.x.vs4",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.experience"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"experience\"."
+      },
+      "options": [
+        "knowledge you get from doing a job",
+        "something you are not yet good at",
+        "a plan with dates and times",
+        "an answer to a problem"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"experience\" means knowledge you get from doing a job.",
+        "hi": "\"experience\" का मतलब है अनुभव।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vc5",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.experience"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I have three years of ___ in customer support.",
+      "options": [
+        "expensive",
+        "experiment",
+        "expression",
+        "experience"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: I have three years of experience in customer support.",
+        "hi": "मुझे कस्टमर सपोर्ट में तीन साल का अनुभव है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs6",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.experience"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "but",
+        "learns",
+        "fast.",
+        "work",
+        "has",
+        "she",
+        "little",
+        "She",
+        "very",
+        "history,"
+      ],
+      "answer": [
+        7,
+        4,
+        6,
+        3,
+        9,
+        0,
+        5,
+        1,
+        8,
+        2
+      ],
+      "explain": {
+        "en": "Correct sentence: She has little work history, but she learns very fast.",
+        "hi": "उसका काम का अनुभव कम है, पर वह बहुत जल्दी सीखती है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs7",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.qualification"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"qualification\"."
+      },
+      "options": [
+        "a person who applies for a job",
+        "a degree or course needed for a job",
+        "the last time to finish something",
+        "a duty that you must do"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"qualification\" means a degree or course needed for a job.",
+        "hi": "\"qualification\" का मतलब है योग्यता।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vc8",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.qualification"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "My ___ is a B.Com degree from Pune.",
+      "options": [
+        "qualification",
+        "quotation",
+        "quantity",
+        "question"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: My qualification is a B.Com degree from Pune.",
+        "hi": "मेरी योग्यता पुणे से बी.कॉम की डिग्री है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs9",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.qualification"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "nursing.",
+        "main",
+        "a",
+        "diploma",
+        "in",
+        "qualification",
+        "is",
+        "Her"
+      ],
+      "answer": [
+        7,
+        1,
+        5,
+        6,
+        2,
+        3,
+        4,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: Her main qualification is a diploma in nursing.",
+        "hi": "उसकी मुख्य योग्यता नर्सिंग का डिप्लोमा है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs10",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.strength"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"strength\"."
+      },
+      "options": [
+        "money paid every month for work",
+        "something you do very well",
+        "a person you work with",
+        "a person who buys or uses a service"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"strength\" means something you do very well.",
+        "hi": "\"strength\" का मतलब है ताक़त, ख़ूबी।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vc11",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.strength"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "My ___ is that I stay calm under pressure.",
+      "options": [
+        "street",
+        "strip",
+        "strength",
+        "stream"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: My strength is that I stay calm under pressure.",
+        "hi": "मेरी ख़ूबी यह है कि मैं दबाव में शांत रहता हूँ।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs12",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.strength"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "teamwork,",
+        "and",
+        "with",
+        "everyone",
+        "biggest",
+        "working",
+        "strength",
+        "her.",
+        "likes",
+        "is",
+        "Her"
+      ],
+      "answer": [
+        10,
+        4,
+        6,
+        9,
+        0,
+        1,
+        3,
+        8,
+        5,
+        2,
+        7
+      ],
+      "explain": {
+        "en": "Correct sentence: Her biggest strength is teamwork, and everyone likes working with her.",
+        "hi": "उसकी सबसे बड़ी ख़ूबी टीमवर्क है और सब उसके साथ काम करना पसंद करते हैं।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs13",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.weakness"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"weakness\"."
+      },
+      "options": [
+        "something you are not yet good at",
+        "a gathering to discuss work",
+        "a statement that you are not happy",
+        "a short job to learn skills"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"weakness\" means something you are not yet good at.",
+        "hi": "\"weakness\" का मतलब है कमज़ोरी।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vc14",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.weakness"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "My ___ is public speaking, so I practise every day.",
+      "options": [
+        "weather",
+        "weakness",
+        "weekend",
+        "wealth"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: My weakness is public speaking, so I practise every day.",
+        "hi": "मेरी कमज़ोरी सबके सामने बोलना है, इसलिए मैं रोज़ अभ्यास करता हूँ।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs15",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.weakness"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "his",
+        "the",
+        "panel",
+        "He",
+        "weakness.",
+        "about",
+        "told",
+        "honestly"
+      ],
+      "answer": [
+        3,
+        6,
+        1,
+        2,
+        7,
+        5,
+        0,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: He told the panel honestly about his weakness.",
+        "hi": "उसने पैनल को अपनी कमज़ोरी के बारे में ईमानदारी से बताया।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs16",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.deadline"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"deadline\"."
+      },
+      "options": [
+        "a plan with dates and times",
+        "an answer to a problem",
+        "the latest news about your work",
+        "the last time to finish something"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"deadline\" means the last time to finish something.",
+        "hi": "\"deadline\" का मतलब है समय-सीमा, आख़िरी तारीख़।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vc17",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.deadline"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The ___ for the project is Friday evening.",
+      "options": [
+        "deadline",
+        "deadly",
+        "decline",
+        "dialogue"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: The deadline for the project is Friday evening.",
+        "hi": "प्रोजेक्ट की समय-सीमा शुक्रवार शाम है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs18",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.deadline"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "the",
+        "was",
+        "We",
+        "file",
+        "not",
+        "deadline",
+        "missed",
+        "because",
+        "the",
+        "ready."
+      ],
+      "answer": [
+        2,
+        6,
+        0,
+        5,
+        7,
+        8,
+        3,
+        1,
+        4,
+        9
+      ],
+      "explain": {
+        "en": "Correct sentence: We missed the deadline because the file was not ready.",
+        "hi": "फ़ाइल तैयार नहीं थी, इसलिए हम समय-सीमा चूक गए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs19",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.colleague"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"colleague\"."
+      },
+      "options": [
+        "a person who applies for a job",
+        "to give work to someone to check",
+        "a person you work with",
+        "a duty that you must do"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"colleague\" means a person you work with.",
+        "hi": "\"colleague\" का मतलब है सहकर्मी।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vc20",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.colleague"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "My ___ shares her tiffin with me every day.",
+      "options": [
+        "collar",
+        "column",
+        "colleague",
+        "college"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: My colleague shares her tiffin with me every day.",
+        "hi": "मेरी सहकर्मी रोज़ मेरे साथ अपना टिफ़िन बाँटती है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs21",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.colleague"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "a",
+        "asked",
+        "I",
+        "report",
+        "it.",
+        "my",
+        "before",
+        "sending",
+        "coworker",
+        "check",
+        "to"
+      ],
+      "answer": [
+        2,
+        1,
+        0,
+        8,
+        10,
+        9,
+        5,
+        3,
+        6,
+        7,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: I asked a coworker to check my report before sending it.",
+        "hi": "मैंने भेजने से पहले एक सहकर्मी से अपनी रिपोर्ट देखने को कहा।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs22",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.meeting"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"meeting\"."
+      },
+      "options": [
+        "a gathering to discuss work",
+        "a person who buys or uses a service",
+        "money paid every month for work",
+        "to be present at an event"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"meeting\" means a gathering to discuss work.",
+        "hi": "\"meeting\" का मतलब है बैठक, मीटिंग।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "workstudy.x.vc23",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.meeting"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "We have a team ___ at eleven every Monday.",
+      "options": [
+        "uniform",
+        "parcel",
+        "ticket",
+        "meeting"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: We have a team meeting at eleven every Monday.",
+        "hi": "हमारी टीम मीटिंग हर सोमवार ग्यारह बजे होती है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "workstudy.x.vs24",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.meeting"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "all",
+        "we",
+        "had",
+        "early,",
+        "meeting",
+        "finished",
+        "The",
+        "so",
+        "chai."
+      ],
+      "answer": [
+        6,
+        4,
+        5,
+        3,
+        7,
+        1,
+        0,
+        2,
+        8
+      ],
+      "explain": {
+        "en": "Correct sentence: The meeting finished early, so we all had chai.",
+        "hi": "मीटिंग जल्दी ख़त्म हो गई, तो हम सबने चाय पी।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "workstudy.x.vs25",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.schedule"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"schedule\"."
+      },
+      "options": [
+        "to deal with something",
+        "a plan with dates and times",
+        "a statement that you are not happy",
+        "a short job to learn skills"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"schedule\" means a plan with dates and times.",
+        "hi": "\"schedule\" का मतलब है समय-सारणी, कार्यक्रम।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vc26",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.schedule"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Please check the ___ before you book the room.",
+      "options": [
+        "schedule",
+        "scholar",
+        "school",
+        "scarf"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: Please check the schedule before you book the room.",
+        "hi": "कमरा बुक करने से पहले कृपया समय-सारणी देख लीजिए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs27",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.schedule"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "is",
+        "schedule",
+        "we",
+        "full",
+        "so",
+        "meet",
+        "My",
+        "can",
+        "week,",
+        "this",
+        "Monday?",
+        "on"
+      ],
+      "answer": [
+        6,
+        1,
+        0,
+        3,
+        9,
+        8,
+        4,
+        7,
+        2,
+        5,
+        11,
+        10
+      ],
+      "explain": {
+        "en": "Correct sentence: My schedule is full this week, so can we meet on Monday?",
+        "hi": "इस हफ़्ते मेरा कार्यक्रम भरा है, तो क्या हम सोमवार को मिल सकते हैं?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs28",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.responsibility"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"responsibility\"."
+      },
+      "options": [
+        "the latest news about your work",
+        "to become or make better",
+        "a duty that you must do",
+        "an answer to a problem"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"responsibility\" means a duty that you must do.",
+        "hi": "\"responsibility\" का मतलब है ज़िम्मेदारी।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.vc29",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.responsibility"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Taking care of the cash counter is my ___.",
+      "options": [
+        "resident",
+        "responsibility",
+        "responsive",
+        "research"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: Taking care of the cash counter is my responsibility.",
+        "hi": "कैश काउंटर सँभालना मेरी ज़िम्मेदारी है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.vs30",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.responsibility"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "responsibility.",
+        "A",
+        "often",
+        "new",
+        "job",
+        "new",
+        "brings"
+      ],
+      "answer": [
+        1,
+        5,
+        4,
+        2,
+        6,
+        3,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: A new job often brings new responsibility.",
+        "hi": "नई नौकरी अक्सर नई ज़िम्मेदारी लाती है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.vs31",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.customer"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"customer\"."
+      },
+      "options": [
+        "a person who buys or uses a service",
+        "a person who applies for a job",
+        "to give work to someone to check",
+        "a piece of work given to students"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"customer\" means a person who buys or uses a service.",
+        "hi": "\"customer\" का मतलब है ग्राहक।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "workstudy.x.vc32",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.customer"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The ___ wants to return the shirt.",
+      "options": [
+        "customs",
+        "customer",
+        "costume",
+        "custom"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: The customer wants to return the shirt.",
+        "hi": "ग्राहक यह कमीज़ लौटाना चाहता है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "workstudy.x.vs33",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.customer"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "again.",
+        "customer",
+        "to",
+        "back",
+        "shop",
+        "will",
+        "the",
+        "come",
+        "A",
+        "happy"
+      ],
+      "answer": [
+        8,
+        9,
+        1,
+        5,
+        7,
+        3,
+        2,
+        6,
+        4,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: A happy customer will come back to the shop again.",
+        "hi": "ख़ुश ग्राहक दुकान पर फिर आएगा।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "workstudy.x.vs34",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.complaint"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"complaint\"."
+      },
+      "options": [
+        "money paid every month for work",
+        "to be present at an event",
+        "a person who manages your work",
+        "a statement that you are not happy"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"complaint\" means a statement that you are not happy.",
+        "hi": "\"complaint\" का मतलब है शिकायत।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vc35",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.complaint"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "She made a ___ about the slow service.",
+      "options": [
+        "complaint",
+        "compliment",
+        "computer",
+        "competition"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: She made a complaint about the slow service.",
+        "hi": "उसने धीमी सेवा की शिकायत की।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs36",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.complaint"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "the",
+        "today.",
+        "complaints",
+        "We",
+        "five",
+        "about",
+        "lift",
+        "received"
+      ],
+      "answer": [
+        3,
+        7,
+        4,
+        2,
+        5,
+        0,
+        6,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: We received five complaints about the lift today.",
+        "hi": "आज हमें लिफ़्ट के बारे में पाँच शिकायतें मिलीं।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs37",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.solution"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"solution\"."
+      },
+      "options": [
+        "to deal with something",
+        "a talk given to students",
+        "an answer to a problem",
+        "a short job to learn skills"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"solution\" means an answer to a problem.",
+        "hi": "\"solution\" का मतलब है समाधान, हल।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vc38",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.solution"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "We need a quick ___ to this billing problem.",
+      "options": [
+        "salary",
+        "station",
+        "situation",
+        "solution"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: We need a quick solution to this billing problem.",
+        "hi": "हमें इस बिलिंग समस्या का जल्दी हल चाहिए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs39",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.solution"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "in",
+        "found",
+        "manager",
+        "ten",
+        "minutes.",
+        "a",
+        "fix",
+        "The",
+        "simple"
+      ],
+      "answer": [
+        7,
+        2,
+        1,
+        5,
+        8,
+        6,
+        0,
+        3,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: The manager found a simple fix in ten minutes.",
+        "hi": "मैनेजर ने दस मिनट में एक आसान हल निकाल लिया।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs40",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.candidate"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"candidate\"."
+      },
+      "options": [
+        "a person who applies for a job",
+        "the latest news about your work",
+        "to become or make better",
+        "being accepted into a college"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"candidate\" means a person who applies for a job.",
+        "hi": "\"candidate\" का मतलब है उम्मीदवार।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vc41",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.candidate"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The best ___ will get a call tomorrow.",
+      "options": [
+        "calendar",
+        "candle",
+        "canteen",
+        "candidate"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: The best candidate will get a call tomorrow.",
+        "hi": "सबसे अच्छे उम्मीदवार को कल फ़ोन आएगा।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs42",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.candidate"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "interview",
+        "candidates",
+        "the",
+        "on",
+        "Six",
+        "came",
+        "for",
+        "Saturday."
+      ],
+      "answer": [
+        4,
+        1,
+        5,
+        6,
+        2,
+        0,
+        3,
+        7
+      ],
+      "explain": {
+        "en": "Correct sentence: Six candidates came for the interview on Saturday.",
+        "hi": "शनिवार को इंटरव्यू के लिए छह उम्मीदवार आए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs43",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.salary"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"salary\"."
+      },
+      "options": [
+        "a common opening request at interviews",
+        "money paid every month for work",
+        "to give work to someone to check",
+        "a piece of work given to students"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"salary\" means money paid every month for work.",
+        "hi": "\"salary\" का मतलब है वेतन, तनख़्वाह।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "workstudy.x.vc44",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.salary"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "My ___ comes into my account on the last day.",
+      "options": [
+        "salary",
+        "celery",
+        "sailor",
+        "salon"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: My salary comes into my account on the last day.",
+        "hi": "मेरी तनख़्वाह महीने के आख़िरी दिन खाते में आती है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "workstudy.x.vs45",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.salary"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "about",
+        "the",
+        "the",
+        "the",
+        "pay",
+        "of",
+        "at",
+        "asked",
+        "end",
+        "interview.",
+        "He"
+      ],
+      "answer": [
+        10,
+        7,
+        0,
+        1,
+        4,
+        6,
+        2,
+        8,
+        5,
+        3,
+        9
+      ],
+      "explain": {
+        "en": "Correct sentence: He asked about the pay at the end of the interview.",
+        "hi": "उसने इंटरव्यू के अंत में वेतन के बारे में पूछा।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "workstudy.x.vs46",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.internship"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"internship\"."
+      },
+      "options": [
+        "a person who manages your work",
+        "say how long you have worked",
+        "a short job to learn skills",
+        "to be present at an event"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"internship\" means a short job to learn skills.",
+        "hi": "\"internship\" का मतलब है इंटर्नशिप।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.vc47",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.internship"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I did a two-month ___ at a small bank.",
+      "options": [
+        "interval",
+        "internship",
+        "intention",
+        "internet"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: I did a two-month internship at a small bank.",
+        "hi": "मैंने एक छोटे बैंक में दो महीने की इंटर्नशिप की।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.vs48",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.internship"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "real",
+        "students",
+        "work.",
+        "An",
+        "understand",
+        "helps",
+        "internship",
+        "office"
+      ],
+      "answer": [
+        3,
+        6,
+        5,
+        1,
+        4,
+        0,
+        7,
+        2
+      ],
+      "explain": {
+        "en": "Correct sentence: An internship helps students understand real office work.",
+        "hi": "इंटर्नशिप से छात्रों को दफ़्तर का असली काम समझ आता है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.vs49",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.update"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"update\"."
+      },
+      "options": [
+        "to deal with something",
+        "a talk given to students",
+        "start to say what you do best",
+        "the latest news about your work"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"update\" means the latest news about your work.",
+        "hi": "\"update\" का मतलब है ताज़ा जानकारी, अपडेट।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vc50",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.update"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Please send me a short ___ on the project.",
+      "options": [
+        "uphill",
+        "update",
+        "upload",
+        "upset"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: Please send me a short update on the project.",
+        "hi": "कृपया मुझे प्रोजेक्ट पर एक छोटा अपडेट भेजिए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs51",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.update"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "will",
+        "an",
+        "update",
+        "give",
+        "lunch.",
+        "I",
+        "you",
+        "after"
+      ],
+      "answer": [
+        5,
+        0,
+        3,
+        6,
+        1,
+        2,
+        7,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: I will give you an update after lunch.",
+        "hi": "मैं खाने के बाद आपको अपडेट दूँगा।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs52",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.submit"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"submit\"."
+      },
+      "options": [
+        "to become or make better",
+        "being accepted into a college",
+        "say that you want this job",
+        "to give work to someone to check"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"submit\" means to give work to someone to check.",
+        "hi": "\"submit\" का मतलब है जमा करना।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vc53",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.submit"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "You must ___ the form before Friday.",
+      "options": [
+        "submit",
+        "summit",
+        "subtract",
+        "suggest"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: You must submit the form before Friday.",
+        "hi": "आपको शुक्रवार से पहले फ़ॉर्म जमा करना होगा।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs54",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.submit"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "her",
+        "the",
+        "She",
+        "in",
+        "before",
+        "assignment",
+        "deadline.",
+        "ten",
+        "minutes",
+        "handed"
+      ],
+      "answer": [
+        2,
+        9,
+        3,
+        0,
+        5,
+        7,
+        8,
+        4,
+        1,
+        6
+      ],
+      "explain": {
+        "en": "Correct sentence: She handed in her assignment ten minutes before the deadline.",
+        "hi": "उसने समय-सीमा से दस मिनट पहले अपना असाइनमेंट जमा कर दिया।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs55",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.attend"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"attend\"."
+      },
+      "options": [
+        "a common opening request at interviews",
+        "start to give your reason for applying",
+        "to be present at an event",
+        "a piece of work given to students"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"attend\" means to be present at an event.",
+        "hi": "\"attend\" का मतलब है उपस्थित होना, शामिल होना।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vc56",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.attend"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "All students must ___ the orientation on Monday.",
+      "options": [
+        "pretend",
+        "intend",
+        "ascend",
+        "attend"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: All students must attend the orientation on Monday.",
+        "hi": "सभी छात्रों को सोमवार के ओरिएंटेशन में शामिल होना होगा।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs57",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.attend"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "not",
+        "ill.",
+        "could",
+        "the",
+        "I",
+        "because",
+        "to",
+        "come",
+        "I",
+        "meeting",
+        "was"
+      ],
+      "answer": [
+        4,
+        2,
+        0,
+        7,
+        6,
+        3,
+        9,
+        5,
+        8,
+        10,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: I could not come to the meeting because I was ill.",
+        "hi": "मैं बीमार था, इसलिए मीटिंग में नहीं आ सका।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs58",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.handle"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"handle\"."
+      },
+      "options": [
+        "say when you started a job",
+        "to deal with something",
+        "a person who manages your work",
+        "say how long you have worked"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"handle\" means to deal with something.",
+        "hi": "\"handle\" का मतलब है सँभालना, निपटना।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vc59",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.handle"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Can you ___ this customer while I make a call?",
+      "options": [
+        "hurry",
+        "heat",
+        "handle",
+        "hide"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: Can you handle this customer while I make a call?",
+        "hi": "क्या आप इस ग्राहक को सँभाल लेंगे, जब तक मैं फ़ोन करता हूँ?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs60",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.handle"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "the",
+        "handles",
+        "bank",
+        "front",
+        "at",
+        "all",
+        "She",
+        "desk.",
+        "the",
+        "queries"
+      ],
+      "answer": [
+        6,
+        1,
+        5,
+        8,
+        2,
+        9,
+        4,
+        0,
+        3,
+        7
+      ],
+      "explain": {
+        "en": "Correct sentence: She handles all the bank queries at the front desk.",
+        "hi": "वह फ़्रंट डेस्क पर बैंक के सारे सवाल सँभालती है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs61",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.improve"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"improve\"."
+      },
+      "options": [
+        "ask to change the meeting time",
+        "to become or make better",
+        "a talk given to students",
+        "start to say what you do best"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"improve\" means to become or make better.",
+        "hi": "\"improve\" का मतलब है बेहतर होना या करना।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vc62",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.improve"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I want to ___ my presentation skills this year.",
+      "options": [
+        "improve",
+        "impress",
+        "import",
+        "imagine"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: I want to improve my presentation skills this year.",
+        "hi": "मैं इस साल अपनी प्रेज़ेंटेशन की कला बेहतर करना चाहता हूँ।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs63",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.improve"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "after",
+        "Her",
+        "speaking",
+        "better",
+        "she",
+        "club.",
+        "the",
+        "joined",
+        "English",
+        "got"
+      ],
+      "answer": [
+        1,
+        8,
+        9,
+        3,
+        0,
+        4,
+        7,
+        6,
+        2,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: Her English got better after she joined the speaking club.",
+        "hi": "स्पीकिंग क्लब में आने के बाद उसकी अंग्रेज़ी बेहतर हो गई।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs64",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.assignment"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"assignment\"."
+      },
+      "options": [
+        "say that you want this job",
+        "promise to share news by a time",
+        "a piece of work given to students",
+        "being accepted into a college"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"assignment\" means a piece of work given to students.",
+        "hi": "\"assignment\" का मतलब है असाइनमेंट, गृहकार्य।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vc65",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.assignment"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Our group ___ is due on Thursday.",
+      "options": [
+        "asset",
+        "assignment",
+        "assistant",
+        "assembly"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: Our group assignment is due on Thursday.",
+        "hi": "हमारा ग्रुप असाइनमेंट गुरुवार तक जमा करना है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs66",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.assignment"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "water.",
+        "task",
+        "a",
+        "us",
+        "The",
+        "gave",
+        "teacher",
+        "about",
+        "difficult"
+      ],
+      "answer": [
+        4,
+        6,
+        5,
+        3,
+        2,
+        8,
+        1,
+        7,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: The teacher gave us a difficult task about water.",
+        "hi": "टीचर ने हमें पानी पर एक कठिन काम दिया।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs67",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.supervisor"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"supervisor\"."
+      },
+      "options": [
+        "a common opening request at interviews",
+        "start to give your reason for applying",
+        "ask for more time to finish",
+        "a person who manages your work"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"supervisor\" means a person who manages your work.",
+        "hi": "\"supervisor\" का मतलब है पर्यवेक्षक, सुपरवाइज़र।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vc68",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.supervisor"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "My ___ checks my work every evening.",
+      "options": [
+        "superstar",
+        "surveyor",
+        "supervisor",
+        "supermarket"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: My supervisor checks my work every evening.",
+        "hi": "मेरे सुपरवाइज़र हर शाम मेरा काम देखते हैं।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs69",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.supervisor"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "this",
+        "boss",
+        "Please",
+        "form.",
+        "ask",
+        "sign",
+        "leave",
+        "to",
+        "your"
+      ],
+      "answer": [
+        2,
+        4,
+        8,
+        1,
+        7,
+        5,
+        0,
+        6,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: Please ask your boss to sign this leave form.",
+        "hi": "कृपया अपने बॉस से इस छुट्टी के फ़ॉर्म पर हस्ताक्षर करवाइए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs70",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.lecture"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"lecture\"."
+      },
+      "options": [
+        "say how long you have worked",
+        "say when you started a job",
+        "promise to answer you later",
+        "a talk given to students"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"lecture\" means a talk given to students.",
+        "hi": "\"lecture\" का मतलब है व्याख्यान, लेक्चर।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "workstudy.x.vc71",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.lecture"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The ___ on marketing starts at nine.",
+      "options": [
+        "lecture",
+        "letter",
+        "ladder",
+        "lantern"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: The lecture on marketing starts at nine.",
+        "hi": "मार्केटिंग का लेक्चर नौ बजे शुरू होता है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "workstudy.x.vs72",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.lecture"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "lecture.",
+        "during",
+        "notes",
+        "whole",
+        "I",
+        "the",
+        "took"
+      ],
+      "answer": [
+        4,
+        6,
+        2,
+        1,
+        5,
+        3,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: I took notes during the whole lecture.",
+        "hi": "मैंने पूरे लेक्चर में नोट्स बनाए।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "workstudy.x.vs73",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.admission"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"admission\"."
+      },
+      "options": [
+        "ask to change the meeting time",
+        "show that you hear the customer's worry",
+        "being accepted into a college",
+        "start to say what you do best"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"admission\" means being accepted into a college.",
+        "hi": "\"admission\" का मतलब है प्रवेश, दाख़िला।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vc74",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.admission"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "She got ___ to a good college in Delhi.",
+      "options": [
+        "admiration",
+        "addition",
+        "emission",
+        "admission"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: She got admission to a good college in Delhi.",
+        "hi": "उसे दिल्ली के एक अच्छे कॉलेज में दाख़िला मिल गया।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs75",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.v.admission"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "June.",
+        "the",
+        "admission",
+        "of",
+        "last",
+        "tenth",
+        "date",
+        "for",
+        "The",
+        "is"
+      ],
+      "answer": [
+        8,
+        4,
+        6,
+        7,
+        2,
+        9,
+        1,
+        5,
+        3,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: The last date for admission is the tenth of June.",
+        "hi": "दाख़िले की आख़िरी तारीख़ दस जून है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs76",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.tell_me"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"tell me about yourself\"."
+      },
+      "options": [
+        "say sorry for an error",
+        "a common opening request at interviews",
+        "say that you want this job",
+        "promise to share news by a time"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"tell me about yourself\" means a common opening request at interviews.",
+        "hi": "\"tell me about yourself\" का मतलब है अपने बारे में बताइए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vc77",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.tell_me"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The first question was easy: please ___.",
+      "options": [
+        "repeat the price",
+        "bring me some water",
+        "tell me about yourself",
+        "pass me the pen"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: The first question was easy: please tell me about yourself.",
+        "hi": "पहला सवाल आसान था: कृपया अपने बारे में बताइए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs78",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.tell_me"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "in",
+        "minute.",
+        "about",
+        "tell",
+        "Please",
+        "one",
+        "me",
+        "yourself"
+      ],
+      "answer": [
+        4,
+        3,
+        6,
+        2,
+        7,
+        0,
+        5,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: Please tell me about yourself in one minute.",
+        "hi": "कृपया एक मिनट में अपने बारे में बताइए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs79",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.years_exp"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"I have two years of experience\"."
+      },
+      "options": [
+        "say how long you have worked",
+        "start to give your reason for applying",
+        "ask for more time to finish",
+        "ask what a customer needs"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"I have two years of experience\" means say how long you have worked.",
+        "hi": "\"I have two years of experience\" का मतलब है मुझे दो साल का अनुभव है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vc80",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.years_exp"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "For the sales job, ___ in a mobile shop.",
+      "options": [
+        "I have two years of experience",
+        "I am two years of experience",
+        "I has two years of experience",
+        "I have two years experience of"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: For the sales job, I have two years of experience in a mobile shop.",
+        "hi": "सेल्स की नौकरी के लिए मुझे मोबाइल की दुकान में दो साल का अनुभव है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs81",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.years_exp"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "two",
+        "I",
+        "years",
+        "experience,",
+        "I",
+        "and",
+        "want",
+        "of",
+        "grow",
+        "have",
+        "here.",
+        "to"
+      ],
+      "answer": [
+        1,
+        9,
+        0,
+        2,
+        7,
+        3,
+        5,
+        4,
+        6,
+        11,
+        8,
+        10
+      ],
+      "explain": {
+        "en": "Correct sentence: I have two years of experience, and I want to grow here.",
+        "hi": "मुझे दो साल का अनुभव है और मैं यहाँ आगे बढ़ना चाहता हूँ।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs82",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.biggest_strength"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"my biggest strength is\"."
+      },
+      "options": [
+        "promise to answer you later",
+        "promise to fix a problem",
+        "start to say what you do best",
+        "say when you started a job"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"my biggest strength is\" means start to say what you do best.",
+        "hi": "\"my biggest strength is\" का मतलब है मेरी सबसे बड़ी ख़ूबी यह है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vc83",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.biggest_strength"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The panel asked what I do best. I said ___ teamwork.",
+      "options": [
+        "my biggest meeting is",
+        "my biggest strength is",
+        "my biggest weakness is",
+        "my biggest salary is"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: The panel asked what I do best. I said my biggest strength is teamwork.",
+        "hi": "पैनल ने पूछा कि मैं क्या सबसे अच्छा करता हूँ। मैंने कहा, मेरी सबसे बड़ी ख़ूबी टीमवर्क है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs84",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.biggest_strength"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "to",
+        "biggest",
+        "is",
+        "that",
+        "carefully",
+        "I",
+        "strength",
+        "listen",
+        "My",
+        "customers."
+      ],
+      "answer": [
+        8,
+        1,
+        6,
+        2,
+        3,
+        5,
+        7,
+        4,
+        0,
+        9
+      ],
+      "explain": {
+        "en": "Correct sentence: My biggest strength is that I listen carefully to customers.",
+        "hi": "मेरी सबसे बड़ी ख़ूबी यह है कि मैं ग्राहकों की बात ध्यान से सुनता हूँ।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs85",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.interested"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"I am interested in this position\"."
+      },
+      "options": [
+        "ask to change the meeting time",
+        "show that you hear the customer's worry",
+        "ask for information in writing",
+        "say that you want this job"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"I am interested in this position\" means say that you want this job.",
+        "hi": "\"I am interested in this position\" का मतलब है मुझे इस पद में रुचि है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vc86",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.interested"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I saw your advertisement, and ___.",
+      "options": [
+        "I am tired of this position",
+        "I am sorry about this position",
+        "I am interested in this position",
+        "I am afraid of this position"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: I saw your advertisement, and I am interested in this position.",
+        "hi": "मैंने आपका विज्ञापन देखा और मुझे इस पद में रुचि है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs87",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.interested"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "this",
+        "because",
+        "in",
+        "matches",
+        "it",
+        "interested",
+        "my",
+        "studies.",
+        "am",
+        "position",
+        "I"
+      ],
+      "answer": [
+        10,
+        8,
+        5,
+        2,
+        0,
+        9,
+        1,
+        4,
+        3,
+        6,
+        7
+      ],
+      "explain": {
+        "en": "Correct sentence: I am interested in this position because it matches my studies.",
+        "hi": "मुझे इस पद में रुचि है क्योंकि यह मेरी पढ़ाई से मेल खाता है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs88",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.want_job"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"I want this job because\"."
+      },
+      "options": [
+        "start to give your reason for applying",
+        "promise to share news by a time",
+        "say sorry for an error",
+        "promise to write again later"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"I want this job because\" means start to give your reason for applying.",
+        "hi": "\"I want this job because\" का मतलब है मैं यह नौकरी इसलिए चाहता हूँ क्योंकि।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.vc89",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.want_job"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "They asked why I applied. I said, ___ I enjoy helping people.",
+      "options": [
+        "I want this job so",
+        "I want this job although",
+        "I want this job unless",
+        "I want this job because"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: They asked why I applied. I said, I want this job because I enjoy helping people.",
+        "hi": "उन्होंने पूछा कि मैंने आवेदन क्यों किया। मैंने कहा, मैं यह नौकरी इसलिए चाहता हूँ क्योंकि मुझे लोगों की मदद करना पसंद है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.vs90",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.want_job"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "want",
+        "I",
+        "learn",
+        "skills.",
+        "it",
+        "new",
+        "job",
+        "because",
+        "me",
+        "help",
+        "this",
+        "will"
+      ],
+      "answer": [
+        1,
+        0,
+        10,
+        6,
+        7,
+        4,
+        11,
+        9,
+        8,
+        2,
+        5,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: I want this job because it will help me learn new skills.",
+        "hi": "मैं यह नौकरी इसलिए चाहता हूँ क्योंकि इससे मैं नई कुशलताएँ सीखूँगा।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.vs91",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.working_since"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"I have been working here since\"."
+      },
+      "options": [
+        "ask what a customer needs",
+        "say what your job duty is",
+        "say when you started a job",
+        "ask for more time to finish"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"I have been working here since\" means say when you started a job.",
+        "hi": "\"I have been working here since\" का मतलब है मैं तब से यहाँ काम कर रहा हूँ।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.vc92",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.working_since"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I joined this bank in 2021, so ___ 2021.",
+      "options": [
+        "I worked here since",
+        "I am working here since",
+        "I work here for",
+        "I have been working here since"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: I joined this bank in 2021, so I have been working here since 2021.",
+        "hi": "मैं 2021 में इस बैंक में आया था, तब से यहीं काम कर रहा हूँ।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.vs93",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.working_since"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "working",
+        "since",
+        "April.",
+        "has",
+        "been",
+        "She",
+        "here"
+      ],
+      "answer": [
+        5,
+        3,
+        4,
+        0,
+        6,
+        1,
+        2
+      ],
+      "explain": {
+        "en": "Correct sentence: She has been working here since April.",
+        "hi": "वह अप्रैल से यहाँ काम कर रही है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.vs94",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.reschedule"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"Could we reschedule the meeting\"."
+      },
+      "options": [
+        "ask the final day to apply",
+        "ask to change the meeting time",
+        "promise to answer you later",
+        "promise to fix a problem"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"Could we reschedule the meeting\" means ask to change the meeting time.",
+        "hi": "\"Could we reschedule the meeting\" का मतलब है क्या हम मीटिंग का समय बदल सकते हैं।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vc95",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.reschedule"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I am free only after five. ___?",
+      "options": [
+        "Could we repair the meeting",
+        "Could we rename the shop",
+        "Could we reschedule the meeting",
+        "Could we recharge the meeting"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: I am free only after five. Could we reschedule the meeting?",
+        "hi": "मैं पाँच बजे के बाद ही ख़ाली हूँ। क्या हम मीटिंग का समय बदल सकते हैं?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs96",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.reschedule"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "the",
+        "reschedule",
+        "Could",
+        "meeting",
+        "for",
+        "we",
+        "Thursday",
+        "morning?"
+      ],
+      "answer": [
+        2,
+        5,
+        1,
+        0,
+        3,
+        4,
+        6,
+        7
+      ],
+      "explain": {
+        "en": "Correct sentence: Could we reschedule the meeting for Thursday morning?",
+        "hi": "क्या हम मीटिंग गुरुवार सुबह के लिए रख सकते हैं?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs97",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.send_update"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"I'll send you an update by\"."
+      },
+      "options": [
+        "promise to share news by a time",
+        "show that you hear the customer's worry",
+        "ask for information in writing",
+        "a formal meeting to test a candidate"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"I'll send you an update by\" means promise to share news by a time.",
+        "hi": "\"I'll send you an update by\" का मतलब है मैं आपको ... तक अपडेट भेज दूँगा।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vc98",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.send_update"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The report is not finished. ___ tomorrow noon.",
+      "options": [
+        "I'll send you a platform by",
+        "I'll send you an update by",
+        "I'll send you a chair by",
+        "I'll send you a holiday by"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: The report is not finished. I'll send you an update by tomorrow noon.",
+        "hi": "रिपोर्ट अभी पूरी नहीं हुई। मैं आपको कल दोपहर तक अपडेट भेज दूँगा।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs99",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.send_update"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "send",
+        "you",
+        "five",
+        "I'll",
+        "update",
+        "today.",
+        "by",
+        "o'clock",
+        "an"
+      ],
+      "answer": [
+        3,
+        0,
+        1,
+        8,
+        4,
+        6,
+        2,
+        7,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: I'll send you an update by five o'clock today.",
+        "hi": "मैं आपको आज पाँच बजे तक अपडेट भेज दूँगा।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs100",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.extension"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"Could I have an extension\"."
+      },
+      "options": [
+        "say sorry for an error",
+        "promise to write again later",
+        "knowledge you get from doing a job",
+        "ask for more time to finish"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"Could I have an extension\" means ask for more time to finish.",
+        "hi": "\"Could I have an extension\" का मतलब है क्या मुझे थोड़ा और समय मिल सकता है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.vc101",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.extension"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "My laptop crashed yesterday. ___ until Monday?",
+      "options": [
+        "Could I have an extension",
+        "Could I have a discount",
+        "Could I have a receipt",
+        "Could I have a window seat"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: My laptop crashed yesterday. Could I have an extension until Monday?",
+        "hi": "मेरा लैपटॉप कल बंद हो गया। क्या मुझे सोमवार तक का समय मिल सकता है?"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.vs102",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.extension"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "the",
+        "I",
+        "for",
+        "an",
+        "assignment,",
+        "have",
+        "please?",
+        "Could",
+        "extension"
+      ],
+      "answer": [
+        7,
+        1,
+        5,
+        3,
+        8,
+        2,
+        0,
+        4,
+        6
+      ],
+      "explain": {
+        "en": "Correct sentence: Could I have an extension for the assignment, please?",
+        "hi": "क्या मुझे असाइनमेंट के लिए थोड़ा और समय मिल सकता है?"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.vs103",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.get_back"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"Let me check and get back to you\"."
+      },
+      "options": [
+        "say what your job duty is",
+        "a degree or course needed for a job",
+        "promise to answer you later",
+        "ask what a customer needs"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"Let me check and get back to you\" means promise to answer you later.",
+        "hi": "\"Let me check and get back to you\" का मतलब है मैं देखकर आपको बताता हूँ।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vc104",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.get_back"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I do not know the price now. ___.",
+      "options": [
+        "Let me shout and get back to you",
+        "Let me sleep and get back to you",
+        "Let me check and get back from you",
+        "Let me check and get back to you"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: I do not know the price now. Let me check and get back to you.",
+        "hi": "मुझे अभी दाम नहीं पता। मैं देखकर आपको बताता हूँ।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs105",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.get_back"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "back",
+        "get",
+        "check",
+        "meeting.",
+        "to",
+        "and",
+        "after",
+        "you",
+        "the",
+        "Let",
+        "me"
+      ],
+      "answer": [
+        9,
+        10,
+        2,
+        5,
+        1,
+        0,
+        4,
+        7,
+        6,
+        8,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: Let me check and get back to you after the meeting.",
+        "hi": "मैं देखकर मीटिंग के बाद आपको बताता हूँ।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs106",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.concern"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"I understand your concern\"."
+      },
+      "options": [
+        "something you do very well",
+        "show that you hear the customer's worry",
+        "promise to fix a problem",
+        "ask the final day to apply"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"I understand your concern\" means show that you hear the customer's worry.",
+        "hi": "\"I understand your concern\" का मतलब है मैं आपकी चिंता समझता हूँ।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.vc107",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.concern"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The customer was angry about the late delivery. I said, ___.",
+      "options": [
+        "I sell your concern",
+        "I drink your concern",
+        "I understand your concern",
+        "I forgot your concern"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: The customer was angry about the late delivery. I said, I understand your concern.",
+        "hi": "ग्राहक देर से हुई डिलीवरी पर नाराज़ था। मैंने कहा, मैं आपकी चिंता समझता हूँ।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.vs108",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.concern"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "look",
+        "into",
+        "and",
+        "understand",
+        "I",
+        "concern,",
+        "it",
+        "will",
+        "your",
+        "I",
+        "now."
+      ],
+      "answer": [
+        9,
+        3,
+        8,
+        5,
+        2,
+        4,
+        7,
+        0,
+        1,
+        6,
+        10
+      ],
+      "explain": {
+        "en": "Correct sentence: I understand your concern, and I will look into it now.",
+        "hi": "मैं आपकी चिंता समझता हूँ और अभी इसे देखता हूँ।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.vs109",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.apologise_mistake"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"I apologise for the mistake\"."
+      },
+      "options": [
+        "say sorry for an error",
+        "ask for information in writing",
+        "a formal meeting to test a candidate",
+        "something you are not yet good at"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"I apologise for the mistake\" means say sorry for an error.",
+        "hi": "\"I apologise for the mistake\" का मतलब है गलती के लिए माफ़ी चाहता हूँ।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vc110",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.apologise_mistake"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The bill was wrong, so the cashier said, ___.",
+      "options": [
+        "I invite you to the mistake",
+        "I carry you to the mistake",
+        "I apologise for the mistake",
+        "I am proud of the mistake"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: The bill was wrong, so the cashier said, I apologise for the mistake.",
+        "hi": "बिल गलत था, इसलिए कैशियर ने कहा, गलती के लिए माफ़ी चाहता हूँ।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs111",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.apologise_mistake"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "your",
+        "for",
+        "mistake",
+        "apologise",
+        "order.",
+        "in",
+        "I",
+        "the"
+      ],
+      "answer": [
+        6,
+        3,
+        1,
+        7,
+        2,
+        5,
+        0,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: I apologise for the mistake in your order.",
+        "hi": "आपके ऑर्डर में हुई गलती के लिए मैं माफ़ी चाहता हूँ।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs112",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.help_today"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"How can I help you today\"."
+      },
+      "options": [
+        "ask what a customer needs",
+        "promise to write again later",
+        "knowledge you get from doing a job",
+        "the last time to finish something"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"How can I help you today\" means ask what a customer needs.",
+        "hi": "\"How can I help you today\" का मतलब है मैं आपकी क्या मदद कर सकता हूँ।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "workstudy.x.vc113",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.help_today"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "A customer came to the counter, and the clerk asked, ___?",
+      "options": [
+        "how can I wash you today",
+        "how can I carry you today",
+        "how can I paint you today",
+        "how can I help you today"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: A customer came to the counter, and the clerk asked, how can I help you today?",
+        "hi": "एक ग्राहक काउंटर पर आया और क्लर्क ने पूछा, मैं आपकी क्या मदद कर सकता हूँ?"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "workstudy.x.vs114",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.help_today"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "I",
+        "you",
+        "morning!",
+        "today?",
+        "can",
+        "Good",
+        "help",
+        "How"
+      ],
+      "answer": [
+        5,
+        2,
+        7,
+        4,
+        0,
+        6,
+        1,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: Good morning! How can I help you today?",
+        "hi": "सुप्रभात! मैं आपकी क्या मदद कर सकता हूँ?"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "workstudy.x.vs115",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.sort_out"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"I'll sort this out for you\"."
+      },
+      "options": [
+        "a person you work with",
+        "promise to fix a problem",
+        "say what your job duty is",
+        "a degree or course needed for a job"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"I'll sort this out for you\" means promise to fix a problem.",
+        "hi": "\"I'll sort this out for you\" का मतलब है मैं इसे आपके लिए ठीक कर देता हूँ।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.vc116",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.sort_out"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Your order has a wrong item? Don't worry. ___.",
+      "options": [
+        "I'll sort this out for you",
+        "I'll sort this out of you",
+        "I'll sort this out to you",
+        "I'll sort this in for you"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: Your order has a wrong item? Don't worry. I'll sort this out for you.",
+        "hi": "आपके ऑर्डर में गलत सामान आया है? चिंता मत कीजिए। मैं इसे ठीक कर देता हूँ।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.vs117",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.sort_out"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "leave",
+        "before",
+        "the",
+        "I'll",
+        "for",
+        "you",
+        "this",
+        "sort",
+        "you",
+        "shop.",
+        "out"
+      ],
+      "answer": [
+        3,
+        7,
+        6,
+        10,
+        4,
+        8,
+        1,
+        5,
+        0,
+        2,
+        9
+      ],
+      "explain": {
+        "en": "Correct sentence: I'll sort this out for you before you leave the shop.",
+        "hi": "आपके दुकान से निकलने से पहले मैं इसे ठीक कर दूँगा।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.vs118",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.send_details"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"Could you send me the details\"."
+      },
+      "options": [
+        "something you do very well",
+        "a gathering to discuss work",
+        "ask for information in writing",
+        "ask the final day to apply"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"Could you send me the details\" means ask for information in writing.",
+        "hi": "\"Could you send me the details\" का मतलब है क्या आप मुझे जानकारी भेज सकते हैं।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vc119",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.send_details"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I want to join the course. ___ by email?",
+      "options": [
+        "Could you send me the rain",
+        "Could you send me the details",
+        "Could you send me the shoes",
+        "Could you send me the chai"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: I want to join the course. Could you send me the details by email?",
+        "hi": "मैं कोर्स में शामिल होना चाहता हूँ। क्या आप मुझे जानकारी ईमेल से भेज सकते हैं?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs120",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.send_details"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "the",
+        "Could",
+        "you",
+        "send",
+        "of",
+        "fees,",
+        "me",
+        "details",
+        "the",
+        "please?"
+      ],
+      "answer": [
+        1,
+        2,
+        3,
+        6,
+        8,
+        7,
+        4,
+        0,
+        5,
+        9
+      ],
+      "explain": {
+        "en": "Correct sentence: Could you send me the details of the fees, please?",
+        "hi": "क्या आप कृपया मुझे फ़ीस की जानकारी भेज सकते हैं?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.vs121",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.follow_up"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"I'll follow up with an email\"."
+      },
+      "options": [
+        "something you are not yet good at",
+        "a plan with dates and times",
+        "promise to write again later",
+        "a formal meeting to test a candidate"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"I'll follow up with an email\" means promise to write again later.",
+        "hi": "\"I'll follow up with an email\" का मतलब है मैं बाद में ईमेल भेजकर बात आगे बढ़ाऊँगा।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.vc122",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.follow_up"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "We talked on the phone today. ___ tonight.",
+      "options": [
+        "I'll follow down with an email",
+        "I'll follow in with an email",
+        "I'll follow out with an email",
+        "I'll follow up with an email"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: We talked on the phone today. I'll follow up with an email tonight.",
+        "hi": "आज हमारी फ़ोन पर बात हुई। मैं रात को ईमेल भेजूँगा।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.vs123",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.follow_up"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "to",
+        "up",
+        "with",
+        "follow",
+        "my",
+        "after",
+        "an",
+        "speak",
+        "team.",
+        "email",
+        "I",
+        "I'll"
+      ],
+      "answer": [
+        11,
+        3,
+        1,
+        2,
+        6,
+        9,
+        5,
+        10,
+        7,
+        0,
+        4,
+        8
+      ],
+      "explain": {
+        "en": "Correct sentence: I'll follow up with an email after I speak to my team.",
+        "hi": "अपनी टीम से बात करके मैं ईमेल भेजूँगा।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.vs124",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.responsible_for"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"I'm responsible for\"."
+      },
+      "options": [
+        "a duty that you must do",
+        "say what your job duty is",
+        "knowledge you get from doing a job",
+        "the last time to finish something"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"I'm responsible for\" means say what your job duty is.",
+        "hi": "\"I'm responsible for\" का मतलब है मेरी ज़िम्मेदारी ... की है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.vc125",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.responsible_for"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "At the clinic, ___ patient files and appointments.",
+      "options": [
+        "I'm responsibility for",
+        "I'm responsible to for",
+        "I'm responsible for",
+        "I'm responsible of"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: At the clinic, I'm responsible for patient files and appointments.",
+        "hi": "क्लिनिक में मरीज़ों की फ़ाइलें और अपॉइंटमेंट मेरी ज़िम्मेदारी हैं।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.vs126",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.responsible_for"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "responsible",
+        "for",
+        "the",
+        "training",
+        "I'm",
+        "staff.",
+        "new"
+      ],
+      "answer": [
+        4,
+        0,
+        1,
+        3,
+        2,
+        6,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: I'm responsible for training the new staff.",
+        "hi": "नए स्टाफ़ को प्रशिक्षण देना मेरी ज़िम्मेदारी है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.vs127",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.last_date"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"I would like to know the last date\"."
+      },
+      "options": [
+        "ask the final day to apply",
+        "a degree or course needed for a job",
+        "a person you work with",
+        "a person who buys or uses a service"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"I would like to know the last date\" means ask the final day to apply.",
+        "hi": "\"I would like to know the last date\" का मतलब है मैं आख़िरी तारीख़ जानना चाहूँगा।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.vc128",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.last_date"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Before I fill the form, ___ to apply.",
+      "options": [
+        "I would like to knows the last date",
+        "I would like to know the last date",
+        "I would like to know the last tea",
+        "I would like to know the last chair"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: Before I fill the form, I would like to know the last date to apply.",
+        "hi": "फ़ॉर्म भरने से पहले मैं आवेदन की आख़िरी तारीख़ जानना चाहूँगा।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.vs129",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "workstudy.ph.last_date"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "the",
+        "last",
+        "like",
+        "fee",
+        "know",
+        "I",
+        "payment.",
+        "the",
+        "would",
+        "date",
+        "to",
+        "for"
+      ],
+      "answer": [
+        5,
+        8,
+        2,
+        10,
+        4,
+        7,
+        1,
+        9,
+        11,
+        0,
+        3,
+        6
+      ],
+      "explain": {
+        "en": "Correct sentence: I would like to know the last date for the fee payment.",
+        "hi": "मैं फ़ीस जमा करने की आख़िरी तारीख़ जानना चाहूँगा।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.gs1",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "She ___ in this office since 2021.",
+      "options": [
+        "worked",
+        "works",
+        "has worked"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "With \"since\" use has/have + past participle.",
+        "hi": "\"since\" के साथ has/have + तीसरा रूप लगता है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "workstudy.x.gs2",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "I have worked here ___ two years.",
+      "options": [
+        "since",
+        "from",
+        "for"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Use \"for\" with a length of time.",
+        "hi": "समय की लंबाई के साथ \"for\" आता है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "workstudy.x.gs3",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "I have worked here ___ 2022.",
+      "options": [
+        "since",
+        "for",
+        "during"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use \"since\" with a starting point.",
+        "hi": "शुरुआत के बिंदु के साथ \"since\" आता है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "workstudy.x.gs4",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "I am good ___ talking to customers.",
+      "options": [
+        "at",
+        "in",
+        "on"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "We say \"good at\" a skill.",
+        "hi": "हुनर के लिए \"good at\" कहते हैं।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "workstudy.x.gs5",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "Let me ___ the file for you.",
+      "options": [
+        "checking",
+        "check",
+        "to check"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"Let me\" is followed by a plain verb.",
+        "hi": "\"Let me\" के बाद सादी क्रिया आती है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "workstudy.x.gs6",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "I ___ send you the report tonight.",
+      "options": [
+        "has",
+        "will",
+        "to"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"I will\" shows a promise.",
+        "hi": "\"I will\" वादा दिखाता है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "workstudy.x.gc7",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "Last year I ___ a small team at the call centre.",
+      "options": [
+        "managed",
+        "have managed",
+        "manage"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"Last year\" is a finished time, so use the past simple.",
+        "hi": "\"Last year\" बीता हुआ समय है, इसलिए past simple लगाइए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.gc8",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "He has been a teacher ___ ten years.",
+      "options": [
+        "at",
+        "for",
+        "since"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"Ten years\" is a length of time: use \"for\".",
+        "hi": "\"ten years\" समय की लंबाई है, इसलिए \"for\"।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.gc9",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "Would it be possible ___ the deadline to Friday?",
+      "options": [
+        "moving",
+        "move",
+        "to move"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"Would it be possible\" is followed by to + verb.",
+        "hi": "\"Would it be possible\" के बाद to + क्रिया आती है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.gc10",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "since",
+        "in",
+        "working",
+        "2020.",
+        "have",
+        "this",
+        "been",
+        "I",
+        "bank"
+      ],
+      "answer": [
+        7,
+        4,
+        6,
+        2,
+        1,
+        5,
+        8,
+        0,
+        3
+      ],
+      "explain": {
+        "en": "Subject + have been + verb-ing + since + year.",
+        "hi": "कर्ता + have been + क्रिया-ing + since + साल।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.gc11",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "I joined the company in 2019, so I ___ here for six years now.",
+      "options": [
+        "have worked",
+        "worked",
+        "work"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"Now\" shows it is still true: use the present perfect.",
+        "hi": "\"now\" से पता चलता है कि बात अब भी सच है, इसलिए present perfect।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.gc12",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "be",
+        "to",
+        "the",
+        "possible",
+        "Would",
+        "send",
+        "it",
+        "file",
+        "tomorrow?"
+      ],
+      "answer": [
+        4,
+        6,
+        0,
+        3,
+        1,
+        5,
+        2,
+        7,
+        8
+      ],
+      "explain": {
+        "en": "Would it be possible + to + verb.",
+        "hi": "Would it be possible + to + क्रिया।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.gs13",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "a",
+        "managed",
+        "I",
+        "joined",
+        "team",
+        "the",
+        "since",
+        "small",
+        "I",
+        "have",
+        "company."
+      ],
+      "answer": [
+        2,
+        9,
+        1,
+        0,
+        7,
+        4,
+        6,
+        8,
+        3,
+        5,
+        10
+      ],
+      "explain": {
+        "en": "Present perfect with since, then the past simple for the starting event.",
+        "hi": "since के साथ present perfect, शुरुआत की घटना के लिए past simple।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.gs14",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "I did not have any experience, ___ I learned quickly.",
+      "options": [
+        "so",
+        "because",
+        "but"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"But\" shows contrast.",
+        "hi": "\"But\" विरोध दिखाता है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.gs15",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "When I was a student, I ___ a part-time job in a bookshop.",
+      "options": [
+        "has had",
+        "had",
+        "have had"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "A finished time in the past needs the past simple.",
+        "hi": "बीते हुए समय के लिए past simple चाहिए।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.gs16",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "with",
+        "to",
+        "get",
+        "my",
+        "you",
+        "Let",
+        "check",
+        "and",
+        "today.",
+        "me",
+        "back",
+        "manager"
+      ],
+      "answer": [
+        5,
+        9,
+        6,
+        0,
+        3,
+        11,
+        7,
+        2,
+        10,
+        1,
+        4,
+        8
+      ],
+      "explain": {
+        "en": "Let me + verb, then and + verb.",
+        "hi": "Let me + क्रिया, फिर and + क्रिया।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.gs17",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "I would be grateful ___ you could extend the deadline.",
+      "options": [
+        "that",
+        "what",
+        "if"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Use \"I would be grateful if you could\" for a very polite request.",
+        "hi": "बहुत विनम्र निवेदन के लिए \"I would be grateful if you could\" लगाइए।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.gs18",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "I",
+        "For",
+        "in",
+        "once",
+        "a",
+        "ten",
+        "example,",
+        "customer's",
+        "minutes.",
+        "problem",
+        "solved"
+      ],
+      "answer": [
+        1,
+        6,
+        0,
+        3,
+        10,
+        4,
+        7,
+        9,
+        2,
+        5,
+        8
+      ],
+      "explain": {
+        "en": "Use the past simple for a finished example.",
+        "hi": "पूरे हो चुके उदाहरण के लिए past simple लगाइए।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.ls1",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "When is the interview?"
+      },
+      "target": "Your interview is at ten thirty on Monday.",
+      "options": [
+        "Tuesday at 10:30",
+        "Monday at 10:30",
+        "Monday at 3:30"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"Your interview is at ten thirty on Monday.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "workstudy.x.ls2",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What time is the meeting now?"
+      },
+      "target": "The meeting is moved to four o'clock.",
+      "options": [
+        "6 o'clock",
+        "4 o'clock",
+        "2 o'clock"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"The meeting is moved to four o'clock.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "workstudy.x.ls3",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "When must you submit the form?"
+      },
+      "target": "Please submit your form by Friday.",
+      "options": [
+        "By Friday",
+        "By Monday",
+        "By Sunday"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"Please submit your form by Friday.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "workstudy.x.ls4",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Who is on leave?"
+      },
+      "target": "My supervisor is on leave today.",
+      "options": [
+        "The supervisor",
+        "The customer",
+        "The student"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"My supervisor is on leave today.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "workstudy.x.ls5",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Which room is it?"
+      },
+      "target": "The lecture starts at nine in room twelve.",
+      "options": [
+        "Room 9",
+        "Room 2",
+        "Room 12"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"The lecture starts at nine in room twelve.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "workstudy.x.ls6",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "How much is the salary?"
+      },
+      "target": "The salary is twenty thousand rupees a month.",
+      "options": [
+        "Rs 2,000 a month",
+        "Rs 20,000 a year",
+        "Rs 20,000 a month"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"The salary is twenty thousand rupees a month.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "workstudy.x.lc7",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What does the speaker want now?"
+      },
+      "target": "I have worked as a cashier for three years, and now I want to become a supervisor.",
+      "options": [
+        "To become a supervisor",
+        "To leave the job",
+        "To study again"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"I have worked as a cashier for three years, and now I want to become a supervisor.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.lc8",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What can the customer get?"
+      },
+      "target": "The customer says the shirt is torn, so we will give a new one or a full refund.",
+      "options": [
+        "Only a discount",
+        "Nothing",
+        "A new shirt or a refund"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"The customer says the shirt is torn, so we will give a new one or a full refund.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.lc9",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "When should the student come?"
+      },
+      "target": "The college office is closed on Saturday, so come on Monday with your marksheet.",
+      "options": [
+        "On Sunday",
+        "On Monday",
+        "On Saturday"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"The college office is closed on Saturday, so come on Monday with your marksheet.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.lc10",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Why can the caller not talk to the manager?"
+      },
+      "target": "I'm sorry, the manager is in a meeting. Can I take a message?",
+      "options": [
+        "The manager is on holiday.",
+        "The line is busy.",
+        "The manager is in a meeting."
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"I'm sorry, the manager is in a meeting. Can I take a message?\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.lc11",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Why does he need the report?"
+      },
+      "target": "Could you send me the report by five? I need it for the client meeting.",
+      "options": [
+        "For a client meeting",
+        "For a college test",
+        "For his salary"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"Could you send me the report by five? I need it for the client meeting.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.lc12",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What is the situation now?"
+      },
+      "target": "We were stuck for two hours because of the server problem, but it works now.",
+      "options": [
+        "The server works again.",
+        "The server is still down.",
+        "The office is closed."
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"We were stuck for two hours because of the server problem, but it works now.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.ls13",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "When should you tell her about a delay?"
+      },
+      "target": "If you cannot finish by Friday, please tell me today, not on Friday evening.",
+      "options": [
+        "Today",
+        "On Friday evening",
+        "On Monday"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"If you cannot finish by Friday, please tell me today, not on Friday evening.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.ls14",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Why did he not get the job?"
+      },
+      "target": "He did not get the job, although he answered well, because the other candidate had more experience.",
+      "options": [
+        "He answered badly.",
+        "He came late.",
+        "Another candidate had more experience."
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"He did not get the job, although he answered well, because the other candidate had more experience.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.ls15",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What do you need for a refund?"
+      },
+      "target": "Our new rule says refunds are possible only within seven days, with the bill.",
+      "options": [
+        "The bill, within seven days",
+        "Only the product",
+        "A letter from the manager"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"Our new rule says refunds are possible only within seven days, with the bill.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.ls16",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "When will they call a customer?"
+      },
+      "target": "Rather than call every customer, we will send one message and call only if someone replies.",
+      "options": [
+        "If the customer replies",
+        "Every day",
+        "Never"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"Rather than call every customer, we will send one message and call only if someone replies.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.ls17",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What did the panel want?"
+      },
+      "target": "The presentation went well, but the panel wanted more numbers about the cost.",
+      "options": [
+        "A new topic",
+        "More cost numbers",
+        "A shorter talk"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"The presentation went well, but the panel wanted more numbers about the cost.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.ls18",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "How does the speaker feel?"
+      },
+      "target": "I have been preparing for this interview since last week, and I feel more confident now.",
+      "options": [
+        "Very tired",
+        "Angry",
+        "More confident"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"I have been preparing for this interview since last week, and I feel more confident now.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.ps1",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "My interview is at ten tomorrow.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "workstudy.x.ps2",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "I have a team meeting today.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "workstudy.x.ps3",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Please send me the details.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "workstudy.x.ps4",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "How can I help you today?",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "workstudy.x.ps5",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "My salary comes every month.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "workstudy.x.ps6",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "I will send you an update.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "workstudy.x.pc7",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "I have two years of experience in customer support.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.pc8",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "My biggest strength is that I stay calm under pressure.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.pc9",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Could we reschedule the meeting for Thursday morning?",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.pc10",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "I would like to know the last date to apply.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.pc11",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "I understand your concern, and I apologise for the mistake.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.pc12",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Let me check and get back to you after lunch.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "workstudy.x.ps13",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "I have been working in this bank since 2021, and I am responsible for loan files.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.ps14",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "I want this job because I enjoy helping people and I want to learn new skills.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.ps15",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Would it be possible to extend the deadline until Monday morning?",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.ps16",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "I understand your concern, so I will sort this out for you before you leave.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.ps17",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "My weakness is public speaking, but I practise with my friends every week.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "workstudy.x.ps18",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "I will follow up with an email once I speak to my supervisor.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    }
+  ]
+}

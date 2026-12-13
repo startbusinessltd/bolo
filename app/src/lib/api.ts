@@ -113,7 +113,7 @@ const rowOf = (v: unknown): LeaderRow | null => (isObj(v) && typeof v.uid === 's
   ? { rank: Math.max(1, Math.round(fin(v.rank))), uid: v.uid, username: v.username, avatar: typeof v.avatar === 'string' ? v.avatar : '', xp: Math.max(0, fin(v.xp)), level: Math.max(1, Math.round(fin(v.level))) } : null);
 export interface AuthUser { mobile: string; name: string; isNew: boolean; }
 /** DPDP consent purposes (server/consentlog.js). No answer counts as no. */
-export interface ConsentFlags { service: boolean; memory: boolean; analytics: boolean; }
+export interface ConsentFlags { service: boolean; memory: boolean; analytics: boolean; /** the camera: asked on the camera screen, not at sign-in */ vision?: boolean; }
 export interface ConsentState { version: string; needed: boolean; consents: ConsentFlags; history: { purpose: string; granted: boolean; version: string; at: string; source: string }[]; }
 
 export interface ChatReply { reply: string; /** the reply split into speakable pieces (the server is already synthesising the first ones) */ chunks?: string[]; correction: Correction | null; suggestions: string[]; newWords: { word: string; meaning: string }[]; memory: string | null; degraded?: boolean; /** filled when the learner asked a language question */ teach?: Teach | null; /** scenario talks: which missions the tutor judged done (absent when it could not judge: then nothing advances) */ missionsDone?: boolean[]; }
@@ -129,7 +129,7 @@ export interface PronSound { ph: string; score: number | null; hint?: string; pa
 export interface PronWord { w: string; s: 0 | 1 | 2; p: number | null; heard: string; score?: number | null; sounds?: PronSound[]; }
 /** `measured` = the speech service said how sure it was (else only the words were compared). */
 export interface PronResult { score: number; measured: boolean; words: PronWord[]; sounds?: boolean; }
-export interface SttScored { text: string; words: HeardWord[]; pron: PronResult | null; }
+export interface SttScored { text: string; words: HeardWord[]; pron: PronResult | null; receipt?: string }
 const prob = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : null);
 function cleanHeard(v: unknown): HeardWord[] {
   return (Array.isArray(v) ? v : []).slice(0, 200).filter(isObj).filter((x) => typeof x.w === 'string' && x.w).map((x) => ({ w: String(x.w).slice(0, 40), p: prob(x.p) }));
@@ -256,7 +256,7 @@ export const api = {
   // -- DPDP consent log (server/consentlog.js): service (required), memory and analytics (optional, off unless given) --
   consents: () => get<ConsentState>('/api/consents').then(must('/api/consents', (j) => isObj(j) && typeof j.needed === 'boolean' && isObj(j.consents))),
   /** Give or withdraw. useDelete comes back when 'service' was withdrawn: the app then offers account deletion. */
-  setConsents: (consents: Partial<ConsentFlags>, source: 'sheet' | 'settings' = 'settings') => post<ConsentState & { useDelete?: true }>('/api/consents', { consents, source }),
+  setConsents: (consents: Partial<ConsentFlags>, source: 'sheet' | 'settings' | 'camera' = 'settings') => post<ConsentState & { useDelete?: true }>('/api/consents', { consents, source }),
 
   // -- community identity --
   /** Also copies the age-gate state (`age`, FEAT-007) into the store; an answer without `age` turns the gate off. */
@@ -313,9 +313,9 @@ export const api = {
   leaderboard: (range: 'week' | 'all') => get<{ top: LeaderRow[]; me: LeaderRow | null }>(`/api/leaderboard?range=${range}`).then(must('/api/leaderboard', (j) => isObj(j) && Array.isArray(j.top))).then((j) => ({ top: (j.top as unknown[]).map(rowOf).filter((r): r is LeaderRow => !!r), me: rowOf(j.me) })),
   billing: () => get<Billing>('/api/billing').then(must('/api/billing', isBilling)),
   verifyPlay: (productId: string, purchaseToken: string) => post<Billing>('/api/billing/play/verify', { productId, purchaseToken }).then(must('/api/billing/play/verify', isBilling)),
-  plan: () => get<{ plan: Plan }>('/api/plan').then(must('/api/plan', isObj)).then((j) => j.plan),
+  plan: () => get<{ plan: Plan }>(`/api/plan?uiLang=${tutorProfile().uiLang}`).then(must('/api/plan', isObj)).then((j) => j.plan),
   refreshPlan: () => post<{ plan: Plan }>('/api/plan/refresh', { profile: tutorProfile() }).then((j) => j.plan),
-  planDone: (day: number) => post<{ plan: Plan }>('/api/plan/done', { day }).then((j) => j.plan),
+  planDone: (day: number) => post<{ plan: Plan }>('/api/plan/done', { day, uiLang: tutorProfile().uiLang }).then((j) => j.plan),
 
   // -- tutor voices --
   voices: () => get<{ voices: TutorVoice[] }>('/api/voices').then(must('/api/voices', (j) => isObj(j) && Array.isArray(j.voices))).then((j) => (j.voices as unknown[]).map(voiceRow).filter((v): v is TutorVoice => !!v)),
@@ -397,11 +397,11 @@ export const api = {
     if (prompt) fd.append('prompt', prompt);
     if (target) fd.append('target', target.slice(0, 300));
     const r = await timedFetch('/api/stt', { method: 'POST', headers: authHeaders(), body: fd });
-    const j = await answer<{ text?: unknown; words?: unknown; pron?: unknown }>('/api/stt', r);
+    const j = await answer<{ text?: unknown; words?: unknown; pron?: unknown; receipt?: unknown }>('/api/stt', r);
     const text = typeof j?.text === 'string' ? j.text : '';
     const words = cleanHeard(j?.words);
     if (text.trim() && words.length) rememberHeard(text.trim(), words);
-    return { text, words, pron: cleanPron(j?.pron) };
+    return { text, words, pron: cleanPron(j?.pron), ...(typeof j?.receipt === 'string' && j.receipt ? { receipt: j.receipt } : {}) };
   },
 
   /** `degraded: true` (and no level) = the level could not be worked out right now. */

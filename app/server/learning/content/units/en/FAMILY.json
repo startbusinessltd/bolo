@@ -1,0 +1,3909 @@
+{
+  "schema": "bolo.unit/1",
+  "version": 1,
+  "lang": "en",
+  "code": "FAMILY",
+  "status": "draft",
+  "levelBand": "A1",
+  "title": {
+    "en": "Family and people",
+    "hi": "परिवार और लोग"
+  },
+  "canDo": {
+    "en": "I can talk about my family and friends and say who they are.",
+    "hi": "मैं अपने परिवार और दोस्तों के बारे में बात कर सकता/सकती हूँ और बता सकता/सकती हूँ कि वे कौन हैं।"
+  },
+  "sets": [
+    {
+      "key": "core",
+      "title": {
+        "en": "Family members and describing people",
+        "hi": "परिवार के सदस्य और लोगों के बारे में बताना"
+      },
+      "itemIds": [
+        "family.v.family",
+        "family.v.mother",
+        "family.v.father",
+        "family.v.parents",
+        "family.v.brother",
+        "family.v.sister",
+        "family.v.husband",
+        "family.v.wife",
+        "family.v.son",
+        "family.v.daughter",
+        "family.v.grandmother",
+        "family.v.uncle",
+        "family.v.cousin",
+        "family.v.neighbour",
+        "family.v.friend",
+        "family.v.married",
+        "family.v.he",
+        "family.v.she",
+        "family.v.they",
+        "family.v.his",
+        "family.v.her",
+        "family.v.their",
+        "family.f.who_is_that",
+        "family.f.this_is_my",
+        "family.f.meet_my",
+        "family.f.i_have_two",
+        "family.f.how_many_people",
+        "family.f.older_than",
+        "family.f.live_with",
+        "family.f.best_friend",
+        "family.f.what_does_he_do",
+        "family.f.same_age"
+      ],
+      "patternIds": [
+        "family.p.he_she_they",
+        "family.p.possessives",
+        "family.p.have_family",
+        "family.p.who_questions"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "family.v.family",
+      "type": "word",
+      "text": "family",
+      "pos": "noun",
+      "gloss": "parents, children and close relatives",
+      "meanings": {
+        "hi": "परिवार"
+      },
+      "examples": [
+        {
+          "text": "There are five people in my family.",
+          "meanings": {
+            "hi": "मेरे परिवार में पाँच लोग हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "family.v.mother",
+      "type": "word",
+      "text": "mother",
+      "pos": "noun",
+      "gloss": "your female parent",
+      "meanings": {
+        "hi": "माँ"
+      },
+      "examples": [
+        {
+          "text": "My mother works at a school.",
+          "meanings": {
+            "hi": "मेरी माँ एक स्कूल में काम करती हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "family.v.father",
+      "type": "word",
+      "text": "father",
+      "pos": "noun",
+      "gloss": "your male parent",
+      "meanings": {
+        "hi": "पिता / पापा"
+      },
+      "examples": [
+        {
+          "text": "His father drives an auto.",
+          "meanings": {
+            "hi": "उसके पिता ऑटो चलाते हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "family.v.parents",
+      "type": "word",
+      "text": "parents",
+      "pos": "noun",
+      "gloss": "your mother and father",
+      "meanings": {
+        "hi": "माता-पिता"
+      },
+      "examples": [
+        {
+          "text": "My parents live in a village near Patna.",
+          "meanings": {
+            "hi": "मेरे माता-पिता पटना के पास एक गाँव में रहते हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "family.v.brother",
+      "type": "word",
+      "text": "brother",
+      "pos": "noun",
+      "gloss": "a boy or man with the same parents",
+      "meanings": {
+        "hi": "भाई"
+      },
+      "examples": [
+        {
+          "text": "My brother is older than me.",
+          "meanings": {
+            "hi": "मेरा भाई मुझसे बड़ा है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "family.v.sister",
+      "type": "word",
+      "text": "sister",
+      "pos": "noun",
+      "gloss": "a girl or woman with the same parents",
+      "meanings": {
+        "hi": "बहन"
+      },
+      "examples": [
+        {
+          "text": "Her sister is a nurse.",
+          "meanings": {
+            "hi": "उसकी बहन नर्स है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "family.v.husband",
+      "type": "word",
+      "text": "husband",
+      "pos": "noun",
+      "gloss": "the man a woman is married to",
+      "meanings": {
+        "hi": "पति"
+      },
+      "examples": [
+        {
+          "text": "Her husband works in Dubai.",
+          "meanings": {
+            "hi": "उसका पति दुबई में काम करता है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "family.v.wife",
+      "type": "word",
+      "text": "wife",
+      "pos": "noun",
+      "gloss": "the woman a man is married to",
+      "meanings": {
+        "hi": "पत्नी"
+      },
+      "examples": [
+        {
+          "text": "His wife is a teacher.",
+          "meanings": {
+            "hi": "उसकी पत्नी शिक्षिका है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "family.v.son",
+      "type": "word",
+      "text": "son",
+      "pos": "noun",
+      "gloss": "your male child",
+      "meanings": {
+        "hi": "बेटा"
+      },
+      "examples": [
+        {
+          "text": "Their son is six years old.",
+          "meanings": {
+            "hi": "उनका बेटा छह साल का है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "family.v.daughter",
+      "type": "word",
+      "text": "daughter",
+      "pos": "noun",
+      "gloss": "your female child",
+      "meanings": {
+        "hi": "बेटी"
+      },
+      "examples": [
+        {
+          "text": "Her daughter goes to school by bus.",
+          "meanings": {
+            "hi": "उसकी बेटी बस से स्कूल जाती है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "family.v.grandmother",
+      "type": "word",
+      "text": "grandmother",
+      "pos": "noun",
+      "gloss": "your father's or mother's mother",
+      "meanings": {
+        "hi": "दादी / नानी"
+      },
+      "examples": [
+        {
+          "text": "My grandmother tells us old stories.",
+          "meanings": {
+            "hi": "मेरी दादी हमें पुरानी कहानियाँ सुनाती हैं।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "family.v.uncle",
+      "type": "word",
+      "text": "uncle",
+      "pos": "noun",
+      "gloss": "your parent's brother",
+      "meanings": {
+        "hi": "चाचा / मामा / ताऊ"
+      },
+      "examples": [
+        {
+          "text": "My uncle has a small shop.",
+          "meanings": {
+            "hi": "मेरे चाचा की एक छोटी दुकान है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "family.v.cousin",
+      "type": "word",
+      "text": "cousin",
+      "pos": "noun",
+      "gloss": "the child of your uncle or aunt",
+      "meanings": {
+        "hi": "चचेरा / ममेरा भाई-बहन"
+      },
+      "examples": [
+        {
+          "text": "My cousin is a college student.",
+          "meanings": {
+            "hi": "मेरा कज़िन कॉलेज में पढ़ता है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "family.v.neighbour",
+      "type": "word",
+      "text": "neighbour",
+      "pos": "noun",
+      "gloss": "a person who lives near you",
+      "meanings": {
+        "hi": "पड़ोसी"
+      },
+      "examples": [
+        {
+          "text": "Our neighbour is very kind.",
+          "meanings": {
+            "hi": "हमारे पड़ोसी बहुत दयालु हैं।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "family.v.friend",
+      "type": "word",
+      "text": "friend",
+      "pos": "noun",
+      "gloss": "a person you know and like",
+      "meanings": {
+        "hi": "दोस्त / मित्र"
+      },
+      "examples": [
+        {
+          "text": "My friend lives in the next lane.",
+          "meanings": {
+            "hi": "मेरा दोस्त अगली गली में रहता है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "family.v.married",
+      "type": "word",
+      "text": "married",
+      "pos": "adjective",
+      "gloss": "having a husband or a wife",
+      "meanings": {
+        "hi": "शादीशुदा / विवाहित"
+      },
+      "examples": [
+        {
+          "text": "My sister is married. She has two children.",
+          "meanings": {
+            "hi": "मेरी बहन की शादी हो चुकी है। उसके दो बच्चे हैं।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "family.v.he",
+      "type": "word",
+      "text": "he",
+      "pos": "pronoun",
+      "gloss": "a word for one man or boy",
+      "meanings": {
+        "hi": "वह (पुरुष)"
+      },
+      "examples": [
+        {
+          "text": "He is my brother.",
+          "meanings": {
+            "hi": "वह मेरा भाई है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "family.v.she",
+      "type": "word",
+      "text": "she",
+      "pos": "pronoun",
+      "gloss": "a word for one woman or girl",
+      "meanings": {
+        "hi": "वह (स्त्री)"
+      },
+      "examples": [
+        {
+          "text": "She is my sister.",
+          "meanings": {
+            "hi": "वह मेरी बहन है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "family.v.they",
+      "type": "word",
+      "text": "they",
+      "pos": "pronoun",
+      "gloss": "a word for two or more people",
+      "meanings": {
+        "hi": "वे / वह सब"
+      },
+      "examples": [
+        {
+          "text": "They are my parents.",
+          "meanings": {
+            "hi": "वे मेरे माता-पिता हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true,
+      "soundTags": [
+        "th"
+      ]
+    },
+    {
+      "id": "family.v.his",
+      "type": "word",
+      "text": "his",
+      "pos": "determiner",
+      "gloss": "belonging to a man or boy",
+      "meanings": {
+        "hi": "उसका (पुरुष का)"
+      },
+      "examples": [
+        {
+          "text": "His name is Arun.",
+          "meanings": {
+            "hi": "उसका नाम अरुण है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "family.v.her",
+      "type": "word",
+      "text": "her",
+      "pos": "determiner",
+      "gloss": "belonging to a woman or girl",
+      "meanings": {
+        "hi": "उसका / उसकी (स्त्री का)"
+      },
+      "examples": [
+        {
+          "text": "Her name is Kavya.",
+          "meanings": {
+            "hi": "उसका नाम काव्या है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "family.v.their",
+      "type": "word",
+      "text": "their",
+      "pos": "determiner",
+      "gloss": "belonging to them",
+      "meanings": {
+        "hi": "उनका / उनकी"
+      },
+      "examples": [
+        {
+          "text": "Their house is near the park.",
+          "meanings": {
+            "hi": "उनका घर पार्क के पास है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true,
+      "soundTags": [
+        "th"
+      ]
+    },
+    {
+      "id": "family.f.who_is_that",
+      "type": "phrase",
+      "text": "Who is that?",
+      "pos": "phrase",
+      "gloss": "asks who a person is",
+      "meanings": {
+        "hi": "वह कौन है?"
+      },
+      "examples": [
+        {
+          "text": "Who is that? He is my uncle.",
+          "meanings": {
+            "hi": "वह कौन है? वह मेरे चाचा हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "family.f.this_is_my",
+      "type": "phrase",
+      "text": "This is my ...",
+      "pos": "phrase",
+      "gloss": "introduces a person to someone",
+      "meanings": {
+        "hi": "यह मेरा/मेरी ... है।"
+      },
+      "examples": [
+        {
+          "text": "This is my sister, Pooja.",
+          "meanings": {
+            "hi": "यह मेरी बहन पूजा है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "family.f.meet_my",
+      "type": "phrase",
+      "text": "Meet my ...",
+      "pos": "phrase",
+      "gloss": "a friendly way to introduce someone",
+      "meanings": {
+        "hi": "मिलिए मेरे/मेरी ... से।"
+      },
+      "examples": [
+        {
+          "text": "Meet my cousin, Imran.",
+          "meanings": {
+            "hi": "मिलिए मेरे कज़िन इमरान से।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "family.f.i_have_two",
+      "type": "phrase",
+      "text": "I have two brothers.",
+      "pos": "phrase",
+      "gloss": "says how many relatives you have",
+      "meanings": {
+        "hi": "मेरे दो भाई हैं।"
+      },
+      "examples": [
+        {
+          "text": "I have two brothers and one sister.",
+          "meanings": {
+            "hi": "मेरे दो भाई और एक बहन हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "family.f.how_many_people",
+      "type": "phrase",
+      "text": "How many people are in your family?",
+      "pos": "phrase",
+      "gloss": "asks the size of a family",
+      "meanings": {
+        "hi": "आपके परिवार में कितने लोग हैं?"
+      },
+      "examples": [
+        {
+          "text": "Excuse me, how many people are in your family?",
+          "meanings": {
+            "hi": "माफ़ कीजिए, आपके परिवार में कितने लोग हैं?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "family.f.older_than",
+      "type": "phrase",
+      "text": "older than me",
+      "pos": "phrase",
+      "gloss": "born before me",
+      "meanings": {
+        "hi": "मुझसे बड़ा/बड़ी"
+      },
+      "examples": [
+        {
+          "text": "My brother is two years older than me.",
+          "meanings": {
+            "hi": "मेरा भाई मुझसे दो साल बड़ा है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "family.f.live_with",
+      "type": "phrase",
+      "text": "I live with my ...",
+      "pos": "phrase",
+      "gloss": "tells who stays in your home",
+      "meanings": {
+        "hi": "मैं अपने ... के साथ रहता/रहती हूँ।"
+      },
+      "examples": [
+        {
+          "text": "I live with my parents and my brother.",
+          "meanings": {
+            "hi": "मैं अपने माता-पिता और भाई के साथ रहता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "family.f.best_friend",
+      "type": "phrase",
+      "text": "best friend",
+      "pos": "phrase",
+      "gloss": "your closest friend",
+      "meanings": {
+        "hi": "सबसे अच्छा दोस्त / पक्का दोस्त"
+      },
+      "examples": [
+        {
+          "text": "She is my best friend from college.",
+          "meanings": {
+            "hi": "वह कॉलेज से मेरी सबसे अच्छी दोस्त है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "family.f.what_does_he_do",
+      "type": "phrase",
+      "text": "What does he do?",
+      "pos": "phrase",
+      "gloss": "asks about his job",
+      "meanings": {
+        "hi": "वह क्या काम करता है?"
+      },
+      "examples": [
+        {
+          "text": "What does he do? He is a driver.",
+          "meanings": {
+            "hi": "वह क्या करता है? वह ड्राइवर है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "family.f.same_age",
+      "type": "phrase",
+      "text": "the same age",
+      "pos": "phrase",
+      "gloss": "born in the same year",
+      "meanings": {
+        "hi": "हमउम्र / एक ही उम्र का"
+      },
+      "examples": [
+        {
+          "text": "We are the same age.",
+          "meanings": {
+            "hi": "हम दोनों हमउम्र हैं।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    }
+  ],
+  "patterns": [
+    {
+      "id": "family.p.he_she_they",
+      "title": {
+        "en": "He / She / They + is / are",
+        "hi": "He / She / They + is / are"
+      },
+      "formula": "He/She + is + noun  |  They + are + noun",
+      "explain": {
+        "en": "Use he for a man or boy, she for a woman or girl, and they for two or more people. He and she go with 'is'. They goes with 'are'.",
+        "hi": "पुरुष के लिए he, स्त्री के लिए she और दो या ज़्यादा लोगों के लिए they। he/she के साथ 'is' और they के साथ 'are'।"
+      },
+      "examples": [
+        {
+          "text": "He is my father.",
+          "meanings": {
+            "hi": "वह मेरे पिता हैं।"
+          }
+        },
+        {
+          "text": "She is a nurse.",
+          "meanings": {
+            "hi": "वह नर्स है।"
+          }
+        },
+        {
+          "text": "They are my cousins.",
+          "meanings": {
+            "hi": "वे मेरे कज़िन हैं।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.be_verb"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "She are my sister.",
+          "right": "She is my sister."
+        },
+        {
+          "wrong": "They is my parents.",
+          "right": "They are my parents."
+        }
+      ]
+    },
+    {
+      "id": "family.p.possessives",
+      "title": {
+        "en": "my / your / his / her / our / their",
+        "hi": "my / your / his / her / our / their"
+      },
+      "formula": "my / your / his / her / our / their + noun",
+      "explain": {
+        "en": "Put my, your, his, her, our or their before a noun to show who it belongs to. 'His' is for a man, 'her' is for a woman.",
+        "hi": "किसका है यह बताने के लिए संज्ञा से पहले my, your, his, her, our या their लगाइए। पुरुष के लिए 'his', स्त्री के लिए 'her'।"
+      },
+      "examples": [
+        {
+          "text": "My brother is a student.",
+          "meanings": {
+            "hi": "मेरा भाई छात्र है।"
+          }
+        },
+        {
+          "text": "Her husband is a doctor.",
+          "meanings": {
+            "hi": "उसका पति डॉक्टर है।"
+          }
+        },
+        {
+          "text": "Their daughter is ten.",
+          "meanings": {
+            "hi": "उनकी बेटी दस साल की है।"
+          }
+        },
+        {
+          "text": "Our neighbour is a teacher.",
+          "meanings": {
+            "hi": "हमारे पड़ोसी शिक्षक हैं।"
+          }
+        }
+      ],
+      "errorKeys": [],
+      "commonErrors": [
+        {
+          "wrong": "Her name is Arun. (Arun is a boy)",
+          "right": "His name is Arun."
+        },
+        {
+          "wrong": "I love me family.",
+          "right": "I love my family."
+        }
+      ]
+    },
+    {
+      "id": "family.p.have_family",
+      "title": {
+        "en": "I have + number + family member",
+        "hi": "I have + संख्या + रिश्तेदार"
+      },
+      "formula": "I have + a / one / two ... + noun(-s)",
+      "explain": {
+        "en": "Say how many people you have with 'I have'. Use 'a' or 'one' for one person, and add -s for more: one sister, two brothers.",
+        "hi": "कितने रिश्तेदार हैं यह बताने के लिए 'I have' कहिए। एक के लिए 'a' या 'one'; ज़्यादा के लिए -s: one sister, two brothers।"
+      },
+      "examples": [
+        {
+          "text": "I have one sister.",
+          "meanings": {
+            "hi": "मेरी एक बहन है।"
+          }
+        },
+        {
+          "text": "She has two brothers.",
+          "meanings": {
+            "hi": "उसके दो भाई हैं।"
+          }
+        },
+        {
+          "text": "He has a big family.",
+          "meanings": {
+            "hi": "उसका परिवार बड़ा है।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.plural_s",
+        "gram.articles"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I have two brother.",
+          "right": "I have two brothers."
+        },
+        {
+          "wrong": "She have one sister.",
+          "right": "She has one sister."
+        }
+      ]
+    },
+    {
+      "id": "family.p.who_questions",
+      "title": {
+        "en": "Who is he? Who are they?",
+        "hi": "Who is he? Who are they?"
+      },
+      "formula": "Who + is + he/she?  |  Who + are + they?",
+      "explain": {
+        "en": "Use 'Who' to ask about people. Use 'is' for one person and 'are' for more than one. Answer with 'He is ...', 'She is ...' or 'They are ...'.",
+        "hi": "लोगों के बारे में पूछने के लिए 'Who'। एक व्यक्ति के लिए 'is' और ज़्यादा के लिए 'are'। जवाब 'He is ...', 'She is ...' या 'They are ...' से दीजिए।"
+      },
+      "examples": [
+        {
+          "text": "Who is she?",
+          "meanings": {
+            "hi": "वह कौन है?"
+          }
+        },
+        {
+          "text": "Who are they?",
+          "meanings": {
+            "hi": "वे कौन हैं?"
+          }
+        },
+        {
+          "text": "Who is your teacher?",
+          "meanings": {
+            "hi": "आपके शिक्षक कौन हैं?"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.question_form",
+        "gram.be_verb"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "Who they are?",
+          "right": "Who are they?"
+        },
+        {
+          "wrong": "Who are your teacher?",
+          "right": "Who is your teacher?"
+        }
+      ]
+    }
+  ],
+  "listening": [
+    {
+      "id": "family.l.family_tree",
+      "title": {
+        "en": "My family",
+        "hi": "मेरा परिवार"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "This is my family. My father is Mohan and my mother is Sunita."
+        },
+        {
+          "speaker": "A",
+          "text": "I have one brother, Aman, and one sister, Riya."
+        },
+        {
+          "speaker": "A",
+          "text": "My brother is older than me. My sister is younger."
+        },
+        {
+          "speaker": "A",
+          "text": "My grandmother also lives with us."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "family.l.family_tree.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Who lives with the family?"
+          },
+          "options": [
+            "The grandmother",
+            "The uncle",
+            "The cousin"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "family.l.family_tree.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "How many brothers and sisters does the speaker have?"
+          },
+          "options": [
+            "One",
+            "Two",
+            "Three"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "family.l.photo_on_phone",
+      "title": {
+        "en": "Looking at a photo",
+        "hi": "फ़ोटो देखते हुए"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Who is that in the photo?"
+        },
+        {
+          "speaker": "B",
+          "text": "That is my uncle. He is a doctor."
+        },
+        {
+          "speaker": "A",
+          "text": "And who is she?"
+        },
+        {
+          "speaker": "B",
+          "text": "She is my aunt. They have two children."
+        },
+        {
+          "speaker": "A",
+          "text": "Are they your cousins?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, Neha and Sameer. They live in Delhi."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "family.l.photo_on_phone.q1",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What does the uncle do?"
+          },
+          "options": [
+            "He is a doctor",
+            "He is a driver",
+            "He is a teacher"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "family.l.photo_on_phone.q2",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "Where do the cousins live?"
+          },
+          "options": [
+            "In Delhi",
+            "In Pune",
+            "In Surat"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "family.l.call_home",
+      "title": {
+        "en": "A call to mother",
+        "hi": "माँ को फ़ोन"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Hello, Mummy. How is everyone at home?"
+        },
+        {
+          "speaker": "B",
+          "text": "Papa is fine. Your sister has a cold."
+        },
+        {
+          "speaker": "A",
+          "text": "Oh no. Where is Bhaiya?"
+        },
+        {
+          "speaker": "B",
+          "text": "He is at college. He comes home at six."
+        },
+        {
+          "speaker": "A",
+          "text": "Please tell them I called. Take care."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "family.l.call_home.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Who has a cold?"
+          },
+          "options": [
+            "The sister",
+            "The father",
+            "The brother"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "family.l.call_home.q2",
+          "type": "tf",
+          "tier": "core",
+          "prompt": {
+            "en": "The brother is at home now."
+          },
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "family.l.new_neighbours",
+      "title": {
+        "en": "The new neighbours",
+        "hi": "नए पड़ोसी"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Do you know our new neighbours?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, they are a small family."
+        },
+        {
+          "speaker": "A",
+          "text": "What does he do?"
+        },
+        {
+          "speaker": "B",
+          "text": "He is an engineer, and his wife is a teacher."
+        },
+        {
+          "speaker": "A",
+          "text": "Do they have children?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, one son. His name is Dev."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "family.l.new_neighbours.q1",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What is the wife's job?"
+          },
+          "options": [
+            "Teacher",
+            "Engineer",
+            "Nurse"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "family.l.new_neighbours.q2",
+          "type": "gist",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What are they talking about?"
+          },
+          "options": [
+            "The new neighbours",
+            "A wedding",
+            "A school"
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "family.s.three_people",
+      "tier": "support",
+      "prompt": {
+        "en": "Tell me about three people in your family: who they are and what their names are.",
+        "hi": "अपने परिवार के तीन लोगों के बारे में बताइए: वे कौन हैं और उनके नाम क्या हैं।"
+      },
+      "frames": [
+        "This is my ___.",
+        "His name is ___.",
+        "Her name is ___."
+      ],
+      "targetItemIds": [
+        "family.f.this_is_my",
+        "family.v.mother",
+        "family.v.father",
+        "family.v.brother",
+        "family.v.sister"
+      ],
+      "targetPatternIds": [
+        "family.p.possessives",
+        "family.p.he_she_they"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "family.s.how_many_siblings",
+      "tier": "support",
+      "prompt": {
+        "en": "Say how many brothers and sisters you have. If you have none, say so.",
+        "hi": "बताइए कि आपके कितने भाई-बहन हैं। अगर नहीं हैं तो यह कहिए।"
+      },
+      "frames": [
+        "I have ___ brother(s).",
+        "I have ___ sister(s)."
+      ],
+      "targetItemIds": [
+        "family.f.i_have_two",
+        "family.v.brother",
+        "family.v.sister"
+      ],
+      "targetPatternIds": [
+        "family.p.have_family"
+      ],
+      "expectedTurns": 3,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "family.s.my_home_people",
+      "tier": "core",
+      "prompt": {
+        "en": "Tell me who lives in your home and what each person does.",
+        "hi": "बताइए कि आपके घर में कौन-कौन रहता है और हर कोई क्या करता है।"
+      },
+      "targetItemIds": [
+        "family.f.live_with",
+        "family.v.parents",
+        "family.f.what_does_he_do",
+        "family.v.family"
+      ],
+      "targetPatternIds": [
+        "family.p.he_she_they",
+        "family.p.possessives"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "family.s.good_friend",
+      "tier": "core",
+      "prompt": {
+        "en": "Choose a good friend. Say who the friend is, how old he or she is and what he or she does.",
+        "hi": "अपने किसी अच्छे दोस्त को चुनिए। बताइए कि वह कौन है, कितने साल का है और क्या करता है।"
+      },
+      "targetItemIds": [
+        "family.f.best_friend",
+        "family.v.friend"
+      ],
+      "targetPatternIds": [
+        "family.p.he_she_they"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": {
+        "soundTag": "th",
+        "words": [
+          "they",
+          "their",
+          "the"
+        ]
+      }
+    },
+    {
+      "id": "family.s.photo_story",
+      "tier": "stretch",
+      "prompt": {
+        "en": "Imagine a family photo. Say who each person is, how they are related to you and what they do. Use he, she and they.",
+        "hi": "एक पारिवारिक फ़ोटो की कल्पना कीजिए। बताइए कि हर व्यक्ति कौन है, आपका क्या लगता है और क्या करता है। he, she और they इस्तेमाल कीजिए।"
+      },
+      "targetItemIds": [
+        "family.v.uncle",
+        "family.v.cousin",
+        "family.v.grandmother",
+        "family.v.neighbour"
+      ],
+      "targetPatternIds": [
+        "family.p.he_she_they",
+        "family.p.possessives",
+        "family.p.who_questions"
+      ],
+      "expectedTurns": 6,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "family.s.compare_two",
+      "tier": "stretch",
+      "prompt": {
+        "en": "Compare two people in your family: who is older, who is younger, and how their jobs are different.",
+        "hi": "अपने परिवार के दो लोगों की तुलना कीजिए: कौन बड़ा है, कौन छोटा है और उनके काम में क्या फ़र्क है।"
+      },
+      "targetItemIds": [
+        "family.f.older_than",
+        "family.f.same_age",
+        "family.v.brother",
+        "family.v.sister"
+      ],
+      "targetPatternIds": [
+        "family.p.he_she_they",
+        "family.p.possessives"
+      ],
+      "expectedTurns": 6,
+      "pronunciationFocus": null
+    }
+  ],
+  "roleplays": [
+    {
+      "id": "family.r.family_photo",
+      "title": {
+        "en": "A family photo at home",
+        "hi": "घर पर पारिवारिक फ़ोटो"
+      },
+      "aiRole": "a friend visiting your home",
+      "learnerRole": "you",
+      "situation": {
+        "en": "Your friend sees a family photo on the wall and asks who everybody is.",
+        "hi": "आपका दोस्त दीवार पर लगी पारिवारिक फ़ोटो देखकर पूछता है कि सब कौन हैं।"
+      },
+      "goalTags": [
+        "daily",
+        "confidence"
+      ],
+      "openingLine": "Nice photo! Who is that man next to you?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 5
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 6,
+          "twist": {
+            "en": "It is a big group photo, and your friend asks about five different people."
+          }
+        }
+      },
+      "objectives": [
+        "say who each person is",
+        "use his and her correctly",
+        "say one thing each person does",
+        "answer a follow-up question"
+      ]
+    },
+    {
+      "id": "family.r.new_neighbour",
+      "title": {
+        "en": "Meeting a new neighbour",
+        "hi": "नए पड़ोसी से मुलाक़ात"
+      },
+      "aiRole": "a new neighbour",
+      "learnerRole": "you",
+      "situation": {
+        "en": "A new neighbour comes to your door and asks about the people in your house.",
+        "hi": "एक नया पड़ोसी आपके दरवाज़े पर आकर आपके घर के लोगों के बारे में पूछता है।"
+      },
+      "goalTags": [
+        "daily"
+      ],
+      "openingLine": "Namaste! We just moved in next door. Do you live here with your family?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 5
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 6,
+          "twist": {
+            "en": "The neighbour asks the age and job of each family member."
+          }
+        }
+      },
+      "objectives": [
+        "say who lives in your home",
+        "say how many people",
+        "say what two of them do",
+        "ask about their family"
+      ]
+    },
+    {
+      "id": "family.r.wedding_guest",
+      "title": {
+        "en": "At a family wedding",
+        "hi": "पारिवारिक शादी में"
+      },
+      "aiRole": "an older guest at a wedding",
+      "learnerRole": "you",
+      "situation": {
+        "en": "At a family wedding an older guest does not know you. She asks who you are and how you know the family.",
+        "hi": "एक पारिवारिक शादी में एक बुज़ुर्ग मेहमान आपको नहीं जानतीं। वे पूछती हैं कि आप कौन हैं और परिवार को कैसे जानते हैं।"
+      },
+      "goalTags": [
+        "daily",
+        "confidence"
+      ],
+      "openingLine": "Namaste! I do not think I know you. Who are you?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 5
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 6,
+          "twist": {
+            "en": "The guest asks you to introduce your parents, who are standing nearby."
+          }
+        }
+      },
+      "objectives": [
+        "say your name",
+        "say how you know the family",
+        "introduce one relative",
+        "answer politely"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "family.x.voc-sup1",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "family.v.family",
+        "family.v.mother",
+        "family.v.father",
+        "family.v.parents",
+        "family.v.brother"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "family",
+          "right": "परिवार"
+        },
+        {
+          "left": "mother",
+          "right": "माँ"
+        },
+        {
+          "left": "father",
+          "right": "पिता / पापा"
+        },
+        {
+          "left": "parents",
+          "right": "माता-पिता"
+        },
+        {
+          "left": "brother",
+          "right": "भाई"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "family.x.voc-sup2",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "family.v.sister",
+        "family.v.husband",
+        "family.v.wife",
+        "family.v.son",
+        "family.v.daughter"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "sister",
+          "right": "बहन"
+        },
+        {
+          "left": "husband",
+          "right": "पति"
+        },
+        {
+          "left": "wife",
+          "right": "पत्नी"
+        },
+        {
+          "left": "son",
+          "right": "बेटा"
+        },
+        {
+          "left": "daughter",
+          "right": "बेटी"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "family.x.voc-sup3",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "family.v.grandmother",
+        "family.v.uncle",
+        "family.v.cousin",
+        "family.v.neighbour",
+        "family.v.friend"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "grandmother",
+          "right": "दादी / नानी"
+        },
+        {
+          "left": "uncle",
+          "right": "चाचा / मामा / ताऊ"
+        },
+        {
+          "left": "cousin",
+          "right": "चचेरा / ममेरा भाई-बहन"
+        },
+        {
+          "left": "neighbour",
+          "right": "पड़ोसी"
+        },
+        {
+          "left": "friend",
+          "right": "दोस्त / मित्र"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "family.x.voc-sup4",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "family.v.married",
+        "family.v.he",
+        "family.v.she",
+        "family.v.they",
+        "family.v.his"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "married",
+          "right": "शादीशुदा / विवाहित"
+        },
+        {
+          "left": "he",
+          "right": "वह (पुरुष)"
+        },
+        {
+          "left": "she",
+          "right": "वह (स्त्री)"
+        },
+        {
+          "left": "they",
+          "right": "वे / वह सब"
+        },
+        {
+          "left": "his",
+          "right": "उसका (पुरुष का)"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "family.x.voc-sup5",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "family.v.her",
+        "family.v.their",
+        "family.f.who_is_that",
+        "family.f.this_is_my",
+        "family.f.meet_my"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "her",
+          "right": "उसका / उसकी (स्त्री का)"
+        },
+        {
+          "left": "their",
+          "right": "उनका / उनकी"
+        },
+        {
+          "left": "Who is that?",
+          "right": "वह कौन है?"
+        },
+        {
+          "left": "This is my ...",
+          "right": "यह मेरा/मेरी ... है।"
+        },
+        {
+          "left": "Meet my ...",
+          "right": "मिलिए मेरे/मेरी ... से।"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "family.x.voc-sup6",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "family.f.i_have_two",
+        "family.f.how_many_people",
+        "family.f.older_than",
+        "family.f.live_with",
+        "family.f.best_friend"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "I have two brothers.",
+          "right": "मेरे दो भाई हैं।"
+        },
+        {
+          "left": "How many people are in your family?",
+          "right": "आपके परिवार में कितने लोग हैं?"
+        },
+        {
+          "left": "older than me",
+          "right": "मुझसे बड़ा/बड़ी"
+        },
+        {
+          "left": "I live with my ...",
+          "right": "मैं अपने ... के साथ रहता/रहती हूँ।"
+        },
+        {
+          "left": "best friend",
+          "right": "सबसे अच्छा दोस्त / पक्का दोस्त"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "family.x.voc-sup7",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "family.f.older_than",
+        "family.f.live_with",
+        "family.f.best_friend",
+        "family.f.what_does_he_do",
+        "family.f.same_age"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "older than me",
+          "right": "मुझसे बड़ा/बड़ी"
+        },
+        {
+          "left": "I live with my ...",
+          "right": "मैं अपने ... के साथ रहता/रहती हूँ।"
+        },
+        {
+          "left": "best friend",
+          "right": "सबसे अच्छा दोस्त / पक्का दोस्त"
+        },
+        {
+          "left": "What does he do?",
+          "right": "वह क्या काम करता है?"
+        },
+        {
+          "left": "the same age",
+          "right": "हमउम्र / एक ही उम्र का"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "family.x.voc-sup8",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "family.v.mother"
+      ],
+      "prompt": {
+        "en": "What does \"mother\" mean in Hindi?"
+      },
+      "options": [
+        "दोस्त / मित्र",
+        "माता-पिता",
+        "पति",
+        "माँ"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"mother\": your female parent. Example: My mother works at a school."
+      }
+    },
+    {
+      "id": "family.x.voc-sup9",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "family.v.daughter"
+      ],
+      "prompt": {
+        "en": "What does \"daughter\" mean in Hindi?"
+      },
+      "options": [
+        "बेटी",
+        "भाई",
+        "पत्नी",
+        "चाचा / मामा / ताऊ"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"daughter\": your female child. Example: Her daughter goes to school by bus."
+      }
+    },
+    {
+      "id": "family.x.voc-sup10",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "family.v.she"
+      ],
+      "prompt": {
+        "en": "What does \"she\" mean in Hindi?"
+      },
+      "options": [
+        "वह (स्त्री)",
+        "वह (पुरुष)",
+        "वे / वह सब",
+        "पत्नी"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"she\": a word for one woman or girl. Example: She is my sister."
+      }
+    },
+    {
+      "id": "family.x.voc-sup11",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "family.f.i_have_two"
+      ],
+      "prompt": {
+        "en": "What does \"I have two brothers.\" mean in Hindi?"
+      },
+      "options": [
+        "मुझसे बड़ा/बड़ी",
+        "वह क्या काम करता है?",
+        "यह मेरा/मेरी ... है।",
+        "मेरे दो भाई हैं।"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"I have two brothers.\": says how many relatives you have. Example: I have two brothers and one sister."
+      }
+    },
+    {
+      "id": "family.x.pro-sup1",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "family.v.family"
+      ],
+      "prompt": {
+        "en": "Say this word clearly. Listen first, then repeat."
+      },
+      "target": "family",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"family\"."
+      }
+    },
+    {
+      "id": "family.x.pro-sup2",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "family.v.sister"
+      ],
+      "prompt": {
+        "en": "Say this word clearly. Listen first, then repeat."
+      },
+      "target": "sister",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"sister\"."
+      }
+    },
+    {
+      "id": "family.x.pro-sup3",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "family.v.grandmother"
+      ],
+      "prompt": {
+        "en": "Say this word clearly. Listen first, then repeat."
+      },
+      "target": "grandmother",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"grandmother\"."
+      }
+    },
+    {
+      "id": "family.x.pro-sup4",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "family.v.married"
+      ],
+      "prompt": {
+        "en": "Say this word clearly. Listen first, then repeat."
+      },
+      "target": "married",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"married\"."
+      }
+    },
+    {
+      "id": "family.x.pro-sup5",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "family.v.her"
+      ],
+      "prompt": {
+        "en": "Say this word clearly. Listen first, then repeat."
+      },
+      "target": "her",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"her\"."
+      }
+    },
+    {
+      "id": "family.x.pro-sup6",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "family.f.i_have_two"
+      ],
+      "prompt": {
+        "en": "Say this phrase slowly and clearly."
+      },
+      "target": "I have two brothers.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"I have two brothers.\"."
+      }
+    },
+    {
+      "id": "family.x.lis-sup1",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "family.v.family"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "family",
+      "options": [
+        "family",
+        "neighbour",
+        "father",
+        "sister"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "You should hear: \"family\"."
+      }
+    },
+    {
+      "id": "family.x.lis-sup2",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "family.v.sister"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "sister",
+      "options": [
+        "sister",
+        "daughter",
+        "cousin",
+        "family"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "You should hear: \"sister\"."
+      }
+    },
+    {
+      "id": "family.x.lis-sup3",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "family.v.grandmother"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "grandmother",
+      "options": [
+        "parents",
+        "grandmother",
+        "husband",
+        "daughter"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "You should hear: \"grandmother\"."
+      }
+    },
+    {
+      "id": "family.x.lis-sup4",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "family.v.married"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "married",
+      "options": [
+        "their",
+        "Meet my ...",
+        "married",
+        "older than me"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "You should hear: \"married\"."
+      }
+    },
+    {
+      "id": "family.x.lis-sup5",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "family.v.her"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "her",
+      "options": [
+        "their",
+        "his",
+        "older than me",
+        "her"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "You should hear: \"her\"."
+      }
+    },
+    {
+      "id": "family.x.lis-sup6",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "family.f.i_have_two"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "I have two brothers.",
+      "options": [
+        "Who is that?",
+        "I have two brothers.",
+        "How many people are in your family?",
+        "best friend"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "You should hear: \"I have two brothers\"."
+      }
+    },
+    {
+      "id": "family.x.voc-cor1",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "family.v.family",
+        "family.v.mother",
+        "family.v.father",
+        "family.v.parents",
+        "family.v.brother"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "family",
+          "right": "parents, children and close relatives"
+        },
+        {
+          "left": "mother",
+          "right": "your female parent"
+        },
+        {
+          "left": "father",
+          "right": "your male parent"
+        },
+        {
+          "left": "parents",
+          "right": "your mother and father"
+        },
+        {
+          "left": "brother",
+          "right": "a boy or man with the same parents"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "family.x.voc-cor2",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "family.v.sister",
+        "family.v.husband",
+        "family.v.wife",
+        "family.v.son",
+        "family.v.daughter"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "sister",
+          "right": "a girl or woman with the same parents"
+        },
+        {
+          "left": "husband",
+          "right": "the man a woman is married to"
+        },
+        {
+          "left": "wife",
+          "right": "the woman a man is married to"
+        },
+        {
+          "left": "son",
+          "right": "your male child"
+        },
+        {
+          "left": "daughter",
+          "right": "your female child"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "family.x.voc-cor3",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "family.v.grandmother",
+        "family.v.uncle",
+        "family.v.cousin",
+        "family.v.neighbour",
+        "family.v.friend"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "grandmother",
+          "right": "your father's or mother's mother"
+        },
+        {
+          "left": "uncle",
+          "right": "your parent's brother"
+        },
+        {
+          "left": "cousin",
+          "right": "the child of your uncle or aunt"
+        },
+        {
+          "left": "neighbour",
+          "right": "a person who lives near you"
+        },
+        {
+          "left": "friend",
+          "right": "a person you know and like"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "family.x.voc-cor4",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "family.v.married",
+        "family.v.he",
+        "family.v.she",
+        "family.v.they",
+        "family.v.his"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "married",
+          "right": "having a husband or a wife"
+        },
+        {
+          "left": "he",
+          "right": "a word for one man or boy"
+        },
+        {
+          "left": "she",
+          "right": "a word for one woman or girl"
+        },
+        {
+          "left": "they",
+          "right": "a word for two or more people"
+        },
+        {
+          "left": "his",
+          "right": "belonging to a man or boy"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "family.x.voc-cor5",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "family.v.her",
+        "family.v.their",
+        "family.f.who_is_that",
+        "family.f.this_is_my",
+        "family.f.meet_my"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "her",
+          "right": "belonging to a woman or girl"
+        },
+        {
+          "left": "their",
+          "right": "belonging to them"
+        },
+        {
+          "left": "Who is that?",
+          "right": "asks who a person is"
+        },
+        {
+          "left": "This is my ...",
+          "right": "introduces a person to someone"
+        },
+        {
+          "left": "Meet my ...",
+          "right": "a friendly way to introduce someone"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "family.x.voc-cor6",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "family.f.i_have_two",
+        "family.f.how_many_people",
+        "family.f.older_than",
+        "family.f.live_with",
+        "family.f.best_friend"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "I have two brothers.",
+          "right": "says how many relatives you have"
+        },
+        {
+          "left": "How many people are in your family?",
+          "right": "asks the size of a family"
+        },
+        {
+          "left": "older than me",
+          "right": "born before me"
+        },
+        {
+          "left": "I live with my ...",
+          "right": "tells who stays in your home"
+        },
+        {
+          "left": "best friend",
+          "right": "your closest friend"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "family.x.voc-cor7",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "family.f.older_than",
+        "family.f.live_with",
+        "family.f.best_friend",
+        "family.f.what_does_he_do",
+        "family.f.same_age"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "older than me",
+          "right": "born before me"
+        },
+        {
+          "left": "I live with my ...",
+          "right": "tells who stays in your home"
+        },
+        {
+          "left": "best friend",
+          "right": "your closest friend"
+        },
+        {
+          "left": "What does he do?",
+          "right": "asks about his job"
+        },
+        {
+          "left": "the same age",
+          "right": "born in the same year"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "family.x.voc-cor8",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "family.v.parents"
+      ],
+      "prompt": {
+        "en": "Which meaning is right for \"parents\"?"
+      },
+      "options": [
+        "a boy or man with the same parents",
+        "the woman a man is married to",
+        "your father's or mother's mother",
+        "your mother and father"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"parents\": your mother and father. Example: My parents live in a village near Patna."
+      }
+    },
+    {
+      "id": "family.x.voc-cor9",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "family.v.uncle"
+      ],
+      "prompt": {
+        "en": "Which meaning is right for \"uncle\"?"
+      },
+      "options": [
+        "the woman a man is married to",
+        "your parent's brother",
+        "your father's or mother's mother",
+        "a person you know and like"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"uncle\": your parent's brother. Example: My uncle has a small shop."
+      }
+    },
+    {
+      "id": "family.x.voc-cor10",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "family.v.his"
+      ],
+      "prompt": {
+        "en": "Which meaning is right for \"his\"?"
+      },
+      "options": [
+        "belonging to a man or boy",
+        "belonging to a woman or girl",
+        "belonging to them",
+        "your closest friend"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"his\": belonging to a man or boy. Example: His name is Arun."
+      }
+    },
+    {
+      "id": "family.x.voc-cor11",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "family.f.older_than"
+      ],
+      "prompt": {
+        "en": "Which meaning is right for \"older than me\"?"
+      },
+      "options": [
+        "asks about his job",
+        "introduces a person to someone",
+        "born before me",
+        "asks the size of a family"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"older than me\": born before me. Example: My brother is two years older than me."
+      }
+    },
+    {
+      "id": "family.x.pro-cor1",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "family.v.parents"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed."
+      },
+      "target": "My parents live in a village near Patna.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"parents\"."
+      }
+    },
+    {
+      "id": "family.x.pro-cor2",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "family.v.son"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed."
+      },
+      "target": "Their son is six years old.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"son\"."
+      }
+    },
+    {
+      "id": "family.x.pro-cor3",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "family.v.neighbour"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed."
+      },
+      "target": "Our neighbour is very kind.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"neighbour\"."
+      }
+    },
+    {
+      "id": "family.x.pro-cor4",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "family.v.they"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed."
+      },
+      "target": "They are my parents.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"they\"."
+      }
+    },
+    {
+      "id": "family.x.pro-cor5",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "family.f.this_is_my"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed."
+      },
+      "target": "This is my sister, Pooja.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"This is my ...\"."
+      }
+    },
+    {
+      "id": "family.x.pro-cor6",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "family.f.live_with"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed."
+      },
+      "target": "I live with my parents and my brother.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"I live with my ...\"."
+      }
+    },
+    {
+      "id": "family.x.lis-cor1",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "family.v.father"
+      ],
+      "prompt": {
+        "en": "Listen and pick the sentence you hear."
+      },
+      "audio": "His father drives an auto.",
+      "options": [
+        "His father drives an auto.",
+        "My parents live in a village near Patna.",
+        "Her husband works in Dubai.",
+        "Her daughter goes to school by bus."
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "You should hear: \"His father drives an auto\"."
+      }
+    },
+    {
+      "id": "family.x.lis-cor2",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "family.v.wife"
+      ],
+      "prompt": {
+        "en": "Listen and pick the sentence you hear."
+      },
+      "audio": "His wife is a teacher.",
+      "options": [
+        "My friend lives in the next lane.",
+        "His father drives an auto.",
+        "Her sister is a nurse.",
+        "His wife is a teacher."
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "You should hear: \"His wife is a teacher\"."
+      }
+    },
+    {
+      "id": "family.x.lis-cor3",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "family.v.cousin"
+      ],
+      "prompt": {
+        "en": "Listen and pick the sentence you hear."
+      },
+      "audio": "My cousin is a college student.",
+      "options": [
+        "My mother works at a school.",
+        "My brother is older than me.",
+        "His wife is a teacher.",
+        "My cousin is a college student."
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "You should hear: \"My cousin is a college student\"."
+      }
+    },
+    {
+      "id": "family.x.lis-cor4",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "family.v.she"
+      ],
+      "prompt": {
+        "en": "Listen and pick the sentence you hear."
+      },
+      "audio": "She is my sister.",
+      "options": [
+        "He is my brother.",
+        "They are my parents.",
+        "She is my sister.",
+        "My cousin is a college student."
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "You should hear: \"She is my sister\"."
+      }
+    },
+    {
+      "id": "family.x.lis-cor5",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "family.f.who_is_that"
+      ],
+      "prompt": {
+        "en": "Listen and pick the sentence you hear."
+      },
+      "audio": "Who is that? He is my uncle.",
+      "options": [
+        "My brother is two years older than me.",
+        "What does he do? He is a driver.",
+        "Meet my cousin, Imran.",
+        "Who is that? He is my uncle."
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "You should hear: \"Who is that? He is my uncle\"."
+      }
+    },
+    {
+      "id": "family.x.lis-cor6",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "family.f.older_than"
+      ],
+      "prompt": {
+        "en": "Listen and pick the sentence you hear."
+      },
+      "audio": "My brother is two years older than me.",
+      "options": [
+        "This is my sister, Pooja.",
+        "Excuse me, how many people are in your family?",
+        "My brother is two years older than me.",
+        "What does he do? He is a driver."
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "You should hear: \"My brother is two years older than me\"."
+      }
+    },
+    {
+      "id": "family.x.voc-str1",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "family.v.family",
+        "family.v.mother",
+        "family.v.father",
+        "family.v.parents",
+        "family.v.brother"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the right English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "परिवार",
+          "right": "family"
+        },
+        {
+          "left": "माँ",
+          "right": "mother"
+        },
+        {
+          "left": "पिता / पापा",
+          "right": "father"
+        },
+        {
+          "left": "माता-पिता",
+          "right": "parents"
+        },
+        {
+          "left": "भाई",
+          "right": "brother"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "family.x.voc-str2",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "family.v.sister",
+        "family.v.husband",
+        "family.v.wife",
+        "family.v.son",
+        "family.v.daughter"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the right English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "बहन",
+          "right": "sister"
+        },
+        {
+          "left": "पति",
+          "right": "husband"
+        },
+        {
+          "left": "पत्नी",
+          "right": "wife"
+        },
+        {
+          "left": "बेटा",
+          "right": "son"
+        },
+        {
+          "left": "बेटी",
+          "right": "daughter"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "family.x.voc-str3",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "family.v.grandmother",
+        "family.v.uncle",
+        "family.v.cousin",
+        "family.v.neighbour",
+        "family.v.friend"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the right English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "दादी / नानी",
+          "right": "grandmother"
+        },
+        {
+          "left": "चाचा / मामा / ताऊ",
+          "right": "uncle"
+        },
+        {
+          "left": "चचेरा / ममेरा भाई-बहन",
+          "right": "cousin"
+        },
+        {
+          "left": "पड़ोसी",
+          "right": "neighbour"
+        },
+        {
+          "left": "दोस्त / मित्र",
+          "right": "friend"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "family.x.voc-str4",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "family.v.married",
+        "family.v.he",
+        "family.v.she",
+        "family.v.they",
+        "family.v.his"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the right English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "शादीशुदा / विवाहित",
+          "right": "married"
+        },
+        {
+          "left": "वह (पुरुष)",
+          "right": "he"
+        },
+        {
+          "left": "वह (स्त्री)",
+          "right": "she"
+        },
+        {
+          "left": "वे / वह सब",
+          "right": "they"
+        },
+        {
+          "left": "उसका (पुरुष का)",
+          "right": "his"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "family.x.voc-str5",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "family.v.her",
+        "family.v.their",
+        "family.f.who_is_that",
+        "family.f.this_is_my",
+        "family.f.meet_my"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the right English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "उसका / उसकी (स्त्री का)",
+          "right": "her"
+        },
+        {
+          "left": "उनका / उनकी",
+          "right": "their"
+        },
+        {
+          "left": "वह कौन है?",
+          "right": "Who is that?"
+        },
+        {
+          "left": "यह मेरा/मेरी ... है।",
+          "right": "This is my ..."
+        },
+        {
+          "left": "मिलिए मेरे/मेरी ... से।",
+          "right": "Meet my ..."
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "family.x.voc-str6",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "family.f.i_have_two",
+        "family.f.how_many_people",
+        "family.f.older_than",
+        "family.f.live_with",
+        "family.f.best_friend"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the right English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "मेरे दो भाई हैं।",
+          "right": "I have two brothers."
+        },
+        {
+          "left": "आपके परिवार में कितने लोग हैं?",
+          "right": "How many people are in your family?"
+        },
+        {
+          "left": "मुझसे बड़ा/बड़ी",
+          "right": "older than me"
+        },
+        {
+          "left": "मैं अपने ... के साथ रहता/रहती हूँ।",
+          "right": "I live with my ..."
+        },
+        {
+          "left": "सबसे अच्छा दोस्त / पक्का दोस्त",
+          "right": "best friend"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "family.x.voc-str7",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "family.f.older_than",
+        "family.f.live_with",
+        "family.f.best_friend",
+        "family.f.what_does_he_do",
+        "family.f.same_age"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the right English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "मुझसे बड़ा/बड़ी",
+          "right": "older than me"
+        },
+        {
+          "left": "मैं अपने ... के साथ रहता/रहती हूँ।",
+          "right": "I live with my ..."
+        },
+        {
+          "left": "सबसे अच्छा दोस्त / पक्का दोस्त",
+          "right": "best friend"
+        },
+        {
+          "left": "वह क्या काम करता है?",
+          "right": "What does he do?"
+        },
+        {
+          "left": "हमउम्र / एक ही उम्र का",
+          "right": "the same age"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "family.x.voc-str8",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "family.v.sister"
+      ],
+      "prompt": {
+        "en": "Which word or phrase fits this meaning: a girl or woman with the same parents?"
+      },
+      "options": [
+        "father",
+        "husband",
+        "sister",
+        "daughter"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"sister\": a girl or woman with the same parents. Example: Her sister is a nurse."
+      }
+    },
+    {
+      "id": "family.x.voc-str9",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "family.v.neighbour"
+      ],
+      "prompt": {
+        "en": "Which word or phrase fits this meaning: a person who lives near you?"
+      },
+      "options": [
+        "parents",
+        "husband",
+        "daughter",
+        "neighbour"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"neighbour\": a person who lives near you. Example: Our neighbour is very kind."
+      }
+    },
+    {
+      "id": "family.x.voc-str10",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "family.v.their"
+      ],
+      "prompt": {
+        "en": "Which word or phrase fits this meaning: belonging to them?"
+      },
+      "options": [
+        "their",
+        "his",
+        "her",
+        "grandmother"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"their\": belonging to them. Example: Their house is near the park."
+      }
+    },
+    {
+      "id": "family.x.voc-str11",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "family.f.best_friend"
+      ],
+      "prompt": {
+        "en": "Which word or phrase fits this meaning: your closest friend?"
+      },
+      "options": [
+        "the same age",
+        "Meet my ...",
+        "older than me",
+        "best friend"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"best friend\": your closest friend. Example: She is my best friend from college."
+      }
+    },
+    {
+      "id": "family.x.pro-str1",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "family.v.husband"
+      ],
+      "prompt": {
+        "en": "Say both sentences smoothly. Keep your voice steady between them."
+      },
+      "target": "Her husband works in Dubai. His wife is a teacher.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"husband\"."
+      }
+    },
+    {
+      "id": "family.x.pro-str2",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "family.v.uncle"
+      ],
+      "prompt": {
+        "en": "Say both sentences smoothly. Keep your voice steady between them."
+      },
+      "target": "My uncle has a small shop. My grandmother tells us old stories.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"uncle\"."
+      }
+    },
+    {
+      "id": "family.x.pro-str3",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "family.v.he"
+      ],
+      "prompt": {
+        "en": "Say both sentences smoothly. Keep your voice steady between them."
+      },
+      "target": "He is my brother. Our neighbour is very kind.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"he\"."
+      }
+    },
+    {
+      "id": "family.x.pro-str4",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "family.v.their"
+      ],
+      "prompt": {
+        "en": "Say both sentences smoothly. Keep your voice steady between them."
+      },
+      "target": "Their house is near the park. He is my brother.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"their\"."
+      }
+    },
+    {
+      "id": "family.x.pro-str5",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "family.f.how_many_people"
+      ],
+      "prompt": {
+        "en": "Say both sentences smoothly. Keep your voice steady between them."
+      },
+      "target": "Excuse me, how many people are in your family? His name is Arun.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"How many people are in your family?\"."
+      }
+    },
+    {
+      "id": "family.x.pro-str6",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "family.f.same_age"
+      ],
+      "prompt": {
+        "en": "Say both sentences smoothly. Keep your voice steady between them."
+      },
+      "target": "We are the same age. Who is that? He is my uncle.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"the same age\"."
+      }
+    },
+    {
+      "id": "family.x.lis-str1",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "family.v.brother"
+      ],
+      "prompt": {
+        "en": "Listen. Which Hindi sentence has the same meaning?"
+      },
+      "audio": "My brother is older than me.",
+      "options": [
+        "उसकी बहन नर्स है।",
+        "उनका बेटा छह साल का है।",
+        "मेरा भाई मुझसे बड़ा है।",
+        "मेरे चाचा की एक छोटी दुकान है।"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker said: My brother is older than me."
+      }
+    },
+    {
+      "id": "family.x.lis-str2",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "family.v.daughter"
+      ],
+      "prompt": {
+        "en": "Listen. Which Hindi sentence has the same meaning?"
+      },
+      "audio": "Her daughter goes to school by bus.",
+      "options": [
+        "उसके पिता ऑटो चलाते हैं।",
+        "उसकी बहन नर्स है।",
+        "उसकी बेटी बस से स्कूल जाती है।",
+        "उनका बेटा छह साल का है।"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker said: Her daughter goes to school by bus."
+      }
+    },
+    {
+      "id": "family.x.lis-str3",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "family.v.friend"
+      ],
+      "prompt": {
+        "en": "Listen. Which Hindi sentence has the same meaning?"
+      },
+      "audio": "My friend lives in the next lane.",
+      "options": [
+        "उसका पति दुबई में काम करता है।",
+        "उसकी बेटी बस से स्कूल जाती है।",
+        "मेरा दोस्त अगली गली में रहता है।",
+        "मेरा कज़िन कॉलेज में पढ़ता है।"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker said: My friend lives in the next lane."
+      }
+    },
+    {
+      "id": "family.x.lis-str4",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "family.v.his"
+      ],
+      "prompt": {
+        "en": "Listen. Which Hindi sentence has the same meaning?"
+      },
+      "audio": "His name is Arun.",
+      "options": [
+        "उसका नाम अरुण है।",
+        "उसका नाम काव्या है।",
+        "उनका घर पार्क के पास है।",
+        "वह मेरा भाई है।"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker said: His name is Arun."
+      }
+    },
+    {
+      "id": "family.x.lis-str5",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "family.f.meet_my"
+      ],
+      "prompt": {
+        "en": "Listen. Which Hindi sentence has the same meaning?"
+      },
+      "audio": "Meet my cousin, Imran.",
+      "options": [
+        "यह मेरी बहन पूजा है।",
+        "मेरा भाई मुझसे दो साल बड़ा है।",
+        "मिलिए मेरे कज़िन इमरान से।",
+        "वह क्या करता है? वह ड्राइवर है।"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker said: Meet my cousin, Imran."
+      }
+    },
+    {
+      "id": "family.x.lis-str6",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "family.f.best_friend"
+      ],
+      "prompt": {
+        "en": "Listen. Which Hindi sentence has the same meaning?"
+      },
+      "audio": "She is my best friend from college.",
+      "options": [
+        "मेरे दो भाई और एक बहन हैं।",
+        "वह कॉलेज से मेरी सबसे अच्छी दोस्त है।",
+        "मैं अपने माता-पिता और भाई के साथ रहता हूँ।",
+        "वह कौन है? वह मेरे चाचा हैं।"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker said: She is my best friend from college."
+      }
+    },
+    {
+      "id": "family.x.gra-sup1",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "family.v.father",
+        "family.v.he"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "He",
+        "father.",
+        "my",
+        "is"
+      ],
+      "answer": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "explain": {
+        "en": "Correct order: He is my father."
+      }
+    },
+    {
+      "id": "family.x.gra-sup2",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "family.v.she"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "She",
+        "two",
+        "brothers.",
+        "has"
+      ],
+      "answer": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "explain": {
+        "en": "Correct order: She has two brothers."
+      }
+    },
+    {
+      "id": "family.x.gra-sup3",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "family.v.wife",
+        "family.v.his"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "is",
+        "teacher.",
+        "His",
+        "a",
+        "wife"
+      ],
+      "answer": [
+        2,
+        4,
+        0,
+        3,
+        1
+      ],
+      "explain": {
+        "en": "Correct order: His wife is a teacher."
+      }
+    },
+    {
+      "id": "family.x.gra-cor1",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [
+        "family.v.brother"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "My",
+        "is",
+        "student.",
+        "brother",
+        "a"
+      ],
+      "answer": [
+        0,
+        3,
+        1,
+        4,
+        2
+      ],
+      "explain": {
+        "en": "Correct order: My brother is a student."
+      }
+    },
+    {
+      "id": "family.x.gra-cor2",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [
+        "family.v.brother",
+        "family.f.older_than"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "My",
+        "is",
+        "than",
+        "older",
+        "me.",
+        "brother"
+      ],
+      "answer": [
+        0,
+        5,
+        1,
+        3,
+        2,
+        4
+      ],
+      "explain": {
+        "en": "Correct order: My brother is older than me."
+      }
+    },
+    {
+      "id": "family.x.gra-cor3",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [
+        "family.v.cousin"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "is",
+        "college",
+        "cousin",
+        "student.",
+        "a",
+        "My"
+      ],
+      "answer": [
+        5,
+        2,
+        0,
+        4,
+        1,
+        3
+      ],
+      "explain": {
+        "en": "Correct order: My cousin is a college student."
+      }
+    },
+    {
+      "id": "family.x.gra-str1",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "family.v.family"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "There",
+        "five",
+        "in",
+        "are",
+        "my",
+        "family.",
+        "people"
+      ],
+      "answer": [
+        0,
+        3,
+        1,
+        6,
+        2,
+        4,
+        5
+      ],
+      "explain": {
+        "en": "Correct order: There are five people in my family."
+      }
+    },
+    {
+      "id": "family.x.gra-str2",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "family.v.grandmother"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "tells",
+        "grandmother",
+        "My",
+        "us",
+        "old",
+        "stories."
+      ],
+      "answer": [
+        2,
+        1,
+        0,
+        3,
+        4,
+        5
+      ],
+      "explain": {
+        "en": "Correct order: My grandmother tells us old stories."
+      }
+    },
+    {
+      "id": "family.x.gra-str3",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "family.v.uncle",
+        "family.v.he",
+        "family.f.who_is_that"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "is",
+        "my",
+        "uncle.",
+        "He",
+        "Who",
+        "is",
+        "that?"
+      ],
+      "answer": [
+        4,
+        0,
+        6,
+        3,
+        5,
+        1,
+        2
+      ],
+      "explain": {
+        "en": "Correct order: Who is that? He is my uncle."
+      }
+    },
+    {
+      "id": "family.x.gra-sup4",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "family.v.sister",
+        "family.v.she"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "She ___ my sister.",
+      "options": [
+        "am",
+        "is",
+        "are"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Use 'is' with she: She is my sister."
+      }
+    },
+    {
+      "id": "family.x.gra-sup5",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "family.v.parents",
+        "family.v.they"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "They ___ my parents.",
+      "options": [
+        "is",
+        "am",
+        "are"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Use 'are' with they: They are my parents."
+      }
+    },
+    {
+      "id": "family.x.gra-sup6",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "family.v.his"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "___ name is Ravi. (Ravi is a man.)",
+      "options": [
+        "His",
+        "Her",
+        "Their"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use 'his' for a man: His name is Ravi."
+      }
+    },
+    {
+      "id": "family.x.gra-sup7",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "family.v.brother",
+        "family.v.he"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "___ is my brother. (one boy)",
+      "options": [
+        "She",
+        "He",
+        "They"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Use 'he' for one boy or man."
+      }
+    },
+    {
+      "id": "family.x.gra-cor4",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [
+        "family.v.mother",
+        "family.v.her"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "My mother is a teacher. ___ name is Sunita.",
+      "options": [
+        "Her",
+        "His",
+        "Their"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use 'her' for a woman."
+      }
+    },
+    {
+      "id": "family.x.gra-cor5",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [
+        "family.f.i_have_two"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I have two ___.",
+      "options": [
+        "brother",
+        "brothers",
+        "a brother"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "After 'two' add -s: two brothers."
+      }
+    },
+    {
+      "id": "family.x.gra-cor6",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [
+        "family.v.uncle",
+        "family.v.their"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "My uncle and aunt live in Pune. ___ house is big.",
+      "options": [
+        "Their",
+        "His",
+        "Her"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use 'their' for more than one person."
+      }
+    },
+    {
+      "id": "family.x.gra-cor7",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [
+        "family.f.who_is_that"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "Who ___ that woman?",
+      "options": [
+        "is",
+        "are",
+        "am"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use 'is' for one person: Who is that woman?"
+      }
+    },
+    {
+      "id": "family.x.gra-str4",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "family.v.sister",
+        "family.v.husband",
+        "family.v.married"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "My sister is married. ___ husband is a doctor.",
+      "options": [
+        "Her",
+        "His",
+        "Their"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Her husband means the husband of my sister."
+      }
+    },
+    {
+      "id": "family.x.gra-str5",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "family.v.they"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "My brothers are students. ___ study in Mysuru.",
+      "options": [
+        "They",
+        "He",
+        "She"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use 'they' for more than one person."
+      }
+    },
+    {
+      "id": "family.x.gra-str6",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "Ravi and Sita ___ my cousins.",
+      "options": [
+        "is",
+        "are",
+        "am"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Two people need 'are'."
+      }
+    },
+    {
+      "id": "family.x.gra-str7",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "family.v.cousin"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "Meet ___ cousin, Imran.",
+      "options": [
+        "I",
+        "my",
+        "me"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Use 'my' before a noun: my cousin."
+      }
+    },
+    {
+      "id": "family.x.voc-str12",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "family.v.uncle"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "My mother's brother is my ___.",
+      "options": [
+        "uncle",
+        "cousin",
+        "neighbour"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Your parent's brother is your uncle."
+      }
+    },
+    {
+      "id": "family.x.voc-str13",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "family.v.parents"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "My father and mother are my ___.",
+      "options": [
+        "parents",
+        "cousins",
+        "neighbours"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Your mother and father together are your parents."
+      }
+    },
+    {
+      "id": "family.x.voc-str14",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "family.v.neighbour"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "Our ___ lives in the house next to ours.",
+      "options": [
+        "neighbour",
+        "husband",
+        "cousin"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "A neighbour is a person who lives near you."
+      }
+    },
+    {
+      "id": "family.x.gra-str8",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "family.v.sister",
+        "family.v.she"
+      ],
+      "prompt": {
+        "en": "Which sentence is correct?"
+      },
+      "options": [
+        "She are my sister.",
+        "She is my sister.",
+        "She my sister is."
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Use 'She is' with one woman or girl."
+      }
+    },
+    {
+      "id": "family.x.gra-str9",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "family.v.his"
+      ],
+      "prompt": {
+        "en": "Arun is a boy. Which sentence is correct?"
+      },
+      "options": [
+        "Her name is Arun.",
+        "His name is Arun.",
+        "Their name is Arun."
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Use 'his' for a man or boy."
+      }
+    }
+  ]
+}

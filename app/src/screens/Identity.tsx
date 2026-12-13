@@ -6,7 +6,7 @@ import { Aurora, Button, Card, Chip, Dots, Pill, Screen, Skeleton, Title, Toggle
 import { ApiError, api } from '@/lib/api';
 import { AVATARS, GENDERS, INTERESTS } from '@/lib/data';
 import { haptic, measuredLevel, useStore, type Gender } from '@/lib/store';
-import { translate, translateRich, uiLangFor, type Key, type Params } from '@/lib/i18n';
+import { translate, translateRich, uiLangOf, type Key, type Params } from '@/lib/i18n';
 import { SectionLabel } from './parts/OnboardParts';
 import { Avatar, CorrectionList } from './parts/IdentityParts';
 
@@ -40,7 +40,7 @@ export default function Identity() {
   // has no username (the server drops it): only the avatar and interests are asked. Gate off = exactly as before.
   const gate = useStore((s) => s.ageGate);
   const minor = useStore((s) => s.ageGate && s.ageBand === '13-17');
-  const appLang = useStore((s) => uiLangFor(s.explainLang));
+  const appLang = useStore(uiLangOf);
   const tm = (k: Key, p?: Params) => translate(appLang, k, p);
 
   // a username the server no longer accepts (it now contains the real name) is not offered again

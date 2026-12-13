@@ -284,7 +284,7 @@ export default function Login() {
               <Chip icon={<RotateCcw size={15} />} className={resendLeft > 0 || busy ? 'opacity-50' : ''} onClick={() => { if (resendLeft <= 0) void send(); }}>
                 <span className="tabular-nums">{resendLeft > 0 ? t('login.resendIn', { n: resendLeft }) : t('login.resend')}</span>
               </Chip>
-              {devCode && <Pill tone="amber">Dev code {devCode}</Pill>}
+              {devCode && <Pill tone="amber">{t('loginx.devCode', { code: devCode })}</Pill>}
             </div>
           </motion.div>
         )}

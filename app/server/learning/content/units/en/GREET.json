@@ -1,0 +1,3574 @@
+{
+  "schema": "bolo.unit/1",
+  "version": 1,
+  "lang": "en",
+  "code": "GREET",
+  "status": "draft",
+  "levelBand": "A1",
+  "title": {
+    "en": "Greetings, names and the alphabet",
+    "hi": "अभिवादन, नाम और वर्णमाला"
+  },
+  "canDo": {
+    "en": "I can greet people, say my name and spell it.",
+    "hi": "मैं लोगों का अभिवादन कर सकता/सकती हूँ, अपना नाम बता सकता/सकती हूँ और उसकी स्पेलिंग बोल सकता/सकती हूँ।"
+  },
+  "sets": [
+    {
+      "key": "core",
+      "title": {
+        "en": "Greetings, names and spelling",
+        "hi": "अभिवादन, नाम और स्पेलिंग"
+      },
+      "itemIds": [
+        "greet.v.hello",
+        "greet.v.goodbye",
+        "greet.v.name",
+        "greet.v.surname",
+        "greet.v.friend",
+        "greet.v.morning",
+        "greet.v.evening",
+        "greet.v.night",
+        "greet.v.meet",
+        "greet.v.spell",
+        "greet.v.letter",
+        "greet.v.alphabet",
+        "greet.v.nice",
+        "greet.v.please",
+        "greet.v.sorry",
+        "greet.f.good_morning",
+        "greet.f.good_afternoon",
+        "greet.f.good_evening",
+        "greet.f.good_night",
+        "greet.f.how_are_you",
+        "greet.f.im_fine",
+        "greet.f.whats_your_name",
+        "greet.f.my_name_is",
+        "greet.f.nice_to_meet_you",
+        "greet.f.how_spell",
+        "greet.f.see_you_tomorrow",
+        "greet.f.youre_welcome",
+        "greet.f.thank_you_very_much",
+        "greet.f.take_care"
+      ],
+      "patternIds": [
+        "greet.p.i_am",
+        "greet.p.question_start",
+        "greet.p.good_time"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "greet.v.hello",
+      "type": "word",
+      "text": "hello",
+      "pos": "interjection",
+      "gloss": "a word to greet someone",
+      "meanings": {
+        "hi": "नमस्ते / हैलो"
+      },
+      "examples": [
+        {
+          "text": "Hello! Is this the bus for Pune?",
+          "meanings": {
+            "hi": "नमस्ते! क्या यह पुणे जाने वाली बस है?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "greet.v.goodbye",
+      "type": "word",
+      "text": "goodbye",
+      "pos": "interjection",
+      "gloss": "a word to say when leaving",
+      "meanings": {
+        "hi": "अलविदा / फिर मिलेंगे"
+      },
+      "examples": [
+        {
+          "text": "Goodbye, Aunty. See you on Sunday.",
+          "meanings": {
+            "hi": "अलविदा आंटी। रविवार को मिलते हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "greet.v.name",
+      "type": "word",
+      "text": "name",
+      "pos": "noun",
+      "gloss": "what people call you",
+      "meanings": {
+        "hi": "नाम"
+      },
+      "examples": [
+        {
+          "text": "Write your name here, please.",
+          "meanings": {
+            "hi": "कृपया अपना नाम यहाँ लिखिए।"
+          }
+        },
+        {
+          "text": "My name is on the form.",
+          "meanings": {
+            "hi": "मेरा नाम फ़ॉर्म पर है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "greet.v.surname",
+      "type": "word",
+      "text": "surname",
+      "pos": "noun",
+      "gloss": "the family name at the end of your name",
+      "meanings": {
+        "hi": "उपनाम / सरनेम"
+      },
+      "examples": [
+        {
+          "text": "Her surname is Nair.",
+          "meanings": {
+            "hi": "उनका सरनेम नायर है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "greet.v.friend",
+      "type": "word",
+      "text": "friend",
+      "pos": "noun",
+      "gloss": "a person you know and like",
+      "meanings": {
+        "hi": "दोस्त / मित्र"
+      },
+      "examples": [
+        {
+          "text": "This is my friend Rohan.",
+          "meanings": {
+            "hi": "यह मेरा दोस्त रोहन है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "greet.v.morning",
+      "type": "word",
+      "text": "morning",
+      "pos": "noun",
+      "gloss": "the early part of the day",
+      "meanings": {
+        "hi": "सुबह"
+      },
+      "examples": [
+        {
+          "text": "My mother drinks tea every morning.",
+          "meanings": {
+            "hi": "मेरी माँ हर सुबह चाय पीती हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "greet.v.evening",
+      "type": "word",
+      "text": "evening",
+      "pos": "noun",
+      "gloss": "the part of the day before night",
+      "meanings": {
+        "hi": "शाम"
+      },
+      "examples": [
+        {
+          "text": "We walk in the park in the evening.",
+          "meanings": {
+            "hi": "हम शाम को पार्क में टहलते हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "greet.v.night",
+      "type": "word",
+      "text": "night",
+      "pos": "noun",
+      "gloss": "the dark part of the day",
+      "meanings": {
+        "hi": "रात"
+      },
+      "examples": [
+        {
+          "text": "The market is busy at night.",
+          "meanings": {
+            "hi": "रात में बाज़ार में बहुत भीड़ रहती है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "greet.v.meet",
+      "type": "word",
+      "text": "meet",
+      "pos": "verb",
+      "gloss": "to see and talk to someone",
+      "meanings": {
+        "hi": "मिलना"
+      },
+      "examples": [
+        {
+          "text": "I want to meet your teacher.",
+          "meanings": {
+            "hi": "मैं आपके शिक्षक से मिलना चाहता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "greet.v.spell",
+      "type": "word",
+      "text": "spell",
+      "pos": "verb",
+      "gloss": "to say the letters of a word",
+      "meanings": {
+        "hi": "स्पेलिंग बोलना"
+      },
+      "examples": [
+        {
+          "text": "Please spell your name.",
+          "meanings": {
+            "hi": "कृपया अपने नाम की स्पेलिंग बोलिए।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "greet.v.letter",
+      "type": "word",
+      "text": "letter",
+      "pos": "noun",
+      "gloss": "one sign in the alphabet, like A or B",
+      "meanings": {
+        "hi": "अक्षर"
+      },
+      "examples": [
+        {
+          "text": "The first letter of my name is S.",
+          "meanings": {
+            "hi": "मेरे नाम का पहला अक्षर S है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "greet.v.alphabet",
+      "type": "word",
+      "text": "alphabet",
+      "pos": "noun",
+      "gloss": "all the letters from A to Z",
+      "meanings": {
+        "hi": "वर्णमाला"
+      },
+      "examples": [
+        {
+          "text": "The English alphabet has twenty-six letters.",
+          "meanings": {
+            "hi": "अंग्रेज़ी वर्णमाला में छब्बीस अक्षर होते हैं।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "greet.v.nice",
+      "type": "word",
+      "text": "nice",
+      "pos": "adjective",
+      "gloss": "good and pleasant",
+      "meanings": {
+        "hi": "अच्छा / सुखद"
+      },
+      "examples": [
+        {
+          "text": "It is nice to see you again.",
+          "meanings": {
+            "hi": "आपको दोबारा देखकर अच्छा लगा।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "greet.v.please",
+      "type": "word",
+      "text": "please",
+      "pos": "adverb",
+      "gloss": "a polite word when you ask for something",
+      "meanings": {
+        "hi": "कृपया"
+      },
+      "examples": [
+        {
+          "text": "Please sit here.",
+          "meanings": {
+            "hi": "कृपया यहाँ बैठिए।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "greet.v.sorry",
+      "type": "word",
+      "text": "sorry",
+      "pos": "adjective",
+      "gloss": "a word to say you feel bad about something",
+      "meanings": {
+        "hi": "माफ़ कीजिए / खेद है"
+      },
+      "examples": [
+        {
+          "text": "Sorry, I am late.",
+          "meanings": {
+            "hi": "माफ़ कीजिए, मुझे देर हो गई।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "greet.f.good_morning",
+      "type": "phrase",
+      "text": "Good morning",
+      "pos": "phrase",
+      "gloss": "a greeting used before noon",
+      "meanings": {
+        "hi": "सुप्रभात / नमस्ते (सुबह)"
+      },
+      "examples": [
+        {
+          "text": "Good morning, madam. Please come in.",
+          "meanings": {
+            "hi": "नमस्ते मैडम। कृपया अंदर आइए।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "greet.f.good_afternoon",
+      "type": "phrase",
+      "text": "Good afternoon",
+      "pos": "phrase",
+      "gloss": "a greeting used after noon",
+      "meanings": {
+        "hi": "नमस्ते (दोपहर में)"
+      },
+      "examples": [
+        {
+          "text": "Good afternoon. How can I help you?",
+          "meanings": {
+            "hi": "नमस्ते। मैं आपकी क्या मदद कर सकता हूँ?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "greet.f.good_evening",
+      "type": "phrase",
+      "text": "Good evening",
+      "pos": "phrase",
+      "gloss": "a greeting used in the evening",
+      "meanings": {
+        "hi": "नमस्ते (शाम को)"
+      },
+      "examples": [
+        {
+          "text": "Good evening, uncle. Are you well?",
+          "meanings": {
+            "hi": "नमस्ते अंकल। आप ठीक हैं?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "greet.f.good_night",
+      "type": "phrase",
+      "text": "Good night",
+      "pos": "phrase",
+      "gloss": "said before going to sleep",
+      "meanings": {
+        "hi": "शुभ रात्रि"
+      },
+      "examples": [
+        {
+          "text": "Good night, Mummy. See you in the morning.",
+          "meanings": {
+            "hi": "शुभ रात्रि मम्मी। सुबह मिलते हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "greet.f.how_are_you",
+      "type": "phrase",
+      "text": "How are you?",
+      "pos": "phrase",
+      "gloss": "asks if someone is well",
+      "meanings": {
+        "hi": "आप कैसे हैं? / तुम कैसे हो?"
+      },
+      "examples": [
+        {
+          "text": "Hi Neha, how are you?",
+          "meanings": {
+            "hi": "हाय नेहा, तुम कैसी हो?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "greet.f.im_fine",
+      "type": "phrase",
+      "text": "I'm fine, thank you.",
+      "pos": "phrase",
+      "gloss": "a polite answer to how are you",
+      "meanings": {
+        "hi": "मैं ठीक हूँ, धन्यवाद।"
+      },
+      "examples": [
+        {
+          "text": "I'm fine, thank you. And you?",
+          "meanings": {
+            "hi": "मैं ठीक हूँ, धन्यवाद। और आप?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true,
+      "soundTags": [
+        "th"
+      ]
+    },
+    {
+      "id": "greet.f.whats_your_name",
+      "type": "phrase",
+      "text": "What's your name?",
+      "pos": "phrase",
+      "gloss": "asks for someone's name",
+      "meanings": {
+        "hi": "आपका नाम क्या है?"
+      },
+      "examples": [
+        {
+          "text": "Hello! What's your name?",
+          "meanings": {
+            "hi": "नमस्ते! आपका नाम क्या है?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "greet.f.my_name_is",
+      "type": "phrase",
+      "text": "My name is ...",
+      "pos": "phrase",
+      "gloss": "a way to tell your name",
+      "meanings": {
+        "hi": "मेरा नाम ... है।"
+      },
+      "examples": [
+        {
+          "text": "My name is Imran. I work in a bank.",
+          "meanings": {
+            "hi": "मेरा नाम इमरान है। मैं बैंक में काम करता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "greet.f.nice_to_meet_you",
+      "type": "phrase",
+      "text": "Nice to meet you.",
+      "pos": "phrase",
+      "gloss": "said when you meet someone new",
+      "meanings": {
+        "hi": "आपसे मिलकर अच्छा लगा।"
+      },
+      "examples": [
+        {
+          "text": "Nice to meet you, Mr. Shah.",
+          "meanings": {
+            "hi": "आपसे मिलकर अच्छा लगा, शाह जी।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "greet.f.how_spell",
+      "type": "phrase",
+      "text": "How do you spell that?",
+      "pos": "phrase",
+      "gloss": "asks for the letters of a word",
+      "meanings": {
+        "hi": "इसकी स्पेलिंग क्या है?"
+      },
+      "examples": [
+        {
+          "text": "How do you spell that, please?",
+          "meanings": {
+            "hi": "कृपया बताइए, इसकी स्पेलिंग क्या है?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "greet.f.see_you_tomorrow",
+      "type": "phrase",
+      "text": "See you tomorrow.",
+      "pos": "phrase",
+      "gloss": "said when you will meet again the next day",
+      "meanings": {
+        "hi": "कल मिलते हैं।"
+      },
+      "examples": [
+        {
+          "text": "Bye, Riya. See you tomorrow.",
+          "meanings": {
+            "hi": "बाय रिया। कल मिलते हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "greet.f.youre_welcome",
+      "type": "phrase",
+      "text": "You're welcome.",
+      "pos": "phrase",
+      "gloss": "a polite answer when someone thanks you",
+      "meanings": {
+        "hi": "कोई बात नहीं। / आपका स्वागत है।"
+      },
+      "examples": [
+        {
+          "text": "Thanks for your help. You're welcome.",
+          "meanings": {
+            "hi": "आपकी मदद के लिए धन्यवाद। कोई बात नहीं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "greet.f.thank_you_very_much",
+      "type": "phrase",
+      "text": "Thank you very much.",
+      "pos": "phrase",
+      "gloss": "a strong way to say thanks",
+      "meanings": {
+        "hi": "आपका बहुत-बहुत धन्यवाद।"
+      },
+      "examples": [
+        {
+          "text": "Thank you very much for your help.",
+          "meanings": {
+            "hi": "आपकी मदद के लिए बहुत-बहुत धन्यवाद।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true,
+      "soundTags": [
+        "th"
+      ]
+    },
+    {
+      "id": "greet.f.take_care",
+      "type": "phrase",
+      "text": "Take care.",
+      "pos": "phrase",
+      "gloss": "a kind way to say goodbye",
+      "meanings": {
+        "hi": "अपना ध्यान रखिए।"
+      },
+      "examples": [
+        {
+          "text": "Take care, and reach home safely.",
+          "meanings": {
+            "hi": "अपना ध्यान रखिए, और सुरक्षित घर पहुँचिए।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    }
+  ],
+  "patterns": [
+    {
+      "id": "greet.p.i_am",
+      "title": {
+        "en": "I am / My name is + name",
+        "hi": "I am / My name is + नाम"
+      },
+      "formula": "I am + name  |  My name is + name",
+      "explain": {
+        "en": "Use 'I am' or 'My name is' to say who you are. 'I'm' is the short form of 'I am'.",
+        "hi": "अपना नाम बताने के लिए 'I am' या 'My name is' बोलिए। 'I'm' असल में 'I am' का छोटा रूप है।"
+      },
+      "examples": [
+        {
+          "text": "I am Neha.",
+          "meanings": {
+            "hi": "मैं नेहा हूँ।"
+          }
+        },
+        {
+          "text": "I'm Arjun.",
+          "meanings": {
+            "hi": "मैं अर्जुन हूँ।"
+          }
+        },
+        {
+          "text": "My name is Farah.",
+          "meanings": {
+            "hi": "मेरा नाम फ़राह है।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.be_verb"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I is Neha.",
+          "right": "I am Neha."
+        },
+        {
+          "wrong": "My name Ravi.",
+          "right": "My name is Ravi."
+        }
+      ]
+    },
+    {
+      "id": "greet.p.question_start",
+      "title": {
+        "en": "How are you? / What is your name?",
+        "hi": "How are you? / What is your name?"
+      },
+      "formula": "How / What + is/are + you / your name?",
+      "explain": {
+        "en": "Start the question with How or What, then the verb, then the person. Do not put the question word at the end.",
+        "hi": "सवाल How या What से शुरू कीजिए, फिर is/are, फिर व्यक्ति। सवाल वाला शब्द अंत में न रखें।"
+      },
+      "examples": [
+        {
+          "text": "How are you?",
+          "meanings": {
+            "hi": "आप कैसे हैं?"
+          }
+        },
+        {
+          "text": "What is your name?",
+          "meanings": {
+            "hi": "आपका नाम क्या है?"
+          }
+        },
+        {
+          "text": "What is your surname?",
+          "meanings": {
+            "hi": "आपका सरनेम क्या है?"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.question_form",
+        "gram.word_order"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "Your name what?",
+          "right": "What is your name?"
+        },
+        {
+          "wrong": "How you are?",
+          "right": "How are you?"
+        }
+      ]
+    },
+    {
+      "id": "greet.p.good_time",
+      "title": {
+        "en": "Good + time of the day",
+        "hi": "Good + दिन का समय"
+      },
+      "formula": "Good + morning / afternoon / evening / night",
+      "explain": {
+        "en": "Use Good morning, Good afternoon and Good evening to say hello. Good night is only for going to bed or leaving at night.",
+        "hi": "मिलने पर Good morning, Good afternoon, Good evening बोलते हैं। Good night सिर्फ़ सोने जाते समय या रात में विदा लेते समय बोलते हैं।"
+      },
+      "examples": [
+        {
+          "text": "Good morning, sir.",
+          "meanings": {
+            "hi": "नमस्ते सर (सुबह)।"
+          }
+        },
+        {
+          "text": "Good evening, everyone.",
+          "meanings": {
+            "hi": "सभी को नमस्ते (शाम)।"
+          }
+        },
+        {
+          "text": "Good night, see you tomorrow.",
+          "meanings": {
+            "hi": "शुभ रात्रि, कल मिलते हैं।"
+          }
+        }
+      ],
+      "errorKeys": [],
+      "commonErrors": [
+        {
+          "wrong": "Good night, madam. (when you arrive at 9 p.m.)",
+          "right": "Good evening, madam."
+        }
+      ]
+    }
+  ],
+  "listening": [
+    {
+      "id": "greet.l.office_morning",
+      "title": {
+        "en": "Morning at the office",
+        "hi": "दफ़्तर में सुबह"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Good morning, Ms. Rao."
+        },
+        {
+          "speaker": "B",
+          "text": "Good morning, Rahul. How are you?"
+        },
+        {
+          "speaker": "A",
+          "text": "I'm fine, thank you. And you?"
+        },
+        {
+          "speaker": "B",
+          "text": "I'm good, thanks. Is the meeting at ten?"
+        },
+        {
+          "speaker": "A",
+          "text": "Yes, at ten, in room two."
+        },
+        {
+          "speaker": "B",
+          "text": "Thank you. See you there."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "greet.l.office_morning.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "How is Rahul?"
+          },
+          "options": [
+            "He is fine",
+            "He is tired",
+            "He is late"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "greet.l.office_morning.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "Where is the meeting?"
+          },
+          "options": [
+            "Room one",
+            "Room two",
+            "Room ten"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "greet.l.new_friend",
+      "title": {
+        "en": "A new friend at college",
+        "hi": "कॉलेज में नया दोस्त"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Hi! I'm Divya."
+        },
+        {
+          "speaker": "B",
+          "text": "Hello, Divya. I'm Karan. Nice to meet you."
+        },
+        {
+          "speaker": "A",
+          "text": "Nice to meet you too. Are you new here?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, I joined the college yesterday."
+        },
+        {
+          "speaker": "A",
+          "text": "Welcome! Come, let us have some tea."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "greet.l.new_friend.q1",
+          "type": "tf",
+          "tier": "core",
+          "prompt": {
+            "en": "Karan joined the college yesterday."
+          },
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "greet.l.new_friend.q2",
+          "type": "gist",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What are they doing?"
+          },
+          "options": [
+            "Meeting for the first time",
+            "Buying a bus ticket",
+            "Saying goodbye at the airport"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "greet.l.spelling_call",
+      "title": {
+        "en": "Spelling a name on the phone",
+        "hi": "फ़ोन पर नाम की स्पेलिंग"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Hello, City Gym. How can I help you?"
+        },
+        {
+          "speaker": "B",
+          "text": "Hello. I want to join. My name is Priya."
+        },
+        {
+          "speaker": "A",
+          "text": "How do you spell that?"
+        },
+        {
+          "speaker": "B",
+          "text": "P-R-I-Y-A."
+        },
+        {
+          "speaker": "A",
+          "text": "Thank you. And your surname?"
+        },
+        {
+          "speaker": "B",
+          "text": "Nair. N-A-I-R."
+        },
+        {
+          "speaker": "A",
+          "text": "Thank you, Priya Nair."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "greet.l.spelling_call.q1",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "How does Priya spell her surname?"
+          },
+          "options": [
+            "N-A-I-R",
+            "N-A-Y-A-R",
+            "N-A-I-I-R"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "greet.l.spelling_call.q2",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "Where is Priya calling?"
+          },
+          "options": [
+            "A bank",
+            "A gym",
+            "A college"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "greet.l.evening_goodbye",
+      "title": {
+        "en": "Evening goodbye",
+        "hi": "शाम की विदाई"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Good evening, uncle."
+        },
+        {
+          "speaker": "B",
+          "text": "Good evening, Sana! Where are you going?"
+        },
+        {
+          "speaker": "A",
+          "text": "To my class, uncle."
+        },
+        {
+          "speaker": "B",
+          "text": "Study well. Take care."
+        },
+        {
+          "speaker": "A",
+          "text": "Thank you, uncle. Goodbye."
+        },
+        {
+          "speaker": "B",
+          "text": "Goodbye."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "greet.l.evening_goodbye.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Who is Sana talking to?"
+          },
+          "options": [
+            "Her uncle",
+            "Her teacher",
+            "Her friend"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "greet.l.evening_goodbye.q2",
+          "type": "tf",
+          "tier": "stretch",
+          "prompt": {
+            "en": "Sana is going to the market."
+          },
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "greet.s.hello_name",
+      "tier": "support",
+      "prompt": {
+        "en": "Say hello and tell me your name.",
+        "hi": "नमस्ते कहिए और अपना नाम बताइए।"
+      },
+      "frames": [
+        "Hello! My name is ___.",
+        "Nice to meet you."
+      ],
+      "targetItemIds": [
+        "greet.v.hello",
+        "greet.f.my_name_is"
+      ],
+      "targetPatternIds": [
+        "greet.p.i_am"
+      ],
+      "expectedTurns": 3,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "greet.s.time_greeting",
+      "tier": "support",
+      "prompt": {
+        "en": "Greet me for the time of day it is now, and ask how I am.",
+        "hi": "अभी जो समय है उसके हिसाब से मुझे नमस्ते कहिए और पूछिए कि मैं कैसा हूँ।"
+      },
+      "frames": [
+        "Good ___.",
+        "How are ___?"
+      ],
+      "targetItemIds": [
+        "greet.f.good_morning",
+        "greet.f.how_are_you"
+      ],
+      "targetPatternIds": [
+        "greet.p.good_time",
+        "greet.p.question_start"
+      ],
+      "expectedTurns": 3,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "greet.s.spell_name",
+      "tier": "core",
+      "prompt": {
+        "en": "Introduce yourself, then spell your name slowly, letter by letter.",
+        "hi": "अपना परिचय दीजिए, फिर अपने नाम की स्पेलिंग धीरे-धीरे अक्षर-अक्षर बोलिए।"
+      },
+      "frames": [
+        "My name is ___. It is spelled ___."
+      ],
+      "targetItemIds": [
+        "greet.v.spell",
+        "greet.v.letter",
+        "greet.f.how_spell"
+      ],
+      "targetPatternIds": [
+        "greet.p.i_am"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": {
+        "soundTag": "th",
+        "words": [
+          "thank",
+          "this",
+          "that"
+        ]
+      }
+    },
+    {
+      "id": "greet.s.new_classmate",
+      "tier": "core",
+      "prompt": {
+        "en": "You meet a new classmate. Greet them, ask their name and say it is nice to meet them.",
+        "hi": "आप एक नए सहपाठी से मिलते हैं। नमस्ते कहिए, उनका नाम पूछिए और कहिए कि मिलकर अच्छा लगा।"
+      },
+      "targetItemIds": [
+        "greet.f.whats_your_name",
+        "greet.f.nice_to_meet_you",
+        "greet.v.friend"
+      ],
+      "targetPatternIds": [
+        "greet.p.question_start"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "greet.s.three_times",
+      "tier": "stretch",
+      "prompt": {
+        "en": "Greet three different people: one in the morning, one in the afternoon and one in the evening. Ask each person one question.",
+        "hi": "तीन अलग लोगों को नमस्ते कहिए: एक को सुबह, एक को दोपहर और एक को शाम में। हर किसी से एक सवाल पूछिए।"
+      },
+      "targetItemIds": [
+        "greet.f.good_morning",
+        "greet.f.good_afternoon",
+        "greet.f.good_evening"
+      ],
+      "targetPatternIds": [
+        "greet.p.good_time",
+        "greet.p.question_start"
+      ],
+      "expectedTurns": 6,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "greet.s.wedding_chat",
+      "tier": "stretch",
+      "prompt": {
+        "en": "You meet a guest at a wedding. Greet them, ask their name, ask how they are, and say goodbye politely.",
+        "hi": "आप शादी में एक मेहमान से मिलते हैं। नमस्ते कहिए, नाम पूछिए, हाल पूछिए और विनम्रता से विदा लीजिए।"
+      },
+      "targetItemIds": [
+        "greet.f.how_are_you",
+        "greet.f.nice_to_meet_you",
+        "greet.f.take_care",
+        "greet.v.goodbye"
+      ],
+      "targetPatternIds": [
+        "greet.p.i_am",
+        "greet.p.question_start"
+      ],
+      "expectedTurns": 6,
+      "pronunciationFocus": null
+    }
+  ],
+  "roleplays": [
+    {
+      "id": "greet.r.meet_maya",
+      "title": {
+        "en": "Meeting a new neighbour",
+        "hi": "नई पड़ोसन से मुलाक़ात"
+      },
+      "aiRole": "Maya, a new neighbour",
+      "learnerRole": "you",
+      "situation": {
+        "en": "You meet Maya, a new neighbour, at the gate of your building in the morning.",
+        "hi": "सुबह आपकी बिल्डिंग के गेट पर आपकी मुलाक़ात नई पड़ोसन माया से होती है।"
+      },
+      "goalTags": [
+        "daily",
+        "confidence"
+      ],
+      "openingLine": "Good morning! I'm Maya. I just moved in.",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 5
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 6,
+          "twist": {
+            "en": "Maya cannot hear your name clearly and asks you to spell it."
+          }
+        }
+      },
+      "objectives": [
+        "greet back",
+        "say your name",
+        "ask her name",
+        "say nice to meet you"
+      ]
+    },
+    {
+      "id": "greet.r.college_seat",
+      "title": {
+        "en": "First day at college",
+        "hi": "कॉलेज का पहला दिन"
+      },
+      "aiRole": "a classmate",
+      "learnerRole": "you",
+      "situation": {
+        "en": "It is your first day at college. You sit next to a classmate before the class begins.",
+        "hi": "कॉलेज का पहला दिन है। क्लास शुरू होने से पहले आप एक सहपाठी के बग़ल में बैठे हैं।"
+      },
+      "goalTags": [
+        "study",
+        "confidence"
+      ],
+      "openingLine": "Hi! Is this seat free?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 5
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 6,
+          "twist": {
+            "en": "The classmate asks you to spell your surname for the attendance list."
+          }
+        }
+      },
+      "objectives": [
+        "answer the greeting",
+        "say your name",
+        "ask their name",
+        "spell your surname"
+      ]
+    },
+    {
+      "id": "greet.r.reception_desk",
+      "title": {
+        "en": "At the reception desk",
+        "hi": "रिसेप्शन पर"
+      },
+      "aiRole": "a receptionist",
+      "learnerRole": "you",
+      "situation": {
+        "en": "You arrive at a small office for a meeting. The receptionist asks for your name and surname.",
+        "hi": "आप एक मीटिंग के लिए छोटे दफ़्तर में पहुँचते हैं। रिसेप्शनिस्ट आपका नाम और सरनेम पूछती है।"
+      },
+      "goalTags": [
+        "work",
+        "travel"
+      ],
+      "openingLine": "Good afternoon. How can I help you?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 5
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 6,
+          "twist": {
+            "en": "The receptionist cannot find your name on the list and asks you to spell it again."
+          }
+        }
+      },
+      "objectives": [
+        "greet politely",
+        "say your name and surname",
+        "spell your surname",
+        "say thank you"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "greet.x.voc-sup1",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.v.hello",
+        "greet.v.goodbye",
+        "greet.v.name",
+        "greet.v.surname",
+        "greet.v.friend"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "hello",
+          "right": "नमस्ते / हैलो"
+        },
+        {
+          "left": "goodbye",
+          "right": "अलविदा / फिर मिलेंगे"
+        },
+        {
+          "left": "name",
+          "right": "नाम"
+        },
+        {
+          "left": "surname",
+          "right": "उपनाम / सरनेम"
+        },
+        {
+          "left": "friend",
+          "right": "दोस्त / मित्र"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "greet.x.voc-sup2",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.v.morning",
+        "greet.v.evening",
+        "greet.v.night",
+        "greet.v.meet",
+        "greet.v.spell"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "morning",
+          "right": "सुबह"
+        },
+        {
+          "left": "evening",
+          "right": "शाम"
+        },
+        {
+          "left": "night",
+          "right": "रात"
+        },
+        {
+          "left": "meet",
+          "right": "मिलना"
+        },
+        {
+          "left": "spell",
+          "right": "स्पेलिंग बोलना"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "greet.x.voc-sup3",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.v.letter",
+        "greet.v.alphabet",
+        "greet.v.nice",
+        "greet.v.please",
+        "greet.v.sorry"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "letter",
+          "right": "अक्षर"
+        },
+        {
+          "left": "alphabet",
+          "right": "वर्णमाला"
+        },
+        {
+          "left": "nice",
+          "right": "अच्छा / सुखद"
+        },
+        {
+          "left": "please",
+          "right": "कृपया"
+        },
+        {
+          "left": "sorry",
+          "right": "माफ़ कीजिए / खेद है"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "greet.x.voc-sup4",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.f.good_morning",
+        "greet.f.good_afternoon",
+        "greet.f.good_evening",
+        "greet.f.good_night",
+        "greet.f.how_are_you"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "Good morning",
+          "right": "सुप्रभात / नमस्ते (सुबह)"
+        },
+        {
+          "left": "Good afternoon",
+          "right": "नमस्ते (दोपहर में)"
+        },
+        {
+          "left": "Good evening",
+          "right": "नमस्ते (शाम को)"
+        },
+        {
+          "left": "Good night",
+          "right": "शुभ रात्रि"
+        },
+        {
+          "left": "How are you?",
+          "right": "आप कैसे हैं? / तुम कैसे हो?"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "greet.x.voc-sup5",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.f.im_fine",
+        "greet.f.whats_your_name",
+        "greet.f.my_name_is",
+        "greet.f.nice_to_meet_you",
+        "greet.f.how_spell"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "I'm fine, thank you.",
+          "right": "मैं ठीक हूँ, धन्यवाद।"
+        },
+        {
+          "left": "What's your name?",
+          "right": "आपका नाम क्या है?"
+        },
+        {
+          "left": "My name is ...",
+          "right": "मेरा नाम ... है।"
+        },
+        {
+          "left": "Nice to meet you.",
+          "right": "आपसे मिलकर अच्छा लगा।"
+        },
+        {
+          "left": "How do you spell that?",
+          "right": "इसकी स्पेलिंग क्या है?"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "greet.x.voc-sup6",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.f.see_you_tomorrow",
+        "greet.f.youre_welcome",
+        "greet.f.thank_you_very_much",
+        "greet.f.take_care"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "See you tomorrow.",
+          "right": "कल मिलते हैं।"
+        },
+        {
+          "left": "You're welcome.",
+          "right": "कोई बात नहीं। / आपका स्वागत है।"
+        },
+        {
+          "left": "Thank you very much.",
+          "right": "आपका बहुत-बहुत धन्यवाद।"
+        },
+        {
+          "left": "Take care.",
+          "right": "अपना ध्यान रखिए।"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "greet.x.voc-sup7",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.v.goodbye"
+      ],
+      "prompt": {
+        "en": "What does \"goodbye\" mean in Hindi?"
+      },
+      "options": [
+        "नमस्ते / हैलो",
+        "अक्षर",
+        "अलविदा / फिर मिलेंगे",
+        "कृपया"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"goodbye\": a word to say when leaving. Example: Goodbye, Aunty. See you on Sunday."
+      }
+    },
+    {
+      "id": "greet.x.voc-sup8",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.v.meet"
+      ],
+      "prompt": {
+        "en": "What does \"meet\" mean in Hindi?"
+      },
+      "options": [
+        "स्पेलिंग बोलना",
+        "माफ़ कीजिए / खेद है",
+        "मिलना",
+        "नमस्ते (शाम को)"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"meet\": to see and talk to someone. Example: I want to meet your teacher."
+      }
+    },
+    {
+      "id": "greet.x.voc-sup9",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.f.good_morning"
+      ],
+      "prompt": {
+        "en": "What does \"Good morning\" mean in Hindi?"
+      },
+      "options": [
+        "आप कैसे हैं? / तुम कैसे हो?",
+        "मेरा नाम ... है।",
+        "कल मिलते हैं।",
+        "सुप्रभात / नमस्ते (सुबह)"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"Good morning\": a greeting used before noon. Example: Good morning, madam. Please come in."
+      }
+    },
+    {
+      "id": "greet.x.voc-sup10",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.f.my_name_is"
+      ],
+      "prompt": {
+        "en": "What does \"My name is ...\" mean in Hindi?"
+      },
+      "options": [
+        "मेरा नाम ... है।",
+        "आप कैसे हैं? / तुम कैसे हो?",
+        "आपसे मिलकर अच्छा लगा।",
+        "कोई बात नहीं। / आपका स्वागत है।"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"My name is ...\": a way to tell your name. Example: My name is Imran. I work in a bank."
+      }
+    },
+    {
+      "id": "greet.x.pro-sup1",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.v.hello"
+      ],
+      "prompt": {
+        "en": "Say this word clearly. Listen first, then repeat."
+      },
+      "target": "hello",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"hello\"."
+      }
+    },
+    {
+      "id": "greet.x.pro-sup2",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.v.friend"
+      ],
+      "prompt": {
+        "en": "Say this word clearly. Listen first, then repeat."
+      },
+      "target": "friend",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"friend\"."
+      }
+    },
+    {
+      "id": "greet.x.pro-sup3",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.v.meet"
+      ],
+      "prompt": {
+        "en": "Say this word clearly. Listen first, then repeat."
+      },
+      "target": "meet",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"meet\"."
+      }
+    },
+    {
+      "id": "greet.x.pro-sup4",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.v.nice"
+      ],
+      "prompt": {
+        "en": "Say this word clearly. Listen first, then repeat."
+      },
+      "target": "nice",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"nice\"."
+      }
+    },
+    {
+      "id": "greet.x.pro-sup5",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.f.good_afternoon"
+      ],
+      "prompt": {
+        "en": "Say this phrase slowly and clearly."
+      },
+      "target": "Good afternoon",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"Good afternoon\"."
+      }
+    },
+    {
+      "id": "greet.x.pro-sup6",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.f.im_fine"
+      ],
+      "prompt": {
+        "en": "Say this phrase slowly and clearly."
+      },
+      "target": "I'm fine, thank you.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"I'm fine, thank you.\"."
+      }
+    },
+    {
+      "id": "greet.x.lis-sup1",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "greet.v.hello"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "hello",
+      "options": [
+        "goodbye",
+        "meet",
+        "alphabet",
+        "hello"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "You should hear: \"hello\"."
+      }
+    },
+    {
+      "id": "greet.x.lis-sup2",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "greet.v.friend"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "friend",
+      "options": [
+        "surname",
+        "night",
+        "name",
+        "friend"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "You should hear: \"friend\"."
+      }
+    },
+    {
+      "id": "greet.x.lis-sup3",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "greet.v.meet"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "meet",
+      "options": [
+        "spell",
+        "My name is ...",
+        "meet",
+        "See you tomorrow."
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "You should hear: \"meet\"."
+      }
+    },
+    {
+      "id": "greet.x.lis-sup4",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "greet.v.nice"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "nice",
+      "options": [
+        "nice",
+        "sorry",
+        "surname",
+        "evening"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "You should hear: \"nice\"."
+      }
+    },
+    {
+      "id": "greet.x.lis-sup5",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "greet.f.good_afternoon"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "Good afternoon",
+      "options": [
+        "What's your name?",
+        "Good afternoon",
+        "How do you spell that?",
+        "Thank you very much."
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "You should hear: \"Good afternoon\"."
+      }
+    },
+    {
+      "id": "greet.x.lis-sup6",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "greet.f.im_fine"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "I'm fine, thank you.",
+      "options": [
+        "Good evening",
+        "What's your name?",
+        "I'm fine, thank you.",
+        "How do you spell that?"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "You should hear: \"I'm fine, thank you\"."
+      }
+    },
+    {
+      "id": "greet.x.voc-cor1",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.v.hello",
+        "greet.v.goodbye",
+        "greet.v.name",
+        "greet.v.surname",
+        "greet.v.friend"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "hello",
+          "right": "a word to greet someone"
+        },
+        {
+          "left": "goodbye",
+          "right": "a word to say when leaving"
+        },
+        {
+          "left": "name",
+          "right": "what people call you"
+        },
+        {
+          "left": "surname",
+          "right": "the family name at the end of your name"
+        },
+        {
+          "left": "friend",
+          "right": "a person you know and like"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "greet.x.voc-cor2",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.v.morning",
+        "greet.v.evening",
+        "greet.v.night",
+        "greet.v.meet",
+        "greet.v.spell"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "morning",
+          "right": "the early part of the day"
+        },
+        {
+          "left": "evening",
+          "right": "the part of the day before night"
+        },
+        {
+          "left": "night",
+          "right": "the dark part of the day"
+        },
+        {
+          "left": "meet",
+          "right": "to see and talk to someone"
+        },
+        {
+          "left": "spell",
+          "right": "to say the letters of a word"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "greet.x.voc-cor3",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.v.letter",
+        "greet.v.alphabet",
+        "greet.v.nice",
+        "greet.v.please",
+        "greet.v.sorry"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "letter",
+          "right": "one sign in the alphabet, like A or B"
+        },
+        {
+          "left": "alphabet",
+          "right": "all the letters from A to Z"
+        },
+        {
+          "left": "nice",
+          "right": "good and pleasant"
+        },
+        {
+          "left": "please",
+          "right": "a polite word when you ask for something"
+        },
+        {
+          "left": "sorry",
+          "right": "a word to say you feel bad about something"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "greet.x.voc-cor4",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.f.good_morning",
+        "greet.f.good_afternoon",
+        "greet.f.good_evening",
+        "greet.f.good_night",
+        "greet.f.how_are_you"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "Good morning",
+          "right": "a greeting used before noon"
+        },
+        {
+          "left": "Good afternoon",
+          "right": "a greeting used after noon"
+        },
+        {
+          "left": "Good evening",
+          "right": "a greeting used in the evening"
+        },
+        {
+          "left": "Good night",
+          "right": "said before going to sleep"
+        },
+        {
+          "left": "How are you?",
+          "right": "asks if someone is well"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "greet.x.voc-cor5",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.f.im_fine",
+        "greet.f.whats_your_name",
+        "greet.f.my_name_is",
+        "greet.f.nice_to_meet_you",
+        "greet.f.how_spell"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "I'm fine, thank you.",
+          "right": "a polite answer to how are you"
+        },
+        {
+          "left": "What's your name?",
+          "right": "asks for someone's name"
+        },
+        {
+          "left": "My name is ...",
+          "right": "a way to tell your name"
+        },
+        {
+          "left": "Nice to meet you.",
+          "right": "said when you meet someone new"
+        },
+        {
+          "left": "How do you spell that?",
+          "right": "asks for the letters of a word"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "greet.x.voc-cor6",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.f.see_you_tomorrow",
+        "greet.f.youre_welcome",
+        "greet.f.thank_you_very_much",
+        "greet.f.take_care"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "See you tomorrow.",
+          "right": "said when you will meet again the next day"
+        },
+        {
+          "left": "You're welcome.",
+          "right": "a polite answer when someone thanks you"
+        },
+        {
+          "left": "Thank you very much.",
+          "right": "a strong way to say thanks"
+        },
+        {
+          "left": "Take care.",
+          "right": "a kind way to say goodbye"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "greet.x.voc-cor7",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.v.surname"
+      ],
+      "prompt": {
+        "en": "Which meaning is right for \"surname\"?"
+      },
+      "options": [
+        "the dark part of the day",
+        "what people call you",
+        "the family name at the end of your name",
+        "the part of the day before night"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"surname\": the family name at the end of your name. Example: Her surname is Nair."
+      }
+    },
+    {
+      "id": "greet.x.voc-cor8",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.v.letter"
+      ],
+      "prompt": {
+        "en": "Which meaning is right for \"letter\"?"
+      },
+      "options": [
+        "a person you know and like",
+        "one sign in the alphabet, like A or B",
+        "the dark part of the day",
+        "the family name at the end of your name"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"letter\": one sign in the alphabet, like A or B. Example: The first letter of my name is S."
+      }
+    },
+    {
+      "id": "greet.x.voc-cor9",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.f.good_evening"
+      ],
+      "prompt": {
+        "en": "Which meaning is right for \"Good evening\"?"
+      },
+      "options": [
+        "asks for someone's name",
+        "asks for the letters of a word",
+        "a strong way to say thanks",
+        "a greeting used in the evening"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"Good evening\": a greeting used in the evening. Example: Good evening, uncle. Are you well?"
+      }
+    },
+    {
+      "id": "greet.x.voc-cor10",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.f.how_spell"
+      ],
+      "prompt": {
+        "en": "Which meaning is right for \"How do you spell that?\"?"
+      },
+      "options": [
+        "asks for the letters of a word",
+        "said when you meet someone new",
+        "a strong way to say thanks",
+        "a greeting used after noon"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"How do you spell that?\": asks for the letters of a word. Example: How do you spell that, please?"
+      }
+    },
+    {
+      "id": "greet.x.pro-cor1",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.v.surname"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed."
+      },
+      "target": "Her surname is Nair.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"surname\"."
+      }
+    },
+    {
+      "id": "greet.x.pro-cor2",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.v.night"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed."
+      },
+      "target": "The market is busy at night.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"night\"."
+      }
+    },
+    {
+      "id": "greet.x.pro-cor3",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.v.alphabet"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed."
+      },
+      "target": "The English alphabet has twenty-six letters.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"alphabet\"."
+      }
+    },
+    {
+      "id": "greet.x.pro-cor4",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.f.good_morning"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed."
+      },
+      "target": "Good morning, madam. Please come in.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"Good morning\"."
+      }
+    },
+    {
+      "id": "greet.x.pro-cor5",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.f.how_are_you"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed."
+      },
+      "target": "Hi Neha, how are you?",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"How are you?\"."
+      }
+    },
+    {
+      "id": "greet.x.pro-cor6",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.f.nice_to_meet_you"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed."
+      },
+      "target": "Nice to meet you, Mr. Shah.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"Nice to meet you.\"."
+      }
+    },
+    {
+      "id": "greet.x.lis-cor1",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "greet.v.name"
+      ],
+      "prompt": {
+        "en": "Listen and pick the sentence you hear."
+      },
+      "audio": "Write your name here, please.",
+      "options": [
+        "Write your name here, please.",
+        "Her surname is Nair.",
+        "We walk in the park in the evening.",
+        "The English alphabet has twenty-six letters."
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "You should hear: \"Write your name here, please\"."
+      }
+    },
+    {
+      "id": "greet.x.lis-cor2",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "greet.v.evening"
+      ],
+      "prompt": {
+        "en": "Listen and pick the sentence you hear."
+      },
+      "audio": "We walk in the park in the evening.",
+      "options": [
+        "Her surname is Nair.",
+        "The market is busy at night.",
+        "Write your name here, please.",
+        "We walk in the park in the evening."
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "You should hear: \"We walk in the park in the evening\"."
+      }
+    },
+    {
+      "id": "greet.x.lis-cor3",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "greet.v.letter"
+      ],
+      "prompt": {
+        "en": "Listen and pick the sentence you hear."
+      },
+      "audio": "The first letter of my name is S.",
+      "options": [
+        "The market is busy at night.",
+        "Her surname is Nair.",
+        "We walk in the park in the evening.",
+        "The first letter of my name is S."
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "You should hear: \"The first letter of my name is S\"."
+      }
+    },
+    {
+      "id": "greet.x.lis-cor4",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "greet.v.sorry"
+      ],
+      "prompt": {
+        "en": "Listen and pick the sentence you hear."
+      },
+      "audio": "Sorry, I am late.",
+      "options": [
+        "It is nice to see you again.",
+        "I'm fine, thank you. And you?",
+        "Sorry, I am late.",
+        "Nice to meet you, Mr. Shah."
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "You should hear: \"Sorry, I am late\"."
+      }
+    },
+    {
+      "id": "greet.x.lis-cor5",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "greet.f.good_night"
+      ],
+      "prompt": {
+        "en": "Listen and pick the sentence you hear."
+      },
+      "audio": "Good night, Mummy. See you in the morning.",
+      "options": [
+        "My name is Imran. I work in a bank.",
+        "Bye, Riya. See you tomorrow.",
+        "Take care, and reach home safely.",
+        "Good night, Mummy. See you in the morning."
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "You should hear: \"Good night, Mummy. See you in the morning\"."
+      }
+    },
+    {
+      "id": "greet.x.lis-cor6",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "greet.f.my_name_is"
+      ],
+      "prompt": {
+        "en": "Listen and pick the sentence you hear."
+      },
+      "audio": "My name is Imran. I work in a bank.",
+      "options": [
+        "Take care, and reach home safely.",
+        "Good evening, uncle. Are you well?",
+        "My name is Imran. I work in a bank.",
+        "I'm fine, thank you. And you?"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "You should hear: \"My name is Imran. I work in a bank\"."
+      }
+    },
+    {
+      "id": "greet.x.voc-str1",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.v.hello",
+        "greet.v.goodbye",
+        "greet.v.name",
+        "greet.v.surname",
+        "greet.v.friend"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the right English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "नमस्ते / हैलो",
+          "right": "hello"
+        },
+        {
+          "left": "अलविदा / फिर मिलेंगे",
+          "right": "goodbye"
+        },
+        {
+          "left": "नाम",
+          "right": "name"
+        },
+        {
+          "left": "उपनाम / सरनेम",
+          "right": "surname"
+        },
+        {
+          "left": "दोस्त / मित्र",
+          "right": "friend"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "greet.x.voc-str2",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.v.morning",
+        "greet.v.evening",
+        "greet.v.night",
+        "greet.v.meet",
+        "greet.v.spell"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the right English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "सुबह",
+          "right": "morning"
+        },
+        {
+          "left": "शाम",
+          "right": "evening"
+        },
+        {
+          "left": "रात",
+          "right": "night"
+        },
+        {
+          "left": "मिलना",
+          "right": "meet"
+        },
+        {
+          "left": "स्पेलिंग बोलना",
+          "right": "spell"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "greet.x.voc-str3",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.v.letter",
+        "greet.v.alphabet",
+        "greet.v.nice",
+        "greet.v.please",
+        "greet.v.sorry"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the right English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "अक्षर",
+          "right": "letter"
+        },
+        {
+          "left": "वर्णमाला",
+          "right": "alphabet"
+        },
+        {
+          "left": "अच्छा / सुखद",
+          "right": "nice"
+        },
+        {
+          "left": "कृपया",
+          "right": "please"
+        },
+        {
+          "left": "माफ़ कीजिए / खेद है",
+          "right": "sorry"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "greet.x.voc-str4",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.f.good_morning",
+        "greet.f.good_afternoon",
+        "greet.f.good_evening",
+        "greet.f.good_night",
+        "greet.f.how_are_you"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the right English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "सुप्रभात / नमस्ते (सुबह)",
+          "right": "Good morning"
+        },
+        {
+          "left": "नमस्ते (दोपहर में)",
+          "right": "Good afternoon"
+        },
+        {
+          "left": "नमस्ते (शाम को)",
+          "right": "Good evening"
+        },
+        {
+          "left": "शुभ रात्रि",
+          "right": "Good night"
+        },
+        {
+          "left": "आप कैसे हैं? / तुम कैसे हो?",
+          "right": "How are you?"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "greet.x.voc-str5",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.f.im_fine",
+        "greet.f.whats_your_name",
+        "greet.f.my_name_is",
+        "greet.f.nice_to_meet_you",
+        "greet.f.how_spell"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the right English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "मैं ठीक हूँ, धन्यवाद।",
+          "right": "I'm fine, thank you."
+        },
+        {
+          "left": "आपका नाम क्या है?",
+          "right": "What's your name?"
+        },
+        {
+          "left": "मेरा नाम ... है।",
+          "right": "My name is ..."
+        },
+        {
+          "left": "आपसे मिलकर अच्छा लगा।",
+          "right": "Nice to meet you."
+        },
+        {
+          "left": "इसकी स्पेलिंग क्या है?",
+          "right": "How do you spell that?"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "greet.x.voc-str6",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.f.see_you_tomorrow",
+        "greet.f.youre_welcome",
+        "greet.f.thank_you_very_much",
+        "greet.f.take_care"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the right English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "कल मिलते हैं।",
+          "right": "See you tomorrow."
+        },
+        {
+          "left": "कोई बात नहीं। / आपका स्वागत है।",
+          "right": "You're welcome."
+        },
+        {
+          "left": "आपका बहुत-बहुत धन्यवाद।",
+          "right": "Thank you very much."
+        },
+        {
+          "left": "अपना ध्यान रखिए।",
+          "right": "Take care."
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "greet.x.voc-str7",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.v.morning"
+      ],
+      "prompt": {
+        "en": "Which word or phrase fits this meaning: the early part of the day?"
+      },
+      "options": [
+        "alphabet",
+        "friend",
+        "letter",
+        "morning"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"morning\": the early part of the day. Example: My mother drinks tea every morning."
+      }
+    },
+    {
+      "id": "greet.x.voc-str8",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.v.nice"
+      ],
+      "prompt": {
+        "en": "Which word or phrase fits this meaning: good and pleasant?"
+      },
+      "options": [
+        "sorry",
+        "meet",
+        "nice",
+        "alphabet"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"nice\": good and pleasant. Example: It is nice to see you again."
+      }
+    },
+    {
+      "id": "greet.x.voc-str9",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.f.how_are_you"
+      ],
+      "prompt": {
+        "en": "Which word or phrase fits this meaning: asks if someone is well?"
+      },
+      "options": [
+        "How are you?",
+        "Good night",
+        "My name is ...",
+        "See you tomorrow."
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"How are you?\": asks if someone is well. Example: Hi Neha, how are you?"
+      }
+    },
+    {
+      "id": "greet.x.voc-str10",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.f.youre_welcome"
+      ],
+      "prompt": {
+        "en": "Which word or phrase fits this meaning: a polite answer when someone thanks you?"
+      },
+      "options": [
+        "See you tomorrow.",
+        "Good morning",
+        "You're welcome.",
+        "Good night"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"You're welcome.\": a polite answer when someone thanks you. Example: Thanks for your help. You're welcome."
+      }
+    },
+    {
+      "id": "greet.x.pro-str1",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.v.evening"
+      ],
+      "prompt": {
+        "en": "Say both sentences smoothly. Keep your voice steady between them."
+      },
+      "target": "We walk in the park in the evening. The market is busy at night.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"evening\"."
+      }
+    },
+    {
+      "id": "greet.x.pro-str2",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.v.letter"
+      ],
+      "prompt": {
+        "en": "Say both sentences smoothly. Keep your voice steady between them."
+      },
+      "target": "The first letter of my name is S.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"letter\"."
+      }
+    },
+    {
+      "id": "greet.x.pro-str3",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.v.sorry"
+      ],
+      "prompt": {
+        "en": "Say both sentences smoothly. Keep your voice steady between them."
+      },
+      "target": "Sorry, I am late. Please sit here.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"sorry\"."
+      }
+    },
+    {
+      "id": "greet.x.pro-str4",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.f.good_night"
+      ],
+      "prompt": {
+        "en": "Say both sentences smoothly. Keep your voice steady between them."
+      },
+      "target": "Good night, Mummy. See you in the morning. Good afternoon. How can I help you?",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"Good night\"."
+      }
+    },
+    {
+      "id": "greet.x.pro-str5",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.f.my_name_is"
+      ],
+      "prompt": {
+        "en": "Say both sentences smoothly. Keep your voice steady between them."
+      },
+      "target": "My name is Imran. I work in a bank. Hi Neha, how are you?",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"My name is ...\"."
+      }
+    },
+    {
+      "id": "greet.x.pro-str6",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.f.youre_welcome"
+      ],
+      "prompt": {
+        "en": "Say both sentences smoothly. Keep your voice steady between them."
+      },
+      "target": "Thanks for your help. You're welcome. My name is Imran. I work in a bank.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"You're welcome.\"."
+      }
+    },
+    {
+      "id": "greet.x.lis-str1",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "greet.v.friend"
+      ],
+      "prompt": {
+        "en": "Listen. Which Hindi sentence has the same meaning?"
+      },
+      "audio": "This is my friend Rohan.",
+      "options": [
+        "कृपया अपना नाम यहाँ लिखिए।",
+        "यह मेरा दोस्त रोहन है।",
+        "हम शाम को पार्क में टहलते हैं।",
+        "अंग्रेज़ी वर्णमाला में छब्बीस अक्षर होते हैं।"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker said: This is my friend Rohan."
+      }
+    },
+    {
+      "id": "greet.x.lis-str2",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "greet.v.meet"
+      ],
+      "prompt": {
+        "en": "Listen. Which Hindi sentence has the same meaning?"
+      },
+      "audio": "I want to meet your teacher.",
+      "options": [
+        "मैं आपके शिक्षक से मिलना चाहता हूँ।",
+        "कृपया अपने नाम की स्पेलिंग बोलिए।",
+        "आपको दोबारा देखकर अच्छा लगा।",
+        "नमस्ते मैडम। कृपया अंदर आइए।"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker said: I want to meet your teacher."
+      }
+    },
+    {
+      "id": "greet.x.lis-str3",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "greet.v.nice"
+      ],
+      "prompt": {
+        "en": "Listen. Which Hindi sentence has the same meaning?"
+      },
+      "audio": "It is nice to see you again.",
+      "options": [
+        "माफ़ कीजिए, मुझे देर हो गई।",
+        "नमस्ते। मैं आपकी क्या मदद कर सकता हूँ?",
+        "आपको दोबारा देखकर अच्छा लगा।",
+        "हाय नेहा, तुम कैसी हो?"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker said: It is nice to see you again."
+      }
+    },
+    {
+      "id": "greet.x.lis-str4",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "greet.f.good_afternoon"
+      ],
+      "prompt": {
+        "en": "Listen. Which Hindi sentence has the same meaning?"
+      },
+      "audio": "Good afternoon. How can I help you?",
+      "options": [
+        "कृपया बताइए, इसकी स्पेलिंग क्या है?",
+        "आपकी मदद के लिए बहुत-बहुत धन्यवाद।",
+        "नमस्ते अंकल। आप ठीक हैं?",
+        "नमस्ते। मैं आपकी क्या मदद कर सकता हूँ?"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "The speaker said: Good afternoon. How can I help you?"
+      }
+    },
+    {
+      "id": "greet.x.lis-str5",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "greet.f.im_fine"
+      ],
+      "prompt": {
+        "en": "Listen. Which Hindi sentence has the same meaning?"
+      },
+      "audio": "I'm fine, thank you. And you?",
+      "options": [
+        "मैं ठीक हूँ, धन्यवाद। और आप?",
+        "नमस्ते। मैं आपकी क्या मदद कर सकता हूँ?",
+        "हाय नेहा, तुम कैसी हो?",
+        "आपसे मिलकर अच्छा लगा, शाह जी।"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker said: I'm fine, thank you. And you?"
+      }
+    },
+    {
+      "id": "greet.x.lis-str6",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "greet.f.how_spell"
+      ],
+      "prompt": {
+        "en": "Listen. Which Hindi sentence has the same meaning?"
+      },
+      "audio": "How do you spell that, please?",
+      "options": [
+        "कृपया बताइए, इसकी स्पेलिंग क्या है?",
+        "शुभ रात्रि मम्मी। सुबह मिलते हैं।",
+        "नमस्ते! आपका नाम क्या है?",
+        "बाय रिया। कल मिलते हैं।"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker said: How do you spell that, please?"
+      }
+    },
+    {
+      "id": "greet.x.gra-sup1",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "Neha.",
+        "I",
+        "am"
+      ],
+      "answer": [
+        1,
+        2,
+        0
+      ],
+      "explain": {
+        "en": "Correct order: I am Neha."
+      }
+    },
+    {
+      "id": "greet.x.gra-sup2",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "greet.v.morning",
+        "greet.f.good_morning"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "morning,",
+        "Good",
+        "sir."
+      ],
+      "answer": [
+        1,
+        0,
+        2
+      ],
+      "explain": {
+        "en": "Correct order: Good morning, sir."
+      }
+    },
+    {
+      "id": "greet.x.gra-sup3",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "greet.v.friend"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "This",
+        "friend",
+        "my",
+        "is",
+        "Rohan."
+      ],
+      "answer": [
+        0,
+        3,
+        2,
+        1,
+        4
+      ],
+      "explain": {
+        "en": "Correct order: This is my friend Rohan."
+      }
+    },
+    {
+      "id": "greet.x.gra-cor1",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [
+        "greet.v.night",
+        "greet.f.good_night",
+        "greet.f.see_you_tomorrow"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "Good",
+        "tomorrow.",
+        "night,",
+        "you",
+        "see"
+      ],
+      "answer": [
+        0,
+        2,
+        4,
+        3,
+        1
+      ],
+      "explain": {
+        "en": "Correct order: Good night, see you tomorrow."
+      }
+    },
+    {
+      "id": "greet.x.gra-cor2",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [
+        "greet.v.meet"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "want",
+        "teacher.",
+        "meet",
+        "to",
+        "your",
+        "I"
+      ],
+      "answer": [
+        5,
+        0,
+        3,
+        2,
+        4,
+        1
+      ],
+      "explain": {
+        "en": "Correct order: I want to meet your teacher."
+      }
+    },
+    {
+      "id": "greet.x.gra-cor3",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [
+        "greet.f.im_fine"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "I'm",
+        "thank",
+        "you?",
+        "And",
+        "fine,",
+        "you."
+      ],
+      "answer": [
+        0,
+        4,
+        1,
+        5,
+        3,
+        2
+      ],
+      "explain": {
+        "en": "Correct order: I'm fine, thank you. And you?"
+      }
+    },
+    {
+      "id": "greet.x.gra-str1",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "greet.v.hello"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "Hello!",
+        "this",
+        "Pune?",
+        "bus",
+        "the",
+        "for",
+        "Is"
+      ],
+      "answer": [
+        0,
+        6,
+        1,
+        4,
+        3,
+        5,
+        2
+      ],
+      "explain": {
+        "en": "Correct order: Hello! Is this the bus for Pune?"
+      }
+    },
+    {
+      "id": "greet.x.gra-str2",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "greet.v.name",
+        "greet.v.letter"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "name",
+        "letter",
+        "is",
+        "S.",
+        "first",
+        "my",
+        "of",
+        "The"
+      ],
+      "answer": [
+        7,
+        4,
+        1,
+        6,
+        5,
+        0,
+        2,
+        3
+      ],
+      "explain": {
+        "en": "Correct order: The first letter of my name is S."
+      }
+    },
+    {
+      "id": "greet.x.gra-str3",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "greet.v.morning",
+        "greet.v.night",
+        "greet.f.good_night"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "Mummy.",
+        "See",
+        "night,",
+        "the",
+        "in",
+        "morning.",
+        "you",
+        "Good"
+      ],
+      "answer": [
+        7,
+        2,
+        0,
+        1,
+        6,
+        4,
+        3,
+        5
+      ],
+      "explain": {
+        "en": "Correct order: Good night, Mummy. See you in the morning."
+      }
+    },
+    {
+      "id": "greet.x.gra-sup4",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "greet.v.name"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "My name ___ Anil.",
+      "options": [
+        "am",
+        "is",
+        "are"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Use 'is' after 'my name': My name is Anil."
+      }
+    },
+    {
+      "id": "greet.x.gra-sup5",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I ___ Meera.",
+      "options": [
+        "is",
+        "am",
+        "are"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Use 'am' with I: I am Meera."
+      }
+    },
+    {
+      "id": "greet.x.gra-sup6",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "greet.v.morning",
+        "greet.f.good_morning"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "Good ___, sir. (It is 8 a.m.)",
+      "options": [
+        "night",
+        "evening",
+        "morning"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "At 8 a.m. we say Good morning."
+      }
+    },
+    {
+      "id": "greet.x.gra-cor4",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [
+        "greet.f.how_are_you"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "___ are you? I am fine, thank you.",
+      "options": [
+        "What",
+        "How",
+        "Where"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'How are you?' asks about someone's health or mood."
+      }
+    },
+    {
+      "id": "greet.x.gra-cor5",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [
+        "greet.v.surname"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "What ___ your surname?",
+      "options": [
+        "are",
+        "is",
+        "am"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Use 'is' with 'your surname': What is your surname?"
+      }
+    },
+    {
+      "id": "greet.x.gra-cor6",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [
+        "greet.v.night",
+        "greet.f.good_night"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "It is eleven at night. I say, \"Good ___!\"",
+      "options": [
+        "morning",
+        "afternoon",
+        "night"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Good night is said when you go to sleep or leave at night."
+      }
+    },
+    {
+      "id": "greet.x.gra-str4",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "greet.v.meet",
+        "greet.v.nice",
+        "greet.f.nice_to_meet_you"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "A: Nice to meet you. B: Nice to meet you ___.",
+      "options": [
+        "too",
+        "very",
+        "much"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'Nice to meet you too' is the usual reply."
+      }
+    },
+    {
+      "id": "greet.x.gra-str5",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "greet.v.hello",
+        "greet.v.name"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "Hello! ___ name is Sara. What is your name?",
+      "options": [
+        "Me",
+        "My",
+        "I"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Use 'my' before a noun: my name."
+      }
+    },
+    {
+      "id": "greet.x.gra-str6",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "greet.f.thank_you_very_much"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "A: Thank you very much. B: You are ___.",
+      "options": [
+        "thanks",
+        "welcome",
+        "please"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The polite reply to thanks is 'You are welcome'."
+      }
+    },
+    {
+      "id": "greet.x.voc-str11",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.v.spell"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "Please ___ your name. I cannot write it.",
+      "options": [
+        "spell",
+        "meet",
+        "sorry"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "To spell is to say the letters one by one."
+      }
+    },
+    {
+      "id": "greet.x.voc-str12",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.f.see_you_tomorrow"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "Today is Monday. I will see you ___.",
+      "options": [
+        "tomorrow",
+        "name",
+        "letter"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'Tomorrow' means the next day."
+      }
+    },
+    {
+      "id": "greet.x.gra-str7",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "greet.v.name"
+      ],
+      "prompt": {
+        "en": "Which sentence is correct?"
+      },
+      "options": [
+        "My name Ravi.",
+        "My name is Ravi.",
+        "Name is my Ravi."
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The correct order is: My name is + name."
+      }
+    },
+    {
+      "id": "greet.x.gra-str8",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "greet.v.name"
+      ],
+      "prompt": {
+        "en": "Which question is correct?"
+      },
+      "options": [
+        "What your name is?",
+        "Your name what is?",
+        "What is your name?"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Question word first, then is, then your name."
+      }
+    }
+  ]
+}

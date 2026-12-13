@@ -14,6 +14,7 @@ import { speak, stopSpeaking } from '@/lib/voice';
 import { NATIVE_FONT } from './parts/CoreExplainSheet';
 import { LaterNudge } from './parts/LaterNudge';
 import { useT, type TFn } from '@/lib/i18n';
+import { useTd } from '@/lib/dataText';
 
 // Guards against analysing the same session twice (StrictMode / quick re-mounts).
 const inflight = new Set<string>();
@@ -127,7 +128,7 @@ export default function Recap() {
       <Aurora />
       <AnimatePresence mode="wait">
         {!done ? (
-          <motion.div key="thinking" exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.25 }} className="h-full flex flex-col items-center justify-center text-center gap-6 pb-10" aria-busy="true">
+          <motion.div key="thinking" exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.25 }} className="h-full flex flex-col items-center justify-center text-center gap-4 pb-6" aria-busy="true">
             <Orb size={96} image={companion.image} state="thinking">{companion.name[0]}</Orb>
             <div className="-mt-6">
               <h1 className="font-display font-extrabold text-[26px] leading-tight tracking-tight">{tl('recap.reviewing', { name: companion.name })}</h1>
@@ -142,7 +143,7 @@ export default function Recap() {
             </div>
           </motion.div>
         ) : (
-          <motion.div key="reveal" variants={stagger} initial="hidden" animate="show" className="pt-1 pb-6 flex flex-col gap-3.5">
+          <motion.div key="reveal" variants={stagger} initial="hidden" animate="show" className="pt-1 pb-4 flex flex-col gap-3">
             {/* top row */}
             <motion.div variants={item} className="flex items-center justify-between">
               <IconButton label={tl('recap.close')} onClick={goHome} className="!rounded-[14px] !bg-surface shadow-[var(--card-shadow)]"><X size={20} /></IconButton>
@@ -338,6 +339,7 @@ export default function Recap() {
  *  to the best next thing (the same role-play again when a mission was missed, otherwise the next role-play for this learner). */
 function RolePlayReport({ session }: { session: { id: string; kind: string; scenario?: string; missions?: boolean[] } }) {
   const tl = useT();
+  const td = useTd();
   const navigate = useNavigate();
   const goals = useStore((s) => s.goals);
   const played = useStore((s) => s.sessions);
@@ -360,7 +362,7 @@ function RolePlayReport({ session }: { session: { id: string; kind: string; scen
             {scene.missions.map((m, i) => (
               <div key={m} className="flex items-center gap-2.5">
                 <span className={`w-7 h-7 shrink-0 rounded-full grid place-items-center ${marks[i] ? 'bg-mint/15 text-mint' : 'bg-ink/5 text-dim'}`}>{marks[i] ? <Check size={15} strokeWidth={3} /> : <X size={14} strokeWidth={3} />}</span>
-                <span className={`text-[14px] leading-snug ${marks[i] ? 'text-ink' : 'text-muted'}`}>{m}</span>
+                <span className={`text-[14px] leading-snug ${marks[i] ? 'text-ink' : 'text-muted'}`}>{td(m)}</span>
               </div>
             ))}
           </div>
@@ -373,7 +375,7 @@ function RolePlayReport({ session }: { session: { id: string; kind: string; scen
             <span className="w-11 h-11 shrink-0 rounded-2xl bg-cyan text-white grid place-items-center">{retry ? <RotateCcw size={20} /> : <Drama size={20} />}</span>
             <span className="flex-1 min-w-0">
               <span className="block text-[11px] font-extrabold tracking-[0.08em] uppercase text-cyan">{tl('recap.nextStep')}</span>
-              <span className="block font-display font-extrabold text-[15px] leading-tight">{retry ? tl('recap.again') : next.title}</span>
+              <span className="block font-display font-extrabold text-[15px] leading-tight">{retry ? tl('recap.again') : td(next.title)}</span>
               <span className="block text-[12.5px] text-muted truncate [html[lang=hi]_&]:text-[13px]">{retry ? tl('recap.tryAgainSub', { n: marks.length - got }) : `${next.level} · ${tl('goal.minutes', { n: next.minutes })}`}</span>
             </span>
             <ArrowRight size={20} className="text-cyan shrink-0" />

@@ -1,0 +1,4953 @@
+{
+  "schema": "bolo.unit/1",
+  "version": 1,
+  "lang": "en",
+  "code": "ROUTINE",
+  "status": "draft",
+  "levelBand": "A1",
+  "title": {
+    "en": "Daily routine, time and appointments",
+    "hi": "दिनचर्या, समय और अपॉइंटमेंट"
+  },
+  "canDo": {
+    "en": "I can say what I and other people do every day, tell the time and make a simple appointment.",
+    "hi": "मैं बता सकता/सकती हूँ कि मैं और दूसरे लोग रोज़ क्या करते हैं, समय बता सकता/सकती हूँ और सरल अपॉइंटमेंट ले सकता/सकती हूँ।"
+  },
+  "sets": [
+    {
+      "key": "habits",
+      "title": {
+        "en": "Habits (I / you / we / they)",
+        "hi": "आदतें (I / you / we / they)"
+      },
+      "itemIds": [
+        "routine.v.wake_up",
+        "routine.v.get_up",
+        "routine.v.breakfast",
+        "routine.v.lunch",
+        "routine.v.dinner",
+        "routine.v.go",
+        "routine.v.come",
+        "routine.v.start",
+        "routine.v.finish",
+        "routine.v.sleep",
+        "routine.v.always",
+        "routine.v.usually",
+        "routine.v.often",
+        "routine.v.sometimes",
+        "routine.v.never",
+        "routine.v.leave",
+        "routine.v.reach",
+        "routine.f.every_day",
+        "routine.f.what_time_do_you",
+        "routine.f.at_the_weekend"
+      ],
+      "patternIds": [
+        "routine.p.present_habits",
+        "routine.p.frequency_adverbs"
+      ]
+    },
+    {
+      "key": "third_person",
+      "title": {
+        "en": "He, she, it",
+        "hi": "He, she, it"
+      },
+      "itemIds": [
+        "routine.v.watch",
+        "routine.v.wash",
+        "routine.v.clean",
+        "routine.v.drive",
+        "routine.v.catch",
+        "routine.v.wait",
+        "routine.v.teach",
+        "routine.v.go",
+        "routine.v.start",
+        "routine.f.every_day",
+        "routine.f.on_mondays"
+      ],
+      "patternIds": [
+        "routine.p.third_person_s",
+        "routine.p.does_doesnt",
+        "routine.p.frequency_adverbs"
+      ]
+    },
+    {
+      "key": "time",
+      "title": {
+        "en": "Time, days and appointments",
+        "hi": "समय, दिन और अपॉइंटमेंट"
+      },
+      "itemIds": [
+        "routine.v.time",
+        "routine.v.clock",
+        "routine.v.minute",
+        "routine.v.early",
+        "routine.v.late",
+        "routine.v.appointment",
+        "routine.v.weekend",
+        "routine.v.twenty",
+        "routine.v.forty",
+        "routine.v.sixty",
+        "routine.v.ninety",
+        "routine.f.what_time_is_it",
+        "routine.f.at_oclock",
+        "routine.f.half_past",
+        "routine.f.quarter_past",
+        "routine.f.quarter_to",
+        "routine.f.on_mondays",
+        "routine.f.book_appointment",
+        "routine.f.are_you_free",
+        "routine.f.see_you_at",
+        "routine.f.on_time"
+      ],
+      "patternIds": [
+        "routine.p.time_prepositions"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "routine.v.wake_up",
+      "type": "word",
+      "text": "wake up",
+      "pos": "verb",
+      "gloss": "to stop sleeping",
+      "meanings": {
+        "hi": "जागना / नींद से उठना"
+      },
+      "examples": [
+        {
+          "text": "I wake up at six every day.",
+          "meanings": {
+            "hi": "मैं हर दिन छह बजे जागता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "routine.v.get_up",
+      "type": "word",
+      "text": "get up",
+      "pos": "verb",
+      "gloss": "to leave your bed and stand",
+      "meanings": {
+        "hi": "बिस्तर से उठना"
+      },
+      "examples": [
+        {
+          "text": "We get up early on Sundays.",
+          "meanings": {
+            "hi": "हम रविवार को जल्दी उठते हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "routine.v.breakfast",
+      "type": "word",
+      "text": "breakfast",
+      "pos": "noun",
+      "gloss": "the first meal of the day",
+      "meanings": {
+        "hi": "नाश्ता"
+      },
+      "examples": [
+        {
+          "text": "We have breakfast at eight.",
+          "meanings": {
+            "hi": "हम आठ बजे नाश्ता करते हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "routine.v.lunch",
+      "type": "word",
+      "text": "lunch",
+      "pos": "noun",
+      "gloss": "the meal in the middle of the day",
+      "meanings": {
+        "hi": "दोपहर का खाना"
+      },
+      "examples": [
+        {
+          "text": "I eat lunch at the canteen.",
+          "meanings": {
+            "hi": "मैं कैंटीन में दोपहर का खाना खाता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "routine.v.dinner",
+      "type": "word",
+      "text": "dinner",
+      "pos": "noun",
+      "gloss": "the main meal in the evening",
+      "meanings": {
+        "hi": "रात का खाना"
+      },
+      "examples": [
+        {
+          "text": "They have dinner at nine.",
+          "meanings": {
+            "hi": "वे नौ बजे रात का खाना खाते हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "routine.v.go",
+      "type": "word",
+      "text": "go",
+      "pos": "verb",
+      "gloss": "to move from one place to another",
+      "meanings": {
+        "hi": "जाना"
+      },
+      "examples": [
+        {
+          "text": "I go to college by bus.",
+          "meanings": {
+            "hi": "मैं बस से कॉलेज जाता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true,
+      "soundTags": [
+        "s_endings"
+      ]
+    },
+    {
+      "id": "routine.v.come",
+      "type": "word",
+      "text": "come",
+      "pos": "verb",
+      "gloss": "to move towards the speaker",
+      "meanings": {
+        "hi": "आना"
+      },
+      "examples": [
+        {
+          "text": "My friends come to my house on Sunday.",
+          "meanings": {
+            "hi": "मेरे दोस्त रविवार को मेरे घर आते हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "routine.v.start",
+      "type": "word",
+      "text": "start",
+      "pos": "verb",
+      "gloss": "to begin",
+      "meanings": {
+        "hi": "शुरू करना / शुरू होना"
+      },
+      "examples": [
+        {
+          "text": "We start work at nine.",
+          "meanings": {
+            "hi": "हम नौ बजे काम शुरू करते हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true,
+      "soundTags": [
+        "s_endings"
+      ]
+    },
+    {
+      "id": "routine.v.finish",
+      "type": "word",
+      "text": "finish",
+      "pos": "verb",
+      "gloss": "to come to the end of something",
+      "meanings": {
+        "hi": "ख़त्म करना"
+      },
+      "examples": [
+        {
+          "text": "I finish work at six.",
+          "meanings": {
+            "hi": "मैं छह बजे काम ख़त्म करता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "routine.v.sleep",
+      "type": "word",
+      "text": "sleep",
+      "pos": "verb",
+      "gloss": "to rest with your eyes closed",
+      "meanings": {
+        "hi": "सोना"
+      },
+      "examples": [
+        {
+          "text": "I sleep at eleven.",
+          "meanings": {
+            "hi": "मैं ग्यारह बजे सोता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "routine.v.always",
+      "type": "word",
+      "text": "always",
+      "pos": "adverb",
+      "gloss": "every time, on all days",
+      "meanings": {
+        "hi": "हमेशा"
+      },
+      "examples": [
+        {
+          "text": "I always drink tea after lunch.",
+          "meanings": {
+            "hi": "मैं दोपहर के खाने के बाद हमेशा चाय पीता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "routine.v.usually",
+      "type": "word",
+      "text": "usually",
+      "pos": "adverb",
+      "gloss": "most days, in most cases",
+      "meanings": {
+        "hi": "आमतौर पर"
+      },
+      "examples": [
+        {
+          "text": "We usually eat dinner at home.",
+          "meanings": {
+            "hi": "हम आमतौर पर घर पर रात का खाना खाते हैं।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "routine.v.often",
+      "type": "word",
+      "text": "often",
+      "pos": "adverb",
+      "gloss": "many times",
+      "meanings": {
+        "hi": "अक्सर"
+      },
+      "examples": [
+        {
+          "text": "They often go to the market.",
+          "meanings": {
+            "hi": "वे अक्सर बाज़ार जाते हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "routine.v.sometimes",
+      "type": "word",
+      "text": "sometimes",
+      "pos": "adverb",
+      "gloss": "not always, a few times",
+      "meanings": {
+        "hi": "कभी-कभी"
+      },
+      "examples": [
+        {
+          "text": "I sometimes walk to work.",
+          "meanings": {
+            "hi": "मैं कभी-कभी पैदल काम पर जाता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "routine.v.never",
+      "type": "word",
+      "text": "never",
+      "pos": "adverb",
+      "gloss": "not at any time",
+      "meanings": {
+        "hi": "कभी नहीं"
+      },
+      "examples": [
+        {
+          "text": "I never drink coffee at night.",
+          "meanings": {
+            "hi": "मैं रात को कभी कॉफ़ी नहीं पीता।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "routine.v.leave",
+      "type": "word",
+      "text": "leave",
+      "pos": "verb",
+      "gloss": "to go away from a place",
+      "meanings": {
+        "hi": "निकलना / छोड़ना"
+      },
+      "examples": [
+        {
+          "text": "We leave home at eight.",
+          "meanings": {
+            "hi": "हम आठ बजे घर से निकलते हैं।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "routine.v.reach",
+      "type": "word",
+      "text": "reach",
+      "pos": "verb",
+      "gloss": "to arrive at a place",
+      "meanings": {
+        "hi": "पहुँचना"
+      },
+      "examples": [
+        {
+          "text": "I reach the office at nine.",
+          "meanings": {
+            "hi": "मैं नौ बजे दफ़्तर पहुँचता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "routine.v.watch",
+      "type": "word",
+      "text": "watch",
+      "pos": "verb",
+      "gloss": "to look at something for some time",
+      "meanings": {
+        "hi": "देखना"
+      },
+      "examples": [
+        {
+          "text": "She watches the news at night.",
+          "meanings": {
+            "hi": "वह रात को समाचार देखती है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true,
+      "soundTags": [
+        "s_endings"
+      ]
+    },
+    {
+      "id": "routine.v.wash",
+      "type": "word",
+      "text": "wash",
+      "pos": "verb",
+      "gloss": "to clean with water",
+      "meanings": {
+        "hi": "धोना"
+      },
+      "examples": [
+        {
+          "text": "He washes his clothes on Sunday.",
+          "meanings": {
+            "hi": "वह रविवार को अपने कपड़े धोता है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true,
+      "soundTags": [
+        "s_endings"
+      ]
+    },
+    {
+      "id": "routine.v.clean",
+      "type": "word",
+      "text": "clean",
+      "pos": "verb",
+      "gloss": "to make a place free of dirt",
+      "meanings": {
+        "hi": "साफ़ करना"
+      },
+      "examples": [
+        {
+          "text": "My mother cleans the house every morning.",
+          "meanings": {
+            "hi": "मेरी माँ हर सुबह घर साफ़ करती हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "routine.v.drive",
+      "type": "word",
+      "text": "drive",
+      "pos": "verb",
+      "gloss": "to control a car, auto or bus",
+      "meanings": {
+        "hi": "गाड़ी चलाना"
+      },
+      "examples": [
+        {
+          "text": "My uncle drives a taxi.",
+          "meanings": {
+            "hi": "मेरे चाचा टैक्सी चलाते हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "routine.v.catch",
+      "type": "word",
+      "text": "catch",
+      "pos": "verb",
+      "gloss": "to get on a bus or train",
+      "meanings": {
+        "hi": "(बस/ट्रेन) पकड़ना"
+      },
+      "examples": [
+        {
+          "text": "She catches the eight-fifteen train.",
+          "meanings": {
+            "hi": "वह आठ बजकर पंद्रह मिनट की ट्रेन पकड़ती है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true,
+      "soundTags": [
+        "s_endings"
+      ]
+    },
+    {
+      "id": "routine.v.wait",
+      "type": "word",
+      "text": "wait",
+      "pos": "verb",
+      "gloss": "to stay until something happens",
+      "meanings": {
+        "hi": "इंतज़ार करना"
+      },
+      "examples": [
+        {
+          "text": "He waits for the bus at the corner.",
+          "meanings": {
+            "hi": "वह नुक्कड़ पर बस का इंतज़ार करता है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "routine.v.teach",
+      "type": "word",
+      "text": "teach",
+      "pos": "verb",
+      "gloss": "to help students learn",
+      "meanings": {
+        "hi": "पढ़ाना"
+      },
+      "examples": [
+        {
+          "text": "She teaches maths at a school.",
+          "meanings": {
+            "hi": "वह एक स्कूल में गणित पढ़ाती है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "routine.v.time",
+      "type": "word",
+      "text": "time",
+      "pos": "noun",
+      "gloss": "hours and minutes, or a moment",
+      "meanings": {
+        "hi": "समय"
+      },
+      "examples": [
+        {
+          "text": "I do not have time in the morning.",
+          "meanings": {
+            "hi": "सुबह मेरे पास समय नहीं होता।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "routine.v.clock",
+      "type": "word",
+      "text": "clock",
+      "pos": "noun",
+      "gloss": "a machine that shows the time",
+      "meanings": {
+        "hi": "घड़ी (दीवार की)"
+      },
+      "examples": [
+        {
+          "text": "The clock on the wall is slow.",
+          "meanings": {
+            "hi": "दीवार की घड़ी धीमी है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "routine.v.minute",
+      "type": "word",
+      "text": "minute",
+      "pos": "noun",
+      "gloss": "sixty seconds",
+      "meanings": {
+        "hi": "मिनट"
+      },
+      "examples": [
+        {
+          "text": "The bus comes in five minutes.",
+          "meanings": {
+            "hi": "बस पाँच मिनट में आती है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "routine.v.early",
+      "type": "word",
+      "text": "early",
+      "pos": "adverb",
+      "gloss": "before the usual time",
+      "meanings": {
+        "hi": "जल्दी"
+      },
+      "examples": [
+        {
+          "text": "She comes to the office early.",
+          "meanings": {
+            "hi": "वह दफ़्तर जल्दी आती है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "routine.v.late",
+      "type": "word",
+      "text": "late",
+      "pos": "adverb",
+      "gloss": "after the usual time",
+      "meanings": {
+        "hi": "देर से"
+      },
+      "examples": [
+        {
+          "text": "The train is late today.",
+          "meanings": {
+            "hi": "ट्रेन आज देर से है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "routine.v.appointment",
+      "type": "word",
+      "text": "appointment",
+      "pos": "noun",
+      "gloss": "a fixed time to meet someone",
+      "meanings": {
+        "hi": "अपॉइंटमेंट / मिलने का तय समय"
+      },
+      "examples": [
+        {
+          "text": "I have a doctor's appointment at five.",
+          "meanings": {
+            "hi": "मेरा पाँच बजे डॉक्टर के साथ अपॉइंटमेंट है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "routine.v.weekend",
+      "type": "word",
+      "text": "weekend",
+      "pos": "noun",
+      "gloss": "Saturday and Sunday",
+      "meanings": {
+        "hi": "सप्ताहांत"
+      },
+      "examples": [
+        {
+          "text": "I visit my parents at the weekend.",
+          "meanings": {
+            "hi": "मैं सप्ताहांत में अपने माता-पिता से मिलने जाता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "routine.v.twenty",
+      "type": "word",
+      "text": "twenty",
+      "pos": "number",
+      "gloss": "the number 20",
+      "meanings": {
+        "hi": "बीस"
+      },
+      "examples": [
+        {
+          "text": "The ticket is twenty rupees.",
+          "meanings": {
+            "hi": "टिकट बीस रुपये का है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "routine.v.forty",
+      "type": "word",
+      "text": "forty",
+      "pos": "number",
+      "gloss": "the number 40",
+      "meanings": {
+        "hi": "चालीस"
+      },
+      "examples": [
+        {
+          "text": "It takes forty minutes to reach college.",
+          "meanings": {
+            "hi": "कॉलेज पहुँचने में चालीस मिनट लगते हैं।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "routine.v.sixty",
+      "type": "word",
+      "text": "sixty",
+      "pos": "number",
+      "gloss": "the number 60",
+      "meanings": {
+        "hi": "साठ"
+      },
+      "examples": [
+        {
+          "text": "The class is sixty minutes long.",
+          "meanings": {
+            "hi": "क्लास साठ मिनट की है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "routine.v.ninety",
+      "type": "word",
+      "text": "ninety",
+      "pos": "number",
+      "gloss": "the number 90",
+      "meanings": {
+        "hi": "नब्बे"
+      },
+      "examples": [
+        {
+          "text": "My grandfather is ninety years old.",
+          "meanings": {
+            "hi": "मेरे दादाजी नब्बे साल के हैं।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "routine.f.what_time_is_it",
+      "type": "phrase",
+      "text": "What time is it?",
+      "pos": "phrase",
+      "gloss": "asks for the time now",
+      "meanings": {
+        "hi": "अभी कितने बजे हैं?"
+      },
+      "examples": [
+        {
+          "text": "Excuse me, what time is it?",
+          "meanings": {
+            "hi": "माफ़ कीजिए, अभी कितने बजे हैं?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "routine.f.at_oclock",
+      "type": "phrase",
+      "text": "at six o'clock",
+      "pos": "phrase",
+      "gloss": "at exactly six on the clock",
+      "meanings": {
+        "hi": "छह बजे"
+      },
+      "examples": [
+        {
+          "text": "The class starts at six o'clock.",
+          "meanings": {
+            "hi": "क्लास छह बजे शुरू होती है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "routine.f.half_past",
+      "type": "phrase",
+      "text": "half past seven",
+      "pos": "phrase",
+      "gloss": "thirty minutes after seven",
+      "meanings": {
+        "hi": "साढ़े सात"
+      },
+      "examples": [
+        {
+          "text": "We have breakfast at half past seven.",
+          "meanings": {
+            "hi": "हम साढ़े सात बजे नाश्ता करते हैं।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "routine.f.quarter_past",
+      "type": "phrase",
+      "text": "quarter past eight",
+      "pos": "phrase",
+      "gloss": "fifteen minutes after eight",
+      "meanings": {
+        "hi": "सवा आठ"
+      },
+      "examples": [
+        {
+          "text": "The bus comes at quarter past eight.",
+          "meanings": {
+            "hi": "बस सवा आठ बजे आती है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "routine.f.quarter_to",
+      "type": "phrase",
+      "text": "quarter to nine",
+      "pos": "phrase",
+      "gloss": "fifteen minutes before nine",
+      "meanings": {
+        "hi": "पौने नौ"
+      },
+      "examples": [
+        {
+          "text": "I leave home at quarter to nine.",
+          "meanings": {
+            "hi": "मैं पौने नौ बजे घर से निकलता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "routine.f.every_day",
+      "type": "phrase",
+      "text": "every day",
+      "pos": "phrase",
+      "gloss": "on all days",
+      "meanings": {
+        "hi": "हर दिन"
+      },
+      "examples": [
+        {
+          "text": "I study English every day.",
+          "meanings": {
+            "hi": "मैं हर दिन अंग्रेज़ी पढ़ता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "routine.f.on_mondays",
+      "type": "phrase",
+      "text": "on Mondays",
+      "pos": "phrase",
+      "gloss": "on every Monday",
+      "meanings": {
+        "hi": "हर सोमवार को"
+      },
+      "examples": [
+        {
+          "text": "The market is closed on Mondays.",
+          "meanings": {
+            "hi": "बाज़ार सोमवार को बंद रहता है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "routine.f.what_time_do_you",
+      "type": "phrase",
+      "text": "What time do you wake up?",
+      "pos": "phrase",
+      "gloss": "asks about your morning habit",
+      "meanings": {
+        "hi": "आप कितने बजे जागते हैं?"
+      },
+      "examples": [
+        {
+          "text": "What time do you wake up?",
+          "meanings": {
+            "hi": "आप कितने बजे जागते हैं?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "routine.f.book_appointment",
+      "type": "phrase",
+      "text": "I want to book an appointment.",
+      "pos": "phrase",
+      "gloss": "asks for a time to see a doctor",
+      "meanings": {
+        "hi": "मैं अपॉइंटमेंट लेना चाहता हूँ।"
+      },
+      "examples": [
+        {
+          "text": "I want to book an appointment for Friday.",
+          "meanings": {
+            "hi": "मैं शुक्रवार के लिए अपॉइंटमेंट लेना चाहता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "routine.f.are_you_free",
+      "type": "phrase",
+      "text": "Are you free on Sunday?",
+      "pos": "phrase",
+      "gloss": "asks if someone has no work then",
+      "meanings": {
+        "hi": "क्या आप रविवार को फ़्री हैं?"
+      },
+      "examples": [
+        {
+          "text": "Are you free on Saturday evening?",
+          "meanings": {
+            "hi": "क्या आप शनिवार शाम को फ़्री हैं?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "routine.f.see_you_at",
+      "type": "phrase",
+      "text": "See you at five.",
+      "pos": "phrase",
+      "gloss": "says when you will meet",
+      "meanings": {
+        "hi": "पाँच बजे मिलते हैं।"
+      },
+      "examples": [
+        {
+          "text": "OK, see you at five outside the station.",
+          "meanings": {
+            "hi": "ठीक है, पाँच बजे स्टेशन के बाहर मिलते हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "routine.f.on_time",
+      "type": "phrase",
+      "text": "on time",
+      "pos": "phrase",
+      "gloss": "at the right time, not late",
+      "meanings": {
+        "hi": "समय पर"
+      },
+      "examples": [
+        {
+          "text": "The bus is always on time.",
+          "meanings": {
+            "hi": "बस हमेशा समय पर आती है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "routine.f.at_the_weekend",
+      "type": "phrase",
+      "text": "at the weekend",
+      "pos": "phrase",
+      "gloss": "on Saturday and Sunday",
+      "meanings": {
+        "hi": "सप्ताहांत में"
+      },
+      "examples": [
+        {
+          "text": "We visit our grandparents at the weekend.",
+          "meanings": {
+            "hi": "हम सप्ताहांत में अपने दादा-दादी से मिलने जाते हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    }
+  ],
+  "patterns": [
+    {
+      "id": "routine.p.present_habits",
+      "title": {
+        "en": "I / you / we / they + verb",
+        "hi": "I / you / we / they + verb"
+      },
+      "formula": "I / You / We / They + verb + (time)",
+      "explain": {
+        "en": "Use the simple verb for things you do again and again. Do not add am, is or are: I wake up at six.",
+        "hi": "जो काम बार-बार करते हैं उसके लिए सरल verb लगाइए। am, is या are न जोड़ें: I wake up at six।"
+      },
+      "examples": [
+        {
+          "text": "I wake up at six.",
+          "meanings": {
+            "hi": "मैं छह बजे जागता हूँ।"
+          }
+        },
+        {
+          "text": "We start work at nine.",
+          "meanings": {
+            "hi": "हम नौ बजे काम शुरू करते हैं।"
+          }
+        },
+        {
+          "text": "They go to the market on Sundays.",
+          "meanings": {
+            "hi": "वे रविवार को बाज़ार जाते हैं।"
+          }
+        },
+        {
+          "text": "You eat lunch at one.",
+          "meanings": {
+            "hi": "आप एक बजे दोपहर का खाना खाते हैं।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.tense_mix",
+        "gram.be_verb"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I am wake up at six.",
+          "right": "I wake up at six."
+        },
+        {
+          "wrong": "I am going to college every day.",
+          "right": "I go to college every day."
+        }
+      ]
+    },
+    {
+      "id": "routine.p.third_person_s",
+      "title": {
+        "en": "He / she / it + verb-s",
+        "hi": "He / she / it + verb-s"
+      },
+      "formula": "He / She / It + verb + s (or es)",
+      "explain": {
+        "en": "With he, she or it, add -s to the verb: starts, works. Add -es after -ch, -sh, -s and -o: watches, washes, goes. For study, say studies.",
+        "hi": "he, she, it के साथ verb में -s लगाइए: starts, works। -ch, -sh, -s, -o के बाद -es: watches, washes, goes। study का studies बनता है।"
+      },
+      "examples": [
+        {
+          "text": "She starts work at nine.",
+          "meanings": {
+            "hi": "वह नौ बजे काम शुरू करती है।"
+          }
+        },
+        {
+          "text": "He watches the news at night.",
+          "meanings": {
+            "hi": "वह रात को समाचार देखता है।"
+          }
+        },
+        {
+          "text": "My father goes to the market.",
+          "meanings": {
+            "hi": "मेरे पिता बाज़ार जाते हैं।"
+          }
+        },
+        {
+          "text": "The bus leaves at ten.",
+          "meanings": {
+            "hi": "बस दस बजे निकलती है।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.third_person_s"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "He go to college at nine.",
+          "right": "He goes to college at nine."
+        },
+        {
+          "wrong": "She watch TV at night.",
+          "right": "She watches TV at night."
+        }
+      ]
+    },
+    {
+      "id": "routine.p.does_doesnt",
+      "title": {
+        "en": "doesn't and Does + verb (no -s)",
+        "hi": "doesn't और Does + verb (-s नहीं)"
+      },
+      "formula": "He/She + doesn't + verb  |  Does he/she + verb?",
+      "explain": {
+        "en": "After doesn't and Does the verb has no -s, because doesn't or Does already shows he, she or it: He doesn't work. Does she work?",
+        "hi": "doesn't और Does के बाद verb में -s नहीं लगता: He doesn't work। Does she work?"
+      },
+      "examples": [
+        {
+          "text": "He doesn't drink tea.",
+          "meanings": {
+            "hi": "वह चाय नहीं पीता।"
+          }
+        },
+        {
+          "text": "Does she start at nine?",
+          "meanings": {
+            "hi": "क्या वह नौ बजे शुरू करती है?"
+          }
+        },
+        {
+          "text": "My mother doesn't watch TV.",
+          "meanings": {
+            "hi": "मेरी माँ टीवी नहीं देखतीं।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.third_person_s",
+        "gram.question_form"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "He doesn't works on Sunday.",
+          "right": "He doesn't work on Sunday."
+        },
+        {
+          "wrong": "Does she starts at nine?",
+          "right": "Does she start at nine?"
+        }
+      ]
+    },
+    {
+      "id": "routine.p.frequency_adverbs",
+      "title": {
+        "en": "always, usually, often, sometimes, never",
+        "hi": "always, usually, often, sometimes, never"
+      },
+      "formula": "Subject + always/usually/often/sometimes/never + verb",
+      "explain": {
+        "en": "Put always, usually, often, sometimes and never before the main verb: I usually wake up at six. After am, is and are they come after: I am always late.",
+        "hi": "always, usually, often, sometimes, never मुख्य verb से पहले लगते हैं: I usually wake up at six। am, is, are के बाद आते हैं: I am always late।"
+      },
+      "examples": [
+        {
+          "text": "I usually wake up at six.",
+          "meanings": {
+            "hi": "मैं आमतौर पर छह बजे जागता हूँ।"
+          }
+        },
+        {
+          "text": "She never eats meat.",
+          "meanings": {
+            "hi": "वह कभी माँस नहीं खाती।"
+          }
+        },
+        {
+          "text": "We are often busy on Mondays.",
+          "meanings": {
+            "hi": "हम सोमवार को अक्सर व्यस्त रहते हैं।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.word_order"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I wake up usually at six.",
+          "right": "I usually wake up at six."
+        },
+        {
+          "wrong": "I don't never drink tea.",
+          "right": "I never drink tea."
+        }
+      ]
+    },
+    {
+      "id": "routine.p.time_prepositions",
+      "title": {
+        "en": "at + time, on + day, in + morning",
+        "hi": "at + समय, on + दिन, in + सुबह"
+      },
+      "formula": "at + clock time  |  on + day  |  in + the morning/afternoon/evening",
+      "explain": {
+        "en": "Use 'at' with clock times (at six), 'on' with days (on Monday) and 'in' with parts of the day (in the evening). We say 'at night'.",
+        "hi": "घड़ी के समय के साथ 'at' (at six), दिन के साथ 'on' (on Monday), दिन के हिस्से के साथ 'in' (in the evening)। रात के लिए 'at night' कहते हैं।"
+      },
+      "examples": [
+        {
+          "text": "The class starts at nine.",
+          "meanings": {
+            "hi": "क्लास नौ बजे शुरू होती है।"
+          }
+        },
+        {
+          "text": "I rest on Sunday.",
+          "meanings": {
+            "hi": "मैं रविवार को आराम करता हूँ।"
+          }
+        },
+        {
+          "text": "We study in the evening.",
+          "meanings": {
+            "hi": "हम शाम को पढ़ते हैं।"
+          }
+        },
+        {
+          "text": "The shop is open at night.",
+          "meanings": {
+            "hi": "दुकान रात को खुली रहती है।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.prepositions"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I wake up on six o'clock.",
+          "right": "I wake up at six o'clock."
+        },
+        {
+          "wrong": "The meeting is in Monday.",
+          "right": "The meeting is on Monday."
+        }
+      ]
+    }
+  ],
+  "listening": [
+    {
+      "id": "routine.l.meena_day",
+      "title": {
+        "en": "Meena's day",
+        "hi": "मीना का दिन"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Tell me about your day, Meena."
+        },
+        {
+          "speaker": "B",
+          "text": "I wake up at six. I have breakfast at seven."
+        },
+        {
+          "speaker": "B",
+          "text": "I go to college by bus at eight."
+        },
+        {
+          "speaker": "A",
+          "text": "When do you finish?"
+        },
+        {
+          "speaker": "B",
+          "text": "At four. Then I go home and study."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "routine.l.meena_day.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "What time does Meena wake up?"
+          },
+          "options": [
+            "Five",
+            "Six",
+            "Seven"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "routine.l.meena_day.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "How does Meena go to college?"
+          },
+          "options": [
+            "By bus",
+            "By train",
+            "On foot"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "routine.l.night_shift",
+      "title": {
+        "en": "Working at night",
+        "hi": "रात की शिफ़्ट"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Do you work at night, Sanjay?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, I work at a call centre. I start at ten at night."
+        },
+        {
+          "speaker": "B",
+          "text": "I finish at six in the morning."
+        },
+        {
+          "speaker": "A",
+          "text": "And when do you sleep?"
+        },
+        {
+          "speaker": "B",
+          "text": "I usually sleep from eight to three."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "routine.l.night_shift.q1",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "When does Sanjay finish work?"
+          },
+          "options": [
+            "At six in the morning",
+            "At ten at night",
+            "At three in the afternoon"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "routine.l.night_shift.q2",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "When does he usually sleep?"
+          },
+          "options": [
+            "From eight to three",
+            "From ten to six",
+            "From three to nine"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "routine.l.clinic_call",
+      "title": {
+        "en": "Booking a clinic appointment",
+        "hi": "क्लिनिक में अपॉइंटमेंट"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Dr. Mehta's clinic. How can I help you?"
+        },
+        {
+          "speaker": "B",
+          "text": "I want to book an appointment for tomorrow."
+        },
+        {
+          "speaker": "A",
+          "text": "We have quarter past five or half past six."
+        },
+        {
+          "speaker": "B",
+          "text": "Half past six, please."
+        },
+        {
+          "speaker": "A",
+          "text": "Your name?"
+        },
+        {
+          "speaker": "B",
+          "text": "Sunil."
+        },
+        {
+          "speaker": "A",
+          "text": "OK, Sunil. Half past six tomorrow."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "routine.l.clinic_call.q1",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What time is the appointment?"
+          },
+          "options": [
+            "Quarter past five",
+            "Half past six",
+            "Quarter to seven"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "routine.l.clinic_call.q2",
+          "type": "tf",
+          "tier": "stretch",
+          "prompt": {
+            "en": "The caller takes the first time."
+          },
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "routine.l.flatmate_cooking",
+      "title": {
+        "en": "Who cooks in the flat?",
+        "hi": "फ्लैट में खाना कौन बनाता है?"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Does Rahul cook on weekdays?"
+        },
+        {
+          "speaker": "B",
+          "text": "No, he doesn't. He is always late from work."
+        },
+        {
+          "speaker": "A",
+          "text": "So who cooks?"
+        },
+        {
+          "speaker": "B",
+          "text": "Aman cooks on Monday and Tuesday. Rahul cooks at the weekend."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "routine.l.flatmate_cooking.q1",
+          "type": "tf",
+          "tier": "core",
+          "prompt": {
+            "en": "Rahul cooks on weekdays."
+          },
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "routine.l.flatmate_cooking.q2",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "Who cooks on Monday?"
+          },
+          "options": [
+            "Aman",
+            "Rahul",
+            "Nobody"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "routine.l.class_timetable",
+      "title": {
+        "en": "The Friday class",
+        "hi": "शुक्रवार की क्लास"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "What time is the class on Friday?"
+        },
+        {
+          "speaker": "B",
+          "text": "It starts at nine and finishes at quarter to eleven."
+        },
+        {
+          "speaker": "A",
+          "text": "Is it in room twenty?"
+        },
+        {
+          "speaker": "B",
+          "text": "No, it is in room forty."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "routine.l.class_timetable.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "What time does the class start?"
+          },
+          "options": [
+            "Eight",
+            "Nine",
+            "Ten"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "routine.l.class_timetable.q2",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "Which room is the class in?"
+          },
+          "options": [
+            "Room twenty",
+            "Room forty",
+            "Room sixty"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "routine.l.saturday_plan",
+      "title": {
+        "en": "A plan for Saturday",
+        "hi": "शनिवार की योजना"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Are you free on Saturday?"
+        },
+        {
+          "speaker": "B",
+          "text": "Not in the morning. I clean the house and wash clothes."
+        },
+        {
+          "speaker": "A",
+          "text": "And in the afternoon?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, I am free then."
+        },
+        {
+          "speaker": "A",
+          "text": "Good. See you at three."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "routine.l.saturday_plan.q1",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "When is B free?"
+          },
+          "options": [
+            "Saturday afternoon",
+            "Saturday morning",
+            "Sunday evening"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "routine.l.saturday_plan.q2",
+          "type": "gist",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What do they decide?"
+          },
+          "options": [
+            "To meet at three",
+            "To meet at nine",
+            "Not to meet"
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "routine.s.morning_times",
+      "tier": "support",
+      "prompt": {
+        "en": "Tell me three things you do in the morning. Say the time for each one.",
+        "hi": "सुबह आप जो तीन काम करते हैं वे बताइए। हर काम का समय भी बोलिए।"
+      },
+      "frames": [
+        "I wake up at ___.",
+        "I have breakfast at ___.",
+        "I go to ___ at ___."
+      ],
+      "targetItemIds": [
+        "routine.v.wake_up",
+        "routine.v.breakfast",
+        "routine.v.go",
+        "routine.f.at_oclock"
+      ],
+      "targetPatternIds": [
+        "routine.p.present_habits",
+        "routine.p.time_prepositions"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "routine.s.read_the_clock",
+      "tier": "support",
+      "prompt": {
+        "en": "Say these three times aloud: 6:00, 7:30 and 8:15.",
+        "hi": "ये तीन समय बोलकर बताइए: 6:00, 7:30 और 8:15।"
+      },
+      "frames": [
+        "It is six o'clock.",
+        "It is half past ___.",
+        "It is quarter past ___."
+      ],
+      "targetItemIds": [
+        "routine.f.at_oclock",
+        "routine.f.half_past",
+        "routine.f.quarter_past"
+      ],
+      "targetPatternIds": [
+        "routine.p.time_prepositions"
+      ],
+      "expectedTurns": 3,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "routine.s.my_whole_day",
+      "tier": "core",
+      "prompt": {
+        "en": "Describe your day from morning to night in six sentences. Give the time for each part.",
+        "hi": "अपना दिन सुबह से रात तक छह वाक्यों में बताइए। हर हिस्से का समय बताइए।"
+      },
+      "targetItemIds": [
+        "routine.v.get_up",
+        "routine.v.leave",
+        "routine.v.reach",
+        "routine.v.finish",
+        "routine.v.dinner",
+        "routine.v.sleep"
+      ],
+      "targetPatternIds": [
+        "routine.p.present_habits",
+        "routine.p.time_prepositions"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "routine.s.how_often",
+      "tier": "core",
+      "prompt": {
+        "en": "Tell me three things you always do, one thing you sometimes do and one thing you never do.",
+        "hi": "तीन काम बताइए जो आप हमेशा करते हैं, एक जो कभी-कभी करते हैं और एक जो कभी नहीं करते।"
+      },
+      "targetItemIds": [
+        "routine.v.always",
+        "routine.v.sometimes",
+        "routine.v.never",
+        "routine.v.usually",
+        "routine.v.often"
+      ],
+      "targetPatternIds": [
+        "routine.p.frequency_adverbs"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "routine.s.family_member_day",
+      "tier": "core",
+      "prompt": {
+        "en": "Tell me what one person in your family does every day. Use he or she with verbs that end in -s.",
+        "hi": "अपने परिवार के किसी एक व्यक्ति के रोज़ के काम बताइए। he या she के साथ -s वाले verbs इस्तेमाल कीजिए।"
+      },
+      "targetItemIds": [
+        "routine.f.every_day",
+        "routine.v.start",
+        "routine.v.watch",
+        "routine.v.go",
+        "routine.v.wash"
+      ],
+      "targetPatternIds": [
+        "routine.p.third_person_s"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": {
+        "soundTag": "s_endings",
+        "words": [
+          "starts",
+          "goes",
+          "watches"
+        ]
+      }
+    },
+    {
+      "id": "routine.s.two_people_compare",
+      "tier": "stretch",
+      "prompt": {
+        "en": "Describe the day of two people in your family and tell me one difference. Use verbs with -s and \"doesn't\".",
+        "hi": "अपने परिवार के दो लोगों का दिन बताइए और एक अंतर बताइए। -s वाले verbs और \"doesn't\" इस्तेमाल कीजिए।"
+      },
+      "targetItemIds": [
+        "routine.v.clean",
+        "routine.v.drive",
+        "routine.v.teach",
+        "routine.v.catch",
+        "routine.v.wait"
+      ],
+      "targetPatternIds": [
+        "routine.p.third_person_s",
+        "routine.p.does_doesnt"
+      ],
+      "expectedTurns": 6,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "routine.s.phone_appointment",
+      "tier": "stretch",
+      "prompt": {
+        "en": "Call a clinic. Say which day and time you want, and ask if another time is possible.",
+        "hi": "किसी क्लिनिक को फ़ोन कीजिए। बताइए कि आपको कौन-सा दिन और समय चाहिए, और पूछिए कि कोई दूसरा समय हो सकता है या नहीं।"
+      },
+      "targetItemIds": [
+        "routine.f.book_appointment",
+        "routine.v.appointment",
+        "routine.f.half_past",
+        "routine.f.quarter_to",
+        "routine.f.are_you_free"
+      ],
+      "targetPatternIds": [
+        "routine.p.time_prepositions"
+      ],
+      "expectedTurns": 6,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "routine.s.weekday_weekend",
+      "tier": "stretch",
+      "prompt": {
+        "en": "Compare your weekday with your weekend: what time you get up, what you do and who you meet.",
+        "hi": "अपने कामकाजी दिन की तुलना सप्ताहांत से कीजिए: आप कितने बजे उठते हैं, क्या करते हैं और किससे मिलते हैं।"
+      },
+      "targetItemIds": [
+        "routine.v.weekend",
+        "routine.f.at_the_weekend",
+        "routine.v.get_up",
+        "routine.v.early",
+        "routine.v.late"
+      ],
+      "targetPatternIds": [
+        "routine.p.present_habits",
+        "routine.p.frequency_adverbs",
+        "routine.p.time_prepositions"
+      ],
+      "expectedTurns": 6,
+      "pronunciationFocus": null
+    }
+  ],
+  "roleplays": [
+    {
+      "id": "routine.r.new_flatmate",
+      "title": {
+        "en": "Sharing a flat",
+        "hi": "फ्लैट साझा करना"
+      },
+      "aiRole": "a new flatmate",
+      "learnerRole": "you",
+      "situation": {
+        "en": "Your new flatmate asks about your daily routine so you can share the kitchen and the bathroom.",
+        "hi": "आपका नया फ्लैटमेट आपकी दिनचर्या पूछता है ताकि आप रसोई और बाथरूम बाँट सकें।"
+      },
+      "goalTags": [
+        "daily",
+        "study"
+      ],
+      "openingLine": "Hi! I am your new flatmate. What time do you wake up?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 5
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 6,
+          "twist": {
+            "en": "The flatmate works night shifts, so you both need to find a new time for the bathroom."
+          }
+        }
+      },
+      "objectives": [
+        "say your waking and sleeping time",
+        "use I + verb for habits",
+        "ask about their routine",
+        "agree on a time for the kitchen"
+      ]
+    },
+    {
+      "id": "routine.r.clinic_booking",
+      "title": {
+        "en": "Booking a clinic appointment",
+        "hi": "क्लिनिक में अपॉइंटमेंट लेना"
+      },
+      "aiRole": "a clinic receptionist",
+      "learnerRole": "you",
+      "situation": {
+        "en": "You phone a clinic to book an appointment for a day that suits you.",
+        "hi": "आप अपने लिए सुविधाजनक दिन पर अपॉइंटमेंट लेने के लिए क्लिनिक को फ़ोन करते हैं।"
+      },
+      "goalTags": [
+        "daily",
+        "travel"
+      ],
+      "openingLine": "Good morning, Dr. Mehta's clinic. How can I help you?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 5
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 6,
+          "twist": {
+            "en": "The time you want is full, and the receptionist offers two other times."
+          }
+        }
+      },
+      "objectives": [
+        "say you want an appointment",
+        "say a day and a time",
+        "ask for another time",
+        "repeat the booking"
+      ]
+    },
+    {
+      "id": "routine.r.new_colleague",
+      "title": {
+        "en": "Talking to a new colleague",
+        "hi": "नए सहकर्मी से बात"
+      },
+      "aiRole": "a new colleague",
+      "learnerRole": "you",
+      "situation": {
+        "en": "A new colleague asks about the working hours and the break times in your office.",
+        "hi": "एक नया सहकर्मी आपके दफ़्तर के काम के घंटे और ब्रेक का समय पूछता है।"
+      },
+      "goalTags": [
+        "work"
+      ],
+      "openingLine": "Hi, I am new here. What time does the day start?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 5
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 6,
+          "twist": {
+            "en": "The colleague asks you to change your lunch time to one thirty."
+          }
+        }
+      },
+      "objectives": [
+        "say when work starts and finishes",
+        "say when lunch is",
+        "use at with times",
+        "accept or refuse politely"
+      ]
+    },
+    {
+      "id": "routine.r.cousin_call",
+      "title": {
+        "en": "A phone call with a cousin",
+        "hi": "कज़िन से फ़ोन पर बात"
+      },
+      "aiRole": "a cousin on the phone",
+      "learnerRole": "you",
+      "situation": {
+        "en": "A cousin calls after a long time and asks what everyone in your family does every day.",
+        "hi": "बहुत दिनों बाद एक कज़िन फ़ोन करके पूछता है कि आपके परिवार में सब लोग रोज़ क्या करते हैं।"
+      },
+      "goalTags": [
+        "daily",
+        "confidence"
+      ],
+      "openingLine": "Hello! It has been a long time. What does your family do these days?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 5
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 6,
+          "twist": {
+            "en": "The cousin asks who gets up first and who sleeps last."
+          }
+        }
+      },
+      "objectives": [
+        "talk about two people with he or she",
+        "use verb-s correctly",
+        "say times",
+        "ask about their family"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "routine.x.voc-sup1",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.wake_up",
+        "routine.v.get_up",
+        "routine.v.breakfast",
+        "routine.v.lunch",
+        "routine.v.dinner"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "wake up",
+          "right": "जागना / नींद से उठना"
+        },
+        {
+          "left": "get up",
+          "right": "बिस्तर से उठना"
+        },
+        {
+          "left": "breakfast",
+          "right": "नाश्ता"
+        },
+        {
+          "left": "lunch",
+          "right": "दोपहर का खाना"
+        },
+        {
+          "left": "dinner",
+          "right": "रात का खाना"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "routine.x.voc-sup2",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.go",
+        "routine.v.come",
+        "routine.v.start",
+        "routine.v.finish",
+        "routine.v.sleep"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "go",
+          "right": "जाना"
+        },
+        {
+          "left": "come",
+          "right": "आना"
+        },
+        {
+          "left": "start",
+          "right": "शुरू करना / शुरू होना"
+        },
+        {
+          "left": "finish",
+          "right": "ख़त्म करना"
+        },
+        {
+          "left": "sleep",
+          "right": "सोना"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "routine.x.voc-sup3",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.always",
+        "routine.v.usually",
+        "routine.v.often",
+        "routine.v.sometimes",
+        "routine.v.never"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "always",
+          "right": "हमेशा"
+        },
+        {
+          "left": "usually",
+          "right": "आमतौर पर"
+        },
+        {
+          "left": "often",
+          "right": "अक्सर"
+        },
+        {
+          "left": "sometimes",
+          "right": "कभी-कभी"
+        },
+        {
+          "left": "never",
+          "right": "कभी नहीं"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "routine.x.voc-sup4",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.leave",
+        "routine.v.reach",
+        "routine.v.watch",
+        "routine.v.wash",
+        "routine.v.clean"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "leave",
+          "right": "निकलना / छोड़ना"
+        },
+        {
+          "left": "reach",
+          "right": "पहुँचना"
+        },
+        {
+          "left": "watch",
+          "right": "देखना"
+        },
+        {
+          "left": "wash",
+          "right": "धोना"
+        },
+        {
+          "left": "clean",
+          "right": "साफ़ करना"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "routine.x.voc-sup5",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.drive",
+        "routine.v.catch",
+        "routine.v.wait",
+        "routine.v.teach",
+        "routine.v.time"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "drive",
+          "right": "गाड़ी चलाना"
+        },
+        {
+          "left": "catch",
+          "right": "(बस/ट्रेन) पकड़ना"
+        },
+        {
+          "left": "wait",
+          "right": "इंतज़ार करना"
+        },
+        {
+          "left": "teach",
+          "right": "पढ़ाना"
+        },
+        {
+          "left": "time",
+          "right": "समय"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "routine.x.voc-sup6",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.clock",
+        "routine.v.minute",
+        "routine.v.early",
+        "routine.v.late",
+        "routine.v.appointment"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "clock",
+          "right": "घड़ी (दीवार की)"
+        },
+        {
+          "left": "minute",
+          "right": "मिनट"
+        },
+        {
+          "left": "early",
+          "right": "जल्दी"
+        },
+        {
+          "left": "late",
+          "right": "देर से"
+        },
+        {
+          "left": "appointment",
+          "right": "अपॉइंटमेंट / मिलने का तय समय"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "routine.x.voc-sup7",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.weekend",
+        "routine.v.twenty",
+        "routine.v.forty",
+        "routine.v.sixty",
+        "routine.v.ninety"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "weekend",
+          "right": "सप्ताहांत"
+        },
+        {
+          "left": "twenty",
+          "right": "बीस"
+        },
+        {
+          "left": "forty",
+          "right": "चालीस"
+        },
+        {
+          "left": "sixty",
+          "right": "साठ"
+        },
+        {
+          "left": "ninety",
+          "right": "नब्बे"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "routine.x.voc-sup8",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.f.what_time_is_it",
+        "routine.f.at_oclock",
+        "routine.f.half_past",
+        "routine.f.quarter_past",
+        "routine.f.quarter_to"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "What time is it?",
+          "right": "अभी कितने बजे हैं?"
+        },
+        {
+          "left": "at six o'clock",
+          "right": "छह बजे"
+        },
+        {
+          "left": "half past seven",
+          "right": "साढ़े सात"
+        },
+        {
+          "left": "quarter past eight",
+          "right": "सवा आठ"
+        },
+        {
+          "left": "quarter to nine",
+          "right": "पौने नौ"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "routine.x.voc-sup9",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.f.every_day",
+        "routine.f.on_mondays",
+        "routine.f.what_time_do_you",
+        "routine.f.book_appointment",
+        "routine.f.are_you_free"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "every day",
+          "right": "हर दिन"
+        },
+        {
+          "left": "on Mondays",
+          "right": "हर सोमवार को"
+        },
+        {
+          "left": "What time do you wake up?",
+          "right": "आप कितने बजे जागते हैं?"
+        },
+        {
+          "left": "I want to book an appointment.",
+          "right": "मैं अपॉइंटमेंट लेना चाहता हूँ।"
+        },
+        {
+          "left": "Are you free on Sunday?",
+          "right": "क्या आप रविवार को फ़्री हैं?"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "routine.x.voc-sup10",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.f.see_you_at",
+        "routine.f.on_time",
+        "routine.f.at_the_weekend"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "See you at five.",
+          "right": "पाँच बजे मिलते हैं।"
+        },
+        {
+          "left": "on time",
+          "right": "समय पर"
+        },
+        {
+          "left": "at the weekend",
+          "right": "सप्ताहांत में"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "routine.x.voc-sup11",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.get_up"
+      ],
+      "prompt": {
+        "en": "What does \"get up\" mean in Hindi?"
+      },
+      "options": [
+        "शुरू करना / शुरू होना",
+        "निकलना / छोड़ना",
+        "बिस्तर से उठना",
+        "धोना"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"get up\": to leave your bed and stand. Example: We get up early on Sundays."
+      }
+    },
+    {
+      "id": "routine.x.voc-sup12",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.sometimes"
+      ],
+      "prompt": {
+        "en": "What does \"sometimes\" mean in Hindi?"
+      },
+      "options": [
+        "हमेशा",
+        "कभी नहीं",
+        "कभी-कभी",
+        "सप्ताहांत"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"sometimes\": not always, a few times. Example: I sometimes walk to work."
+      }
+    },
+    {
+      "id": "routine.x.voc-sup13",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.clock"
+      ],
+      "prompt": {
+        "en": "What does \"clock\" mean in Hindi?"
+      },
+      "options": [
+        "समय",
+        "सप्ताहांत",
+        "घड़ी (दीवार की)",
+        "रात का खाना"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"clock\": a machine that shows the time. Example: The clock on the wall is slow."
+      }
+    },
+    {
+      "id": "routine.x.voc-sup14",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.f.half_past"
+      ],
+      "prompt": {
+        "en": "What does \"half past seven\" mean in Hindi?"
+      },
+      "options": [
+        "आप कितने बजे जागते हैं?",
+        "पाँच बजे मिलते हैं।",
+        "साढ़े सात",
+        "अभी कितने बजे हैं?"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"half past seven\": thirty minutes after seven. Example: We have breakfast at half past seven."
+      }
+    },
+    {
+      "id": "routine.x.pro-sup1",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.v.wake_up"
+      ],
+      "prompt": {
+        "en": "Say this word clearly. Listen first, then repeat."
+      },
+      "target": "wake up",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"wake up\"."
+      }
+    },
+    {
+      "id": "routine.x.pro-sup2",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.v.finish"
+      ],
+      "prompt": {
+        "en": "Say this word clearly. Listen first, then repeat."
+      },
+      "target": "finish",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"finish\"."
+      }
+    },
+    {
+      "id": "routine.x.pro-sup3",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.v.reach"
+      ],
+      "prompt": {
+        "en": "Say this word clearly. Listen first, then repeat."
+      },
+      "target": "reach",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"reach\"."
+      }
+    },
+    {
+      "id": "routine.x.pro-sup4",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.v.time"
+      ],
+      "prompt": {
+        "en": "Say this word clearly. Listen first, then repeat."
+      },
+      "target": "time",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"time\"."
+      }
+    },
+    {
+      "id": "routine.x.pro-sup5",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.v.forty"
+      ],
+      "prompt": {
+        "en": "Say this word clearly. Listen first, then repeat."
+      },
+      "target": "forty",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"forty\"."
+      }
+    },
+    {
+      "id": "routine.x.pro-sup6",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.f.every_day"
+      ],
+      "prompt": {
+        "en": "Say this phrase slowly and clearly."
+      },
+      "target": "every day",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"every day\"."
+      }
+    },
+    {
+      "id": "routine.x.lis-sup1",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "routine.v.wake_up"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "wake up",
+      "options": [
+        "wake up",
+        "sleep",
+        "watch",
+        "drive"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "You should hear: \"wake up\"."
+      }
+    },
+    {
+      "id": "routine.x.lis-sup2",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "routine.v.finish"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "finish",
+      "options": [
+        "get up",
+        "start",
+        "reach",
+        "finish"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "You should hear: \"finish\"."
+      }
+    },
+    {
+      "id": "routine.x.lis-sup3",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "routine.v.reach"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "reach",
+      "options": [
+        "watch",
+        "reach",
+        "drive",
+        "teach"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "You should hear: \"reach\"."
+      }
+    },
+    {
+      "id": "routine.x.lis-sup4",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "routine.v.time"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "time",
+      "options": [
+        "clock",
+        "time",
+        "weekend",
+        "dinner"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "You should hear: \"time\"."
+      }
+    },
+    {
+      "id": "routine.x.lis-sup5",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "routine.v.forty"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "forty",
+      "options": [
+        "forty",
+        "ninety",
+        "every day",
+        "I want to book an appointment."
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "You should hear: \"forty\"."
+      }
+    },
+    {
+      "id": "routine.x.lis-sup6",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "routine.f.every_day"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "every day",
+      "options": [
+        "half past seven",
+        "on Mondays",
+        "every day",
+        "Are you free on Sunday?"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "You should hear: \"every day\"."
+      }
+    },
+    {
+      "id": "routine.x.voc-cor1",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.wake_up",
+        "routine.v.get_up",
+        "routine.v.breakfast",
+        "routine.v.lunch",
+        "routine.v.dinner"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "wake up",
+          "right": "to stop sleeping"
+        },
+        {
+          "left": "get up",
+          "right": "to leave your bed and stand"
+        },
+        {
+          "left": "breakfast",
+          "right": "the first meal of the day"
+        },
+        {
+          "left": "lunch",
+          "right": "the meal in the middle of the day"
+        },
+        {
+          "left": "dinner",
+          "right": "the main meal in the evening"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "routine.x.voc-cor2",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.go",
+        "routine.v.come",
+        "routine.v.start",
+        "routine.v.finish",
+        "routine.v.sleep"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "go",
+          "right": "to move from one place to another"
+        },
+        {
+          "left": "come",
+          "right": "to move towards the speaker"
+        },
+        {
+          "left": "start",
+          "right": "to begin"
+        },
+        {
+          "left": "finish",
+          "right": "to come to the end of something"
+        },
+        {
+          "left": "sleep",
+          "right": "to rest with your eyes closed"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "routine.x.voc-cor3",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.always",
+        "routine.v.usually",
+        "routine.v.often",
+        "routine.v.sometimes",
+        "routine.v.never"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "always",
+          "right": "every time, on all days"
+        },
+        {
+          "left": "usually",
+          "right": "most days, in most cases"
+        },
+        {
+          "left": "often",
+          "right": "many times"
+        },
+        {
+          "left": "sometimes",
+          "right": "not always, a few times"
+        },
+        {
+          "left": "never",
+          "right": "not at any time"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "routine.x.voc-cor4",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.leave",
+        "routine.v.reach",
+        "routine.v.watch",
+        "routine.v.wash",
+        "routine.v.clean"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "leave",
+          "right": "to go away from a place"
+        },
+        {
+          "left": "reach",
+          "right": "to arrive at a place"
+        },
+        {
+          "left": "watch",
+          "right": "to look at something for some time"
+        },
+        {
+          "left": "wash",
+          "right": "to clean with water"
+        },
+        {
+          "left": "clean",
+          "right": "to make a place free of dirt"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "routine.x.voc-cor5",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.drive",
+        "routine.v.catch",
+        "routine.v.wait",
+        "routine.v.teach",
+        "routine.v.time"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "drive",
+          "right": "to control a car, auto or bus"
+        },
+        {
+          "left": "catch",
+          "right": "to get on a bus or train"
+        },
+        {
+          "left": "wait",
+          "right": "to stay until something happens"
+        },
+        {
+          "left": "teach",
+          "right": "to help students learn"
+        },
+        {
+          "left": "time",
+          "right": "hours and minutes, or a moment"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "routine.x.voc-cor6",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.clock",
+        "routine.v.minute",
+        "routine.v.early",
+        "routine.v.late",
+        "routine.v.appointment"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "clock",
+          "right": "a machine that shows the time"
+        },
+        {
+          "left": "minute",
+          "right": "sixty seconds"
+        },
+        {
+          "left": "early",
+          "right": "before the usual time"
+        },
+        {
+          "left": "late",
+          "right": "after the usual time"
+        },
+        {
+          "left": "appointment",
+          "right": "a fixed time to meet someone"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "routine.x.voc-cor7",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.weekend",
+        "routine.v.twenty",
+        "routine.v.forty",
+        "routine.v.sixty",
+        "routine.v.ninety"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "weekend",
+          "right": "Saturday and Sunday"
+        },
+        {
+          "left": "twenty",
+          "right": "the number 20"
+        },
+        {
+          "left": "forty",
+          "right": "the number 40"
+        },
+        {
+          "left": "sixty",
+          "right": "the number 60"
+        },
+        {
+          "left": "ninety",
+          "right": "the number 90"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "routine.x.voc-cor8",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.f.what_time_is_it",
+        "routine.f.at_oclock",
+        "routine.f.half_past",
+        "routine.f.quarter_past",
+        "routine.f.quarter_to"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "What time is it?",
+          "right": "asks for the time now"
+        },
+        {
+          "left": "at six o'clock",
+          "right": "at exactly six on the clock"
+        },
+        {
+          "left": "half past seven",
+          "right": "thirty minutes after seven"
+        },
+        {
+          "left": "quarter past eight",
+          "right": "fifteen minutes after eight"
+        },
+        {
+          "left": "quarter to nine",
+          "right": "fifteen minutes before nine"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "routine.x.voc-cor9",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.f.every_day",
+        "routine.f.on_mondays",
+        "routine.f.what_time_do_you",
+        "routine.f.book_appointment",
+        "routine.f.are_you_free"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "every day",
+          "right": "on all days"
+        },
+        {
+          "left": "on Mondays",
+          "right": "on every Monday"
+        },
+        {
+          "left": "What time do you wake up?",
+          "right": "asks about your morning habit"
+        },
+        {
+          "left": "I want to book an appointment.",
+          "right": "asks for a time to see a doctor"
+        },
+        {
+          "left": "Are you free on Sunday?",
+          "right": "asks if someone has no work then"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "routine.x.voc-cor10",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.f.see_you_at",
+        "routine.f.on_time",
+        "routine.f.at_the_weekend"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "See you at five.",
+          "right": "says when you will meet"
+        },
+        {
+          "left": "on time",
+          "right": "at the right time, not late"
+        },
+        {
+          "left": "at the weekend",
+          "right": "on Saturday and Sunday"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "routine.x.voc-cor11",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.lunch"
+      ],
+      "prompt": {
+        "en": "Which meaning is right for \"lunch\"?"
+      },
+      "options": [
+        "the main meal in the evening",
+        "sixty seconds",
+        "the meal in the middle of the day",
+        "the first meal of the day"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"lunch\": the meal in the middle of the day. Example: I eat lunch at the canteen."
+      }
+    },
+    {
+      "id": "routine.x.voc-cor12",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.leave"
+      ],
+      "prompt": {
+        "en": "Which meaning is right for \"leave\"?"
+      },
+      "options": [
+        "to begin",
+        "to arrive at a place",
+        "to make a place free of dirt",
+        "to go away from a place"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"leave\": to go away from a place. Example: We leave home at eight."
+      }
+    },
+    {
+      "id": "routine.x.voc-cor13",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.early"
+      ],
+      "prompt": {
+        "en": "Which meaning is right for \"early\"?"
+      },
+      "options": [
+        "not always, a few times",
+        "every time, on all days",
+        "asks for a time to see a doctor",
+        "before the usual time"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"early\": before the usual time. Example: She comes to the office early."
+      }
+    },
+    {
+      "id": "routine.x.voc-cor14",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.f.quarter_to"
+      ],
+      "prompt": {
+        "en": "Which meaning is right for \"quarter to nine\"?"
+      },
+      "options": [
+        "fifteen minutes before nine",
+        "asks for the time now",
+        "fifteen minutes after eight",
+        "asks about your morning habit"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"quarter to nine\": fifteen minutes before nine. Example: I leave home at quarter to nine."
+      }
+    },
+    {
+      "id": "routine.x.pro-cor1",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.v.lunch"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed."
+      },
+      "target": "I eat lunch at the canteen.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"lunch\"."
+      }
+    },
+    {
+      "id": "routine.x.pro-cor2",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.v.usually"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed."
+      },
+      "target": "We usually eat dinner at home.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"usually\"."
+      }
+    },
+    {
+      "id": "routine.x.pro-cor3",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.v.clean"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed."
+      },
+      "target": "My mother cleans the house every morning.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"clean\"."
+      }
+    },
+    {
+      "id": "routine.x.pro-cor4",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.v.early"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed."
+      },
+      "target": "She comes to the office early.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"early\"."
+      }
+    },
+    {
+      "id": "routine.x.pro-cor5",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.f.what_time_is_it"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed."
+      },
+      "target": "Excuse me, what time is it?",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"What time is it?\"."
+      }
+    },
+    {
+      "id": "routine.x.pro-cor6",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.f.book_appointment"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed."
+      },
+      "target": "I want to book an appointment for Friday.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"I want to book an appointment.\"."
+      }
+    },
+    {
+      "id": "routine.x.lis-cor1",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "routine.v.breakfast"
+      ],
+      "prompt": {
+        "en": "Listen and pick the sentence you hear."
+      },
+      "audio": "We have breakfast at eight.",
+      "options": [
+        "I do not have time in the morning.",
+        "I have a doctor's appointment at five.",
+        "They have dinner at nine.",
+        "We have breakfast at eight."
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "You should hear: \"We have breakfast at eight\"."
+      }
+    },
+    {
+      "id": "routine.x.lis-cor2",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "routine.v.always"
+      ],
+      "prompt": {
+        "en": "Listen and pick the sentence you hear."
+      },
+      "audio": "I always drink tea after lunch.",
+      "options": [
+        "The train is late today.",
+        "I always drink tea after lunch.",
+        "I sometimes walk to work.",
+        "I finish work at six."
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "You should hear: \"I always drink tea after lunch\"."
+      }
+    },
+    {
+      "id": "routine.x.lis-cor3",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "routine.v.wash"
+      ],
+      "prompt": {
+        "en": "Listen and pick the sentence you hear."
+      },
+      "audio": "He washes his clothes on Sunday.",
+      "options": [
+        "She teaches maths at a school.",
+        "I go to college by bus.",
+        "I finish work at six.",
+        "He washes his clothes on Sunday."
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "You should hear: \"He washes his clothes on Sunday\"."
+      }
+    },
+    {
+      "id": "routine.x.lis-cor4",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "routine.v.minute"
+      ],
+      "prompt": {
+        "en": "Listen and pick the sentence you hear."
+      },
+      "audio": "The bus comes in five minutes.",
+      "options": [
+        "The bus comes in five minutes.",
+        "The clock on the wall is slow.",
+        "We have breakfast at eight.",
+        "I do not have time in the morning."
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "You should hear: \"The bus comes in five minutes\"."
+      }
+    },
+    {
+      "id": "routine.x.lis-cor5",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "routine.v.ninety"
+      ],
+      "prompt": {
+        "en": "Listen and pick the sentence you hear."
+      },
+      "audio": "My grandfather is ninety years old.",
+      "options": [
+        "The class is sixty minutes long.",
+        "I sleep at eleven.",
+        "They often go to the market.",
+        "My grandfather is ninety years old."
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "You should hear: \"My grandfather is ninety years old\"."
+      }
+    },
+    {
+      "id": "routine.x.lis-cor6",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "routine.f.what_time_do_you"
+      ],
+      "prompt": {
+        "en": "Listen and pick the sentence you hear."
+      },
+      "audio": "What time do you wake up?",
+      "options": [
+        "The bus is always on time.",
+        "The class starts at six o'clock.",
+        "What time do you wake up?",
+        "I leave home at quarter to nine."
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "You should hear: \"What time do you wake up\"."
+      }
+    },
+    {
+      "id": "routine.x.voc-str1",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.wake_up",
+        "routine.v.get_up",
+        "routine.v.breakfast",
+        "routine.v.lunch",
+        "routine.v.dinner"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the right English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "जागना / नींद से उठना",
+          "right": "wake up"
+        },
+        {
+          "left": "बिस्तर से उठना",
+          "right": "get up"
+        },
+        {
+          "left": "नाश्ता",
+          "right": "breakfast"
+        },
+        {
+          "left": "दोपहर का खाना",
+          "right": "lunch"
+        },
+        {
+          "left": "रात का खाना",
+          "right": "dinner"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "routine.x.voc-str2",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.go",
+        "routine.v.come",
+        "routine.v.start",
+        "routine.v.finish",
+        "routine.v.sleep"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the right English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "जाना",
+          "right": "go"
+        },
+        {
+          "left": "आना",
+          "right": "come"
+        },
+        {
+          "left": "शुरू करना / शुरू होना",
+          "right": "start"
+        },
+        {
+          "left": "ख़त्म करना",
+          "right": "finish"
+        },
+        {
+          "left": "सोना",
+          "right": "sleep"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "routine.x.voc-str3",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.always",
+        "routine.v.usually",
+        "routine.v.often",
+        "routine.v.sometimes",
+        "routine.v.never"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the right English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "हमेशा",
+          "right": "always"
+        },
+        {
+          "left": "आमतौर पर",
+          "right": "usually"
+        },
+        {
+          "left": "अक्सर",
+          "right": "often"
+        },
+        {
+          "left": "कभी-कभी",
+          "right": "sometimes"
+        },
+        {
+          "left": "कभी नहीं",
+          "right": "never"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "routine.x.voc-str4",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.leave",
+        "routine.v.reach",
+        "routine.v.watch",
+        "routine.v.wash",
+        "routine.v.clean"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the right English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "निकलना / छोड़ना",
+          "right": "leave"
+        },
+        {
+          "left": "पहुँचना",
+          "right": "reach"
+        },
+        {
+          "left": "देखना",
+          "right": "watch"
+        },
+        {
+          "left": "धोना",
+          "right": "wash"
+        },
+        {
+          "left": "साफ़ करना",
+          "right": "clean"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "routine.x.voc-str5",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.drive",
+        "routine.v.catch",
+        "routine.v.wait",
+        "routine.v.teach",
+        "routine.v.time"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the right English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "गाड़ी चलाना",
+          "right": "drive"
+        },
+        {
+          "left": "(बस/ट्रेन) पकड़ना",
+          "right": "catch"
+        },
+        {
+          "left": "इंतज़ार करना",
+          "right": "wait"
+        },
+        {
+          "left": "पढ़ाना",
+          "right": "teach"
+        },
+        {
+          "left": "समय",
+          "right": "time"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "routine.x.voc-str6",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.clock",
+        "routine.v.minute",
+        "routine.v.early",
+        "routine.v.late",
+        "routine.v.appointment"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the right English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "घड़ी (दीवार की)",
+          "right": "clock"
+        },
+        {
+          "left": "मिनट",
+          "right": "minute"
+        },
+        {
+          "left": "जल्दी",
+          "right": "early"
+        },
+        {
+          "left": "देर से",
+          "right": "late"
+        },
+        {
+          "left": "अपॉइंटमेंट / मिलने का तय समय",
+          "right": "appointment"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "routine.x.voc-str7",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.weekend",
+        "routine.v.twenty",
+        "routine.v.forty",
+        "routine.v.sixty",
+        "routine.v.ninety"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the right English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "सप्ताहांत",
+          "right": "weekend"
+        },
+        {
+          "left": "बीस",
+          "right": "twenty"
+        },
+        {
+          "left": "चालीस",
+          "right": "forty"
+        },
+        {
+          "left": "साठ",
+          "right": "sixty"
+        },
+        {
+          "left": "नब्बे",
+          "right": "ninety"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "routine.x.voc-str8",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.f.what_time_is_it",
+        "routine.f.at_oclock",
+        "routine.f.half_past",
+        "routine.f.quarter_past",
+        "routine.f.quarter_to"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the right English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "अभी कितने बजे हैं?",
+          "right": "What time is it?"
+        },
+        {
+          "left": "छह बजे",
+          "right": "at six o'clock"
+        },
+        {
+          "left": "साढ़े सात",
+          "right": "half past seven"
+        },
+        {
+          "left": "सवा आठ",
+          "right": "quarter past eight"
+        },
+        {
+          "left": "पौने नौ",
+          "right": "quarter to nine"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "routine.x.voc-str9",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.f.every_day",
+        "routine.f.on_mondays",
+        "routine.f.what_time_do_you",
+        "routine.f.book_appointment",
+        "routine.f.are_you_free"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the right English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "हर दिन",
+          "right": "every day"
+        },
+        {
+          "left": "हर सोमवार को",
+          "right": "on Mondays"
+        },
+        {
+          "left": "आप कितने बजे जागते हैं?",
+          "right": "What time do you wake up?"
+        },
+        {
+          "left": "मैं अपॉइंटमेंट लेना चाहता हूँ।",
+          "right": "I want to book an appointment."
+        },
+        {
+          "left": "क्या आप रविवार को फ़्री हैं?",
+          "right": "Are you free on Sunday?"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "routine.x.voc-str10",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.f.see_you_at",
+        "routine.f.on_time",
+        "routine.f.at_the_weekend"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the right English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "पाँच बजे मिलते हैं।",
+          "right": "See you at five."
+        },
+        {
+          "left": "समय पर",
+          "right": "on time"
+        },
+        {
+          "left": "सप्ताहांत में",
+          "right": "at the weekend"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "routine.x.voc-str11",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.go"
+      ],
+      "prompt": {
+        "en": "Which word or phrase fits this meaning: to move from one place to another?"
+      },
+      "options": [
+        "clean",
+        "wait",
+        "go",
+        "get up"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"go\": to move from one place to another. Example: I go to college by bus."
+      }
+    },
+    {
+      "id": "routine.x.voc-str12",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.watch"
+      ],
+      "prompt": {
+        "en": "Which word or phrase fits this meaning: to look at something for some time?"
+      },
+      "options": [
+        "finish",
+        "watch",
+        "reach",
+        "drive"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"watch\": to look at something for some time. Example: She watches the news at night."
+      }
+    },
+    {
+      "id": "routine.x.voc-str13",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.appointment"
+      ],
+      "prompt": {
+        "en": "Which word or phrase fits this meaning: a fixed time to meet someone?"
+      },
+      "options": [
+        "time",
+        "weekend",
+        "dinner",
+        "appointment"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"appointment\": a fixed time to meet someone. Example: I have a doctor's appointment at five."
+      }
+    },
+    {
+      "id": "routine.x.voc-str14",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.f.on_mondays"
+      ],
+      "prompt": {
+        "en": "Which word or phrase fits this meaning: on every Monday?"
+      },
+      "options": [
+        "See you at five.",
+        "What time is it?",
+        "quarter past eight",
+        "on Mondays"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"on Mondays\": on every Monday. Example: The market is closed on Mondays."
+      }
+    },
+    {
+      "id": "routine.x.pro-str1",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.v.come"
+      ],
+      "prompt": {
+        "en": "Say both sentences smoothly. Keep your voice steady between them."
+      },
+      "target": "My friends come to my house on Sunday. We start work at nine.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"come\"."
+      }
+    },
+    {
+      "id": "routine.x.pro-str2",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.v.never"
+      ],
+      "prompt": {
+        "en": "Say both sentences smoothly. Keep your voice steady between them."
+      },
+      "target": "I never drink coffee at night. I always drink tea after lunch.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"never\"."
+      }
+    },
+    {
+      "id": "routine.x.pro-str3",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.v.wait"
+      ],
+      "prompt": {
+        "en": "Say both sentences smoothly. Keep your voice steady between them."
+      },
+      "target": "He waits for the bus at the corner. I sometimes walk to work.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"wait\"."
+      }
+    },
+    {
+      "id": "routine.x.pro-str4",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.v.weekend"
+      ],
+      "prompt": {
+        "en": "Say both sentences smoothly. Keep your voice steady between them."
+      },
+      "target": "I visit my parents at the weekend. I reach the office at nine.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"weekend\"."
+      }
+    },
+    {
+      "id": "routine.x.pro-str5",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.f.quarter_past"
+      ],
+      "prompt": {
+        "en": "Say both sentences smoothly. Keep your voice steady between them."
+      },
+      "target": "The bus comes at quarter past eight. My mother cleans the house every morning.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"quarter past eight\"."
+      }
+    },
+    {
+      "id": "routine.x.pro-str6",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "routine.f.on_time"
+      ],
+      "prompt": {
+        "en": "Say both sentences smoothly. Keep your voice steady between them."
+      },
+      "target": "The bus is always on time. He waits for the bus at the corner.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"on time\"."
+      }
+    },
+    {
+      "id": "routine.x.lis-str1",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "routine.v.dinner"
+      ],
+      "prompt": {
+        "en": "Listen. Which Hindi sentence has the same meaning?"
+      },
+      "audio": "They have dinner at nine.",
+      "options": [
+        "वे नौ बजे रात का खाना खाते हैं।",
+        "मैं कैंटीन में दोपहर का खाना खाता हूँ।",
+        "बस पाँच मिनट में आती है।",
+        "हम आठ बजे नाश्ता करते हैं।"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker said: They have dinner at nine."
+      }
+    },
+    {
+      "id": "routine.x.lis-str2",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "routine.v.often"
+      ],
+      "prompt": {
+        "en": "Listen. Which Hindi sentence has the same meaning?"
+      },
+      "audio": "They often go to the market.",
+      "options": [
+        "वह दफ़्तर जल्दी आती है।",
+        "हम आमतौर पर घर पर रात का खाना खाते हैं।",
+        "वे अक्सर बाज़ार जाते हैं।",
+        "मैं हर दिन छह बजे जागता हूँ।"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker said: They often go to the market."
+      }
+    },
+    {
+      "id": "routine.x.lis-str3",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "routine.v.drive"
+      ],
+      "prompt": {
+        "en": "Listen. Which Hindi sentence has the same meaning?"
+      },
+      "audio": "My uncle drives a taxi.",
+      "options": [
+        "वह आठ बजकर पंद्रह मिनट की ट्रेन पकड़ती है।",
+        "मैं हर दिन छह बजे जागता हूँ।",
+        "मेरे चाचा टैक्सी चलाते हैं।",
+        "मेरे दोस्त रविवार को मेरे घर आते हैं।"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker said: My uncle drives a taxi."
+      }
+    },
+    {
+      "id": "routine.x.lis-str4",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "routine.v.late"
+      ],
+      "prompt": {
+        "en": "Listen. Which Hindi sentence has the same meaning?"
+      },
+      "audio": "The train is late today.",
+      "options": [
+        "ट्रेन आज देर से है।",
+        "वे अक्सर बाज़ार जाते हैं।",
+        "वह दफ़्तर जल्दी आती है।",
+        "मेरे दादाजी नब्बे साल के हैं।"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker said: The train is late today."
+      }
+    },
+    {
+      "id": "routine.x.lis-str5",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "routine.f.at_oclock"
+      ],
+      "prompt": {
+        "en": "Listen. Which Hindi sentence has the same meaning?"
+      },
+      "audio": "The class starts at six o'clock.",
+      "options": [
+        "बाज़ार सोमवार को बंद रहता है।",
+        "क्या आप शनिवार शाम को फ़्री हैं?",
+        "हम सप्ताहांत में अपने दादा-दादी से मिलने जाते हैं।",
+        "क्लास छह बजे शुरू होती है।"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "The speaker said: The class starts at six o'clock."
+      }
+    },
+    {
+      "id": "routine.x.lis-str6",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "routine.f.are_you_free"
+      ],
+      "prompt": {
+        "en": "Listen. Which Hindi sentence has the same meaning?"
+      },
+      "audio": "Are you free on Saturday evening?",
+      "options": [
+        "क्लास छह बजे शुरू होती है।",
+        "मैं पौने नौ बजे घर से निकलता हूँ।",
+        "आप कितने बजे जागते हैं?",
+        "क्या आप शनिवार शाम को फ़्री हैं?"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "The speaker said: Are you free on Saturday evening?"
+      }
+    },
+    {
+      "id": "routine.x.gra-sup1",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "routine.v.wake_up"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "at",
+        "I",
+        "wake",
+        "up",
+        "six."
+      ],
+      "answer": [
+        1,
+        2,
+        3,
+        0,
+        4
+      ],
+      "explain": {
+        "en": "Correct order: I wake up at six."
+      }
+    },
+    {
+      "id": "routine.x.gra-sup2",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "routine.v.watch"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "My",
+        "watch",
+        "doesn't",
+        "TV.",
+        "mother"
+      ],
+      "answer": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "explain": {
+        "en": "Correct order: My mother doesn't watch TV."
+      }
+    },
+    {
+      "id": "routine.x.gra-sup3",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "routine.v.finish"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "I",
+        "work",
+        "finish",
+        "at",
+        "six."
+      ],
+      "answer": [
+        0,
+        2,
+        1,
+        3,
+        4
+      ],
+      "explain": {
+        "en": "Correct order: I finish work at six."
+      }
+    },
+    {
+      "id": "routine.x.gra-cor1",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [
+        "routine.v.start"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "We",
+        "nine.",
+        "work",
+        "at",
+        "start"
+      ],
+      "answer": [
+        0,
+        4,
+        2,
+        3,
+        1
+      ],
+      "explain": {
+        "en": "Correct order: We start work at nine."
+      }
+    },
+    {
+      "id": "routine.x.gra-cor2",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [
+        "routine.v.dinner"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "have",
+        "at",
+        "nine.",
+        "dinner",
+        "They"
+      ],
+      "answer": [
+        4,
+        0,
+        3,
+        1,
+        2
+      ],
+      "explain": {
+        "en": "Correct order: They have dinner at nine."
+      }
+    },
+    {
+      "id": "routine.x.gra-cor3",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [
+        "routine.v.early"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "to",
+        "the",
+        "comes",
+        "office",
+        "early.",
+        "She"
+      ],
+      "answer": [
+        5,
+        2,
+        0,
+        1,
+        3,
+        4
+      ],
+      "explain": {
+        "en": "Correct order: She comes to the office early."
+      }
+    },
+    {
+      "id": "routine.x.gra-str1",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "routine.v.go"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "Sundays.",
+        "to",
+        "go",
+        "the",
+        "They",
+        "on",
+        "market"
+      ],
+      "answer": [
+        4,
+        2,
+        1,
+        3,
+        6,
+        5,
+        0
+      ],
+      "explain": {
+        "en": "Correct order: They go to the market on Sundays."
+      }
+    },
+    {
+      "id": "routine.x.gra-str2",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "routine.v.go",
+        "routine.v.often"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "the",
+        "to",
+        "often",
+        "They",
+        "market.",
+        "go"
+      ],
+      "answer": [
+        3,
+        2,
+        5,
+        1,
+        0,
+        4
+      ],
+      "explain": {
+        "en": "Correct order: They often go to the market."
+      }
+    },
+    {
+      "id": "routine.x.gra-str3",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "routine.v.reach",
+        "routine.v.forty"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "takes",
+        "minutes",
+        "It",
+        "reach",
+        "college.",
+        "to",
+        "forty"
+      ],
+      "answer": [
+        2,
+        0,
+        6,
+        1,
+        5,
+        3,
+        4
+      ],
+      "explain": {
+        "en": "Correct order: It takes forty minutes to reach college."
+      }
+    },
+    {
+      "id": "routine.x.gra-sup4",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "routine.v.wake_up",
+        "routine.f.every_day"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I ___ at six every day.",
+      "options": [
+        "wake up",
+        "wakes up",
+        "waking up"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "After I, use the simple verb: I wake up."
+      }
+    },
+    {
+      "id": "routine.x.gra-sup5",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "She ___ work at nine.",
+      "options": [
+        "start",
+        "starts",
+        "starting"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "After she, add -s: She starts."
+      }
+    },
+    {
+      "id": "routine.x.gra-sup6",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "routine.v.lunch",
+        "routine.v.clock"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "We have lunch ___ one o'clock.",
+      "options": [
+        "at",
+        "on",
+        "in"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use 'at' with clock times."
+      }
+    },
+    {
+      "id": "routine.x.gra-sup7",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "He ___ to college by bus.",
+      "options": [
+        "go",
+        "goes",
+        "going"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "After he, add -es to go: He goes."
+      }
+    },
+    {
+      "id": "routine.x.gra-cor4",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "My father ___ the news at night.",
+      "options": [
+        "watch",
+        "watches",
+        "watching"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "After he, she or my father, add -es to watch: watches."
+      }
+    },
+    {
+      "id": "routine.x.gra-cor5",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [
+        "routine.v.never"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I ___ drink coffee at night.",
+      "options": [
+        "never",
+        "no",
+        "don't never"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'Never' goes before the verb: I never drink coffee."
+      }
+    },
+    {
+      "id": "routine.x.gra-cor6",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "The class is ___ Monday.",
+      "options": [
+        "on",
+        "at",
+        "in"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use 'on' with days."
+      }
+    },
+    {
+      "id": "routine.x.gra-cor7",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "She ___ work on Sundays.",
+      "options": [
+        "doesn't",
+        "don't",
+        "not"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use doesn't with she: She doesn't work."
+      }
+    },
+    {
+      "id": "routine.x.gra-cor8",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "We study ___ the evening.",
+      "options": [
+        "in",
+        "at",
+        "on"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use 'in' with the evening."
+      }
+    },
+    {
+      "id": "routine.x.gra-str4",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "He ___ like tea.",
+      "options": [
+        "doesn't",
+        "don't",
+        "isn't"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use doesn't with he."
+      }
+    },
+    {
+      "id": "routine.x.gra-str5",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "routine.v.start"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "___ she start work at nine?",
+      "options": [
+        "Do",
+        "Does",
+        "Is"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Use Does with he or she in questions."
+      }
+    },
+    {
+      "id": "routine.x.gra-str6",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "My brother ___ his clothes on Sunday.",
+      "options": [
+        "wash",
+        "washes",
+        "washing"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "After my brother, add -es to wash: washes."
+      }
+    },
+    {
+      "id": "routine.x.gra-str7",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "The meeting is ___ half past four.",
+      "options": [
+        "at",
+        "on",
+        "in"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use 'at' with clock times."
+      }
+    },
+    {
+      "id": "routine.x.voc-str15",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.appointment"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I have an ___ with the dentist at four.",
+      "options": [
+        "appointment",
+        "weekend",
+        "minute"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "An appointment is a fixed time to meet someone."
+      }
+    },
+    {
+      "id": "routine.x.voc-str16",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.late"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "The bus is ___ today. It comes at ten, not nine.",
+      "options": [
+        "late",
+        "early",
+        "always"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Late means after the usual time."
+      }
+    },
+    {
+      "id": "routine.x.voc-str17",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.weekend"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "Saturday and Sunday are the ___.",
+      "options": [
+        "weekend",
+        "minute",
+        "clock"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The weekend is Saturday and Sunday."
+      }
+    },
+    {
+      "id": "routine.x.voc-str18",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.sixty"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "The class is 60 minutes long. Say it: ___ minutes.",
+      "options": [
+        "sixty",
+        "ninety",
+        "forty"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "60 is sixty."
+      }
+    },
+    {
+      "id": "routine.x.voc-str19",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "routine.v.forty"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "The fare is 40 rupees. Say it: ___ rupees.",
+      "options": [
+        "forty",
+        "fourteen",
+        "fifty"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "40 is forty."
+      }
+    },
+    {
+      "id": "routine.x.gra-str8",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Which sentence is correct?"
+      },
+      "options": [
+        "He go to college at nine.",
+        "He goes to college at nine.",
+        "He going to college at nine."
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "With he, add -es to go: He goes."
+      }
+    },
+    {
+      "id": "routine.x.gra-str9",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Which sentence is correct?"
+      },
+      "options": [
+        "She doesn't works on Sunday.",
+        "She doesn't work on Sunday.",
+        "She no work on Sunday."
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "After doesn't, the verb has no -s."
+      }
+    },
+    {
+      "id": "routine.x.gra-str10",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "routine.v.wake_up",
+        "routine.v.usually"
+      ],
+      "prompt": {
+        "en": "Which sentence is correct?"
+      },
+      "options": [
+        "I wake up usually at six.",
+        "I usually wake up at six.",
+        "Usually I am wake up at six."
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'Usually' goes before the main verb."
+      }
+    }
+  ]
+}

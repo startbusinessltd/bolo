@@ -8,6 +8,7 @@ import { companionById, scenarioById } from '@/lib/data';
 import { findScenario } from '@/lib/course/path';
 import { haptic, useStore } from '@/lib/store';
 import { useT } from '@/lib/i18n';
+import { useTd } from '@/lib/dataText';
 import { HeroPhoto, LockBadge } from './parts/ExploreParts';
 
 type Difficulty = 'easy' | 'normal' | 'hard';
@@ -32,6 +33,7 @@ export default function ScenarioBrief() {
   const { id = '' } = useParams();
   const navigate = useNavigate();
   const t = useT();
+  const td = useTd();
   const s = findScenario(id) ?? scenarioById(id);
   const companion = companionById(s.companionId);
   const plan = useStore((st) => st.plan);
@@ -51,13 +53,13 @@ export default function ScenarioBrief() {
     }>
       <motion.div variants={stagger} initial="hidden" animate="show" className="pb-6">
         <div className="relative">
-        <HeroPhoto image={s.image} alt={s.title} height={290} onBack={() => goBack(navigate)}
+        <HeroPhoto image={s.image} alt={td(s.title)} height={290} onBack={() => goBack(navigate)}
           right={<span className="flex items-center gap-2">
             {showPro && <LockBadge />}
             <span className="h-8 px-3 rounded-full bg-black/55 text-violet text-[11px] font-extrabold tracking-[0.06em] uppercase inline-flex items-center whitespace-nowrap">{showPro ? '' : `${t('explore.tag.roleplay')} · `}{s.level} · {t('goal.minutes', { n: s.minutes })}</span>
           </span>}>
-          <h1 className="font-display font-extrabold text-[32px] leading-[1.05] tracking-tight">{s.title}</h1>
-          <span className="text-[15px] font-semibold text-ink/75 mt-1 flex items-center gap-1.5"><MapPin size={14} className="text-cyan" />{s.place}</span>
+          <h1 className="font-display font-extrabold text-[32px] leading-[1.05] tracking-tight">{td(s.title)}</h1>
+          <span className="text-[15px] font-semibold text-ink/75 mt-1 flex items-center gap-1.5"><MapPin size={14} className="text-cyan" />{td(s.place)}</span>
         </HeroPhoto>
         {/* covers the anti-aliased seam where the photo fade meets the page */}
         <span aria-hidden className="absolute inset-x-0 -bottom-px h-[3px] bg-bg pointer-events-none" />
@@ -68,12 +70,12 @@ export default function ScenarioBrief() {
             <span className="w-11 h-11 rounded-full grad-btn grid place-items-center shrink-0"><User size={20} /></span>
             <div className="flex-1 min-w-0">
               <div className="eyebrow !text-[11px]">{t('scenariobrief.you')}</div>
-              <div className="font-display font-bold text-[14px] leading-tight mt-0.5 line-clamp-2">{s.you}</div>
+              <div className="font-display font-bold text-[14px] leading-tight mt-0.5 line-clamp-3">{td(s.you)}</div>
             </div>
             <ArrowLeftRight size={18} className="text-dim shrink-0" aria-hidden />
             <div className="flex-1 min-w-0 text-right">
               <div className="eyebrow !text-[11px] !text-cyan">{companion.name}</div>
-              <div className="font-display font-bold text-[14px] leading-tight mt-0.5 line-clamp-2">{s.ai}</div>
+              <div className="font-display font-bold text-[14px] leading-tight mt-0.5 line-clamp-3">{td(s.ai)}</div>
             </div>
             <MiniOrb size={44} image={companion.image}>{companion.name[0]}</MiniOrb>
           </motion.div>
@@ -86,7 +88,7 @@ export default function ScenarioBrief() {
             {s.missions.map((m, i) => (
               <div key={m} className="flex items-center gap-3">
                 <span className="w-7 h-7 rounded-full grid place-items-center shrink-0 bg-cyan/10 text-cyan font-display font-bold text-[13px] tabular-nums">{i + 1}</span>
-                <span className="text-[15px] font-semibold leading-snug">{m}</span>
+                <span className="text-[15px] font-semibold leading-snug">{td(m)}</span>
               </div>
             ))}
           </motion.div>

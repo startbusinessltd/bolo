@@ -7,11 +7,11 @@ import { createPortal } from 'react-dom';
 import { useLocation, useNavigate, type NavigateFunction } from 'react-router-dom';
 import { micLevel } from '@/lib/voice';
 import { haptic, useStore } from '@/lib/store';
-import { translate, uiLangFor, type Key } from '@/lib/i18n';
+import { translate, uiLangOf, useT, type Key } from '@/lib/i18n';
 
 /** Labels for the shared chrome (Back, bottom nav) in the app language. Does not claim <html lang>: the screen around it decides that. */
 function useChromeT() {
-  const lang = uiLangFor(useStore((s) => s.explainLang));
+  const lang = useStore(uiLangOf);
   return (key: Key, params?: Record<string, string | number>) => translate(lang, key, params);
 }
 import { companionById } from '@/lib/data';
@@ -64,15 +64,15 @@ export function Screen({ children, footer, nav = false, back = false, title, rig
     <motion.main initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8, transitionEnd: { display: 'none' } }} transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
       style={{ zIndex: present ? 1 : 0, pointerEvents: present ? undefined : 'none' }} aria-hidden={present ? undefined : true} className={`absolute inset-0 flex flex-col ${className}`}>
       {(back || title || right) && (
-        <header className="flex items-center gap-2 px-4 pt-[max(14px,env(safe-area-inset-top))] pb-2 min-h-[56px] shrink-0">
+        <header className="flex items-center gap-2 pad-x pt-[var(--page-top)] pb-1 min-h-[var(--hdr-h)] shrink-0">
           {back && <IconButton label={tc('welcome.back')} onClick={() => (typeof back === 'function' ? back() : goBack(navigate))}><ChevronLeft size={22} /></IconButton>}
           <div className="flex-1 min-w-0 font-display font-semibold text-lg truncate">{title}</div>
           {right}
         </header>
       )}
       {/* With the floating nav, the content keeps 86 px + the safe area free at the bottom so nothing sits behind it. */}
-      <div className={`flex-1 min-h-0 ${scroll ? 'overflow-y-auto no-scrollbar' : 'overflow-hidden'} ${pad ? 'px-5' : ''} ${back || title || right ? '' : 'pt-[max(20px,env(safe-area-inset-top))]'} ${nav && !footer ? 'pb-[calc(96px+env(safe-area-inset-bottom))]' : ''}`}>{children}</div>
-      {footer && <div className={`shrink-0 px-5 pt-3 ${nav ? 'pb-[calc(92px+env(safe-area-inset-bottom))]' : 'pb-[max(18px,env(safe-area-inset-bottom))]'}`}>{footer}</div>}
+      <div className={`flex-1 min-h-0 ${scroll ? 'overflow-y-auto no-scrollbar' : 'overflow-hidden'} ${pad ? 'pad-x' : ''} ${back || title || right ? '' : 'pt-[max(16px,env(safe-area-inset-top))]'} ${nav && !footer ? 'pb-[calc(96px+env(safe-area-inset-bottom))]' : ''}`}>{children}</div>
+      {footer && <div className={`action-bar ${nav ? '!pb-[calc(92px+env(safe-area-inset-bottom))]' : ''}`}>{footer}</div>}
       {/* `nav` only keeps room at the bottom: the nav itself is drawn once by App, outside the page transition, so it never blinks or moves between tabs. */}
     </motion.main>
   );
@@ -116,10 +116,11 @@ export function Card({ children, className = '', onClick, glow = false, ...rest 
 
 /** Circular score / progress ring. `value` 0–100. */
 export function Ring({ value, size = 72, stroke = 7, color = 'rgb(var(--cyan))', children, label }: { value: number; size?: number; stroke?: number; color?: string; children?: ReactNode; label?: string }) {
+  const t = useT();
   const r = (size - stroke) / 2, c = 2 * Math.PI * r;
   return (
     <div className="flex flex-col items-center gap-1.5">
-      <div className="relative" style={{ width: size, height: size }} role="img" aria-label={`${label ?? 'progress'} ${Math.round(value)}%`}>
+      <div className="relative" style={{ width: size, height: size }} role="img" aria-label={`${label ?? t('common.progress')} ${Math.round(value)}%`}>
         <svg width={size} height={size} className="-rotate-90">
           <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgb(var(--line) / 0.1)" strokeWidth={stroke} />
           <motion.circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={color} strokeWidth={stroke} strokeLinecap="round" strokeDasharray={c} initial={{ strokeDashoffset: c }} animate={{ strokeDashoffset: c * (1 - Math.max(0, Math.min(100, value)) / 100) }} transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 0.15 }} />
@@ -157,11 +158,12 @@ export function Toggle({ on, onChange, label }: { on: boolean; onChange: (v: boo
 }
 
 export function Stepper({ value, onChange, min = 0, max = 99, step = 1, suffix = '' }: { value: number; onChange: (v: number) => void; min?: number; max?: number; step?: number; suffix?: string }) {
+  const t = useT();
   return (
     <div className="flex items-center gap-3">
-      <IconButton label="Decrease" onClick={() => onChange(Math.max(min, value - step))}><Minus size={18} /></IconButton>
+      <IconButton label={t('stepper.less')} onClick={() => onChange(Math.max(min, value - step))}><Minus size={18} /></IconButton>
       <div className="min-w-[72px] text-center font-display font-semibold text-xl tabular-nums">{value}{suffix}</div>
-      <IconButton label="Increase" onClick={() => onChange(Math.min(max, value + step))}><Plus size={18} /></IconButton>
+      <IconButton label={t('stepper.more')} onClick={() => onChange(Math.min(max, value + step))}><Plus size={18} /></IconButton>
     </div>
   );
 }

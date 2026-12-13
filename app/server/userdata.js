@@ -8,6 +8,7 @@ import { jsonStore } from './store.js';
 import { isMinor } from './age.js';
 import { registerRepo, isDbUnavailable } from './db/index.js';
 import { createUserdataRepo, EMPTY_DOC } from './db/repos/userdata.js';
+import { setDocReader } from './applang.js';
 
 export const MAX_BYTES = 600 * 1024;
 const TRANSCRIPT_SESSIONS = 20;                              // only the newest sessions keep their conversation text
@@ -179,6 +180,7 @@ export function cleanUserData(d) {
   const o = obj(d); const out = { v: 1 };
   if (typeof o.onboarded === 'boolean') out.onboarded = o.onboarded;
   for (const [k, n] of [['name', 60], ['learnLang', 8], ['explainLang', 8], ['companionId', 40], ['tutorVoice', 60]]) if (typeof o[k] === 'string') out[k] = text(o[k], n);
+  put(out, 'uiLang', oneOf(o.uiLang, ['en', 'hi']));               // the app screens' language (not the tutor's)
   if (o.goals !== undefined) out.goals = strs(o.goals, 12, 40);
   put(out, 'intensity', oneOf(o.intensity, [5, 10, 20]));
   put(out, 'dailyGoal', num(o.dailyGoal, 1, 180));
@@ -215,6 +217,8 @@ export function exportUserData(mobile) {
   if (repo.peek) { const d = repo.peek(mobile); return d ? structuredClone(d) : null; }
   return repo.get(mobile).then((d) => (d ? structuredClone(d) : null));
 }
+
+setDocReader(async (mobile) => (await exportUserData(mobile))?.data ?? null);     // server-written screen text follows the saved app language (applang.js)
 
 const dbDown = (res, e, what) => {
   console.error(`userdata: ${what}`, e?.code || e?.message);

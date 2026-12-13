@@ -44,6 +44,18 @@ export const ERASERS = [
   ['events', eraseEvents],         // events/YYYY-MM-DD.jsonl: raw product events, by keyed hash  (runs last of the erasers above: it also clears the analytics opt-out, so a failed delete before it keeps that choice)
 ];
 
+/**
+ * Adaptive Learning (and later areas) add their own eraser here at startup. It runs in the same pass, before 'events' (which stays last).
+ * fn(mobile) may be async; a name can be registered once (a second call with the same name replaces the first).
+ */
+export function registerEraser(name, fn) {
+  if (typeof name !== 'string' || !name || typeof fn !== 'function') throw new Error('registerEraser needs a name and a function');
+  const at = ERASERS.findIndex(([n]) => n === name);
+  if (at >= 0) { ERASERS[at] = [name, fn]; return; }
+  const events = ERASERS.findIndex(([n]) => n === 'events');
+  ERASERS.splice(events < 0 ? ERASERS.length : events, 0, [name, fn]);
+}
+
 // TEST HOOK, never active in production: with BOLO_TEST_ERASE_FAIL=<store name> and NODE_ENV not "production", that
 // eraser runs normally and then fails, the first time only (qa/v6-shutdown.mjs checks a failed deletion can be retried).
 let testFail = process.env.NODE_ENV !== 'production' ? String(process.env.BOLO_TEST_ERASE_FAIL || '') : '';

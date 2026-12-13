@@ -1,0 +1,3556 @@
+{
+  "schema": "bolo.bank/1",
+  "version": 1,
+  "lang": "en",
+  "items": [
+    {
+      "code": "A-L-001",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "GREET",
+      "difficulty": 1,
+      "variantGroup": "L-greet-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Good morning, Anita."
+        },
+        {
+          "speaker": "B",
+          "text": "Good morning, Ravi. How are you?"
+        },
+        {
+          "speaker": "A",
+          "text": "I'm fine, thank you. And you?"
+        },
+        {
+          "speaker": "B",
+          "text": "I'm fine, thanks."
+        }
+      ],
+      "speed": "slow",
+      "question": {
+        "en": "What time of day is it in the conversation?",
+        "hi": "बातचीत में दिन का कौन-सा समय है?"
+      },
+      "options": [
+        "Afternoon",
+        "Evening",
+        "Morning"
+      ],
+      "answer": 2
+    },
+    {
+      "code": "A-L-002",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "GREET",
+      "difficulty": 1,
+      "variantGroup": "L-greet-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Good morning, Anita."
+        },
+        {
+          "speaker": "B",
+          "text": "Good morning, Ravi. How are you?"
+        },
+        {
+          "speaker": "A",
+          "text": "I'm fine, thank you. And you?"
+        },
+        {
+          "speaker": "B",
+          "text": "I'm fine, thanks."
+        }
+      ],
+      "speed": "normal",
+      "question": {
+        "en": "How is Ravi?",
+        "hi": "रवि कैसा है?"
+      },
+      "options": [
+        "He is tired.",
+        "He is fine.",
+        "He is busy."
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-L-003",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "GREET",
+      "difficulty": 1,
+      "variantGroup": "L-greet-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Hello, my name is Sunil."
+        },
+        {
+          "speaker": "B",
+          "text": "Hi Sunil, I'm Meera. Nice to meet you."
+        },
+        {
+          "speaker": "A",
+          "text": "Nice to meet you too."
+        }
+      ],
+      "speed": "slow",
+      "question": {
+        "en": "What is the woman's name?",
+        "hi": "महिला का नाम क्या है?"
+      },
+      "options": [
+        "Meera",
+        "Sunil",
+        "Anita"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-L-004",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "PERSON",
+      "difficulty": 1,
+      "variantGroup": "L-person-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "What is your name?"
+        },
+        {
+          "speaker": "B",
+          "text": "My name is Kavya."
+        },
+        {
+          "speaker": "A",
+          "text": "How old are you?"
+        },
+        {
+          "speaker": "B",
+          "text": "I am twenty years old."
+        }
+      ],
+      "speed": "slow",
+      "question": {
+        "en": "How old is Kavya?",
+        "hi": "काव्या की उम्र कितनी है?"
+      },
+      "options": [
+        "12",
+        "22",
+        "20"
+      ],
+      "answer": 2
+    },
+    {
+      "code": "A-L-005",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "PERSON",
+      "difficulty": 1,
+      "variantGroup": "L-person-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "What is your name?"
+        },
+        {
+          "speaker": "B",
+          "text": "My name is Kavya."
+        },
+        {
+          "speaker": "A",
+          "text": "How old are you?"
+        },
+        {
+          "speaker": "B",
+          "text": "I am twenty years old."
+        }
+      ],
+      "speed": "normal",
+      "question": {
+        "en": "What is the first question?",
+        "hi": "पहला सवाल क्या है?"
+      },
+      "options": [
+        "How old are you?",
+        "What is your name?",
+        "Where do you live?"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-L-006",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "PERSON",
+      "difficulty": 1,
+      "variantGroup": "L-person-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Are you a student?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, I study engineering in Pune."
+        }
+      ],
+      "speed": "slow",
+      "question": {
+        "en": "Where does the speaker study?",
+        "hi": "वक्ता कहाँ पढ़ाई करता है?"
+      },
+      "options": [
+        "In Pune",
+        "In Delhi",
+        "In Patna"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-L-007",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "FAMILY",
+      "difficulty": 2,
+      "variantGroup": "L-family-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Who is that man?"
+        },
+        {
+          "speaker": "B",
+          "text": "He is my father. His name is Mohan."
+        },
+        {
+          "speaker": "A",
+          "text": "And the girl next to him?"
+        },
+        {
+          "speaker": "B",
+          "text": "She is my sister, Pooja."
+        }
+      ],
+      "speed": "slow",
+      "question": {
+        "en": "Who is Mohan?",
+        "hi": "मोहन कौन है?"
+      },
+      "options": [
+        "The speaker's brother",
+        "The speaker's teacher",
+        "The speaker's father"
+      ],
+      "answer": 2
+    },
+    {
+      "code": "A-L-008",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "FAMILY",
+      "difficulty": 2,
+      "variantGroup": "L-family-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Who is that man?"
+        },
+        {
+          "speaker": "B",
+          "text": "He is my father. His name is Mohan."
+        },
+        {
+          "speaker": "A",
+          "text": "And the girl next to him?"
+        },
+        {
+          "speaker": "B",
+          "text": "She is my sister, Pooja."
+        }
+      ],
+      "speed": "normal",
+      "question": {
+        "en": "Who is Pooja?",
+        "hi": "पूजा कौन है?"
+      },
+      "options": [
+        "The speaker's mother",
+        "The speaker's sister",
+        "The speaker's friend"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-L-009",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "FAMILY",
+      "difficulty": 2,
+      "variantGroup": "L-family-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Do you have brothers or sisters?"
+        },
+        {
+          "speaker": "B",
+          "text": "I have two brothers and one sister."
+        },
+        {
+          "speaker": "A",
+          "text": "Are they older than you?"
+        },
+        {
+          "speaker": "B",
+          "text": "My brothers are older. My sister is younger."
+        }
+      ],
+      "speed": "slow",
+      "question": {
+        "en": "How many brothers does the speaker have?",
+        "hi": "वक्ता के कितने भाई हैं?"
+      },
+      "options": [
+        "Two",
+        "One",
+        "Three"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-L-010",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "ROUTINE",
+      "difficulty": 2,
+      "variantGroup": "L-routine-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "What time do you wake up?"
+        },
+        {
+          "speaker": "B",
+          "text": "I wake up at six, and I go to college at eight."
+        },
+        {
+          "speaker": "A",
+          "text": "Do you have breakfast at home?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, I always eat breakfast at seven."
+        }
+      ],
+      "speed": "slow",
+      "question": {
+        "en": "What time does the speaker wake up?",
+        "hi": "वक्ता कितने बजे जागता है?"
+      },
+      "options": [
+        "At seven",
+        "At eight",
+        "At six"
+      ],
+      "answer": 2
+    },
+    {
+      "code": "A-L-011",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "ROUTINE",
+      "difficulty": 2,
+      "variantGroup": "L-routine-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "What time do you wake up?"
+        },
+        {
+          "speaker": "B",
+          "text": "I wake up at six, and I go to college at eight."
+        },
+        {
+          "speaker": "A",
+          "text": "Do you have breakfast at home?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, I always eat breakfast at seven."
+        }
+      ],
+      "speed": "normal",
+      "question": {
+        "en": "When does the speaker have breakfast?",
+        "hi": "वक्ता नाश्ता कब करता है?"
+      },
+      "options": [
+        "At six",
+        "At seven",
+        "At eight"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-L-012",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "ROUTINE",
+      "difficulty": 2,
+      "variantGroup": "L-routine-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Does your brother work?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, he works in a bank. He starts at nine and finishes at five."
+        }
+      ],
+      "speed": "slow",
+      "question": {
+        "en": "When does the brother finish work?",
+        "hi": "भाई काम कब खत्म करता है?"
+      },
+      "options": [
+        "At five",
+        "At nine",
+        "At six"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-L-013",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "FOOD",
+      "difficulty": 2,
+      "variantGroup": "L-food-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Good evening. What would you like?"
+        },
+        {
+          "speaker": "B",
+          "text": "A cup of tea and two samosas, please."
+        },
+        {
+          "speaker": "A",
+          "text": "Anything else?"
+        },
+        {
+          "speaker": "B",
+          "text": "No, that's all. Thank you."
+        }
+      ],
+      "speed": "slow",
+      "question": {
+        "en": "What does the customer order?",
+        "hi": "ग्राहक क्या ऑर्डर करता है?"
+      },
+      "options": [
+        "Coffee and bread",
+        "Tea and rice",
+        "Tea and samosas"
+      ],
+      "answer": 2
+    },
+    {
+      "code": "A-L-014",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "FOOD",
+      "difficulty": 2,
+      "variantGroup": "L-food-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Good evening. What would you like?"
+        },
+        {
+          "speaker": "B",
+          "text": "A cup of tea and two samosas, please."
+        },
+        {
+          "speaker": "A",
+          "text": "Anything else?"
+        },
+        {
+          "speaker": "B",
+          "text": "No, that's all. Thank you."
+        }
+      ],
+      "speed": "normal",
+      "question": {
+        "en": "How many samosas does the customer want?",
+        "hi": "ग्राहक कितने समोसे चाहता है?"
+      },
+      "options": [
+        "Three",
+        "Two",
+        "One"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-L-015",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "FOOD",
+      "difficulty": 2,
+      "variantGroup": "L-food-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Do you like spicy food?"
+        },
+        {
+          "speaker": "B",
+          "text": "No, I don't. I like sweet food, like gulab jamun."
+        }
+      ],
+      "speed": "slow",
+      "question": {
+        "en": "What kind of food does the speaker like?",
+        "hi": "वक्ता को किस तरह का खाना पसंद है?"
+      },
+      "options": [
+        "Sweet food",
+        "Spicy food",
+        "Cold food"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-L-016",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "SHOP",
+      "difficulty": 3,
+      "variantGroup": "L-shop-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "How much is this shirt?"
+        },
+        {
+          "speaker": "B",
+          "text": "It is four hundred rupees."
+        },
+        {
+          "speaker": "A",
+          "text": "That is expensive. Do you have a cheaper one?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, this blue one is two hundred and fifty rupees."
+        }
+      ],
+      "speed": "slow",
+      "question": {
+        "en": "How much is the first shirt?",
+        "hi": "पहली कमीज़ कितने की है?"
+      },
+      "options": [
+        "250 rupees",
+        "140 rupees",
+        "400 rupees"
+      ],
+      "answer": 2
+    },
+    {
+      "code": "A-L-017",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "SHOP",
+      "difficulty": 3,
+      "variantGroup": "L-shop-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "How much is this shirt?"
+        },
+        {
+          "speaker": "B",
+          "text": "It is four hundred rupees."
+        },
+        {
+          "speaker": "A",
+          "text": "That is expensive. Do you have a cheaper one?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, this blue one is two hundred and fifty rupees."
+        }
+      ],
+      "speed": "normal",
+      "question": {
+        "en": "How much is the blue shirt?",
+        "hi": "नीली कमीज़ कितने की है?"
+      },
+      "options": [
+        "400 rupees",
+        "250 rupees",
+        "150 rupees"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-L-018",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "SHOP",
+      "difficulty": 3,
+      "variantGroup": "L-shop-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "I'll take two kilos of tomatoes."
+        },
+        {
+          "speaker": "B",
+          "text": "That is sixty rupees. Cash or UPI?"
+        },
+        {
+          "speaker": "A",
+          "text": "UPI, please."
+        }
+      ],
+      "speed": "normal",
+      "question": {
+        "en": "How will the customer pay?",
+        "hi": "ग्राहक भुगतान कैसे करेगा?"
+      },
+      "options": [
+        "By UPI",
+        "By cash",
+        "By card"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-L-019",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "DIRECT",
+      "difficulty": 3,
+      "variantGroup": "L-direct-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Excuse me, where is the post office?"
+        },
+        {
+          "speaker": "B",
+          "text": "Go straight, then turn left at the bank. It is next to the bus stop."
+        }
+      ],
+      "speed": "slow",
+      "question": {
+        "en": "Where should the person turn left?",
+        "hi": "व्यक्ति को कहाँ बाएँ मुड़ना चाहिए?"
+      },
+      "options": [
+        "At the bus stop",
+        "At the school",
+        "At the bank"
+      ],
+      "answer": 2
+    },
+    {
+      "code": "A-L-020",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "DIRECT",
+      "difficulty": 3,
+      "variantGroup": "L-direct-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Excuse me, where is the post office?"
+        },
+        {
+          "speaker": "B",
+          "text": "Go straight, then turn left at the bank. It is next to the bus stop."
+        }
+      ],
+      "speed": "normal",
+      "question": {
+        "en": "Where is the post office?",
+        "hi": "डाकघर कहाँ है?"
+      },
+      "options": [
+        "Opposite the bank",
+        "Next to the bus stop",
+        "Behind the school"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-L-021",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "DIRECT",
+      "difficulty": 3,
+      "variantGroup": "L-direct-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Which platform is the Pune train?"
+        },
+        {
+          "speaker": "B",
+          "text": "Platform three. It leaves at ten past five."
+        }
+      ],
+      "speed": "normal",
+      "question": {
+        "en": "Which platform is the Pune train?",
+        "hi": "पुणे की ट्रेन किस प्लेटफ़ॉर्म पर है?"
+      },
+      "options": [
+        "Platform 3",
+        "Platform 5",
+        "Platform 10"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-L-022",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "QUESTIONS",
+      "difficulty": 3,
+      "variantGroup": "L-questions-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Where do you live?"
+        },
+        {
+          "speaker": "B",
+          "text": "I live near the station."
+        },
+        {
+          "speaker": "A",
+          "text": "Do you walk to work?"
+        },
+        {
+          "speaker": "B",
+          "text": "No, I take a bus because it is far."
+        }
+      ],
+      "speed": "slow",
+      "question": {
+        "en": "How does the speaker go to work?",
+        "hi": "वक्ता काम पर कैसे जाता है?"
+      },
+      "options": [
+        "On foot",
+        "By train",
+        "By bus"
+      ],
+      "answer": 2
+    },
+    {
+      "code": "A-L-023",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "QUESTIONS",
+      "difficulty": 3,
+      "variantGroup": "L-questions-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Where do you live?"
+        },
+        {
+          "speaker": "B",
+          "text": "I live near the station."
+        },
+        {
+          "speaker": "A",
+          "text": "Do you walk to work?"
+        },
+        {
+          "speaker": "B",
+          "text": "No, I take a bus because it is far."
+        }
+      ],
+      "speed": "normal",
+      "question": {
+        "en": "Where does the speaker live?",
+        "hi": "वक्ता कहाँ रहता है?"
+      },
+      "options": [
+        "Near the market",
+        "Near the station",
+        "Near the college"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-L-024",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "QUESTIONS",
+      "difficulty": 3,
+      "variantGroup": "L-questions-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Can you help me with this form?"
+        },
+        {
+          "speaker": "B",
+          "text": "Of course. What is your problem?"
+        },
+        {
+          "speaker": "A",
+          "text": "I don't understand the address part."
+        }
+      ],
+      "speed": "normal",
+      "question": {
+        "en": "What does the person need help with?",
+        "hi": "व्यक्ति को किस चीज़ में मदद चाहिए?"
+      },
+      "options": [
+        "A form",
+        "A ticket",
+        "A phone"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-L-025",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "HEALTH",
+      "difficulty": 4,
+      "variantGroup": "L-health-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "What is the problem?"
+        },
+        {
+          "speaker": "B",
+          "text": "I have a bad headache since yesterday, and I also have a fever."
+        },
+        {
+          "speaker": "A",
+          "text": "Take this medicine twice a day, after food, and drink a lot of water."
+        }
+      ],
+      "speed": "slow",
+      "question": {
+        "en": "How often must the patient take the medicine?",
+        "hi": "मरीज़ को दवा कितनी बार लेनी है?"
+      },
+      "options": [
+        "Once a day",
+        "Three times a day",
+        "Twice a day"
+      ],
+      "answer": 2
+    },
+    {
+      "code": "A-L-026",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "HEALTH",
+      "difficulty": 4,
+      "variantGroup": "L-health-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "What is the problem?"
+        },
+        {
+          "speaker": "B",
+          "text": "I have a bad headache since yesterday, and I also have a fever."
+        },
+        {
+          "speaker": "A",
+          "text": "Take this medicine twice a day, after food, and drink a lot of water."
+        }
+      ],
+      "speed": "normal",
+      "question": {
+        "en": "When should the patient take the medicine?",
+        "hi": "मरीज़ को दवा कब लेनी चाहिए?"
+      },
+      "options": [
+        "Before food",
+        "After food",
+        "At night only"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-L-027",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "HEALTH",
+      "difficulty": 4,
+      "variantGroup": "L-health-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "I cannot come to work today. I have a cough."
+        },
+        {
+          "speaker": "B",
+          "text": "Okay. Please see a doctor and rest. Come back on Monday."
+        }
+      ],
+      "speed": "normal",
+      "question": {
+        "en": "When must the person come back to work?",
+        "hi": "व्यक्ति को काम पर कब लौटना है?"
+      },
+      "options": [
+        "On Monday",
+        "Tomorrow",
+        "On Sunday"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-L-028",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "PAST",
+      "difficulty": 4,
+      "variantGroup": "L-past-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "What did you do on Sunday?"
+        },
+        {
+          "speaker": "B",
+          "text": "I went to my grandmother's house. We cooked lunch together, and in the evening I watched a film."
+        },
+        {
+          "speaker": "A",
+          "text": "Did you enjoy it?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, it was a lovely day."
+        }
+      ],
+      "speed": "slow",
+      "question": {
+        "en": "Where did the speaker go on Sunday?",
+        "hi": "वक्ता रविवार को कहाँ गया?"
+      },
+      "options": [
+        "To a cinema",
+        "To a market",
+        "To a grandmother's house"
+      ],
+      "answer": 2
+    },
+    {
+      "code": "A-L-029",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "PAST",
+      "difficulty": 4,
+      "variantGroup": "L-past-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "What did you do on Sunday?"
+        },
+        {
+          "speaker": "B",
+          "text": "I went to my grandmother's house. We cooked lunch together, and in the evening I watched a film."
+        },
+        {
+          "speaker": "A",
+          "text": "Did you enjoy it?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, it was a lovely day."
+        }
+      ],
+      "speed": "normal",
+      "question": {
+        "en": "What did the speaker do in the evening?",
+        "hi": "वक्ता ने शाम को क्या किया?"
+      },
+      "options": [
+        "Cooked lunch",
+        "Watched a film",
+        "Went shopping"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-L-030",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "PAST",
+      "difficulty": 4,
+      "variantGroup": "L-past-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Why were you late yesterday?"
+        },
+        {
+          "speaker": "B",
+          "text": "My bus broke down, so I walked for twenty minutes."
+        }
+      ],
+      "speed": "normal",
+      "question": {
+        "en": "Why was the speaker late?",
+        "hi": "वक्ता देर से क्यों आया?"
+      },
+      "options": [
+        "The bus broke down",
+        "The speaker woke up late",
+        "It was raining"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-L-031",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "FUTURE",
+      "difficulty": 5,
+      "variantGroup": "L-future-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Have you decided what you will do after college?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes. I'm going to work for a year to save money, and then I want to study abroad."
+        },
+        {
+          "speaker": "A",
+          "text": "That's a great plan, but it will be expensive."
+        },
+        {
+          "speaker": "B",
+          "text": "I know, so I will also apply for a scholarship."
+        }
+      ],
+      "speed": "slow",
+      "question": {
+        "en": "What will the speaker do first?",
+        "hi": "वक्ता सबसे पहले क्या करेगा?"
+      },
+      "options": [
+        "Study abroad",
+        "Start a business",
+        "Work for a year"
+      ],
+      "answer": 2
+    },
+    {
+      "code": "A-L-032",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "FUTURE",
+      "difficulty": 5,
+      "variantGroup": "L-future-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Have you decided what you will do after college?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes. I'm going to work for a year to save money, and then I want to study abroad."
+        },
+        {
+          "speaker": "A",
+          "text": "That's a great plan, but it will be expensive."
+        },
+        {
+          "speaker": "B",
+          "text": "I know, so I will also apply for a scholarship."
+        }
+      ],
+      "speed": "normal",
+      "question": {
+        "en": "Why will the speaker apply for a scholarship?",
+        "hi": "वक्ता छात्रवृत्ति के लिए आवेदन क्यों करेगा?"
+      },
+      "options": [
+        "The college is far",
+        "Studying abroad is expensive",
+        "The speaker needs a job"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-L-033",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "FUTURE",
+      "difficulty": 5,
+      "variantGroup": "L-future-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "I'm going to visit my uncle in Shimla next month. I'll leave on Friday night, so I won't come to class on Saturday."
+        }
+      ],
+      "speed": "normal",
+      "question": {
+        "en": "Why will the speaker miss class on Saturday?",
+        "hi": "वक्ता शनिवार को कक्षा में क्यों नहीं आएगा?"
+      },
+      "options": [
+        "The speaker will be travelling",
+        "The speaker is ill",
+        "The class is cancelled"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-L-034",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "WORKSTUDY",
+      "difficulty": 5,
+      "variantGroup": "L-work-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Good morning. I'm calling about the job advertisement."
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, thank you for calling. Do you have any experience in customer service?"
+        },
+        {
+          "speaker": "A",
+          "text": "I worked in a call centre for two years."
+        },
+        {
+          "speaker": "B",
+          "text": "Good. Can you come for an interview on Thursday at eleven?"
+        }
+      ],
+      "speed": "slow",
+      "question": {
+        "en": "How long did the caller work in a call centre?",
+        "hi": "फ़ोन करने वाले ने कॉल सेंटर में कितने समय काम किया?"
+      },
+      "options": [
+        "One year",
+        "Eleven years",
+        "Two years"
+      ],
+      "answer": 2
+    },
+    {
+      "code": "A-L-035",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "WORKSTUDY",
+      "difficulty": 5,
+      "variantGroup": "L-work-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Good morning. I'm calling about the job advertisement."
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, thank you for calling. Do you have any experience in customer service?"
+        },
+        {
+          "speaker": "A",
+          "text": "I worked in a call centre for two years."
+        },
+        {
+          "speaker": "B",
+          "text": "Good. Can you come for an interview on Thursday at eleven?"
+        }
+      ],
+      "speed": "normal",
+      "question": {
+        "en": "When is the interview?",
+        "hi": "इंटरव्यू कब है?"
+      },
+      "options": [
+        "Thursday at 2",
+        "Thursday at 11",
+        "Tuesday at 11"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-L-036",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "WORKSTUDY",
+      "difficulty": 5,
+      "variantGroup": "L-work-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Class announcement: tomorrow's test is moved from Tuesday to Wednesday. Please bring your ID card and a blue pen."
+        }
+      ],
+      "speed": "normal",
+      "question": {
+        "en": "What must students bring?",
+        "hi": "छात्रों को क्या लाना है?"
+      },
+      "options": [
+        "An ID card and a blue pen",
+        "A book and a ruler",
+        "A phone and a pen"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-V-001",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "GREET",
+      "difficulty": 1,
+      "variantGroup": "V-greet-a",
+      "prompt": {
+        "en": "You meet a friend in the morning. What do you say?"
+      },
+      "options": [
+        "Good night",
+        "Goodbye",
+        "Good morning"
+      ],
+      "answer": 2
+    },
+    {
+      "code": "A-V-002",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "GREET",
+      "difficulty": 1,
+      "variantGroup": "V-greet-a",
+      "prompt": {
+        "en": "You leave your friend. What do you say?"
+      },
+      "options": [
+        "Hello",
+        "Goodbye",
+        "Good morning"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-V-003",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "GREET",
+      "difficulty": 1,
+      "variantGroup": "V-greet-a",
+      "prompt": {
+        "en": "You are happy to meet a new person. What do you say?"
+      },
+      "options": [
+        "Nice to meet you",
+        "See you later",
+        "Excuse me"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-V-004",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "PERSON",
+      "difficulty": 1,
+      "variantGroup": "V-person-a",
+      "prompt": {
+        "en": "Which word is a job?"
+      },
+      "options": [
+        "happy",
+        "blue",
+        "teacher"
+      ],
+      "answer": 2
+    },
+    {
+      "code": "A-V-005",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "PERSON",
+      "difficulty": 1,
+      "variantGroup": "V-person-a",
+      "prompt": {
+        "en": "Which word is a country?"
+      },
+      "options": [
+        "Delhi",
+        "India",
+        "Monday"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-V-006",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "PERSON",
+      "difficulty": 1,
+      "variantGroup": "V-person-a",
+      "prompt": {
+        "en": "What do you call a person who studies at college?"
+      },
+      "options": [
+        "student",
+        "doctor",
+        "driver"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-V-007",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "OBJECTS",
+      "difficulty": 1,
+      "variantGroup": "V-objects-a",
+      "prompt": {
+        "en": "You write with it. What is it?"
+      },
+      "options": [
+        "chair",
+        "window",
+        "pen"
+      ],
+      "answer": 2
+    },
+    {
+      "code": "A-V-008",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "OBJECTS",
+      "difficulty": 1,
+      "variantGroup": "V-objects-a",
+      "prompt": {
+        "en": "You sit on it. What is it?"
+      },
+      "options": [
+        "bag",
+        "chair",
+        "door"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-V-009",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "OBJECTS",
+      "difficulty": 1,
+      "variantGroup": "V-objects-a",
+      "prompt": {
+        "en": "You drink water from it. What is it?"
+      },
+      "options": [
+        "glass",
+        "key",
+        "pencil"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-V-010",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "FAMILY",
+      "difficulty": 1,
+      "variantGroup": "V-family-a",
+      "prompt": {
+        "en": "Your father's wife is usually your ..."
+      },
+      "options": [
+        "sister",
+        "aunt",
+        "mother"
+      ],
+      "answer": 2
+    },
+    {
+      "code": "A-V-011",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "FAMILY",
+      "difficulty": 1,
+      "variantGroup": "V-family-a",
+      "prompt": {
+        "en": "Your father's father is your ..."
+      },
+      "options": [
+        "uncle",
+        "grandfather",
+        "brother"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-V-012",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "FAMILY",
+      "difficulty": 1,
+      "variantGroup": "V-family-a",
+      "prompt": {
+        "en": "Which word means a person who is not family, but you like them?"
+      },
+      "options": [
+        "friend",
+        "cousin",
+        "uncle"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-V-013",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "ROUTINE",
+      "difficulty": 2,
+      "variantGroup": "V-routine-a",
+      "prompt": {
+        "en": "You stop sleeping in the morning. You ___."
+      },
+      "options": [
+        "go to bed",
+        "come home",
+        "wake up"
+      ],
+      "answer": 2
+    },
+    {
+      "code": "A-V-014",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "ROUTINE",
+      "difficulty": 2,
+      "variantGroup": "V-routine-a",
+      "prompt": {
+        "en": "You eat food in the morning. You have ___."
+      },
+      "options": [
+        "dinner",
+        "breakfast",
+        "homework"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-V-015",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "ROUTINE",
+      "difficulty": 2,
+      "variantGroup": "V-routine-a",
+      "prompt": {
+        "en": "'Always' means ..."
+      },
+      "options": [
+        "every time",
+        "never",
+        "sometimes"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-V-016",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "FOOD",
+      "difficulty": 2,
+      "variantGroup": "V-food-a",
+      "prompt": {
+        "en": "Which food is a vegetable?"
+      },
+      "options": [
+        "rice",
+        "bread",
+        "potato"
+      ],
+      "answer": 2
+    },
+    {
+      "code": "A-V-017",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "FOOD",
+      "difficulty": 2,
+      "variantGroup": "V-food-a",
+      "prompt": {
+        "en": "Which drink is usually served hot?"
+      },
+      "options": [
+        "lemonade",
+        "tea",
+        "cold coffee"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-V-018",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "FOOD",
+      "difficulty": 2,
+      "variantGroup": "V-food-a",
+      "prompt": {
+        "en": "Which word describes food with a lot of chilli?"
+      },
+      "options": [
+        "spicy",
+        "sweet",
+        "cold"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-V-019",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "SHOP",
+      "difficulty": 2,
+      "variantGroup": "V-shop-a",
+      "prompt": {
+        "en": "'Cheap' means ..."
+      },
+      "options": [
+        "costing a lot",
+        "very old",
+        "not costing much"
+      ],
+      "answer": 2
+    },
+    {
+      "code": "A-V-020",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "SHOP",
+      "difficulty": 2,
+      "variantGroup": "V-shop-a",
+      "prompt": {
+        "en": "Which one is a way to pay?"
+      },
+      "options": [
+        "size",
+        "card",
+        "colour"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-V-021",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "SHOP",
+      "difficulty": 2,
+      "variantGroup": "V-shop-a",
+      "prompt": {
+        "en": "'How much is it?' asks about ..."
+      },
+      "options": [
+        "the price",
+        "the size",
+        "the colour"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-V-022",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "QUESTIONS",
+      "difficulty": 2,
+      "variantGroup": "V-questions-a",
+      "prompt": {
+        "en": "Which word asks about a place?"
+      },
+      "options": [
+        "when",
+        "who",
+        "where"
+      ],
+      "answer": 2
+    },
+    {
+      "code": "A-V-023",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "QUESTIONS",
+      "difficulty": 2,
+      "variantGroup": "V-questions-a",
+      "prompt": {
+        "en": "Which word asks about a person?"
+      },
+      "options": [
+        "what",
+        "who",
+        "why"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-V-024",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "QUESTIONS",
+      "difficulty": 2,
+      "variantGroup": "V-questions-a",
+      "prompt": {
+        "en": "Which word asks for a reason?"
+      },
+      "options": [
+        "why",
+        "how",
+        "which"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-V-025",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "DIRECT",
+      "difficulty": 3,
+      "variantGroup": "V-direct-a",
+      "prompt": {
+        "en": "It is at the end of the road. You must turn here. It is a ___."
+      },
+      "options": [
+        "platform",
+        "ticket",
+        "corner"
+      ],
+      "answer": 2
+    },
+    {
+      "code": "A-V-026",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "DIRECT",
+      "difficulty": 3,
+      "variantGroup": "V-direct-a",
+      "prompt": {
+        "en": "Which word is the opposite of 'left'?"
+      },
+      "options": [
+        "straight",
+        "right",
+        "near"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-V-027",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "DIRECT",
+      "difficulty": 3,
+      "variantGroup": "V-direct-a",
+      "prompt": {
+        "en": "A place where buses stop is a ___."
+      },
+      "options": [
+        "bus stop",
+        "hospital",
+        "market"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-V-028",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "HEALTH",
+      "difficulty": 3,
+      "variantGroup": "V-health-a",
+      "prompt": {
+        "en": "Which word means a pain in your head?"
+      },
+      "options": [
+        "cough",
+        "fever",
+        "headache"
+      ],
+      "answer": 2
+    },
+    {
+      "code": "A-V-029",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "HEALTH",
+      "difficulty": 3,
+      "variantGroup": "V-health-a",
+      "prompt": {
+        "en": "You buy medicine at a ___."
+      },
+      "options": [
+        "bank",
+        "pharmacy",
+        "station"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-V-030",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "HEALTH",
+      "difficulty": 3,
+      "variantGroup": "V-health-a",
+      "prompt": {
+        "en": "A high temperature of the body is a ___."
+      },
+      "options": [
+        "fever",
+        "bruise",
+        "cough"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-V-031",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "PAST",
+      "difficulty": 3,
+      "variantGroup": "V-past-a",
+      "prompt": {
+        "en": "Which word means 'one day before today'?"
+      },
+      "options": [
+        "tomorrow",
+        "today",
+        "yesterday"
+      ],
+      "answer": 2
+    },
+    {
+      "code": "A-V-032",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "PAST",
+      "difficulty": 3,
+      "variantGroup": "V-past-a",
+      "prompt": {
+        "en": "'Last week' means ..."
+      },
+      "options": [
+        "the next week",
+        "the week before this one",
+        "every week"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-V-033",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "PAST",
+      "difficulty": 3,
+      "variantGroup": "V-past-a",
+      "prompt": {
+        "en": "'Two days ago' talks about ..."
+      },
+      "options": [
+        "the past",
+        "the future",
+        "right now"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-V-034",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "ROUTINE",
+      "difficulty": 3,
+      "variantGroup": "V-routine-b",
+      "prompt": {
+        "en": "Which one is a day of the weekend?"
+      },
+      "options": [
+        "Monday",
+        "Thursday",
+        "Sunday"
+      ],
+      "answer": 2
+    },
+    {
+      "code": "A-V-035",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "ROUTINE",
+      "difficulty": 3,
+      "variantGroup": "V-routine-b",
+      "prompt": {
+        "en": "'Half past six' is ..."
+      },
+      "options": [
+        "6:15",
+        "6:30",
+        "5:30"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-V-036",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "ROUTINE",
+      "difficulty": 3,
+      "variantGroup": "V-routine-b",
+      "prompt": {
+        "en": "'Busy' means ..."
+      },
+      "options": [
+        "having a lot to do",
+        "very tired",
+        "very hungry"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-V-037",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "FOOD",
+      "difficulty": 4,
+      "variantGroup": "V-food-b",
+      "prompt": {
+        "en": "A 'menu' is ..."
+      },
+      "options": [
+        "a kind of rice",
+        "a person who cooks",
+        "a list of food you can order"
+      ],
+      "answer": 2
+    },
+    {
+      "code": "A-V-038",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "FOOD",
+      "difficulty": 4,
+      "variantGroup": "V-food-b",
+      "prompt": {
+        "en": "The meal is finished and you want to pay. What do you say?"
+      },
+      "options": [
+        "Is it ready?",
+        "Could I have the bill, please?",
+        "What is the soup?"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-V-039",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "FOOD",
+      "difficulty": 4,
+      "variantGroup": "V-food-b",
+      "prompt": {
+        "en": "'Vegetarian' food has no ..."
+      },
+      "options": [
+        "meat",
+        "salt",
+        "sugar"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-V-040",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "DIRECT",
+      "difficulty": 4,
+      "variantGroup": "V-direct-b",
+      "prompt": {
+        "en": "'Opposite the bank' means ..."
+      },
+      "options": [
+        "inside the bank",
+        "behind the bank",
+        "on the other side of the road from the bank"
+      ],
+      "answer": 2
+    },
+    {
+      "code": "A-V-041",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "DIRECT",
+      "difficulty": 4,
+      "variantGroup": "V-direct-b",
+      "prompt": {
+        "en": "A 'platform' is where you wait for a ___."
+      },
+      "options": [
+        "shop",
+        "train",
+        "doctor"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-V-042",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "DIRECT",
+      "difficulty": 4,
+      "variantGroup": "V-direct-b",
+      "prompt": {
+        "en": "'How long does it take?' asks about ..."
+      },
+      "options": [
+        "time",
+        "price",
+        "colour"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-V-043",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "SHOP",
+      "difficulty": 4,
+      "variantGroup": "V-shop-b",
+      "prompt": {
+        "en": "A 'discount' is ..."
+      },
+      "options": [
+        "a bigger size",
+        "a new shop",
+        "a lower price"
+      ],
+      "answer": 2
+    },
+    {
+      "code": "A-V-044",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "SHOP",
+      "difficulty": 4,
+      "variantGroup": "V-shop-b",
+      "prompt": {
+        "en": "A shirt does not fit. You want a different ___."
+      },
+      "options": [
+        "menu",
+        "size",
+        "platform"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-V-045",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "SHOP",
+      "difficulty": 4,
+      "variantGroup": "V-shop-b",
+      "prompt": {
+        "en": "'Expensive' is the opposite of ..."
+      },
+      "options": [
+        "cheap",
+        "heavy",
+        "large"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-V-046",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "FUTURE",
+      "difficulty": 5,
+      "variantGroup": "V-future-a",
+      "prompt": {
+        "en": "A 'goal' is something you ..."
+      },
+      "options": [
+        "lost yesterday",
+        "buy every day",
+        "want to achieve"
+      ],
+      "answer": 2
+    },
+    {
+      "code": "A-V-047",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "FUTURE",
+      "difficulty": 5,
+      "variantGroup": "V-future-a",
+      "prompt": {
+        "en": "'Improve' means ..."
+      },
+      "options": [
+        "become older",
+        "become better",
+        "stay the same"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-V-048",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "FUTURE",
+      "difficulty": 5,
+      "variantGroup": "V-future-a",
+      "prompt": {
+        "en": "A 'scholarship' is money that helps you ..."
+      },
+      "options": [
+        "pay for study",
+        "buy a house",
+        "book a hotel"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-V-049",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "HEALTH",
+      "difficulty": 5,
+      "variantGroup": "V-health-b",
+      "prompt": {
+        "en": "A 'prescription' tells you which ___ to take."
+      },
+      "options": [
+        "bus",
+        "number",
+        "medicine"
+      ],
+      "answer": 2
+    },
+    {
+      "code": "A-V-050",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "HEALTH",
+      "difficulty": 5,
+      "variantGroup": "V-health-b",
+      "prompt": {
+        "en": "If you are 'allergic' to peanuts, peanuts ..."
+      },
+      "options": [
+        "make you strong",
+        "make you ill",
+        "make you sleepy"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-V-051",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "HEALTH",
+      "difficulty": 5,
+      "variantGroup": "V-health-b",
+      "prompt": {
+        "en": "'Dizzy' means you feel ..."
+      },
+      "options": [
+        "as if everything is turning",
+        "very hungry",
+        "very cold"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-V-052",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "WORKSTUDY",
+      "difficulty": 5,
+      "variantGroup": "V-work-a",
+      "prompt": {
+        "en": "A 'deadline' is ..."
+      },
+      "options": [
+        "a long meeting",
+        "a kind of boss",
+        "the last time to finish something"
+      ],
+      "answer": 2
+    },
+    {
+      "code": "A-V-053",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "WORKSTUDY",
+      "difficulty": 5,
+      "variantGroup": "V-work-a",
+      "prompt": {
+        "en": "'Experience' at work means ..."
+      },
+      "options": [
+        "a day off",
+        "what you learned by doing a job",
+        "a salary"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-V-054",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "WORKSTUDY",
+      "difficulty": 5,
+      "variantGroup": "V-work-a",
+      "prompt": {
+        "en": "To 'apply' for a job means to ..."
+      },
+      "options": [
+        "ask formally to get it",
+        "give it to a friend",
+        "stop doing it"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-G-001",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "PERSON",
+      "difficulty": 1,
+      "variantGroup": "G-be-a",
+      "stem": "I ___ a student.",
+      "options": [
+        "is",
+        "are",
+        "am"
+      ],
+      "answer": 2,
+      "errorKey": "gram.be_verb"
+    },
+    {
+      "code": "A-G-002",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "PERSON",
+      "difficulty": 1,
+      "variantGroup": "G-be-a",
+      "stem": "She ___ my sister.",
+      "options": [
+        "am",
+        "is",
+        "are"
+      ],
+      "answer": 1,
+      "errorKey": "gram.be_verb"
+    },
+    {
+      "code": "A-G-003",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "PERSON",
+      "difficulty": 1,
+      "variantGroup": "G-be-a",
+      "stem": "They ___ from Kerala.",
+      "options": [
+        "are",
+        "is",
+        "am"
+      ],
+      "answer": 0,
+      "errorKey": "gram.be_verb"
+    },
+    {
+      "code": "A-G-004",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "OBJECTS",
+      "difficulty": 1,
+      "variantGroup": "G-article-a",
+      "stem": "This is ___ apple.",
+      "options": [
+        "a",
+        "some",
+        "an"
+      ],
+      "answer": 2,
+      "errorKey": "gram.articles"
+    },
+    {
+      "code": "A-G-005",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "OBJECTS",
+      "difficulty": 1,
+      "variantGroup": "G-article-a",
+      "stem": "She has ___ umbrella.",
+      "options": [
+        "a",
+        "an",
+        "some"
+      ],
+      "answer": 1,
+      "errorKey": "gram.articles"
+    },
+    {
+      "code": "A-G-006",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "OBJECTS",
+      "difficulty": 1,
+      "variantGroup": "G-article-a",
+      "stem": "I have ___ bag.",
+      "options": [
+        "a",
+        "an",
+        "some"
+      ],
+      "answer": 0,
+      "errorKey": "gram.articles"
+    },
+    {
+      "code": "A-G-007",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "FAMILY",
+      "difficulty": 1,
+      "variantGroup": "G-poss-a",
+      "stem": "This is Ravi. ___ sister is a doctor.",
+      "options": [
+        "He",
+        "Him",
+        "His"
+      ],
+      "answer": 2
+    },
+    {
+      "code": "A-G-008",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "FAMILY",
+      "difficulty": 1,
+      "variantGroup": "G-poss-a",
+      "stem": "This is Meena. ___ brother is a student.",
+      "options": [
+        "She",
+        "Her",
+        "Hers"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-G-009",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "FAMILY",
+      "difficulty": 1,
+      "variantGroup": "G-poss-a",
+      "stem": "We love ___ grandmother.",
+      "options": [
+        "our",
+        "we",
+        "us"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-G-010",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "GREET",
+      "difficulty": 1,
+      "variantGroup": "G-greet-a",
+      "stem": "My name ___ Asha.",
+      "options": [
+        "am",
+        "are",
+        "is"
+      ],
+      "answer": 2,
+      "errorKey": "gram.be_verb"
+    },
+    {
+      "code": "A-G-011",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "GREET",
+      "difficulty": 1,
+      "variantGroup": "G-greet-a",
+      "stem": "Hello! I ___ Rohan.",
+      "options": [
+        "is",
+        "am",
+        "are"
+      ],
+      "answer": 1,
+      "errorKey": "gram.be_verb"
+    },
+    {
+      "code": "A-G-012",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "GREET",
+      "difficulty": 1,
+      "variantGroup": "G-greet-a",
+      "stem": "Good morning. How ___ you?",
+      "options": [
+        "are",
+        "is",
+        "am"
+      ],
+      "answer": 0,
+      "errorKey": "gram.be_verb"
+    },
+    {
+      "code": "A-G-013",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "SENTENCE",
+      "difficulty": 2,
+      "variantGroup": "G-order-a",
+      "stem": "I ___ tea in the morning.",
+      "options": [
+        "drink always",
+        "drinking always",
+        "always drink"
+      ],
+      "answer": 2,
+      "errorKey": "gram.word_order"
+    },
+    {
+      "code": "A-G-014",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "SENTENCE",
+      "difficulty": 2,
+      "variantGroup": "G-order-a",
+      "stem": "She ___ late.",
+      "options": [
+        "comes never",
+        "never comes",
+        "never come"
+      ],
+      "answer": 1,
+      "errorKey": "gram.word_order"
+    },
+    {
+      "code": "A-G-015",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "SENTENCE",
+      "difficulty": 2,
+      "variantGroup": "G-order-a",
+      "stem": "They ___ football on Sundays.",
+      "options": [
+        "often play",
+        "play often",
+        "often plays"
+      ],
+      "answer": 0,
+      "errorKey": "gram.word_order"
+    },
+    {
+      "code": "A-G-016",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "ROUTINE",
+      "difficulty": 2,
+      "variantGroup": "G-third-a",
+      "stem": "He ___ to college by bus.",
+      "options": [
+        "go",
+        "going",
+        "goes"
+      ],
+      "answer": 2,
+      "errorKey": "gram.third_person_s"
+    },
+    {
+      "code": "A-G-017",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "ROUTINE",
+      "difficulty": 2,
+      "variantGroup": "G-third-a",
+      "stem": "My mother ___ at six.",
+      "options": [
+        "wake up",
+        "wakes up",
+        "waking up"
+      ],
+      "answer": 1,
+      "errorKey": "gram.third_person_s"
+    },
+    {
+      "code": "A-G-018",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "ROUTINE",
+      "difficulty": 2,
+      "variantGroup": "G-third-a",
+      "stem": "She ___ tea every morning.",
+      "options": [
+        "drinks",
+        "drink",
+        "drinking"
+      ],
+      "answer": 0,
+      "errorKey": "gram.third_person_s"
+    },
+    {
+      "code": "A-G-019",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "OBJECTS",
+      "difficulty": 2,
+      "variantGroup": "G-there-a",
+      "stem": "There ___ two chairs in the room.",
+      "options": [
+        "is",
+        "am",
+        "are"
+      ],
+      "answer": 2,
+      "errorKey": "gram.be_verb"
+    },
+    {
+      "code": "A-G-020",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "OBJECTS",
+      "difficulty": 2,
+      "variantGroup": "G-there-a",
+      "stem": "There ___ a fan in the room.",
+      "options": [
+        "are",
+        "is",
+        "am"
+      ],
+      "answer": 1,
+      "errorKey": "gram.be_verb"
+    },
+    {
+      "code": "A-G-021",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "OBJECTS",
+      "difficulty": 2,
+      "variantGroup": "G-there-a",
+      "stem": "There ___ many books on the table.",
+      "options": [
+        "are",
+        "is",
+        "be"
+      ],
+      "answer": 0,
+      "errorKey": "gram.be_verb"
+    },
+    {
+      "code": "A-G-022",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "QUESTIONS",
+      "difficulty": 2,
+      "variantGroup": "G-question-a",
+      "stem": "___ you like tea?",
+      "options": [
+        "Does",
+        "Are",
+        "Do"
+      ],
+      "answer": 2,
+      "errorKey": "gram.question_form"
+    },
+    {
+      "code": "A-G-023",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "QUESTIONS",
+      "difficulty": 2,
+      "variantGroup": "G-question-a",
+      "stem": "___ she live in Delhi?",
+      "options": [
+        "Do",
+        "Does",
+        "Is"
+      ],
+      "answer": 1,
+      "errorKey": "gram.question_form"
+    },
+    {
+      "code": "A-G-024",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "QUESTIONS",
+      "difficulty": 2,
+      "variantGroup": "G-question-a",
+      "stem": "Where ___ you work?",
+      "options": [
+        "do",
+        "does",
+        "are"
+      ],
+      "answer": 0,
+      "errorKey": "gram.question_form"
+    },
+    {
+      "code": "A-G-025",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "DIRECT",
+      "difficulty": 3,
+      "variantGroup": "G-prep-a",
+      "stem": "Turn left ___ the traffic light.",
+      "options": [
+        "in",
+        "on",
+        "at"
+      ],
+      "answer": 2,
+      "errorKey": "gram.prepositions"
+    },
+    {
+      "code": "A-G-026",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "DIRECT",
+      "difficulty": 3,
+      "variantGroup": "G-prep-a",
+      "stem": "The temple is ___ front of the school.",
+      "options": [
+        "at",
+        "in",
+        "on"
+      ],
+      "answer": 1,
+      "errorKey": "gram.prepositions"
+    },
+    {
+      "code": "A-G-027",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "DIRECT",
+      "difficulty": 3,
+      "variantGroup": "G-prep-a",
+      "stem": "The pharmacy is ___ the bank and the bakery.",
+      "options": [
+        "between",
+        "among",
+        "inside"
+      ],
+      "answer": 0,
+      "errorKey": "gram.prepositions"
+    },
+    {
+      "code": "A-G-028",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "ROUTINE",
+      "difficulty": 3,
+      "variantGroup": "G-timeprep-a",
+      "stem": "I wake up ___ six o'clock.",
+      "options": [
+        "in",
+        "on",
+        "at"
+      ],
+      "answer": 2,
+      "errorKey": "gram.prepositions"
+    },
+    {
+      "code": "A-G-029",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "ROUTINE",
+      "difficulty": 3,
+      "variantGroup": "G-timeprep-a",
+      "stem": "We have a class ___ Monday.",
+      "options": [
+        "at",
+        "on",
+        "in"
+      ],
+      "answer": 1,
+      "errorKey": "gram.prepositions"
+    },
+    {
+      "code": "A-G-030",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "ROUTINE",
+      "difficulty": 3,
+      "variantGroup": "G-timeprep-a",
+      "stem": "He studies ___ the evening.",
+      "options": [
+        "in",
+        "at",
+        "on"
+      ],
+      "answer": 0,
+      "errorKey": "gram.prepositions"
+    },
+    {
+      "code": "A-G-031",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "FOOD",
+      "difficulty": 3,
+      "variantGroup": "G-some-a",
+      "stem": "I'd like ___ water, please.",
+      "options": [
+        "an",
+        "many",
+        "some"
+      ],
+      "answer": 2
+    },
+    {
+      "code": "A-G-032",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "FOOD",
+      "difficulty": 3,
+      "variantGroup": "G-some-a",
+      "stem": "Do you have ___ milk?",
+      "options": [
+        "an",
+        "any",
+        "many"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-G-033",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "FOOD",
+      "difficulty": 3,
+      "variantGroup": "G-some-a",
+      "stem": "Would you like ___ tea?",
+      "options": [
+        "some",
+        "a few",
+        "many"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-G-034",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "SHOP",
+      "difficulty": 3,
+      "variantGroup": "G-howmuch-a",
+      "stem": "How ___ is this shirt?",
+      "options": [
+        "many",
+        "more",
+        "much"
+      ],
+      "answer": 2
+    },
+    {
+      "code": "A-G-035",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "SHOP",
+      "difficulty": 3,
+      "variantGroup": "G-howmuch-a",
+      "stem": "How ___ people are in the shop?",
+      "options": [
+        "much",
+        "many",
+        "more"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-G-036",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "SHOP",
+      "difficulty": 3,
+      "variantGroup": "G-howmuch-a",
+      "stem": "How ___ does the ticket cost?",
+      "options": [
+        "much",
+        "many",
+        "long"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-G-037",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "PAST",
+      "difficulty": 4,
+      "variantGroup": "G-past-a",
+      "stem": "Yesterday I ___ to the market.",
+      "options": [
+        "go",
+        "gone",
+        "went"
+      ],
+      "answer": 2,
+      "errorKey": "gram.past_simple"
+    },
+    {
+      "code": "A-G-038",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "PAST",
+      "difficulty": 4,
+      "variantGroup": "G-past-a",
+      "stem": "She ___ a film last night.",
+      "options": [
+        "watch",
+        "watched",
+        "watching"
+      ],
+      "answer": 1,
+      "errorKey": "gram.past_simple"
+    },
+    {
+      "code": "A-G-039",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "PAST",
+      "difficulty": 4,
+      "variantGroup": "G-past-a",
+      "stem": "We ___ dinner at eight yesterday.",
+      "options": [
+        "ate",
+        "eat",
+        "eaten"
+      ],
+      "answer": 0,
+      "errorKey": "gram.past_simple"
+    },
+    {
+      "code": "A-G-040",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "PAST",
+      "difficulty": 4,
+      "variantGroup": "G-did-a",
+      "stem": "___ you go to college yesterday?",
+      "options": [
+        "Do",
+        "Were",
+        "Did"
+      ],
+      "answer": 2,
+      "errorKey": "gram.question_form"
+    },
+    {
+      "code": "A-G-041",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "PAST",
+      "difficulty": 4,
+      "variantGroup": "G-did-a",
+      "stem": "What ___ you eat for lunch?",
+      "options": [
+        "do",
+        "did",
+        "does"
+      ],
+      "answer": 1,
+      "errorKey": "gram.question_form"
+    },
+    {
+      "code": "A-G-042",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "PAST",
+      "difficulty": 4,
+      "variantGroup": "G-did-a",
+      "stem": "Did she ___ the bus?",
+      "options": [
+        "take",
+        "took",
+        "taken"
+      ],
+      "answer": 0,
+      "errorKey": "gram.question_form"
+    },
+    {
+      "code": "A-G-043",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "FUTURE",
+      "difficulty": 4,
+      "variantGroup": "G-goingto-a",
+      "stem": "Tomorrow I ___ visit my aunt.",
+      "options": [
+        "going to",
+        "am go to",
+        "am going to"
+      ],
+      "answer": 2,
+      "errorKey": "gram.be_verb"
+    },
+    {
+      "code": "A-G-044",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "FUTURE",
+      "difficulty": 4,
+      "variantGroup": "G-goingto-a",
+      "stem": "They ___ move to Pune next month.",
+      "options": [
+        "is going to",
+        "are going to",
+        "going to"
+      ],
+      "answer": 1,
+      "errorKey": "gram.be_verb"
+    },
+    {
+      "code": "A-G-045",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "FUTURE",
+      "difficulty": 4,
+      "variantGroup": "G-goingto-a",
+      "stem": "She ___ travel to Goa in December.",
+      "options": [
+        "is going to",
+        "are going to",
+        "going to"
+      ],
+      "answer": 0,
+      "errorKey": "gram.be_verb"
+    },
+    {
+      "code": "A-G-046",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "HEALTH",
+      "difficulty": 5,
+      "variantGroup": "G-modal-a",
+      "stem": "You have a fever. You ___ rest at home.",
+      "options": [
+        "should to",
+        "must to",
+        "should"
+      ],
+      "answer": 2,
+      "errorKey": "gram.modal"
+    },
+    {
+      "code": "A-G-047",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "HEALTH",
+      "difficulty": 5,
+      "variantGroup": "G-modal-a",
+      "stem": "You ___ drink cold water when you have a cough.",
+      "options": [
+        "should to",
+        "shouldn't",
+        "not should"
+      ],
+      "answer": 1,
+      "errorKey": "gram.modal"
+    },
+    {
+      "code": "A-G-048",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "HEALTH",
+      "difficulty": 5,
+      "variantGroup": "G-modal-a",
+      "stem": "I have a headache, so I ___ go to work today.",
+      "options": [
+        "can't",
+        "can't to",
+        "not can"
+      ],
+      "answer": 0,
+      "errorKey": "gram.modal"
+    },
+    {
+      "code": "A-G-049",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "PAST",
+      "difficulty": 5,
+      "variantGroup": "G-tense-a",
+      "stem": "I ___ in Pune for five years before I moved to Delhi.",
+      "options": [
+        "live",
+        "am living",
+        "lived"
+      ],
+      "answer": 2,
+      "errorKey": "gram.tense_mix"
+    },
+    {
+      "code": "A-G-050",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "PAST",
+      "difficulty": 5,
+      "variantGroup": "G-tense-a",
+      "stem": "When I ___ home, my mother was cooking.",
+      "options": [
+        "arrive",
+        "arrived",
+        "am arriving"
+      ],
+      "answer": 1,
+      "errorKey": "gram.tense_mix"
+    },
+    {
+      "code": "A-G-051",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "PAST",
+      "difficulty": 5,
+      "variantGroup": "G-tense-a",
+      "stem": "She ___ a letter when the phone rang.",
+      "options": [
+        "was writing",
+        "writes",
+        "has write"
+      ],
+      "answer": 0,
+      "errorKey": "gram.tense_mix"
+    },
+    {
+      "code": "A-G-052",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "FUTURE",
+      "difficulty": 5,
+      "variantGroup": "G-cond-a",
+      "stem": "If it rains tomorrow, we ___ at home.",
+      "options": [
+        "stay would",
+        "stayed",
+        "will stay"
+      ],
+      "answer": 2,
+      "errorKey": "gram.tense_mix"
+    },
+    {
+      "code": "A-G-053",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "FUTURE",
+      "difficulty": 5,
+      "variantGroup": "G-cond-a",
+      "stem": "If you study hard, you ___ the exam.",
+      "options": [
+        "would passed",
+        "will pass",
+        "pass"
+      ],
+      "answer": 1,
+      "errorKey": "gram.tense_mix"
+    },
+    {
+      "code": "A-G-054",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "FUTURE",
+      "difficulty": 5,
+      "variantGroup": "G-cond-a",
+      "stem": "I will call you when I ___ home.",
+      "options": [
+        "reach",
+        "will reach",
+        "reached"
+      ],
+      "answer": 0,
+      "errorKey": "gram.tense_mix"
+    },
+    {
+      "code": "A-R-001",
+      "kind": "read_aloud",
+      "skill": "pronunciation",
+      "unit": "GREET",
+      "difficulty": 1,
+      "variantGroup": "R-greet-a",
+      "target": "Hello, my name is Asha."
+    },
+    {
+      "code": "A-R-002",
+      "kind": "read_aloud",
+      "skill": "pronunciation",
+      "unit": "GREET",
+      "difficulty": 1,
+      "variantGroup": "R-greet-a",
+      "target": "Good morning, how are you?"
+    },
+    {
+      "code": "A-R-003",
+      "kind": "read_aloud",
+      "skill": "pronunciation",
+      "unit": "GREET",
+      "difficulty": 1,
+      "variantGroup": "R-greet-a",
+      "target": "Nice to meet you."
+    },
+    {
+      "code": "A-R-004",
+      "kind": "read_aloud",
+      "skill": "pronunciation",
+      "unit": "FAMILY",
+      "difficulty": 1,
+      "variantGroup": "R-family-a",
+      "target": "I have a red bag."
+    },
+    {
+      "code": "A-R-005",
+      "kind": "read_aloud",
+      "skill": "pronunciation",
+      "unit": "FAMILY",
+      "difficulty": 1,
+      "variantGroup": "R-family-a",
+      "target": "This is my brother."
+    },
+    {
+      "code": "A-R-006",
+      "kind": "read_aloud",
+      "skill": "pronunciation",
+      "unit": "FAMILY",
+      "difficulty": 1,
+      "variantGroup": "R-family-a",
+      "target": "It is a small room."
+    },
+    {
+      "code": "A-R-007",
+      "kind": "read_aloud",
+      "skill": "pronunciation",
+      "unit": "PERSON",
+      "difficulty": 2,
+      "variantGroup": "R-vw-a",
+      "target": "Very good, thank you."
+    },
+    {
+      "code": "A-R-008",
+      "kind": "read_aloud",
+      "skill": "pronunciation",
+      "unit": "PERSON",
+      "difficulty": 2,
+      "variantGroup": "R-vw-a",
+      "target": "We visit my aunt every week."
+    },
+    {
+      "code": "A-R-009",
+      "kind": "read_aloud",
+      "skill": "pronunciation",
+      "unit": "PERSON",
+      "difficulty": 2,
+      "variantGroup": "R-vw-a",
+      "target": "My village is very quiet."
+    },
+    {
+      "code": "A-R-010",
+      "kind": "read_aloud",
+      "skill": "pronunciation",
+      "unit": "ROUTINE",
+      "difficulty": 2,
+      "variantGroup": "R-ends-a",
+      "target": "She starts work at nine."
+    },
+    {
+      "code": "A-R-011",
+      "kind": "read_aloud",
+      "skill": "pronunciation",
+      "unit": "ROUTINE",
+      "difficulty": 2,
+      "variantGroup": "R-ends-a",
+      "target": "He watches TV at night."
+    },
+    {
+      "code": "A-R-012",
+      "kind": "read_aloud",
+      "skill": "pronunciation",
+      "unit": "ROUTINE",
+      "difficulty": 2,
+      "variantGroup": "R-ends-a",
+      "target": "My father goes to the market."
+    },
+    {
+      "code": "A-R-013",
+      "kind": "read_aloud",
+      "skill": "pronunciation",
+      "unit": "SHOP",
+      "difficulty": 3,
+      "variantGroup": "R-ask-a",
+      "target": "Where is the nearest bus stop?"
+    },
+    {
+      "code": "A-R-014",
+      "kind": "read_aloud",
+      "skill": "pronunciation",
+      "unit": "SHOP",
+      "difficulty": 3,
+      "variantGroup": "R-ask-a",
+      "target": "How much is this blue shirt?"
+    },
+    {
+      "code": "A-R-015",
+      "kind": "read_aloud",
+      "skill": "pronunciation",
+      "unit": "SHOP",
+      "difficulty": 3,
+      "variantGroup": "R-ask-a",
+      "target": "Could I have a cup of tea, please?"
+    },
+    {
+      "code": "A-R-016",
+      "kind": "read_aloud",
+      "skill": "pronunciation",
+      "unit": "OBJECTS",
+      "difficulty": 3,
+      "variantGroup": "R-th-a",
+      "target": "Thank you for the three books."
+    },
+    {
+      "code": "A-R-017",
+      "kind": "read_aloud",
+      "skill": "pronunciation",
+      "unit": "OBJECTS",
+      "difficulty": 3,
+      "variantGroup": "R-th-a",
+      "target": "I think this is the third floor."
+    },
+    {
+      "code": "A-R-018",
+      "kind": "read_aloud",
+      "skill": "pronunciation",
+      "unit": "OBJECTS",
+      "difficulty": 3,
+      "variantGroup": "R-th-a",
+      "target": "Those are my brother's things."
+    },
+    {
+      "code": "A-R-019",
+      "kind": "read_aloud",
+      "skill": "pronunciation",
+      "unit": "PAST",
+      "difficulty": 4,
+      "variantGroup": "R-past-a",
+      "target": "I went to the doctor yesterday because I had a fever."
+    },
+    {
+      "code": "A-R-020",
+      "kind": "read_aloud",
+      "skill": "pronunciation",
+      "unit": "PAST",
+      "difficulty": 4,
+      "variantGroup": "R-past-a",
+      "target": "We watched a film and then we visited my cousin."
+    },
+    {
+      "code": "A-R-021",
+      "kind": "read_aloud",
+      "skill": "pronunciation",
+      "unit": "PAST",
+      "difficulty": 4,
+      "variantGroup": "R-past-a",
+      "target": "She asked me to wait for twenty minutes."
+    },
+    {
+      "code": "A-R-022",
+      "kind": "read_aloud",
+      "skill": "pronunciation",
+      "unit": "FUTURE",
+      "difficulty": 5,
+      "variantGroup": "R-long-a",
+      "target": "If the weather is good tomorrow, we are going to visit the vegetable market."
+    },
+    {
+      "code": "A-R-023",
+      "kind": "read_aloud",
+      "skill": "pronunciation",
+      "unit": "FUTURE",
+      "difficulty": 5,
+      "variantGroup": "R-long-a",
+      "target": "The manager suggested that we should reschedule the appointment."
+    },
+    {
+      "code": "A-R-024",
+      "kind": "read_aloud",
+      "skill": "pronunciation",
+      "unit": "FUTURE",
+      "difficulty": 5,
+      "variantGroup": "R-long-a",
+      "target": "Could you possibly tell me when the next train to Chennai departs?"
+    },
+    {
+      "code": "A-S-001",
+      "kind": "speak_open",
+      "skill": "speaking",
+      "unit": "PERSON",
+      "difficulty": 1,
+      "variantGroup": "S-intro",
+      "prompt": {
+        "en": "Tell me about yourself: your name, where you live and what you do.",
+        "hi": "अपने बारे में बताइए: अपना नाम, आप कहाँ रहते हैं और आप क्या करते हैं।"
+      },
+      "minWords": 12,
+      "scoresAlso": [
+        "communication"
+      ]
+    },
+    {
+      "code": "A-S-002",
+      "kind": "speak_open",
+      "skill": "speaking",
+      "unit": "PERSON",
+      "difficulty": 1,
+      "variantGroup": "S-intro",
+      "prompt": {
+        "en": "Introduce yourself in a few sentences: say your name, your city and one thing you like.",
+        "hi": "कुछ वाक्यों में अपना परिचय दीजिए: अपना नाम, अपना शहर और एक पसंदीदा चीज़ बताइए।"
+      },
+      "minWords": 12,
+      "scoresAlso": [
+        "communication"
+      ]
+    },
+    {
+      "code": "A-S-003",
+      "kind": "speak_open",
+      "skill": "speaking",
+      "unit": "PERSON",
+      "difficulty": 1,
+      "variantGroup": "S-intro",
+      "prompt": {
+        "en": "Say hello and tell me three things about yourself.",
+        "hi": "नमस्ते कहिए और अपने बारे में तीन बातें बताइए।"
+      },
+      "minWords": 12,
+      "scoresAlso": [
+        "communication"
+      ]
+    },
+    {
+      "code": "A-S-004",
+      "kind": "speak_open",
+      "skill": "speaking",
+      "unit": "GREET",
+      "difficulty": 1,
+      "variantGroup": "S-quick",
+      "prompt": {
+        "en": "What is your name and where are you from?",
+        "hi": "आपका नाम क्या है और आप कहाँ से हैं?"
+      },
+      "minWords": 6,
+      "scoresAlso": [
+        "communication"
+      ]
+    },
+    {
+      "code": "A-S-005",
+      "kind": "speak_open",
+      "skill": "speaking",
+      "unit": "GREET",
+      "difficulty": 1,
+      "variantGroup": "S-quick",
+      "prompt": {
+        "en": "What do you usually eat for breakfast?",
+        "hi": "आप आमतौर पर नाश्ते में क्या खाते हैं?"
+      },
+      "minWords": 6,
+      "scoresAlso": [
+        "communication"
+      ]
+    },
+    {
+      "code": "A-S-006",
+      "kind": "speak_open",
+      "skill": "speaking",
+      "unit": "GREET",
+      "difficulty": 1,
+      "variantGroup": "S-quick",
+      "prompt": {
+        "en": "Who do you live with?",
+        "hi": "आप किसके साथ रहते हैं?"
+      },
+      "minWords": 6,
+      "scoresAlso": [
+        "communication"
+      ]
+    },
+    {
+      "code": "A-S-007",
+      "kind": "speak_open",
+      "skill": "speaking",
+      "unit": "ROUTINE",
+      "difficulty": 2,
+      "variantGroup": "S-day",
+      "prompt": {
+        "en": "Tell me about your day: what do you do in the morning, afternoon and evening?",
+        "hi": "अपने दिन के बारे में बताइए: सुबह, दोपहर और शाम को आप क्या करते हैं?"
+      },
+      "minWords": 15,
+      "scoresAlso": [
+        "communication"
+      ]
+    },
+    {
+      "code": "A-S-008",
+      "kind": "speak_open",
+      "skill": "speaking",
+      "unit": "ROUTINE",
+      "difficulty": 2,
+      "variantGroup": "S-day",
+      "prompt": {
+        "en": "Describe a normal weekday in your life.",
+        "hi": "अपने किसी सामान्य कार्य-दिवस का वर्णन कीजिए।"
+      },
+      "minWords": 15,
+      "scoresAlso": [
+        "communication"
+      ]
+    },
+    {
+      "code": "A-S-009",
+      "kind": "speak_open",
+      "skill": "speaking",
+      "unit": "ROUTINE",
+      "difficulty": 2,
+      "variantGroup": "S-day",
+      "prompt": {
+        "en": "Tell me what you do on Sunday.",
+        "hi": "बताइए कि आप रविवार को क्या करते हैं।"
+      },
+      "minWords": 15,
+      "scoresAlso": [
+        "communication"
+      ]
+    },
+    {
+      "code": "A-S-010",
+      "kind": "speak_open",
+      "skill": "speaking",
+      "unit": "OBJECTS",
+      "difficulty": 3,
+      "variantGroup": "S-scene",
+      "prompt": {
+        "en": "Imagine you are at a bus stop in the evening. Tell me what you can see and hear.",
+        "hi": "सोचिए कि आप शाम को बस स्टॉप पर हैं। बताइए कि आप क्या देखते और सुनते हैं।"
+      },
+      "minWords": 15,
+      "scoresAlso": [
+        "communication"
+      ]
+    },
+    {
+      "code": "A-S-011",
+      "kind": "speak_open",
+      "skill": "speaking",
+      "unit": "OBJECTS",
+      "difficulty": 3,
+      "variantGroup": "S-scene",
+      "prompt": {
+        "en": "Describe a busy market: what do people do there?",
+        "hi": "एक भीड़-भाड़ वाले बाज़ार का वर्णन कीजिए: लोग वहाँ क्या करते हैं?"
+      },
+      "minWords": 15,
+      "scoresAlso": [
+        "communication"
+      ]
+    },
+    {
+      "code": "A-S-012",
+      "kind": "speak_open",
+      "skill": "speaking",
+      "unit": "OBJECTS",
+      "difficulty": 3,
+      "variantGroup": "S-scene",
+      "prompt": {
+        "en": "Describe the room you are in now.",
+        "hi": "जिस कमरे में आप अभी हैं, उसका वर्णन कीजिए।"
+      },
+      "minWords": 15,
+      "scoresAlso": [
+        "communication"
+      ]
+    },
+    {
+      "code": "A-S-013",
+      "kind": "speak_open",
+      "skill": "speaking",
+      "unit": "PAST",
+      "difficulty": 3,
+      "variantGroup": "S-past",
+      "prompt": {
+        "en": "Tell me what you did last weekend.",
+        "hi": "बताइए कि पिछले सप्ताहांत में आपने क्या किया।"
+      },
+      "minWords": 15,
+      "scoresAlso": [
+        "communication"
+      ]
+    },
+    {
+      "code": "A-S-014",
+      "kind": "speak_open",
+      "skill": "speaking",
+      "unit": "PAST",
+      "difficulty": 3,
+      "variantGroup": "S-past",
+      "prompt": {
+        "en": "Tell me about a day that you remember well.",
+        "hi": "किसी ऐसे दिन के बारे में बताइए जो आपको अच्छी तरह याद है।"
+      },
+      "minWords": 15,
+      "scoresAlso": [
+        "communication"
+      ]
+    },
+    {
+      "code": "A-S-015",
+      "kind": "speak_open",
+      "skill": "speaking",
+      "unit": "PAST",
+      "difficulty": 3,
+      "variantGroup": "S-past",
+      "prompt": {
+        "en": "What did you do yesterday? Tell me in a few sentences.",
+        "hi": "कल आपने क्या किया? कुछ वाक्यों में बताइए।"
+      },
+      "minWords": 15,
+      "scoresAlso": [
+        "communication"
+      ]
+    },
+    {
+      "code": "A-S-016",
+      "kind": "speak_open",
+      "skill": "speaking",
+      "unit": "FUTURE",
+      "difficulty": 4,
+      "variantGroup": "S-plan",
+      "prompt": {
+        "en": "Tell me your plans for next year and why you have them.",
+        "hi": "अगले साल की अपनी योजनाएँ और उनका कारण बताइए।"
+      },
+      "minWords": 20,
+      "scoresAlso": [
+        "communication"
+      ]
+    },
+    {
+      "code": "A-S-017",
+      "kind": "speak_open",
+      "skill": "speaking",
+      "unit": "FUTURE",
+      "difficulty": 4,
+      "variantGroup": "S-plan",
+      "prompt": {
+        "en": "What do you want to do in the next five years? Explain why.",
+        "hi": "अगले पाँच सालों में आप क्या करना चाहते हैं? कारण बताइए।"
+      },
+      "minWords": 20,
+      "scoresAlso": [
+        "communication"
+      ]
+    },
+    {
+      "code": "A-S-018",
+      "kind": "speak_open",
+      "skill": "speaking",
+      "unit": "FUTURE",
+      "difficulty": 4,
+      "variantGroup": "S-plan",
+      "prompt": {
+        "en": "Tell me about a trip you want to take and why.",
+        "hi": "किसी ऐसी यात्रा के बारे में बताइए जो आप करना चाहते हैं, और क्यों।"
+      },
+      "minWords": 20,
+      "scoresAlso": [
+        "communication"
+      ]
+    },
+    {
+      "code": "A-S-019",
+      "kind": "speak_open",
+      "skill": "speaking",
+      "unit": "OPINION",
+      "difficulty": 5,
+      "variantGroup": "S-opinion",
+      "prompt": {
+        "en": "Some people like city life and some like village life. Which do you prefer and why?",
+        "hi": "कुछ लोगों को शहर का जीवन पसंद है और कुछ को गाँव का। आप किसे पसंद करते हैं और क्यों?"
+      },
+      "minWords": 25,
+      "scoresAlso": [
+        "communication"
+      ]
+    },
+    {
+      "code": "A-S-020",
+      "kind": "speak_open",
+      "skill": "speaking",
+      "unit": "OPINION",
+      "difficulty": 5,
+      "variantGroup": "S-opinion",
+      "prompt": {
+        "en": "Is it better to study alone or with friends? Give reasons.",
+        "hi": "अकेले पढ़ना बेहतर है या दोस्तों के साथ? कारण बताइए।"
+      },
+      "minWords": 25,
+      "scoresAlso": [
+        "communication"
+      ]
+    },
+    {
+      "code": "A-S-021",
+      "kind": "speak_open",
+      "skill": "speaking",
+      "unit": "OPINION",
+      "difficulty": 5,
+      "variantGroup": "S-opinion",
+      "prompt": {
+        "en": "What is the best way to learn a new language? Give two reasons.",
+        "hi": "नई भाषा सीखने का सबसे अच्छा तरीका क्या है? दो कारण बताइए।"
+      },
+      "minWords": 25,
+      "scoresAlso": [
+        "communication"
+      ]
+    }
+  ]
+}

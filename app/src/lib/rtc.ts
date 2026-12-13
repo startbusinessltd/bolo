@@ -10,6 +10,8 @@
 // its callId (lib/owed.ts keeps the claim until the server answers). A call whose audio never connected is not a call:
 // it ends on an error screen that says so, and nothing is claimed.
 // `idle`, `ended` and `error` never hold the microphone or a peer connection (enforced in one place, below the store).
+import { uiLangOf } from '@/lib/i18n';
+import { useStore } from '@/lib/store';
 import { motionValue } from 'framer-motion';
 import { create } from 'zustand';
 import { api, cappedBy, whyFailed, type Capped } from './api';
@@ -76,6 +78,8 @@ interface CallState {
   end: () => void;
   /** Hang up and look for someone new with the same options. */
   next: () => void;
+  /** Language exchange (M10): join an invitation both people accepted. Asks for the microphone just now, then sends `xjoin`. Call from a tap. */
+  xjoin: (invitationId: number, peer: Peer) => Promise<void>;
   toggleMute: () => void;
   toggleSpeaker: () => void;
   /** Leave calls completely: closes the socket and frees the microphone. */
@@ -106,6 +110,15 @@ const isSearching = (st: CallStatus) => st === 'connecting' || st === 'queued' |
 
 const wsUrl = () => (API_BASE ? API_BASE.replace(/^http/, 'ws') : `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}`) + '/api/ws';
 const send = (m: Record<string, unknown>) => { if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(m)); };
+// ---- hooks for the language exchange (src/lib/exchange/call.ts). The call engine itself knows nothing about exchanges: it only passes every
+// server frame to the tap, lets the exchange send its own frames, and lets it read the microphone level / stream.
+let frameTap: ((m: Record<string, unknown>) => void) | null = null;
+/** Every frame from the server goes to `fn` first (null removes it). */
+export const setFrameTap = (fn: ((m: Record<string, unknown>) => void) | null) => { frameTap = fn; };
+/** Send one frame on the call socket (false when there is none). */
+export const sendFrame = (m: Record<string, unknown>): boolean => { if (ws && ws.readyState === WebSocket.OPEN) { ws.send(JSON.stringify(m)); return true; } return false; };
+/** The live microphone stream (null when there is none): read-only use, for example short caption clips. */
+export const micStream = (): MediaStream | null => mic;
 
 const str = (v: unknown) => (typeof v === 'string' ? v : '');
 const count = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) && v > 0 ? Math.round(v) : 0);
@@ -364,6 +377,7 @@ function connect(): Promise<boolean> {
       if (!m || typeof m !== 'object') return;                            // not a frame
       if (m.t === 'ready') { clearTimeout(giveUp); clearInterval(pinger); pinger = window.setInterval(() => send({ t: 'ping' }), 20000); void flushOwed(); return done(true); }
       if (m.t === 'error' && !settled) { clearTimeout(giveUp); if (useCall.getState().status === 'connecting') useCall.setState({ status: 'error', error: m.code || 'AUTH' }); return done(false); }
+      try { frameTap?.(m as unknown as Record<string, unknown>); } catch { /* an exchange problem never breaks the call */ }
       onMessage(m);
     };
     sock.onclose = (e) => {
@@ -421,7 +435,32 @@ export const useCall = create<CallState>()((set, get) => ({
       return;
     }
     if (!current()) return;                                               // cancelled while connecting
-    send({ t: 'find', ...o });
+    send({ t: 'find', ...o, uiLang: uiLangOf(useStore.getState()) });
+  },
+  xjoin: async (invitationId, peer) => {
+    const st = get().status;
+    if (isSearching(st) || inCall(st)) return;
+    const my = ++findSeq;
+    wantNext = false; endAsked = false;
+    set({ status: 'connecting', error: '', ended: null, credit: null, peer, callId: '', muted: false, accepted: false, missed: false, topic: '' });
+    audioCtx();                                                           // unlock audio inside the tap
+    if (!audioEl) { audioEl = new Audio(); audioEl.autoplay = true; }
+    const current = () => my === findSeq && get().status === 'connecting';
+    if (!navigator.mediaDevices?.getUserMedia) { if (current()) set({ status: 'error', error: 'NO_MIC' }); return; }
+    let stream: MediaStream;
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
+    catch (e) { if (current()) set({ status: 'error', error: micError(e) }); return; }
+    if (!current()) { stream.getTracks().forEach((t) => t.stop()); return; }
+    freeMic(); mic = stream;
+    if (!(await connect())) {
+      if (!current()) return;
+      freeMic();
+      const why = await whyNoSocket();
+      if (current()) set({ status: 'error', error: why });
+      return;
+    }
+    if (!current()) return;
+    send({ t: 'xjoin', invitationId });
   },
   cancel: () => { if (!isSearching(get().status)) return; findSeq++; send({ t: 'cancel' }); clearInterval(expireTimer); closePeer(); freeMic(); set({ status: 'idle', peer: null, callId: '', accepted: false }); },
   accept: () => { if (get().status === 'matched' && !get().accepted) { send({ t: 'accept' }); set({ accepted: true }); } },

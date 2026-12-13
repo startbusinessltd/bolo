@@ -17,7 +17,7 @@ const num = (v: unknown, d = 0) => (typeof v === 'number' && Number.isFinite(v) 
 const real = (v: unknown) => v !== null && v !== undefined && v !== '';
 const uniq = (l: string[]) => Array.from(new Set(l));
 
-const SCALARS = ['name', 'learnLang', 'explainLang', 'intensity', 'dailyGoal', 'companionId', 'tutorVoice'] as const;
+const SCALARS = ['name', 'learnLang', 'explainLang', 'uiLang', 'intensity', 'dailyGoal', 'companionId', 'tutorVoice'] as const;
 const SETTING_KEYS = ['correctionStyle', 'correctionMode', 'speed', 'subtitles', 'emotionAdaptive', 'smartReminders', 'streakReminder', 'remindTime'] as const;
 
 // ---------------------------------------------------------------- merge (pure)
@@ -96,6 +96,7 @@ function sanitize(d: unknown): Doc {
   const out: Doc = {};
   if (typeof o.onboarded === 'boolean') out.onboarded = o.onboarded;
   for (const k of ['name', 'learnLang', 'explainLang', 'companionId', 'tutorVoice'] as const) if (typeof o[k] === 'string') out[k] = o[k];
+  if (o.uiLang === 'en' || o.uiLang === 'hi') out.uiLang = o.uiLang;
   for (const k of ['intensity', 'dailyGoal', 'storyProgress'] as const) if (typeof o[k] === 'number' && Number.isFinite(o[k])) out[k] = o[k];
   if (Array.isArray(o.goals)) out.goals = strs(o.goals);
   if (Array.isArray(o.mastered)) out.mastered = strs(o.mastered);
@@ -130,7 +131,7 @@ export function snapshotFromStore(keepTranscripts = KEEP_TRANSCRIPTS): Doc {
   const settings: Obj = {};
   for (const k of SETTING_KEYS) settings[k] = s.settings[k];
   return trimDoc({
-    onboarded: s.onboarded, name: s.name, learnLang: s.learnLang, explainLang: s.explainLang, goals: s.goals, intensity: s.intensity, dailyGoal: s.dailyGoal,
+    onboarded: s.onboarded, name: s.name, learnLang: s.learnLang, explainLang: s.explainLang, uiLang: s.uiLang || undefined, goals: s.goals, intensity: s.intensity, dailyGoal: s.dailyGoal,
     companionId: s.companionId, tutorVoice: s.tutorVoice, storyProgress: s.storyProgress, mastered: s.mastered, memory: s.memory, slots: s.slots, settings,
     dna: s.dna, vocab: s.vocab, sessions: s.sessions, course: s.course, studio: s.studio, fixes: s.fixes,
   }, keepTranscripts);
@@ -145,7 +146,7 @@ export function applyToStore(doc: Doc): void {
   const d = sanitize(doc);
   const st = useStore.getState();
   const p: Obj = {};
-  for (const k of ['onboarded', 'name', 'learnLang', 'explainLang', 'companionId', 'tutorVoice', 'intensity', 'dailyGoal', 'storyProgress', 'goals', 'mastered', 'memory', 'slots', 'dna', 'vocab', 'sessions', 'course', 'studio', 'fixes'] as const) {
+  for (const k of ['onboarded', 'name', 'learnLang', 'explainLang', 'uiLang', 'companionId', 'tutorVoice', 'intensity', 'dailyGoal', 'storyProgress', 'goals', 'mastered', 'memory', 'slots', 'dna', 'vocab', 'sessions', 'course', 'studio', 'fixes'] as const) {
     if (d[k] !== undefined) p[k] = d[k];
   }
   if (p.onboarded === false && st.onboarded) delete p.onboarded;        // a finished setup is never undone
@@ -363,7 +364,7 @@ export function startCloud() {
   useStore.subscribe((now, before) => {
     if (applying || !now.token) return;
     const a = now, b = before;
-    const changed = a.onboarded !== b.onboarded || a.name !== b.name || a.learnLang !== b.learnLang || a.explainLang !== b.explainLang || a.goals !== b.goals
+    const changed = a.onboarded !== b.onboarded || a.name !== b.name || a.learnLang !== b.learnLang || a.explainLang !== b.explainLang || a.uiLang !== b.uiLang || a.goals !== b.goals
       || a.intensity !== b.intensity || a.dailyGoal !== b.dailyGoal || a.companionId !== b.companionId || a.tutorVoice !== b.tutorVoice || a.storyProgress !== b.storyProgress
       || a.mastered !== b.mastered || a.memory !== b.memory || a.slots !== b.slots || a.dna !== b.dna || a.vocab !== b.vocab || a.sessions !== b.sessions || a.course !== b.course || a.studio !== b.studio
       || SETTING_KEYS.some((k) => a.settings[k] !== b.settings[k]);

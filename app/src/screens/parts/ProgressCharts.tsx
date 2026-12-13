@@ -5,11 +5,11 @@ import { useT } from '@/lib/i18n';
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 /** Thick rounded bars. `highlight` = index of the mint bar (today / this week); the rest are a soft light-accent tint. */
-export function MinutesBars({ values, labels, highlight, unit = 'min' }: { values: number[]; labels: string[]; highlight: number; unit?: string }) {
+export function MinutesBars({ values, labels, highlight, unit }: { values: number[]; labels: string[]; highlight: number; unit?: string }) {
   const t = useT();
   const max = Math.max(1, ...values);
   return (
-    <div className="flex items-end gap-2 h-[150px]" role="img" aria-label={t('progress.barsAria', { list: values.map((v, i) => `${labels[i]} ${v} ${unit}`).join(', ') })}>
+    <div className="flex items-end gap-2 h-[150px]" role="img" aria-label={t('progress.barsAria', { list: values.map((v, i) => `${labels[i]} ${v} ${unit ?? t('chartx.min')}`).join(', ') })}>
       {values.map((v, i) => {
         const on = i === highlight;
         const h = Math.max(0.06, v / max);

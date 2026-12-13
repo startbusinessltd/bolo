@@ -6,6 +6,7 @@
 //     200 { degraded: true }  the AI could not mark it (never an invented band)
 // Nothing is stored. The overall band is worked out here, not by the AI: the mean of the four criteria, rounded the IELTS
 // way (x.25 -> x.5, x.75 -> x+1).
+import { learnerLangs } from '../applang.js';
 import { limit, requireAuth } from '../auth.js';
 import { capTranscript } from '../tokens.js';
 import { ageOk, needSwitch } from './common.js';
@@ -31,12 +32,12 @@ const turnsOf = capTranscript;                       // server/tokens.js: at mos
 
 // TEST HOOK, never in production: BOLO_TEST_LLM=stub. "[[band:f,l,g,p]]" in a learner turn sets the criteria; "[[bandfail]]" = AI failure.
 const stubOn = () => process.env.BOLO_TEST_LLM === 'stub' && process.env.NODE_ENV !== 'production';
-function stubAnswer(transcript) {
+function stubAnswer(transcript, ui) {
   const all = transcript.map((t) => t.content).join(' ');
   if (all.includes('[[bandfail]]')) throw new Error('stub failure');
   const m = all.match(/\[\[band:([\d.]+),([\d.]+),([\d.]+),([\d.]+)\]\]/);
   const [f, l, g, p] = m ? m.slice(1).map(Number) : [6, 6, 5.5, 6];
-  return JSON.stringify({ fluency: f, lexical: l, grammar: g, pronunciation: p, tips: ['Give one example for each answer.', 'Use linking words like "however" and "because".', 'Slow down a little at the end of sentences.'] });
+  return JSON.stringify({ fluency: f, lexical: l, grammar: g, pronunciation: p, tips: ui === 'hi' ? ['हर जवाब में एक उदाहरण दीजिए।', '"however" और "because" जैसे जोड़ने वाले शब्द इस्तेमाल कीजिए।', 'वाक्य के आख़िर में थोड़ा धीरे बोलिए।'] : ['Give one example for each answer.', 'Use linking words like "however" and "because".', 'Slow down a little at the end of sentences.'] });
 }
 
 export function mountTracks(app, { llm, parseJson, daily }) {
@@ -44,9 +45,10 @@ export function mountTracks(app, { llm, parseJson, daily }) {
   app.post('/api/track/band', on, requireAuth(true), ageOk, limit('trackband', 20, 3600000), daily('other'), async (req, res) => {
     const transcript = turnsOf(req.body?.transcript);
     if (learnerWords(transcript) < MIN_WORDS) return res.status(400).json({ error: 'TOO_SHORT', minWords: MIN_WORDS });
+    const { ui } = await learnerLangs(req.user.mobile, req.body);       // the tips are shown on an app screen
     try {
-      const raw = stubOn() ? stubAnswer(transcript) : await llm([
-        { role: 'system', content: 'You are an experienced IELTS Speaking examiner. Mark this practice speaking test (transcribed speech, so judge pronunciation only from clear signs in the text and be cautious). Use the public IELTS Speaking band descriptors. Be honest, not generous. Return ONLY JSON: {"fluency": 1-9 (Fluency and Coherence), "lexical": 1-9 (Lexical Resource), "grammar": 1-9 (Grammatical Range and Accuracy), "pronunciation": 1-9, "tips": [three short, concrete tips in simple English]}. Half bands allowed.' },
+      const raw = stubOn() ? stubAnswer(transcript, ui) : await llm([
+        { role: 'system', content: 'You are an experienced IELTS Speaking examiner. Mark this practice speaking test (transcribed speech, so judge pronunciation only from clear signs in the text and be cautious). Use the public IELTS Speaking band descriptors. Be honest, not generous. Return ONLY JSON: {"fluency": 1-9 (Fluency and Coherence), "lexical": 1-9 (Lexical Resource), "grammar": 1-9 (Grammatical Range and Accuracy), "pronunciation": 1-9, "tips": [three short, concrete tips in simple ' + (ui === 'hi' ? 'Hindi (Devanagari script)' : 'English') + ']}. Half bands allowed.' },
         { role: 'user', content: transcript.map((t) => `${t.role === 'assistant' ? 'Examiner' : 'Candidate'}: ${t.content}`).join('\n') },
       ], { temperature: 0.2, task: 'assess' });
       const j = parseJson(raw);

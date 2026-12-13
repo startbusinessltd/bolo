@@ -3,12 +3,14 @@
 // Keys are never read into a long-lived variable and never returned: only the NAME of the setting that holds a key is kept.
 
 /** The tasks the app knows. An unknown task is treated as 'chat'. 'stt' is the speech-to-text task. */
-export const TASKS = ['chat', 'assess', 'analyze', 'explain', 'plan', 'generate', 'missions'];
+export const TASKS = ['chat', 'assess', 'analyze', 'explain', 'plan', 'generate', 'missions', 'vision'];
 
 const BUILTIN = {
   groq: { baseUrl: 'https://api.groq.com/openai/v1', keyEnv: 'GROQ_API_KEY', model: 'openai/gpt-oss-120b', sttModel: 'whisper-large-v3', jsonMode: 'response_format', extra: { reasoning_effort: 'low' }, extraOnlyFor: /gpt-oss/i },
   // speech only (paid key): gpt-4o-transcribe hears accents and Hinglish best. Used only when listed in AI_STT_PROVIDERS and OPENAI_API_KEY is set.
   openai: { baseUrl: 'https://api.openai.com/v1', keyEnv: 'OPENAI_API_KEY', model: 'gpt-4o-mini', sttModel: 'gpt-4o-transcribe', jsonMode: 'response_format', extra: {} },
+  // photos only (the 'vision' task). The address holds the account id, so it is built from CF_ACCOUNT_ID; with no id the provider does not exist.
+  cloudflare: { baseUrl: () => { const id = (process.env.CF_ACCOUNT_ID ?? '').trim(); return /^[A-Za-z0-9]{8,64}$/.test(id) ? `https://api.cloudflare.com/client/v4/accounts/${id}/ai/v1` : ''; }, keyEnv: 'CF_AI_TOKEN', model: '@cf/google/gemma-4-26b-a4b-it', sttModel: '', jsonMode: 'none', extra: { chat_template_kwargs: { enable_thinking: false } } },
   openrouter: { baseUrl: 'https://openrouter.ai/api/v1', keyEnv: 'OPENROUTER_API_KEY', model: 'google/gemma-4-31b-it:free', sttModel: '', jsonMode: 'none', extra: {} },
 };
 export const DEFAULT_CHAT = 'groq,openrouter';
@@ -33,7 +35,9 @@ function providerDef(name) {
   const b = BUILTIN[name] || {};
   const P = `AI_PROVIDER_${up(name)}_`;
   const has = (k) => Object.hasOwn(process.env, P + k);
-  const baseUrl = (envStr(P + 'BASE_URL') || b.baseUrl || '').replace(/\/+$/, '');
+  const builtIn = typeof b.baseUrl === 'function' ? b.baseUrl() : b.baseUrl;
+  const baseUrl = (envStr(P + 'BASE_URL') || builtIn || '').replace(/\/+$/, '');
+  if (!baseUrl && typeof b.baseUrl === 'function') return null;     // not set up on this server: nothing to warn about
   if (!/^https?:\/\/\S+$/i.test(baseUrl)) { warnOnce(`provider "${name}" has no usable ${P}BASE_URL, it is ignored`); return null; }
   const keyEnv = has('KEY_ENV') ? envStr(P + 'KEY_ENV') : (b.keyEnv || `${up(name)}_API_KEY`);
   let extra = b.extra || {};
@@ -70,6 +74,9 @@ function parseEntry(raw) {
 export function slotsFor(task, kind = 'chat') {
   let list;
   if (kind === 'stt') list = envStr('AI_STT_PROVIDERS') || DEFAULT_STT;
+  // A photo never goes to a text model or to another company: 'vision' ignores AI_CHAT_PROVIDERS and accepts only Cloudflare entries
+  // (AI_VISION_PROVIDERS may change the model, e.g. "cloudflare:@cf/other/model"). Sending photos elsewhere needs a privacy review first.
+  else if (task === 'vision') list = (envStr('AI_VISION_PROVIDERS') || 'cloudflare').split(',').filter((x) => parseEntry(x)?.name === 'cloudflare').join(',');
   else { const t = TASKS.includes(task) ? task : 'chat'; list = envStr(`AI_${t.toUpperCase()}_PROVIDERS`) || envStr('AI_CHAT_PROVIDERS') || TASK_DEFAULTS[t] || DEFAULT_CHAT; }
   const out = []; const seen = new Set();
   for (const raw of list.split(',')) {
@@ -92,7 +99,7 @@ export const keyOf = (slot) => (slot.keyEnv ? envStr(slot.keyEnv) : '');
 
 /** Every key value that is set for any known provider: used to scrub log lines. Short values (under 8 characters) are not treated as keys. */
 export function secretValues() {
-  const names = new Set(['GROQ_API_KEY', 'OPENROUTER_API_KEY']);
+  const names = new Set(['GROQ_API_KEY', 'OPENROUTER_API_KEY', 'CF_AI_TOKEN']);
   for (const k of Object.keys(process.env)) if (/^AI_PROVIDER_.+_KEY_ENV$/.test(k) && process.env[k]) names.add(process.env[k].trim());
   const out = [];
   for (const n of names) { const v = envStr(n); if (v.length >= 8) out.push(v); }

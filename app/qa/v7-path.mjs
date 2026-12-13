@@ -72,6 +72,8 @@ async function phone(seed, { motion = false } = {}) {
     if (u.pathname === '/api/tts') { req.respond({ status: 200, contentType: 'text/html', body: '' }).catch(() => {}); return; }
     req.continue().catch(() => {});
   });
+  // a signed-in test user has no recorded consent, so the consent sheet opens over the screen: answer "later", as a person would
+  await page.evaluateOnNewDocument(() => { setInterval(() => { document.querySelector('[data-testid="consent-sheet-later"]')?.click(); }, 150); });
   await page.evaluateOnNewDocument((seed) => {
     try { Object.defineProperty(navigator, 'mediaDevices', { value: undefined, configurable: true }); } catch { /* none */ }
     if (!sessionStorage.getItem('seeded')) { localStorage.setItem('bolo-v1', JSON.stringify({ state: seed, version: 0 })); sessionStorage.setItem('seeded', '1'); }

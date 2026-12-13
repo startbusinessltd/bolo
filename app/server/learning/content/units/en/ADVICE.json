@@ -1,0 +1,4894 @@
+{
+  "schema": "bolo.unit/1",
+  "version": 1,
+  "lang": "en",
+  "code": "ADVICE",
+  "status": "draft",
+  "levelBand": "B1",
+  "title": {
+    "en": "Giving advice and instructions",
+    "hi": "सलाह और निर्देश देना"
+  },
+  "canDo": {
+    "en": "I can give friendly advice and explain simple steps in the right order.",
+    "hi": "मैं दोस्ताना सलाह दे सकता/सकती हूँ और सरल चरण सही क्रम में समझा सकता/सकती हूँ।"
+  },
+  "sets": [
+    {
+      "key": "core",
+      "title": {
+        "en": "Advice and step-by-step instructions"
+      },
+      "itemIds": [
+        "advice.v.advice",
+        "advice.v.suggest",
+        "advice.v.recommend",
+        "advice.v.avoid",
+        "advice.v.habit",
+        "advice.v.instruction",
+        "advice.v.step",
+        "advice.v.carefully",
+        "advice.v.rest",
+        "advice.v.regularly",
+        "advice.v.mistake",
+        "advice.v.necessary",
+        "advice.v.warning",
+        "advice.v.follow",
+        "advice.ph.if_were_you",
+        "advice.ph.why_dont_you",
+        "advice.ph.had_better",
+        "advice.ph.think_should",
+        "advice.ph.good_idea",
+        "advice.ph.dont_have_to",
+        "advice.ph.after_that",
+        "advice.ph.make_sure",
+        "advice.ph.dont_forget",
+        "advice.ph.better_to",
+        "advice.ph.whatever",
+        "advice.ph.take_time"
+      ],
+      "patternIds": [
+        "advice.p.modal_advice",
+        "advice.p.steps_imperatives",
+        "advice.p.conditional_advice"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "advice.v.advice",
+      "type": "word",
+      "text": "advice",
+      "pos": "noun",
+      "gloss": "helpful words about what to do",
+      "meanings": {
+        "hi": "सलाह"
+      },
+      "examples": [
+        {
+          "text": "My brother gave me good advice about my exams.",
+          "meanings": {
+            "hi": "मेरे भाई ने मुझे परीक्षा के बारे में अच्छी सलाह दी।"
+          }
+        },
+        {
+          "text": "Can I ask you for some advice about my career?",
+          "meanings": {
+            "hi": "क्या मैं अपने करियर के बारे में आपसे सलाह ले सकता हूँ?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "advice.v.suggest",
+      "type": "word",
+      "text": "suggest",
+      "pos": "verb",
+      "gloss": "to offer an idea or plan",
+      "meanings": {
+        "hi": "सुझाव देना"
+      },
+      "examples": [
+        {
+          "text": "I suggest you talk to your teacher first.",
+          "meanings": {
+            "hi": "मेरा सुझाव है कि आप पहले अपने टीचर से बात करें।"
+          }
+        },
+        {
+          "text": "She suggested taking the metro to avoid the traffic.",
+          "meanings": {
+            "hi": "उसने ट्रैफ़िक से बचने के लिए मेट्रो लेने का सुझाव दिया।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "advice.v.recommend",
+      "type": "word",
+      "text": "recommend",
+      "pos": "verb",
+      "gloss": "to say that something is good",
+      "meanings": {
+        "hi": "सिफ़ारिश करना"
+      },
+      "examples": [
+        {
+          "text": "I recommend this doctor because he listens carefully.",
+          "meanings": {
+            "hi": "मैं इस डॉक्टर की सिफ़ारिश करता हूँ क्योंकि वे ध्यान से सुनते हैं।"
+          }
+        },
+        {
+          "text": "Can you recommend a good coaching class in Jaipur?",
+          "meanings": {
+            "hi": "क्या आप जयपुर में किसी अच्छी कोचिंग का नाम बता सकते हैं?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "advice.v.avoid",
+      "type": "word",
+      "text": "avoid",
+      "pos": "verb",
+      "gloss": "to stay away from something",
+      "meanings": {
+        "hi": "से बचना"
+      },
+      "examples": [
+        {
+          "text": "You should avoid street food when you have a stomach problem.",
+          "meanings": {
+            "hi": "पेट की तकलीफ़ हो तो आपको सड़क किनारे का खाना खाने से बचना चाहिए।"
+          }
+        },
+        {
+          "text": "Try to avoid sitting for many hours without a break.",
+          "meanings": {
+            "hi": "बिना ब्रेक के कई घंटे बैठने से बचने की कोशिश कीजिए।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "advice.v.habit",
+      "type": "word",
+      "text": "habit",
+      "pos": "noun",
+      "gloss": "something you do again and again",
+      "meanings": {
+        "hi": "आदत"
+      },
+      "examples": [
+        {
+          "text": "Reading for fifteen minutes before sleep is a good habit.",
+          "meanings": {
+            "hi": "सोने से पहले पंद्रह मिनट पढ़ना अच्छी आदत है।"
+          }
+        },
+        {
+          "text": "Waking up late became a bad habit during the holidays.",
+          "meanings": {
+            "hi": "छुट्टियों में देर से उठना बुरी आदत बन गई।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "advice.v.instruction",
+      "type": "word",
+      "text": "instruction",
+      "pos": "noun",
+      "gloss": "words that tell you how to do something",
+      "meanings": {
+        "hi": "निर्देश"
+      },
+      "examples": [
+        {
+          "text": "The instruction on the box says keep it in a cool place.",
+          "meanings": {
+            "hi": "डिब्बे पर लिखा निर्देश कहता है कि इसे ठंडी जगह पर रखें।"
+          }
+        },
+        {
+          "text": "Follow the doctor's instructions carefully.",
+          "meanings": {
+            "hi": "डॉक्टर के निर्देशों का ध्यान से पालन कीजिए।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "advice.v.step",
+      "type": "word",
+      "text": "step",
+      "pos": "noun",
+      "gloss": "one part of a process",
+      "meanings": {
+        "hi": "चरण, क़दम"
+      },
+      "examples": [
+        {
+          "text": "The first step is to open the app and sign in.",
+          "meanings": {
+            "hi": "पहला चरण ऐप खोलकर साइन इन करना है।"
+          }
+        },
+        {
+          "text": "Take one step at a time, and you will finish the course.",
+          "meanings": {
+            "hi": "एक-एक क़दम बढ़ाइए, आप कोर्स पूरा कर लेंगे।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "advice.v.carefully",
+      "type": "word",
+      "text": "carefully",
+      "pos": "adverb",
+      "gloss": "in a slow and attentive way",
+      "meanings": {
+        "hi": "ध्यान से, सावधानी से"
+      },
+      "examples": [
+        {
+          "text": "Read the form carefully before you sign it.",
+          "meanings": {
+            "hi": "साइन करने से पहले फ़ॉर्म को ध्यान से पढ़िए।"
+          }
+        },
+        {
+          "text": "Drive carefully when it rains.",
+          "meanings": {
+            "hi": "बारिश में सावधानी से गाड़ी चलाइए।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "advice.v.rest",
+      "type": "word",
+      "text": "rest",
+      "pos": "verb",
+      "gloss": "to relax and not work",
+      "meanings": {
+        "hi": "आराम करना"
+      },
+      "examples": [
+        {
+          "text": "You should rest for two days and drink warm water.",
+          "meanings": {
+            "hi": "आपको दो दिन आराम करना चाहिए और गुनगुना पानी पीना चाहिए।"
+          }
+        },
+        {
+          "text": "After the exam, I rested all afternoon.",
+          "meanings": {
+            "hi": "परीक्षा के बाद मैंने पूरी दोपहर आराम किया।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "advice.v.regularly",
+      "type": "word",
+      "text": "regularly",
+      "pos": "adverb",
+      "gloss": "often and at fixed times",
+      "meanings": {
+        "hi": "नियमित रूप से"
+      },
+      "examples": [
+        {
+          "text": "You should exercise regularly, not only on Sundays.",
+          "meanings": {
+            "hi": "आपको नियमित रूप से कसरत करनी चाहिए, सिर्फ़ रविवार को नहीं।"
+          }
+        },
+        {
+          "text": "She calls her parents regularly, every evening.",
+          "meanings": {
+            "hi": "वह हर शाम नियमित रूप से अपने माता-पिता को फ़ोन करती है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "advice.v.mistake",
+      "type": "word",
+      "text": "mistake",
+      "pos": "noun",
+      "gloss": "something done in the wrong way",
+      "meanings": {
+        "hi": "गलती"
+      },
+      "examples": [
+        {
+          "text": "Do not worry, everyone makes a mistake when learning.",
+          "meanings": {
+            "hi": "चिंता मत कीजिए, सीखते समय हर कोई गलती करता है।"
+          }
+        },
+        {
+          "text": "My biggest error was starting the project too late.",
+          "meanings": {
+            "hi": "मेरी सबसे बड़ी गलती प्रोजेक्ट देर से शुरू करना थी।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "advice.v.necessary",
+      "type": "word",
+      "text": "necessary",
+      "pos": "adjective",
+      "gloss": "needed; you must have it",
+      "meanings": {
+        "hi": "ज़रूरी"
+      },
+      "examples": [
+        {
+          "text": "It is necessary to carry your ID card to the exam hall.",
+          "meanings": {
+            "hi": "परीक्षा हॉल में पहचान पत्र साथ ले जाना ज़रूरी है।"
+          }
+        },
+        {
+          "text": "Is a visa necessary for this country?",
+          "meanings": {
+            "hi": "क्या इस देश के लिए वीज़ा ज़रूरी है?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "advice.v.warning",
+      "type": "word",
+      "text": "warning",
+      "pos": "noun",
+      "gloss": "words that tell about danger",
+      "meanings": {
+        "hi": "चेतावनी"
+      },
+      "examples": [
+        {
+          "text": "The doctor gave me a warning about too much sugar.",
+          "meanings": {
+            "hi": "डॉक्टर ने मुझे ज़्यादा चीनी के बारे में चेतावनी दी।"
+          }
+        },
+        {
+          "text": "There was no notice before the power cut.",
+          "meanings": {
+            "hi": "बिजली कटने से पहले कोई सूचना नहीं थी।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "advice.v.follow",
+      "type": "word",
+      "text": "follow",
+      "pos": "verb",
+      "gloss": "to do what you are told",
+      "meanings": {
+        "hi": "मानना, पालन करना"
+      },
+      "examples": [
+        {
+          "text": "If you follow these steps, the app will work.",
+          "meanings": {
+            "hi": "अगर आप ये चरण अपनाएँगे तो ऐप चल जाएगा।"
+          }
+        },
+        {
+          "text": "He did not take his friend's advice and failed.",
+          "meanings": {
+            "hi": "उसने अपने दोस्त की सलाह नहीं मानी और फ़ेल हो गया।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "advice.ph.if_were_you",
+      "type": "phrase",
+      "text": "if I were you",
+      "pos": "phrase",
+      "gloss": "start giving your own advice",
+      "meanings": {
+        "hi": "अगर मैं आपकी जगह होता"
+      },
+      "examples": [
+        {
+          "text": "It is your decision, but if I were you, I would apply for both jobs.",
+          "meanings": {
+            "hi": "फ़ैसला आपका है, पर अगर मैं आपकी जगह होता तो दोनों नौकरियों के लिए आवेदन करता।"
+          }
+        },
+        {
+          "text": "If I were you, I would not wait any longer.",
+          "meanings": {
+            "hi": "अगर मैं आपकी जगह होता तो और इंतज़ार नहीं करता।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "advice.ph.why_dont_you",
+      "type": "phrase",
+      "text": "Why don't you",
+      "pos": "phrase",
+      "gloss": "a friendly way to suggest something",
+      "meanings": {
+        "hi": "क्यों न आप"
+      },
+      "examples": [
+        {
+          "text": "You look tired. Why don't you take a short break?",
+          "meanings": {
+            "hi": "आप थके लग रहे हैं। क्यों न थोड़ा ब्रेक ले लें?"
+          }
+        },
+        {
+          "text": "Why don't you ask your teacher for help?",
+          "meanings": {
+            "hi": "क्यों न आप अपने टीचर से मदद माँगें?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "advice.ph.had_better",
+      "type": "phrase",
+      "text": "you had better",
+      "pos": "phrase",
+      "gloss": "strong advice with a warning",
+      "meanings": {
+        "hi": "आपको चाहिए कि आप, वरना"
+      },
+      "examples": [
+        {
+          "text": "It is going to rain, so you had better take an umbrella.",
+          "meanings": {
+            "hi": "बारिश होने वाली है, इसलिए आप छाता ले लें तो बेहतर होगा।"
+          }
+        },
+        {
+          "text": "You had better hurry, or you will miss the bus.",
+          "meanings": {
+            "hi": "आप जल्दी कीजिए, वरना बस छूट जाएगी।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "advice.ph.think_should",
+      "type": "phrase",
+      "text": "I think you should",
+      "pos": "phrase",
+      "gloss": "give a gentle piece of advice",
+      "meanings": {
+        "hi": "मुझे लगता है आपको ... चाहिए"
+      },
+      "examples": [
+        {
+          "text": "Your cough is not going away, so I think you should see a doctor.",
+          "meanings": {
+            "hi": "आपकी खाँसी जा नहीं रही, इसलिए मुझे लगता है आपको डॉक्टर को दिखाना चाहिए।"
+          }
+        },
+        {
+          "text": "I think you should sleep early today.",
+          "meanings": {
+            "hi": "मुझे लगता है आपको आज जल्दी सो जाना चाहिए।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "advice.ph.good_idea",
+      "type": "phrase",
+      "text": "it's a good idea to",
+      "pos": "phrase",
+      "gloss": "say that an action is wise",
+      "meanings": {
+        "hi": "... करना अच्छा रहेगा"
+      },
+      "examples": [
+        {
+          "text": "Before an interview, it's a good idea to visit the office address a day earlier.",
+          "meanings": {
+            "hi": "इंटरव्यू से पहले एक दिन पहले दफ़्तर का पता देख आना अच्छा रहेगा।"
+          }
+        },
+        {
+          "text": "It's a good idea to keep some cash for small shops.",
+          "meanings": {
+            "hi": "छोटी दुकानों के लिए कुछ नकद पैसे रखना अच्छा रहेगा।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "advice.ph.dont_have_to",
+      "type": "phrase",
+      "text": "you don't have to",
+      "pos": "phrase",
+      "gloss": "say that something is not needed",
+      "meanings": {
+        "hi": "आपको ... की ज़रूरत नहीं है"
+      },
+      "examples": [
+        {
+          "text": "The form is online, so you don't have to stand in a queue.",
+          "meanings": {
+            "hi": "फ़ॉर्म ऑनलाइन है, इसलिए आपको कतार में खड़े होने की ज़रूरत नहीं है।"
+          }
+        },
+        {
+          "text": "You don't have to pay today; you can pay next week.",
+          "meanings": {
+            "hi": "आपको आज पैसे देने की ज़रूरत नहीं, अगले हफ़्ते दे सकते हैं।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "advice.ph.after_that",
+      "type": "phrase",
+      "text": "After that",
+      "pos": "phrase",
+      "gloss": "next, when you explain steps",
+      "meanings": {
+        "hi": "उसके बाद"
+      },
+      "examples": [
+        {
+          "text": "First, wash the rice. Then add water. After that, cook it for ten minutes.",
+          "meanings": {
+            "hi": "पहले चावल धोइए। फिर पानी डालिए। उसके बाद दस मिनट पकाइए।"
+          }
+        },
+        {
+          "text": "Fill the form. After that, give it to the clerk.",
+          "meanings": {
+            "hi": "फ़ॉर्म भरिए। उसके बाद उसे क्लर्क को दे दीजिए।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "advice.ph.make_sure",
+      "type": "phrase",
+      "text": "Make sure you",
+      "pos": "phrase",
+      "gloss": "tell someone to check or be certain",
+      "meanings": {
+        "hi": "पक्का कर लीजिए कि आप"
+      },
+      "examples": [
+        {
+          "text": "Make sure you save the file before you close the laptop.",
+          "meanings": {
+            "hi": "लैपटॉप बंद करने से पहले पक्का कर लीजिए कि फ़ाइल सेव है।"
+          }
+        },
+        {
+          "text": "Make sure you take your documents with you.",
+          "meanings": {
+            "hi": "पक्का कर लीजिए कि आप अपने दस्तावेज़ साथ ले जा रहे हैं।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "advice.ph.dont_forget",
+      "type": "phrase",
+      "text": "Don't forget to",
+      "pos": "phrase",
+      "gloss": "remind someone to do something",
+      "meanings": {
+        "hi": "... करना मत भूलिए"
+      },
+      "examples": [
+        {
+          "text": "Don't forget to carry your hall ticket tomorrow.",
+          "meanings": {
+            "hi": "कल अपना हॉल टिकट ले जाना मत भूलिए।"
+          }
+        },
+        {
+          "text": "Don't forget to switch off the gas after cooking.",
+          "meanings": {
+            "hi": "खाना पकाने के बाद गैस बंद करना मत भूलिए।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "advice.ph.better_to",
+      "type": "phrase",
+      "text": "it would be better to",
+      "pos": "phrase",
+      "gloss": "give a polite suggestion",
+      "meanings": {
+        "hi": "... करना बेहतर होगा"
+      },
+      "examples": [
+        {
+          "text": "The road is crowded at nine, so it would be better to leave at eight.",
+          "meanings": {
+            "hi": "नौ बजे सड़क पर भीड़ होती है, इसलिए आठ बजे निकलना बेहतर होगा।"
+          }
+        },
+        {
+          "text": "It would be better to call first before you go.",
+          "meanings": {
+            "hi": "जाने से पहले पहले फ़ोन कर लेना बेहतर होगा।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "advice.ph.whatever",
+      "type": "phrase",
+      "text": "Whatever you do, don't",
+      "pos": "phrase",
+      "gloss": "a strong warning not to do something",
+      "meanings": {
+        "hi": "कुछ भी करो, पर ... मत करना"
+      },
+      "examples": [
+        {
+          "text": "Whatever you do, don't share your UPI PIN with anyone.",
+          "meanings": {
+            "hi": "कुछ भी करो, अपना यूपीआई पिन किसी को मत बताना।"
+          }
+        },
+        {
+          "text": "Whatever you do, don't miss the first class.",
+          "meanings": {
+            "hi": "कुछ भी करो, पहली क्लास मत छोड़ना।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "advice.ph.take_time",
+      "type": "phrase",
+      "text": "Take your time",
+      "pos": "phrase",
+      "gloss": "tell someone not to hurry",
+      "meanings": {
+        "hi": "आराम से, जल्दी मत कीजिए"
+      },
+      "examples": [
+        {
+          "text": "There is no hurry with the form. Take your time.",
+          "meanings": {
+            "hi": "फ़ॉर्म की कोई जल्दी नहीं है। आराम से भरिए।"
+          }
+        },
+        {
+          "text": "Take your time and read each question twice.",
+          "meanings": {
+            "hi": "आराम से हर सवाल को दो बार पढ़िए।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    }
+  ],
+  "patterns": [
+    {
+      "id": "advice.p.modal_advice",
+      "title": {
+        "en": "Advice with should, must, have to, had better"
+      },
+      "formula": "should / shouldn't / must / mustn't / have to / had better + plain verb",
+      "explain": {
+        "en": "Use \"should\" for friendly advice, \"must\" for strong rules, \"have to\" for something needed, and \"had better\" for advice with a warning. After all of them use a plain verb without \"to\".",
+        "hi": "दोस्ताना सलाह के लिए \"should\", सख़्त नियम के लिए \"must\", ज़रूरत के लिए \"have to\" और चेतावनी वाली सलाह के लिए \"had better\" लगाइए। इन सबके बाद सादी क्रिया आती है, \"to\" के बिना (have to को छोड़कर)।"
+      },
+      "examples": [
+        {
+          "text": "You should drink more water.",
+          "meanings": {
+            "hi": "आपको ज़्यादा पानी पीना चाहिए।"
+          }
+        },
+        {
+          "text": "You had better leave now, or you will miss the bus.",
+          "meanings": {
+            "hi": "आप अभी निकल जाइए, वरना बस छूट जाएगी।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.modal"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "You should to drink water.",
+          "right": "You should drink water."
+        },
+        {
+          "wrong": "He must goes now.",
+          "right": "He must go now."
+        }
+      ]
+    },
+    {
+      "id": "advice.p.steps_imperatives",
+      "title": {
+        "en": "Instructions: imperatives and order words"
+      },
+      "formula": "First, + verb. Then + verb. After that, + verb. Finally, + verb.",
+      "explain": {
+        "en": "Start each step with a plain verb. Use First, Then, After that and Finally so the listener knows the order. For a warning use Don't + verb.",
+        "hi": "हर चरण की शुरुआत सादी क्रिया से कीजिए। क्रम बताने के लिए First, Then, After that और Finally लगाइए। चेतावनी के लिए Don't + क्रिया लगाइए।"
+      },
+      "examples": [
+        {
+          "text": "First, open the app. Then enter your number.",
+          "meanings": {
+            "hi": "पहले ऐप खोलिए। फिर अपना नंबर डालिए।"
+          }
+        },
+        {
+          "text": "Finally, check the amount and press Pay.",
+          "meanings": {
+            "hi": "अंत में रकम देखिए और Pay दबाइए।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.word_order"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "First you opens the app.",
+          "right": "First, open the app."
+        },
+        {
+          "wrong": "Then you should to enter your number.",
+          "right": "Then enter your number."
+        }
+      ]
+    },
+    {
+      "id": "advice.p.conditional_advice",
+      "title": {
+        "en": "Advice with if"
+      },
+      "formula": "If I were you, I would + verb. / If you + present, you will + verb.",
+      "explain": {
+        "en": "For advice about someone's situation, say \"If I were you, I would...\". For a likely result, say \"If you do this, you will...\". Use \"were\" after \"If I\".",
+        "hi": "किसी की स्थिति पर सलाह देने के लिए \"If I were you, I would...\" कहिए। संभावित नतीजे के लिए \"If you do this, you will...\" कहिए। \"If I\" के बाद \"were\" आता है।"
+      },
+      "examples": [
+        {
+          "text": "If I were you, I would call the bank today.",
+          "meanings": {
+            "hi": "अगर मैं आपकी जगह होता तो आज बैंक को फ़ोन करता।"
+          }
+        },
+        {
+          "text": "If you practise daily, you will improve quickly.",
+          "meanings": {
+            "hi": "अगर आप रोज़ अभ्यास करेंगे तो जल्दी सुधार होगा।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.tense_mix",
+        "gram.be_verb"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "If I am you, I will call.",
+          "right": "If I were you, I would call."
+        },
+        {
+          "wrong": "If you will practise, you improve.",
+          "right": "If you practise, you will improve."
+        }
+      ]
+    }
+  ],
+  "listening": [
+    {
+      "id": "advice.l.exam_stress",
+      "title": {
+        "en": "Advice from a friend before exams"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "I am so tired. I studied until three in the morning again."
+        },
+        {
+          "speaker": "B",
+          "text": "If I were you, I would sleep earlier. Tired students make silly mistakes."
+        },
+        {
+          "speaker": "A",
+          "text": "But I have so much to finish."
+        },
+        {
+          "speaker": "B",
+          "text": "Why don't you make a small plan for each day? Study two hours, then take a break."
+        },
+        {
+          "speaker": "A",
+          "text": "Okay. And what about my phone? I check it all the time."
+        },
+        {
+          "speaker": "B",
+          "text": "Whatever you do, don't keep it next to you while studying. Put it in another room."
+        },
+        {
+          "speaker": "A",
+          "text": "That is a good idea. Thank you, Meena."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "advice.l.exam_stress.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "What does the friend say about sleep?"
+          },
+          "options": [
+            "Sleep earlier",
+            "Sleep less",
+            "Sleep in class"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "advice.l.exam_stress.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What should he do with his phone?"
+          },
+          "options": [
+            "Keep it in another room",
+            "Switch it off for a week",
+            "Give it to a friend"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "advice.l.exam_stress.q3",
+          "type": "gist",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What is the main advice?"
+          },
+          "options": [
+            "Plan, rest and avoid distractions",
+            "Study all night",
+            "Take a holiday"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "advice.l.doctor_advice",
+      "title": {
+        "en": "At the clinic: advice from a doctor"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Doctor, I have had a cold and a cough for four days."
+        },
+        {
+          "speaker": "B",
+          "text": "You should rest for two days and drink warm water. I recommend this syrup."
+        },
+        {
+          "speaker": "A",
+          "text": "How often should I take it?"
+        },
+        {
+          "speaker": "B",
+          "text": "Take it twice a day, after food. Don't take it on an empty stomach."
+        },
+        {
+          "speaker": "A",
+          "text": "Should I go to the office tomorrow?"
+        },
+        {
+          "speaker": "B",
+          "text": "You had better stay at home. If the fever comes back, come to see me again."
+        },
+        {
+          "speaker": "A",
+          "text": "Thank you, doctor."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "advice.l.doctor_advice.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "How many days of rest does the doctor suggest?"
+          },
+          "options": [
+            "Two",
+            "Four",
+            "Ten"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "advice.l.doctor_advice.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "When should he take the syrup?"
+          },
+          "options": [
+            "Twice a day after food",
+            "Once a week",
+            "Only at night, before food"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "advice.l.doctor_advice.q3",
+          "type": "tf",
+          "tier": "stretch",
+          "prompt": {
+            "en": "The doctor says he can go to the office tomorrow."
+          },
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "advice.l.upi_steps",
+      "title": {
+        "en": "How to pay with UPI"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Papa, can you tell me how to pay the shop with UPI? I always forget."
+        },
+        {
+          "speaker": "B",
+          "text": "Of course. First, open the app and scan the QR code on the counter."
+        },
+        {
+          "speaker": "A",
+          "text": "Okay, and then?"
+        },
+        {
+          "speaker": "B",
+          "text": "Then enter the amount. After that, check the shop name on the screen."
+        },
+        {
+          "speaker": "A",
+          "text": "And finally?"
+        },
+        {
+          "speaker": "B",
+          "text": "Finally, enter your PIN and press Pay. Make sure you do not tell your PIN to anyone."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "advice.l.upi_steps.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "What is the first step?"
+          },
+          "options": [
+            "Open the app and scan the code",
+            "Enter your PIN",
+            "Press Pay"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "advice.l.upi_steps.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What should you check before the PIN?"
+          },
+          "options": [
+            "The shop name",
+            "The date",
+            "The phone battery"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "advice.l.upi_steps.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "Which step comes last?"
+          },
+          "options": [
+            "Enter the PIN and press Pay",
+            "Enter the amount",
+            "Scan the code"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "advice.l.new_job_tips",
+      "title": {
+        "en": "Tips for the first week at a new job"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "It is my first week at the new office, and I feel nervous."
+        },
+        {
+          "speaker": "B",
+          "text": "That is normal. My advice is to listen carefully and take notes."
+        },
+        {
+          "speaker": "A",
+          "text": "Should I ask many questions?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, you don't have to pretend you know everything. It's a good idea to ask your supervisor one question every day."
+        },
+        {
+          "speaker": "A",
+          "text": "What about lunch? I do not know anyone."
+        },
+        {
+          "speaker": "B",
+          "text": "Why don't you sit with the team? You will make friends in a week."
+        },
+        {
+          "speaker": "A",
+          "text": "Thanks. I will try."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "advice.l.new_job_tips.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "How does the speaker feel?"
+          },
+          "options": [
+            "Nervous",
+            "Angry",
+            "Bored"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "advice.l.new_job_tips.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What advice is given about questions?"
+          },
+          "options": [
+            "Ask one every day",
+            "Never ask",
+            "Ask only in emails"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "advice.l.new_job_tips.q3",
+          "type": "tf",
+          "tier": "stretch",
+          "prompt": {
+            "en": "The friend tells him to eat lunch alone."
+          },
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "advice.s.friend_cold",
+      "tier": "support",
+      "prompt": {
+        "en": "Your friend has a cold. Give three pieces of advice with should and why don't you."
+      },
+      "frames": [
+        "You should ___.",
+        "Why don't you ___?"
+      ],
+      "targetItemIds": [
+        "advice.v.advice",
+        "advice.v.rest",
+        "advice.ph.why_dont_you"
+      ],
+      "targetPatternIds": [
+        "advice.p.modal_advice"
+      ],
+      "expectedTurns": 3,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "advice.s.how_to_tea",
+      "tier": "support",
+      "prompt": {
+        "en": "Explain how to make a cup of chai in four steps. Use First, Then, After that and Finally."
+      },
+      "frames": [
+        "First, ___.",
+        "Then ___.",
+        "After that, ___.",
+        "Finally, ___."
+      ],
+      "targetItemIds": [
+        "advice.v.step",
+        "advice.ph.after_that"
+      ],
+      "targetPatternIds": [
+        "advice.p.steps_imperatives"
+      ],
+      "expectedTurns": 3,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "advice.s.study_advice",
+      "tier": "core",
+      "prompt": {
+        "en": "A younger student cannot focus on studies. Give four pieces of advice with reasons."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "advice.v.habit",
+        "advice.v.regularly",
+        "advice.v.avoid",
+        "advice.ph.think_should"
+      ],
+      "targetPatternIds": [
+        "advice.p.modal_advice"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "advice.s.explain_upi",
+      "tier": "core",
+      "prompt": {
+        "en": "Explain to an elderly relative how to send money with a phone app. Speak slowly and give the steps in order."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "advice.v.step",
+        "advice.v.carefully",
+        "advice.ph.make_sure",
+        "advice.ph.dont_forget"
+      ],
+      "targetPatternIds": [
+        "advice.p.steps_imperatives"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "advice.s.office_newcomer",
+      "tier": "core",
+      "prompt": {
+        "en": "A new colleague joins your office. Give advice for the first week and say what he or she does not have to do."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "advice.ph.dont_have_to",
+        "advice.ph.good_idea",
+        "advice.ph.take_time"
+      ],
+      "targetPatternIds": [
+        "advice.p.modal_advice"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "advice.s.if_i_were_you",
+      "tier": "stretch",
+      "prompt": {
+        "en": "Your friend is choosing between two jobs: higher pay far from home or lower pay near home. Give advice with If I were you and explain your reasons."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "advice.ph.if_were_you",
+        "advice.v.suggest",
+        "advice.ph.better_to"
+      ],
+      "targetPatternIds": [
+        "advice.p.conditional_advice"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "advice.s.warn_scam",
+      "tier": "stretch",
+      "prompt": {
+        "en": "Warn a family member about phone scams. Explain what to avoid, what to check and what to do if something goes wrong."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "advice.v.warning",
+        "advice.ph.whatever",
+        "advice.v.avoid",
+        "advice.v.follow"
+      ],
+      "targetPatternIds": [
+        "advice.p.modal_advice",
+        "advice.p.steps_imperatives"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "advice.s.bad_habit",
+      "tier": "stretch",
+      "prompt": {
+        "en": "A friend always sleeps late and is tired in class. Persuade him kindly to change the habit and suggest a step-by-step plan."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "advice.v.habit",
+        "advice.v.recommend",
+        "advice.v.instruction",
+        "advice.v.mistake"
+      ],
+      "targetPatternIds": [
+        "advice.p.conditional_advice",
+        "advice.p.steps_imperatives"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    }
+  ],
+  "roleplays": [
+    {
+      "id": "advice.r.friend_exam",
+      "title": {
+        "en": "Advice for a worried friend"
+      },
+      "aiRole": "worried friend",
+      "learnerRole": "friend",
+      "situation": {
+        "en": "Your friend is afraid of the exam. Listen and give friendly advice.",
+        "hi": "आपका दोस्त परीक्षा से डरा हुआ है। उसकी बात सुनिए और दोस्ताना सलाह दीजिए।"
+      },
+      "goalTags": [
+        "study",
+        "daily"
+      ],
+      "openingLine": "I am so worried about the exam. I cannot study properly.",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "Your friend says he has already tried your advice and it did not work."
+          }
+        }
+      },
+      "objectives": [
+        "ask what the problem is",
+        "give two pieces of advice",
+        "offer to help"
+      ]
+    },
+    {
+      "id": "advice.r.teach_app",
+      "title": {
+        "en": "Teaching someone to use an app"
+      },
+      "aiRole": "elderly neighbour",
+      "learnerRole": "helper",
+      "situation": {
+        "en": "Your neighbour wants to book a train ticket on a phone. Explain the steps clearly.",
+        "hi": "आपके पड़ोसी को फ़ोन पर ट्रेन टिकट बुक करना है। चरण साफ़-साफ़ समझाइए।"
+      },
+      "goalTags": [
+        "daily",
+        "travel"
+      ],
+      "openingLine": "Beta, I want to book a ticket on the phone, but I do not know how.",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The neighbour presses a wrong button, so you must give a correction step."
+          }
+        }
+      },
+      "objectives": [
+        "give steps in order",
+        "check the person understands",
+        "give a safety warning"
+      ]
+    },
+    {
+      "id": "advice.r.colleague_help",
+      "title": {
+        "en": "Helping a new colleague"
+      },
+      "aiRole": "new colleague",
+      "learnerRole": "senior colleague",
+      "situation": {
+        "en": "A new employee asks for advice about the office, the team and the work.",
+        "hi": "नया कर्मचारी दफ़्तर, टीम और काम के बारे में सलाह माँगता है।"
+      },
+      "goalTags": [
+        "work",
+        "confidence"
+      ],
+      "openingLine": "Hi, I just joined. Can I ask you for some advice?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The new colleague disagrees with your advice, so you must explain your reason."
+          }
+        }
+      },
+      "objectives": [
+        "give two clear pieces of advice",
+        "say one thing to avoid",
+        "invite them to ask again"
+      ]
+    },
+    {
+      "id": "advice.r.doctor_advice_rp",
+      "title": {
+        "en": "Advice at a pharmacy"
+      },
+      "aiRole": "customer with a cough",
+      "learnerRole": "pharmacist",
+      "situation": {
+        "en": "A customer has a cough. Give simple advice and explain how to take the medicine.",
+        "hi": "ग्राहक को खाँसी है। सरल सलाह दीजिए और दवा लेने का तरीक़ा समझाइए।"
+      },
+      "goalTags": [
+        "daily"
+      ],
+      "openingLine": "I have had a cough for three days. What do you recommend?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The customer says he is allergic to one ingredient, so you must change your advice."
+          }
+        }
+      },
+      "objectives": [
+        "suggest rest and fluids",
+        "explain how to take the medicine",
+        "say when to see a doctor"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "advice.x.vs1",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.advice"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"advice\"."
+      },
+      "options": [
+        "to stay away from something",
+        "in a slow and attentive way",
+        "needed; you must have it",
+        "helpful words about what to do"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"advice\" means helpful words about what to do.",
+        "hi": "\"advice\" का मतलब है सलाह।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "advice.x.vc2",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.advice"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "My brother gave me good ___ about my exams.",
+      "options": [
+        "advertise",
+        "address",
+        "advice",
+        "adventure"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: My brother gave me good advice about my exams.",
+        "hi": "मेरे भाई ने मुझे परीक्षा के बारे में अच्छी सलाह दी।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "advice.x.vs3",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.advice"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "ask",
+        "my",
+        "you",
+        "advice",
+        "Can",
+        "for",
+        "some",
+        "career?",
+        "I",
+        "about"
+      ],
+      "answer": [
+        4,
+        8,
+        0,
+        2,
+        5,
+        6,
+        3,
+        9,
+        1,
+        7
+      ],
+      "explain": {
+        "en": "Correct sentence: Can I ask you for some advice about my career?",
+        "hi": "क्या मैं अपने करियर के बारे में आपसे सलाह ले सकता हूँ?"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "advice.x.vs4",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.suggest"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"suggest\"."
+      },
+      "options": [
+        "to offer an idea or plan",
+        "something you do again and again",
+        "to relax and not work",
+        "words that tell about danger"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"suggest\" means to offer an idea or plan.",
+        "hi": "\"suggest\" का मतलब है सुझाव देना।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.vc5",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.suggest"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I ___ you talk to your teacher first.",
+      "options": [
+        "suggestion",
+        "suggesting",
+        "sugar",
+        "suggest"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: I suggest you talk to your teacher first.",
+        "hi": "मेरा सुझाव है कि आप पहले अपने टीचर से बात करें।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.vs6",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.suggest"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "suggested",
+        "the",
+        "She",
+        "traffic.",
+        "to",
+        "taking",
+        "the",
+        "metro",
+        "avoid"
+      ],
+      "answer": [
+        2,
+        0,
+        5,
+        6,
+        7,
+        4,
+        8,
+        1,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: She suggested taking the metro to avoid the traffic.",
+        "hi": "उसने ट्रैफ़िक से बचने के लिए मेट्रो लेने का सुझाव दिया।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.vs7",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.recommend"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"recommend\"."
+      },
+      "options": [
+        "to do what you are told",
+        "to say that something is good",
+        "words that tell you how to do something",
+        "often and at fixed times"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"recommend\" means to say that something is good.",
+        "hi": "\"recommend\" का मतलब है सिफ़ारिश करना।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.vc8",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.recommend"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I ___ this doctor because he listens carefully.",
+      "options": [
+        "recommend",
+        "repair",
+        "receive",
+        "recycle"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: I recommend this doctor because he listens carefully.",
+        "hi": "मैं इस डॉक्टर की सिफ़ारिश करता हूँ क्योंकि वे ध्यान से सुनते हैं।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.vs9",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.recommend"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "class",
+        "Can",
+        "Jaipur?",
+        "recommend",
+        "in",
+        "you",
+        "good",
+        "coaching",
+        "a"
+      ],
+      "answer": [
+        1,
+        5,
+        3,
+        8,
+        6,
+        7,
+        0,
+        4,
+        2
+      ],
+      "explain": {
+        "en": "Correct sentence: Can you recommend a good coaching class in Jaipur?",
+        "hi": "क्या आप जयपुर में किसी अच्छी कोचिंग का नाम बता सकते हैं?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.vs10",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.avoid"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"avoid\"."
+      },
+      "options": [
+        "start giving your own advice",
+        "to stay away from something",
+        "one part of a process",
+        "something done in the wrong way"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"avoid\" means to stay away from something.",
+        "hi": "\"avoid\" का मतलब है से बचना।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.vc11",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.avoid"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "You should ___ street food when you have a stomach problem.",
+      "options": [
+        "argue",
+        "awake",
+        "avoid",
+        "arrive"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: You should avoid street food when you have a stomach problem.",
+        "hi": "पेट की तकलीफ़ हो तो आपको सड़क किनारे का खाना खाने से बचना चाहिए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.vs12",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.avoid"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "avoid",
+        "sitting",
+        "break.",
+        "many",
+        "to",
+        "hours",
+        "without",
+        "a",
+        "for",
+        "Try"
+      ],
+      "answer": [
+        9,
+        4,
+        0,
+        1,
+        8,
+        3,
+        5,
+        6,
+        7,
+        2
+      ],
+      "explain": {
+        "en": "Correct sentence: Try to avoid sitting for many hours without a break.",
+        "hi": "बिना ब्रेक के कई घंटे बैठने से बचने की कोशिश कीजिए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.vs13",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.habit"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"habit\"."
+      },
+      "options": [
+        "something you do again and again",
+        "in a slow and attentive way",
+        "needed; you must have it",
+        "a friendly way to suggest something"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"habit\" means something you do again and again.",
+        "hi": "\"habit\" का मतलब है आदत।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "advice.x.vc14",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.habit"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Reading for fifteen minutes before sleep is a good ___.",
+      "options": [
+        "hammer",
+        "habit",
+        "honey",
+        "hotel"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: Reading for fifteen minutes before sleep is a good habit.",
+        "hi": "सोने से पहले पंद्रह मिनट पढ़ना अच्छी आदत है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "advice.x.vs15",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.habit"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "bad",
+        "became",
+        "the",
+        "during",
+        "Waking",
+        "holidays.",
+        "late",
+        "up",
+        "a",
+        "habit"
+      ],
+      "answer": [
+        4,
+        7,
+        6,
+        1,
+        8,
+        0,
+        9,
+        3,
+        2,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: Waking up late became a bad habit during the holidays.",
+        "hi": "छुट्टियों में देर से उठना बुरी आदत बन गई।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "advice.x.vs16",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.instruction"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"instruction\"."
+      },
+      "options": [
+        "to relax and not work",
+        "words that tell about danger",
+        "strong advice with a warning",
+        "words that tell you how to do something"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"instruction\" means words that tell you how to do something.",
+        "hi": "\"instruction\" का मतलब है निर्देश।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.vc17",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.instruction"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The ___ on the box says keep it in a cool place.",
+      "options": [
+        "instruction",
+        "invitation",
+        "introduction",
+        "intention"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: The instruction on the box says keep it in a cool place.",
+        "hi": "डिब्बे पर लिखा निर्देश कहता है कि इसे ठंडी जगह पर रखें।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.vs18",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.instruction"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "the",
+        "instructions",
+        "carefully.",
+        "Follow",
+        "doctor's"
+      ],
+      "answer": [
+        3,
+        0,
+        4,
+        1,
+        2
+      ],
+      "explain": {
+        "en": "Correct sentence: Follow the doctor's instructions carefully.",
+        "hi": "डॉक्टर के निर्देशों का ध्यान से पालन कीजिए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.vs19",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.step"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"step\"."
+      },
+      "options": [
+        "to do what you are told",
+        "give a gentle piece of advice",
+        "one part of a process",
+        "often and at fixed times"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"step\" means one part of a process.",
+        "hi": "\"step\" का मतलब है चरण, क़दम।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "advice.x.vc20",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.step"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The first ___ is to open the app and sign in.",
+      "options": [
+        "stamp",
+        "star",
+        "step",
+        "stone"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: The first step is to open the app and sign in.",
+        "hi": "पहला चरण ऐप खोलकर साइन इन करना है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "advice.x.vs21",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.step"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "you",
+        "at",
+        "one",
+        "the",
+        "a",
+        "course.",
+        "and",
+        "time,",
+        "finish",
+        "step",
+        "Take",
+        "will"
+      ],
+      "answer": [
+        10,
+        2,
+        9,
+        1,
+        4,
+        7,
+        6,
+        0,
+        11,
+        8,
+        3,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: Take one step at a time, and you will finish the course.",
+        "hi": "एक-एक क़दम बढ़ाइए, आप कोर्स पूरा कर लेंगे।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "advice.x.vs22",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.carefully"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"carefully\"."
+      },
+      "options": [
+        "in a slow and attentive way",
+        "something done in the wrong way",
+        "start giving your own advice",
+        "say that an action is wise"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"carefully\" means in a slow and attentive way.",
+        "hi": "\"carefully\" का मतलब है ध्यान से, सावधानी से।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.vc23",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.carefully"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Read the form ___ before you sign it.",
+      "options": [
+        "careless",
+        "careful",
+        "carefulness",
+        "carefully"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: Read the form carefully before you sign it.",
+        "hi": "साइन करने से पहले फ़ॉर्म को ध्यान से पढ़िए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.vs24",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.carefully"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "it",
+        "when",
+        "carefully",
+        "Drive",
+        "rains."
+      ],
+      "answer": [
+        3,
+        2,
+        1,
+        0,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: Drive carefully when it rains.",
+        "hi": "बारिश में सावधानी से गाड़ी चलाइए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.vs25",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.rest"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"rest\"."
+      },
+      "options": [
+        "say that something is not needed",
+        "to relax and not work",
+        "needed; you must have it",
+        "a friendly way to suggest something"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"rest\" means to relax and not work.",
+        "hi": "\"rest\" का मतलब है आराम करना।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "advice.x.vc26",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.rest"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "You should ___ for two days and drink warm water.",
+      "options": [
+        "rest",
+        "rent",
+        "rinse",
+        "rob"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: You should rest for two days and drink warm water.",
+        "hi": "आपको दो दिन आराम करना चाहिए और गुनगुना पानी पीना चाहिए।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "advice.x.vs27",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.rest"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "I",
+        "all",
+        "After",
+        "exam,",
+        "the",
+        "rested",
+        "afternoon."
+      ],
+      "answer": [
+        2,
+        4,
+        3,
+        0,
+        5,
+        1,
+        6
+      ],
+      "explain": {
+        "en": "Correct sentence: After the exam, I rested all afternoon.",
+        "hi": "परीक्षा के बाद मैंने पूरी दोपहर आराम किया।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "advice.x.vs28",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.regularly"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"regularly\"."
+      },
+      "options": [
+        "strong advice with a warning",
+        "next, when you explain steps",
+        "often and at fixed times",
+        "words that tell about danger"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"regularly\" means often and at fixed times.",
+        "hi": "\"regularly\" का मतलब है नियमित रूप से।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.vc29",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.regularly"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "You should exercise ___, not only on Sundays.",
+      "options": [
+        "really",
+        "regularly",
+        "recently",
+        "rarely"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: You should exercise regularly, not only on Sundays.",
+        "hi": "आपको नियमित रूप से कसरत करनी चाहिए, सिर्फ़ रविवार को नहीं।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.vs30",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.regularly"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "every",
+        "parents",
+        "her",
+        "She",
+        "regularly,",
+        "calls",
+        "evening."
+      ],
+      "answer": [
+        3,
+        5,
+        2,
+        1,
+        4,
+        0,
+        6
+      ],
+      "explain": {
+        "en": "Correct sentence: She calls her parents regularly, every evening.",
+        "hi": "वह हर शाम नियमित रूप से अपने माता-पिता को फ़ोन करती है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.vs31",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.mistake"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"mistake\"."
+      },
+      "options": [
+        "something done in the wrong way",
+        "to do what you are told",
+        "give a gentle piece of advice",
+        "tell someone to check or be certain"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"mistake\" means something done in the wrong way.",
+        "hi": "\"mistake\" का मतलब है गलती।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "advice.x.vc32",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.mistake"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Do not worry, everyone makes a ___ when learning.",
+      "options": [
+        "mission",
+        "mistake",
+        "mixture",
+        "mistrust"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: Do not worry, everyone makes a mistake when learning.",
+        "hi": "चिंता मत कीजिए, सीखते समय हर कोई गलती करता है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "advice.x.vs33",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.mistake"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "project",
+        "too",
+        "error",
+        "starting",
+        "was",
+        "late.",
+        "the",
+        "My",
+        "biggest"
+      ],
+      "answer": [
+        7,
+        8,
+        2,
+        4,
+        3,
+        6,
+        0,
+        1,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: My biggest error was starting the project too late.",
+        "hi": "मेरी सबसे बड़ी गलती प्रोजेक्ट देर से शुरू करना थी।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "advice.x.vs34",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.necessary"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"necessary\"."
+      },
+      "options": [
+        "start giving your own advice",
+        "say that an action is wise",
+        "remind someone to do something",
+        "needed; you must have it"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"necessary\" means needed; you must have it.",
+        "hi": "\"necessary\" का मतलब है ज़रूरी।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.vc35",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.necessary"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "It is ___ to carry your ID card to the exam hall.",
+      "options": [
+        "necessary",
+        "nervous",
+        "neutral",
+        "natural"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: It is necessary to carry your ID card to the exam hall.",
+        "hi": "परीक्षा हॉल में पहचान पत्र साथ ले जाना ज़रूरी है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.vs36",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.necessary"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "a",
+        "for",
+        "Is",
+        "country?",
+        "visa",
+        "necessary",
+        "this"
+      ],
+      "answer": [
+        2,
+        0,
+        4,
+        5,
+        1,
+        6,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: Is a visa necessary for this country?",
+        "hi": "क्या इस देश के लिए वीज़ा ज़रूरी है?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.vs37",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.warning"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"warning\"."
+      },
+      "options": [
+        "say that something is not needed",
+        "give a polite suggestion",
+        "words that tell about danger",
+        "a friendly way to suggest something"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"warning\" means words that tell about danger.",
+        "hi": "\"warning\" का मतलब है चेतावनी।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.vc38",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.warning"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The doctor gave me a ___ about too much sugar.",
+      "options": [
+        "warrant",
+        "warmth",
+        "wardrobe",
+        "warning"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: The doctor gave me a warning about too much sugar.",
+        "hi": "डॉक्टर ने मुझे ज़्यादा चीनी के बारे में चेतावनी दी।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.vs39",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.warning"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "no",
+        "notice",
+        "power",
+        "the",
+        "cut.",
+        "There",
+        "before",
+        "was"
+      ],
+      "answer": [
+        5,
+        7,
+        0,
+        1,
+        6,
+        3,
+        2,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: There was no notice before the power cut.",
+        "hi": "बिजली कटने से पहले कोई सूचना नहीं थी।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.vs40",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.follow"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"follow\"."
+      },
+      "options": [
+        "to do what you are told",
+        "strong advice with a warning",
+        "next, when you explain steps",
+        "a strong warning not to do something"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"follow\" means to do what you are told.",
+        "hi": "\"follow\" का मतलब है मानना, पालन करना।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.vc41",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.follow"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "If you ___ these steps, the app will work.",
+      "options": [
+        "fellow",
+        "allow",
+        "swallow",
+        "follow"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: If you follow these steps, the app will work.",
+        "hi": "अगर आप ये चरण अपनाएँगे तो ऐप चल जाएगा।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.vs42",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.v.follow"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "take",
+        "his",
+        "did",
+        "and",
+        "failed.",
+        "friend's",
+        "not",
+        "He",
+        "advice"
+      ],
+      "answer": [
+        7,
+        2,
+        6,
+        0,
+        1,
+        5,
+        8,
+        3,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: He did not take his friend's advice and failed.",
+        "hi": "उसने अपने दोस्त की सलाह नहीं मानी और फ़ेल हो गया।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.vs43",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.ph.if_were_you"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"if I were you\"."
+      },
+      "options": [
+        "tell someone not to hurry",
+        "start giving your own advice",
+        "give a gentle piece of advice",
+        "tell someone to check or be certain"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"if I were you\" means start giving your own advice.",
+        "hi": "\"if I were you\" का मतलब है अगर मैं आपकी जगह होता।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "advice.x.vc44",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.ph.if_were_you"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "It is your decision, but ___, I would apply for both jobs.",
+      "options": [
+        "if I were you",
+        "if I am you",
+        "if I be you",
+        "if I are you"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: It is your decision, but if I were you, I would apply for both jobs.",
+        "hi": "फ़ैसला आपका है, पर अगर मैं आपकी जगह होता तो दोनों नौकरियों के लिए आवेदन करता।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "advice.x.vs45",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.ph.if_were_you"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "you,",
+        "would",
+        "were",
+        "not",
+        "any",
+        "longer.",
+        "I",
+        "wait",
+        "If",
+        "I"
+      ],
+      "answer": [
+        8,
+        9,
+        2,
+        0,
+        6,
+        1,
+        3,
+        7,
+        4,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: If I were you, I would not wait any longer.",
+        "hi": "अगर मैं आपकी जगह होता तो और इंतज़ार नहीं करता।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "advice.x.vs46",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.ph.why_dont_you"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"Why don't you\"."
+      },
+      "options": [
+        "remind someone to do something",
+        "helpful words about what to do",
+        "a friendly way to suggest something",
+        "say that an action is wise"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"Why don't you\" means a friendly way to suggest something.",
+        "hi": "\"Why don't you\" का मतलब है क्यों न आप।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.vc47",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.ph.why_dont_you"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "You look tired. ___ take a short break?",
+      "options": [
+        "Why don't to you",
+        "Why don't you",
+        "Why you don't",
+        "Why not you"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: You look tired. Why don't you take a short break?",
+        "hi": "आप थके लग रहे हैं। क्यों न थोड़ा ब्रेक ले लें?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.vs48",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.ph.why_dont_you"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "for",
+        "help?",
+        "Why",
+        "your",
+        "teacher",
+        "don't",
+        "ask",
+        "you"
+      ],
+      "answer": [
+        2,
+        5,
+        7,
+        6,
+        3,
+        4,
+        0,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: Why don't you ask your teacher for help?",
+        "hi": "क्यों न आप अपने टीचर से मदद माँगें?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.vs49",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.ph.had_better"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"you had better\"."
+      },
+      "options": [
+        "say that something is not needed",
+        "give a polite suggestion",
+        "to offer an idea or plan",
+        "strong advice with a warning"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"you had better\" means strong advice with a warning.",
+        "hi": "\"you had better\" का मतलब है आपको चाहिए कि आप, वरना।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "advice.x.vc50",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.ph.had_better"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "It is going to rain, so ___ take an umbrella.",
+      "options": [
+        "you would better",
+        "you had better",
+        "you has better",
+        "you have better"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: It is going to rain, so you had better take an umbrella.",
+        "hi": "बारिश होने वाली है, इसलिए आप छाता ले लें तो बेहतर होगा।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "advice.x.vs51",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.ph.had_better"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "or",
+        "you",
+        "miss",
+        "will",
+        "bus.",
+        "hurry,",
+        "You",
+        "better",
+        "had",
+        "the"
+      ],
+      "answer": [
+        6,
+        8,
+        7,
+        5,
+        0,
+        1,
+        3,
+        2,
+        9,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: You had better hurry, or you will miss the bus.",
+        "hi": "आप जल्दी कीजिए, वरना बस छूट जाएगी।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "advice.x.vs52",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.ph.think_should"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"I think you should\"."
+      },
+      "options": [
+        "next, when you explain steps",
+        "a strong warning not to do something",
+        "to say that something is good",
+        "give a gentle piece of advice"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"I think you should\" means give a gentle piece of advice.",
+        "hi": "\"I think you should\" का मतलब है मुझे लगता है आपको ... चाहिए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.vc53",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.ph.think_should"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Your cough is not going away, so ___ see a doctor.",
+      "options": [
+        "I think you should",
+        "I think you must to",
+        "I think you should to",
+        "I thinks you should"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: Your cough is not going away, so I think you should see a doctor.",
+        "hi": "आपकी खाँसी जा नहीं रही, इसलिए मुझे लगता है आपको डॉक्टर को दिखाना चाहिए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.vs54",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.ph.think_should"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "today.",
+        "sleep",
+        "I",
+        "think",
+        "should",
+        "early",
+        "you"
+      ],
+      "answer": [
+        2,
+        3,
+        6,
+        4,
+        1,
+        5,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: I think you should sleep early today.",
+        "hi": "मुझे लगता है आपको आज जल्दी सो जाना चाहिए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.vs55",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.ph.good_idea"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"it's a good idea to\"."
+      },
+      "options": [
+        "tell someone not to hurry",
+        "to stay away from something",
+        "say that an action is wise",
+        "tell someone to check or be certain"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"it's a good idea to\" means say that an action is wise.",
+        "hi": "\"it's a good idea to\" का मतलब है ... करना अच्छा रहेगा।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "advice.x.vc56",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.ph.good_idea"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Before an interview, ___ visit the office address a day earlier.",
+      "options": [
+        "it's a good idea for",
+        "it's a good idea of",
+        "it's a good idea that to",
+        "it's a good idea to"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: Before an interview, it's a good idea to visit the office address a day earlier.",
+        "hi": "इंटरव्यू से पहले एक दिन पहले दफ़्तर का पता देख आना अच्छा रहेगा।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "advice.x.vs57",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.ph.good_idea"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "to",
+        "idea",
+        "keep",
+        "small",
+        "shops.",
+        "cash",
+        "a",
+        "some",
+        "for",
+        "It's",
+        "good"
+      ],
+      "answer": [
+        9,
+        6,
+        10,
+        1,
+        0,
+        2,
+        7,
+        5,
+        8,
+        3,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: It's a good idea to keep some cash for small shops.",
+        "hi": "छोटी दुकानों के लिए कुछ नकद पैसे रखना अच्छा रहेगा।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "advice.x.vs58",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.ph.dont_have_to"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"you don't have to\"."
+      },
+      "options": [
+        "something you do again and again",
+        "say that something is not needed",
+        "remind someone to do something",
+        "helpful words about what to do"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"you don't have to\" means say that something is not needed.",
+        "hi": "\"you don't have to\" का मतलब है आपको ... की ज़रूरत नहीं है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "advice.x.vc59",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.ph.dont_have_to"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The form is online, so ___ stand in a queue.",
+      "options": [
+        "you don't has to",
+        "you not have to",
+        "you don't have to",
+        "you mustn't to"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: The form is online, so you don't have to stand in a queue.",
+        "hi": "फ़ॉर्म ऑनलाइन है, इसलिए आपको कतार में खड़े होने की ज़रूरत नहीं है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "advice.x.vs60",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.ph.dont_have_to"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "today;",
+        "can",
+        "you",
+        "You",
+        "pay",
+        "to",
+        "week.",
+        "next",
+        "have",
+        "pay",
+        "don't"
+      ],
+      "answer": [
+        3,
+        10,
+        8,
+        5,
+        9,
+        0,
+        2,
+        1,
+        4,
+        7,
+        6
+      ],
+      "explain": {
+        "en": "Correct sentence: You don't have to pay today; you can pay next week.",
+        "hi": "आपको आज पैसे देने की ज़रूरत नहीं, अगले हफ़्ते दे सकते हैं।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "advice.x.vs61",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.ph.after_that"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"After that\"."
+      },
+      "options": [
+        "words that tell you how to do something",
+        "next, when you explain steps",
+        "give a polite suggestion",
+        "to offer an idea or plan"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"After that\" means next, when you explain steps.",
+        "hi": "\"After that\" का मतलब है उसके बाद।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.vc62",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.ph.after_that"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "First, wash the rice. Then add water. ___, cook it for ten minutes.",
+      "options": [
+        "After that",
+        "Because of that",
+        "In spite of that",
+        "As well as that"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: First, wash the rice. Then add water. After that, cook it for ten minutes.",
+        "hi": "पहले चावल धोइए। फिर पानी डालिए। उसके बाद दस मिनट पकाइए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.vs63",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.ph.after_that"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "clerk.",
+        "to",
+        "form.",
+        "Fill",
+        "it",
+        "give",
+        "After",
+        "that,",
+        "the",
+        "the"
+      ],
+      "answer": [
+        3,
+        8,
+        2,
+        6,
+        7,
+        5,
+        4,
+        1,
+        9,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: Fill the form. After that, give it to the clerk.",
+        "hi": "फ़ॉर्म भरिए। उसके बाद उसे क्लर्क को दे दीजिए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.vs64",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.ph.make_sure"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"Make sure you\"."
+      },
+      "options": [
+        "to say that something is good",
+        "one part of a process",
+        "tell someone to check or be certain",
+        "a strong warning not to do something"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"Make sure you\" means tell someone to check or be certain.",
+        "hi": "\"Make sure you\" का मतलब है पक्का कर लीजिए कि आप।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.vc65",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.ph.make_sure"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "___ save the file before you close the laptop.",
+      "options": [
+        "Make sure for you",
+        "Make sure you",
+        "Make sorry you",
+        "Make sure to you"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: Make sure you save the file before you close the laptop.",
+        "hi": "लैपटॉप बंद करने से पहले पक्का कर लीजिए कि फ़ाइल सेव है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.vs66",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.ph.make_sure"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "you.",
+        "sure",
+        "you",
+        "with",
+        "your",
+        "Make",
+        "take",
+        "documents"
+      ],
+      "answer": [
+        5,
+        1,
+        2,
+        6,
+        4,
+        7,
+        3,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: Make sure you take your documents with you.",
+        "hi": "पक्का कर लीजिए कि आप अपने दस्तावेज़ साथ ले जा रहे हैं।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.vs67",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.ph.dont_forget"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"Don't forget to\"."
+      },
+      "options": [
+        "tell someone not to hurry",
+        "to stay away from something",
+        "in a slow and attentive way",
+        "remind someone to do something"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"Don't forget to\" means remind someone to do something.",
+        "hi": "\"Don't forget to\" का मतलब है ... करना मत भूलिए।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "advice.x.vc68",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.ph.dont_forget"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "___ carry your hall ticket tomorrow.",
+      "options": [
+        "Not forget to",
+        "Don't forgetting to",
+        "Don't forget to",
+        "Don't forgot to"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: Don't forget to carry your hall ticket tomorrow.",
+        "hi": "कल अपना हॉल टिकट ले जाना मत भूलिए।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "advice.x.vs69",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.ph.dont_forget"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "off",
+        "forget",
+        "Don't",
+        "to",
+        "switch",
+        "gas",
+        "cooking.",
+        "the",
+        "after"
+      ],
+      "answer": [
+        2,
+        1,
+        3,
+        4,
+        0,
+        7,
+        5,
+        8,
+        6
+      ],
+      "explain": {
+        "en": "Correct sentence: Don't forget to switch off the gas after cooking.",
+        "hi": "खाना पकाने के बाद गैस बंद करना मत भूलिए।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "advice.x.vs70",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.ph.better_to"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"it would be better to\"."
+      },
+      "options": [
+        "helpful words about what to do",
+        "something you do again and again",
+        "to relax and not work",
+        "give a polite suggestion"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"it would be better to\" means give a polite suggestion.",
+        "hi": "\"it would be better to\" का मतलब है ... करना बेहतर होगा।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "advice.x.vc71",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.ph.better_to"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The road is crowded at nine, so ___ leave at eight.",
+      "options": [
+        "it would be better to",
+        "it would be better for",
+        "it would better to",
+        "it would be best of"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: The road is crowded at nine, so it would be better to leave at eight.",
+        "hi": "नौ बजे सड़क पर भीड़ होती है, इसलिए आठ बजे निकलना बेहतर होगा।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "advice.x.vs72",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.ph.better_to"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "call",
+        "first",
+        "go.",
+        "to",
+        "before",
+        "It",
+        "you",
+        "better",
+        "would",
+        "be"
+      ],
+      "answer": [
+        5,
+        8,
+        9,
+        7,
+        3,
+        0,
+        1,
+        4,
+        6,
+        2
+      ],
+      "explain": {
+        "en": "Correct sentence: It would be better to call first before you go.",
+        "hi": "जाने से पहले पहले फ़ोन कर लेना बेहतर होगा।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "advice.x.vs73",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.ph.whatever"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"Whatever you do, don't\"."
+      },
+      "options": [
+        "words that tell you how to do something",
+        "often and at fixed times",
+        "a strong warning not to do something",
+        "to offer an idea or plan"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"Whatever you do, don't\" means a strong warning not to do something.",
+        "hi": "\"Whatever you do, don't\" का मतलब है कुछ भी करो, पर ... मत करना।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "advice.x.vc74",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.ph.whatever"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "___ share your UPI PIN with anyone.",
+      "options": [
+        "Whenever you do, don't",
+        "Whatever you does, don't",
+        "Whoever you do, don't",
+        "Whatever you do, don't"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: Whatever you do, don't share your UPI PIN with anyone.",
+        "hi": "कुछ भी करो, अपना यूपीआई पिन किसी को मत बताना।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "advice.x.vs75",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.ph.whatever"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "the",
+        "do,",
+        "miss",
+        "don't",
+        "class.",
+        "first",
+        "you",
+        "Whatever"
+      ],
+      "answer": [
+        7,
+        6,
+        1,
+        3,
+        2,
+        0,
+        5,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: Whatever you do, don't miss the first class.",
+        "hi": "कुछ भी करो, पहली क्लास मत छोड़ना।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "advice.x.vs76",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.ph.take_time"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"Take your time\"."
+      },
+      "options": [
+        "something done in the wrong way",
+        "tell someone not to hurry",
+        "to say that something is good",
+        "one part of a process"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"Take your time\" means tell someone not to hurry.",
+        "hi": "\"Take your time\" का मतलब है आराम से, जल्दी मत कीजिए।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "advice.x.vc77",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.ph.take_time"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "There is no hurry with the form. ___.",
+      "options": [
+        "Break your time",
+        "Spend your hurry",
+        "Take your time",
+        "Lose your time"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: There is no hurry with the form. Take your time.",
+        "hi": "फ़ॉर्म की कोई जल्दी नहीं है। आराम से भरिए।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "advice.x.vs78",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "advice.ph.take_time"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "each",
+        "your",
+        "Take",
+        "twice.",
+        "question",
+        "time",
+        "and",
+        "read"
+      ],
+      "answer": [
+        2,
+        1,
+        5,
+        6,
+        7,
+        0,
+        4,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: Take your time and read each question twice.",
+        "hi": "आराम से हर सवाल को दो बार पढ़िए।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "advice.x.gs1",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "You ___ drink more water.",
+      "options": [
+        "should",
+        "to",
+        "are"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"Should\" is followed by a plain verb.",
+        "hi": "\"Should\" के बाद सादी क्रिया आती है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "advice.x.gs2",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "You ___ smoke near the petrol pump.",
+      "options": [
+        "mustn't",
+        "mustn't to",
+        "musts"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"Mustn't\" means it is forbidden.",
+        "hi": "\"Mustn't\" का मतलब है मना है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "advice.x.gs3",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "___ don't you ask your teacher?",
+      "options": [
+        "What",
+        "Why",
+        "Who"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"Why don't you\" suggests an idea.",
+        "hi": "\"Why don't you\" सुझाव देता है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "advice.x.gs4",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "If I ___ you, I would study today.",
+      "options": [
+        "were",
+        "am",
+        "be"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use \"were\" after \"If I\" in advice.",
+        "hi": "सलाह में \"If I\" के बाद \"were\" लगता है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "advice.x.gs5",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "First, ___ the app. Then sign in.",
+      "options": [
+        "opening",
+        "open",
+        "opens"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Instructions start with a plain verb.",
+        "hi": "निर्देश सादी क्रिया से शुरू होते हैं।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "advice.x.gs6",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "You have ___ show your ID at the gate.",
+      "options": [
+        "at",
+        "to",
+        "for"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"Have to\" means it is necessary.",
+        "hi": "\"Have to\" का मतलब है ज़रूरी है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "advice.x.gc7",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "You ___ wear a helmet. It is the law.",
+      "options": [
+        "must",
+        "might",
+        "would like"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"Must\" shows a strong rule.",
+        "hi": "\"Must\" सख़्त नियम दिखाता है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.gc8",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "It is cold outside. You had better ___ a jacket.",
+      "options": [
+        "to take",
+        "taking",
+        "take"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"Had better\" is followed by a plain verb.",
+        "hi": "\"Had better\" के बाद सादी क्रिया आती है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.gc9",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "You ___ come early tomorrow. The office is closed.",
+      "options": [
+        "don't have to",
+        "must",
+        "had better"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"Don't have to\" means it is not necessary.",
+        "hi": "\"Don't have to\" का मतलब है ज़रूरी नहीं।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.gc10",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "talk",
+        "to",
+        "the",
+        "I",
+        "would",
+        "If",
+        "manager.",
+        "you,",
+        "were",
+        "I"
+      ],
+      "answer": [
+        5,
+        9,
+        8,
+        7,
+        3,
+        4,
+        0,
+        1,
+        2,
+        6
+      ],
+      "explain": {
+        "en": "If I were you + I would + verb.",
+        "hi": "If I were you + I would + क्रिया।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.gc11",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "If you take this medicine twice a day, you ___ better soon.",
+      "options": [
+        "felt",
+        "will feel",
+        "would feel"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Likely result: If + present, will + verb.",
+        "hi": "संभावित नतीजा: If + present, will + क्रिया।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.gc12",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "carefully,",
+        "and",
+        "the",
+        "First,",
+        "submit",
+        "then",
+        "check",
+        "form",
+        "it."
+      ],
+      "answer": [
+        3,
+        6,
+        2,
+        7,
+        0,
+        1,
+        5,
+        4,
+        8
+      ],
+      "explain": {
+        "en": "Use First and then to show the order.",
+        "hi": "क्रम दिखाने के लिए First और then लगाइए।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.gs13",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "If I ___ you, I would not buy a phone on EMI.",
+      "options": [
+        "will be",
+        "were",
+        "am"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Use \"were\" for advice with \"would\".",
+        "hi": "\"would\" वाली सलाह में \"were\" लगता है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "advice.x.gs14",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "You ___ not skip breakfast every day; it is bad for your health.",
+      "options": [
+        "shall to",
+        "are",
+        "should"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"Should not\" is friendly advice against something.",
+        "hi": "\"Should not\" किसी बात के ख़िलाफ़ दोस्ताना सलाह है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "advice.x.gs15",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "with",
+        "Whatever",
+        "you",
+        "anyone.",
+        "your",
+        "share",
+        "PIN",
+        "don't",
+        "do,"
+      ],
+      "answer": [
+        1,
+        2,
+        8,
+        7,
+        5,
+        4,
+        6,
+        0,
+        3
+      ],
+      "explain": {
+        "en": "Whatever you do + don't + verb.",
+        "hi": "Whatever you do + don't + क्रिया।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "advice.x.gs16",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "You'd better ___ now, or you will miss the last bus.",
+      "options": [
+        "leave",
+        "leaving",
+        "to leave"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"You'd better\" is followed by a plain verb.",
+        "hi": "\"You'd better\" के बाद सादी क्रिया आती है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "advice.x.gs17",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "I suggest ___ the doctor before the pain gets worse.",
+      "options": [
+        "see",
+        "to saw",
+        "seeing"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"Suggest\" is followed by verb-ing.",
+        "hi": "\"Suggest\" के बाद क्रिया-ing आती है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "advice.x.gs18",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "the",
+        "file",
+        "that,",
+        "laptop.",
+        "the",
+        "close",
+        "After",
+        "and",
+        "save"
+      ],
+      "answer": [
+        6,
+        2,
+        8,
+        0,
+        1,
+        7,
+        5,
+        4,
+        3
+      ],
+      "explain": {
+        "en": "After that + imperative.",
+        "hi": "After that + आदेश वाली क्रिया।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "advice.x.ls1",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What does the speaker advise?"
+      },
+      "target": "You should drink more water.",
+      "options": [
+        "Eat more rice",
+        "Sleep less",
+        "Drink more water"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"You should drink more water.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "advice.x.ls2",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "When should you take the tablet?"
+      },
+      "target": "Take the tablet after lunch.",
+      "options": [
+        "Before lunch",
+        "At night",
+        "After lunch"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"Take the tablet after lunch.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "advice.x.ls3",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What is the first step?"
+      },
+      "target": "First, open the app. Then, enter your number.",
+      "options": [
+        "Pay the bill",
+        "Open the app",
+        "Enter your number"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"First, open the app. Then, enter your number.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "advice.x.ls4",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What must you show?"
+      },
+      "target": "You must show your ID at the gate.",
+      "options": [
+        "Your ticket",
+        "Your phone",
+        "Your ID"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"You must show your ID at the gate.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "advice.x.ls5",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What is the suggestion?"
+      },
+      "target": "Why don't you call him now?",
+      "options": [
+        "Send a letter",
+        "Call him now",
+        "Wait until night"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"Why don't you call him now?\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "advice.x.ls6",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What should you carry?"
+      },
+      "target": "Don't forget your umbrella today.",
+      "options": [
+        "A bottle",
+        "An umbrella",
+        "A raincoat"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"Don't forget your umbrella today.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "advice.x.lc7",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "When would the speaker start?"
+      },
+      "target": "If I were you, I would start studying tonight, not tomorrow.",
+      "options": [
+        "Next week",
+        "Tonight",
+        "Tomorrow"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"If I were you, I would start studying tonight, not tomorrow.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.lc8",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What is true?"
+      },
+      "target": "You don't have to come to the bank. You can do it on the app.",
+      "options": [
+        "You can use the app.",
+        "You must go to the bank.",
+        "The bank is closed forever."
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"You don't have to come to the bank. You can do it on the app.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.lc9",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Why should you leave early?"
+      },
+      "target": "You had better leave early because there is a lot of traffic near the station.",
+      "options": [
+        "The train is cancelled.",
+        "It is raining.",
+        "There is a lot of traffic."
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"You had better leave early because there is a lot of traffic near the station.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.lc10",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What is the last step?"
+      },
+      "target": "First wash your hands, then open the packet, and finally add hot water.",
+      "options": [
+        "Wash your hands",
+        "Add hot water",
+        "Open the packet"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"First wash your hands, then open the packet, and finally add hot water.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.lc11",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Who should you speak to?"
+      },
+      "target": "I think you should speak to your teacher. She is kind and she will help you.",
+      "options": [
+        "Your friend",
+        "Your neighbour",
+        "Your teacher"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"I think you should speak to your teacher. She is kind and she will help you.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.lc12",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What is the advice?"
+      },
+      "target": "It is a good idea to keep a copy of your documents in your email.",
+      "options": [
+        "Throw away old papers",
+        "Always carry the originals",
+        "Keep a copy in your email"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"It is a good idea to keep a copy of your documents in your email.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.ls13",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What must you never do?"
+      },
+      "target": "Whatever you do, don't share your PIN, even with someone who says he is from the bank.",
+      "options": [
+        "Use the app",
+        "Share your PIN",
+        "Visit the bank"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"Whatever you do, don't share your PIN, even with someone who says he is from the bank.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "advice.x.ls14",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Why take the morning train?"
+      },
+      "target": "I'd suggest taking the early morning train because the afternoon ones are always full.",
+      "options": [
+        "It is faster.",
+        "Afternoon trains are full.",
+        "It is cheaper."
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"I'd suggest taking the early morning train because the afternoon ones are always full.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "advice.x.ls15",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What will happen in a month?"
+      },
+      "target": "If you practise speaking every day for fifteen minutes, you will feel more confident in a month.",
+      "options": [
+        "You will finish the book.",
+        "You will get a job.",
+        "You will feel more confident."
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"If you practise speaking every day for fifteen minutes, you will feel more confident in a month.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "advice.x.ls16",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What was the advice?"
+      },
+      "target": "She advised him not to quit his job before he found another one.",
+      "options": [
+        "Quit at once",
+        "Ask for a loan",
+        "Keep the job until he finds another"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"She advised him not to quit his job before he found another one.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "advice.x.ls17",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Why take medicine after food?"
+      },
+      "target": "You should take the medicine on a full stomach, otherwise you may feel sick.",
+      "options": [
+        "To avoid feeling sick",
+        "To sleep better",
+        "To save money"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"You should take the medicine on a full stomach, otherwise you may feel sick.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "advice.x.ls18",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What is the advice?"
+      },
+      "target": "Rather than study all night, you had better sleep well, because tired students make silly mistakes.",
+      "options": [
+        "Study all night",
+        "Skip the exam",
+        "Sleep well before the exam"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"Rather than study all night, you had better sleep well, because tired students make silly mistakes.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "advice.x.ps1",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "You should drink more water.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "advice.x.ps2",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Why don't you ask your teacher?",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "advice.x.ps3",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "First, open the app.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "advice.x.ps4",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Don't forget your hall ticket.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "advice.x.ps5",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Take your time.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "advice.x.ps6",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "You should rest for two days.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "advice.x.pc7",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "If I were you, I would talk to the manager.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.pc8",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "You had better leave early because of the traffic.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.pc9",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Make sure you save the file before you close the laptop.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.pc10",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "I think you should see a doctor if the cough continues.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.pc11",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "After that, check the amount and press Pay.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.pc12",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "You don't have to come, because the form is online.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "advice.x.ps13",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Whatever you do, don't share your PIN with anyone, even a friend.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "advice.x.ps14",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "If I were you, I would not buy a new phone on EMI right now.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "advice.x.ps15",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "It would be better to call first, because the office may be closed.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "advice.x.ps16",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "If you practise daily for fifteen minutes, you will improve quickly.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "advice.x.ps17",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "First, read the form carefully. Then fill it in, and finally ask the clerk to check it.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "advice.x.ps18",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "I suggest taking the early train, because the afternoon trains are always full.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    }
+  ]
+}

@@ -5,7 +5,8 @@ import { MiniOrb } from '@/components/Orb';
 import { Aurora, Button, Card, Chip, EmptyState, IconButton, Pill, Screen, Sheet, Skeleton, item, stagger } from '@/components/ui';
 import { failCopy } from '@/components/Safety';
 import { api, whyFailed, type FailKind, type TutorVoice } from '@/lib/api';
-import { companionById, langName } from '@/lib/data';
+import { companionById } from '@/lib/data';
+import { useLangName, useTd } from '@/lib/dataText';
 import { haptic, useStore } from '@/lib/store';
 import { speak, stopSpeaking } from '@/lib/voice';
 import { useT, type Key } from '@/lib/i18n';
@@ -46,6 +47,8 @@ function CardActions({ playing, ready, failed, selected, name, onPreview, onSele
 
 export default function VoiceSelect() {
   const t = useT();
+  const ln = useLangName();
+  const td = useTd();
   const tutorVoice = useStore((s) => s.tutorVoice);
   const companion = companionById(useStore((s) => s.companionId));
   const [voices, setVoices] = useState<TutorVoice[] | null>(null);   // null = loading
@@ -98,7 +101,7 @@ export default function VoiceSelect() {
         {styles.length > 1 && (
           <motion.div variants={item} className="flex gap-2 overflow-x-auto no-scrollbar -mx-5 px-5" role="group" aria-label={t('voices.filterStyle')}>
             <Chip active={!style} onClick={() => setStyle('')} className="shrink-0">{t('voices.anyStyle')}</Chip>
-            {styles.map((st) => <Chip key={st} active={style === st} onClick={() => setStyle(st)} className="shrink-0">{cap(st)}</Chip>)}
+            {styles.map((st) => <Chip key={st} active={style === st} onClick={() => setStyle(st)} className="shrink-0">{td(cap(st))}</Chip>)}
           </motion.div>
         )}
 
@@ -132,7 +135,7 @@ export default function VoiceSelect() {
           <motion.div variants={item} role="alert">
             <Card className="rounded-[24px] flex flex-col items-center text-center gap-3 !py-6">
               <span className="w-[52px] h-[52px] rounded-[16px] grid place-items-center bg-amber/15 text-amber"><WifiOff size={22} /></span>
-              <div className="font-display text-[16px] font-extrabold">{failCopy(why, 'The voice list').title}</div>
+              <div className="font-display text-[16px] font-extrabold">{failCopy(why, t('voicex.list')).title}</div>
               <p className="text-[13px] text-muted max-w-[270px]">{why === 'offline' ? t('voices.errOffline') : why === 'unreachable' ? t('voices.errUnreachable') : t('voices.errUnavailable')} {t('voices.errTail')}</p>
               <Button variant="soft" className="!w-auto !min-h-[46px] !text-[14px]" onClick={() => void load()}>{t('voices.tryAgain')}</Button>
             </Card>
@@ -159,10 +162,10 @@ export default function VoiceSelect() {
                   {v.cloned && <Pill tone="accent" icon={<Mic2 size={13} />}>{t('voices.studio')}</Pill>}
                 </div>
                 <dl className="grid grid-cols-2 gap-2 mt-4">
-                  <Fact label={t('voices.languages')} className="col-span-2">{v.langs.length ? v.langs.slice(0, 3).map(langName).join(', ') + (v.langs.length > 3 ? ` +${v.langs.length - 3}` : '') : 'English'}</Fact>
-                  <Fact label={t('voices.accent')}>{v.accent || t('voices.neutral')}</Fact>
-                  <Fact label={t('voices.personality')}>{v.personality || t('voices.friendly')}</Fact>
-                  <Fact label={t('voices.style')}>{cap(v.style) || t('voices.everyday')}</Fact>
+                  <Fact label={t('voices.languages')} className="col-span-2">{v.langs.length ? v.langs.slice(0, 3).map(ln).join(', ') + (v.langs.length > 3 ? ` +${v.langs.length - 3}` : '') : ln('en')}</Fact>
+                  <Fact label={t('voices.accent')}>{v.accent ? td(v.accent) : t('voices.neutral')}</Fact>
+                  <Fact label={t('voices.personality')}>{v.personality ? td(v.personality) : t('voices.friendly')}</Fact>
+                  <Fact label={t('voices.style')}>{v.style ? td(cap(v.style)) : t('voices.everyday')}</Fact>
                 </dl>
                 <CardActions name={v.name} playing={playing === v.id} ready={ready} failed={failed === v.id} selected={selected} onPreview={() => void preview(v.id, v.sample || `Hello, I am ${v.name}. Let us practise together.`, v.id)} onSelect={() => select(v.id)} />
               </Card>

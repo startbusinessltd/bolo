@@ -1,0 +1,5358 @@
+{
+  "schema": "bolo.unit/1",
+  "version": 1,
+  "lang": "en",
+  "code": "FOOD",
+  "status": "draft",
+  "levelBand": "A1",
+  "title": {
+    "en": "Food, drink and ordering, restaurant",
+    "hi": "खाना, पेय और ऑर्डर करना, रेस्तरां"
+  },
+  "canDo": {
+    "en": "I can order food and drink politely, say what I like and do not like, and handle a small problem at a restaurant.",
+    "hi": "मैं विनम्रता से खाना और पेय ऑर्डर कर सकता/सकती हूँ, अपनी पसंद-नापसंद बता सकता/सकती हूँ और रेस्तरां में छोटी परेशानी संभाल सकता/सकती हूँ।"
+  },
+  "sets": [
+    {
+      "key": "core",
+      "title": {
+        "en": "Food, drink, likes and ordering",
+        "hi": "खाना, पेय, पसंद और ऑर्डर"
+      },
+      "itemIds": [
+        "food.v.menu",
+        "food.v.rice",
+        "food.v.bread",
+        "food.v.chicken",
+        "food.v.vegetables",
+        "food.v.fruit",
+        "food.v.spicy",
+        "food.v.sweet",
+        "food.v.hungry",
+        "food.v.thirsty",
+        "food.v.order",
+        "food.v.bill",
+        "food.v.tasty",
+        "food.v.tea",
+        "food.v.coffee",
+        "food.v.water",
+        "food.v.snack",
+        "food.v.dessert",
+        "food.v.plate",
+        "food.v.sugar",
+        "food.v.onion",
+        "food.v.vegetarian",
+        "food.ph.id_like",
+        "food.ph.i_want",
+        "food.ph.dont_eat",
+        "food.ph.could_i_have",
+        "food.ph.is_it_spicy",
+        "food.ph.no_onion",
+        "food.ph.bill_please",
+        "food.ph.was_delicious",
+        "food.ph.how_much",
+        "food.ph.recommend",
+        "food.ph.less_spicy",
+        "food.ph.pay_upi",
+        "food.ph.not_ordered",
+        "food.ph.table_for_two"
+      ],
+      "patternIds": [
+        "food.p.some_any",
+        "food.p.like_because",
+        "food.p.would_like",
+        "food.p.countable"
+      ]
+    },
+    {
+      "key": "restaurant",
+      "title": {
+        "en": "Restaurant conversation",
+        "hi": "रेस्तरां की बातचीत"
+      },
+      "itemIds": [
+        "food.v.menu",
+        "food.v.order",
+        "food.v.bill",
+        "food.v.plate",
+        "food.v.dessert",
+        "food.v.vegetarian",
+        "food.v.onion",
+        "food.v.spicy",
+        "food.ph.could_i_have",
+        "food.ph.is_it_spicy",
+        "food.ph.no_onion",
+        "food.ph.bill_please",
+        "food.ph.was_delicious",
+        "food.ph.recommend",
+        "food.ph.less_spicy",
+        "food.ph.pay_upi",
+        "food.ph.not_ordered",
+        "food.ph.table_for_two"
+      ],
+      "patternIds": [
+        "food.p.would_like",
+        "food.p.some_any"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "food.v.menu",
+      "type": "word",
+      "text": "menu",
+      "pos": "noun",
+      "gloss": "a list of food you can order",
+      "meanings": {
+        "hi": "मेन्यू, खाने की सूची"
+      },
+      "examples": [
+        {
+          "text": "Can I see the menu, please?",
+          "meanings": {
+            "hi": "क्या मैं मेन्यू देख सकता हूँ, कृपया?"
+          }
+        },
+        {
+          "text": "The menu is on the wall near the counter.",
+          "meanings": {
+            "hi": "मेन्यू काउंटर के पास दीवार पर लगा है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "food.v.rice",
+      "type": "word",
+      "text": "rice",
+      "pos": "noun",
+      "gloss": "white grain cooked and eaten with dal",
+      "meanings": {
+        "hi": "चावल"
+      },
+      "examples": [
+        {
+          "text": "I eat rice and dal for lunch.",
+          "meanings": {
+            "hi": "मैं दोपहर के खाने में चावल और दाल खाता हूँ।"
+          }
+        },
+        {
+          "text": "Do you want some more rice?",
+          "meanings": {
+            "hi": "क्या आपको थोड़े और चावल चाहिए?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "food.v.bread",
+      "type": "word",
+      "text": "bread",
+      "pos": "noun",
+      "gloss": "baked food made from flour",
+      "meanings": {
+        "hi": "ब्रेड, डबलरोटी"
+      },
+      "examples": [
+        {
+          "text": "We have bread and butter for breakfast.",
+          "meanings": {
+            "hi": "हम नाश्ते में ब्रेड और मक्खन खाते हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "food.v.chicken",
+      "type": "word",
+      "text": "chicken",
+      "pos": "noun",
+      "gloss": "meat from a bird",
+      "meanings": {
+        "hi": "चिकन, मुर्गे का मांस"
+      },
+      "examples": [
+        {
+          "text": "I don't eat chicken because I am vegetarian.",
+          "meanings": {
+            "hi": "मैं चिकन नहीं खाता क्योंकि मैं शाकाहारी हूँ।"
+          }
+        },
+        {
+          "text": "The chicken curry at this dhaba is very good.",
+          "meanings": {
+            "hi": "इस ढाबे की चिकन करी बहुत अच्छी है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "food.v.vegetables",
+      "type": "word",
+      "text": "vegetables",
+      "pos": "noun",
+      "gloss": "plants we cook and eat, like beans",
+      "meanings": {
+        "hi": "सब्ज़ियाँ"
+      },
+      "examples": [
+        {
+          "text": "My mother cooks fresh vegetables every day.",
+          "meanings": {
+            "hi": "मेरी माँ रोज़ ताज़ी सब्ज़ियाँ बनाती हैं।"
+          }
+        },
+        {
+          "text": "Which vegetables do you like?",
+          "meanings": {
+            "hi": "आपको कौन-सी सब्ज़ियाँ पसंद हैं?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true,
+      "soundTags": [
+        "v_w"
+      ]
+    },
+    {
+      "id": "food.v.fruit",
+      "type": "word",
+      "text": "fruit",
+      "pos": "noun",
+      "gloss": "sweet food that grows on trees",
+      "meanings": {
+        "hi": "फल"
+      },
+      "examples": [
+        {
+          "text": "I buy fruit from the market on Sunday.",
+          "meanings": {
+            "hi": "मैं रविवार को बाज़ार से फल खरीदता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "food.v.spicy",
+      "type": "word",
+      "text": "spicy",
+      "pos": "adjective",
+      "gloss": "with a strong, hot taste",
+      "meanings": {
+        "hi": "तीखा, मसालेदार"
+      },
+      "examples": [
+        {
+          "text": "This curry is too spicy for me.",
+          "meanings": {
+            "hi": "यह करी मेरे लिए बहुत तीखी है।"
+          }
+        },
+        {
+          "text": "I like spicy food, but my brother does not.",
+          "meanings": {
+            "hi": "मुझे तीखा खाना पसंद है, पर मेरे भाई को नहीं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "food.v.sweet",
+      "type": "word",
+      "text": "sweet",
+      "pos": "adjective",
+      "gloss": "with the taste of sugar",
+      "meanings": {
+        "hi": "मीठा"
+      },
+      "examples": [
+        {
+          "text": "The jalebi is too sweet for me.",
+          "meanings": {
+            "hi": "यह जलेबी मेरे लिए बहुत मीठी है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "food.v.hungry",
+      "type": "word",
+      "text": "hungry",
+      "pos": "adjective",
+      "gloss": "wanting to eat food",
+      "meanings": {
+        "hi": "भूखा"
+      },
+      "examples": [
+        {
+          "text": "I am hungry. Let's eat now.",
+          "meanings": {
+            "hi": "मुझे भूख लगी है। चलो अब खाते हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "food.v.thirsty",
+      "type": "word",
+      "text": "thirsty",
+      "pos": "adjective",
+      "gloss": "wanting to drink water",
+      "meanings": {
+        "hi": "प्यासा"
+      },
+      "examples": [
+        {
+          "text": "She is thirsty, so she drinks some water.",
+          "meanings": {
+            "hi": "उसे प्यास लगी है, इसलिए वह थोड़ा पानी पीती है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "food.v.order",
+      "type": "word",
+      "text": "order",
+      "pos": "verb",
+      "gloss": "to ask for food in a restaurant",
+      "meanings": {
+        "hi": "ऑर्डर करना, मँगवाना"
+      },
+      "examples": [
+        {
+          "text": "Let's order two plates of biryani.",
+          "meanings": {
+            "hi": "चलो दो प्लेट बिरयानी ऑर्डर करते हैं।"
+          }
+        },
+        {
+          "text": "We order tea first, then lunch.",
+          "meanings": {
+            "hi": "हम पहले चाय मँगवाते हैं, फिर खाना।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "food.v.bill",
+      "type": "word",
+      "text": "bill",
+      "pos": "noun",
+      "gloss": "paper that shows how much you must pay",
+      "meanings": {
+        "hi": "बिल"
+      },
+      "examples": [
+        {
+          "text": "Can we have the bill, please?",
+          "meanings": {
+            "hi": "क्या हमें बिल मिल सकता है, कृपया?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "food.v.tasty",
+      "type": "word",
+      "text": "tasty",
+      "pos": "adjective",
+      "gloss": "having a good flavour",
+      "meanings": {
+        "hi": "स्वादिष्ट, लज़ीज़"
+      },
+      "examples": [
+        {
+          "text": "The paneer is really tasty.",
+          "meanings": {
+            "hi": "पनीर सचमुच बहुत स्वादिष्ट है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "food.v.tea",
+      "type": "word",
+      "text": "tea",
+      "pos": "noun",
+      "gloss": "a hot drink made with tea leaves",
+      "meanings": {
+        "hi": "चाय"
+      },
+      "examples": [
+        {
+          "text": "One tea with less sugar, please.",
+          "meanings": {
+            "hi": "एक चाय, चीनी कम, कृपया।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "food.v.coffee",
+      "type": "word",
+      "text": "coffee",
+      "pos": "noun",
+      "gloss": "a hot brown drink with a strong smell",
+      "meanings": {
+        "hi": "कॉफ़ी"
+      },
+      "examples": [
+        {
+          "text": "I have coffee every morning before work.",
+          "meanings": {
+            "hi": "मैं रोज़ सुबह काम से पहले कॉफ़ी पीता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "food.v.water",
+      "type": "word",
+      "text": "water",
+      "pos": "noun",
+      "gloss": "the clear liquid we drink",
+      "meanings": {
+        "hi": "पानी"
+      },
+      "examples": [
+        {
+          "text": "Can I have a glass of water?",
+          "meanings": {
+            "hi": "क्या मुझे एक गिलास पानी मिल सकता है?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "food.v.snack",
+      "type": "word",
+      "text": "snack",
+      "pos": "noun",
+      "gloss": "a small meal between big meals",
+      "meanings": {
+        "hi": "नाश्ता, हल्का खाना"
+      },
+      "examples": [
+        {
+          "text": "I eat a snack at five with my tea.",
+          "meanings": {
+            "hi": "मैं शाम पाँच बजे चाय के साथ कुछ हल्का खाता हूँ।"
+          }
+        },
+        {
+          "text": "A samosa is a popular snack.",
+          "meanings": {
+            "hi": "समोसा एक लोकप्रिय नाश्ता है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "food.v.dessert",
+      "type": "word",
+      "text": "dessert",
+      "pos": "noun",
+      "gloss": "sweet food after a meal",
+      "meanings": {
+        "hi": "मीठा, मिठाई (खाने के बाद)"
+      },
+      "examples": [
+        {
+          "text": "We have ice cream for dessert.",
+          "meanings": {
+            "hi": "हम मीठे में आइसक्रीम खाते हैं।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "food.v.plate",
+      "type": "word",
+      "text": "plate",
+      "pos": "noun",
+      "gloss": "a flat dish for food",
+      "meanings": {
+        "hi": "थाली, प्लेट"
+      },
+      "examples": [
+        {
+          "text": "One plate of idli, please.",
+          "meanings": {
+            "hi": "एक प्लेट इडली, कृपया।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "food.v.sugar",
+      "type": "word",
+      "text": "sugar",
+      "pos": "noun",
+      "gloss": "a sweet white powder for tea and sweets",
+      "meanings": {
+        "hi": "चीनी"
+      },
+      "examples": [
+        {
+          "text": "No sugar in my tea, please.",
+          "meanings": {
+            "hi": "मेरी चाय में चीनी नहीं, कृपया।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "food.v.onion",
+      "type": "word",
+      "text": "onion",
+      "pos": "noun",
+      "gloss": "a round vegetable with a strong smell",
+      "meanings": {
+        "hi": "प्याज़"
+      },
+      "examples": [
+        {
+          "text": "I cannot eat onion in this dish.",
+          "meanings": {
+            "hi": "मैं इस सब्ज़ी में प्याज़ नहीं खा सकता।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "food.v.vegetarian",
+      "type": "word",
+      "text": "vegetarian",
+      "pos": "adjective",
+      "gloss": "not eating meat or fish",
+      "meanings": {
+        "hi": "शाकाहारी"
+      },
+      "examples": [
+        {
+          "text": "He is vegetarian, so he orders paneer.",
+          "meanings": {
+            "hi": "वह शाकाहारी है, इसलिए पनीर मँगवाता है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true,
+      "soundTags": [
+        "v_w"
+      ]
+    },
+    {
+      "id": "food.ph.id_like",
+      "type": "phrase",
+      "text": "I'd like ___, please.",
+      "pos": "phrase",
+      "gloss": "a polite way to order something",
+      "meanings": {
+        "hi": "मुझे ___ चाहिए, कृपया।"
+      },
+      "examples": [
+        {
+          "text": "I'd like a cup of tea, please.",
+          "meanings": {
+            "hi": "मुझे एक कप चाय चाहिए, कृपया।"
+          }
+        },
+        {
+          "text": "I'd like two parathas, please.",
+          "meanings": {
+            "hi": "मुझे दो पराठे चाहिए, कृपया।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "food.ph.i_want",
+      "type": "phrase",
+      "text": "I want ___.",
+      "pos": "phrase",
+      "gloss": "say what you want in a direct way",
+      "meanings": {
+        "hi": "मुझे ___ चाहिए।"
+      },
+      "examples": [
+        {
+          "text": "I want a cold drink.",
+          "meanings": {
+            "hi": "मुझे एक ठंडा पेय चाहिए।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "food.ph.dont_eat",
+      "type": "phrase",
+      "text": "I don't eat ___.",
+      "pos": "phrase",
+      "gloss": "say a food you avoid",
+      "meanings": {
+        "hi": "मैं ___ नहीं खाता/खाती।"
+      },
+      "examples": [
+        {
+          "text": "I don't eat meat on fasting days.",
+          "meanings": {
+            "hi": "मैं व्रत के दिनों में मांस नहीं खाता।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "food.ph.could_i_have",
+      "type": "phrase",
+      "text": "Could I have ___?",
+      "pos": "phrase",
+      "gloss": "a very polite request for something",
+      "meanings": {
+        "hi": "क्या मुझे ___ मिल सकता है?"
+      },
+      "examples": [
+        {
+          "text": "Could I have some more water?",
+          "meanings": {
+            "hi": "क्या मुझे थोड़ा और पानी मिल सकता है?"
+          }
+        },
+        {
+          "text": "Could I have the menu, please?",
+          "meanings": {
+            "hi": "क्या मुझे मेन्यू मिल सकता है, कृपया?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "food.ph.is_it_spicy",
+      "type": "phrase",
+      "text": "Is it spicy?",
+      "pos": "phrase",
+      "gloss": "ask about the hot taste of a dish",
+      "meanings": {
+        "hi": "क्या यह तीखा है?"
+      },
+      "examples": [
+        {
+          "text": "Is it spicy? I can't eat very spicy food.",
+          "meanings": {
+            "hi": "क्या यह तीखा है? मैं बहुत तीखा खाना नहीं खा सकता।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "food.ph.no_onion",
+      "type": "phrase",
+      "text": "No onion, please.",
+      "pos": "phrase",
+      "gloss": "ask the cook to leave something out",
+      "meanings": {
+        "hi": "प्याज़ मत डालिए, कृपया।"
+      },
+      "examples": [
+        {
+          "text": "Two parathas. No onion, please.",
+          "meanings": {
+            "hi": "दो पराठे। प्याज़ मत डालिए, कृपया।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "food.ph.bill_please",
+      "type": "phrase",
+      "text": "The bill, please.",
+      "pos": "phrase",
+      "gloss": "ask to pay at the end of a meal",
+      "meanings": {
+        "hi": "बिल दीजिए, कृपया।"
+      },
+      "examples": [
+        {
+          "text": "We are finished. The bill, please.",
+          "meanings": {
+            "hi": "हमारा खाना हो गया। बिल दीजिए, कृपया।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "food.ph.was_delicious",
+      "type": "phrase",
+      "text": "It was delicious.",
+      "pos": "phrase",
+      "gloss": "say that the food was very good",
+      "meanings": {
+        "hi": "यह बहुत स्वादिष्ट था।"
+      },
+      "examples": [
+        {
+          "text": "Thank you! It was delicious.",
+          "meanings": {
+            "hi": "धन्यवाद! यह बहुत स्वादिष्ट था।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "food.ph.how_much",
+      "type": "phrase",
+      "text": "How much is it?",
+      "pos": "phrase",
+      "gloss": "ask the price of something",
+      "meanings": {
+        "hi": "यह कितने का है?"
+      },
+      "examples": [
+        {
+          "text": "A cup of chai? How much is it?",
+          "meanings": {
+            "hi": "एक कप चाय? यह कितने की है?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "food.ph.recommend",
+      "type": "phrase",
+      "text": "What do you recommend?",
+      "pos": "phrase",
+      "gloss": "ask someone to suggest a dish",
+      "meanings": {
+        "hi": "आप क्या सुझाएँगे?"
+      },
+      "examples": [
+        {
+          "text": "I'm new here. What do you recommend?",
+          "meanings": {
+            "hi": "मैं यहाँ नया हूँ। आप क्या सुझाएँगे?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "food.ph.less_spicy",
+      "type": "phrase",
+      "text": "Less spicy, please.",
+      "pos": "phrase",
+      "gloss": "ask for a milder dish",
+      "meanings": {
+        "hi": "कम तीखा कीजिए, कृपया।"
+      },
+      "examples": [
+        {
+          "text": "Butter chicken, less spicy, please.",
+          "meanings": {
+            "hi": "बटर चिकन, कम तीखा, कृपया।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "food.ph.pay_upi",
+      "type": "phrase",
+      "text": "Can I pay by UPI?",
+      "pos": "phrase",
+      "gloss": "ask if you can pay with your phone",
+      "meanings": {
+        "hi": "क्या मैं यूपीआई से पैसे दे सकता हूँ?"
+      },
+      "examples": [
+        {
+          "text": "The food was great. Can I pay by UPI?",
+          "meanings": {
+            "hi": "खाना बहुत अच्छा था। क्या मैं यूपीआई से पैसे दे सकता हूँ?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "food.ph.not_ordered",
+      "type": "phrase",
+      "text": "This is not what I ordered.",
+      "pos": "phrase",
+      "gloss": "say politely that the dish is wrong",
+      "meanings": {
+        "hi": "यह वह नहीं है जो मैंने मँगवाया था।"
+      },
+      "examples": [
+        {
+          "text": "Sorry, this is not what I ordered.",
+          "meanings": {
+            "hi": "माफ़ कीजिए, यह वह नहीं है जो मैंने मँगवाया था।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "food.ph.table_for_two",
+      "type": "phrase",
+      "text": "A table for two, please.",
+      "pos": "phrase",
+      "gloss": "ask for a table when you arrive",
+      "meanings": {
+        "hi": "दो लोगों के लिए मेज़, कृपया।"
+      },
+      "examples": [
+        {
+          "text": "Good evening. A table for two, please.",
+          "meanings": {
+            "hi": "नमस्कार। दो लोगों के लिए मेज़, कृपया।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    }
+  ],
+  "patterns": [
+    {
+      "id": "food.p.some_any",
+      "title": {
+        "en": "some and any with food",
+        "hi": "खाने के शब्दों के साथ some और any"
+      },
+      "formula": "some = yes / offers; any = no / questions",
+      "explain": {
+        "en": "Use some in positive sentences and offers. Use any in negative sentences and questions.",
+        "hi": "सकारात्मक वाक्यों और प्रस्तावों में some लगाते हैं। नकारात्मक वाक्यों और प्रश्नों में any लगाते हैं।"
+      },
+      "examples": [
+        {
+          "text": "I'd like some water.",
+          "meanings": {
+            "hi": "मुझे थोड़ा पानी चाहिए।"
+          }
+        },
+        {
+          "text": "We don't have any rice today.",
+          "meanings": {
+            "hi": "आज हमारे पास चावल बिलकुल नहीं है।"
+          }
+        },
+        {
+          "text": "Do you have any vegetables?",
+          "meanings": {
+            "hi": "क्या आपके पास कोई सब्ज़ी है?"
+          }
+        }
+      ],
+      "errorKeys": [],
+      "commonErrors": [
+        {
+          "wrong": "We have not some bread.",
+          "right": "We don't have any bread."
+        }
+      ]
+    },
+    {
+      "id": "food.p.like_because",
+      "title": {
+        "en": "I like / I don't like + reason",
+        "hi": "पसंद या नापसंद और कारण"
+      },
+      "formula": "I like / don't like + food + because + it is + adjective",
+      "explain": {
+        "en": "Say what you like, then give a reason with because. After because, use a full sentence with is or are.",
+        "hi": "पहले बताइए कि आपको क्या पसंद है, फिर because से कारण दीजिए। because के बाद पूरा वाक्य आता है, जिसमें is या are होता है।"
+      },
+      "examples": [
+        {
+          "text": "I like biryani because it is tasty.",
+          "meanings": {
+            "hi": "मुझे बिरयानी पसंद है क्योंकि यह स्वादिष्ट होती है।"
+          }
+        },
+        {
+          "text": "I don't like karela because it is bitter.",
+          "meanings": {
+            "hi": "मुझे करेला पसंद नहीं क्योंकि यह कड़वा होता है।"
+          }
+        },
+        {
+          "text": "She likes mangoes because they are sweet.",
+          "meanings": {
+            "hi": "उसे आम पसंद हैं क्योंकि वे मीठे होते हैं।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.be_verb"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I like biryani because tasty.",
+          "right": "I like biryani because it is tasty."
+        },
+        {
+          "wrong": "He like tea.",
+          "right": "He likes tea."
+        }
+      ]
+    },
+    {
+      "id": "food.p.would_like",
+      "title": {
+        "en": "I would like / Would you like ...?",
+        "hi": "I would like और Would you like ...?"
+      },
+      "formula": "I'd like + food  |  Would you like + food?",
+      "explain": {
+        "en": "I'd like is a polite way to order. Would you like...? is a polite offer or question. Use it instead of the stronger I want.",
+        "hi": "I'd like ऑर्डर करने का विनम्र तरीका है। Would you like...? विनम्र प्रस्ताव या प्रश्न है। I want से यह ज़्यादा शालीन लगता है।"
+      },
+      "examples": [
+        {
+          "text": "I'd like a cup of tea, please.",
+          "meanings": {
+            "hi": "मुझे एक कप चाय चाहिए, कृपया।"
+          }
+        },
+        {
+          "text": "Would you like some more rice?",
+          "meanings": {
+            "hi": "क्या आप थोड़े और चावल लेंगे?"
+          }
+        },
+        {
+          "text": "Could I have the bill, please?",
+          "meanings": {
+            "hi": "क्या मुझे बिल मिल सकता है, कृपया?"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.modal",
+        "gram.question_form"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "You would like tea?",
+          "right": "Would you like some tea?"
+        },
+        {
+          "wrong": "I want a water.",
+          "right": "I'd like some water, please."
+        }
+      ]
+    },
+    {
+      "id": "food.p.countable",
+      "title": {
+        "en": "Things we can count and things we cannot",
+        "hi": "गिनने वाली और न गिनने वाली चीज़ें"
+      },
+      "formula": "two rotis / some rice / a glass of water",
+      "explain": {
+        "en": "Rotis, eggs and apples can be counted: one roti, two rotis. Rice, water and sugar cannot be counted, so say some rice or a glass of water.",
+        "hi": "रोटी, अंडा और सेब गिने जा सकते हैं: one roti, two rotis। चावल, पानी और चीनी गिने नहीं जाते, इसलिए some rice या a glass of water कहते हैं।"
+      },
+      "examples": [
+        {
+          "text": "I would like two rotis and some dal.",
+          "meanings": {
+            "hi": "मुझे दो रोटियाँ और थोड़ी दाल चाहिए।"
+          }
+        },
+        {
+          "text": "We need a glass of water and a plate of rice.",
+          "meanings": {
+            "hi": "हमें एक गिलास पानी और एक प्लेट चावल चाहिए।"
+          }
+        },
+        {
+          "text": "There are three eggs and some sugar in the bag.",
+          "meanings": {
+            "hi": "थैले में तीन अंडे और थोड़ी चीनी है।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.plural_s",
+        "gram.articles"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I want two rice.",
+          "right": "I want two plates of rice."
+        },
+        {
+          "wrong": "Give me a water.",
+          "right": "Give me some water."
+        }
+      ]
+    }
+  ],
+  "listening": [
+    {
+      "id": "food.l.dhaba_menu",
+      "title": {
+        "en": "A menu read aloud at a dhaba"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Good afternoon! Here is the menu. Today we have dal and rice for sixty rupees."
+        },
+        {
+          "speaker": "B",
+          "text": "What else do you have?"
+        },
+        {
+          "speaker": "A",
+          "text": "Paneer curry with two rotis is one hundred and twenty rupees. Chicken curry is one hundred and fifty."
+        },
+        {
+          "speaker": "B",
+          "text": "Is the paneer spicy?"
+        },
+        {
+          "speaker": "A",
+          "text": "A little. I can make it less spicy."
+        },
+        {
+          "speaker": "B",
+          "text": "Good. One paneer curry, less spicy, and one tea, please."
+        },
+        {
+          "speaker": "A",
+          "text": "Sure. The tea is ten rupees."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "food.l.dhaba_menu.q1",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "How much are the dal and rice?"
+          },
+          "options": [
+            "Sixty rupees",
+            "One hundred and twenty rupees",
+            "One hundred and fifty rupees"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "food.l.dhaba_menu.q2",
+          "type": "tf",
+          "tier": "support",
+          "prompt": {
+            "en": "The customer orders chicken curry."
+          },
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "food.l.dhaba_menu.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What change does the customer ask for?"
+          },
+          "options": [
+            "A less spicy paneer curry",
+            "More rotis",
+            "A cheaper tea"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "food.l.tea_stall",
+      "title": {
+        "en": "Three orders at a tea stall"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Next, please. What would you like?"
+        },
+        {
+          "speaker": "B",
+          "text": "Two teas, please. One with no sugar."
+        },
+        {
+          "speaker": "A",
+          "text": "Anything to eat?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, one samosa. How much is it?"
+        },
+        {
+          "speaker": "A",
+          "text": "Two teas and a samosa is thirty-five rupees."
+        },
+        {
+          "speaker": "C",
+          "text": "Hello. A coffee and a glass of water, please."
+        },
+        {
+          "speaker": "A",
+          "text": "Coffee is fifteen rupees. The water is free."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "food.l.tea_stall.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "How many teas does the first customer order?"
+          },
+          "options": [
+            "One",
+            "Two",
+            "Three"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "food.l.tea_stall.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What does the second customer drink with the water?"
+          },
+          "options": [
+            "Tea",
+            "Coffee",
+            "Lassi"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "food.l.tea_stall.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "How much does the first customer pay in total?"
+          },
+          "options": [
+            "Fifteen rupees",
+            "Thirty-five rupees",
+            "Fifty rupees"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "food.l.wrong_dish",
+      "title": {
+        "en": "A problem at a restaurant table"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Excuse me. I ordered paneer butter masala, but this is dal."
+        },
+        {
+          "speaker": "B",
+          "text": "I'm very sorry, sir. I will bring the paneer now."
+        },
+        {
+          "speaker": "A",
+          "text": "Thank you. And please, no onion in the new one."
+        },
+        {
+          "speaker": "B",
+          "text": "No problem. Anything else?"
+        },
+        {
+          "speaker": "C",
+          "text": "Could I have some more water, please?"
+        },
+        {
+          "speaker": "B",
+          "text": "Of course. One minute."
+        },
+        {
+          "speaker": "A",
+          "text": "The food smells good. We are very hungry!"
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "food.l.wrong_dish.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "What is the problem?"
+          },
+          "options": [
+            "The customer got dal, not paneer",
+            "The food is too cold",
+            "The bill is wrong"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "food.l.wrong_dish.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What does person C ask for?"
+          },
+          "options": [
+            "More water",
+            "The bill",
+            "A dessert"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "food.l.wrong_dish.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What does person A ask for in the new dish?"
+          },
+          "options": [
+            "No onion",
+            "Less sugar",
+            "More spice"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "food.l.phone_order",
+      "title": {
+        "en": "Ordering by phone with a change"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Hello, this is the restaurant. What would you like?"
+        },
+        {
+          "speaker": "B",
+          "text": "Two veg biryani and one raita, please."
+        },
+        {
+          "speaker": "A",
+          "text": "Sorry, the raita is finished today. We have plain curd."
+        },
+        {
+          "speaker": "B",
+          "text": "Okay, curd is fine. Please send it to twelve, Gandhi Road."
+        },
+        {
+          "speaker": "A",
+          "text": "Yes. It will take thirty minutes."
+        },
+        {
+          "speaker": "B",
+          "text": "Thank you. Can I pay by UPI?"
+        },
+        {
+          "speaker": "A",
+          "text": "Yes, you can pay when the delivery boy comes."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "food.l.phone_order.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "What is finished today?"
+          },
+          "options": [
+            "The raita",
+            "The biryani",
+            "The curd"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "food.l.phone_order.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "How long will it take?"
+          },
+          "options": [
+            "Ten minutes",
+            "Thirty minutes",
+            "One hour"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "food.l.phone_order.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "When can the customer pay?"
+          },
+          "options": [
+            "Now, on the phone",
+            "When the food comes",
+            "Tomorrow"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "food.l.likes_dislikes",
+      "title": {
+        "en": "Two colleagues talk about food"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Do you like fish?"
+        },
+        {
+          "speaker": "B",
+          "text": "No, I don't. I don't like the smell. But I like chicken."
+        },
+        {
+          "speaker": "A",
+          "text": "I am vegetarian. I don't eat meat or fish."
+        },
+        {
+          "speaker": "B",
+          "text": "What do you eat for dinner?"
+        },
+        {
+          "speaker": "A",
+          "text": "Mostly dal, vegetables and rice. And I love sweets!"
+        },
+        {
+          "speaker": "B",
+          "text": "Me too. Gulab jamun is my favourite."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "food.l.likes_dislikes.q1",
+          "type": "tf",
+          "tier": "support",
+          "prompt": {
+            "en": "Speaker B likes fish."
+          },
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "food.l.likes_dislikes.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "Why does speaker B not like fish?"
+          },
+          "options": [
+            "The smell",
+            "The price",
+            "The colour"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "food.l.likes_dislikes.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What is speaker B's favourite sweet?"
+          },
+          "options": [
+            "Jalebi",
+            "Gulab jamun",
+            "Ice cream"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "food.s.order_five",
+      "tier": "support",
+      "prompt": {
+        "en": "Order five things from a tea stall menu. Say each one with 'I'd like...'."
+      },
+      "frames": [
+        "I'd like ___, please.",
+        "And I would like ___, please."
+      ],
+      "targetItemIds": [
+        "food.ph.id_like",
+        "food.v.tea",
+        "food.v.snack"
+      ],
+      "targetPatternIds": [
+        "food.p.would_like"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "food.s.favourite_food",
+      "tier": "support",
+      "prompt": {
+        "en": "Tell me about your favourite food and say why you like it."
+      },
+      "frames": [
+        "I like ___ because it is ___.",
+        "I eat it with ___."
+      ],
+      "targetItemIds": [
+        "food.v.tasty",
+        "food.v.spicy",
+        "food.v.sweet"
+      ],
+      "targetPatternIds": [
+        "food.p.like_because"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "food.s.dislikes",
+      "tier": "core",
+      "prompt": {
+        "en": "Tell me three foods you don't like or don't eat. Give a reason for each one."
+      },
+      "targetItemIds": [
+        "food.ph.dont_eat",
+        "food.v.spicy",
+        "food.v.vegetarian"
+      ],
+      "targetPatternIds": [
+        "food.p.like_because"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "food.s.polite_requests",
+      "tier": "core",
+      "prompt": {
+        "en": "You are at a restaurant. Ask politely for water, the bill, less spicy food and one more roti."
+      },
+      "targetItemIds": [
+        "food.ph.could_i_have",
+        "food.ph.bill_please",
+        "food.ph.less_spicy"
+      ],
+      "targetPatternIds": [
+        "food.p.would_like"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "food.s.dinner_menu",
+      "tier": "core",
+      "prompt": {
+        "en": "Plan a six-item dinner menu for your family and say it aloud. Use some and any where they fit."
+      },
+      "targetItemIds": [
+        "food.v.rice",
+        "food.v.vegetables",
+        "food.v.dessert"
+      ],
+      "targetPatternIds": [
+        "food.p.some_any",
+        "food.p.countable"
+      ],
+      "expectedTurns": 6,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "food.s.vegetable_sound",
+      "tier": "core",
+      "prompt": {
+        "en": "Read aloud and then use each word in a sentence: vegetable, sandwich, chicken, vegetarian."
+      },
+      "targetItemIds": [
+        "food.v.vegetables",
+        "food.v.vegetarian",
+        "food.v.chicken"
+      ],
+      "targetPatternIds": [],
+      "expectedTurns": 4,
+      "pronunciationFocus": {
+        "soundTag": "v_w",
+        "words": [
+          "vegetables",
+          "vegetarian",
+          "very"
+        ]
+      }
+    },
+    {
+      "id": "food.s.sweet_or_spicy",
+      "tier": "stretch",
+      "prompt": {
+        "en": "Do you prefer sweet or spicy food? Explain with two reasons and one example from last week."
+      },
+      "targetItemIds": [
+        "food.v.spicy",
+        "food.v.sweet",
+        "food.v.tasty"
+      ],
+      "targetPatternIds": [
+        "food.p.like_because"
+      ],
+      "expectedTurns": 6,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "food.s.recommend_city",
+      "tier": "stretch",
+      "prompt": {
+        "en": "A friend from another city is visiting you. Tell them what to eat in your area, what to avoid, and why."
+      },
+      "targetItemIds": [
+        "food.ph.recommend",
+        "food.v.tasty",
+        "food.v.spicy"
+      ],
+      "targetPatternIds": [
+        "food.p.some_any",
+        "food.p.like_because"
+      ],
+      "expectedTurns": 7,
+      "pronunciationFocus": null
+    }
+  ],
+  "roleplays": [
+    {
+      "id": "food.r.cafe_order",
+      "title": {
+        "en": "Order tea and a snack at a cafe"
+      },
+      "aiRole": "cafe waiter",
+      "learnerRole": "customer",
+      "situation": {
+        "en": "You are in a small cafe. Order tea and a snack, ask the price, and pay.",
+        "hi": "आप एक छोटे कैफ़े में हैं। चाय और नाश्ता मँगवाइए, दाम पूछिए और भुगतान कीजिए।"
+      },
+      "goalTags": [
+        "daily",
+        "confidence"
+      ],
+      "openingLine": "Hello! Welcome. What can I get you?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The cafe has no more of the snack you wanted, so you must choose another one."
+          }
+        }
+      },
+      "objectives": [
+        "order with I'd like...",
+        "ask How much is it?",
+        "pay by cash or UPI"
+      ]
+    },
+    {
+      "id": "food.r.restaurant_two",
+      "title": {
+        "en": "Dinner for two at a restaurant"
+      },
+      "aiRole": "restaurant waiter",
+      "learnerRole": "guest",
+      "situation": {
+        "en": "You and a friend eat at a restaurant. Order for two, ask about spice, politely report a wrong dish, and ask for the bill.",
+        "hi": "आप और आपका दोस्त रेस्तरां में खाना खा रहे हैं। दो लोगों का ऑर्डर दीजिए, तीखेपन के बारे में पूछिए, गलत डिश के बारे में विनम्रता से बताइए और बिल माँगिए।"
+      },
+      "goalTags": [
+        "daily",
+        "work"
+      ],
+      "openingLine": "Good evening! A table for two? Here is the menu.",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The waiter brings a dish with onion, but you asked for no onion."
+          }
+        }
+      },
+      "objectives": [
+        "use Could I have...",
+        "ask if a dish is spicy",
+        "report a problem politely",
+        "ask for the bill"
+      ]
+    },
+    {
+      "id": "food.r.dhaba_travel",
+      "title": {
+        "en": "Lunch at a highway dhaba"
+      },
+      "aiRole": "dhaba owner",
+      "learnerRole": "traveller",
+      "situation": {
+        "en": "You stop at a highway dhaba on a long trip. Ask what is in a dish, ask for less spicy food, and pay by UPI.",
+        "hi": "आप लंबे सफ़र में हाईवे के एक ढाबे पर रुके हैं। पूछिए कि डिश में क्या है, कम तीखा माँगिए और यूपीआई से भुगतान कीजिए।"
+      },
+      "goalTags": [
+        "travel",
+        "daily"
+      ],
+      "openingLine": "Namaste! Sit anywhere. What would you like to eat?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The UPI network is down, so you must pay another way."
+          }
+        }
+      },
+      "objectives": [
+        "ask what is in a dish",
+        "ask for less spicy",
+        "ask about payment"
+      ]
+    },
+    {
+      "id": "food.r.phone_delivery",
+      "title": {
+        "en": "Order food by phone"
+      },
+      "aiRole": "restaurant staff member",
+      "learnerRole": "customer",
+      "situation": {
+        "en": "You call a restaurant to order dinner for the family. One item is finished, so you choose something else, and you give your address.",
+        "hi": "आप परिवार के रात के खाने के लिए रेस्तरां को फ़ोन करते हैं। एक चीज़ खत्म है, इसलिए आप कुछ और चुनते हैं और अपना पता बताते हैं।"
+      },
+      "goalTags": [
+        "daily",
+        "work",
+        "study"
+      ],
+      "openingLine": "Hello, thank you for calling. What would you like to order?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The restaurant says the delivery will now take an hour. You decide whether to wait or pick it up."
+          }
+        }
+      },
+      "objectives": [
+        "order two or three dishes",
+        "accept a change",
+        "give an address clearly"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "food.x.1",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.menu",
+        "food.v.rice",
+        "food.v.bread",
+        "food.v.chicken",
+        "food.v.vegetables"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "menu",
+          "right": "मेन्यू, खाने की सूची"
+        },
+        {
+          "left": "rice",
+          "right": "चावल"
+        },
+        {
+          "left": "bread",
+          "right": "ब्रेड, डबलरोटी"
+        },
+        {
+          "left": "chicken",
+          "right": "चिकन, मुर्गे का मांस"
+        },
+        {
+          "left": "vegetables",
+          "right": "सब्ज़ियाँ"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "food.x.2",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.fruit",
+        "food.v.spicy",
+        "food.v.sweet",
+        "food.v.hungry",
+        "food.v.thirsty"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "fruit",
+          "right": "फल"
+        },
+        {
+          "left": "spicy",
+          "right": "तीखा, मसालेदार"
+        },
+        {
+          "left": "sweet",
+          "right": "मीठा"
+        },
+        {
+          "left": "hungry",
+          "right": "भूखा"
+        },
+        {
+          "left": "thirsty",
+          "right": "प्यासा"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "food.x.3",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.order",
+        "food.v.bill",
+        "food.v.tasty",
+        "food.v.tea",
+        "food.v.coffee"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "order",
+          "right": "ऑर्डर करना, मँगवाना"
+        },
+        {
+          "left": "bill",
+          "right": "बिल"
+        },
+        {
+          "left": "tasty",
+          "right": "स्वादिष्ट, लज़ीज़"
+        },
+        {
+          "left": "tea",
+          "right": "चाय"
+        },
+        {
+          "left": "coffee",
+          "right": "कॉफ़ी"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "food.x.4",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.water",
+        "food.v.snack",
+        "food.v.dessert",
+        "food.v.plate",
+        "food.v.sugar"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "water",
+          "right": "पानी"
+        },
+        {
+          "left": "snack",
+          "right": "नाश्ता, हल्का खाना"
+        },
+        {
+          "left": "dessert",
+          "right": "मीठा, मिठाई (खाने के बाद)"
+        },
+        {
+          "left": "plate",
+          "right": "थाली, प्लेट"
+        },
+        {
+          "left": "sugar",
+          "right": "चीनी"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "food.x.5",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.onion",
+        "food.v.vegetarian",
+        "food.ph.id_like",
+        "food.ph.i_want",
+        "food.ph.dont_eat"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "onion",
+          "right": "प्याज़"
+        },
+        {
+          "left": "vegetarian",
+          "right": "शाकाहारी"
+        },
+        {
+          "left": "I'd like ___, please.",
+          "right": "मुझे ___ चाहिए, कृपया।"
+        },
+        {
+          "left": "I want ___.",
+          "right": "मुझे ___ चाहिए।"
+        },
+        {
+          "left": "I don't eat ___.",
+          "right": "मैं ___ नहीं खाता/खाती।"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "food.x.6",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.ph.could_i_have",
+        "food.ph.is_it_spicy",
+        "food.ph.no_onion",
+        "food.ph.bill_please",
+        "food.ph.was_delicious"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "Could I have ___?",
+          "right": "क्या मुझे ___ मिल सकता है?"
+        },
+        {
+          "left": "Is it spicy?",
+          "right": "क्या यह तीखा है?"
+        },
+        {
+          "left": "No onion, please.",
+          "right": "प्याज़ मत डालिए, कृपया।"
+        },
+        {
+          "left": "The bill, please.",
+          "right": "बिल दीजिए, कृपया।"
+        },
+        {
+          "left": "It was delicious.",
+          "right": "यह बहुत स्वादिष्ट था।"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "food.x.7",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.ph.how_much",
+        "food.ph.recommend",
+        "food.ph.less_spicy",
+        "food.ph.pay_upi",
+        "food.ph.not_ordered",
+        "food.ph.table_for_two"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "How much is it?",
+          "right": "यह कितने का है?"
+        },
+        {
+          "left": "What do you recommend?",
+          "right": "आप क्या सुझाएँगे?"
+        },
+        {
+          "left": "Less spicy, please.",
+          "right": "कम तीखा कीजिए, कृपया।"
+        },
+        {
+          "left": "Can I pay by UPI?",
+          "right": "क्या मैं यूपीआई से पैसे दे सकता हूँ?"
+        },
+        {
+          "left": "This is not what I ordered.",
+          "right": "यह वह नहीं है जो मैंने मँगवाया था।"
+        },
+        {
+          "left": "A table for two, please.",
+          "right": "दो लोगों के लिए मेज़, कृपया।"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "food.x.8",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.menu"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'menu'."
+      },
+      "options": [
+        "स्वादिष्ट, लज़ीज़",
+        "मेन्यू, खाने की सूची",
+        "प्याज़"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'menu' means a list of food you can order.",
+        "hi": "'menu' का मतलब है: मेन्यू, खाने की सूची।"
+      }
+    },
+    {
+      "id": "food.x.9",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.rice"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'rice'."
+      },
+      "options": [
+        "प्यासा",
+        "चिकन, मुर्गे का मांस",
+        "चावल"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'rice' means white grain cooked and eaten with dal.",
+        "hi": "'rice' का मतलब है: चावल।"
+      }
+    },
+    {
+      "id": "food.x.10",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.bread"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'bread'."
+      },
+      "options": [
+        "मीठा, मिठाई (खाने के बाद)",
+        "प्यासा",
+        "ब्रेड, डबलरोटी"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'bread' means baked food made from flour.",
+        "hi": "'bread' का मतलब है: ब्रेड, डबलरोटी।"
+      }
+    },
+    {
+      "id": "food.x.11",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.chicken"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'chicken'."
+      },
+      "options": [
+        "चिकन, मुर्गे का मांस",
+        "चीनी",
+        "चावल"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'chicken' means meat from a bird.",
+        "hi": "'chicken' का मतलब है: चिकन, मुर्गे का मांस।"
+      }
+    },
+    {
+      "id": "food.x.12",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.vegetables"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'vegetables'."
+      },
+      "options": [
+        "नाश्ता, हल्का खाना",
+        "ऑर्डर करना, मँगवाना",
+        "सब्ज़ियाँ"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'vegetables' means plants we cook and eat, like beans.",
+        "hi": "'vegetables' का मतलब है: सब्ज़ियाँ।"
+      }
+    },
+    {
+      "id": "food.x.13",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.fruit"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'fruit'."
+      },
+      "options": [
+        "नाश्ता, हल्का खाना",
+        "फल",
+        "पानी"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'fruit' means sweet food that grows on trees.",
+        "hi": "'fruit' का मतलब है: फल।"
+      }
+    },
+    {
+      "id": "food.x.14",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.spicy"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'spicy'."
+      },
+      "options": [
+        "तीखा, मसालेदार",
+        "थाली, प्लेट",
+        "स्वादिष्ट, लज़ीज़"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'spicy' means with a strong, hot taste.",
+        "hi": "'spicy' का मतलब है: तीखा, मसालेदार।"
+      }
+    },
+    {
+      "id": "food.x.15",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.sweet"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'sweet'."
+      },
+      "options": [
+        "मीठा",
+        "चिकन, मुर्गे का मांस",
+        "ब्रेड, डबलरोटी"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'sweet' means with the taste of sugar.",
+        "hi": "'sweet' का मतलब है: मीठा।"
+      }
+    },
+    {
+      "id": "food.x.16",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.hungry"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'hungry'."
+      },
+      "options": [
+        "थाली, प्लेट",
+        "भूखा",
+        "मीठा"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'hungry' means wanting to eat food.",
+        "hi": "'hungry' का मतलब है: भूखा।"
+      }
+    },
+    {
+      "id": "food.x.17",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.thirsty"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'thirsty'."
+      },
+      "options": [
+        "प्यासा",
+        "चाय",
+        "चावल"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'thirsty' means wanting to drink water.",
+        "hi": "'thirsty' का मतलब है: प्यासा।"
+      }
+    },
+    {
+      "id": "food.x.18",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.order"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'order'."
+      },
+      "options": [
+        "शाकाहारी",
+        "मीठा, मिठाई (खाने के बाद)",
+        "ऑर्डर करना, मँगवाना"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'order' means to ask for food in a restaurant.",
+        "hi": "'order' का मतलब है: ऑर्डर करना, मँगवाना।"
+      }
+    },
+    {
+      "id": "food.x.19",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.bill"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'bill'."
+      },
+      "options": [
+        "नाश्ता, हल्का खाना",
+        "ब्रेड, डबलरोटी",
+        "बिल"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'bill' means paper that shows how much you must pay.",
+        "hi": "'bill' का मतलब है: बिल।"
+      }
+    },
+    {
+      "id": "food.x.20",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.tasty"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'tasty'."
+      },
+      "options": [
+        "सब्ज़ियाँ",
+        "स्वादिष्ट, लज़ीज़",
+        "थाली, प्लेट"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'tasty' means having a good flavour.",
+        "hi": "'tasty' का मतलब है: स्वादिष्ट, लज़ीज़।"
+      }
+    },
+    {
+      "id": "food.x.21",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.tea"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'tea'."
+      },
+      "options": [
+        "चाय",
+        "फल",
+        "सब्ज़ियाँ"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'tea' means a hot drink made with tea leaves.",
+        "hi": "'tea' का मतलब है: चाय।"
+      }
+    },
+    {
+      "id": "food.x.22",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.coffee"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'coffee'."
+      },
+      "options": [
+        "मीठा",
+        "कॉफ़ी",
+        "प्याज़"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'coffee' means a hot brown drink with a strong smell.",
+        "hi": "'coffee' का मतलब है: कॉफ़ी।"
+      }
+    },
+    {
+      "id": "food.x.23",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.water"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'water'."
+      },
+      "options": [
+        "चिकन, मुर्गे का मांस",
+        "पानी",
+        "चावल"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'water' means the clear liquid we drink.",
+        "hi": "'water' का मतलब है: पानी।"
+      }
+    },
+    {
+      "id": "food.x.24",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.snack"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'snack'."
+      },
+      "options": [
+        "थाली, प्लेट",
+        "नाश्ता, हल्का खाना",
+        "भूखा"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'snack' means a small meal between big meals.",
+        "hi": "'snack' का मतलब है: नाश्ता, हल्का खाना।"
+      }
+    },
+    {
+      "id": "food.x.25",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.dessert"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'dessert'."
+      },
+      "options": [
+        "तीखा, मसालेदार",
+        "प्याज़",
+        "मीठा, मिठाई (खाने के बाद)"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'dessert' means sweet food after a meal.",
+        "hi": "'dessert' का मतलब है: मीठा, मिठाई (खाने के बाद)।"
+      }
+    },
+    {
+      "id": "food.x.26",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.plate"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'plate'."
+      },
+      "options": [
+        "प्यासा",
+        "थाली, प्लेट",
+        "चिकन, मुर्गे का मांस"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'plate' means a flat dish for food.",
+        "hi": "'plate' का मतलब है: थाली, प्लेट।"
+      }
+    },
+    {
+      "id": "food.x.27",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.sugar"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'sugar'."
+      },
+      "options": [
+        "मीठा",
+        "स्वादिष्ट, लज़ीज़",
+        "चीनी"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'sugar' means a sweet white powder for tea and sweets.",
+        "hi": "'sugar' का मतलब है: चीनी।"
+      }
+    },
+    {
+      "id": "food.x.28",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.onion"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'onion'."
+      },
+      "options": [
+        "प्याज़",
+        "ब्रेड, डबलरोटी",
+        "शाकाहारी"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'onion' means a round vegetable with a strong smell.",
+        "hi": "'onion' का मतलब है: प्याज़।"
+      }
+    },
+    {
+      "id": "food.x.29",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.vegetarian"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'vegetarian'."
+      },
+      "options": [
+        "थाली, प्लेट",
+        "शाकाहारी",
+        "चाय"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'vegetarian' means not eating meat or fish.",
+        "hi": "'vegetarian' का मतलब है: शाकाहारी।"
+      }
+    },
+    {
+      "id": "food.x.30",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.menu",
+        "food.v.rice",
+        "food.v.bread",
+        "food.v.chicken",
+        "food.v.vegetables"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "menu",
+          "right": "a list of food you can order"
+        },
+        {
+          "left": "rice",
+          "right": "white grain cooked and eaten with dal"
+        },
+        {
+          "left": "bread",
+          "right": "baked food made from flour"
+        },
+        {
+          "left": "chicken",
+          "right": "meat from a bird"
+        },
+        {
+          "left": "vegetables",
+          "right": "plants we cook and eat, like beans"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "food.x.31",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.fruit",
+        "food.v.spicy",
+        "food.v.sweet",
+        "food.v.hungry",
+        "food.v.thirsty"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "fruit",
+          "right": "sweet food that grows on trees"
+        },
+        {
+          "left": "spicy",
+          "right": "with a strong, hot taste"
+        },
+        {
+          "left": "sweet",
+          "right": "with the taste of sugar"
+        },
+        {
+          "left": "hungry",
+          "right": "wanting to eat food"
+        },
+        {
+          "left": "thirsty",
+          "right": "wanting to drink water"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "food.x.32",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.order",
+        "food.v.bill",
+        "food.v.tasty",
+        "food.v.tea",
+        "food.v.coffee"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "order",
+          "right": "to ask for food in a restaurant"
+        },
+        {
+          "left": "bill",
+          "right": "paper that shows how much you must pay"
+        },
+        {
+          "left": "tasty",
+          "right": "having a good flavour"
+        },
+        {
+          "left": "tea",
+          "right": "a hot drink made with tea leaves"
+        },
+        {
+          "left": "coffee",
+          "right": "a hot brown drink with a strong smell"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "food.x.33",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.water",
+        "food.v.snack",
+        "food.v.dessert",
+        "food.v.plate",
+        "food.v.sugar"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "water",
+          "right": "the clear liquid we drink"
+        },
+        {
+          "left": "snack",
+          "right": "a small meal between big meals"
+        },
+        {
+          "left": "dessert",
+          "right": "sweet food after a meal"
+        },
+        {
+          "left": "plate",
+          "right": "a flat dish for food"
+        },
+        {
+          "left": "sugar",
+          "right": "a sweet white powder for tea and sweets"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "food.x.34",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.onion",
+        "food.v.vegetarian",
+        "food.ph.id_like",
+        "food.ph.i_want",
+        "food.ph.dont_eat"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "onion",
+          "right": "a round vegetable with a strong smell"
+        },
+        {
+          "left": "vegetarian",
+          "right": "not eating meat or fish"
+        },
+        {
+          "left": "I'd like ___, please.",
+          "right": "a polite way to order something"
+        },
+        {
+          "left": "I want ___.",
+          "right": "say what you want in a direct way"
+        },
+        {
+          "left": "I don't eat ___.",
+          "right": "say a food you avoid"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "food.x.35",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.ph.could_i_have",
+        "food.ph.is_it_spicy",
+        "food.ph.no_onion",
+        "food.ph.bill_please",
+        "food.ph.was_delicious"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "Could I have ___?",
+          "right": "a very polite request for something"
+        },
+        {
+          "left": "Is it spicy?",
+          "right": "ask about the hot taste of a dish"
+        },
+        {
+          "left": "No onion, please.",
+          "right": "ask the cook to leave something out"
+        },
+        {
+          "left": "The bill, please.",
+          "right": "ask to pay at the end of a meal"
+        },
+        {
+          "left": "It was delicious.",
+          "right": "say that the food was very good"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "food.x.36",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.ph.how_much",
+        "food.ph.recommend",
+        "food.ph.less_spicy",
+        "food.ph.pay_upi",
+        "food.ph.not_ordered",
+        "food.ph.table_for_two"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "How much is it?",
+          "right": "ask the price of something"
+        },
+        {
+          "left": "What do you recommend?",
+          "right": "ask someone to suggest a dish"
+        },
+        {
+          "left": "Less spicy, please.",
+          "right": "ask for a milder dish"
+        },
+        {
+          "left": "Can I pay by UPI?",
+          "right": "ask if you can pay with your phone"
+        },
+        {
+          "left": "This is not what I ordered.",
+          "right": "say politely that the dish is wrong"
+        },
+        {
+          "left": "A table for two, please.",
+          "right": "ask for a table when you arrive"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "food.x.37",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.menu"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "Can I see the ___, please?",
+      "options": [
+        "rain",
+        "smell",
+        "menu"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'menu' fits because it means a list of food you can order."
+      }
+    },
+    {
+      "id": "food.x.38",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.spicy"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "This curry is too ___ for me.",
+      "options": [
+        "hungry",
+        "spicy",
+        "thirsty"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'spicy' fits because it means with a strong, hot taste."
+      }
+    },
+    {
+      "id": "food.x.39",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.hungry"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "I am ___. Let's eat now.",
+      "options": [
+        "tasty",
+        "sweet",
+        "hungry"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'hungry' fits because it means wanting to eat food."
+      }
+    },
+    {
+      "id": "food.x.40",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.order"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "Let's ___ two plates of biryani.",
+      "options": [
+        "order",
+        "wait",
+        "sleep"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'order' fits because it means to ask for food in a restaurant."
+      }
+    },
+    {
+      "id": "food.x.41",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.menu",
+        "food.v.rice",
+        "food.v.bread",
+        "food.v.chicken",
+        "food.v.vegetables"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "मेन्यू, खाने की सूची",
+          "right": "menu"
+        },
+        {
+          "left": "चावल",
+          "right": "rice"
+        },
+        {
+          "left": "ब्रेड, डबलरोटी",
+          "right": "bread"
+        },
+        {
+          "left": "चिकन, मुर्गे का मांस",
+          "right": "chicken"
+        },
+        {
+          "left": "सब्ज़ियाँ",
+          "right": "vegetables"
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "food.x.42",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.fruit",
+        "food.v.spicy",
+        "food.v.sweet",
+        "food.v.hungry",
+        "food.v.thirsty"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "फल",
+          "right": "fruit"
+        },
+        {
+          "left": "तीखा, मसालेदार",
+          "right": "spicy"
+        },
+        {
+          "left": "मीठा",
+          "right": "sweet"
+        },
+        {
+          "left": "भूखा",
+          "right": "hungry"
+        },
+        {
+          "left": "प्यासा",
+          "right": "thirsty"
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "food.x.43",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.order",
+        "food.v.bill",
+        "food.v.tasty",
+        "food.v.tea",
+        "food.v.coffee"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "ऑर्डर करना, मँगवाना",
+          "right": "order"
+        },
+        {
+          "left": "बिल",
+          "right": "bill"
+        },
+        {
+          "left": "स्वादिष्ट, लज़ीज़",
+          "right": "tasty"
+        },
+        {
+          "left": "चाय",
+          "right": "tea"
+        },
+        {
+          "left": "कॉफ़ी",
+          "right": "coffee"
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "food.x.44",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.water",
+        "food.v.snack",
+        "food.v.dessert",
+        "food.v.plate",
+        "food.v.sugar"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "पानी",
+          "right": "water"
+        },
+        {
+          "left": "नाश्ता, हल्का खाना",
+          "right": "snack"
+        },
+        {
+          "left": "मीठा, मिठाई (खाने के बाद)",
+          "right": "dessert"
+        },
+        {
+          "left": "थाली, प्लेट",
+          "right": "plate"
+        },
+        {
+          "left": "चीनी",
+          "right": "sugar"
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "food.x.45",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.onion",
+        "food.v.vegetarian",
+        "food.ph.id_like",
+        "food.ph.i_want",
+        "food.ph.dont_eat"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "प्याज़",
+          "right": "onion"
+        },
+        {
+          "left": "शाकाहारी",
+          "right": "vegetarian"
+        },
+        {
+          "left": "मुझे ___ चाहिए, कृपया।",
+          "right": "I'd like ___, please."
+        },
+        {
+          "left": "मुझे ___ चाहिए।",
+          "right": "I want ___."
+        },
+        {
+          "left": "मैं ___ नहीं खाता/खाती।",
+          "right": "I don't eat ___."
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "food.x.46",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.ph.could_i_have",
+        "food.ph.is_it_spicy",
+        "food.ph.no_onion",
+        "food.ph.bill_please",
+        "food.ph.was_delicious"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "क्या मुझे ___ मिल सकता है?",
+          "right": "Could I have ___?"
+        },
+        {
+          "left": "क्या यह तीखा है?",
+          "right": "Is it spicy?"
+        },
+        {
+          "left": "प्याज़ मत डालिए, कृपया।",
+          "right": "No onion, please."
+        },
+        {
+          "left": "बिल दीजिए, कृपया।",
+          "right": "The bill, please."
+        },
+        {
+          "left": "यह बहुत स्वादिष्ट था।",
+          "right": "It was delicious."
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "food.x.47",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.ph.how_much",
+        "food.ph.recommend",
+        "food.ph.less_spicy",
+        "food.ph.pay_upi",
+        "food.ph.not_ordered",
+        "food.ph.table_for_two"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "यह कितने का है?",
+          "right": "How much is it?"
+        },
+        {
+          "left": "आप क्या सुझाएँगे?",
+          "right": "What do you recommend?"
+        },
+        {
+          "left": "कम तीखा कीजिए, कृपया।",
+          "right": "Less spicy, please."
+        },
+        {
+          "left": "क्या मैं यूपीआई से पैसे दे सकता हूँ?",
+          "right": "Can I pay by UPI?"
+        },
+        {
+          "left": "यह वह नहीं है जो मैंने मँगवाया था।",
+          "right": "This is not what I ordered."
+        },
+        {
+          "left": "दो लोगों के लिए मेज़, कृपया।",
+          "right": "A table for two, please."
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "food.x.48",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.menu"
+      ],
+      "prompt": {
+        "en": "What does 'menu' mean?"
+      },
+      "options": [
+        "a list of food you can order",
+        "wanting to drink water",
+        "white grain cooked and eaten with dal",
+        "a sweet white powder for tea and sweets"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: Can I see the menu, please?"
+      }
+    },
+    {
+      "id": "food.x.49",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.rice"
+      ],
+      "prompt": {
+        "en": "What does 'rice' mean?"
+      },
+      "options": [
+        "the clear liquid we drink",
+        "wanting to drink water",
+        "plants we cook and eat, like beans",
+        "white grain cooked and eaten with dal"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Example: I eat rice and dal for lunch."
+      }
+    },
+    {
+      "id": "food.x.50",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.bread"
+      ],
+      "prompt": {
+        "en": "What does 'bread' mean?"
+      },
+      "options": [
+        "paper that shows how much you must pay",
+        "the clear liquid we drink",
+        "plants we cook and eat, like beans",
+        "baked food made from flour"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Example: We have bread and butter for breakfast."
+      }
+    },
+    {
+      "id": "food.x.51",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.chicken"
+      ],
+      "prompt": {
+        "en": "What does 'chicken' mean?"
+      },
+      "options": [
+        "a list of food you can order",
+        "meat from a bird",
+        "plants we cook and eat, like beans",
+        "white grain cooked and eaten with dal"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Example: I don't eat chicken because I am vegetarian."
+      }
+    },
+    {
+      "id": "food.x.52",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.vegetables"
+      ],
+      "prompt": {
+        "en": "What does 'vegetables' mean?"
+      },
+      "options": [
+        "a list of food you can order",
+        "a hot brown drink with a strong smell",
+        "plants we cook and eat, like beans",
+        "a small meal between big meals"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Example: My mother cooks fresh vegetables every day."
+      }
+    },
+    {
+      "id": "food.x.53",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.fruit"
+      ],
+      "prompt": {
+        "en": "What does 'fruit' mean?"
+      },
+      "options": [
+        "sweet food that grows on trees",
+        "meat from a bird",
+        "white grain cooked and eaten with dal",
+        "a hot drink made with tea leaves"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: I buy fruit from the market on Sunday."
+      }
+    },
+    {
+      "id": "food.x.54",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.spicy"
+      ],
+      "prompt": {
+        "en": "What does 'spicy' mean?"
+      },
+      "options": [
+        "wanting to drink water",
+        "with a strong, hot taste",
+        "to ask for food in a restaurant",
+        "wanting to eat food"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Example: This curry is too spicy for me."
+      }
+    },
+    {
+      "id": "food.x.55",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.sweet"
+      ],
+      "prompt": {
+        "en": "What does 'sweet' mean?"
+      },
+      "options": [
+        "with the taste of sugar",
+        "white grain cooked and eaten with dal",
+        "a flat dish for food",
+        "paper that shows how much you must pay"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: The jalebi is too sweet for me."
+      }
+    },
+    {
+      "id": "food.x.56",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.hungry"
+      ],
+      "prompt": {
+        "en": "What does 'hungry' mean?"
+      },
+      "options": [
+        "having a good flavour",
+        "wanting to eat food",
+        "a small meal between big meals",
+        "with the taste of sugar"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Example: I am hungry. Let's eat now."
+      }
+    },
+    {
+      "id": "food.x.57",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.thirsty"
+      ],
+      "prompt": {
+        "en": "What does 'thirsty' mean?"
+      },
+      "options": [
+        "plants we cook and eat, like beans",
+        "with a strong, hot taste",
+        "sweet food after a meal",
+        "wanting to drink water"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Example: She is thirsty, so she drinks some water."
+      }
+    },
+    {
+      "id": "food.x.58",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.order"
+      ],
+      "prompt": {
+        "en": "What does 'order' mean?"
+      },
+      "options": [
+        "a hot brown drink with a strong smell",
+        "paper that shows how much you must pay",
+        "meat from a bird",
+        "to ask for food in a restaurant"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Example: Let's order two plates of biryani."
+      }
+    },
+    {
+      "id": "food.x.59",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.bill"
+      ],
+      "prompt": {
+        "en": "What does 'bill' mean?"
+      },
+      "options": [
+        "a list of food you can order",
+        "a small meal between big meals",
+        "paper that shows how much you must pay",
+        "to ask for food in a restaurant"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Example: Can we have the bill, please?"
+      }
+    },
+    {
+      "id": "food.x.60",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.tasty"
+      ],
+      "prompt": {
+        "en": "What does 'tasty' mean?"
+      },
+      "options": [
+        "having a good flavour",
+        "with a strong, hot taste",
+        "a sweet white powder for tea and sweets",
+        "to ask for food in a restaurant"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: The paneer is really tasty."
+      }
+    },
+    {
+      "id": "food.x.61",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.tea"
+      ],
+      "prompt": {
+        "en": "What does 'tea' mean?"
+      },
+      "options": [
+        "a round vegetable with a strong smell",
+        "not eating meat or fish",
+        "a hot drink made with tea leaves",
+        "wanting to eat food"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Example: One tea with less sugar, please."
+      }
+    },
+    {
+      "id": "food.x.62",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.coffee"
+      ],
+      "prompt": {
+        "en": "What does 'coffee' mean?"
+      },
+      "options": [
+        "a hot brown drink with a strong smell",
+        "sweet food after a meal",
+        "a small meal between big meals",
+        "white grain cooked and eaten with dal"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: I have coffee every morning before work."
+      }
+    },
+    {
+      "id": "food.x.63",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.water"
+      ],
+      "prompt": {
+        "en": "What does 'water' mean?"
+      },
+      "options": [
+        "to ask for food in a restaurant",
+        "sweet food after a meal",
+        "a flat dish for food",
+        "the clear liquid we drink"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Example: Can I have a glass of water?"
+      }
+    },
+    {
+      "id": "food.x.64",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.snack"
+      ],
+      "prompt": {
+        "en": "What does 'snack' mean?"
+      },
+      "options": [
+        "the clear liquid we drink",
+        "meat from a bird",
+        "a small meal between big meals",
+        "wanting to eat food"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Example: I eat a snack at five with my tea."
+      }
+    },
+    {
+      "id": "food.x.65",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.dessert"
+      ],
+      "prompt": {
+        "en": "What does 'dessert' mean?"
+      },
+      "options": [
+        "a hot drink made with tea leaves",
+        "sweet food after a meal",
+        "paper that shows how much you must pay",
+        "white grain cooked and eaten with dal"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Example: We have ice cream for dessert."
+      }
+    },
+    {
+      "id": "food.x.66",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.plate"
+      ],
+      "prompt": {
+        "en": "What does 'plate' mean?"
+      },
+      "options": [
+        "not eating meat or fish",
+        "a round vegetable with a strong smell",
+        "paper that shows how much you must pay",
+        "a flat dish for food"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Example: One plate of idli, please."
+      }
+    },
+    {
+      "id": "food.x.67",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.sugar"
+      ],
+      "prompt": {
+        "en": "What does 'sugar' mean?"
+      },
+      "options": [
+        "a sweet white powder for tea and sweets",
+        "a flat dish for food",
+        "plants we cook and eat, like beans",
+        "a hot brown drink with a strong smell"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: No sugar in my tea, please."
+      }
+    },
+    {
+      "id": "food.x.68",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.onion"
+      ],
+      "prompt": {
+        "en": "What does 'onion' mean?"
+      },
+      "options": [
+        "a round vegetable with a strong smell",
+        "white grain cooked and eaten with dal",
+        "sweet food after a meal",
+        "with the taste of sugar"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: I cannot eat onion in this dish."
+      }
+    },
+    {
+      "id": "food.x.69",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.vegetarian"
+      ],
+      "prompt": {
+        "en": "What does 'vegetarian' mean?"
+      },
+      "options": [
+        "wanting to drink water",
+        "not eating meat or fish",
+        "a sweet white powder for tea and sweets",
+        "a flat dish for food"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Example: He is vegetarian, so he orders paneer."
+      }
+    },
+    {
+      "id": "food.x.70",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.menu"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "Can I see the ___, please?",
+      "options": [
+        "smell",
+        "menu",
+        "rain",
+        "story"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'menu' fits because it means a list of food you can order."
+      }
+    },
+    {
+      "id": "food.x.71",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.spicy"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "This curry is too ___ for me.",
+      "options": [
+        "late",
+        "thirsty",
+        "hungry",
+        "spicy"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "'spicy' fits because it means with a strong, hot taste."
+      }
+    },
+    {
+      "id": "food.x.72",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.hungry"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "I am ___. Let's eat now.",
+      "options": [
+        "round",
+        "hungry",
+        "tasty",
+        "sweet"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'hungry' fits because it means wanting to eat food."
+      }
+    },
+    {
+      "id": "food.x.73",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "food.v.order"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "Let's ___ two plates of biryani.",
+      "options": [
+        "order",
+        "wait",
+        "sleep",
+        "walk"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'order' fits because it means to ask for food in a restaurant."
+      }
+    },
+    {
+      "id": "food.x.74",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "I'd like ___ water, please.",
+      "options": [
+        "some",
+        "any",
+        "an"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use some in a request or an offer.",
+        "hi": "अनुरोध या प्रस्ताव में some का प्रयोग होता है।"
+      }
+    },
+    {
+      "id": "food.x.75",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "We don't have ___ bread today.",
+      "options": [
+        "some",
+        "any",
+        "a"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Use any in a negative sentence.",
+        "hi": "नकारात्मक वाक्य में any आता है।"
+      }
+    },
+    {
+      "id": "food.x.76",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "I like biryani ___ it is tasty.",
+      "options": [
+        "because",
+        "but",
+        "or"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "because gives the reason.",
+        "hi": "because कारण बताता है।"
+      }
+    },
+    {
+      "id": "food.x.77",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "Can I have a ___ of tea?",
+      "options": [
+        "cup",
+        "plate",
+        "bill"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "We drink tea from a cup."
+      }
+    },
+    {
+      "id": "food.x.78",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "There isn't ___ sugar in my tea.",
+      "options": [
+        "some",
+        "any",
+        "many"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Use any with a negative: There isn't any sugar."
+      }
+    },
+    {
+      "id": "food.x.79",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "___ you like some more rice?",
+      "options": [
+        "Would",
+        "Do",
+        "Are"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Would you like...? is the polite offer.",
+        "hi": "Would you like...? विनम्र प्रस्ताव है।"
+      }
+    },
+    {
+      "id": "food.x.80",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "She is vegetarian, ___ she does not eat chicken.",
+      "options": [
+        "so",
+        "because",
+        "but"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "so shows the result: she is vegetarian, so she does not eat chicken."
+      }
+    },
+    {
+      "id": "food.x.81",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "Can I have two ___ of tea?",
+      "options": [
+        "cups",
+        "cup",
+        "a cup"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "After two, use the plural: two cups."
+      }
+    },
+    {
+      "id": "food.x.82",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "I'd like ___ rice and two rotis, please.",
+      "options": [
+        "some",
+        "a",
+        "many"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Rice cannot be counted, so use some."
+      }
+    },
+    {
+      "id": "food.x.83",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "Are there ___ nuts in this sweet? I am allergic.",
+      "options": [
+        "any",
+        "a",
+        "much"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use any in a question about plural things."
+      }
+    },
+    {
+      "id": "food.x.84",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "He doesn't like spicy food, ___ he ordered the mild curry.",
+      "options": [
+        "so",
+        "because",
+        "but"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "so shows the result of the first part."
+      }
+    },
+    {
+      "id": "food.x.85",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "We need two ___ of water for the table.",
+      "options": [
+        "bottles",
+        "bottle",
+        "waters"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Count the bottles, not the water: two bottles of water."
+      }
+    },
+    {
+      "id": "food.x.86",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "some",
+        "I'd",
+        "like",
+        "water"
+      ],
+      "answer": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: I'd like some water."
+      }
+    },
+    {
+      "id": "food.x.87",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "today",
+        "any",
+        "We",
+        "have",
+        "rice",
+        "don't"
+      ],
+      "answer": [
+        2,
+        5,
+        3,
+        1,
+        4,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: We don't have any rice today."
+      }
+    },
+    {
+      "id": "food.x.88",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "vegetables",
+        "Do",
+        "you",
+        "any",
+        "have"
+      ],
+      "answer": [
+        1,
+        2,
+        4,
+        3,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: Do you have any vegetables?"
+      }
+    },
+    {
+      "id": "food.x.89",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "I",
+        "because",
+        "biryani",
+        "is",
+        "it",
+        "tasty",
+        "like"
+      ],
+      "answer": [
+        0,
+        6,
+        2,
+        1,
+        4,
+        3,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: I like biryani because it is tasty."
+      }
+    },
+    {
+      "id": "food.x.90",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "it",
+        "don't",
+        "karela",
+        "I",
+        "bitter",
+        "because",
+        "like",
+        "is"
+      ],
+      "answer": [
+        3,
+        1,
+        6,
+        2,
+        5,
+        0,
+        7,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: I don't like karela because it is bitter."
+      }
+    },
+    {
+      "id": "food.x.91",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "they",
+        "are",
+        "She",
+        "because",
+        "mangoes",
+        "likes",
+        "sweet"
+      ],
+      "answer": [
+        2,
+        5,
+        4,
+        3,
+        0,
+        1,
+        6
+      ],
+      "explain": {
+        "en": "Correct sentence: She likes mangoes because they are sweet."
+      }
+    },
+    {
+      "id": "food.x.92",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "a",
+        "tea,",
+        "of",
+        "I'd",
+        "cup",
+        "please",
+        "like"
+      ],
+      "answer": [
+        3,
+        6,
+        0,
+        4,
+        2,
+        1,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: I'd like a cup of tea, please."
+      }
+    },
+    {
+      "id": "food.x.93",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "some",
+        "you",
+        "rice",
+        "Would",
+        "like",
+        "more"
+      ],
+      "answer": [
+        3,
+        1,
+        4,
+        0,
+        5,
+        2
+      ],
+      "explain": {
+        "en": "Correct sentence: Would you like some more rice?"
+      }
+    },
+    {
+      "id": "food.x.94",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "would",
+        "and",
+        "two",
+        "I",
+        "like",
+        "rotis",
+        "some",
+        "dal"
+      ],
+      "answer": [
+        3,
+        0,
+        4,
+        2,
+        5,
+        1,
+        6,
+        7
+      ],
+      "explain": {
+        "en": "Correct sentence: I would like two rotis and some dal."
+      }
+    },
+    {
+      "id": "food.x.95",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "a",
+        "water",
+        "plate",
+        "need",
+        "rice",
+        "glass",
+        "and",
+        "a",
+        "of",
+        "of",
+        "We"
+      ],
+      "answer": [
+        10,
+        3,
+        0,
+        5,
+        8,
+        1,
+        6,
+        7,
+        2,
+        9,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: We need a glass of water and a plate of rice."
+      }
+    },
+    {
+      "id": "food.x.96",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "in",
+        "some",
+        "eggs",
+        "There",
+        "are",
+        "bag",
+        "sugar",
+        "three",
+        "and",
+        "the"
+      ],
+      "answer": [
+        3,
+        4,
+        7,
+        2,
+        8,
+        1,
+        6,
+        0,
+        9,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: There are three eggs and some sugar in the bag."
+      }
+    },
+    {
+      "id": "food.x.97",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "food.v.menu"
+      ],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "menu",
+        "the",
+        "near",
+        "counter",
+        "the",
+        "The",
+        "on",
+        "wall",
+        "is"
+      ],
+      "answer": [
+        5,
+        0,
+        8,
+        6,
+        4,
+        7,
+        2,
+        1,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: The menu is on the wall near the counter."
+      }
+    },
+    {
+      "id": "food.x.98",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "food.v.vegetables"
+      ],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "you",
+        "like",
+        "do",
+        "vegetables",
+        "Which"
+      ],
+      "answer": [
+        4,
+        3,
+        2,
+        0,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: Which vegetables do you like?"
+      }
+    },
+    {
+      "id": "food.x.99",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "food.v.tasty"
+      ],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "The",
+        "is",
+        "really",
+        "paneer",
+        "tasty"
+      ],
+      "answer": [
+        0,
+        3,
+        1,
+        2,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: The paneer is really tasty."
+      }
+    },
+    {
+      "id": "food.x.100",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "food.v.plate"
+      ],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "of",
+        "please",
+        "plate",
+        "idli,",
+        "One"
+      ],
+      "answer": [
+        4,
+        2,
+        0,
+        3,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: One plate of idli, please."
+      }
+    },
+    {
+      "id": "food.x.101",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What does the customer want?"
+      },
+      "audio": "One tea, no sugar, please.",
+      "options": [
+        "Tea without sugar",
+        "Coffee with sugar",
+        "Tea with more sugar"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "No sugar means without sugar."
+      }
+    },
+    {
+      "id": "food.x.102",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What does the person want to do?"
+      },
+      "audio": "The bill, please.",
+      "options": [
+        "Order food",
+        "Pay",
+        "See the menu"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The bill is the paper you pay from."
+      }
+    },
+    {
+      "id": "food.x.103",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What does the person order to drink?"
+      },
+      "audio": "I'd like two parathas and a glass of lassi.",
+      "options": [
+        "Lassi",
+        "Tea",
+        "Water"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The drink is a glass of lassi."
+      }
+    },
+    {
+      "id": "food.x.104",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What is the problem?"
+      },
+      "audio": "Sorry, we don't have any chicken today.",
+      "options": [
+        "There is no chicken today",
+        "The chicken is too spicy",
+        "The chicken is cold"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "We don't have any means there is none."
+      }
+    },
+    {
+      "id": "food.x.105",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Which two changes does the customer ask for?"
+      },
+      "audio": "I don't eat onion, so could you make it without onion, and a little less spicy, please?",
+      "options": [
+        "No onion and less spicy",
+        "No onion and more rice",
+        "More onion and less spicy"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The customer wants no onion and less spice."
+      }
+    },
+    {
+      "id": "food.x.106",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What does the waiter offer?"
+      },
+      "audio": "The raita is finished, but we have plain curd. Is that okay?",
+      "options": [
+        "Curd instead of raita",
+        "Raita for free",
+        "A table near the window"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Plain curd is the replacement."
+      }
+    },
+    {
+      "id": "food.x.107",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "food.l.dhaba_menu",
+      "audio": "Good afternoon! Here is the menu. Today we have dal and rice for sixty rupees. What else do you have? Paneer curry with two rotis is one hundred and twenty rupees. Chicken curry is one hundred and fifty. Is the paneer spicy? A little. I can make it less spicy. Good. One paneer curry, less spicy, and one tea, please. Sure. The tea is ten rupees.",
+      "prompt": {
+        "en": "How much are the dal and rice?"
+      },
+      "options": [
+        "Sixty rupees",
+        "One hundred and twenty rupees",
+        "One hundred and fifty rupees"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A menu read aloud at a dhaba' and check the answer."
+      }
+    },
+    {
+      "id": "food.x.108",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "food.l.dhaba_menu",
+      "audio": "Good afternoon! Here is the menu. Today we have dal and rice for sixty rupees. What else do you have? Paneer curry with two rotis is one hundred and twenty rupees. Chicken curry is one hundred and fifty. Is the paneer spicy? A little. I can make it less spicy. Good. One paneer curry, less spicy, and one tea, please. Sure. The tea is ten rupees.",
+      "prompt": {
+        "en": "The customer orders chicken curry."
+      },
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Listen again to the script 'A menu read aloud at a dhaba' and check the answer."
+      }
+    },
+    {
+      "id": "food.x.109",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "food.l.dhaba_menu",
+      "audio": "Good afternoon! Here is the menu. Today we have dal and rice for sixty rupees. What else do you have? Paneer curry with two rotis is one hundred and twenty rupees. Chicken curry is one hundred and fifty. Is the paneer spicy? A little. I can make it less spicy. Good. One paneer curry, less spicy, and one tea, please. Sure. The tea is ten rupees.",
+      "prompt": {
+        "en": "What change does the customer ask for?"
+      },
+      "options": [
+        "A less spicy paneer curry",
+        "More rotis",
+        "A cheaper tea"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A menu read aloud at a dhaba' and check the answer."
+      }
+    },
+    {
+      "id": "food.x.110",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "food.l.tea_stall",
+      "audio": "Next, please. What would you like? Two teas, please. One with no sugar. Anything to eat? Yes, one samosa. How much is it? Two teas and a samosa is thirty-five rupees. Hello. A coffee and a glass of water, please. Coffee is fifteen rupees. The water is free.",
+      "prompt": {
+        "en": "How many teas does the first customer order?"
+      },
+      "options": [
+        "One",
+        "Two",
+        "Three"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Listen again to the script 'Three orders at a tea stall' and check the answer."
+      }
+    },
+    {
+      "id": "food.x.111",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "food.l.tea_stall",
+      "audio": "Next, please. What would you like? Two teas, please. One with no sugar. Anything to eat? Yes, one samosa. How much is it? Two teas and a samosa is thirty-five rupees. Hello. A coffee and a glass of water, please. Coffee is fifteen rupees. The water is free.",
+      "prompt": {
+        "en": "What does the second customer drink with the water?"
+      },
+      "options": [
+        "Tea",
+        "Coffee",
+        "Lassi"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Listen again to the script 'Three orders at a tea stall' and check the answer."
+      }
+    },
+    {
+      "id": "food.x.112",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "food.l.tea_stall",
+      "audio": "Next, please. What would you like? Two teas, please. One with no sugar. Anything to eat? Yes, one samosa. How much is it? Two teas and a samosa is thirty-five rupees. Hello. A coffee and a glass of water, please. Coffee is fifteen rupees. The water is free.",
+      "prompt": {
+        "en": "How much does the first customer pay in total?"
+      },
+      "options": [
+        "Fifteen rupees",
+        "Thirty-five rupees",
+        "Fifty rupees"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Listen again to the script 'Three orders at a tea stall' and check the answer."
+      }
+    },
+    {
+      "id": "food.x.113",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "food.l.wrong_dish",
+      "audio": "Excuse me. I ordered paneer butter masala, but this is dal. I'm very sorry, sir. I will bring the paneer now. Thank you. And please, no onion in the new one. No problem. Anything else? Could I have some more water, please? Of course. One minute. The food smells good. We are very hungry!",
+      "prompt": {
+        "en": "What is the problem?"
+      },
+      "options": [
+        "The customer got dal, not paneer",
+        "The food is too cold",
+        "The bill is wrong"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A problem at a restaurant table' and check the answer."
+      }
+    },
+    {
+      "id": "food.x.114",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "food.l.wrong_dish",
+      "audio": "Excuse me. I ordered paneer butter masala, but this is dal. I'm very sorry, sir. I will bring the paneer now. Thank you. And please, no onion in the new one. No problem. Anything else? Could I have some more water, please? Of course. One minute. The food smells good. We are very hungry!",
+      "prompt": {
+        "en": "What does person C ask for?"
+      },
+      "options": [
+        "More water",
+        "The bill",
+        "A dessert"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A problem at a restaurant table' and check the answer."
+      }
+    },
+    {
+      "id": "food.x.115",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "food.l.wrong_dish",
+      "audio": "Excuse me. I ordered paneer butter masala, but this is dal. I'm very sorry, sir. I will bring the paneer now. Thank you. And please, no onion in the new one. No problem. Anything else? Could I have some more water, please? Of course. One minute. The food smells good. We are very hungry!",
+      "prompt": {
+        "en": "What does person A ask for in the new dish?"
+      },
+      "options": [
+        "No onion",
+        "Less sugar",
+        "More spice"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A problem at a restaurant table' and check the answer."
+      }
+    },
+    {
+      "id": "food.x.116",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "food.l.phone_order",
+      "audio": "Hello, this is the restaurant. What would you like? Two veg biryani and one raita, please. Sorry, the raita is finished today. We have plain curd. Okay, curd is fine. Please send it to twelve, Gandhi Road. Yes. It will take thirty minutes. Thank you. Can I pay by UPI? Yes, you can pay when the delivery boy comes.",
+      "prompt": {
+        "en": "What is finished today?"
+      },
+      "options": [
+        "The raita",
+        "The biryani",
+        "The curd"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Ordering by phone with a change' and check the answer."
+      }
+    },
+    {
+      "id": "food.x.117",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "food.l.phone_order",
+      "audio": "Hello, this is the restaurant. What would you like? Two veg biryani and one raita, please. Sorry, the raita is finished today. We have plain curd. Okay, curd is fine. Please send it to twelve, Gandhi Road. Yes. It will take thirty minutes. Thank you. Can I pay by UPI? Yes, you can pay when the delivery boy comes.",
+      "prompt": {
+        "en": "How long will it take?"
+      },
+      "options": [
+        "Ten minutes",
+        "Thirty minutes",
+        "One hour"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Listen again to the script 'Ordering by phone with a change' and check the answer."
+      }
+    },
+    {
+      "id": "food.x.118",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "food.l.phone_order",
+      "audio": "Hello, this is the restaurant. What would you like? Two veg biryani and one raita, please. Sorry, the raita is finished today. We have plain curd. Okay, curd is fine. Please send it to twelve, Gandhi Road. Yes. It will take thirty minutes. Thank you. Can I pay by UPI? Yes, you can pay when the delivery boy comes.",
+      "prompt": {
+        "en": "When can the customer pay?"
+      },
+      "options": [
+        "Now, on the phone",
+        "When the food comes",
+        "Tomorrow"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Listen again to the script 'Ordering by phone with a change' and check the answer."
+      }
+    },
+    {
+      "id": "food.x.119",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "food.l.likes_dislikes",
+      "audio": "Do you like fish? No, I don't. I don't like the smell. But I like chicken. I am vegetarian. I don't eat meat or fish. What do you eat for dinner? Mostly dal, vegetables and rice. And I love sweets! Me too. Gulab jamun is my favourite.",
+      "prompt": {
+        "en": "Speaker B likes fish."
+      },
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Listen again to the script 'Two colleagues talk about food' and check the answer."
+      }
+    },
+    {
+      "id": "food.x.120",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "food.l.likes_dislikes",
+      "audio": "Do you like fish? No, I don't. I don't like the smell. But I like chicken. I am vegetarian. I don't eat meat or fish. What do you eat for dinner? Mostly dal, vegetables and rice. And I love sweets! Me too. Gulab jamun is my favourite.",
+      "prompt": {
+        "en": "Why does speaker B not like fish?"
+      },
+      "options": [
+        "The smell",
+        "The price",
+        "The colour"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Two colleagues talk about food' and check the answer."
+      }
+    },
+    {
+      "id": "food.x.121",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "food.l.likes_dislikes",
+      "audio": "Do you like fish? No, I don't. I don't like the smell. But I like chicken. I am vegetarian. I don't eat meat or fish. What do you eat for dinner? Mostly dal, vegetables and rice. And I love sweets! Me too. Gulab jamun is my favourite.",
+      "prompt": {
+        "en": "What is speaker B's favourite sweet?"
+      },
+      "options": [
+        "Jalebi",
+        "Gulab jamun",
+        "Ice cream"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Listen again to the script 'Two colleagues talk about food' and check the answer."
+      }
+    },
+    {
+      "id": "food.x.122",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "food.ph.could_i_have"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Could I have some more water?",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "food.x.123",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "food.v.vegetables"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Which vegetables do you like?",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      },
+      "soundTag": "v_w"
+    },
+    {
+      "id": "food.x.124",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "food.ph.less_spicy"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Butter chicken, less spicy, please.",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "food.x.125",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "food.v.bill"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Can we have the bill, please?",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "food.x.126",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "food.v.snack"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "A samosa is a popular snack.",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "food.x.127",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "food.v.menu"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Can I see the menu, please?",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "food.x.128",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "food.ph.id_like"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I'd like two parathas, please.",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "food.x.129",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "food.v.tasty"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "The paneer is really tasty.",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "food.x.130",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "food.ph.id_like"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I'd like a cup of tea, please.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "food.x.131",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "food.v.coffee"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I have coffee every morning before work.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "food.x.132",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "food.v.order"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "We order tea first, then lunch.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "food.x.133",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "food.v.water"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Can I have a glass of water?",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "food.x.134",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "food.v.order"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Let's order two plates of biryani.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "food.x.135",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "food.v.onion"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I cannot eat onion in this dish.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "food.x.136",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "food.v.tea"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "One tea with less sugar, please.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "food.x.137",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "food.ph.bill_please"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "We are finished. The bill, please.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "food.x.138",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "food.v.chicken"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I don't eat chicken because I am vegetarian.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "food.x.139",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "food.v.thirsty"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "She is thirsty, so she drinks some water.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "food.x.140",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "food.v.snack"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I eat a snack at five with my tea.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "food.x.141",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "food.v.spicy"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I like spicy food, but my brother does not.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "food.x.142",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "food.ph.is_it_spicy"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Is it spicy? I can't eat very spicy food.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "food.x.143",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "food.v.chicken"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "The chicken curry at this dhaba is very good.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "food.x.144",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "food.ph.pay_upi"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "The food was great. Can I pay by UPI?",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "food.x.145",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "food.v.menu"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "The menu is on the wall near the counter.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    }
+  ]
+}

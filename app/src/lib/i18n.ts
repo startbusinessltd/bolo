@@ -1,5 +1,6 @@
 // Tiny translation helper (no library). See docs/features/FEAT-004-PROGRESS.md for the contract.
-//   - The app language is the learner's `explainLang` when we have a phrase book for it (en, hi), otherwise English.
+//   - The app language is the learner's `uiLang` (en, hi). Until it is fixed (during setup) it follows `explainLang`. The tutor's
+//     conversation language (learnLang) and explain language (explainLang) are separate and never change the screens after setup.
 //   - A brand-new install starts from the phone's language (store.ts `phoneLang`); the learner switches with one tap
 //     (Welcome pill, Profile "App language"), and a restored cloud copy wins over the phone default.
 //   - A missing key in a language falls back to English, and a key that exists nowhere shows nothing (never the raw key).
@@ -71,6 +72,11 @@ export function translateRich(lang: UiLang, key: Key, params?: Record<string, Re
   return out;
 }
 
+// --- dates and numbers in the app language, never the phone's ----------------------------------------------------------
+export const localeOf = (lang: string) => (lang === 'hi' ? 'hi-IN' : 'en-IN');
+export const fmtNum = (lang: string, n: number) => n.toLocaleString(localeOf(lang));
+export const fmtDate = (lang: string, at: number | Date, opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short' }) => new Date(at).toLocaleDateString(localeOf(lang), opts);
+
 // --- <html lang>: follows the language of the translated screen that is showing. -------------------------------------
 let users = 0;
 export function setDocumentLang(lang: UiLang) { if (typeof document !== 'undefined') document.documentElement.lang = lang; }
@@ -80,17 +86,18 @@ export type TFn = ((key: Key, params?: Params) => string) & { rich: (key: Key, p
 /** The languages the app screens can be shown in, each under its own name (never translated). */
 export const APP_LANGS: { code: UiLang; native: string }[] = [{ code: 'en', native: 'English' }, { code: 'hi', native: 'हिन्दी' }];
 
-/** One tap: show the app in `lang`. The app language is the explain language, so this also sets how the tutor explains
- *  things (saved to the cloud copy like any other choice). Nothing changes when the app already shows `lang`. */
+/** The app language of a stored state. */
+export const uiLangOf = (s: { uiLang?: string; explainLang?: string }): UiLang => uiLangFor(s.uiLang || s.explainLang);
+
+/** One tap: show the app in `lang` (saved to the cloud copy). During setup it also sets how the tutor explains things; later it does not. */
 export function setAppLang(lang: UiLang) {
   const st = useStore.getState();
-  if (uiLangFor(st.explainLang) !== lang) st.set({ explainLang: lang });
+  st.set(st.onboarded ? { uiLang: lang } : { uiLang: lang, explainLang: lang });
 }
 
-/** The language of the app screens right now. Re-renders when the learner's explainLang changes. */
+/** The language of the app screens right now. Re-renders when it changes. */
 export function useUiLang(): UiLang {
-  const code = useStore((s) => s.explainLang);
-  const lang = uiLangFor(code);
+  const lang = useStore(uiLangOf);
   // A screen that uses translations claims <html lang>; when none is showing (untranslated screens) it goes back to English.
   useLayoutEffect(() => {
     users++; setDocumentLang(lang);
@@ -112,4 +119,4 @@ export function useT(): TFn {
 }
 
 /** For code outside React (reads the store once). */
-export const t = (key: Key, params?: Params): string => translate(uiLangFor(useStore.getState().explainLang), key, params);
+export const t = (key: Key, params?: Params): string => translate(uiLangOf(useStore.getState()), key, params);

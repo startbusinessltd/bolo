@@ -17,16 +17,16 @@ const KEEP = 200;
 
 const TXT = {
   en: {
-    title: 'Dictionary', placeholder: 'Type or say a word', search: 'Search', clear: 'Clear', speak: 'Say a word', listening: 'Listening…',
+    title: 'Dictionary', placeholder: 'Type or say a word', search: 'Search', clear: 'Clear', speak: 'Say a word', listening: 'Listening…', // i18n-ok: own en/hi table, picked by the app language
     micOff: 'The mic is off. Allow it in your browser, or type instead.', missed: 'I did not catch that. Try again.',
-    recent: 'RECENT SEARCHES', empty: 'Look up any English word or short phrase. Tap the mic to say it.',
+    recent: 'RECENT SEARCHES', empty: 'Look up any English word or short phrase. Tap the mic to say it.', // i18n-ok: own en/hi table, picked by the app language
     looking: 'Looking it up…', notFound: 'Not found, check the spelling.', offline: 'Could not look it up right now. Check your internet and try again.', retry: 'Try again',
     meaning: 'MEANING', english: 'IN SIMPLE ENGLISH', examples: 'EXAMPLES', synonyms: 'SIMILAR WORDS', hindi: 'IN HINDI', listen: 'Listen', save: 'Save word', saved: 'Saved',
   },
   hi: {
-    title: 'शब्दकोश', placeholder: 'शब्द लिखें या बोलें', search: 'खोजें', clear: 'साफ़ करें', speak: 'शब्द बोलें', listening: 'सुन रहा हूँ…',
+    title: 'शब्दकोश', placeholder: 'शब्द लिखें या बोलें', search: 'खोजें', clear: 'साफ़ करें', speak: 'शब्द बोलें', listening: 'सुन रहा हूँ…', // i18n-ok: own en/hi table, picked by the app language
     micOff: 'माइक बंद है। ब्राउज़र में अनुमति दें, या टाइप करें।', missed: 'समझ नहीं आया। फिर से बोलें।',
-    recent: 'हाल की खोजें', empty: 'कोई भी अंग्रेज़ी शब्द या छोटा वाक्यांश खोजें। बोलने के लिए माइक दबाएँ।',
+    recent: 'हाल की खोजें', empty: 'कोई भी अंग्रेज़ी शब्द या छोटा वाक्यांश खोजें। बोलने के लिए माइक दबाएँ।', // i18n-ok: own en/hi table, picked by the app language
     looking: 'खोज रहा हूँ…', notFound: 'नहीं मिला, स्पेलिंग जाँचें।', offline: 'अभी खोज नहीं हो पाई। इंटरनेट देखें और फिर कोशिश करें।', retry: 'फिर कोशिश करें',
     meaning: 'मतलब', english: 'आसान अंग्रेज़ी में', examples: 'उदाहरण', synonyms: 'मिलते-जुलते शब्द', hindi: 'हिंदी में', listen: 'सुनें', save: 'शब्द सहेजें', saved: 'सहेजा गया',
   },

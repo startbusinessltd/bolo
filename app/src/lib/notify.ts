@@ -14,27 +14,19 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { companionById } from '@/lib/data';
+import { t, uiLangOf } from '@/lib/i18n';
 import { useStore, type Slot } from '@/lib/store';
 import { KIND_VARS, fillLine, pickLine, reminderLang, type ReminderKind, type ReminderLang } from '@/lib/reminderText';
 
-/** ALL notification and permission wording lives here, in one place, so the Hindi UI work (FEAT-004) can translate it. `{name}` = companion, `{slot}` = the slot word. */
-export const NOTIFY_TEXT = {
-  title: '{name} is ready to talk',
-  body: 'Your {slot} chat is waiting. Two minutes is enough.',
-  snoozeBody: 'Ready when you are. Two minutes is enough.',
-  /** the word that fills `{slot}` */
-  slot: { morning: 'morning', lunch: 'lunch', night: 'night' } as Record<Slot['id'], string>,
-  /** one calm line shown on our own screen BEFORE the phone's permission box */
-  why: 'Bolo will ask once to show notifications, so {name} can send a short nudge at your practice time. Reminders stay on your phone.',
-  /** shown inline when the phone has notifications blocked for Bolo (no nagging, the choice stays saved) */
-  denied: 'Reminders are off in your phone settings. Your choice is saved here.',
-  /** Profile rows */
-  smartSub: 'A short nudge at your practice time',
-  /** Rhythm (onboarding): the call slots above do NOT set the reminder time (FEAT-005 v2): Profile does, or it is learned */
-  smartRhythm: 'Reminders: a nudge at your practice time',
-  smartSubRhythm: 'Set the time in Settings, or Bolo learns it from when you practise',
-  /** Android notification channel is created by the plugin with its own default name */
-} as const;
+/** The notification wording (phrase-book keys notify.*). `{name}` = companion, `{slot}` = the slot word. */
+export interface NotifyText { title: string; body: string; snoozeBody: string; slot: Record<Slot['id'], string> }
+/** The wording in the app language right now: read it when a notification is made, never at module load. */
+export const notifyText = (): NotifyText => ({
+  title: t('notify.title', { name: '{name}' }),
+  body: t('notify.body', { slot: '{slot}' }),
+  snoozeBody: t('notify.snoozeBody'),
+  slot: { morning: t('notify.slot.morning'), lunch: t('notify.slot.lunch'), night: t('notify.slot.night') },
+});
 
 /** CONTRACT: the shape of one reminder. */
 export interface Reminder {
@@ -87,7 +79,7 @@ export function nextFireAt(time: string, from: Date = new Date()): Date | null {
 }
 
 /** One reminder per ON slot with a valid time (at most 3). */
-export function buildReminders(slots: Slot[], companionName: string, text: typeof NOTIFY_TEXT = NOTIFY_TEXT): Reminder[] {
+export function buildReminders(slots: Slot[], companionName: string, text: NotifyText = notifyText()): Reminder[] {
   const out: Reminder[] = [];
   for (const s of slots || []) {
     if (!s || !s.on || !(s.id in ID)) continue;
@@ -292,7 +284,7 @@ export function planFromStore(now = Date.now()): Planned[] {
   return planReminders({
     now, on, streakOn: s.settings.streakReminder !== false, lastActiveDay: s.lastActiveDay, anchorDay: anchor,
     streak: s.streak, time: typeof s.settings.remindTime === 'string' ? s.settings.remindTime : '', practiceTimes: s.practiceTimes,
-    minor: s.ageGate && s.ageBand === '13-17', name: companionById(s.companionId).name, lang: reminderLang(s.explainLang), prevTextId: lastSentText(now),
+    minor: s.ageGate && s.ageBand === '13-17', name: companionById(s.companionId).name, lang: reminderLang(uiLangOf(s)), prevTextId: lastSentText(now),
   });
 }
 
@@ -317,13 +309,13 @@ async function schedulePlan(list: Planned[]): Promise<boolean> {
 }
 
 /** Legacy name (v1): now rebuilds the v2 plan from the store. false on the web or without permission. */
-export async function scheduleDailyReminders(_slots?: Slot[], _companionName?: string, _text?: typeof NOTIFY_TEXT): Promise<boolean> {
+export async function scheduleDailyReminders(_slots?: Slot[], _companionName?: string, _text?: NotifyText): Promise<boolean> {
   if (!(await plugin())) return false;
   return schedulePlan(planFromStore());
 }
 
 /** "Call me in 15 minutes": one one-off reminder. No-op on the web or without permission. */
-export async function snoozeReminder(companionName: string, minutes = 15, text: typeof NOTIFY_TEXT = NOTIFY_TEXT): Promise<boolean> {
+export async function snoozeReminder(companionName: string, minutes = 15, text: NotifyText = notifyText()): Promise<boolean> {
   const p = (await plugin())?.p;
   if (!p) return false;
   try {

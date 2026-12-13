@@ -1,0 +1,3360 @@
+{
+  "schema": "bolo.unit/1",
+  "version": 1,
+  "lang": "en",
+  "code": "SENTENCE",
+  "status": "draft",
+  "levelBand": "A1",
+  "title": {
+    "en": "Sentence building and word order",
+    "hi": "वाक्य बनाना और शब्दों का क्रम"
+  },
+  "canDo": {
+    "en": "I can make short, correct sentences with a subject, a verb and an object.",
+    "hi": "मैं कर्ता, क्रिया और कर्म वाले छोटे, सही वाक्य बना सकता/सकती हूँ।"
+  },
+  "sets": [
+    {
+      "key": "core",
+      "title": {
+        "en": "Word order in simple sentences",
+        "hi": "सरल वाक्यों में शब्दों का क्रम"
+      },
+      "itemIds": [
+        "sentence.v.eat",
+        "sentence.v.drink",
+        "sentence.v.like",
+        "sentence.v.want",
+        "sentence.v.need",
+        "sentence.v.read",
+        "sentence.v.watch",
+        "sentence.v.buy",
+        "sentence.v.cook",
+        "sentence.v.play",
+        "sentence.v.make",
+        "sentence.v.sentence",
+        "sentence.v.word",
+        "sentence.f.i_want",
+        "sentence.f.i_need",
+        "sentence.f.i_like",
+        "sentence.f.i_dont_like",
+        "sentence.f.can_i_have",
+        "sentence.f.what_do_you_want",
+        "sentence.f.and_then",
+        "sentence.f.i_am_hungry",
+        "sentence.f.a_cup_of_tea",
+        "sentence.f.a_glass_of_water"
+      ],
+      "patternIds": [
+        "sentence.p.svo",
+        "sentence.p.dont_drop_subject",
+        "sentence.p.place_time",
+        "sentence.p.negative_dont"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "sentence.v.eat",
+      "type": "word",
+      "text": "eat",
+      "pos": "verb",
+      "gloss": "to put food in your mouth and swallow",
+      "meanings": {
+        "hi": "खाना"
+      },
+      "examples": [
+        {
+          "text": "We eat lunch at one o'clock.",
+          "meanings": {
+            "hi": "हम एक बजे दोपहर का खाना खाते हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "sentence.v.drink",
+      "type": "word",
+      "text": "drink",
+      "pos": "verb",
+      "gloss": "to take water or tea into your mouth",
+      "meanings": {
+        "hi": "पीना"
+      },
+      "examples": [
+        {
+          "text": "I drink tea in the morning.",
+          "meanings": {
+            "hi": "मैं सुबह चाय पीता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "sentence.v.like",
+      "type": "word",
+      "text": "like",
+      "pos": "verb",
+      "gloss": "to enjoy something or think it is good",
+      "meanings": {
+        "hi": "पसंद करना"
+      },
+      "examples": [
+        {
+          "text": "My friends like cricket.",
+          "meanings": {
+            "hi": "मेरे दोस्तों को क्रिकेट पसंद है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "sentence.v.want",
+      "type": "word",
+      "text": "want",
+      "pos": "verb",
+      "gloss": "to wish to have something",
+      "meanings": {
+        "hi": "चाहना"
+      },
+      "examples": [
+        {
+          "text": "Do you want some water?",
+          "meanings": {
+            "hi": "क्या आपको थोड़ा पानी चाहिए?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "sentence.v.need",
+      "type": "word",
+      "text": "need",
+      "pos": "verb",
+      "gloss": "to must have something",
+      "meanings": {
+        "hi": "ज़रूरत होना"
+      },
+      "examples": [
+        {
+          "text": "I need a bus ticket.",
+          "meanings": {
+            "hi": "मुझे बस का टिकट चाहिए।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "sentence.v.read",
+      "type": "word",
+      "text": "read",
+      "pos": "verb",
+      "gloss": "to look at words and understand them",
+      "meanings": {
+        "hi": "पढ़ना"
+      },
+      "examples": [
+        {
+          "text": "We read the newspaper in the morning.",
+          "meanings": {
+            "hi": "हम सुबह अख़बार पढ़ते हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "sentence.v.watch",
+      "type": "word",
+      "text": "watch",
+      "pos": "verb",
+      "gloss": "to look at something for some time",
+      "meanings": {
+        "hi": "देखना"
+      },
+      "examples": [
+        {
+          "text": "They watch cricket on TV.",
+          "meanings": {
+            "hi": "वे टीवी पर क्रिकेट देखते हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "sentence.v.buy",
+      "type": "word",
+      "text": "buy",
+      "pos": "verb",
+      "gloss": "to get something by paying money",
+      "meanings": {
+        "hi": "ख़रीदना"
+      },
+      "examples": [
+        {
+          "text": "I buy vegetables at the market.",
+          "meanings": {
+            "hi": "मैं बाज़ार से सब्ज़ियाँ ख़रीदता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "sentence.v.cook",
+      "type": "word",
+      "text": "cook",
+      "pos": "verb",
+      "gloss": "to make food hot and ready to eat",
+      "meanings": {
+        "hi": "खाना पकाना"
+      },
+      "examples": [
+        {
+          "text": "We cook dal and rice at home.",
+          "meanings": {
+            "hi": "हम घर पर दाल-चावल बनाते हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "sentence.v.play",
+      "type": "word",
+      "text": "play",
+      "pos": "verb",
+      "gloss": "to take part in a game",
+      "meanings": {
+        "hi": "खेलना"
+      },
+      "examples": [
+        {
+          "text": "The children play in the park.",
+          "meanings": {
+            "hi": "बच्चे पार्क में खेलते हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "sentence.v.make",
+      "type": "word",
+      "text": "make",
+      "pos": "verb",
+      "gloss": "to prepare or create something",
+      "meanings": {
+        "hi": "बनाना"
+      },
+      "examples": [
+        {
+          "text": "I make tea for everyone.",
+          "meanings": {
+            "hi": "मैं सबके लिए चाय बनाता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "sentence.v.sentence",
+      "type": "word",
+      "text": "sentence",
+      "pos": "noun",
+      "gloss": "a group of words that gives one idea",
+      "meanings": {
+        "hi": "वाक्य"
+      },
+      "examples": [
+        {
+          "text": "This sentence is short.",
+          "meanings": {
+            "hi": "यह वाक्य छोटा है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "sentence.v.word",
+      "type": "word",
+      "text": "word",
+      "pos": "noun",
+      "gloss": "one single unit of language",
+      "meanings": {
+        "hi": "शब्द"
+      },
+      "examples": [
+        {
+          "text": "I do not know this word.",
+          "meanings": {
+            "hi": "मुझे यह शब्द नहीं आता।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "sentence.f.i_want",
+      "type": "phrase",
+      "text": "I want ...",
+      "pos": "phrase",
+      "gloss": "tells what you wish to have",
+      "meanings": {
+        "hi": "मुझे ... चाहिए।"
+      },
+      "examples": [
+        {
+          "text": "I want a masala dosa.",
+          "meanings": {
+            "hi": "मुझे एक मसाला डोसा चाहिए।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "sentence.f.i_need",
+      "type": "phrase",
+      "text": "I need ...",
+      "pos": "phrase",
+      "gloss": "tells what you must have",
+      "meanings": {
+        "hi": "मुझे ... की ज़रूरत है।"
+      },
+      "examples": [
+        {
+          "text": "I need some help with this form.",
+          "meanings": {
+            "hi": "मुझे इस फ़ॉर्म में थोड़ी मदद चाहिए।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "sentence.f.i_like",
+      "type": "phrase",
+      "text": "I like ...",
+      "pos": "phrase",
+      "gloss": "tells what you enjoy",
+      "meanings": {
+        "hi": "मुझे ... पसंद है।"
+      },
+      "examples": [
+        {
+          "text": "I like masala chai.",
+          "meanings": {
+            "hi": "मुझे मसाला चाय पसंद है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "sentence.f.i_dont_like",
+      "type": "phrase",
+      "text": "I don't like ...",
+      "pos": "phrase",
+      "gloss": "tells what you do not enjoy",
+      "meanings": {
+        "hi": "मुझे ... पसंद नहीं है।"
+      },
+      "examples": [
+        {
+          "text": "I don't like very sweet tea.",
+          "meanings": {
+            "hi": "मुझे बहुत मीठी चाय पसंद नहीं है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "sentence.f.can_i_have",
+      "type": "phrase",
+      "text": "Can I have ...?",
+      "pos": "phrase",
+      "gloss": "a polite way to ask for something",
+      "meanings": {
+        "hi": "क्या मुझे ... मिल सकता है?"
+      },
+      "examples": [
+        {
+          "text": "Can I have a glass of water, please?",
+          "meanings": {
+            "hi": "क्या मुझे एक गिलास पानी मिल सकता है?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "sentence.f.what_do_you_want",
+      "type": "phrase",
+      "text": "What do you want?",
+      "pos": "phrase",
+      "gloss": "asks what someone wishes to have",
+      "meanings": {
+        "hi": "आपको क्या चाहिए?"
+      },
+      "examples": [
+        {
+          "text": "What do you want, tea or coffee?",
+          "meanings": {
+            "hi": "आपको क्या चाहिए, चाय या कॉफ़ी?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "sentence.f.and_then",
+      "type": "phrase",
+      "text": "and then",
+      "pos": "phrase",
+      "gloss": "joins two actions in order",
+      "meanings": {
+        "hi": "और फिर"
+      },
+      "examples": [
+        {
+          "text": "I eat breakfast, and then I go to college.",
+          "meanings": {
+            "hi": "मैं नाश्ता करता हूँ, और फिर कॉलेज जाता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "sentence.f.i_am_hungry",
+      "type": "phrase",
+      "text": "I am hungry.",
+      "pos": "phrase",
+      "gloss": "says you want food",
+      "meanings": {
+        "hi": "मुझे भूख लगी है।"
+      },
+      "examples": [
+        {
+          "text": "I am hungry. Let us go to the canteen.",
+          "meanings": {
+            "hi": "मुझे भूख लगी है। चलिए कैंटीन चलते हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "sentence.f.a_cup_of_tea",
+      "type": "phrase",
+      "text": "a cup of tea",
+      "pos": "phrase",
+      "gloss": "one cup with tea in it",
+      "meanings": {
+        "hi": "एक कप चाय"
+      },
+      "examples": [
+        {
+          "text": "I want a cup of tea, please.",
+          "meanings": {
+            "hi": "मुझे एक कप चाय चाहिए।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "sentence.f.a_glass_of_water",
+      "type": "phrase",
+      "text": "a glass of water",
+      "pos": "phrase",
+      "gloss": "one glass with water in it",
+      "meanings": {
+        "hi": "एक गिलास पानी"
+      },
+      "examples": [
+        {
+          "text": "Please give me a glass of water.",
+          "meanings": {
+            "hi": "कृपया मुझे एक गिलास पानी दीजिए।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    }
+  ],
+  "patterns": [
+    {
+      "id": "sentence.p.svo",
+      "title": {
+        "en": "Who + does what + to what (S + V + O)",
+        "hi": "कौन + क्या करता है + किसे/क्या (S + V + O)"
+      },
+      "formula": "Subject + Verb + Object",
+      "explain": {
+        "en": "An English sentence goes in this order: who (subject), the action (verb), then the thing (object). Hindi often puts the verb last, but English does not.",
+        "hi": "अंग्रेज़ी वाक्य का क्रम: पहले कौन (subject), फिर क्रिया (verb), फिर चीज़ (object)। हिंदी में क्रिया अक्सर अंत में आती है, अंग्रेज़ी में नहीं।"
+      },
+      "examples": [
+        {
+          "text": "I eat rice.",
+          "meanings": {
+            "hi": "मैं चावल खाता हूँ।"
+          }
+        },
+        {
+          "text": "We watch cricket.",
+          "meanings": {
+            "hi": "हम क्रिकेट देखते हैं।"
+          }
+        },
+        {
+          "text": "They play football.",
+          "meanings": {
+            "hi": "वे फ़ुटबॉल खेलते हैं।"
+          }
+        },
+        {
+          "text": "You need a ticket.",
+          "meanings": {
+            "hi": "आपको टिकट चाहिए।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.word_order"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I rice eat.",
+          "right": "I eat rice."
+        },
+        {
+          "wrong": "Tea I drink.",
+          "right": "I drink tea."
+        }
+      ]
+    },
+    {
+      "id": "sentence.p.dont_drop_subject",
+      "title": {
+        "en": "Always say the subject",
+        "hi": "subject ज़रूर बोलिए"
+      },
+      "formula": "I / You / We / They + verb",
+      "explain": {
+        "en": "In Hindi we can drop 'मैं' or 'हम'. In English we must say the subject every time: I, you, we or they.",
+        "hi": "हिंदी में 'मैं' या 'हम' छोड़ सकते हैं, पर अंग्रेज़ी में हर वाक्य में subject बोलना ज़रूरी है: I, you, we या they।"
+      },
+      "examples": [
+        {
+          "text": "I want tea.",
+          "meanings": {
+            "hi": "मुझे चाय चाहिए।"
+          }
+        },
+        {
+          "text": "We need water.",
+          "meanings": {
+            "hi": "हमें पानी चाहिए।"
+          }
+        },
+        {
+          "text": "They like biryani.",
+          "meanings": {
+            "hi": "उन्हें बिरयानी पसंद है।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.word_order",
+        "gram.be_verb"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "Want tea.",
+          "right": "I want tea."
+        },
+        {
+          "wrong": "Am hungry.",
+          "right": "I am hungry."
+        }
+      ]
+    },
+    {
+      "id": "sentence.p.place_time",
+      "title": {
+        "en": "Place and time go after the object",
+        "hi": "जगह और समय object के बाद"
+      },
+      "formula": "S + V + O + place + time",
+      "explain": {
+        "en": "Put the place and the time at the end of the sentence, after the object: I drink tea at home in the morning.",
+        "hi": "जगह और समय को वाक्य के अंत में, object के बाद रखिए: I drink tea at home in the morning।"
+      },
+      "examples": [
+        {
+          "text": "I drink tea at home in the morning.",
+          "meanings": {
+            "hi": "मैं सुबह घर पर चाय पीता हूँ।"
+          }
+        },
+        {
+          "text": "We play cricket in the park on Sunday.",
+          "meanings": {
+            "hi": "हम रविवार को पार्क में क्रिकेट खेलते हैं।"
+          }
+        },
+        {
+          "text": "They buy vegetables at the market.",
+          "meanings": {
+            "hi": "वे बाज़ार से सब्ज़ियाँ ख़रीदते हैं।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.word_order",
+        "gram.prepositions"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I in the morning drink tea.",
+          "right": "I drink tea in the morning."
+        },
+        {
+          "wrong": "We on Sunday play cricket.",
+          "right": "We play cricket on Sunday."
+        }
+      ]
+    },
+    {
+      "id": "sentence.p.negative_dont",
+      "title": {
+        "en": "I don't + verb",
+        "hi": "I don't + verb"
+      },
+      "formula": "I / You / We / They + don't + verb + object",
+      "explain": {
+        "en": "To say no, put 'don't' before the verb. Do not use 'no' or 'not' alone before the verb.",
+        "hi": "'नहीं' कहने के लिए verb से पहले 'don't' लगाइए। verb से पहले अकेले 'no' या 'not' न लगाएँ।"
+      },
+      "examples": [
+        {
+          "text": "I don't like coffee.",
+          "meanings": {
+            "hi": "मुझे कॉफ़ी पसंद नहीं है।"
+          }
+        },
+        {
+          "text": "We don't eat meat.",
+          "meanings": {
+            "hi": "हम माँस नहीं खाते।"
+          }
+        },
+        {
+          "text": "They don't watch TV.",
+          "meanings": {
+            "hi": "वे टीवी नहीं देखते।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.word_order"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I no like coffee.",
+          "right": "I don't like coffee."
+        },
+        {
+          "wrong": "We not eat meat.",
+          "right": "We don't eat meat."
+        }
+      ]
+    }
+  ],
+  "listening": [
+    {
+      "id": "sentence.l.canteen_order",
+      "title": {
+        "en": "Ordering at the canteen",
+        "hi": "कैंटीन में ऑर्डर"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Next, please. What do you want?"
+        },
+        {
+          "speaker": "B",
+          "text": "I want a masala dosa and a cup of tea."
+        },
+        {
+          "speaker": "A",
+          "text": "Anything else?"
+        },
+        {
+          "speaker": "B",
+          "text": "No, that is all. How much is it?"
+        },
+        {
+          "speaker": "A",
+          "text": "Sixty rupees."
+        },
+        {
+          "speaker": "B",
+          "text": "Here you are."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "sentence.l.canteen_order.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "How much is the order?"
+          },
+          "options": [
+            "Fifty rupees",
+            "Sixty rupees",
+            "Sixteen rupees"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "sentence.l.canteen_order.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What does the man want?"
+          },
+          "options": [
+            "A dosa and a cup of tea",
+            "Rice and dal",
+            "A samosa and juice"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "sentence.l.hungry_friends",
+      "title": {
+        "en": "Two hungry friends",
+        "hi": "दो भूखे दोस्त"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "I am hungry. Let us eat something."
+        },
+        {
+          "speaker": "B",
+          "text": "What do you want?"
+        },
+        {
+          "speaker": "A",
+          "text": "I want rice and dal."
+        },
+        {
+          "speaker": "B",
+          "text": "I don't like dal today. I want a sandwich."
+        },
+        {
+          "speaker": "A",
+          "text": "OK. I buy the food tokens, and you find a table."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "sentence.l.hungry_friends.q1",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What does B not like today?"
+          },
+          "options": [
+            "Dal",
+            "Rice",
+            "Sandwiches"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "sentence.l.hungry_friends.q2",
+          "type": "gist",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What will A do first?"
+          },
+          "options": [
+            "Buy the food tokens",
+            "Find a table",
+            "Cook dal"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "sentence.l.teacher_word_order",
+      "title": {
+        "en": "The teacher explains word order",
+        "hi": "शिक्षिका शब्दों का क्रम समझाती हैं"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Listen. \"I eat rice.\" This is correct."
+        },
+        {
+          "speaker": "A",
+          "text": "\"I rice eat.\" This is not correct."
+        },
+        {
+          "speaker": "A",
+          "text": "First the subject, then the verb, then the object."
+        },
+        {
+          "speaker": "A",
+          "text": "Now you make a sentence. Say it with I, a verb and an object."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "sentence.l.teacher_word_order.q1",
+          "type": "tf",
+          "tier": "support",
+          "prompt": {
+            "en": "\"I rice eat\" is correct."
+          },
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "sentence.l.teacher_word_order.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What is the correct order?"
+          },
+          "options": [
+            "Subject, verb, object",
+            "Verb, object, subject",
+            "Object, verb, subject"
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "sentence.s.food_sentences",
+      "tier": "support",
+      "prompt": {
+        "en": "Say three short sentences about food or drink. Start each sentence with I.",
+        "hi": "खाने या पीने के बारे में तीन छोटे वाक्य बोलिए। हर वाक्य I से शुरू कीजिए।"
+      },
+      "frames": [
+        "I eat ___.",
+        "I drink ___.",
+        "I like ___."
+      ],
+      "targetItemIds": [
+        "sentence.v.eat",
+        "sentence.v.drink",
+        "sentence.v.like"
+      ],
+      "targetPatternIds": [
+        "sentence.p.svo"
+      ],
+      "expectedTurns": 3,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "sentence.s.want_need",
+      "tier": "support",
+      "prompt": {
+        "en": "Say what you want and what you need today. Make two sentences.",
+        "hi": "बताइए कि आज आपको क्या चाहिए और किस चीज़ की ज़रूरत है। दो वाक्य बनाइए।"
+      },
+      "frames": [
+        "I want ___.",
+        "I need ___."
+      ],
+      "targetItemIds": [
+        "sentence.f.i_want",
+        "sentence.f.i_need"
+      ],
+      "targetPatternIds": [
+        "sentence.p.svo",
+        "sentence.p.dont_drop_subject"
+      ],
+      "expectedTurns": 3,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "sentence.s.five_actions",
+      "tier": "core",
+      "prompt": {
+        "en": "Tell me five things you do every day. Each sentence needs a subject, a verb and an object.",
+        "hi": "रोज़ आप जो पाँच काम करते हैं उन्हें बताइए। हर वाक्य में subject, verb और object होना चाहिए।"
+      },
+      "targetItemIds": [
+        "sentence.v.read",
+        "sentence.v.watch",
+        "sentence.v.buy",
+        "sentence.v.cook",
+        "sentence.v.play",
+        "sentence.v.make"
+      ],
+      "targetPatternIds": [
+        "sentence.p.svo",
+        "sentence.p.dont_drop_subject"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "sentence.s.likes_dislikes",
+      "tier": "core",
+      "prompt": {
+        "en": "Say what you like and don't like to eat and drink. Make four sentences: two with 'like' and two with 'don't like'.",
+        "hi": "बताइए कि आपको खाने-पीने में क्या पसंद है और क्या नहीं। चार वाक्य बनाइए: दो \"like\" के साथ और दो \"don't like\" के साथ।"
+      },
+      "targetItemIds": [
+        "sentence.f.i_like",
+        "sentence.f.i_dont_like",
+        "sentence.v.eat",
+        "sentence.v.drink"
+      ],
+      "targetPatternIds": [
+        "sentence.p.negative_dont",
+        "sentence.p.svo"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "sentence.s.my_evening",
+      "tier": "stretch",
+      "prompt": {
+        "en": "Tell me about your evening in five sentences. Put the place and the time at the end, like 'I watch TV at home in the evening'.",
+        "hi": "अपनी शाम के बारे में पाँच वाक्य बोलिए। जगह और समय अंत में रखिए, जैसे \"I watch TV at home in the evening\"।"
+      },
+      "targetItemIds": [
+        "sentence.v.watch",
+        "sentence.v.cook",
+        "sentence.f.and_then"
+      ],
+      "targetPatternIds": [
+        "sentence.p.place_time",
+        "sentence.p.svo"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "sentence.s.fix_the_order",
+      "tier": "stretch",
+      "prompt": {
+        "en": "Fix these sentences aloud: 'I rice eat', 'Want tea', 'I in the morning drink tea'. Then make one new sentence of your own.",
+        "hi": "इन वाक्यों को बोलकर ठीक कीजिए: \"I rice eat\", \"Want tea\", \"I in the morning drink tea\"। फिर अपना एक नया वाक्य बनाइए।"
+      },
+      "targetItemIds": [
+        "sentence.v.sentence",
+        "sentence.v.word",
+        "sentence.v.eat",
+        "sentence.v.drink"
+      ],
+      "targetPatternIds": [
+        "sentence.p.svo",
+        "sentence.p.dont_drop_subject",
+        "sentence.p.place_time"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    }
+  ],
+  "roleplays": [
+    {
+      "id": "sentence.r.canteen_cashier",
+      "title": {
+        "en": "At the college canteen",
+        "hi": "कॉलेज की कैंटीन में"
+      },
+      "aiRole": "a canteen cashier",
+      "learnerRole": "you",
+      "situation": {
+        "en": "You are at the college canteen. You tell the cashier what you want to eat and drink.",
+        "hi": "आप कॉलेज की कैंटीन में हैं। आप कैशियर को बताते हैं कि आपको क्या खाना-पीना है।"
+      },
+      "goalTags": [
+        "study",
+        "daily"
+      ],
+      "openingLine": "Next, please. What do you want?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 5
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 6,
+          "twist": {
+            "en": "The dosa is finished, so you must choose something else."
+          }
+        }
+      },
+      "objectives": [
+        "say what you want in a full sentence",
+        "use I want or Can I have",
+        "say what you do not like",
+        "pay and say thank you"
+      ]
+    },
+    {
+      "id": "sentence.r.lunch_decision",
+      "title": {
+        "en": "Deciding lunch with a classmate",
+        "hi": "सहपाठी के साथ लंच तय करना"
+      },
+      "aiRole": "a classmate",
+      "learnerRole": "you",
+      "situation": {
+        "en": "You and a classmate decide what to eat for lunch. You each say what you like and what you do not like.",
+        "hi": "आप और एक सहपाठी तय कर रहे हैं कि लंच में क्या खाएँ। आप दोनों बताते हैं कि क्या पसंद है और क्या नहीं।"
+      },
+      "goalTags": [
+        "study",
+        "daily",
+        "confidence"
+      ],
+      "openingLine": "I am hungry. What do you want for lunch?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 5
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 6,
+          "twist": {
+            "en": "Your classmate does not like your idea, so you suggest another place."
+          }
+        }
+      },
+      "objectives": [
+        "say what you want",
+        "say what you don't like",
+        "use and then",
+        "agree on a plan"
+      ]
+    },
+    {
+      "id": "sentence.r.hostel_needs",
+      "title": {
+        "en": "Telling the hostel warden what you need",
+        "hi": "हॉस्टल वार्डन को ज़रूरत बताना"
+      },
+      "aiRole": "a hostel warden",
+      "learnerRole": "you",
+      "situation": {
+        "en": "You moved into a hostel today. You tell the warden what you need for your room.",
+        "hi": "आज आप हॉस्टल में आए हैं। आप वार्डन को बताते हैं कि आपके कमरे के लिए आपको क्या चाहिए।"
+      },
+      "goalTags": [
+        "daily",
+        "study"
+      ],
+      "openingLine": "Welcome to the hostel. Tell me, what do you need?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 5
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 6,
+          "twist": {
+            "en": "The warden asks you to answer in a full sentence, not with one word."
+          }
+        }
+      },
+      "objectives": [
+        "say what you need in full sentences",
+        "always say I",
+        "use please",
+        "ask one question"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "sentence.x.voc-sup1",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "sentence.v.eat",
+        "sentence.v.drink",
+        "sentence.v.like",
+        "sentence.v.want",
+        "sentence.v.need"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "eat",
+          "right": "खाना"
+        },
+        {
+          "left": "drink",
+          "right": "पीना"
+        },
+        {
+          "left": "like",
+          "right": "पसंद करना"
+        },
+        {
+          "left": "want",
+          "right": "चाहना"
+        },
+        {
+          "left": "need",
+          "right": "ज़रूरत होना"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "sentence.x.voc-sup2",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "sentence.v.read",
+        "sentence.v.watch",
+        "sentence.v.buy",
+        "sentence.v.cook",
+        "sentence.v.play"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "read",
+          "right": "पढ़ना"
+        },
+        {
+          "left": "watch",
+          "right": "देखना"
+        },
+        {
+          "left": "buy",
+          "right": "ख़रीदना"
+        },
+        {
+          "left": "cook",
+          "right": "खाना पकाना"
+        },
+        {
+          "left": "play",
+          "right": "खेलना"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "sentence.x.voc-sup3",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "sentence.v.make",
+        "sentence.v.sentence",
+        "sentence.v.word",
+        "sentence.f.i_want",
+        "sentence.f.i_need"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "make",
+          "right": "बनाना"
+        },
+        {
+          "left": "sentence",
+          "right": "वाक्य"
+        },
+        {
+          "left": "word",
+          "right": "शब्द"
+        },
+        {
+          "left": "I want ...",
+          "right": "मुझे ... चाहिए।"
+        },
+        {
+          "left": "I need ...",
+          "right": "मुझे ... की ज़रूरत है।"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "sentence.x.voc-sup4",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "sentence.f.i_like",
+        "sentence.f.i_dont_like",
+        "sentence.f.can_i_have",
+        "sentence.f.what_do_you_want",
+        "sentence.f.and_then"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "I like ...",
+          "right": "मुझे ... पसंद है।"
+        },
+        {
+          "left": "I don't like ...",
+          "right": "मुझे ... पसंद नहीं है।"
+        },
+        {
+          "left": "Can I have ...?",
+          "right": "क्या मुझे ... मिल सकता है?"
+        },
+        {
+          "left": "What do you want?",
+          "right": "आपको क्या चाहिए?"
+        },
+        {
+          "left": "and then",
+          "right": "और फिर"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "sentence.x.voc-sup5",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "sentence.f.i_am_hungry",
+        "sentence.f.a_cup_of_tea",
+        "sentence.f.a_glass_of_water"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "I am hungry.",
+          "right": "मुझे भूख लगी है।"
+        },
+        {
+          "left": "a cup of tea",
+          "right": "एक कप चाय"
+        },
+        {
+          "left": "a glass of water",
+          "right": "एक गिलास पानी"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "sentence.x.voc-sup6",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "sentence.v.drink"
+      ],
+      "prompt": {
+        "en": "What does \"drink\" mean in Hindi?"
+      },
+      "options": [
+        "देखना",
+        "पीना",
+        "खेलना",
+        "पसंद करना"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"drink\": to take water or tea into your mouth. Example: I drink tea in the morning."
+      }
+    },
+    {
+      "id": "sentence.x.voc-sup7",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "sentence.v.watch"
+      ],
+      "prompt": {
+        "en": "What does \"watch\" mean in Hindi?"
+      },
+      "options": [
+        "देखना",
+        "खेलना",
+        "पीना",
+        "ज़रूरत होना"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"watch\": to look at something for some time. Example: They watch cricket on TV."
+      }
+    },
+    {
+      "id": "sentence.x.voc-sup8",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "sentence.v.sentence"
+      ],
+      "prompt": {
+        "en": "What does \"sentence\" mean in Hindi?"
+      },
+      "options": [
+        "शब्द",
+        "चाहना",
+        "वाक्य",
+        "देखना"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"sentence\": a group of words that gives one idea. Example: This sentence is short."
+      }
+    },
+    {
+      "id": "sentence.x.voc-sup9",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "sentence.f.i_dont_like"
+      ],
+      "prompt": {
+        "en": "What does \"I don't like ...\" mean in Hindi?"
+      },
+      "options": [
+        "मुझे ... पसंद नहीं है।",
+        "मुझे ... की ज़रूरत है।",
+        "आपको क्या चाहिए?",
+        "एक कप चाय"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"I don't like ...\": tells what you do not enjoy. Example: I don't like very sweet tea."
+      }
+    },
+    {
+      "id": "sentence.x.pro-sup1",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "sentence.v.eat"
+      ],
+      "prompt": {
+        "en": "Say this word clearly. Listen first, then repeat."
+      },
+      "target": "eat",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"eat\"."
+      }
+    },
+    {
+      "id": "sentence.x.pro-sup2",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "sentence.v.want"
+      ],
+      "prompt": {
+        "en": "Say this word clearly. Listen first, then repeat."
+      },
+      "target": "want",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"want\"."
+      }
+    },
+    {
+      "id": "sentence.x.pro-sup3",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "sentence.v.watch"
+      ],
+      "prompt": {
+        "en": "Say this word clearly. Listen first, then repeat."
+      },
+      "target": "watch",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"watch\"."
+      }
+    },
+    {
+      "id": "sentence.x.pro-sup4",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "sentence.v.play"
+      ],
+      "prompt": {
+        "en": "Say this word clearly. Listen first, then repeat."
+      },
+      "target": "play",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"play\"."
+      }
+    },
+    {
+      "id": "sentence.x.pro-sup5",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "sentence.v.word"
+      ],
+      "prompt": {
+        "en": "Say this word clearly. Listen first, then repeat."
+      },
+      "target": "word",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"word\"."
+      }
+    },
+    {
+      "id": "sentence.x.pro-sup6",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "sentence.f.i_like"
+      ],
+      "prompt": {
+        "en": "Say this phrase slowly and clearly."
+      },
+      "target": "I like ...",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"I like ...\"."
+      }
+    },
+    {
+      "id": "sentence.x.lis-sup1",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "sentence.v.eat"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "eat",
+      "options": [
+        "cook",
+        "drink",
+        "need",
+        "eat"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "You should hear: \"eat\"."
+      }
+    },
+    {
+      "id": "sentence.x.lis-sup2",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "sentence.v.want"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "want",
+      "options": [
+        "need",
+        "buy",
+        "make",
+        "want"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "You should hear: \"want\"."
+      }
+    },
+    {
+      "id": "sentence.x.lis-sup3",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "sentence.v.watch"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "watch",
+      "options": [
+        "watch",
+        "need",
+        "cook",
+        "eat"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "You should hear: \"watch\"."
+      }
+    },
+    {
+      "id": "sentence.x.lis-sup4",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "sentence.v.play"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "play",
+      "options": [
+        "read",
+        "cook",
+        "drink",
+        "play"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "You should hear: \"play\"."
+      }
+    },
+    {
+      "id": "sentence.x.lis-sup5",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "sentence.v.word"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "word",
+      "options": [
+        "sentence",
+        "word",
+        "I don't like ...",
+        "and then"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "You should hear: \"word\"."
+      }
+    },
+    {
+      "id": "sentence.x.lis-sup6",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "sentence.f.i_like"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "I like ...",
+      "options": [
+        "I like ...",
+        "I don't like ...",
+        "and then",
+        "a glass of water"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "You should hear: \"I like \"."
+      }
+    },
+    {
+      "id": "sentence.x.voc-cor1",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "sentence.v.eat",
+        "sentence.v.drink",
+        "sentence.v.like",
+        "sentence.v.want",
+        "sentence.v.need"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "eat",
+          "right": "to put food in your mouth and swallow"
+        },
+        {
+          "left": "drink",
+          "right": "to take water or tea into your mouth"
+        },
+        {
+          "left": "like",
+          "right": "to enjoy something or think it is good"
+        },
+        {
+          "left": "want",
+          "right": "to wish to have something"
+        },
+        {
+          "left": "need",
+          "right": "to must have something"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "sentence.x.voc-cor2",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "sentence.v.read",
+        "sentence.v.watch",
+        "sentence.v.buy",
+        "sentence.v.cook",
+        "sentence.v.play"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "read",
+          "right": "to look at words and understand them"
+        },
+        {
+          "left": "watch",
+          "right": "to look at something for some time"
+        },
+        {
+          "left": "buy",
+          "right": "to get something by paying money"
+        },
+        {
+          "left": "cook",
+          "right": "to make food hot and ready to eat"
+        },
+        {
+          "left": "play",
+          "right": "to take part in a game"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "sentence.x.voc-cor3",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "sentence.v.make",
+        "sentence.v.sentence",
+        "sentence.v.word",
+        "sentence.f.i_want",
+        "sentence.f.i_need"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "make",
+          "right": "to prepare or create something"
+        },
+        {
+          "left": "sentence",
+          "right": "a group of words that gives one idea"
+        },
+        {
+          "left": "word",
+          "right": "one single unit of language"
+        },
+        {
+          "left": "I want ...",
+          "right": "tells what you wish to have"
+        },
+        {
+          "left": "I need ...",
+          "right": "tells what you must have"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "sentence.x.voc-cor4",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "sentence.f.i_like",
+        "sentence.f.i_dont_like",
+        "sentence.f.can_i_have",
+        "sentence.f.what_do_you_want",
+        "sentence.f.and_then"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "I like ...",
+          "right": "tells what you enjoy"
+        },
+        {
+          "left": "I don't like ...",
+          "right": "tells what you do not enjoy"
+        },
+        {
+          "left": "Can I have ...?",
+          "right": "a polite way to ask for something"
+        },
+        {
+          "left": "What do you want?",
+          "right": "asks what someone wishes to have"
+        },
+        {
+          "left": "and then",
+          "right": "joins two actions in order"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "sentence.x.voc-cor5",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "sentence.f.i_am_hungry",
+        "sentence.f.a_cup_of_tea",
+        "sentence.f.a_glass_of_water"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "I am hungry.",
+          "right": "says you want food"
+        },
+        {
+          "left": "a cup of tea",
+          "right": "one cup with tea in it"
+        },
+        {
+          "left": "a glass of water",
+          "right": "one glass with water in it"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "sentence.x.voc-cor6",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "sentence.v.want"
+      ],
+      "prompt": {
+        "en": "Which meaning is right for \"want\"?"
+      },
+      "options": [
+        "to look at something for some time",
+        "to wish to have something",
+        "to take part in a game",
+        "to take water or tea into your mouth"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"want\": to wish to have something. Example: Do you want some water?"
+      }
+    },
+    {
+      "id": "sentence.x.voc-cor7",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "sentence.v.cook"
+      ],
+      "prompt": {
+        "en": "Which meaning is right for \"cook\"?"
+      },
+      "options": [
+        "to look at words and understand them",
+        "to take part in a game",
+        "to take water or tea into your mouth",
+        "to make food hot and ready to eat"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"cook\": to make food hot and ready to eat. Example: We cook dal and rice at home."
+      }
+    },
+    {
+      "id": "sentence.x.voc-cor8",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "sentence.f.i_want"
+      ],
+      "prompt": {
+        "en": "Which meaning is right for \"I want ...\"?"
+      },
+      "options": [
+        "a polite way to ask for something",
+        "tells what you wish to have",
+        "says you want food",
+        "tells what you must have"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"I want ...\": tells what you wish to have. Example: I want a masala dosa."
+      }
+    },
+    {
+      "id": "sentence.x.voc-cor9",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "sentence.f.what_do_you_want"
+      ],
+      "prompt": {
+        "en": "Which meaning is right for \"What do you want?\"?"
+      },
+      "options": [
+        "asks what someone wishes to have",
+        "tells what you enjoy",
+        "joins two actions in order",
+        "one glass with water in it"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"What do you want?\": asks what someone wishes to have. Example: What do you want, tea or coffee?"
+      }
+    },
+    {
+      "id": "sentence.x.pro-cor1",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "sentence.v.want"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed."
+      },
+      "target": "Do you want some water?",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"want\"."
+      }
+    },
+    {
+      "id": "sentence.x.pro-cor2",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "sentence.v.watch"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed."
+      },
+      "target": "They watch cricket on TV.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"watch\"."
+      }
+    },
+    {
+      "id": "sentence.x.pro-cor3",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "sentence.v.play"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed."
+      },
+      "target": "The children play in the park.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"play\"."
+      }
+    },
+    {
+      "id": "sentence.x.pro-cor4",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "sentence.v.word"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed."
+      },
+      "target": "I do not know this word.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"word\"."
+      }
+    },
+    {
+      "id": "sentence.x.pro-cor5",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "sentence.f.i_like"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed."
+      },
+      "target": "I like masala chai.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"I like ...\"."
+      }
+    },
+    {
+      "id": "sentence.x.pro-cor6",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "sentence.f.what_do_you_want"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed."
+      },
+      "target": "What do you want, tea or coffee?",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"What do you want?\"."
+      }
+    },
+    {
+      "id": "sentence.x.lis-cor1",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "sentence.v.like"
+      ],
+      "prompt": {
+        "en": "Listen and pick the sentence you hear."
+      },
+      "audio": "My friends like cricket.",
+      "options": [
+        "The children play in the park.",
+        "I drink tea in the morning.",
+        "My friends like cricket.",
+        "We read the newspaper in the morning."
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "You should hear: \"My friends like cricket\"."
+      }
+    },
+    {
+      "id": "sentence.x.lis-cor2",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "sentence.v.read"
+      ],
+      "prompt": {
+        "en": "Listen and pick the sentence you hear."
+      },
+      "audio": "We read the newspaper in the morning.",
+      "options": [
+        "They watch cricket on TV.",
+        "We read the newspaper in the morning.",
+        "The children play in the park.",
+        "I drink tea in the morning."
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "You should hear: \"We read the newspaper in the morning\"."
+      }
+    },
+    {
+      "id": "sentence.x.lis-cor3",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "sentence.v.cook"
+      ],
+      "prompt": {
+        "en": "Listen and pick the sentence you hear."
+      },
+      "audio": "We cook dal and rice at home.",
+      "options": [
+        "I drink tea in the morning.",
+        "We cook dal and rice at home.",
+        "I need a bus ticket.",
+        "I buy vegetables at the market."
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "You should hear: \"We cook dal and rice at home\"."
+      }
+    },
+    {
+      "id": "sentence.x.lis-cor4",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "sentence.v.sentence"
+      ],
+      "prompt": {
+        "en": "Listen and pick the sentence you hear."
+      },
+      "audio": "This sentence is short.",
+      "options": [
+        "This sentence is short.",
+        "I do not know this word.",
+        "What do you want, tea or coffee?",
+        "I want a cup of tea, please."
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "You should hear: \"This sentence is short\"."
+      }
+    },
+    {
+      "id": "sentence.x.lis-cor5",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "sentence.f.i_need"
+      ],
+      "prompt": {
+        "en": "Listen and pick the sentence you hear."
+      },
+      "audio": "I need some help with this form.",
+      "options": [
+        "Can I have a glass of water, please?",
+        "I need some help with this form.",
+        "I am hungry. Let us go to the canteen.",
+        "I want a masala dosa."
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "You should hear: \"I need some help with this form\"."
+      }
+    },
+    {
+      "id": "sentence.x.lis-cor6",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "sentence.f.can_i_have"
+      ],
+      "prompt": {
+        "en": "Listen and pick the sentence you hear."
+      },
+      "audio": "Can I have a glass of water, please?",
+      "options": [
+        "Can I have a glass of water, please?",
+        "I want a masala dosa.",
+        "I don't like very sweet tea.",
+        "I am hungry. Let us go to the canteen."
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "You should hear: \"Can I have a glass of water, please\"."
+      }
+    },
+    {
+      "id": "sentence.x.voc-str1",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "sentence.v.eat",
+        "sentence.v.drink",
+        "sentence.v.like",
+        "sentence.v.want",
+        "sentence.v.need"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the right English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "खाना",
+          "right": "eat"
+        },
+        {
+          "left": "पीना",
+          "right": "drink"
+        },
+        {
+          "left": "पसंद करना",
+          "right": "like"
+        },
+        {
+          "left": "चाहना",
+          "right": "want"
+        },
+        {
+          "left": "ज़रूरत होना",
+          "right": "need"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "sentence.x.voc-str2",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "sentence.v.read",
+        "sentence.v.watch",
+        "sentence.v.buy",
+        "sentence.v.cook",
+        "sentence.v.play"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the right English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "पढ़ना",
+          "right": "read"
+        },
+        {
+          "left": "देखना",
+          "right": "watch"
+        },
+        {
+          "left": "ख़रीदना",
+          "right": "buy"
+        },
+        {
+          "left": "खाना पकाना",
+          "right": "cook"
+        },
+        {
+          "left": "खेलना",
+          "right": "play"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "sentence.x.voc-str3",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "sentence.v.make",
+        "sentence.v.sentence",
+        "sentence.v.word",
+        "sentence.f.i_want",
+        "sentence.f.i_need"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the right English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "बनाना",
+          "right": "make"
+        },
+        {
+          "left": "वाक्य",
+          "right": "sentence"
+        },
+        {
+          "left": "शब्द",
+          "right": "word"
+        },
+        {
+          "left": "मुझे ... चाहिए।",
+          "right": "I want ..."
+        },
+        {
+          "left": "मुझे ... की ज़रूरत है।",
+          "right": "I need ..."
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "sentence.x.voc-str4",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "sentence.f.i_like",
+        "sentence.f.i_dont_like",
+        "sentence.f.can_i_have",
+        "sentence.f.what_do_you_want",
+        "sentence.f.and_then"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the right English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "मुझे ... पसंद है।",
+          "right": "I like ..."
+        },
+        {
+          "left": "मुझे ... पसंद नहीं है।",
+          "right": "I don't like ..."
+        },
+        {
+          "left": "क्या मुझे ... मिल सकता है?",
+          "right": "Can I have ...?"
+        },
+        {
+          "left": "आपको क्या चाहिए?",
+          "right": "What do you want?"
+        },
+        {
+          "left": "और फिर",
+          "right": "and then"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "sentence.x.voc-str5",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "sentence.f.i_am_hungry",
+        "sentence.f.a_cup_of_tea",
+        "sentence.f.a_glass_of_water"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the right English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "मुझे भूख लगी है।",
+          "right": "I am hungry."
+        },
+        {
+          "left": "एक कप चाय",
+          "right": "a cup of tea"
+        },
+        {
+          "left": "एक गिलास पानी",
+          "right": "a glass of water"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "sentence.x.voc-str6",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "sentence.v.read"
+      ],
+      "prompt": {
+        "en": "Which word or phrase fits this meaning: to look at words and understand them?"
+      },
+      "options": [
+        "cook",
+        "read",
+        "eat",
+        "want"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"read\": to look at words and understand them. Example: We read the newspaper in the morning."
+      }
+    },
+    {
+      "id": "sentence.x.voc-str7",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "sentence.v.make"
+      ],
+      "prompt": {
+        "en": "Which word or phrase fits this meaning: to prepare or create something?"
+      },
+      "options": [
+        "play",
+        "like",
+        "read",
+        "make"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"make\": to prepare or create something. Example: I make tea for everyone."
+      }
+    },
+    {
+      "id": "sentence.x.voc-str8",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "sentence.f.i_like"
+      ],
+      "prompt": {
+        "en": "Which word or phrase fits this meaning: tells what you enjoy?"
+      },
+      "options": [
+        "I don't like ...",
+        "and then",
+        "I like ...",
+        "a glass of water"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"I like ...\": tells what you enjoy. Example: I like masala chai."
+      }
+    },
+    {
+      "id": "sentence.x.voc-str9",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "sentence.f.i_am_hungry"
+      ],
+      "prompt": {
+        "en": "Which word or phrase fits this meaning: says you want food?"
+      },
+      "options": [
+        "a cup of tea",
+        "I need ...",
+        "Can I have ...?",
+        "I am hungry."
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"I am hungry.\": says you want food. Example: I am hungry. Let us go to the canteen."
+      }
+    },
+    {
+      "id": "sentence.x.pro-str1",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "sentence.v.watch"
+      ],
+      "prompt": {
+        "en": "Say both sentences smoothly. Keep your voice steady between them."
+      },
+      "target": "They watch cricket on TV. I buy vegetables at the market.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"watch\"."
+      }
+    },
+    {
+      "id": "sentence.x.pro-str2",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "sentence.v.play"
+      ],
+      "prompt": {
+        "en": "Say both sentences smoothly. Keep your voice steady between them."
+      },
+      "target": "The children play in the park. I make tea for everyone.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"play\"."
+      }
+    },
+    {
+      "id": "sentence.x.pro-str3",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "sentence.v.word"
+      ],
+      "prompt": {
+        "en": "Say both sentences smoothly. Keep your voice steady between them."
+      },
+      "target": "I do not know this word. I want a masala dosa.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"word\"."
+      }
+    },
+    {
+      "id": "sentence.x.pro-str4",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "sentence.f.i_like"
+      ],
+      "prompt": {
+        "en": "Say both sentences smoothly. Keep your voice steady between them."
+      },
+      "target": "I like masala chai. I don't like very sweet tea.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"I like ...\"."
+      }
+    },
+    {
+      "id": "sentence.x.pro-str5",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "sentence.f.what_do_you_want"
+      ],
+      "prompt": {
+        "en": "Say both sentences smoothly. Keep your voice steady between them."
+      },
+      "target": "What do you want, tea or coffee? I eat breakfast, and then I go to college.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"What do you want?\"."
+      }
+    },
+    {
+      "id": "sentence.x.pro-str6",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "sentence.f.a_cup_of_tea"
+      ],
+      "prompt": {
+        "en": "Say both sentences smoothly. Keep your voice steady between them."
+      },
+      "target": "I want a cup of tea, please. Please give me a glass of water.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"a cup of tea\"."
+      }
+    },
+    {
+      "id": "sentence.x.lis-str1",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "sentence.v.need"
+      ],
+      "prompt": {
+        "en": "Listen. Which Hindi sentence has the same meaning?"
+      },
+      "audio": "I need a bus ticket.",
+      "options": [
+        "मैं सुबह चाय पीता हूँ।",
+        "हम सुबह अख़बार पढ़ते हैं।",
+        "हम घर पर दाल-चावल बनाते हैं।",
+        "मुझे बस का टिकट चाहिए।"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "The speaker said: I need a bus ticket."
+      }
+    },
+    {
+      "id": "sentence.x.lis-str2",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "sentence.v.buy"
+      ],
+      "prompt": {
+        "en": "Listen. Which Hindi sentence has the same meaning?"
+      },
+      "audio": "I buy vegetables at the market.",
+      "options": [
+        "मैं सबके लिए चाय बनाता हूँ।",
+        "मेरे दोस्तों को क्रिकेट पसंद है।",
+        "हम सुबह अख़बार पढ़ते हैं।",
+        "मैं बाज़ार से सब्ज़ियाँ ख़रीदता हूँ।"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "The speaker said: I buy vegetables at the market."
+      }
+    },
+    {
+      "id": "sentence.x.lis-str3",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "sentence.v.make"
+      ],
+      "prompt": {
+        "en": "Listen. Which Hindi sentence has the same meaning?"
+      },
+      "audio": "I make tea for everyone.",
+      "options": [
+        "मैं बाज़ार से सब्ज़ियाँ ख़रीदता हूँ।",
+        "मैं सबके लिए चाय बनाता हूँ।",
+        "हम एक बजे दोपहर का खाना खाते हैं।",
+        "क्या आपको थोड़ा पानी चाहिए?"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker said: I make tea for everyone."
+      }
+    },
+    {
+      "id": "sentence.x.lis-str4",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "sentence.f.i_want"
+      ],
+      "prompt": {
+        "en": "Listen. Which Hindi sentence has the same meaning?"
+      },
+      "audio": "I want a masala dosa.",
+      "options": [
+        "मुझे मसाला चाय पसंद है।",
+        "मुझे एक मसाला डोसा चाहिए।",
+        "आपको क्या चाहिए, चाय या कॉफ़ी?",
+        "मुझे एक कप चाय चाहिए।"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker said: I want a masala dosa."
+      }
+    },
+    {
+      "id": "sentence.x.lis-str5",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "sentence.f.i_dont_like"
+      ],
+      "prompt": {
+        "en": "Listen. Which Hindi sentence has the same meaning?"
+      },
+      "audio": "I don't like very sweet tea.",
+      "options": [
+        "क्या मुझे एक गिलास पानी मिल सकता है?",
+        "मुझे भूख लगी है। चलिए कैंटीन चलते हैं।",
+        "मुझे बहुत मीठी चाय पसंद नहीं है।",
+        "मुझे एक मसाला डोसा चाहिए।"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker said: I don't like very sweet tea."
+      }
+    },
+    {
+      "id": "sentence.x.lis-str6",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "sentence.f.and_then"
+      ],
+      "prompt": {
+        "en": "Listen. Which Hindi sentence has the same meaning?"
+      },
+      "audio": "I eat breakfast, and then I go to college.",
+      "options": [
+        "मैं नाश्ता करता हूँ, और फिर कॉलेज जाता हूँ।",
+        "मुझे एक मसाला डोसा चाहिए।",
+        "मुझे बहुत मीठी चाय पसंद नहीं है।",
+        "मुझे भूख लगी है। चलिए कैंटीन चलते हैं।"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker said: I eat breakfast, and then I go to college."
+      }
+    },
+    {
+      "id": "sentence.x.gra-sup1",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "sentence.v.eat"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "I",
+        "rice.",
+        "eat"
+      ],
+      "answer": [
+        0,
+        2,
+        1
+      ],
+      "explain": {
+        "en": "Correct order: I eat rice."
+      }
+    },
+    {
+      "id": "sentence.x.gra-sup2",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "sentence.v.like"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "biryani.",
+        "They",
+        "like"
+      ],
+      "answer": [
+        1,
+        2,
+        0
+      ],
+      "explain": {
+        "en": "Correct order: They like biryani."
+      }
+    },
+    {
+      "id": "sentence.x.gra-sup3",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "sentence.v.need"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "ticket.",
+        "bus",
+        "a",
+        "need",
+        "I"
+      ],
+      "answer": [
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "explain": {
+        "en": "Correct order: I need a bus ticket."
+      }
+    },
+    {
+      "id": "sentence.x.gra-cor1",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [
+        "sentence.v.buy"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "buy",
+        "at",
+        "the",
+        "vegetables",
+        "market.",
+        "They"
+      ],
+      "answer": [
+        5,
+        0,
+        3,
+        1,
+        2,
+        4
+      ],
+      "explain": {
+        "en": "Correct order: They buy vegetables at the market."
+      }
+    },
+    {
+      "id": "sentence.x.gra-cor2",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [
+        "sentence.v.watch"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "TV.",
+        "on",
+        "They",
+        "cricket",
+        "watch"
+      ],
+      "answer": [
+        2,
+        4,
+        3,
+        1,
+        0
+      ],
+      "explain": {
+        "en": "Correct order: They watch cricket on TV."
+      }
+    },
+    {
+      "id": "sentence.x.gra-cor3",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [
+        "sentence.v.word"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "do",
+        "know",
+        "I",
+        "word.",
+        "not",
+        "this"
+      ],
+      "answer": [
+        2,
+        0,
+        4,
+        1,
+        5,
+        3
+      ],
+      "explain": {
+        "en": "Correct order: I do not know this word."
+      }
+    },
+    {
+      "id": "sentence.x.gra-str1",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "sentence.v.drink"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "home",
+        "tea",
+        "drink",
+        "the",
+        "I",
+        "at",
+        "in",
+        "morning."
+      ],
+      "answer": [
+        4,
+        2,
+        1,
+        5,
+        0,
+        6,
+        3,
+        7
+      ],
+      "explain": {
+        "en": "Correct order: I drink tea at home in the morning."
+      }
+    },
+    {
+      "id": "sentence.x.gra-str2",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "sentence.v.buy"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "the",
+        "buy",
+        "vegetables",
+        "at",
+        "I",
+        "market."
+      ],
+      "answer": [
+        4,
+        1,
+        2,
+        3,
+        0,
+        5
+      ],
+      "explain": {
+        "en": "Correct order: I buy vegetables at the market."
+      }
+    },
+    {
+      "id": "sentence.x.gra-str3",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "sentence.f.a_glass_of_water"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "Can",
+        "I",
+        "glass",
+        "water,",
+        "have",
+        "a",
+        "of",
+        "please?"
+      ],
+      "answer": [
+        0,
+        1,
+        4,
+        5,
+        2,
+        6,
+        3,
+        7
+      ],
+      "explain": {
+        "en": "Correct order: Can I have a glass of water, please?"
+      }
+    },
+    {
+      "id": "sentence.x.gra-sup4",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "sentence.v.drink"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I ___ tea in the morning.",
+      "options": [
+        "drink",
+        "eat",
+        "read"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "You drink tea."
+      }
+    },
+    {
+      "id": "sentence.x.gra-sup5",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "sentence.v.watch"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "We ___ cricket on TV.",
+      "options": [
+        "watch",
+        "drink",
+        "cook"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "You watch cricket on TV."
+      }
+    },
+    {
+      "id": "sentence.x.gra-sup6",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "sentence.v.buy"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I ___ a ticket at the counter.",
+      "options": [
+        "buy",
+        "eat",
+        "play"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "You buy a ticket by paying money."
+      }
+    },
+    {
+      "id": "sentence.x.gra-sup7",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "sentence.v.want",
+        "sentence.f.a_cup_of_tea"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "___ want a cup of tea.",
+      "options": [
+        "I",
+        "Want",
+        "Tea"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Start with the subject: I want a cup of tea."
+      }
+    },
+    {
+      "id": "sentence.x.gra-cor4",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [
+        "sentence.v.like"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I ___ coffee. I like only tea.",
+      "options": [
+        "don't like",
+        "no like",
+        "am not like"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use \"don't like\" to say no."
+      }
+    },
+    {
+      "id": "sentence.x.gra-cor5",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [
+        "sentence.v.eat"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I eat lunch ___ the canteen.",
+      "options": [
+        "at",
+        "to",
+        "from"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use 'at' with a place like the canteen."
+      }
+    },
+    {
+      "id": "sentence.x.gra-cor6",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [
+        "sentence.v.need"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "___ need a bus ticket.",
+      "options": [
+        "I",
+        "Need",
+        "Am"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Say the subject first: I need a bus ticket."
+      }
+    },
+    {
+      "id": "sentence.x.gra-cor7",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [
+        "sentence.v.play"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "We play cricket ___ Sunday morning.",
+      "options": [
+        "on",
+        "at",
+        "in"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use 'on' with a day: on Sunday morning."
+      }
+    },
+    {
+      "id": "sentence.x.gra-str4",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "sentence.v.drink"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I drink tea ___ the morning.",
+      "options": [
+        "in",
+        "on",
+        "at"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use 'in the morning'."
+      }
+    },
+    {
+      "id": "sentence.x.gra-str5",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "sentence.v.want",
+        "sentence.f.a_glass_of_water"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I ___ a glass of water, please.",
+      "options": [
+        "want",
+        "wanting",
+        "am want"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "After I, use the simple verb: I want."
+      }
+    },
+    {
+      "id": "sentence.x.gra-str6",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "sentence.v.play"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "My friends ___ cricket in the park.",
+      "options": [
+        "play",
+        "plays",
+        "playing"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use the simple verb with they or my friends: play."
+      }
+    },
+    {
+      "id": "sentence.x.gra-str7",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "sentence.v.read"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I ___ the newspaper in the morning.",
+      "options": [
+        "read",
+        "reads",
+        "reading"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "After I, use the simple verb: I read."
+      }
+    },
+    {
+      "id": "sentence.x.voc-str10",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "sentence.v.sentence"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "A group of words that gives one idea is a ___.",
+      "options": [
+        "sentence",
+        "word",
+        "letter"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "A sentence has many words and one idea."
+      }
+    },
+    {
+      "id": "sentence.x.voc-str11",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "sentence.v.word"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I do not know this ___. What does it mean?",
+      "options": [
+        "word",
+        "sentence",
+        "cook"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "You ask about a single word."
+      }
+    },
+    {
+      "id": "sentence.x.voc-str12",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "sentence.v.cook"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "My mother wants to ___ dinner. She needs rice and dal.",
+      "options": [
+        "cook",
+        "play",
+        "watch"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "You cook dinner."
+      }
+    },
+    {
+      "id": "sentence.x.gra-str8",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "sentence.v.eat"
+      ],
+      "prompt": {
+        "en": "Which sentence has the correct word order?"
+      },
+      "options": [
+        "I rice eat.",
+        "Rice I eat.",
+        "I eat rice."
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Order: subject, verb, object."
+      }
+    },
+    {
+      "id": "sentence.x.gra-str9",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "sentence.f.i_am_hungry"
+      ],
+      "prompt": {
+        "en": "Which sentence is correct?"
+      },
+      "options": [
+        "Am hungry.",
+        "I am hungry.",
+        "Hungry I am."
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Always say the subject: I am hungry."
+      }
+    }
+  ]
+}

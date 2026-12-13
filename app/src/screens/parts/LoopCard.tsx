@@ -3,23 +3,59 @@
 // today only (words saved today, a role-play finished today); nothing is ticked as a guess.
 import { motion } from 'framer-motion';
 import { BarChart3, BookOpen, Check, ChevronRight, Drama, Users } from 'lucide-react';
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import { spring } from '@/components/ui';
 import { nextUnit } from '@/lib/course/path';
-import { LEARNER_TYPES, isLearnerType, learnerTypeOf, scenariosFor, type LearnerType } from '@/lib/data';
+import { GOALS, LEARNER_TYPES, isLearnerType, learnerTypeOf, scenariosFor, type LearnerType } from '@/lib/data';
+import { useTd } from '@/lib/dataText';
+import { translate, useT, type Key } from '@/lib/i18n';
 import { haptic, useStore } from '@/lib/store';
 
-const TITLE: Record<LearnerType | '', string> = {
-  student: 'Your student path today',
-  jobseeker: 'Your interview path today',
-  professional: 'Your work English today',
-  daily: 'Your daily English today',
-  '': 'Your learning loop today',
+// Plan days, plan focus and talk topics are saved and sent in English; these show the known ones in the app language.
+// A learner's own words (and AI-written titles that are not in the list) are shown as they are.
+const TOPIC_KEYS: Key[] = ['topic.yourDay', 'topic.reviewWords', 'topic.grammarQuiz', 'topic.pronChallenge', 'topic.dailyChallenge', 'topic.introduce', 'topic.weeklyCheck', 'topic.food', 'topic.gd', 'topic.interview', 'topic.airport', 'topic.ielts', 'topic.newPeople', 'topic.festivals', 'topic.communication', 'topic.confidence', 'topic.newWords', 'topic.work', 'topic.news', 'topic.favFood', 'topic.visit', 'topic.routine', 'topic.movie', 'topic.bestFriend', 'topic.weekends', 'topic.homeTown', 'topic.speakingConfidence', 'topic.everyDay', 'topic.skill.vocabulary', 'topic.skill.grammar', 'topic.skill.pronunciation', 'topic.skill.listening', 'topic.skill.speaking', 'topic.skill.conversation'];
+export function useTopicText() {
+  const t = useT();
+  const td = useTd();
+  return useCallback((text: string): string => {
+    if (t.lang === 'en') return text;
+    const known = (x: string): string | null => {
+      if (x === 'Free talk') return t('live.freeTalk');
+      if (x === 'your day') return t('topic.yourDayShort');
+      const key = TOPIC_KEYS.find((k) => translate('en', k) === x);
+      return key ? t(key) : null;
+    };
+    const whole = known(text);
+    if (whole) return whole;
+    const arg = (x: string) => known(x) ?? td(x);
+    let m = /^Words for (.+)$/.exec(text);
+    if (m) return t('topic.wordsFor', { x: arg(m[1]) });
+    m = /^Quick (\w+) quiz$/.exec(text);
+    if (m) return t('topic.quickQuiz', { x: arg(m[1]) });
+    m = /^Talk about (.+)$/.exec(text);
+    if (m) return t('topic.about', { x: arg(m[1]) });
+    m = /^(Vocabulary|Grammar|Pronunciation|Listening|Speaking|Conversation) challenge$/.exec(text);
+    if (m) return t('topic.skillChallenge', { x: arg(m[1].toLowerCase()) });
+    const word = /^(\w+) speaking$/.exec(text)?.[1];
+    const goal = GOALS.find((g) => g.id === word);
+    if (goal) return t('topic.goalSpeaking', { x: td(goal.label) });
+    return td(text);
+  }, [t, td]);
+}
+
+const TITLE: Record<LearnerType | '', Key> = {
+  student: 'loop.title.student',
+  jobseeker: 'loop.title.jobseeker',
+  professional: 'loop.title.professional',
+  daily: 'loop.title.daily',
+  '': 'loop.title.none',
 };
-const TYPE_SHORT: Record<LearnerType, string> = { student: 'Student', jobseeker: 'Job seeker', professional: 'Working', daily: 'Daily life' };
+const TYPE_SHORT: Record<LearnerType, Key> = { student: 'loop.type.student', jobseeker: 'loop.type.jobseeker', professional: 'loop.type.professional', daily: 'loop.type.daily' };
 const startOfToday = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); };
 
 export function LoopCard({ go, course, people }: { go: (to: string) => void; course: boolean; people: boolean }) {
+  const t = useT();
+  const td = useTd();
   const goals = useStore((s) => s.goals);
   const sessions = useStore((s) => s.sessions);
   const set = useStore((s) => s.set);
@@ -39,11 +75,11 @@ export function LoopCard({ go, course, people }: { go: (to: string) => void; cou
 
   const steps = [
     // beginners continue their course; everyone else gets the next English Path unit (A2 -> B2)
-    course ? { id: 'learn', Icon: BookOpen, title: 'Learn: next lesson', sub: 'Your course', done: false, to: '/learn' }
-      : { id: 'learn', Icon: BookOpen, title: `Learn: ${unit.title.en}`, sub: `English Path · ${unit.level}`, done: false, to: `/path/${unit.id}` },
-    { id: 'practise', Icon: Drama, title: `Practise: ${scene.title}`, sub: `With AI · ${scene.minutes} min · ${scene.level}`, done: playedToday, to: `/scenario/${scene.id}` },
-    ...(people ? [{ id: 'people', Icon: Users, title: 'Talk to a real person', sub: 'Bolo Connect · optional', done: false, to: '/community' }] : []),
-    { id: 'report', Icon: BarChart3, title: 'See your report', sub: last ? 'What you said well, what to fix' : 'After your first talk today', done: false, to: last ? `/recap/${last.id}` : '/progress' },
+    course ? { id: 'learn', Icon: BookOpen, title: t('loop.learnNext'), sub: t('loop.course'), done: false, to: '/learn' }
+      : { id: 'learn', Icon: BookOpen, title: t('loop.learnUnit', { title: unit.title[t.lang] }), sub: t('loop.path', { level: unit.level }), done: false, to: `/path/${unit.id}` },
+    { id: 'practise', Icon: Drama, title: t('loop.practise', { title: td(scene.title) }), sub: t('loop.withAi', { n: scene.minutes, level: scene.level }), done: playedToday, to: `/scenario/${scene.id}` },
+    ...(people ? [{ id: 'people', Icon: Users, title: t('loop.person'), sub: t('loop.optional'), done: false, to: '/community' }] : []),
+    { id: 'report', Icon: BarChart3, title: t('loop.report'), sub: last ? t('loop.reportSub') : t('loop.reportLater'), done: false, to: last ? `/recap/${last.id}` : '/progress' },
   ];
   const doneCount = steps.filter((s) => s.done).length;
   const next = steps.find((s) => !s.done) ?? steps[steps.length - 1];
@@ -52,15 +88,15 @@ export function LoopCard({ go, course, people }: { go: (to: string) => void; cou
   return (
     <section data-testid="loop-card" data-type={type || 'none'}>
       <div className="flex items-baseline justify-between gap-3 mb-2.5">
-        <h2 className="font-display font-extrabold text-[17px] leading-tight">{TITLE[type]}</h2>
+        <h2 className="font-display font-extrabold text-[17px] leading-tight">{t(TITLE[type])}</h2>
         <span className="text-[13px] font-bold text-muted tabular-nums whitespace-nowrap">{doneCount} / {steps.length}</span>
       </div>
       {!type && (
         <div className="mb-3" data-testid="loop-who">
-          <p className="text-[13px] text-muted">Tell Bolo who you are, and today's steps fit you:</p>
-          <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="I am a">
+          <p className="text-[13px] text-muted">{t('loop.who')}</p>
+          <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label={t('loop.iam')}>
             {LEARNER_TYPES.map((x) => (
-              <button key={x.id} onClick={() => pickType(x.id)} data-type={x.id} className="min-h-[44px] px-3.5 rounded-full bg-cyan/10 text-cyan font-display font-extrabold text-[13px]">{TYPE_SHORT[x.id]}</button>
+              <button key={x.id} onClick={() => pickType(x.id)} data-type={x.id} className="min-h-[44px] px-3.5 rounded-full bg-cyan/10 text-cyan font-display font-extrabold text-[13px]">{t(TYPE_SHORT[x.id])}</button>
             ))}
           </div>
         </div>
@@ -70,7 +106,7 @@ export function LoopCard({ go, course, people }: { go: (to: string) => void; cou
           <li key={s.id} className="relative">
             {i < steps.length - 1 && <span aria-hidden className={`absolute left-[29px] top-1/2 h-full w-[2px] ${s.done ? 'bg-mint' : 'bg-ink/15'}`} />}
             <motion.button whileTap={{ scale: 0.98 }} transition={spring} onClick={() => go(s.to)} data-step={s.id}
-              aria-label={`Step ${i + 1}: ${s.title}. ${s.sub}${s.done ? '. Done' : ''}`}
+              aria-label={t(s.done ? 'loop.stepDone' : 'loop.step', { n: i + 1, title: s.title, sub: s.sub })}
               className={`relative w-full min-h-[60px] rounded-xl2 px-3 py-2.5 flex items-center gap-3 text-left ${s === next ? 'glass !border-cyan/50' : ''}`}>
               <span className={`relative w-9 h-9 shrink-0 rounded-full grid place-items-center ${s.done ? 'bg-mint text-surface' : s === next ? 'bg-cyan text-surface' : 'bg-surface text-dim border-2 border-ink/15'}`}>
                 {s.done ? <Check size={17} strokeWidth={3.2} /> : <s.Icon size={17} />}
@@ -80,7 +116,7 @@ export function LoopCard({ go, course, people }: { go: (to: string) => void; cou
                 <span className="block text-[12.5px] text-muted truncate">{s.sub}</span>
               </span>
               {s === next
-                ? <span aria-hidden className="shrink-0 h-9 px-3.5 rounded-xl grad-btn inline-flex items-center font-display font-extrabold text-[13px]">Start</span>
+                ? <span aria-hidden className="shrink-0 h-9 px-3.5 rounded-xl grad-btn inline-flex items-center font-display font-extrabold text-[13px]">{t('loop.start')}</span>
                 : <ChevronRight size={18} className="text-dim shrink-0" aria-hidden />}
             </motion.button>
           </li>

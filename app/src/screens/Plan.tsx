@@ -5,7 +5,8 @@ import { useNavigate } from 'react-router-dom';
 import { FailCard } from '@/components/Safety';
 import { Aurora, Button, Card, Chip, Screen, Skeleton, Title, item, stagger } from '@/components/ui';
 import { api, whyFailed, type FailKind, type Plan as PlanData, type PlanDay } from '@/lib/api';
-import { useT } from '@/lib/i18n';
+import { useT, type Key } from '@/lib/i18n';
+import { useTopicText } from './parts/LoopCard';
 import { PLAN_KIND, isPlan, localPlan, nextPlanDay, planDayIndex, planRoute } from './parts/TutorParts';
 
 type Status = 'loading' | 'ready' | 'offline';
@@ -13,6 +14,7 @@ type Busy = null | 'refresh' | number;   // number = the day being marked done
 
 export default function Plan() {
   const t = useT();
+  const topicText = useTopicText();
   const navigate = useNavigate();
   const [plan, setPlan] = useState<PlanData | null>(null);
   const [status, setStatus] = useState<Status>('loading');
@@ -62,7 +64,7 @@ export default function Plan() {
 
   const footer = status === 'loading' || !plan ? undefined
     : weekOver ? <Button icon={<Sparkles size={18} />} disabled={busy !== null} onClick={rebuild}>{busy === 'refresh' ? t('plan.building') : t('plan.buildNext')}</Button>
-    : primary ? <Button icon={<ArrowRight size={18} />} onClick={() => start(primary)}><span className="min-w-0 text-left text-[15px] leading-tight line-clamp-2">{t('plan.startDay', { title: primary.title })}</span></Button>
+    : primary ? <Button icon={<ArrowRight size={18} />} onClick={() => start(primary)}><span className="min-w-0 text-left text-[15px] leading-tight line-clamp-2">{t('plan.startDay', { title: topicText(primary.title) })}</span></Button>
     : undefined;
 
   return (
@@ -82,7 +84,7 @@ export default function Plan() {
           <>
             {offline && (
               <motion.div variants={item}>
-                <FailCard kind={why} what="Your personal plan" onRetry={load} note="Below is a sample week you can still practise with." />
+                <FailCard kind={why} what={t('planx.what')} onRetry={load} note={t('planx.sample')} />
               </motion.div>
             )}
 
@@ -95,7 +97,7 @@ export default function Plan() {
                     <div className="text-[12px] font-bold tracking-[0.08em] uppercase text-white/80">{offline ? t('plan.sampleFocus') : t('plan.weekFocus')}</div>
                     {!offline && plan.week > 0 && <span className="h-8 px-3 rounded-full bg-white text-cyan text-[13px] font-bold inline-flex items-center">{t('plan.week', { n: plan.week })}</span>}
                   </div>
-                  <div className="mt-2 font-display font-extrabold text-[24px] leading-snug">{plan.focus || t('plan.focusDefault')}</div>
+                  <div className="mt-2 font-display font-extrabold text-[24px] leading-snug">{plan.focus ? topicText(plan.focus) : t('plan.focusDefault')}</div>
                   {!offline && (
                     <>
                       <div className="mt-4 h-3 rounded-full bg-white/25 overflow-hidden" role="img" aria-label={t('plan.daysDone', { n: doneCount, total: plan.days.length })}>
@@ -122,9 +124,9 @@ export default function Plan() {
                         : <span className={`w-12 h-12 rounded-[16px] grid place-items-center shrink-0 ${isNext ? 'grad-btn' : 'bg-cyan/10 text-cyan'}`}><meta.Icon size={20} /></span>}
                       <div className="flex-1 min-w-0">
                         <div className="text-[11px] font-bold tracking-[0.06em] uppercase text-muted">{t('plan.day', { n: i + 1 })}{isToday ? <span className="text-cyan">{t('plan.today')}</span> : ''}</div>
-                        <div className={`font-display font-bold text-[16px] leading-tight line-clamp-2 ${d.done ? 'text-muted' : ''}`}>{d.title}</div>
+                        <div className={`font-display font-bold text-[16px] leading-tight line-clamp-2 ${d.done ? 'text-muted' : ''}`}>{topicText(d.title)}</div>
                         <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-                          <span className="h-6 px-2.5 rounded-full bg-cyan/10 text-cyan text-[12px] font-bold inline-flex items-center">{meta.label}</span>
+                          <span className="h-6 px-2.5 rounded-full bg-cyan/10 text-cyan text-[12px] font-bold inline-flex items-center">{t(`kind.${PLAN_KIND[d.kind] ? d.kind : 'talk'}` as Key)}</span>
                           <span className="h-6 px-2.5 rounded-full bg-amber/15 text-amber text-[12px] font-bold inline-flex items-center">{t('plan.min', { n: d.minutes })}</span>
                           {d.done && <span className="h-6 px-2.5 rounded-full bg-mint/15 text-mint text-[12px] font-bold inline-flex items-center">{t('plan.done')}</span>}
                         </div>

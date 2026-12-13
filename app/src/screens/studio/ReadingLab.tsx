@@ -13,7 +13,7 @@ import { speak, stopSpeaking } from '@/lib/voice';
 
 const TXT = {
   en: {
-    title: 'Reading Lab',
+    title: 'Reading Lab', // i18n-ok: own en/hi table, picked by the app language
     lead: 'Short stories from college and work life. Tap a coloured word to see its meaning.',
     level: { A1: 'A1 · Starter', A2: 'A2 · Basic', B1: 'B1 · Intermediate', B2: 'B2 · Upper intermediate' } as Record<ReadingLevel, string>,
     best: (n: number) => `Best ${n}%`,
@@ -42,7 +42,7 @@ const TXT = {
     showText: 'Show the passage',
   },
   hi: {
-    title: 'रीडिंग लैब',
+    title: 'रीडिंग लैब', // i18n-ok: own en/hi table, picked by the app language
     lead: 'कॉलेज और नौकरी की ज़िंदगी से छोटी कहानियाँ। रंगीन शब्द पर टैप करें और उसका मतलब देखें।',
     level: { A1: 'A1 · शुरुआत', A2: 'A2 · बुनियादी', B1: 'B1 · मध्यम', B2: 'B2 · ऊपरी मध्यम' } as Record<ReadingLevel, string>,
     best: (n: number) => `सबसे अच्छा ${n}%`,

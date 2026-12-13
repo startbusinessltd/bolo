@@ -15,7 +15,8 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { Bar, Button, IconButton, Pill, Screen, Sheet, Skeleton } from '@/components/ui';
 import { MiniOrb } from '@/components/Orb';
 import { api } from '@/lib/api';
-import { companionById, langByCode } from '@/lib/data';
+import { companionById } from '@/lib/data';
+import { useLangName } from '@/lib/dataText';
 import { useUiLang } from '@/lib/i18n';
 import { onOwedSettled, owe, settle, type Settled } from '@/lib/owed';
 import { dueFixes, dueMisses, useStore, voiceOf, type FixCard } from '@/lib/store';
@@ -24,7 +25,7 @@ import { getLesson, lessonOf, type LoadResult } from '@/lib/course/loader';
 import { feedback, POP, praise } from '@/lib/course/feedback';
 import { localeGroup } from './parts/localeGroup';
 import { REVIEW_ID, REVIEW_MAX } from './parts/PathParts';
-import { BuildStep, PickStep, RecapStep, SayStep, buildSteps, fmt, meaningOf, recapItem, reviewSteps, type LessonCtx, type NoSpeech, type RecapItem, starsFor, type Step, type StepResult, type Strings } from './parts/LessonSteps';
+import { BuildStep, PickStep, RecapStep, SayStep, buildSteps, fmt, meaningOf, praiseLang, recapItem, reviewSteps, type LessonCtx, type NoSpeech, type RecapItem, starsFor, type Step, type StepResult, type Strings } from './parts/LessonSteps';
 
 // UI strings live in src/locales (lesson.*), in the app language (= the learner's explain language when it is en or hi).
 
@@ -44,7 +45,7 @@ export default function Lesson() {
   const learnLang = useStore((s) => s.learnLang);
   const explainLang = useStore((s) => s.explainLang);
   const reduce = useReducedMotion();
-  const language = langByCode(learnLang).name;
+  const language = useLangName()(learnLang);
   const voice = voiceOf(companionById('kai'));   // Kai guides every lesson (the learner's chosen tutor voice, if any)
   const review = lessonId === REVIEW_ID;
 
@@ -286,7 +287,7 @@ export default function Lesson() {
         )}
 
         {(stage === 'failed' || stage === 'old' || stage === 'missing') && (
-          <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="pt-10 flex flex-col items-center text-center gap-4" role="alert">
+          <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="pt-6 flex flex-col items-center text-center gap-3" role="alert">
             <div className="w-16 h-16 rounded-full grid place-items-center bg-amber/10 text-amber hairline">{stage === 'old' ? <ServerCog size={26} /> : <CloudOff size={26} />}</div>
             <div className="font-display font-extrabold text-[22px] leading-tight">{stage === 'old' ? S.oldTitle : stage === 'missing' ? S.missingTitle : fmt(S.failedTitle, { lang: language })}</div>
             {stage !== 'missing' && <p className="text-[16px] text-muted leading-snug max-w-[300px]">{fmt(stage === 'old' ? S.oldBody : reason === 'LIMIT' ? S.limitBody : S.failedBody, { lang: language })}</p>}
@@ -294,7 +295,7 @@ export default function Lesson() {
         )}
 
         {stage === 'empty' && (
-          <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="pt-10 flex flex-col items-center text-center gap-4" role="status" data-review-empty>
+          <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="pt-6 flex flex-col items-center text-center gap-3" role="status" data-review-empty>
             <div className="w-16 h-16 rounded-full grid place-items-center bg-mint/10 text-mint hairline"><PartyPopper size={26} aria-hidden /></div>
             <div className="font-display font-extrabold text-[22px] leading-tight">{S.reviewEmpty}</div>
           </motion.div>
@@ -315,20 +316,20 @@ export default function Lesson() {
         )}
 
         {stage === 'done' && review && (
-          <div className="pt-6 flex flex-col items-center text-center gap-4" role="status" data-review-fixed={fix.fixed} data-review-total={fix.total} data-review-left={fix.left}>
+          <div className="pt-3 flex flex-col items-center text-center gap-3" role="status" data-review-fixed={fix.fixed} data-review-total={fix.total} data-review-left={fix.left}>
             <motion.div initial={reduce ? false : { scale: 0 }} animate={{ scale: 1 }} transition={POP}
               className="w-20 h-20 rounded-full grid place-items-center bg-mint/15 text-mint hairline"><PartyPopper size={36} aria-hidden /></motion.div>
             <h2 className="font-display font-extrabold text-[28px] leading-tight">{fmt(S.reviewDone, { n: fix.fixed, t: fix.total })}</h2>
             <p className="text-[18px] text-muted leading-snug max-w-[300px]">{fix.left ? fmt(S.reviewLeft, { n: fix.left }) : S.reviewAll}</p>
             <div className="w-full glass rounded-[22px] p-3.5 flex items-center gap-3 text-left">
               <MiniOrb image="/img/companions/kai.jpg" size={52}>K</MiniOrb>
-              <p className="flex-1 min-w-0 font-display font-bold text-[20px] leading-snug">{praise(explainLang, fix.fixed + fix.total)}</p>
+              <p className="flex-1 min-w-0 font-display font-bold text-[20px] leading-snug">{praise(praiseLang(ui, explainLang), fix.fixed + fix.total)}</p>
             </div>
           </div>
         )}
 
         {stage === 'done' && !review && (
-          <div className="pt-6 flex flex-col items-center text-center gap-4" role="status" data-stars={result.stars}>
+          <div className="pt-3 flex flex-col items-center text-center gap-3" role="status" data-stars={result.stars}>
             <div className="flex items-end gap-2" role="img" aria-label={fmt(S.stars, { n: result.stars })}>
               {[1, 2, 3].map((n) => (
                 <motion.span key={n} initial={reduce ? false : { scale: 0, rotate: -30 }} animate={{ scale: 1, rotate: 0 }} transition={{ ...POP, delay: reduce ? 0 : 0.15 * n }}
@@ -342,7 +343,7 @@ export default function Lesson() {
             <p className="text-[18px] text-muted">{fmt(S.newWords, { n: result.words })}</p>
             <div className="w-full glass rounded-[22px] p-3.5 flex items-center gap-3 text-left">
               <MiniOrb image="/img/companions/kai.jpg" size={52}>K</MiniOrb>
-              <p className="flex-1 min-w-0 font-display font-bold text-[20px] leading-snug">{praise(explainLang, result.stars + result.words)}</p>
+              <p className="flex-1 min-w-0 font-display font-bold text-[20px] leading-snug">{praise(praiseLang(ui, explainLang), result.stars + result.words)}</p>
             </div>
             <p className="text-[16px] font-display font-bold tabular-nums" data-xp={xp.state}>
               {xp.state === 'saving' ? S.xpSaving : xp.state === 'saved' ? <span className="text-amber">{fmt(S.xpGained, { n: xp.gained })}</span> : xp.state === 'later' ? S.xpLater : S.xpNone}

@@ -6,6 +6,7 @@ import { Button, Pill, Screen, Sheet, goBack, spring } from '@/components/ui';
 import { SKILL_CLUSTERS } from '@/lib/data';
 import { haptic, useStore } from '@/lib/store';
 import { useT, type Key } from '@/lib/i18n';
+import { useTd } from '@/lib/dataText';
 
 type StarState = 'mastered' | 'growing' | 'locked';
 interface Star { name: string; cluster: string; clusterId: string; state: StarState; }
@@ -64,6 +65,7 @@ function Mark({ state }: { state: StarState }) {
 export default function Galaxy() {
   const navigate = useNavigate();
   const t = useT();
+  const td = useTd();
   const reduce = useReducedMotion();
   const mastered = useStore((s) => s.mastered);
   const [picked, setPicked] = useState<Star | null>(null);
@@ -116,13 +118,13 @@ export default function Galaxy() {
             const size = 64 + Math.round((c.done / Math.max(1, c.stars.length)) * 34);
             const fresh = c.done === 0;
             return (
-              <motion.button key={c.id} whileTap={{ scale: 0.94 }} transition={spring} aria-pressed={on} aria-label={`${c.label}: ${t('galaxy.doneOfShort', { done: c.done, total: c.stars.length })}`}
+              <motion.button key={c.id} whileTap={{ scale: 0.94 }} transition={spring} aria-pressed={on} aria-label={`${td(c.label)}: ${t('galaxy.doneOfShort', { done: c.done, total: c.stars.length })}`}
                 onClick={() => { haptic(); setSel(i); }}
                 className="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-2.5" style={{ left: `${x}%`, top: `${y}%` }}>
                 <span className={`rounded-full grid place-items-center font-display font-extrabold text-[14px] tabular-nums ${fresh ? `border-[2.5px] border-dashed ${ch.border} ${ch.soft} ${ch.text}` : `${ch.solid} text-white`} ${on ? 'ring-4 ring-surface shadow-glow' : ''}`} style={{ width: size, height: size }}>
                   {c.done}/{c.stars.length}
                 </span>
-                <span className={`px-2.5 py-0.5 rounded-full font-display font-extrabold text-[13px] whitespace-nowrap ${on ? ch.soft : ''}`}>{c.label}</span>
+                <span className={`px-2.5 py-0.5 rounded-full font-display font-extrabold text-[13px] whitespace-nowrap ${on ? ch.soft : ''}`}>{td(c.label)}</span>
               </motion.button>
             );
           })}
@@ -136,10 +138,10 @@ export default function Galaxy() {
         {nextUp ? (
           <div className="grad-btn rounded-[26px] p-4 flex flex-col gap-2.5">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[12px] font-extrabold tracking-[0.08em] uppercase text-white/85">{cur.label} · {t('galaxy.nextUnlock')}</span>
+              <span className="text-[12px] font-extrabold tracking-[0.08em] uppercase text-white/85">{td(cur.label)} · {t('galaxy.nextUnlock')}</span>
               <span className="text-[12px] font-bold text-white/75 tabular-nums">{t('galaxy.doneOfShort', { done: cur.done, total: cur.stars.length })}</span>
             </div>
-            <div className="font-display font-extrabold text-[19px] leading-tight">{nextUp.name}</div>
+            <div className="font-display font-extrabold text-[19px] leading-tight">{td(nextUp.name)}</div>
             <div className="h-2 rounded-full bg-white/25 overflow-hidden"><div className="h-full rounded-full bg-white" style={{ width: `${(cur.done / Math.max(1, cur.stars.length)) * 100}%` }} /></div>
             <p className="text-[12px] text-white/80">{t('galaxy.finishTwo')}</p>
             <button onClick={() => { haptic(); practise(nextUp); }} className="btn-mango min-h-[52px] rounded-[16px] font-display font-extrabold text-[16px] inline-flex items-center justify-center gap-2 mt-1 mb-1">
@@ -147,16 +149,16 @@ export default function Galaxy() {
             </button>
           </div>
         ) : (
-          <div className="glass rounded-[24px] p-4 flex items-center justify-center gap-2 font-display font-bold"><Check size={18} className="text-mint" aria-hidden />{t('galaxy.everyMastered', { cluster: cur.label.toLowerCase() })}</div>
+          <div className="glass rounded-[24px] p-4 flex items-center justify-center gap-2 font-display font-bold"><Check size={18} className="text-mint" aria-hidden />{t('galaxy.everyMastered', { cluster: td(cur.label).toLowerCase() })}</div>
         )}
         {/* the selected cluster's skills */}
         <div className="glass rounded-[24px] p-4">
-          <div className="font-display font-extrabold text-[16px] mb-3">{cur.label}</div>
+          <div className="font-display font-extrabold text-[16px] mb-3">{td(cur.label)}</div>
           <div className="flex flex-wrap gap-2">
             {cur.stars.map((s) => (
-              <motion.button key={s.name} whileTap={{ scale: 0.95 }} transition={spring} onClick={() => { haptic(); pick(s); }} aria-label={`${s.name}, ${t(TONE[s.state].label)}`}
+              <motion.button key={s.name} whileTap={{ scale: 0.95 }} transition={spring} onClick={() => { haptic(); pick(s); }} aria-label={`${td(s.name)}, ${t(TONE[s.state].label)}`}
                 className={`min-h-[44px] px-3.5 rounded-full inline-flex items-center gap-1.5 text-[14px] font-semibold ${s.state === 'mastered' ? `${h.soft} ${h.text}` : s.state === 'growing' ? `border-2 ${h.border} ${h.text}` : 'bg-ink/5 text-dim'}`}>
-                <StateIcon state={s.state} />{s.name}
+                <StateIcon state={s.state} />{td(s.name)}
               </motion.button>
             ))}
           </div>
@@ -164,17 +166,17 @@ export default function Galaxy() {
 
       </div>
 
-      <Sheet open={!!picked} onClose={() => setPicked(null)} title={shown?.cluster}>
+      <Sheet open={!!picked} onClose={() => setPicked(null)} title={shown ? td(shown.cluster) : undefined}>
         {shown && (
           <div className="flex flex-col gap-4 pb-1">
             <div className="flex items-center gap-3">
               <span className={`w-12 h-12 rounded-full grid place-items-center shrink-0 ${hue(shown.clusterId).soft} ${hue(shown.clusterId).text}`}><StateIcon state={shown.state} size={20} /></span>
               <div className="flex-1 min-w-0">
-                <h2 className="font-display font-extrabold text-2xl leading-tight">{shown.name}</h2>
+                <h2 className="font-display font-extrabold text-2xl leading-tight">{td(shown.name)}</h2>
               </div>
               <Pill tone={TONE[shown.state].pill} icon={<StateIcon state={shown.state} />}>{t(TONE[shown.state].label)}</Pill>
             </div>
-            <p className="text-muted">{t(DESCRIBE[shown.clusterId] ?? DESCRIBE.grammar, { skill: shown.name.toLowerCase() })}</p>
+            <p className="text-muted">{t(DESCRIBE[shown.clusterId] ?? DESCRIBE.grammar, { skill: td(shown.name).toLowerCase() })}</p>
             <p className="text-[13px] text-muted">{shown.state === 'mastered' ? t('galaxy.masteredKeep') : t('galaxy.finishTwo')}</p>
             <Button icon={<Play size={18} />} onClick={() => practise(shown)}>{t('galaxy.practice2')}</Button>
           </div>

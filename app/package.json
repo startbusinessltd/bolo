@@ -8,7 +8,8 @@
     "web": "vite --port 5199 --strictPort",
     "api": "node server/index.js",
     "build": "tsc --noEmit && vite build",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:v19": "node qa/v19-all.mjs"
   },
   "dependencies": {
     "@breezystack/lamejs": "1.2.7",

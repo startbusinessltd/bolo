@@ -1,0 +1,2426 @@
+{
+  "schema": "bolo.unit/1",
+  "version": 1,
+  "lang": "en",
+  "code": "OPENCONV",
+  "status": "draft",
+  "levelBand": "B1",
+  "title": {
+    "en": "Open conversation and mock tests",
+    "hi": "खुली बातचीत और अभ्यास परीक्षण"
+  },
+  "canDo": {
+    "en": "I can talk about a topic, give my opinion and ask for help when I do not understand."
+  },
+  "sets": [
+    {
+      "key": "challenge",
+      "title": {
+        "en": "Conversation challenge"
+      },
+      "itemIds": [
+        "openconv.v.goal",
+        "openconv.v.topic",
+        "openconv.v.opinion",
+        "openconv.v.plan",
+        "openconv.v.problem",
+        "openconv.v.explain",
+        "openconv.v.example",
+        "openconv.v.repeat",
+        "openconv.v.slowly",
+        "openconv.f.on_the_other_hand"
+      ],
+      "patternIds": []
+    },
+    {
+      "key": "final",
+      "title": {
+        "en": "Final assessment"
+      },
+      "itemIds": [
+        "openconv.v.opinion",
+        "openconv.v.plan",
+        "openconv.v.problem",
+        "openconv.v.explain",
+        "openconv.v.example",
+        "openconv.v.repeat",
+        "openconv.f.in_my_opinion",
+        "openconv.f.for_example",
+        "openconv.v.slowly",
+        "openconv.f.on_the_other_hand"
+      ],
+      "patternIds": []
+    },
+    {
+      "key": "open_chat",
+      "title": {
+        "en": "Open chat"
+      },
+      "itemIds": [
+        "openconv.v.problem",
+        "openconv.v.explain",
+        "openconv.v.example",
+        "openconv.v.repeat",
+        "openconv.f.in_my_opinion",
+        "openconv.f.for_example",
+        "openconv.f.sorry_can_you_repeat",
+        "openconv.f.let_me_think",
+        "openconv.v.slowly",
+        "openconv.f.on_the_other_hand"
+      ],
+      "patternIds": []
+    },
+    {
+      "key": "mock",
+      "title": {
+        "en": "Mock conversation"
+      },
+      "itemIds": [
+        "openconv.v.goal",
+        "openconv.v.topic",
+        "openconv.v.opinion",
+        "openconv.v.plan",
+        "openconv.v.problem",
+        "openconv.v.explain",
+        "openconv.v.example",
+        "openconv.v.repeat",
+        "openconv.f.in_my_opinion",
+        "openconv.f.for_example",
+        "openconv.f.sorry_can_you_repeat",
+        "openconv.f.let_me_think",
+        "openconv.v.slowly",
+        "openconv.f.on_the_other_hand"
+      ],
+      "patternIds": []
+    },
+    {
+      "key": "core",
+      "title": {
+        "en": "All items"
+      },
+      "itemIds": [
+        "openconv.v.goal",
+        "openconv.v.topic",
+        "openconv.v.opinion",
+        "openconv.v.plan",
+        "openconv.v.problem",
+        "openconv.v.explain",
+        "openconv.v.example",
+        "openconv.v.repeat",
+        "openconv.f.in_my_opinion",
+        "openconv.f.for_example",
+        "openconv.f.sorry_can_you_repeat",
+        "openconv.f.let_me_think",
+        "openconv.v.slowly",
+        "openconv.f.on_the_other_hand"
+      ],
+      "patternIds": []
+    }
+  ],
+  "items": [
+    {
+      "id": "openconv.v.goal",
+      "type": "word",
+      "text": "goal",
+      "pos": "noun",
+      "gloss": "something you want to reach",
+      "meanings": {
+        "hi": "लक्ष्य"
+      },
+      "examples": [
+        {
+          "text": "My goal is to speak clearly.",
+          "meanings": {
+            "hi": "मेरा लक्ष्य साफ़ बोलना है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "openconv.v.topic",
+      "type": "word",
+      "text": "topic",
+      "pos": "noun",
+      "gloss": "the subject of a talk",
+      "meanings": {
+        "hi": "विषय"
+      },
+      "examples": [
+        {
+          "text": "Choose a topic you like.",
+          "meanings": {
+            "hi": "अपनी पसंद का विषय चुनिए।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "openconv.v.opinion",
+      "type": "word",
+      "text": "opinion",
+      "pos": "noun",
+      "gloss": "what you think about something",
+      "meanings": {
+        "hi": "राय"
+      },
+      "examples": [
+        {
+          "text": "My opinion is simple.",
+          "meanings": {
+            "hi": "मेरी राय सीधी-सादी है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "openconv.v.plan",
+      "type": "word",
+      "text": "plan",
+      "pos": "noun",
+      "gloss": "an idea of what you will do",
+      "meanings": {
+        "hi": "योजना"
+      },
+      "examples": [
+        {
+          "text": "I have a plan for Sunday.",
+          "meanings": {
+            "hi": "रविवार के लिए मेरी एक योजना है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "openconv.v.problem",
+      "type": "word",
+      "text": "problem",
+      "pos": "noun",
+      "gloss": "something that is difficult",
+      "meanings": {
+        "hi": "समस्या"
+      },
+      "examples": [
+        {
+          "text": "I have a problem with my phone.",
+          "meanings": {
+            "hi": "मेरे फ़ोन में एक समस्या है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "openconv.v.explain",
+      "type": "word",
+      "text": "explain",
+      "pos": "verb",
+      "gloss": "to make something clear",
+      "meanings": {
+        "hi": "समझाना"
+      },
+      "examples": [
+        {
+          "text": "Can you explain this word?",
+          "meanings": {
+            "hi": "क्या आप यह शब्द समझा सकते हैं?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "openconv.v.example",
+      "type": "word",
+      "text": "example",
+      "pos": "noun",
+      "gloss": "a case that shows an idea",
+      "meanings": {
+        "hi": "उदाहरण"
+      },
+      "examples": [
+        {
+          "text": "Let me give an example.",
+          "meanings": {
+            "hi": "मैं एक उदाहरण देता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "openconv.v.repeat",
+      "type": "word",
+      "text": "repeat",
+      "pos": "verb",
+      "gloss": "to say something again",
+      "meanings": {
+        "hi": "दोहराना"
+      },
+      "examples": [
+        {
+          "text": "Please repeat that slowly.",
+          "meanings": {
+            "hi": "कृपया उसे धीरे-धीरे दोहराइए।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "openconv.f.in_my_opinion",
+      "type": "phrase",
+      "text": "in my opinion",
+      "pos": "phrase",
+      "gloss": "words to start your view",
+      "meanings": {
+        "hi": "मेरी राय में"
+      },
+      "examples": [
+        {
+          "text": "In my opinion, the bus is faster.",
+          "meanings": {
+            "hi": "मेरी राय में बस ज़्यादा तेज़ है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "openconv.f.for_example",
+      "type": "phrase",
+      "text": "for example",
+      "pos": "phrase",
+      "gloss": "words to introduce a case",
+      "meanings": {
+        "hi": "उदाहरण के लिए"
+      },
+      "examples": [
+        {
+          "text": "For example, I pay by UPI.",
+          "meanings": {
+            "hi": "उदाहरण के लिए, मैं यूपीआई से भुगतान करता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "openconv.f.sorry_can_you_repeat",
+      "type": "phrase",
+      "text": "sorry, can you repeat",
+      "pos": "phrase",
+      "gloss": "a polite way to ask again",
+      "meanings": {
+        "hi": "माफ़ कीजिए, क्या आप दोहरा सकते हैं"
+      },
+      "examples": [
+        {
+          "text": "Sorry, can you repeat that?",
+          "meanings": {
+            "hi": "माफ़ कीजिए, क्या आप उसे दोहरा सकते हैं?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "openconv.f.let_me_think",
+      "type": "phrase",
+      "text": "let me think",
+      "pos": "phrase",
+      "gloss": "words you say to get time",
+      "meanings": {
+        "hi": "मुझे सोचने दीजिए"
+      },
+      "examples": [
+        {
+          "text": "Let me think for a second.",
+          "meanings": {
+            "hi": "मुझे एक पल सोचने दीजिए।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "openconv.v.slowly",
+      "type": "word",
+      "text": "slowly",
+      "pos": "adverb",
+      "gloss": "not fast, with small steps",
+      "meanings": {
+        "hi": "धीरे-धीरे"
+      },
+      "examples": [
+        {
+          "text": "Please speak slowly.",
+          "meanings": {
+            "hi": "कृपया धीरे-धीरे बोलिए।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": false
+    },
+    {
+      "id": "openconv.f.on_the_other_hand",
+      "type": "phrase",
+      "text": "on the other hand",
+      "pos": "phrase",
+      "gloss": "words to show a different side",
+      "meanings": {
+        "hi": "दूसरी ओर"
+      },
+      "examples": [
+        {
+          "text": "On the other hand, a bus is cheaper.",
+          "meanings": {
+            "hi": "दूसरी ओर, बस सस्ती है।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": false
+    }
+  ],
+  "patterns": [],
+  "listening": [
+    {
+      "id": "openconv.l.clinic_visit",
+      "title": {
+        "en": "A clinic visit",
+        "hi": "क्लिनिक में"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Good morning. What is the problem?"
+        },
+        {
+          "speaker": "B",
+          "text": "I have a bad cough. Can you help me?"
+        },
+        {
+          "speaker": "A",
+          "text": "Yes. Please sit down. How long do you have it?"
+        },
+        {
+          "speaker": "B",
+          "text": "For three days."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "openconv.l.clinic_visit.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "What is the problem?"
+          },
+          "options": [
+            "A broken phone",
+            "A cough",
+            "A late bus"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "openconv.l.clinic_visit.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "For how many days?"
+          },
+          "options": [
+            "Three",
+            "Five",
+            "Two"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "openconv.l.ticket_counter",
+      "title": {
+        "en": "At the ticket counter",
+        "hi": "टिकट काउंटर पर"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "I want two tickets for Jaipur."
+        },
+        {
+          "speaker": "B",
+          "text": "Sorry, the morning bus is full."
+        },
+        {
+          "speaker": "A",
+          "text": "Can you repeat that, please?"
+        },
+        {
+          "speaker": "B",
+          "text": "The morning bus is full. The evening bus has seats."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "openconv.l.ticket_counter.q1",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "Which bus has seats?"
+          },
+          "options": [
+            "The morning bus",
+            "No bus",
+            "The evening bus"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "openconv.l.ticket_counter.q2",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What does A ask B to do?"
+          },
+          "options": [
+            "Open the door",
+            "Repeat the answer",
+            "Give a discount"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "openconv.s.topic_chai",
+      "tier": "support",
+      "prompt": {
+        "en": "Tell me one thing you like about chai."
+      },
+      "frames": [
+        "I like chai because ___."
+      ],
+      "targetItemIds": [
+        "openconv.v.topic",
+        "openconv.v.opinion"
+      ],
+      "targetPatternIds": [],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "openconv.s.topic_city",
+      "tier": "core",
+      "prompt": {
+        "en": "Talk about your city. Give an opinion and an example."
+      },
+      "frames": [
+        "In my opinion, ___.",
+        "For example, ___."
+      ],
+      "targetItemIds": [
+        "openconv.v.opinion",
+        "openconv.f.in_my_opinion",
+        "openconv.f.for_example"
+      ],
+      "targetPatternIds": [],
+      "expectedTurns": 6,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "openconv.s.topic_future",
+      "tier": "stretch",
+      "prompt": {
+        "en": "Talk about a plan for next year and explain why it matters to you."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "openconv.v.goal",
+        "openconv.v.plan",
+        "openconv.v.explain"
+      ],
+      "targetPatternIds": [],
+      "expectedTurns": 8,
+      "pronunciationFocus": null
+    }
+  ],
+  "roleplays": [
+    {
+      "id": "openconv.r.clinic_visit",
+      "title": {
+        "en": "Clinic visit"
+      },
+      "aiRole": "a clinic receptionist",
+      "learnerRole": "you",
+      "situation": {
+        "en": "You visit a clinic. Explain your problem and answer the questions."
+      },
+      "goalTags": [
+        "daily",
+        "study"
+      ],
+      "openingLine": "Good morning. How can I help you?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The other person changes the plan at the last moment."
+          }
+        }
+      },
+      "objectives": [
+        "explain the problem",
+        "ask for help"
+      ]
+    },
+    {
+      "id": "openconv.r.ticket_counter",
+      "title": {
+        "en": "Ticket counter"
+      },
+      "aiRole": "a ticket clerk",
+      "learnerRole": "you",
+      "situation": {
+        "en": "You buy two bus tickets and ask the clerk to repeat the time."
+      },
+      "goalTags": [
+        "travel",
+        "confidence"
+      ],
+      "openingLine": "Hello. Where do you want to go?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The other person changes the plan at the last moment."
+          }
+        }
+      },
+      "objectives": [
+        "ask for tickets",
+        "ask to repeat"
+      ]
+    },
+    {
+      "id": "openconv.r.job_chat",
+      "title": {
+        "en": "Short job chat"
+      },
+      "aiRole": "a hiring manager",
+      "learnerRole": "you",
+      "situation": {
+        "en": "You talk about your goal and your experience in a short job chat."
+      },
+      "goalTags": [
+        "work",
+        "confidence"
+      ],
+      "openingLine": "Hello. Tell me about your goal.",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The other person changes the plan at the last moment."
+          }
+        }
+      },
+      "objectives": [
+        "state your goal",
+        "give an example"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "openconv.x.001",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.goal"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"goal\"."
+      },
+      "options": [
+        "something you want to reach",
+        "the subject of a talk",
+        "what you think about something",
+        "an idea of what you will do"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"goal\" means: something you want to reach."
+      }
+    },
+    {
+      "id": "openconv.x.002",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.goal"
+      ],
+      "prompt": {
+        "en": "What does \"goal\" mean in Hindi?"
+      },
+      "options": [
+        "विषय",
+        "लक्ष्य",
+        "राय",
+        "योजना"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"goal\" means लक्ष्य. Example: My goal is to speak clearly."
+      }
+    },
+    {
+      "id": "openconv.x.003",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.goal"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "My ___ is to speak clearly.",
+      "options": [
+        "topic",
+        "opinion",
+        "goal",
+        "plan"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The sentence is: My goal is to speak clearly."
+      }
+    },
+    {
+      "id": "openconv.x.004",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.topic"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"topic\"."
+      },
+      "options": [
+        "what you think about something",
+        "the subject of a talk",
+        "an idea of what you will do",
+        "something that is difficult"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"topic\" means: the subject of a talk."
+      }
+    },
+    {
+      "id": "openconv.x.005",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.topic"
+      ],
+      "prompt": {
+        "en": "What does \"topic\" mean in Hindi?"
+      },
+      "options": [
+        "राय",
+        "योजना",
+        "विषय",
+        "समस्या"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"topic\" means विषय. Example: Choose a topic you like."
+      }
+    },
+    {
+      "id": "openconv.x.006",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.topic"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "Choose a ___ you like.",
+      "options": [
+        "opinion",
+        "plan",
+        "problem",
+        "topic"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "The sentence is: Choose a topic you like."
+      }
+    },
+    {
+      "id": "openconv.x.007",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.opinion"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"opinion\"."
+      },
+      "options": [
+        "an idea of what you will do",
+        "something that is difficult",
+        "what you think about something",
+        "to make something clear"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"opinion\" means: what you think about something."
+      }
+    },
+    {
+      "id": "openconv.x.008",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.opinion"
+      ],
+      "prompt": {
+        "en": "What does \"opinion\" mean in Hindi?"
+      },
+      "options": [
+        "योजना",
+        "समस्या",
+        "समझाना",
+        "राय"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"opinion\" means राय. Example: My opinion is simple."
+      }
+    },
+    {
+      "id": "openconv.x.009",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.opinion"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "My ___ is simple.",
+      "options": [
+        "opinion",
+        "plan",
+        "problem",
+        "explain"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The sentence is: My opinion is simple."
+      }
+    },
+    {
+      "id": "openconv.x.010",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.plan"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"plan\"."
+      },
+      "options": [
+        "something that is difficult",
+        "to make something clear",
+        "a case that shows an idea",
+        "an idea of what you will do"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"plan\" means: an idea of what you will do."
+      }
+    },
+    {
+      "id": "openconv.x.011",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.plan"
+      ],
+      "prompt": {
+        "en": "What does \"plan\" mean in Hindi?"
+      },
+      "options": [
+        "योजना",
+        "समस्या",
+        "समझाना",
+        "उदाहरण"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"plan\" means योजना. Example: I have a plan for Sunday."
+      }
+    },
+    {
+      "id": "openconv.x.012",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.plan"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I have a ___ for Sunday.",
+      "options": [
+        "problem",
+        "plan",
+        "explain",
+        "example"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The sentence is: I have a plan for Sunday."
+      }
+    },
+    {
+      "id": "openconv.x.013",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.problem"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"problem\"."
+      },
+      "options": [
+        "something that is difficult",
+        "to make something clear",
+        "a case that shows an idea",
+        "to say something again"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"problem\" means: something that is difficult."
+      }
+    },
+    {
+      "id": "openconv.x.014",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.problem"
+      ],
+      "prompt": {
+        "en": "What does \"problem\" mean in Hindi?"
+      },
+      "options": [
+        "समझाना",
+        "समस्या",
+        "उदाहरण",
+        "दोहराना"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"problem\" means समस्या. Example: I have a problem with my phone."
+      }
+    },
+    {
+      "id": "openconv.x.015",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.problem"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I have a ___ with my phone.",
+      "options": [
+        "explain",
+        "example",
+        "problem",
+        "repeat"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The sentence is: I have a problem with my phone."
+      }
+    },
+    {
+      "id": "openconv.x.016",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.explain"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"explain\"."
+      },
+      "options": [
+        "a case that shows an idea",
+        "to make something clear",
+        "to say something again",
+        "words to start your view"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"explain\" means: to make something clear."
+      }
+    },
+    {
+      "id": "openconv.x.017",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.explain"
+      ],
+      "prompt": {
+        "en": "What does \"explain\" mean in Hindi?"
+      },
+      "options": [
+        "उदाहरण",
+        "दोहराना",
+        "समझाना",
+        "मेरी राय में"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"explain\" means समझाना. Example: Can you explain this word?"
+      }
+    },
+    {
+      "id": "openconv.x.018",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.explain"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "Can you ___ this word?",
+      "options": [
+        "example",
+        "repeat",
+        "in my opinion",
+        "explain"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "The sentence is: Can you explain this word?"
+      }
+    },
+    {
+      "id": "openconv.x.019",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.example"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"example\"."
+      },
+      "options": [
+        "to say something again",
+        "words to start your view",
+        "a case that shows an idea",
+        "words to introduce a case"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"example\" means: a case that shows an idea."
+      }
+    },
+    {
+      "id": "openconv.x.020",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.example"
+      ],
+      "prompt": {
+        "en": "What does \"example\" mean in Hindi?"
+      },
+      "options": [
+        "दोहराना",
+        "मेरी राय में",
+        "उदाहरण के लिए",
+        "उदाहरण"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"example\" means उदाहरण. Example: Let me give an example."
+      }
+    },
+    {
+      "id": "openconv.x.021",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.example"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "Let me give an ___.",
+      "options": [
+        "example",
+        "repeat",
+        "in my opinion",
+        "for example"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The sentence is: Let me give an example."
+      }
+    },
+    {
+      "id": "openconv.x.022",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.repeat"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"repeat\"."
+      },
+      "options": [
+        "words to start your view",
+        "words to introduce a case",
+        "a polite way to ask again",
+        "to say something again"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"repeat\" means: to say something again."
+      }
+    },
+    {
+      "id": "openconv.x.023",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.repeat"
+      ],
+      "prompt": {
+        "en": "What does \"repeat\" mean in Hindi?"
+      },
+      "options": [
+        "दोहराना",
+        "मेरी राय में",
+        "उदाहरण के लिए",
+        "माफ़ कीजिए, क्या आप दोहरा सकते हैं"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"repeat\" means दोहराना. Example: Please repeat that slowly."
+      }
+    },
+    {
+      "id": "openconv.x.024",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.v.repeat"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "Please ___ that slowly.",
+      "options": [
+        "in my opinion",
+        "repeat",
+        "for example",
+        "sorry, can you repeat"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The sentence is: Please repeat that slowly."
+      }
+    },
+    {
+      "id": "openconv.x.025",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.f.in_my_opinion"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"in my opinion\"."
+      },
+      "options": [
+        "words to start your view",
+        "words to introduce a case",
+        "a polite way to ask again",
+        "words you say to get time"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"in my opinion\" means: words to start your view."
+      }
+    },
+    {
+      "id": "openconv.x.026",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.f.in_my_opinion"
+      ],
+      "prompt": {
+        "en": "What does \"in my opinion\" mean in Hindi?"
+      },
+      "options": [
+        "उदाहरण के लिए",
+        "मेरी राय में",
+        "माफ़ कीजिए, क्या आप दोहरा सकते हैं",
+        "मुझे सोचने दीजिए"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"in my opinion\" means मेरी राय में. Example: In my opinion, the bus is faster."
+      }
+    },
+    {
+      "id": "openconv.x.027",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.f.in_my_opinion"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "___, the bus is faster.",
+      "options": [
+        "for example",
+        "sorry, can you repeat",
+        "in my opinion",
+        "let me think"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The sentence is: In my opinion, the bus is faster."
+      }
+    },
+    {
+      "id": "openconv.x.028",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.f.for_example"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"for example\"."
+      },
+      "options": [
+        "a polite way to ask again",
+        "words to introduce a case",
+        "words you say to get time",
+        "something you want to reach"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"for example\" means: words to introduce a case."
+      }
+    },
+    {
+      "id": "openconv.x.029",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.f.for_example"
+      ],
+      "prompt": {
+        "en": "What does \"for example\" mean in Hindi?"
+      },
+      "options": [
+        "माफ़ कीजिए, क्या आप दोहरा सकते हैं",
+        "मुझे सोचने दीजिए",
+        "उदाहरण के लिए",
+        "लक्ष्य"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"for example\" means उदाहरण के लिए. Example: For example, I pay by UPI."
+      }
+    },
+    {
+      "id": "openconv.x.030",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.f.for_example"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "___, I pay by UPI.",
+      "options": [
+        "sorry, can you repeat",
+        "let me think",
+        "goal",
+        "for example"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "The sentence is: For example, I pay by UPI."
+      }
+    },
+    {
+      "id": "openconv.x.031",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.f.sorry_can_you_repeat"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"sorry, can you repeat\"."
+      },
+      "options": [
+        "words you say to get time",
+        "something you want to reach",
+        "a polite way to ask again",
+        "the subject of a talk"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"sorry, can you repeat\" means: a polite way to ask again."
+      }
+    },
+    {
+      "id": "openconv.x.032",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.f.sorry_can_you_repeat"
+      ],
+      "prompt": {
+        "en": "What does \"sorry, can you repeat\" mean in Hindi?"
+      },
+      "options": [
+        "मुझे सोचने दीजिए",
+        "लक्ष्य",
+        "विषय",
+        "माफ़ कीजिए, क्या आप दोहरा सकते हैं"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"sorry, can you repeat\" means माफ़ कीजिए, क्या आप दोहरा सकते हैं. Example: Sorry, can you repeat that?"
+      }
+    },
+    {
+      "id": "openconv.x.033",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.f.sorry_can_you_repeat"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "___ that?",
+      "options": [
+        "sorry, can you repeat",
+        "let me think",
+        "goal",
+        "topic"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The sentence is: Sorry, can you repeat that?"
+      }
+    },
+    {
+      "id": "openconv.x.034",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.f.let_me_think"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"let me think\"."
+      },
+      "options": [
+        "something you want to reach",
+        "the subject of a talk",
+        "what you think about something",
+        "words you say to get time"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"let me think\" means: words you say to get time."
+      }
+    },
+    {
+      "id": "openconv.x.035",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.f.let_me_think"
+      ],
+      "prompt": {
+        "en": "What does \"let me think\" mean in Hindi?"
+      },
+      "options": [
+        "मुझे सोचने दीजिए",
+        "लक्ष्य",
+        "विषय",
+        "राय"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"let me think\" means मुझे सोचने दीजिए. Example: Let me think for a second."
+      }
+    },
+    {
+      "id": "openconv.x.036",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "openconv.f.let_me_think"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "___ for a second.",
+      "options": [
+        "goal",
+        "let me think",
+        "topic",
+        "opinion"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The sentence is: Let me think for a second."
+      }
+    },
+    {
+      "id": "openconv.x.037",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "openconv.v.goal"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "goal",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"goal\"."
+      }
+    },
+    {
+      "id": "openconv.x.038",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "openconv.v.goal"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "My goal is to speak clearly.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: My goal is to speak clearly."
+      }
+    },
+    {
+      "id": "openconv.x.039",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "openconv.v.goal"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "My goal is to speak clearly.",
+      "explain": {
+        "en": "Keep a steady rhythm: My goal is to speak clearly."
+      }
+    },
+    {
+      "id": "openconv.x.040",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "openconv.v.topic"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "topic",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"topic\"."
+      }
+    },
+    {
+      "id": "openconv.x.041",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "openconv.v.topic"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "Choose a topic you like.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: Choose a topic you like."
+      }
+    },
+    {
+      "id": "openconv.x.042",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "openconv.v.topic"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "Choose a topic you like.",
+      "explain": {
+        "en": "Keep a steady rhythm: Choose a topic you like."
+      }
+    },
+    {
+      "id": "openconv.x.043",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "openconv.v.opinion"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "opinion",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"opinion\"."
+      }
+    },
+    {
+      "id": "openconv.x.044",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "openconv.v.opinion"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "My opinion is simple.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: My opinion is simple."
+      }
+    },
+    {
+      "id": "openconv.x.045",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "openconv.v.opinion"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "My opinion is simple.",
+      "explain": {
+        "en": "Keep a steady rhythm: My opinion is simple."
+      }
+    },
+    {
+      "id": "openconv.x.046",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "openconv.v.plan"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "plan",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"plan\"."
+      }
+    },
+    {
+      "id": "openconv.x.047",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "openconv.v.plan"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "I have a plan for Sunday.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: I have a plan for Sunday."
+      }
+    },
+    {
+      "id": "openconv.x.048",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "openconv.v.plan"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "I have a plan for Sunday.",
+      "explain": {
+        "en": "Keep a steady rhythm: I have a plan for Sunday."
+      }
+    },
+    {
+      "id": "openconv.x.049",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "openconv.v.problem"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "problem",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"problem\"."
+      }
+    },
+    {
+      "id": "openconv.x.050",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "openconv.v.problem"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "I have a problem with my phone.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: I have a problem with my phone."
+      }
+    },
+    {
+      "id": "openconv.x.051",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "openconv.v.problem"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "I have a problem with my phone.",
+      "explain": {
+        "en": "Keep a steady rhythm: I have a problem with my phone."
+      }
+    },
+    {
+      "id": "openconv.x.052",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "openconv.v.explain"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "explain",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"explain\"."
+      }
+    },
+    {
+      "id": "openconv.x.053",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "openconv.v.explain"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "Can you explain this word?",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: Can you explain this word?"
+      }
+    },
+    {
+      "id": "openconv.x.054",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "openconv.v.explain"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "Can you explain this word?",
+      "explain": {
+        "en": "Keep a steady rhythm: Can you explain this word?"
+      }
+    },
+    {
+      "id": "openconv.x.055",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "openconv.v.example"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "example",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"example\"."
+      }
+    },
+    {
+      "id": "openconv.x.056",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "openconv.v.example"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "Let me give an example.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: Let me give an example."
+      }
+    },
+    {
+      "id": "openconv.x.057",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "openconv.v.example"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "Let me give an example.",
+      "explain": {
+        "en": "Keep a steady rhythm: Let me give an example."
+      }
+    },
+    {
+      "id": "openconv.x.058",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "openconv.v.repeat"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "repeat",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"repeat\"."
+      }
+    },
+    {
+      "id": "openconv.x.059",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "openconv.v.repeat"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "Please repeat that slowly.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: Please repeat that slowly."
+      }
+    },
+    {
+      "id": "openconv.x.060",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "openconv.v.repeat"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "Please repeat that slowly.",
+      "explain": {
+        "en": "Keep a steady rhythm: Please repeat that slowly."
+      }
+    },
+    {
+      "id": "openconv.x.061",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "openconv.f.in_my_opinion"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "in my opinion",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"in my opinion\"."
+      }
+    },
+    {
+      "id": "openconv.x.062",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "openconv.f.in_my_opinion"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "In my opinion, the bus is faster.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: In my opinion, the bus is faster."
+      }
+    },
+    {
+      "id": "openconv.x.063",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "openconv.f.in_my_opinion"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "In my opinion, the bus is faster.",
+      "explain": {
+        "en": "Keep a steady rhythm: In my opinion, the bus is faster."
+      }
+    },
+    {
+      "id": "openconv.x.064",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "openconv.f.for_example"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "for example",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"for example\"."
+      }
+    },
+    {
+      "id": "openconv.x.065",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "openconv.f.for_example"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "For example, I pay by UPI.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: For example, I pay by UPI."
+      }
+    },
+    {
+      "id": "openconv.x.066",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "openconv.f.for_example"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "For example, I pay by UPI.",
+      "explain": {
+        "en": "Keep a steady rhythm: For example, I pay by UPI."
+      }
+    },
+    {
+      "id": "openconv.x.067",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "openconv.f.sorry_can_you_repeat"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "sorry, can you repeat",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"sorry, can you repeat\"."
+      }
+    },
+    {
+      "id": "openconv.x.068",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "openconv.f.sorry_can_you_repeat"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "Sorry, can you repeat that?",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: Sorry, can you repeat that?"
+      }
+    },
+    {
+      "id": "openconv.x.069",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "openconv.f.sorry_can_you_repeat"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "Sorry, can you repeat that?",
+      "explain": {
+        "en": "Keep a steady rhythm: Sorry, can you repeat that?"
+      }
+    },
+    {
+      "id": "openconv.x.070",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "openconv.f.let_me_think"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "let me think",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"let me think\"."
+      }
+    },
+    {
+      "id": "openconv.x.071",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "openconv.f.let_me_think"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "Let me think for a second.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: Let me think for a second."
+      }
+    },
+    {
+      "id": "openconv.x.072",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "openconv.f.let_me_think"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "Let me think for a second.",
+      "explain": {
+        "en": "Keep a steady rhythm: Let me think for a second."
+      }
+    },
+    {
+      "id": "openconv.x.073",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "openconv.v.goal"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "goal",
+      "options": [
+        "goal",
+        "topic",
+        "opinion",
+        "plan"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "You should hear: \"goal\"."
+      }
+    },
+    {
+      "id": "openconv.x.074",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "openconv.v.explain"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "explain",
+      "options": [
+        "example",
+        "repeat",
+        "explain",
+        "in my opinion"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "You should hear: \"explain\"."
+      }
+    },
+    {
+      "id": "openconv.x.075",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "openconv.v.plan"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "plan",
+      "options": [
+        "problem",
+        "explain",
+        "example",
+        "plan"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "You should hear: \"plan\"."
+      }
+    },
+    {
+      "id": "openconv.x.076",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "openconv.f.in_my_opinion"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "in my opinion",
+      "options": [
+        "for example",
+        "in my opinion",
+        "sorry, can you repeat",
+        "let me think"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "You should hear: \"in my opinion\"."
+      }
+    },
+    {
+      "id": "openconv.x.077",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "openconv.v.example"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "example",
+      "options": [
+        "repeat",
+        "in my opinion",
+        "example",
+        "for example"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "You should hear: \"example\"."
+      }
+    },
+    {
+      "id": "openconv.x.078",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "openconv.f.let_me_think"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "let me think",
+      "options": [
+        "let me think",
+        "goal",
+        "topic",
+        "opinion"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "You should hear: \"let me think\"."
+      }
+    },
+    {
+      "id": "openconv.x.079",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "___ example, I pay by UPI.",
+      "options": [
+        "At",
+        "For",
+        "On"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Use at for clock time and places, in for cities and buildings, from for the home place."
+      }
+    },
+    {
+      "id": "openconv.x.080",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I ___ that the bus is late.",
+      "options": [
+        "think",
+        "thinks",
+        "thinking"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Keep one tense in a sentence. For daily habits use the simple present."
+      }
+    },
+    {
+      "id": "openconv.x.081",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "Can you ___ that, please?",
+      "options": [
+        "repeating",
+        "repeated",
+        "repeat"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "After can, could and would, use the plain verb: Can you repeat that?"
+      }
+    },
+    {
+      "id": "openconv.x.082",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "In my opinion, the metro ___ faster.",
+      "options": [
+        "are",
+        "is",
+        "am"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Use am with I, is with he, she, it, and are with you, we, they."
+      }
+    },
+    {
+      "id": "openconv.x.083",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I ___ like to answer your question.",
+      "options": [
+        "would",
+        "am",
+        "do"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "After can, could and would, use the plain verb: Can you repeat that?"
+      }
+    },
+    {
+      "id": "openconv.x.084",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "She ___ me about her plan yesterday.",
+      "options": [
+        "tell",
+        "telling",
+        "told"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "For finished actions use the past form: told, went, came."
+      }
+    },
+    {
+      "id": "openconv.x.085",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "me",
+        "think",
+        "for",
+        "a",
+        "second.",
+        "Let"
+      ],
+      "answer": [
+        5,
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "explain": {
+        "en": "Correct order: Let me think for a second."
+      }
+    },
+    {
+      "id": "openconv.x.086",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "can",
+        "you",
+        "repeat",
+        "that?",
+        "Sorry,"
+      ],
+      "answer": [
+        4,
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": {
+        "en": "Correct order: Sorry, can you repeat that?"
+      }
+    },
+    {
+      "id": "openconv.x.087",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "my",
+        "opinion,",
+        "the",
+        "bus",
+        "is",
+        "cheaper.",
+        "In"
+      ],
+      "answer": [
+        6,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "explain": {
+        "en": "Correct order: In my opinion, the bus is cheaper."
+      }
+    }
+  ]
+}

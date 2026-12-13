@@ -6,6 +6,7 @@ import { Orb, type OrbState } from '@/components/Orb';
 import { Aurora, Button, Chip, Screen, Sheet, Skeleton, Wave, item, stagger } from '@/components/ui';
 import { api, type Explain } from '@/lib/api';
 import { ASSESS_OPENERS, companionById, langByCode } from '@/lib/data';
+import { useLangName } from '@/lib/dataText';
 import { haptic, useStore, type Dna, type Turn } from '@/lib/store';
 import { BEGINNER_PATH } from '@/lib/config';
 import { useT } from '@/lib/i18n';
@@ -48,7 +49,7 @@ function KaiDial({ image, value, phase, time, timeLabel, onClick }: { image?: st
       <Tag onClick={onClick} aria-label={onClick ? t('assess.interrupt') : undefined} whileTap={onClick ? { scale: 0.96 } : undefined}
         className="relative w-[158px] h-[158px] rounded-full overflow-hidden grid place-items-center grad-btn font-display font-extrabold text-[48px]"
         style={{ boxShadow: `0 0 0 3px rgb(var(--bg)), 0 0 0 5px ${active ? tone : 'transparent'}` }}>
-        {image && !broken ? <img src={image} alt="Kai" onError={() => setBroken(true)} draggable={false} className="absolute inset-0 w-full h-full object-cover" /> : 'K'}
+        {image && !broken ? <img src={image} alt="Kai" /* i18n-ok: companion name */ onError={() => setBroken(true)} draggable={false} className="absolute inset-0 w-full h-full object-cover" /> : 'K'}
       </Tag>
       <span className="absolute -bottom-1 px-3 py-1.5 rounded-full bg-amber text-bg text-[13px] font-display font-extrabold tabular-nums" aria-hidden>{time}</span>
     </div>
@@ -67,6 +68,7 @@ function Tile({ icon, label, onClick, disabled = false }: { icon: ReactNode; lab
 
 export default function Assessment() {
   const navigate = useNavigate();
+  const ln = useLangName();
   const t = useT();   // every string on this screen lives in src/locales (assess.*, path.newBtn / path.newSub)
   const learnLang = useStore((s) => s.learnLang);
   const explainLang = useStore((s) => s.explainLang);
@@ -152,7 +154,7 @@ export default function Assessment() {
   const live = stage === 'live';
   const tapMode = live && (!c.micOk || c.misses >= 2);
   const replies = c.suggestions.length ? c.suggestions : n === 0 ? TAP_REPLIES[learnLang] ?? [] : [];
-  const explainName = langByCode(explainLang).native;
+  const explainName = t.lang === 'en' ? langByCode(explainLang).native : ln(explainLang);
 
   const left = Math.max(0, LIMIT - c.seconds);
 
@@ -173,7 +175,7 @@ export default function Assessment() {
           : live ? (
             <div className="flex gap-2">
               <Tile icon={<Turtle size={20} className="text-cyan" />} label={t('assess.slower')} onClick={() => void c.replay()} />
-              <Tile icon={<Languages size={20} className="text-amber" />} label={t('assess.inLang', { lang: t.lang === 'en' ? langByCode(explainLang).name : explainName })} onClick={() => void openExplain()} />
+              <Tile icon={<Languages size={20} className="text-amber" />} label={t('assess.inLang', { lang: ln(explainLang) })} onClick={() => void openExplain()} />
               {c.trouble && <Tile icon={<RotateCcw size={20} className="text-mint" />} label={t('permission.retry')} onClick={() => void c.retry()} />}
               <Tile icon={<ChevronsRight size={20} className="text-rose" />} label={t('assess.finish')} disabled={n < 2} onClick={() => void finish()} />
             </div>

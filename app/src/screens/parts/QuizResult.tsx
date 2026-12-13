@@ -8,6 +8,7 @@ import type { Difficulty } from '@/lib/api';
 import type { Medal } from '@/lib/store';
 import { DAILY_XP_CAP, MEDALS_A_DAY, MedalDisc, medalTitle, quizIcon, type Outcome } from './QuizKit';
 import { useT, type TFn } from '@/lib/i18n';
+import { useTd } from '@/lib/dataText';
 
 export type SaveState =
   | { state: 'saving' }
@@ -39,6 +40,7 @@ const BURST = ['bg-mint', 'bg-amber', 'bg-cyan', 'bg-rose', 'bg-mint', 'bg-amber
 
 export function QuizResult({ game, difficulty, outcomes, correct, total, save, onSendNow }: { game: QuizGame; difficulty: Difficulty; outcomes: Outcome[]; correct: number; total: number; save: SaveState; onSendNow?: () => void }) {
   const t = useT();
+  const td = useTd();
   const reduce = useReducedMotion();
   const online = useOnline(); const oldServer = useOldServer();
   const pct = total ? Math.round((correct / total) * 100) : 0;
@@ -65,7 +67,7 @@ export function QuizResult({ game, difficulty, outcomes, correct, total, save, o
                 : <div aria-hidden className={`w-[96px] h-[96px] rounded-full grid place-items-center border-2 border-b-[6px] ${pct >= 60 ? 'bg-mint/15 border-mint/50 text-mint' : 'bg-cyan/15 border-cyan/40 text-cyan'}`}><Trophy size={44} strokeWidth={2.2} /></div>}
           </motion.div>
         </div>
-        <div className="text-[13px] text-muted mt-4">{game.title} · <span className="capitalize">{t(`quiz.diff.${difficulty}`)}</span></div>
+        <div className="text-[13px] text-muted mt-4">{td(game.title)} · <span className="capitalize">{t(`quiz.diff.${difficulty}`)}</span></div>
         {blank
           ? <><div className="font-display font-extrabold text-[34px] leading-none tracking-tight mt-2">{t('quiz.noScore')}</div><div className="font-display font-bold text-[16px] text-muted mt-2">{save.state === 'none' && save.unjudged ? t('quizresult.nothingJudged') : unable > 0 ? t('quizresult.notPlayed') : t('quizresult.nothingAttempted')}</div></>
           : <>
@@ -73,7 +75,7 @@ export function QuizResult({ game, difficulty, outcomes, correct, total, save, o
             <div className="font-display font-extrabold text-[64px] leading-none tracking-tight tabular-nums mt-3"><CountUp to={correct} duration={0.8} /><span className="text-[26px] text-muted font-bold"> / {total}</span></div>
             <div className="mt-3 flex flex-wrap justify-center gap-2">
               <Pill tone={pct >= 60 ? 'mint' : 'neutral'} icon={<Check size={14} strokeWidth={3} />}>{t('quizresult.pctCorrect', { n: pct })}</Pill>
-              {save.state === 'saved' && save.medal && <Pill tone="amber">{t('quizresult.medal', { medal: medalTitle(save.medal) })}</Pill>}
+              {save.state === 'saved' && save.medal && <Pill tone="amber">{t('quizresult.medal', { medal: td(medalTitle(save.medal)) })}</Pill>}
             </div>
           </>}
         {unable > 0 && <p className="text-[13px] text-muted mt-4">{t.plural('quizresult.unable', unable)}</p>}
@@ -124,7 +126,7 @@ export function QuizResult({ game, difficulty, outcomes, correct, total, save, o
               </p>
             )}
             {save.again && save.gained === 0 && correct > 0 && !save.xpCapped && <p role="status" className="text-[13px] text-muted leading-snug">{t('quizresult.again')}</p>}
-            {save.medalCapped && <p role="status" className="text-[13px] text-amber leading-snug">{t('quizresult.medalCapped', { n: MEDALS_A_DAY, medal: medalTitle(save.medalCapped) })}</p>}
+            {save.medalCapped && <p role="status" className="text-[13px] text-amber leading-snug">{t('quizresult.medalCapped', { n: MEDALS_A_DAY, medal: td(medalTitle(save.medalCapped)) })}</p>}
             {save.refused && <p role="alert" className="text-[13px] text-amber leading-snug">{save.noTicket
               ? t('quizresult.noTicket')
               : t('quizresult.tooFast')}</p>}
@@ -133,14 +135,14 @@ export function QuizResult({ game, difficulty, outcomes, correct, total, save, o
                 <motion.div initial={reduce ? { opacity: 0 } : { scale: 0, rotate: -40, opacity: 0 }} animate={reduce ? { opacity: 1 } : { scale: 1, rotate: 0, opacity: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 14, delay: 0.35 }}>
                   <MedalDisc id={save.medal} size={56} />
                 </motion.div>
-                <div><div className="font-display font-bold text-[16px]">{t('quizresult.medal', { medal: medalTitle(save.medal) })}</div><div className="text-[13px] text-muted">{t('quizresult.collection')}</div></div>
+                <div><div className="font-display font-bold text-[16px]">{t('quizresult.medal', { medal: td(medalTitle(save.medal)) })}</div><div className="text-[13px] text-muted">{t('quizresult.collection')}</div></div>
               </div>
             )}
             {!save.medal && total > 0 && total < 5 && pct >= 60 && <p className="text-[13px] text-muted leading-snug">{t('quizresult.medalsFive')}</p>}
             {save.badges.length > 0 && (
               <div>
                 <div className="text-[13px] text-muted mb-2 flex items-center gap-1.5"><Award size={14} />{t.plural('quizresult.newBadge', save.badges.length)}</div>
-                <div className="flex flex-wrap gap-2">{save.badges.map((id) => { const I = badgeIcon(id); return <Pill key={id} tone="accent" icon={<I size={14} />}>{badgeTitle(id)}</Pill>; })}</div>
+                <div className="flex flex-wrap gap-2">{save.badges.map((id) => { const I = badgeIcon(id); return <Pill key={id} tone="accent" icon={<I size={14} />}>{td(badgeTitle(id))}</Pill>; })}</div>
               </div>
             )}
           </div>

@@ -1,7 +1,8 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { Captions, CaptionsOff, Check, Crown, Heart, Lightbulb, Mic, MicOff, NotebookPen, Pause, PhoneOff, Play, RotateCcw, SlidersHorizontal, Target, Turtle, WifiOff, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { cameraTalk } from '@/lib/vision/tutor';
 import { MiniOrb, Orb } from '@/components/Orb';
 import { Button, Chip, IconButton, Img, Pill, Screen, Sheet, Title, Wave, goToLogin, spring } from '@/components/ui';
 import type { Teach } from '@/lib/api';
@@ -15,12 +16,17 @@ import { micLevel, micProblem, releaseMic, useConversation } from '@/lib/voice';
 import { ExplainSheet, NATIVE_FONT } from './parts/CoreExplainSheet';
 import { CorrectionCard, CorrectionModeSheet, TeachCard, cleanTeach } from './parts/TutorParts';
 import { useT, type Key } from '@/lib/i18n';
+import { useLangName, useTd } from '@/lib/dataText';
+import { useTopicText } from './parts/LoopCard';
 
 const mmss = (s: number) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 const FALLBACK_HINTS = ['Could you say that again?', 'Can you speak a little slower?', 'What does that mean?'];
 
 export default function Live() {
   const tl = useT();
+  const td = useTd();
+  const ln = useLangName();
+  const topicText = useTopicText();
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const storeCompanionId = useStore((s) => s.companionId);
@@ -36,13 +42,14 @@ export default function Live() {
   const mode: 'chat' | 'scenario' = params.get('mode') === 'scenario' ? 'scenario' : 'chat';
   const scenarioId = params.get('scenario') || '';
   const scenario = mode === 'scenario' ? (findScenario(scenarioId) ?? SCENARIOS[0]) : null;
-  const topic = (params.get('topic') || '').trim();
+  const camera = cameraTalk(useLocation().state);   // "Practise with Tutor" after a camera scan
+  const topic = (params.get('topic') || '').trim() || camera?.word || '';
   const difficulty = params.get('difficulty') || 'normal';
   const mood = params.get('mood') || 'friendly';
   const companion = companionById(params.get('companion') || scenario?.companionId || storeCompanionId);
   const coach = mode === 'chat' ? coachById(params.get('coach')) : null;   // tutor mode for this call (Tutor screen)
   const topicLabel = scenario ? scenario.title : coach ? coach.title : topic || 'Free talk';   // stored with the talk (English); shown translated below
-  const shownTopic = scenario ? scenario.title : coach ? tl(`coach.${coach.id}` as Key) : topic || tl('live.freeTalk');
+  const shownTopic = scenario ? td(scenario.title) : coach ? tl(`coach.${coach.id}` as Key) : topic ? topicText(topic) : tl('live.freeTalk');
 
   // Built once per call so the tutor brief does not shift mid-conversation.
   const context = useMemo(() => {
@@ -50,8 +57,8 @@ export default function Live() {
       return `Roleplay. Setting: ${scenario.place}. You play: ${scenario.ai}. The learner plays: ${scenario.you}. Their missions: ${scenario.missions.join('; ')}. Difficulty: ${difficulty}. Your mood: ${mood}. Stay in the roleplay; open the scene yourself.`;
     }
     const mem = useStore.getState().memory[0];
-    return [coach ? coach.brief : '', topic ? `Topic: ${topic}.` : '', mem ? `You remember this about the learner: ${mem}. You may bring it up naturally.` : ''].filter(Boolean).join(' ');
-  }, [scenario, topic, difficulty, mood, coach]);
+    return [coach ? coach.brief : '', camera ? camera.note : topic ? `Topic: ${topic}.` : '', mem ? `You remember this about the learner: ${mem}. You may bring it up naturally.` : ''].filter(Boolean).join(' ');
+  }, [scenario, topic, difficulty, mood, coach, camera?.note]);
 
   // A reply can carry a short lesson when the learner asked a language question.
   const [teach, setTeach] = useState<Teach | null>(null);
@@ -308,7 +315,7 @@ export default function Live() {
             <div className="glass rounded-full pl-1.5 pr-4 py-1.5 flex items-center gap-3" aria-label={tl('live.missionsAria', { n: doneCount, total: scenario.missions.length })}>
               <div className="flex gap-1 shrink-0">
                 {scenario.missions.map((m, i) => (
-                  <motion.span key={m} title={m} animate={{ scale: missionsDone[i] ? [1, 1.2, 1] : 1 }} transition={{ duration: 0.35 }}
+                  <motion.span key={m} title={td(m)} animate={{ scale: missionsDone[i] ? [1, 1.2, 1] : 1 }} transition={{ duration: 0.35 }}
                     className={`w-7 h-7 rounded-full grid place-items-center ${missionsDone[i] ? 'bg-mint/15 text-mint' : i === missionNow ? 'bg-cyan/10 text-cyan' : 'bg-ink/5 text-dim'}`}>
                     {missionsDone[i] ? <Check size={14} strokeWidth={3} /> : <span className="text-[12px] font-bold tabular-nums">{i + 1}</span>}
                   </motion.span>
@@ -318,7 +325,7 @@ export default function Live() {
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.div key={allDone ? 'done' : missionsOff && doneCount === 0 ? 'off' : missionNow} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.2 }} className={`text-[13px] font-semibold truncate flex items-center gap-1.5 ${allDone ? 'text-mint' : 'text-ink/90'}`}>
                     {!allDone && <Target size={14} className="text-cyan shrink-0" />}
-                    <span className="truncate">{allDone ? tl('live.missionsDone') : missionsOff ? tl('live.missionsOff') : scenario.missions[missionNow]}</span>
+                    <span className="truncate">{allDone ? tl('live.missionsDone') : missionsOff ? tl('live.missionsOff') : td(scenario.missions[missionNow])}</span>
                   </motion.div>
                 </AnimatePresence>
               </div>
@@ -355,7 +362,7 @@ export default function Live() {
           {!started ? (
             <div className="shrink-0 text-center">
               <Title lead={tl('live.talkWith', { name: companion.name })}>{tl.rich('live.readyTitle')}</Title>
-              <p className="mt-3 mx-auto text-[14px] text-muted max-w-[270px]">{scenario ? tl('live.scenarioLine', { place: scenario.place, role: scenario.you.toLowerCase() }) : tl('live.callLine', { name: companion.name })}</p>
+              <p className="mt-3 mx-auto text-[14px] text-muted max-w-[270px]">{scenario ? tl('live.scenarioLine', { place: td(scenario.place), role: td(scenario.you).toLowerCase() }) : tl('live.callLine', { name: companion.name })}</p>
               {!scenario && (
                 <div className="glass mt-5 mx-auto max-w-[300px] rounded-[20px_20px_20px_6px] px-4 py-3 flex items-start gap-3 text-left">
                   <MiniOrb size={32} image={companion.image}>{companion.name[0]}</MiniOrb>
@@ -447,7 +454,7 @@ export default function Live() {
                   )}
                   {c.phase === 'speaking' && c.bargeIn && !hold && (
                     <motion.div key="barge" data-barge-hint initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="text-muted text-[12px] font-semibold">
-                      Just start talking to interrupt
+                      {tl('livex.interrupt')}
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -516,7 +523,7 @@ export default function Live() {
             <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ ...spring, delay: 0.1 }} className="px-4 pb-[max(16px,env(safe-area-inset-bottom))]">
               <div className="glass rounded-[28px] px-3 py-3 flex items-start justify-between">
                 <Control label={tl('live.slow')} onClick={() => void c.replay()}><Turtle size={20} /></Control>
-                <Control label={explainLang.name} aria={tl('live.explainIn', { lang: explainLang.name })} onClick={() => openExplain(null)}>
+                <Control label={ln(explainCode)} aria={tl('live.explainIn', { lang: ln(explainCode) })} onClick={() => openExplain(null)}>
                   <span className="font-display font-extrabold text-[19px] leading-none text-amber" style={NATIVE_FONT}>{explainGlyph}</span>
                 </Control>
                 <Control label={tl('live.hint')} active={hintOn} onClick={() => setHintOn((v) => !v)}><Lightbulb size={20} /></Control>

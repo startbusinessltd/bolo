@@ -13,6 +13,7 @@ import { budgetStop, usageHistory } from './usage.js';
 import { productSummary } from './events.js';
 import { voiceSpeed } from './voice-stream.js';
 import { DATA, jsonStore } from './store.js';
+import { mountLearningAdmin } from './learning/admin/index.js';        // Adaptive Learning admin (M11): the routes load on their first request
 
 const FILE = path.join(DATA, 'activity.json');
 const KEEP_DAYS = 90;
@@ -202,6 +203,7 @@ export function mountAdmin(app, getUsers, sysInfo = async () => ({}), statusOf =
   app.get('/api/admin/ping', (_req, res) => res.json(WEAK ? { configured: true, weak: true } : { configured: !!ADMIN_KEY }));
   // The sign-in itself: checks the key (through the guard) and writes the "signed in" line of the access log.
   app.post('/api/admin/login', adminGate, (req, res) => { accessLog(req, true, 'signin'); res.json({ ok: true }); });
+  mountLearningAdmin(app, { adminGate, maskMobile });
 
   app.get('/api/admin/access', adminGate, async (req, res) => {
     const n = intIn(req.query.limit, 100, 1, 200);

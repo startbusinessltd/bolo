@@ -1,3 +1,4 @@
+// i18n-source: reading passages are learning content, written in the language being learned
 // Reading Lab (Learning Studio): 16 short graded passages (4 each at A1, A2, B1, B2) about the lives of Indian
 // students and job seekers. Original text. Each has a glossary of harder words (keyed by the lowercase word exactly as
 // it appears in the text) and 3 comprehension questions.

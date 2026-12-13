@@ -6,6 +6,7 @@ import { Aurora, Button, Screen, item, spring, stagger } from '@/components/ui';
 import { EXPLAIN_LANGS, GOALS, LEARNER_TYPES, isLearnerType, langByCode, learnerTypeOf, type LangCode, type LearnerType } from '@/lib/data';
 import { haptic, useStore } from '@/lib/store';
 import { useT, type Key } from '@/lib/i18n';
+import { useLangName } from '@/lib/dataText';
 import { Heading, SectionLabel, StepBar } from './parts/OnboardParts';
 
 const ICONS: Record<string, LucideIcon> = { Briefcase, Plane, GraduationCap, MessageCircle, Clapperboard, Heart, Presentation, ShoppingBag };
@@ -40,8 +41,8 @@ export default function Goal() {
   const dailyGoal = useStore((s) => s.dailyGoal);
   const set = useStore((s) => s.set);
 
-  // A language's name is not translated: English UI shows the English name, other UIs the language's own name.
-  const learnName = t.lang === 'en' ? langByCode(learnLang).name : langByCode(learnLang).native;
+  const ln = useLangName();
+  const learnName = ln(learnLang);   // the language's name in the app language
   const explainOptions = EXPLAIN_LANGS.filter((c) => c !== learnLang);
   // Show what is already saved: the explain language (or the same fallback the language step uses when it clashes) and the saved minutes.
   const explainShown: LangCode = explainLang !== learnLang ? explainLang : (learnLang === 'hi' ? 'en' : 'hi');
@@ -106,9 +107,9 @@ export default function Goal() {
             {explainOptions.map((c) => {
               const on = explainShown === c;
               return (
-                <motion.button key={c} whileTap={{ scale: 0.95 }} transition={spring} onClick={() => { haptic(); set({ explainLang: c }); }} aria-pressed={on}
+                <motion.button key={c} whileTap={{ scale: 0.95 }} transition={spring} onClick={() => { haptic(); set(useStore.getState().onboarded ? { explainLang: c } : { explainLang: c, uiLang: '' }); }} aria-pressed={on}
                   className={`shrink-0 min-h-[44px] px-4 rounded-full border-2 text-[15px] font-bold transition-colors ${on ? 'bg-amber border-amber text-bg' : 'border-ink/15 text-ink'}`}>
-                  {langByCode(c).native}
+                  {langByCode(c).native /* each language under its own name */}
                 </motion.button>
               );
             })}

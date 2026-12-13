@@ -11,6 +11,7 @@ import { REPORT_REASONS, avatarById } from '@/lib/data';
 import type { CallError, MatchPref } from '@/lib/rtc';
 import { haptic } from '@/lib/store';
 import { t, useT, type Key, type TFn } from '@/lib/i18n';
+import { useTd } from '@/lib/dataText';
 
 export const mmss = (s: number) => `${String(Math.floor(Math.max(0, s) / 60)).padStart(2, '0')}:${String(Math.max(0, s) % 60).padStart(2, '0')}`;
 
@@ -121,6 +122,7 @@ function Failure({ children }: { children: ReactNode }) {
 /** Pick a reason, send the report (the server also blocks the person), then `onDone`. */
 export function ReportSheet({ open, onClose, uid, username, callId, onDone }: { open: boolean; onClose: () => void; uid: string; username: string; callId: string; onDone: () => void }) {
   const tl = useT();
+  const td = useTd();
   const [busy, setBusy] = useState<ReportReason | ''>('');
   const [fail, setFail] = useState('');
   useEffect(() => { if (open) { setFail(''); setBusy(''); } }, [open]);
@@ -140,7 +142,7 @@ export function ReportSheet({ open, onClose, uid, username, callId, onDone }: { 
       <div className="space-y-2 mb-4">
         {REPORT_REASONS.map((r) => (
           <button key={r.id} disabled={!!busy} onClick={() => { haptic(); void submit(r.id); }} className={`w-full min-h-[54px] rounded-2xl border-2 px-4 flex items-center justify-between gap-3 text-left text-[15px] font-semibold text-ink ${busy === r.id ? 'border-rose bg-rose/10' : 'border-ink/10 bg-surface'} ${busy && busy !== r.id ? 'opacity-40' : ''}`}>
-            <span>{r.label}</span>
+            <span>{td(r.label)}</span>
             {busy === r.id ? <Loader2 size={18} className="animate-spin text-cyan shrink-0" aria-label={tl('callparts.sending')} /> : <Flag size={16} className="text-rose/70 shrink-0" aria-hidden />}
           </button>
         ))}
@@ -200,47 +202,48 @@ export const ERROR_COPY: Record<Exclude<CallError, ''>, { title: string; body: s
 
 /** Conversation starters. Static on purpose: no AI call during a private call. */
 export interface StarterTopic { id: string; label: string; lines: string[]; }
-const T = (id: string, label: string, lines: string[]): StarterTopic => ({ id, label, lines });
+// The chip label is app text (app language, read when shown); the lines are example sentences in the language being learned.
+const T = (id: string, lines: string[]): StarterTopic => ({ id, lines, get label() { return t(`talk.starter.${id}` as Key); } });
 const STARTERS: Record<string, StarterTopic[]> = {
   en: [
-    T('hello', 'Say hello', ['Hi! How is your day going so far?', 'Nice to meet you. How long have you been learning English?']),
-    T('hobby', 'Hobbies', ['What do you like to do in your free time?', 'Is there a hobby you would love to try one day?']),
-    T('food', 'Food', ['What is your favourite dish, and who makes it best?', 'What did you eat today? Was it good?']),
-    T('travel', 'Travel', ['Which place would you love to visit, and why?', 'Tell me about the best trip you have taken.']),
-    T('work', 'Work or study', ['What do you do, and what do you like about it?', 'What are you studying or working on these days?']),
-    T('films', 'Movies and music', ['Which movie could you watch again and again?', 'What kind of music do you listen to?']),
+    T('hello', ['Hi! How is your day going so far?', 'Nice to meet you. How long have you been learning English?']),
+    T('hobby', ['What do you like to do in your free time?', 'Is there a hobby you would love to try one day?']),
+    T('food', ['What is your favourite dish, and who makes it best?', 'What did you eat today? Was it good?']),
+    T('travel', ['Which place would you love to visit, and why?', 'Tell me about the best trip you have taken.']),
+    T('work', ['What do you do, and what do you like about it?', 'What are you studying or working on these days?']),
+    T('films', ['Which movie could you watch again and again?', 'What kind of music do you listen to?']),
   ],
   hi: [
-    T('hello', 'नमस्ते', ['नमस्ते! आपका दिन कैसा चल रहा है?', 'आपसे मिलकर अच्छा लगा। आप हिंदी कब से सीख रहे हैं?']),
-    T('hobby', 'शौक', ['खाली समय में आपको क्या करना पसंद है?', 'कोई ऐसा शौक है जो आप कभी आज़माना चाहते हैं?']),
-    T('food', 'खाना', ['आपका पसंदीदा खाना क्या है?', 'आज आपने क्या खाया? कैसा लगा?']),
-    T('travel', 'घूमना', ['आप कहाँ घूमने जाना चाहते हैं, और क्यों?', 'अपनी सबसे अच्छी यात्रा के बारे में बताइए।']),
-    T('work', 'काम या पढ़ाई', ['आप क्या करते हैं, और उसमें क्या अच्छा लगता है?', 'आजकल आप क्या पढ़ रहे हैं या किस पर काम कर रहे हैं?']),
-    T('films', 'फ़िल्में और संगीत', ['कौन सी फ़िल्म आप बार-बार देख सकते हैं?', 'आप किस तरह का संगीत सुनते हैं?']),
+    T('hello', ['नमस्ते! आपका दिन कैसा चल रहा है?', 'आपसे मिलकर अच्छा लगा। आप हिंदी कब से सीख रहे हैं?']),
+    T('hobby', ['खाली समय में आपको क्या करना पसंद है?', 'कोई ऐसा शौक है जो आप कभी आज़माना चाहते हैं?']),
+    T('food', ['आपका पसंदीदा खाना क्या है?', 'आज आपने क्या खाया? कैसा लगा?']),
+    T('travel', ['आप कहाँ घूमने जाना चाहते हैं, और क्यों?', 'अपनी सबसे अच्छी यात्रा के बारे में बताइए।']),
+    T('work', ['आप क्या करते हैं, और उसमें क्या अच्छा लगता है?', 'आजकल आप क्या पढ़ रहे हैं या किस पर काम कर रहे हैं?']),
+    T('films', ['कौन सी फ़िल्म आप बार-बार देख सकते हैं?', 'आप किस तरह का संगीत सुनते हैं?']),
   ],
   es: [
-    T('hello', 'Saludar', ['¡Hola! ¿Qué tal va tu día?', 'Mucho gusto. ¿Cuánto tiempo llevas aprendiendo español?']),
-    T('hobby', 'Aficiones', ['¿Qué te gusta hacer en tu tiempo libre?', '¿Hay alguna afición que te gustaría probar?']),
-    T('food', 'Comida', ['¿Cuál es tu plato favorito?', '¿Qué has comido hoy? ¿Estaba rico?']),
-    T('travel', 'Viajes', ['¿Qué lugar te gustaría visitar y por qué?', 'Cuéntame sobre tu mejor viaje.']),
-    T('work', 'Trabajo o estudios', ['¿A qué te dedicas y qué te gusta de ello?', '¿Qué estás estudiando o haciendo estos días?']),
-    T('films', 'Cine y música', ['¿Qué película podrías ver una y otra vez?', '¿Qué tipo de música escuchas?']),
+    T('hello', ['¡Hola! ¿Qué tal va tu día?', 'Mucho gusto. ¿Cuánto tiempo llevas aprendiendo español?']),
+    T('hobby', ['¿Qué te gusta hacer en tu tiempo libre?', '¿Hay alguna afición que te gustaría probar?']),
+    T('food', ['¿Cuál es tu plato favorito?', '¿Qué has comido hoy? ¿Estaba rico?']),
+    T('travel', ['¿Qué lugar te gustaría visitar y por qué?', 'Cuéntame sobre tu mejor viaje.']),
+    T('work', ['¿A qué te dedicas y qué te gusta de ello?', '¿Qué estás estudiando o haciendo estos días?']),
+    T('films', ['¿Qué película podrías ver una y otra vez?', '¿Qué tipo de música escuchas?']),
   ],
   fr: [
-    T('hello', 'Dire bonjour', ['Bonjour ! Comment se passe ta journée ?', 'Enchanté. Depuis combien de temps apprends-tu le français ?']),
-    T('hobby', 'Loisirs', ['Qu’est-ce que tu aimes faire pendant ton temps libre ?', 'Y a-t-il un loisir que tu aimerais essayer ?']),
-    T('food', 'Cuisine', ['Quel est ton plat préféré ?', 'Qu’est-ce que tu as mangé aujourd’hui ? C’était bon ?']),
-    T('travel', 'Voyages', ['Quel endroit aimerais-tu visiter, et pourquoi ?', 'Parle-moi de ton meilleur voyage.']),
-    T('work', 'Travail ou études', ['Que fais-tu dans la vie, et qu’est-ce qui te plaît ?', 'Qu’est-ce que tu étudies en ce moment ?']),
-    T('films', 'Films et musique', ['Quel film pourrais-tu revoir encore et encore ?', 'Quel genre de musique écoutes-tu ?']),
+    T('hello', ['Bonjour ! Comment se passe ta journée ?', 'Enchanté. Depuis combien de temps apprends-tu le français ?']),
+    T('hobby', ['Qu’est-ce que tu aimes faire pendant ton temps libre ?', 'Y a-t-il un loisir que tu aimerais essayer ?']),
+    T('food', ['Quel est ton plat préféré ?', 'Qu’est-ce que tu as mangé aujourd’hui ? C’était bon ?']),
+    T('travel', ['Quel endroit aimerais-tu visiter, et pourquoi ?', 'Parle-moi de ton meilleur voyage.']),
+    T('work', ['Que fais-tu dans la vie, et qu’est-ce qui te plaît ?', 'Qu’est-ce que tu étudies en ce moment ?']),
+    T('films', ['Quel film pourrais-tu revoir encore et encore ?', 'Quel genre de musique écoutes-tu ?']),
   ],
   de: [
-    T('hello', 'Begrüßen', ['Hallo! Wie läuft dein Tag bisher?', 'Schön, dich kennenzulernen. Wie lange lernst du schon Deutsch?']),
-    T('hobby', 'Hobbys', ['Was machst du gern in deiner Freizeit?', 'Gibt es ein Hobby, das du gern ausprobieren würdest?']),
-    T('food', 'Essen', ['Was ist dein Lieblingsgericht?', 'Was hast du heute gegessen? War es lecker?']),
-    T('travel', 'Reisen', ['Welchen Ort möchtest du besuchen, und warum?', 'Erzähl mir von deiner schönsten Reise.']),
-    T('work', 'Arbeit oder Studium', ['Was machst du beruflich, und was gefällt dir daran?', 'Was lernst oder studierst du gerade?']),
-    T('films', 'Filme und Musik', ['Welchen Film könntest du immer wieder sehen?', 'Welche Musik hörst du gern?']),
+    T('hello', ['Hallo! Wie läuft dein Tag bisher?', 'Schön, dich kennenzulernen. Wie lange lernst du schon Deutsch?']),
+    T('hobby', ['Was machst du gern in deiner Freizeit?', 'Gibt es ein Hobby, das du gern ausprobieren würdest?']),
+    T('food', ['Was ist dein Lieblingsgericht?', 'Was hast du heute gegessen? War es lecker?']),
+    T('travel', ['Welchen Ort möchtest du besuchen, und warum?', 'Erzähl mir von deiner schönsten Reise.']),
+    T('work', ['Was machst du beruflich, und was gefällt dir daran?', 'Was lernst oder studierst du gerade?']),
+    T('films', ['Welchen Film könntest du immer wieder sehen?', 'Welche Musik hörst du gern?']),
   ],
 };
 /** Starters for a language; `native` is false when only the English ideas are available for it. */

@@ -4,6 +4,7 @@ import { BedDouble, Briefcase, ChevronLeft, CircleHelp, Coffee, Crown, Graduatio
 import type { ReactNode } from 'react';
 import { Img, Pill, spring } from '@/components/ui';
 import { PLAY_BUILD } from '@/lib/config';
+import { useT } from '@/lib/i18n';
 import { haptic } from '@/lib/store';
 
 const ICONS: Record<string, LucideIcon> = { Briefcase, Plane, Stethoscope, Handshake, Coffee, BedDouble, Presentation, Heart, Link2, HelpCircle: CircleHelp, Wind, Swords, GraduationCap, Phone, ShoppingBag, Signpost, Users, MessagesSquare };
@@ -12,8 +13,9 @@ export const iconFor = (name: string): LucideIcon => ICONS[name] ?? Sparkles;
 
 /** Small "Pro preview" pill on Pro items. Nothing is locked (payments are not live), so there is no lock; hidden entirely in the Play build. */
 export function LockBadge() {
+  const t = useT();
   if (PLAY_BUILD) return null;
-  return <span title="Pro preview, free for now" className="rounded-full bg-surface shadow-sm"><Pill tone="amber" icon={<Crown size={13} aria-hidden />}>Pro preview</Pill></span>;
+  return <span title={t('expx.proTitle')} className="rounded-full bg-surface shadow-sm"><Pill tone="amber" icon={<Crown size={13} aria-hidden />}>{t('tutor.proPreview')}</Pill></span>;
 }
 
 /** Sentence-case section heading used above a group of cards. */
@@ -33,7 +35,8 @@ export function NumDot({ n, size = 28 }: { n: ReactNode; size?: number }) {
 
 /** Right-aligned speaker tag on a game row: accent outline for the learner, neutral for Bolo. */
 export function WhoTag({ who }: { who: 'you' | 'ai' }) {
-  return <span className={`shrink-0 h-6 px-2.5 rounded-full inline-flex items-center text-[12px] font-semibold ${who === 'you' ? 'text-cyan border border-cyan/60' : 'text-muted bg-ink/5 hairline'}`}>{who === 'you' ? 'You' : 'Bolo'}</span>;
+  const t = useT();
+  return <span className={`shrink-0 h-6 px-2.5 rounded-full inline-flex items-center text-[12px] font-semibold ${who === 'you' ? 'text-cyan border border-cyan/60' : 'text-muted bg-ink/5 hairline'}`}>{who === 'you' ? t('expx.you') : 'Bolo'}</span>;   // i18n-ok: brand name
 }
 
 /** Small muted caption label that sits above a value inside a card. */
@@ -55,8 +58,9 @@ export function TagChip({ children, tone = 'cyan', icon }: { children: ReactNode
 
 /** Small "Pro" badge that sits on top of a photo. Honest wording: it is open for free for now. Hidden in the Play build. */
 export function ProBadge() {
+  const t = useT();
   if (PLAY_BUILD) return null;
-  return <span role="img" aria-label="Pro preview, free for now" title="Pro preview, free for now" className="inline-flex items-center gap-1 h-6 px-2 rounded-full bg-surface text-amber text-[10.5px] font-extrabold tracking-wide shadow-sm"><Crown size={11} strokeWidth={2.6} aria-hidden />PRO</span>;
+  return <span role="img" aria-label={t('expx.proTitle')} title={t('expx.proTitle')} className="inline-flex items-center gap-1 h-6 px-2 rounded-full bg-surface text-amber text-[10.5px] font-extrabold tracking-wide shadow-sm"><Crown size={11} strokeWidth={2.6} aria-hidden />PRO</span>;
 }
 
 /** Lesson card: photo on top, then title, subtitle and small tinted tag chips. Used in horizontal scrollers and grids. */
@@ -95,12 +99,13 @@ export function PhotoTile({ image, tag, tone = 'cyan', icon, title, meta, pro, o
 
 /** Full-bleed photo header that fades into the page, with a floating back button and the title at the bottom. */
 export function HeroPhoto({ image, alt = '', height = 300, onBack, right, children, imgClass = '' }: { image?: string; alt?: string; height?: number; onBack: () => void; right?: ReactNode; children: ReactNode; imgClass?: string }) {
+  const t = useT();
   return (
     <div className="relative overflow-hidden bg-cyan/15" style={{ height, marginTop: 'calc(-1 * max(20px, env(safe-area-inset-top)))' }}>
       <Img src={image} alt={alt} className={`absolute inset-0 w-full h-full object-cover ${imgClass}`} />
       <div aria-hidden className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgb(0 0 0 / 0.35) 0%, rgb(0 0 0 / 0) 26%, rgb(var(--bg) / 0) 48%, rgb(var(--bg) / 0.85) 80%, rgb(var(--bg)) 100%)' }} />
       <div className="absolute left-5 right-5 flex items-center justify-between gap-3" style={{ top: 'max(14px, env(safe-area-inset-top))' }}>
-        <motion.button type="button" aria-label="Back" title="Back" whileTap={{ scale: 0.9 }} transition={spring} onClick={() => { haptic(); onBack(); }}
+        <motion.button type="button" aria-label={t('timeline.back')} title={t('timeline.back')} whileTap={{ scale: 0.9 }} transition={spring} onClick={() => { haptic(); onBack(); }}
           className="w-11 h-11 rounded-[14px] grid place-items-center bg-black/40 text-white backdrop-blur-sm shrink-0"><ChevronLeft size={22} /></motion.button>
         {right}
       </div>

@@ -4,11 +4,12 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Aurora, Button, CountUp, EmptyState, IconButton, Img, Pill, Screen, Title, goBack, item, spring, stagger } from '@/components/ui';
 import { api } from '@/lib/api';
-import { HERO, companionById, langByCode } from '@/lib/data';
+import { HERO, companionById } from '@/lib/data';
 import { dueVocab, haptic, useStore, type VocabCard } from '@/lib/store';
 import { ensureMic, listenOnce, releaseMic, speak, stopListening, stopSpeaking } from '@/lib/voice';
 import { NATIVE_FONT, normalizeSpeech } from './parts/CoreExplainSheet';
 import { useT } from '@/lib/i18n';
+import { useLangName } from '@/lib/dataText';
 
 const RUN_SIZE = 8;
 const XP_PER_CARD = 5;
@@ -23,7 +24,7 @@ export default function Vocab() {
   const reviewVocab = useStore((s) => s.reviewVocab);
   const addXp = useStore((s) => s.addXp);
   const voice = companionById(useStore((s) => s.companionId)).voice;
-  const explainNative = langByCode(useStore((s) => s.explainLang)).native;
+  const explainName = useLangName()(useStore((s) => s.explainLang));
 
   // Snapshot the run once so reviewing a card does not reshuffle the stack.
   const [run] = useState<VocabCard[]>(() => dueVocab(useStore.getState().vocab).slice(0, RUN_SIZE));
@@ -102,7 +103,7 @@ export default function Vocab() {
         <div className="pt-1 flex items-center">{closeBtn}</div>
         <div className="min-h-[calc(100%-44px)] flex flex-col">
           <Title className="mt-5" lead={t('vocab.fromChats')}>{t.rich('vocab.title')}</Title>
-          <div className="flex-1 flex flex-col justify-center pb-10">
+          <div className="flex-1 flex flex-col justify-center pb-6">
             <EmptyState icon={<Sparkles size={26} />} title={t('vocab.emptyTitle')} action={t('vocab.startTalking')} onAction={() => navigate('/live')} />
             <p className="-mt-6 mx-auto flex items-center justify-center gap-2 text-[13px] text-dim text-center">
               <MessageCircle size={15} className="shrink-0" aria-hidden />{t('vocab.nextChat')}
@@ -117,7 +118,7 @@ export default function Vocab() {
     return (
       <Screen footer={<Button onClick={() => navigate('/home', { replace: true })}>{t('vocab.backHome')}</Button>}>
         <Aurora />
-        <motion.div variants={stagger} initial="hidden" animate="show" className="pt-3 pb-6 flex flex-col items-center gap-3 text-center">
+        <motion.div variants={stagger} initial="hidden" animate="show" className="pt-2 pb-4 flex flex-col items-center gap-3 text-center">
           <motion.div variants={item} className="relative w-[180px] h-[180px] rounded-[32px] overflow-hidden bg-cyan/10 shadow-[var(--card-shadow)]">
             <Img src={HERO.vocab} className="absolute inset-0 w-full h-full object-cover" />
           </motion.div>
@@ -153,7 +154,7 @@ export default function Vocab() {
   return (
     <Screen scroll
       footer={
-        <div className="flex gap-3">
+        <div className="flex gap-ctl">
           <motion.button whileTap={{ scale: 0.97 }} transition={spring} onClick={() => { haptic(); answerRef.current(false); }}
             className="flex-1 min-h-[56px] rounded-[18px] bg-rose/10 text-rose font-display font-extrabold text-[16px] inline-flex items-center justify-center gap-2">
             <RotateCcw size={18} />{t('vocab.again')}
@@ -176,14 +177,14 @@ export default function Vocab() {
         </div>
 
         {/* card stack */}
-        <div className="relative w-full flex-1 min-h-[460px] mt-4">
+        <div className="relative w-full flex-1 min-h-stage mt-3">
           {index + 1 < run.length && <div aria-hidden className="absolute inset-x-3 inset-y-0 glass rounded-[32px] opacity-50" style={{ transform: 'translateY(12px) scale(0.95)' }} />}
           <AnimatePresence custom={dir} initial={false}>
-            <SwipeCard key={card.id} card={card} dir={dir} langNative={explainNative} onSwipe={(ok) => answerRef.current(ok)} onListen={() => void listen()}
+            <SwipeCard key={card.id} card={card} dir={dir} langName={explainName} onSwipe={(ok) => answerRef.current(ok)} onListen={() => void listen()}
               mic={mic} fb={fb} onMic={() => { haptic(); void tryMic(); }} />
           </AnimatePresence>
         </div>
-        <p className="mt-5 text-center text-[12px] text-dim">{t.rich('vocab.swipeHint', { due: <span className="tabular-nums">{t('vocab.due', { n: dueLeft })}</span> })}</p>
+        <p className="mt-3 text-center text-[12px] text-dim">{t.rich('vocab.swipeHint', { due: <span className="tabular-nums">{t('vocab.due', { n: dueLeft })}</span> })}</p>
       </div>
     </Screen>
   );
@@ -197,8 +198,8 @@ const cardVariants = {
 
 const WORD_FONT = { fontFamily: "'Plus Jakarta Sans', 'Noto Sans Devanagari', Inter, sans-serif" } as const;
 
-function SwipeCard({ card, dir, langNative, onSwipe, onListen, mic, fb, onMic }: {
-  card: VocabCard; dir: number; langNative: string; onSwipe: (ok: boolean) => void; onListen: () => void; mic: MicState; fb: Feedback | null; onMic: () => void;
+function SwipeCard({ card, dir, langName, onSwipe, onListen, mic, fb, onMic }: {
+  card: VocabCard; dir: number; langName: string; onSwipe: (ok: boolean) => void; onListen: () => void; mic: MicState; fb: Feedback | null; onMic: () => void;
 }) {
   const x = useMotionValue(0);
   const rotate = useTransform(x, [-220, 220], [-13, 13]);
@@ -210,7 +211,7 @@ function SwipeCard({ card, dir, langNative, onSwipe, onListen, mic, fb, onMic }:
     <motion.div custom={dir} variants={cardVariants} initial="enter" animate="center" exit="exit"
       drag="x" dragSnapToOrigin dragElastic={0.9} dragConstraints={{ left: 0, right: 0 }} style={{ x, rotate }}
       onDragEnd={(_, info) => { if (info.offset.x > 110 || info.velocity.x > 600) onSwipe(true); else if (info.offset.x < -110 || info.velocity.x < -600) onSwipe(false); }}
-      className="absolute inset-0 glass !border-mint/25 rounded-[32px] overflow-hidden px-5 py-5 flex flex-col gap-3.5 cursor-grab active:cursor-grabbing touch-pan-y select-none">
+      className="absolute inset-0 glass !border-mint/25 rounded-[32px] overflow-x-hidden overflow-y-auto no-scrollbar px-5 py-4 flex flex-col gap-3 cursor-grab active:cursor-grabbing touch-pan-y select-none">
       <motion.div aria-hidden style={{ opacity: yes }} className="absolute top-20 left-4 px-3 h-8 rounded-full border border-mint/60 bg-mint/10 text-mint text-[13px] font-semibold flex items-center">{t('vocab.gotIt')}</motion.div>
       <motion.div aria-hidden style={{ opacity: no }} className="absolute top-20 right-4 px-3 h-8 rounded-full border border-amber/60 bg-amber/10 text-amber text-[13px] font-semibold flex items-center">{t('vocab.again')}</motion.div>
 
@@ -230,7 +231,7 @@ function SwipeCard({ card, dir, langNative, onSwipe, onListen, mic, fb, onMic }:
         </div>
       ) : (
         <button onClick={() => { haptic(); setShown(true); }} className="min-h-[52px] rounded-[16px] border-[1.5px] border-dashed border-cyan/40 text-cyan text-[15px] font-bold px-3" style={NATIVE_FONT}>
-          {t('vocab.tapMeaning', { lang: langNative })}
+          {t('vocab.tapMeaning', { lang: langName })}
         </button>
       ))}
 
@@ -246,7 +247,7 @@ function SwipeCard({ card, dir, langNative, onSwipe, onListen, mic, fb, onMic }:
       {/* voice check */}
       <div className="flex flex-col items-center gap-2">
         <motion.button whileTap={{ scale: 0.92 }} transition={spring} onClick={onMic} onPointerDownCapture={(e) => e.stopPropagation()} aria-label={mic === 'listening' ? t('vocab.stopRec') : t('vocab.sayWord')}
-          className={`w-[76px] h-[76px] rounded-full grid place-items-center shrink-0 ${mic === 'listening' ? 'btn-mint ring-[10px] ring-mint/20' : 'grad-btn lip ring-[10px] ring-cyan/15'} ${mic === 'checking' ? 'opacity-50' : ''}`}>
+          className={`w-[68px] h-[68px] rounded-full grid place-items-center shrink-0 ${mic === 'listening' ? 'btn-mint ring-[10px] ring-mint/20' : 'grad-btn lip ring-[10px] ring-cyan/15'} ${mic === 'checking' ? 'opacity-50' : ''}`}>
           {mic === 'listening' ? <Square size={22} fill="currentColor" /> : <Mic size={30} strokeWidth={2.2} />}
         </motion.button>
         <div className="min-h-[22px] text-center text-[13px] font-bold" aria-live="polite">

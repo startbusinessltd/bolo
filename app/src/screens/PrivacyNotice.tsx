@@ -12,14 +12,15 @@ import { haptic } from '@/lib/store';
 import { useT, type Key } from '@/lib/i18n';
 
 /** What the app collects, in the order the notice lists it (keys notice.c.<id>.t / .w). */
-const COLLECT = ['mobile', 'name', 'birth', 'profile', 'voice', 'lessons', 'memory', 'progress', 'safety', 'signin', 'usage', 'crash', 'purchase', 'grievance'] as const;
+const COLLECT = ['mobile', 'name', 'birth', 'profile', 'voice', 'lessons', 'memory', 'progress', 'safety', 'signin', 'usage', 'crash', 'purchase', 'photo', 'grievance'] as const;
 /** Outside services the server code can send data to. `always` = part of every set-up (our own servers). */
 const PROCESSORS: { id: string; key: Key; always?: boolean }[] = [
   { id: 'groq', key: 'notice.p.groq' }, { id: 'openrouter', key: 'notice.p.openrouter' }, { id: 'openai', key: 'notice.p.openai' },
   { id: 'azure', key: 'notice.p.azure' }, { id: 'speechace', key: 'notice.p.speechace' }, { id: 'fast2sms', key: 'notice.p.fast2sms' },
+  { id: 'cloudflare', key: 'notice.p.cloudflare' },
   { id: 'play', key: 'notice.p.play' }, { id: 'mithi', key: 'notice.p.mithi', always: true }, { id: 'own', key: 'notice.p.own', always: true },
 ];
-const KEEP: Key[] = ['notice.keep.account', 'notice.keep.voice', 'notice.keep.logs', 'notice.keep.memory', 'notice.keep.crash', 'notice.keep.deleted'];
+const KEEP: Key[] = ['notice.keep.account', 'notice.keep.voice', 'notice.keep.logs', 'notice.keep.memory', 'notice.keep.crash', 'notice.keep.photo', 'notice.keep.deleted'];
 const RIGHTS: Key[] = ['notice.rights.access', 'notice.rights.correct', 'notice.rights.erase', 'notice.rights.withdraw', 'notice.rights.nominate', 'notice.rights.complain'];
 
 function Section({ icon: Icon, tint, title, children, id }: { icon: LucideIcon; tint: string; title: string; children: ReactNode; id: string }) {

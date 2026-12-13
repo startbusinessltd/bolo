@@ -1,0 +1,2185 @@
+{
+  "schema": "bolo.unit/1",
+  "version": 1,
+  "lang": "en",
+  "code": "GREET",
+  "status": "draft",
+  "levelBand": "A1",
+  "title": {
+    "en": "Greetings and names",
+    "hi": "अभिवादन और नाम"
+  },
+  "canDo": {
+    "en": "I can greet someone, say my name and ask how they are."
+  },
+  "sets": [
+    {
+      "key": "core",
+      "title": {
+        "en": "Greetings core"
+      },
+      "itemIds": [
+        "greet.v.hello",
+        "greet.v.name",
+        "greet.v.friend",
+        "greet.v.morning",
+        "greet.v.thanks",
+        "greet.v.sorry",
+        "greet.v.welcome",
+        "greet.f.good_morning",
+        "greet.f.how_are_you",
+        "greet.f.nice_to_meet_you",
+        "greet.f.my_name_is",
+        "greet.v.goodbye",
+        "greet.f.see_you_tomorrow"
+      ],
+      "patternIds": [
+        "greet.p.my_name_is",
+        "greet.p.how_are_you"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "greet.v.hello",
+      "type": "word",
+      "text": "hello",
+      "pos": "interjection",
+      "gloss": "a word to greet someone",
+      "meanings": {
+        "hi": "हैलो"
+      },
+      "examples": [
+        {
+          "text": "Hello, I am Ravi.",
+          "meanings": {
+            "hi": "हैलो, मैं रवि हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "greet.v.name",
+      "type": "word",
+      "text": "name",
+      "pos": "noun",
+      "gloss": "what people call you",
+      "meanings": {
+        "hi": "नाम"
+      },
+      "examples": [
+        {
+          "text": "My name is Asha.",
+          "meanings": {
+            "hi": "मेरा नाम आशा है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "greet.v.friend",
+      "type": "word",
+      "text": "friend",
+      "pos": "noun",
+      "gloss": "a person you know and like",
+      "meanings": {
+        "hi": "दोस्त"
+      },
+      "examples": [
+        {
+          "text": "Meera is my friend.",
+          "meanings": {
+            "hi": "मीरा मेरी दोस्त है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "greet.v.morning",
+      "type": "word",
+      "text": "morning",
+      "pos": "noun",
+      "gloss": "the early part of the day",
+      "meanings": {
+        "hi": "सुबह"
+      },
+      "examples": [
+        {
+          "text": "I drink chai in the morning.",
+          "meanings": {
+            "hi": "मैं सुबह चाय पीता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "greet.v.thanks",
+      "type": "word",
+      "text": "thanks",
+      "pos": "noun",
+      "gloss": "a word to show you are grateful",
+      "meanings": {
+        "hi": "धन्यवाद"
+      },
+      "examples": [
+        {
+          "text": "Thanks for the chai.",
+          "meanings": {
+            "hi": "चाय के लिए धन्यवाद।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "greet.v.sorry",
+      "type": "word",
+      "text": "sorry",
+      "pos": "adjective",
+      "gloss": "a word you say after a mistake",
+      "meanings": {
+        "hi": "माफ़ कीजिए"
+      },
+      "examples": [
+        {
+          "text": "Sorry, I am late.",
+          "meanings": {
+            "hi": "माफ़ कीजिए, मुझे देर हो गई।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "greet.v.welcome",
+      "type": "word",
+      "text": "welcome",
+      "pos": "adjective",
+      "gloss": "a kind word for a new guest",
+      "meanings": {
+        "hi": "स्वागत"
+      },
+      "examples": [
+        {
+          "text": "Welcome to our home.",
+          "meanings": {
+            "hi": "हमारे घर में आपका स्वागत है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "greet.f.good_morning",
+      "type": "phrase",
+      "text": "good morning",
+      "pos": "phrase",
+      "gloss": "a greeting for the early day",
+      "meanings": {
+        "hi": "सुप्रभात"
+      },
+      "examples": [
+        {
+          "text": "Good morning, sir.",
+          "meanings": {
+            "hi": "सुप्रभात, सर।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "greet.f.how_are_you",
+      "type": "phrase",
+      "text": "how are you",
+      "pos": "phrase",
+      "gloss": "a question about how someone feels",
+      "meanings": {
+        "hi": "आप कैसे हैं?"
+      },
+      "examples": [
+        {
+          "text": "Hello, how are you?",
+          "meanings": {
+            "hi": "हैलो, आप कैसे हैं?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "greet.f.nice_to_meet_you",
+      "type": "phrase",
+      "text": "nice to meet you",
+      "pos": "phrase",
+      "gloss": "polite words when you meet someone",
+      "meanings": {
+        "hi": "आपसे मिलकर खुशी हुई"
+      },
+      "examples": [
+        {
+          "text": "Nice to meet you, Asha.",
+          "meanings": {
+            "hi": "आपसे मिलकर खुशी हुई, आशा।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "greet.f.my_name_is",
+      "type": "phrase",
+      "text": "my name is",
+      "pos": "phrase",
+      "gloss": "words to tell your name",
+      "meanings": {
+        "hi": "मेरा नाम ... है"
+      },
+      "examples": [
+        {
+          "text": "My name is Ravi.",
+          "meanings": {
+            "hi": "मेरा नाम रवि है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "greet.v.goodbye",
+      "type": "word",
+      "text": "goodbye",
+      "pos": "interjection",
+      "gloss": "a word you say when leaving",
+      "meanings": {
+        "hi": "अलविदा"
+      },
+      "examples": [
+        {
+          "text": "Goodbye, see you tomorrow.",
+          "meanings": {
+            "hi": "अलविदा, कल मिलते हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": false
+    },
+    {
+      "id": "greet.f.see_you_tomorrow",
+      "type": "phrase",
+      "text": "see you tomorrow",
+      "pos": "phrase",
+      "gloss": "words to say you will meet again",
+      "meanings": {
+        "hi": "कल मिलते हैं"
+      },
+      "examples": [
+        {
+          "text": "See you tomorrow at the bus stop.",
+          "meanings": {
+            "hi": "कल बस स्टॉप पर मिलते हैं।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": false
+    }
+  ],
+  "patterns": [
+    {
+      "id": "greet.p.my_name_is",
+      "title": {
+        "en": "My name is + name"
+      },
+      "formula": "My name is + your name",
+      "explain": {
+        "en": "Use My name is to tell your name.",
+        "hi": "अपना नाम बताने के लिए My name is बोलें।"
+      },
+      "examples": [
+        {
+          "text": "My name is Asha.",
+          "meanings": {
+            "hi": "मेरा नाम आशा है।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.be_verb"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I am name Asha.",
+          "right": "My name is Asha."
+        }
+      ]
+    },
+    {
+      "id": "greet.p.how_are_you",
+      "title": {
+        "en": "How are you?"
+      },
+      "formula": "How + are + you?",
+      "explain": {
+        "en": "Ask about a person with How are you?",
+        "hi": "किसी का हाल पूछने के लिए How are you? बोलें।"
+      },
+      "examples": [
+        {
+          "text": "How are you, Meera?",
+          "meanings": {
+            "hi": "मीरा, आप कैसी हैं?"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.question_form"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "How you are?",
+          "right": "How are you?"
+        }
+      ]
+    }
+  ],
+  "listening": [
+    {
+      "id": "greet.l.meet_asha",
+      "title": {
+        "en": "Meeting Asha",
+        "hi": "Meeting Asha"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Good morning! My name is Ravi."
+        },
+        {
+          "speaker": "B",
+          "text": "Good morning, Ravi. I am Asha."
+        },
+        {
+          "speaker": "A",
+          "text": "Nice to meet you, Asha."
+        },
+        {
+          "speaker": "B",
+          "text": "Nice to meet you too."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "greet.l.meet_asha.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "What is the man's name?"
+          },
+          "options": [
+            "Ravi",
+            "Asha",
+            "Amit"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "greet.l.meet_asha.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What does Asha say at the end?"
+          },
+          "options": [
+            "Goodbye.",
+            "Nice to meet you too.",
+            "Sorry."
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "greet.l.bus_stop",
+      "title": {
+        "en": "At the bus stop",
+        "hi": "बस स्टॉप पर"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Hello, Meera! How are you?"
+        },
+        {
+          "speaker": "B",
+          "text": "I am fine, thanks. And you?"
+        },
+        {
+          "speaker": "A",
+          "text": "I am good. See you tomorrow."
+        },
+        {
+          "speaker": "B",
+          "text": "Goodbye!"
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "greet.l.bus_stop.q1",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "How is Meera?"
+          },
+          "options": [
+            "She is late.",
+            "She is sorry.",
+            "She is fine."
+          ],
+          "answer": 2
+        },
+        {
+          "id": "greet.l.bus_stop.q2",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "When will they meet again?"
+          },
+          "options": [
+            "Today",
+            "Tomorrow",
+            "On Sunday"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "greet.s.say_hello",
+      "tier": "support",
+      "prompt": {
+        "en": "Say hello and tell me your name."
+      },
+      "frames": [
+        "Hello, my name is ___.",
+        "Nice to meet you, ___."
+      ],
+      "targetItemIds": [
+        "greet.v.hello",
+        "greet.v.name"
+      ],
+      "targetPatternIds": [
+        "greet.p.my_name_is"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "greet.s.meet_friend",
+      "tier": "core",
+      "prompt": {
+        "en": "Greet a new friend and ask how they are."
+      },
+      "frames": [
+        "Good morning, ___."
+      ],
+      "targetItemIds": [
+        "greet.f.how_are_you",
+        "greet.f.nice_to_meet_you"
+      ],
+      "targetPatternIds": [
+        "greet.p.how_are_you"
+      ],
+      "expectedTurns": 6,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "greet.s.polite_chat",
+      "tier": "stretch",
+      "prompt": {
+        "en": "Meet a new neighbour, greet them, ask two things about them and say goodbye politely."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "greet.f.nice_to_meet_you",
+        "greet.f.my_name_is"
+      ],
+      "targetPatternIds": [
+        "greet.p.my_name_is",
+        "greet.p.how_are_you"
+      ],
+      "expectedTurns": 8,
+      "pronunciationFocus": null
+    }
+  ],
+  "roleplays": [
+    {
+      "id": "greet.r.meet_maya",
+      "title": {
+        "en": "Meet Maya"
+      },
+      "aiRole": "Maya, a new classmate",
+      "learnerRole": "you",
+      "situation": {
+        "en": "You meet Maya in a college hall. Greet her and share your name."
+      },
+      "goalTags": [
+        "daily",
+        "confidence"
+      ],
+      "openingLine": "Hi! I am Maya. What is your name?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The other person changes the plan at the last moment."
+          }
+        }
+      },
+      "objectives": [
+        "say hello",
+        "tell your name"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "greet.x.001",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.v.hello"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"hello\"."
+      },
+      "options": [
+        "a word to greet someone",
+        "what people call you",
+        "a person you know and like",
+        "the early part of the day"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"hello\" means: a word to greet someone."
+      }
+    },
+    {
+      "id": "greet.x.002",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.v.hello"
+      ],
+      "prompt": {
+        "en": "What does \"hello\" mean in Hindi?"
+      },
+      "options": [
+        "नाम",
+        "हैलो",
+        "दोस्त",
+        "सुबह"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"hello\" means हैलो. Example: Hello, I am Ravi."
+      }
+    },
+    {
+      "id": "greet.x.003",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.v.hello"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "___, I am Ravi.",
+      "options": [
+        "name",
+        "friend",
+        "hello",
+        "morning"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The sentence is: Hello, I am Ravi."
+      }
+    },
+    {
+      "id": "greet.x.004",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.v.name"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"name\"."
+      },
+      "options": [
+        "a person you know and like",
+        "what people call you",
+        "the early part of the day",
+        "a word to show you are grateful"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"name\" means: what people call you."
+      }
+    },
+    {
+      "id": "greet.x.005",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.v.name"
+      ],
+      "prompt": {
+        "en": "What does \"name\" mean in Hindi?"
+      },
+      "options": [
+        "दोस्त",
+        "सुबह",
+        "नाम",
+        "धन्यवाद"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"name\" means नाम. Example: My name is Asha."
+      }
+    },
+    {
+      "id": "greet.x.006",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.v.name"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "My ___ is Asha.",
+      "options": [
+        "friend",
+        "morning",
+        "thanks",
+        "name"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "The sentence is: My name is Asha."
+      }
+    },
+    {
+      "id": "greet.x.007",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.v.friend"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"friend\"."
+      },
+      "options": [
+        "the early part of the day",
+        "a word to show you are grateful",
+        "a person you know and like",
+        "a word you say after a mistake"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"friend\" means: a person you know and like."
+      }
+    },
+    {
+      "id": "greet.x.008",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.v.friend"
+      ],
+      "prompt": {
+        "en": "What does \"friend\" mean in Hindi?"
+      },
+      "options": [
+        "सुबह",
+        "धन्यवाद",
+        "माफ़ कीजिए",
+        "दोस्त"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"friend\" means दोस्त. Example: Meera is my friend."
+      }
+    },
+    {
+      "id": "greet.x.009",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.v.friend"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "Meera is my ___.",
+      "options": [
+        "friend",
+        "morning",
+        "thanks",
+        "sorry"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The sentence is: Meera is my friend."
+      }
+    },
+    {
+      "id": "greet.x.010",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.v.morning"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"morning\"."
+      },
+      "options": [
+        "a word to show you are grateful",
+        "a word you say after a mistake",
+        "a kind word for a new guest",
+        "the early part of the day"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"morning\" means: the early part of the day."
+      }
+    },
+    {
+      "id": "greet.x.011",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.v.morning"
+      ],
+      "prompt": {
+        "en": "What does \"morning\" mean in Hindi?"
+      },
+      "options": [
+        "सुबह",
+        "धन्यवाद",
+        "माफ़ कीजिए",
+        "स्वागत"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"morning\" means सुबह. Example: I drink chai in the morning."
+      }
+    },
+    {
+      "id": "greet.x.012",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.v.morning"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I drink chai in the ___.",
+      "options": [
+        "thanks",
+        "morning",
+        "sorry",
+        "welcome"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The sentence is: I drink chai in the morning."
+      }
+    },
+    {
+      "id": "greet.x.013",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.v.thanks"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"thanks\"."
+      },
+      "options": [
+        "a word to show you are grateful",
+        "a word you say after a mistake",
+        "a kind word for a new guest",
+        "a greeting for the early day"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"thanks\" means: a word to show you are grateful."
+      }
+    },
+    {
+      "id": "greet.x.014",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.v.thanks"
+      ],
+      "prompt": {
+        "en": "What does \"thanks\" mean in Hindi?"
+      },
+      "options": [
+        "माफ़ कीजिए",
+        "धन्यवाद",
+        "स्वागत",
+        "सुप्रभात"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"thanks\" means धन्यवाद. Example: Thanks for the chai."
+      }
+    },
+    {
+      "id": "greet.x.015",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.v.thanks"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "___ for the chai.",
+      "options": [
+        "sorry",
+        "welcome",
+        "thanks",
+        "good morning"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The sentence is: Thanks for the chai."
+      }
+    },
+    {
+      "id": "greet.x.016",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.v.sorry"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"sorry\"."
+      },
+      "options": [
+        "a kind word for a new guest",
+        "a word you say after a mistake",
+        "a greeting for the early day",
+        "a question about how someone feels"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"sorry\" means: a word you say after a mistake."
+      }
+    },
+    {
+      "id": "greet.x.017",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.v.sorry"
+      ],
+      "prompt": {
+        "en": "What does \"sorry\" mean in Hindi?"
+      },
+      "options": [
+        "स्वागत",
+        "सुप्रभात",
+        "माफ़ कीजिए",
+        "आप कैसे हैं?"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"sorry\" means माफ़ कीजिए. Example: Sorry, I am late."
+      }
+    },
+    {
+      "id": "greet.x.018",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.v.sorry"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "___, I am late.",
+      "options": [
+        "welcome",
+        "good morning",
+        "how are you",
+        "sorry"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "The sentence is: Sorry, I am late."
+      }
+    },
+    {
+      "id": "greet.x.019",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.v.welcome"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"welcome\"."
+      },
+      "options": [
+        "a greeting for the early day",
+        "a question about how someone feels",
+        "a kind word for a new guest",
+        "polite words when you meet someone"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"welcome\" means: a kind word for a new guest."
+      }
+    },
+    {
+      "id": "greet.x.020",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.v.welcome"
+      ],
+      "prompt": {
+        "en": "What does \"welcome\" mean in Hindi?"
+      },
+      "options": [
+        "सुप्रभात",
+        "आप कैसे हैं?",
+        "आपसे मिलकर खुशी हुई",
+        "स्वागत"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"welcome\" means स्वागत. Example: Welcome to our home."
+      }
+    },
+    {
+      "id": "greet.x.021",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.v.welcome"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "___ to our home.",
+      "options": [
+        "welcome",
+        "good morning",
+        "how are you",
+        "nice to meet you"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The sentence is: Welcome to our home."
+      }
+    },
+    {
+      "id": "greet.x.022",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.f.good_morning"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"good morning\"."
+      },
+      "options": [
+        "a question about how someone feels",
+        "polite words when you meet someone",
+        "words to tell your name",
+        "a greeting for the early day"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"good morning\" means: a greeting for the early day."
+      }
+    },
+    {
+      "id": "greet.x.023",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.f.good_morning"
+      ],
+      "prompt": {
+        "en": "What does \"good morning\" mean in Hindi?"
+      },
+      "options": [
+        "सुप्रभात",
+        "आप कैसे हैं?",
+        "आपसे मिलकर खुशी हुई",
+        "मेरा नाम ... है"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"good morning\" means सुप्रभात. Example: Good morning, sir."
+      }
+    },
+    {
+      "id": "greet.x.024",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.f.good_morning"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "___, sir.",
+      "options": [
+        "how are you",
+        "good morning",
+        "nice to meet you",
+        "my name is"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The sentence is: Good morning, sir."
+      }
+    },
+    {
+      "id": "greet.x.025",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.f.how_are_you"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"how are you\"."
+      },
+      "options": [
+        "a question about how someone feels",
+        "polite words when you meet someone",
+        "words to tell your name",
+        "a word to greet someone"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"how are you\" means: a question about how someone feels."
+      }
+    },
+    {
+      "id": "greet.x.026",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.f.how_are_you"
+      ],
+      "prompt": {
+        "en": "What does \"how are you\" mean in Hindi?"
+      },
+      "options": [
+        "आपसे मिलकर खुशी हुई",
+        "आप कैसे हैं?",
+        "मेरा नाम ... है",
+        "हैलो"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"how are you\" means आप कैसे हैं?. Example: Hello, how are you?"
+      }
+    },
+    {
+      "id": "greet.x.027",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.f.how_are_you"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "Hello, ___?",
+      "options": [
+        "nice to meet you",
+        "my name is",
+        "how are you",
+        "hello"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The sentence is: Hello, how are you?"
+      }
+    },
+    {
+      "id": "greet.x.028",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.f.nice_to_meet_you"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"nice to meet you\"."
+      },
+      "options": [
+        "words to tell your name",
+        "polite words when you meet someone",
+        "a word to greet someone",
+        "what people call you"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"nice to meet you\" means: polite words when you meet someone."
+      }
+    },
+    {
+      "id": "greet.x.029",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.f.nice_to_meet_you"
+      ],
+      "prompt": {
+        "en": "What does \"nice to meet you\" mean in Hindi?"
+      },
+      "options": [
+        "मेरा नाम ... है",
+        "हैलो",
+        "आपसे मिलकर खुशी हुई",
+        "नाम"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"nice to meet you\" means आपसे मिलकर खुशी हुई. Example: Nice to meet you, Asha."
+      }
+    },
+    {
+      "id": "greet.x.030",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.f.nice_to_meet_you"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "___, Asha.",
+      "options": [
+        "my name is",
+        "hello",
+        "name",
+        "nice to meet you"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "The sentence is: Nice to meet you, Asha."
+      }
+    },
+    {
+      "id": "greet.x.031",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.f.my_name_is"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"my name is\"."
+      },
+      "options": [
+        "a word to greet someone",
+        "what people call you",
+        "words to tell your name",
+        "a person you know and like"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"my name is\" means: words to tell your name."
+      }
+    },
+    {
+      "id": "greet.x.032",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.f.my_name_is"
+      ],
+      "prompt": {
+        "en": "What does \"my name is\" mean in Hindi?"
+      },
+      "options": [
+        "हैलो",
+        "नाम",
+        "दोस्त",
+        "मेरा नाम ... है"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"my name is\" means मेरा नाम ... है. Example: My name is Ravi."
+      }
+    },
+    {
+      "id": "greet.x.033",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "greet.f.my_name_is"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "___ Ravi.",
+      "options": [
+        "my name is",
+        "hello",
+        "name",
+        "friend"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The sentence is: My name is Ravi."
+      }
+    },
+    {
+      "id": "greet.x.034",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.v.hello"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "hello",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"hello\"."
+      }
+    },
+    {
+      "id": "greet.x.035",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.v.hello"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "Hello, I am Ravi.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: Hello, I am Ravi."
+      }
+    },
+    {
+      "id": "greet.x.036",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.v.hello"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "Hello, I am Ravi.",
+      "explain": {
+        "en": "Keep a steady rhythm: Hello, I am Ravi."
+      }
+    },
+    {
+      "id": "greet.x.037",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.v.name"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "name",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"name\"."
+      }
+    },
+    {
+      "id": "greet.x.038",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.v.name"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "My name is Asha.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: My name is Asha."
+      }
+    },
+    {
+      "id": "greet.x.039",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.v.name"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "My name is Asha.",
+      "explain": {
+        "en": "Keep a steady rhythm: My name is Asha."
+      }
+    },
+    {
+      "id": "greet.x.040",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.v.friend"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "friend",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"friend\"."
+      }
+    },
+    {
+      "id": "greet.x.041",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.v.friend"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "Meera is my friend.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: Meera is my friend."
+      }
+    },
+    {
+      "id": "greet.x.042",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.v.friend"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "Meera is my friend.",
+      "explain": {
+        "en": "Keep a steady rhythm: Meera is my friend."
+      }
+    },
+    {
+      "id": "greet.x.043",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.v.morning"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "morning",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"morning\"."
+      }
+    },
+    {
+      "id": "greet.x.044",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.v.morning"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "I drink chai in the morning.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: I drink chai in the morning."
+      }
+    },
+    {
+      "id": "greet.x.045",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.v.morning"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "I drink chai in the morning.",
+      "explain": {
+        "en": "Keep a steady rhythm: I drink chai in the morning."
+      }
+    },
+    {
+      "id": "greet.x.046",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.v.thanks"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "thanks",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"thanks\"."
+      }
+    },
+    {
+      "id": "greet.x.047",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.v.thanks"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "Thanks for the chai.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: Thanks for the chai."
+      }
+    },
+    {
+      "id": "greet.x.048",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.v.thanks"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "Thanks for the chai.",
+      "explain": {
+        "en": "Keep a steady rhythm: Thanks for the chai."
+      }
+    },
+    {
+      "id": "greet.x.049",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.v.sorry"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "sorry",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"sorry\"."
+      }
+    },
+    {
+      "id": "greet.x.050",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.v.sorry"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "Sorry, I am late.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: Sorry, I am late."
+      }
+    },
+    {
+      "id": "greet.x.051",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.v.sorry"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "Sorry, I am late.",
+      "explain": {
+        "en": "Keep a steady rhythm: Sorry, I am late."
+      }
+    },
+    {
+      "id": "greet.x.052",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.v.welcome"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "welcome",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"welcome\"."
+      }
+    },
+    {
+      "id": "greet.x.053",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.v.welcome"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "Welcome to our home.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: Welcome to our home."
+      }
+    },
+    {
+      "id": "greet.x.054",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.v.welcome"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "Welcome to our home.",
+      "explain": {
+        "en": "Keep a steady rhythm: Welcome to our home."
+      }
+    },
+    {
+      "id": "greet.x.055",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.f.good_morning"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "good morning",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"good morning\"."
+      }
+    },
+    {
+      "id": "greet.x.056",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.f.good_morning"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "Good morning, sir.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: Good morning, sir."
+      }
+    },
+    {
+      "id": "greet.x.057",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.f.good_morning"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "Good morning, sir.",
+      "explain": {
+        "en": "Keep a steady rhythm: Good morning, sir."
+      }
+    },
+    {
+      "id": "greet.x.058",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.f.how_are_you"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "how are you",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"how are you\"."
+      }
+    },
+    {
+      "id": "greet.x.059",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.f.how_are_you"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "Hello, how are you?",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: Hello, how are you?"
+      }
+    },
+    {
+      "id": "greet.x.060",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.f.how_are_you"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "Hello, how are you?",
+      "explain": {
+        "en": "Keep a steady rhythm: Hello, how are you?"
+      }
+    },
+    {
+      "id": "greet.x.061",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.f.nice_to_meet_you"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "nice to meet you",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"nice to meet you\"."
+      }
+    },
+    {
+      "id": "greet.x.062",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.f.nice_to_meet_you"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "Nice to meet you, Asha.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: Nice to meet you, Asha."
+      }
+    },
+    {
+      "id": "greet.x.063",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.f.nice_to_meet_you"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "Nice to meet you, Asha.",
+      "explain": {
+        "en": "Keep a steady rhythm: Nice to meet you, Asha."
+      }
+    },
+    {
+      "id": "greet.x.064",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.f.my_name_is"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "my name is",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"my name is\"."
+      }
+    },
+    {
+      "id": "greet.x.065",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.f.my_name_is"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "My name is Ravi.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: My name is Ravi."
+      }
+    },
+    {
+      "id": "greet.x.066",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "greet.f.my_name_is"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "My name is Ravi.",
+      "explain": {
+        "en": "Keep a steady rhythm: My name is Ravi."
+      }
+    },
+    {
+      "id": "greet.x.067",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "greet.v.hello"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "hello",
+      "options": [
+        "hello",
+        "name",
+        "friend",
+        "morning"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "You should hear: \"hello\"."
+      }
+    },
+    {
+      "id": "greet.x.068",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "greet.v.sorry"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "sorry",
+      "options": [
+        "welcome",
+        "good morning",
+        "sorry",
+        "how are you"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "You should hear: \"sorry\"."
+      }
+    },
+    {
+      "id": "greet.x.069",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "greet.v.morning"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "morning",
+      "options": [
+        "thanks",
+        "sorry",
+        "welcome",
+        "morning"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "You should hear: \"morning\"."
+      }
+    },
+    {
+      "id": "greet.x.070",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "greet.f.how_are_you"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "how are you",
+      "options": [
+        "nice to meet you",
+        "how are you",
+        "my name is",
+        "hello"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "You should hear: \"how are you\"."
+      }
+    },
+    {
+      "id": "greet.x.071",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "greet.v.welcome"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "welcome",
+      "options": [
+        "good morning",
+        "how are you",
+        "welcome",
+        "nice to meet you"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "You should hear: \"welcome\"."
+      }
+    },
+    {
+      "id": "greet.x.072",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "greet.v.hello"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "hello",
+      "options": [
+        "name",
+        "hello",
+        "friend",
+        "morning"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "You should hear: \"hello\"."
+      }
+    },
+    {
+      "id": "greet.x.073",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "___ are you today?",
+      "options": [
+        "How",
+        "What",
+        "Who"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "In a question the helper word comes before the subject: Where is the bus stop?"
+      }
+    },
+    {
+      "id": "greet.x.074",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I ___ Ravi.",
+      "options": [
+        "am",
+        "is",
+        "are"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use am with I, is with he, she, it, and are with you, we, they."
+      }
+    },
+    {
+      "id": "greet.x.075",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "My name ___ Asha.",
+      "options": [
+        "am",
+        "is",
+        "are"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Use am with I, is with he, she, it, and are with you, we, they."
+      }
+    },
+    {
+      "id": "greet.x.076",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "How ___ you, Meera?",
+      "options": [
+        "is",
+        "am",
+        "are"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "In a question the helper word comes before the subject: Where is the bus stop?"
+      }
+    },
+    {
+      "id": "greet.x.077",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "They ___ my friends from college.",
+      "options": [
+        "is",
+        "are",
+        "am"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Use am with I, is with he, she, it, and are with you, we, they."
+      }
+    },
+    {
+      "id": "greet.x.078",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I am ___ Pune.",
+      "options": [
+        "from",
+        "at",
+        "on"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use at for clock time and places, in for cities and buildings, from for the home place."
+      }
+    },
+    {
+      "id": "greet.x.079",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "name",
+        "is",
+        "Ravi.",
+        "My"
+      ],
+      "answer": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "explain": {
+        "en": "Correct order: My name is Ravi."
+      }
+    },
+    {
+      "id": "greet.x.080",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "are",
+        "you",
+        "today?",
+        "How"
+      ],
+      "answer": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "explain": {
+        "en": "Correct order: How are you today?"
+      }
+    },
+    {
+      "id": "greet.x.081",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "to",
+        "meet",
+        "you,",
+        "Asha.",
+        "Nice"
+      ],
+      "answer": [
+        4,
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": {
+        "en": "Correct order: Nice to meet you, Asha."
+      }
+    }
+  ]
+}

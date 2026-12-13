@@ -415,7 +415,8 @@ var ICONS = {
   search: ['M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14', 'M21 21l-4.3-4.3'], check: ['M5 12l5 5L20 7'],
   alert: ['M12 3l10 18H2z', 'M12 10v5', 'M12 18h.01'], up: ['M6 15l6-6 6 6'], down: ['M6 9l6 6 6-6'], left: ['M15 6l-6 6 6 6'], right: ['M9 6l6 6-6 6'],
   lock: ['M5 11h14v10H5z', 'M8 11V8a4 4 0 0 1 8 0v3'], mail: ['M3 5h18v14H3z', 'M3 6l9 7 9-7'],
-  expand: ['M4 9V4h5', 'M20 9V4h-5', 'M4 15v5h5', 'M20 15v5h-5'], download: ['M12 4v11', 'M7 10l5 5 5-5', 'M5 20h14'], sliders: ['M4 7h9', 'M17 7h3', 'M4 17h3', 'M11 17h9', 'M15 4v6', 'M9 14v6']
+  expand: ['M4 9V4h5', 'M20 9V4h-5', 'M4 15v5h5', 'M20 15v5h-5'], download: ['M12 4v11', 'M7 10l5 5 5-5', 'M5 20h14'], book: ['M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z', 'M19 19v2H6a2 2 0 0 1-2-2', 'M9 7h6'], swap: ['M7 7h13', 'M16 3l4 4-4 4', 'M17 17H4', 'M8 13l-4 4 4 4'],
+  sliders: ['M4 7h9', 'M17 7h3', 'M4 17h3', 'M11 17h9', 'M15 4v6', 'M9 14v6']
 };
 function icon(n, s) {
   return S('svg', { viewBox: '0 0 24 24', width: s || 20, height: s || 20, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.9, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true', focusable: 'false' },
@@ -650,7 +651,7 @@ function boot() {
 }
 
 /* ---------- shell ---------- */
-var NAV = [['overview', 'Overview', 'home'], ['reports', 'Reports', 'flag'], ['people', 'People', 'users'], ['activity', 'Activity', 'clock'], ['product', 'Product', 'chart'], ['grievances', 'Grievances', 'mail'], ['system', 'System', 'server']];
+var NAV = [['overview', 'Overview', 'home'], ['reports', 'Reports', 'flag'], ['people', 'People', 'users'], ['activity', 'Activity', 'clock'], ['product', 'Product', 'chart'], ['grievances', 'Grievances', 'mail'], ['learning', 'Learning', 'book'], ['exchange', 'Exchange', 'swap'], ['system', 'System', 'server']];
 var current = null, curName = '', lastOk = 0;
 function buildShell() {
   var nav = $('#nav');
@@ -1740,7 +1741,249 @@ function pageGrievances(root) {
   }
   return { refresh: load };
 }
-var PAGES = { overview: pageOverview, reports: pageReports, people: pagePeople, activity: pageActivity, product: pageProduct, grievances: pageGrievances, system: pageSystem };
+/* ---------- Learning and Exchange (Adaptive Learning admin: releases, rules, analytics, learners, audit, exchange cases) ---------- */
+var LN = '/api/admin/learning/', XN = '/api/admin/exchange/';
+function offCard(r, what) {
+  var why = r.json && r.json.reason === 'MYSQL_NOT_CONFIGURED' ? 'The MySQL database is not set up on this server.' : r.json && r.json.reason === 'OFF_BY_SWITCH' ? 'This part is switched off (EXCHANGE_ON is not 1).' : r.json && r.json.reason === 'AGE_GATE_REQUIRED' ? 'The age gate must be on with MIN_AGE 18.' : 'The server answered ' + r.status + '.';
+  return emptyBox(what + ' is not available', why);
+}
+function lnTable(heads, rows, opts) {
+  opts = opts || {};
+  var t = h('table', { class: 'tbl' }, [h('thead', null, h('tr', null, heads.map(function (x) { return h('th', { scope: 'col' }, x); }))), h('tbody', null, rows.map(function (r) { return h('tr', null, r.map(function (c) { return h('td', { class: opts.num ? 'num' : '' }, c); })); }))]);
+  return h('div', { class: 'tblwrap', style: 'overflow-x:auto' }, t);
+}
+function lnSec(title, sub, content) { return h('section', { class: 'card' }, [h('h3', { style: 'margin-bottom:4px' }, title), sub ? h('p', { class: 'sub mut', style: 'margin-bottom:10px' }, sub) : null, content]); }
+function lnVal(v) { return v === null || v === undefined ? '–' : typeof v === 'number' ? fnum(v) : Array.isArray(v) ? (v.length ? v.join(', ') : '–') : String(v); }
+function lnFail(e) { return failed(null)(e); }
+function lnBadge(status) { return h('span', { class: 'badge ' + (status === 'published' ? 'ok' : status === 'reviewed' ? '' : status === 'retired' ? 'mute' : 'warn') }, status); }
+
+function pageLearning(root) {
+  var TABS = [['releases', 'Releases'], ['rules', 'Rules'], ['analytics', 'Analytics'], ['learners', 'Learners'], ['audit', 'Audit log']];
+  var tab = sget('sessionStorage', 'boloLearnTab') || 'releases', seq = 0, days = 30, prog = '';
+  var seg = h('div', { class: 'seg', role: 'group', 'aria-label': 'Learning section' }, TABS.map(function (x) {
+    return h('button', { type: 'button', 'data-s': x[0], 'aria-pressed': 'false', onclick: function () { tab = x[0]; sset('sessionStorage', 'boloLearnTab', tab); load(); } }, x[1]);
+  }));
+  var body = h('div', { style: 'display:grid;gap:14px;margin-top:14px' });
+  root.appendChild(h('section', { class: 'card', 'aria-labelledby': 'h-ln' }, [h('div', { class: 'chead' }, [h('div', { style: 'flex:1;min-width:0' }, [h('h2', { id: 'h-ln' }, 'Learning'), h('p', { class: 'sub' }, 'Learning paths: content releases, rules and how learners move through them. People are shown masked or not at all.')]), seg]), body]));
+  function load() {
+    var my = ++seq;
+    [].forEach.call(seg.children, function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-s') === tab)); });
+    var fn = { releases: drawReleases, rules: drawRules, analytics: drawAnalytics, learners: drawLearners, audit: drawAudit }[tab] || drawReleases;
+    return fn(function () { return my === seq; });
+  }
+  function put(nodes) { clear(body); nodes.forEach(function (n) { if (n) body.appendChild(n); }); }
+
+  /* ---- releases ---- */
+  function drawReleases(live) {
+    return Promise.all([call(LN + 'releases'), call(LN + 'overview'), call(LN + 'content')]).then(function (rs) {
+      if (!live()) return;
+      if (rs[0].status === 404) { put([offCard(rs[0], 'Learning')]); return; }
+      var o = rs[1].json, c = rs[2].json, rel = rs[0].json.releases || [];
+      var sw = o.switches || {};
+      var chips = h('div', { style: 'display:flex;flex-wrap:wrap;gap:8px' }, [
+        h('span', { class: 'chip' }, ['Paths started ', h('b', null, num(o.enrollmentsTotal))]), h('span', { class: 'chip' }, ['Learning today ', h('b', null, num(o.activeToday))]),
+        h('span', { class: 'chip' }, ['Finished ', h('b', null, o.completionShare === null ? '–' : fnum(o.completionShare) + '%')]),
+        h('span', { class: 'chip' }, ['Programs ', h('b', null, sw.programs && sw.programs.on ? 'on' : 'off')]),
+        h('span', { class: 'chip' }, ['Learner profile ', h('b', null, sw.learner && sw.learner.on ? 'on' : 'off')]),
+        h('span', { class: 'chip' }, ['Camera ', h('b', null, sw.vision && sw.vision.on ? (sw.vision.provider === 'ready' ? 'ready' : 'pending') : 'off')]),
+        h('span', { class: 'chip' }, ['Exchange ', h('b', null, sw.exchange && sw.exchange.on ? 'on' : 'off')])]);
+      var rows = rel.map(function (r) {
+        var acts = h('div', { style: 'display:flex;flex-wrap:wrap;gap:6px' });
+        function act(label, cls, fn) { acts.appendChild(h('button', { class: 'btn sm ' + cls, type: 'button', onclick: fn }, label)); }
+        act('Check', '', function () { check(r); });
+        if (r.status === 'draft') act('Mark reviewed', '', function () { move(r, 'reviewed', 'Mark this release as reviewed?', 'Mark reviewed'); });
+        if (r.status === 'reviewed') act('Publish', 'pri', function () { move(r, 'published', 'Publish release ' + r.releaseNo + ' of ' + r.program + ' (' + r.language + ')? Learners who start from now use it. Anyone already learning keeps their own release.', 'Publish'); });
+        if (r.status === 'published') { act('Roll back', 'bad', function () { rollback(r); }); act('Retire', '', function () { move(r, 'retired', 'Retire this release? Nobody new can start it.', 'Retire'); }); }
+        return [r.language + ' / ' + r.program, '#' + r.releaseNo, lnBadge(r.status), r.reportOk === null ? 'not checked' : r.reportOk ? 'passed' : 'failed', num(r.enrolled), acts];
+      });
+      var stored = [
+        ['Programs', (c.programs || []).map(function (p) { return p.code + ' v' + p.version + ' (' + p.status + ')'; }).join(', ') || '–', num((c.programs || []).length)],
+        ['Topic units', (c.units || []).slice(0, 6).map(function (u) { return u.code + ' v' + u.version; }).join(', ') + ((c.units || []).length > 6 ? ' ...' : ''), num((c.units || []).length)],
+        ['Day cards', (c.days || []).map(function (d) { return d.program + ' v' + d.version + ': ' + d.cards; }).join(', ') || '–', num((c.days || []).reduce(function (a, d) { return a + d.cards; }, 0))],
+        ['Assessment items', (c.bank || []).map(function (b) { return 'v' + b.version + ' ' + b.language + ': ' + b.items; }).join(', ') || '–', num((c.bank || []).reduce(function (a, b) { return a + b.items; }, 0))]];
+      put([lnSec('Status', 'Switches come from the server settings. The numbers are counts only.', chips),
+        lnSec('Content releases', 'A release is one fixed set of lessons for one language and one path. Check it, review it, then publish it. Publishing needs a passing check.', rel.length ? lnTable(['Path', 'Release', 'Status', 'Check', 'Learners on it', 'Actions'], rows) : emptyBox('No releases yet', 'Seed the content first (node server/learning/tools/seed-content.mjs).')),
+        lnSec('Stored content', 'What the database holds. Nothing here can be edited: a change is a new version.', lnTable(['Kind', 'What', 'Count'], stored))]);
+    });
+  }
+  function done(okText) { return function (res) { if (res.status === 200) { toast(okText); load(); } else { toast('Could not do that (' + (res.json.error || res.status) + ').', true); } }; }
+  function check(r) {
+    call(LN + 'content/validate', { lang: r.language, releaseId: r.id }).then(function (res) {
+      if (res.status !== 200) { toast('Check failed to run (' + (res.json.error || res.status) + ').', true); return; }
+      if (res.json.ok) { toast('Check passed'); load(); return; }
+      var items = (res.json.failures || []).slice(0, 25).map(function (f) { return h('li', null, f.rule + ' ' + f.file + ' ' + f.path + ': ' + f.msg); });
+      var L = openLayer('dialog', 'chT', h('div', { class: 'dlg' }, [h('h2', { id: 'chT' }, 'Check found ' + num(res.json.count) + ' problem(s)'), h('ul', { style: 'max-height:50vh;overflow:auto;padding-left:18px;display:grid;gap:4px' }, items), h('div', { class: 'btns' }, h('button', { class: 'btn pri', type: 'button', 'data-autofocus': '', onclick: function () { L.close(); } }, 'Close'))]), load);
+    }, lnFail);
+  }
+  function move(r, to, text, yes) { confirmBox(yes + '?', text, yes, to === 'retired').then(function (ok) { if (ok) call(LN + 'releases/' + r.id + '/status', { to: to }).then(done('Release ' + to), lnFail); }); }
+  function rollback(r) { confirmBox('Roll back?', 'Release ' + r.releaseNo + ' is retired and the release published before it is published again. Learners keep their own release.', 'Roll back', true).then(function (ok) { if (ok) call(LN + 'releases/' + r.id + '/rollback', {}).then(done('Rolled back'), lnFail); }); }
+
+  /* ---- rules ---- */
+  function drawRules(live) {
+    return call(LN + 'rules').then(function (r) {
+      if (!live()) return;
+      if (r.status === 404) { put([offCard(r, 'Learning')]); return; }
+      var j = r.json;
+      var rows = (j.editable || []).map(function (e) {
+        var inp = h('input', { class: 'field', type: 'number', step: 'any', min: e.min, max: e.max, value: String(e.value), 'aria-label': e.key, style: 'min-height:40px;width:110px' });
+        var acts = h('div', { style: 'display:flex;gap:6px' }, [h('button', { class: 'btn sm pri', type: 'button', onclick: function () {
+          var v = Number(inp.value); if (inp.value === '' || !isFinite(v)) { toast('Type a number.', true); return; }
+          call(LN + 'rules', { key: e.key, value: v }).then(function (res) { if (res.status === 200) { toast('Saved ' + e.key); load(); } else toast('Not saved (' + (res.json.error || res.status) + (res.json.message ? ': ' + res.json.message : '') + ').', true); }, lnFail);
+        } }, 'Save')]);
+        if (e.overridden) acts.appendChild(h('button', { class: 'btn sm', type: 'button', onclick: function () { call(LN + 'rules/reset', { key: e.key }).then(function (res) { if (res.status === 200) { toast('Back to the file value'); load(); } else toast('Could not reset (' + (res.json.error || res.status) + ').', true); }, lnFail); } }, 'Reset'));
+        return [h('span', { style: 'font-family:ui-monospace,monospace;font-size:13px' }, e.key), inp, fnum(e.default), fnum(e.min) + ' to ' + fnum(e.max), e.overridden ? h('span', { class: 'badge warn' }, 'changed') : h('span', { class: 'badge mute' }, 'file value'), acts];
+      });
+      put([lnSec('Rule numbers', 'Only these numbers can be changed, each inside its range. The next lesson plan uses the new number. Every change is written to the audit log.', lnTable(['Rule', 'Value', 'File value', 'Allowed', 'State', ''], rows))]);
+    });
+  }
+
+  /* ---- analytics ---- */
+  function drawAnalytics(live) {
+    var to = new Date(Date.now() + 5.5 * 3600000).toISOString().slice(0, 10), from = addDays(to, -(days - 1));
+    var ctl = h('div', { style: 'display:flex;flex-wrap:wrap;gap:8px;align-items:center' }, [
+      h('div', { class: 'seg', role: 'group', 'aria-label': 'Period' }, [7, 30, 90].map(function (d) { return h('button', { type: 'button', 'aria-pressed': String(days === d), onclick: function () { days = d; load(); } }, d + ' days'); })),
+      h('div', { class: 'seg', role: 'group', 'aria-label': 'Path' }, [['', 'All paths'], ['p20', '20 days'], ['p30', '30 days'], ['p45', '45 days']].map(function (x) { return h('button', { type: 'button', 'aria-pressed': String(prog === x[0]), onclick: function () { prog = x[0]; load(); } }, x[1]); }))]);
+    return call(LN + 'analytics?from=' + from + '&to=' + to + (prog ? '&program=' + prog : '')).then(function (r) {
+      if (!live()) return;
+      if (r.status === 404) { put([offCard(r, 'Learning')]); return; }
+      if (r.status !== 200) { put([ctl, emptyBox('Could not load', 'The server answered ' + (r.json.error || r.status) + '.')]); return; }
+      var a = r.json, out = [ctl, h('p', { class: 'mut', style: 'font-size:13px' }, 'India days ' + a.from + ' to ' + a.to + '. A group with fewer than 5 learners shows <5, so nobody can be picked out.')];
+      function T(title, sub, heads, rows) { out.push(lnSec(title, sub, rows.length ? lnTable(heads, rows, { num: true }) : h('p', { class: 'mut' }, 'Nothing yet in this period.'))); }
+      var f = a.funnel || {}, fa = f.assessments || {};
+      T('Funnel', 'How many learners reach each step. Starting level check: ' + lnVal(fa.assessmentsStarted) + ' started, ' + lnVal(fa.assessmentsScored) + ' scored.', ['Path', 'Learners', 'Paths started', 'Day 1 started', 'Day 1 done', 'Week 1 done', 'Finished'], (f.byProgram || []).map(function (x) { return [x.program, lnVal(x.learners), lnVal(x.enrollments), lnVal(x.day1Started), lnVal(x.day1Done), lnVal(x.week1Done), lnVal(x.completed)]; }));
+      T('Completion', 'Of the paths that ended (finished, stopped or switched).', ['Path', 'Ended', 'Finished', 'Rate %'], (a.completionRate || []).map(function (x) { return [x.program, lnVal(x.ended), lnVal(x.completed), lnVal(x.ratePct)]; }));
+      T('Where learners stop', 'Per day of the path.', ['Path', 'Day', 'Started', 'Done'], (a.dropOffByDay || []).slice(0, 200).map(function (x) { return [x.program, x.dayNo, lnVal(x.started), lnVal(x.done)]; }));
+      T('Milestone results', 'Attempts and pass rate.', ['Path', 'Milestone', 'Attempts', 'Pass %', 'Median tries'], (a.milestonePass || []).map(function (x) { return [x.program, x.key, lnVal(x.attempts), lnVal(x.passRate), lnVal(x.medianAttempts)]; }));
+      T('Gate status', 'Where each gate stands.', ['Path', 'Milestone', 'Status', 'Count'], (a.milestoneResults || []).map(function (x) { return [x.program, x.key, x.status, lnVal(x.count)]; }));
+      T('Rules that changed plans', '', ['Rule', 'Times', 'Learners'], (a.adaptation || []).map(function (x) { return [x.ruleKey, lnVal(x.fired), lnVal(x.learnersAffected)]; }));
+      T('Catch-up', 'Option chosen, and how far behind learners were.', ['Option', 'Count'], (a.catchup || []).map(function (x) { return [x.option, lnVal(x.count)]; }).concat((a.behindDistribution || []).map(function (x) { return ['behind ' + x.behind + ' days', lnVal(x.count)]; })));
+      T('Path switches', '', ['From', 'To', 'Count'], (a.switches || []).map(function (x) { return [x.from, x.to, lnVal(x.count)]; }));
+      T('Skill change', 'Median change between the first and last score of a path.', ['Path', 'Skill', 'Median change'], (a.skillChange || []).map(function (x) { return [x.program, x.skill, lnVal(x.medianDelta)]; }));
+      T('Lesson minutes', '', ['Path', 'Days', 'Average minutes'], (a.lessonMinutes || []).map(function (x) { return [x.program, lnVal(x.days), lnVal(x.avgMinutes)]; }));
+      var ai = (a.aiUsage || {}).overall || {};
+      T('AI use', 'Tutor blocks that fell back to the library, and failed scoring.', ['Measure', 'Value'], [['Tutor blocks', lnVal(ai.tutorBlocks)], ['Fell back %', lnVal(ai.degradedShare)], ['Scoring failed %', lnVal(ai.rubricFailShare)]].concat(((a.aiUsage || {}).lessonCallsPerDay || []).slice(-14).map(function (x) { return ['Calls ' + x.day, lnVal(x.calls)]; })));
+      T('Content quality', 'Average result per unit, and the items learners miss most.', ['Unit', 'Learners', 'Day mastery', 'Item accuracy %', 'Weakest items'], (a.contentQuality || []).map(function (x) { return [x.unit, lnVal(x.learners), lnVal(x.avgDayMastery), lnVal(x.avgItemAccuracy), lnVal(x.weakestItems)]; }));
+      var cam = a.vision || {}, vs = cam.scans || {};
+      T('Camera', 'Scans that worked and questions asked. Questions are kept for 90 days. Errors and Neurons are on the Cloudflare dashboard.', ['Measure', 'Value'], [['Scans', lnVal(vs.count)], ['Questions', lnVal(cam.questions)]]);
+      T('Camera: refused photos', 'By type. No photo and no name is kept.', ['Type', 'Times', 'Learners'], (cam.blocked || []).map(function (x) { return [x.category, lnVal(x.count), lnVal(x.learners)]; }));
+      T('Camera: words reported wrong', 'The 20 most reported, all time.', ['Word', 'Language', 'Category', 'Reports'], (cam.wrongWords || []).map(function (x) { return [x.word, x.lang, x.category, lnVal(x.reports)]; }));
+      var x = a.exchange || {}, xs = x.sessions || {};
+      T('Exchange', 'Practice calls between learners.', ['Measure', 'Value'], [['Profiles switched on', lnVal(x.profilesEnabled)], ['Sessions', lnVal(xs.count)], ['Average minutes', lnVal(xs.avgMinutes)], ['Average rating', lnVal((x.avgRating || {}).rating)], ['Reports per 100 sessions', lnVal(x.reportsPer100)]].concat((x.invitationsByStatus || []).map(function (i) { return ['Invitations ' + i.status, lnVal(i.count)]; })));
+      put(out);
+    });
+  }
+
+  /* ---- learners ---- */
+  function drawLearners() {
+    var list = h('div', { style: 'display:grid;gap:10px' });
+    var sb = searchBox('Last digits of the number', 'Last 3 to 6 digits', function (v) { go(v); });
+    function go(v) {
+      var qs = v && /^\d{3,6}$/.test(v) ? '&suffix=' + v : '';
+      call(LN + 'learners?limit=50' + qs).then(function (r) {
+        clear(list);
+        if (r.status === 404) { list.appendChild(offCard(r, 'Learning')); return; }
+        var rows = r.json.learners || [];
+        if (!rows.length) { list.appendChild(emptyBox('No learners found', 'Nobody has started a path yet, or no number ends with these digits.')); return; }
+        list.appendChild(lnTable(['Number', 'Path', 'Status', 'Started', 'Days done', ''], rows.map(function (x) { return [x.mobile, x.program + ' (' + x.lang + ')', x.status, x.startedOn, x.daysDone + ' / ' + x.daysTotal, h('button', { class: 'btn sm', type: 'button', onclick: function () { show(x.enrollmentId); } }, 'Open')]; })));
+      }, lnFail);
+    }
+    function show(id) {
+      call(LN + 'learners/' + id).then(function (r) {
+        if (r.status !== 200) { toast('Could not open (' + (r.json.error || r.status) + ').', true); return; }
+        var e = r.json.enrollment, L;
+        L = openLayer('drawer', 'lnT', h('div', { style: 'display:grid;gap:12px;padding:6px' }, [
+          h('div', { style: 'display:flex;align-items:center;gap:8px' }, [h('h2', { id: 'lnT', style: 'flex:1' }, 'Path ' + e.id + ' · ' + e.program), h('button', { class: 'btn icon', type: 'button', 'data-autofocus': '', 'aria-label': 'Close', onclick: function () { L.close(); } }, icon('x', 18))]),
+          h('p', { class: 'mut' }, e.mobile + ' · ' + e.status + ' · started ' + e.startedOn + ' · planned end ' + e.plannedEnd + ' · ' + e.daysDone + ' of ' + e.daysTotal + ' days done'),
+          lnTable(['Seq', 'Day', 'Type', 'State', 'Date', 'Minutes'], (r.json.days || []).map(function (d) { return [d.seq, d.dayNo === null ? '–' : d.dayNo, d.type, d.state, d.plannedOn, d.seconds ? Math.round(d.seconds / 60) : '–']; })),
+          (r.json.gates || []).length ? lnTable(['Milestone', 'Day', 'Type', 'Status', 'Tries'], r.json.gates.map(function (g) { return [g.key, g.dayNo, g.type, g.status, g.attempts]; })) : null,
+          (r.json.adjustments || []).length ? lnTable(['Rule', 'Reason', 'When'], r.json.adjustments.map(function (a2) { return [a2.rule, a2.reason, dt(a2.at)]; })) : null]));
+      }, lnFail);
+    }
+    put([lnSec('Learners', 'Lookup for support. The number is masked. There is no speech and no photo here.', h('div', { style: 'display:grid;gap:12px' }, [sb[0], list]))]);
+    go('');
+    return Promise.resolve();
+  }
+
+  /* ---- audit ---- */
+  function drawAudit(live) {
+    return call(LN + 'audit').then(function (r) {
+      if (!live()) return;
+      if (r.status === 404) { put([offCard(r, 'Learning')]); return; }
+      var rows = (r.json.audit || []).map(function (x) { var d = JSON.stringify(x.detail || {}); return [dt(x.at), x.action, x.target, d.length > 140 ? d.slice(0, 140) + '...' : d]; });
+      put([lnSec('Audit log', 'The latest 200 changes made here. No numbers of people are written to it.', rows.length ? lnTable(['When', 'What', 'Target', 'Details'], rows) : h('p', { class: 'mut' }, 'No changes yet.'))]);
+    });
+  }
+  return { refresh: load };
+}
+
+var XST = { open: 'Open', in_review: 'In review', actioned: 'Actioned', dismissed: 'Dismissed', appealed: 'Appealed', appeal_upheld: 'Appeal upheld', appeal_denied: 'Appeal denied', appeal_rejected: 'Appeal denied' };
+function pageExchange(root) {
+  var tab = 'cases', want = 'open', seq = 0;
+  var seg = h('div', { class: 'seg', role: 'group', 'aria-label': 'Exchange section' }, [['cases', 'Cases'], ['overview', 'Overview']].map(function (x) {
+    return h('button', { type: 'button', 'data-s': x[0], 'aria-pressed': 'false', onclick: function () { tab = x[0]; load(); } }, x[1]);
+  }));
+  var body = h('div', { style: 'display:grid;gap:14px;margin-top:14px' });
+  root.appendChild(h('section', { class: 'card', 'aria-labelledby': 'h-ex' }, [h('div', { class: 'chead' }, [h('div', { style: 'flex:1;min-width:0' }, [h('h2', { id: 'h-ex' }, 'Exchange'), h('p', { class: 'sub' }, 'Reports from practice calls between learners. A decision here changes the case and the person’s account together.')]), seg]), body]));
+  function put(nodes) { clear(body); nodes.forEach(function (n) { if (n) body.appendChild(n); }); }
+  function load() {
+    var my = ++seq;
+    [].forEach.call(seg.children, function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-s') === tab)); });
+    return (tab === 'cases' ? cases(function () { return my === seq; }) : overview(function () { return my === seq; }));
+  }
+  function overview(live) {
+    return call(XN + 'overview').then(function (r) {
+      if (!live()) return;
+      if (r.status === 404) { put([offCard(r, 'Exchange')]); return; }
+      var j = r.json;
+      var rows = [['Profiles switched on', num(j.profilesEnabled)], ['Paused', num(j.profilesPaused)], ['Sessions', num(j.sessions)], ['Average minutes', lnVal(j.avgMinutes)], ['Average rating', lnVal(j.avgRating)], ['Cases', num(j.cases)], ['Cases waiting', num(j.casesPending)], ['Reports per 100 sessions', lnVal(j.reportsPer100)]].concat(Object.keys(j.invitationsByStatus || {}).map(function (k) { return ['Invitations ' + k, num(j.invitationsByStatus[k])]; }));
+      put([lnSec('Overview', 'Counts only.', lnTable(['Measure', 'Value'], rows)),
+        lnSec('Sessions per day', 'Last 14 days.', (j.sessionsPerDay || []).length ? lnTable(['Day', 'Sessions'], j.sessionsPerDay.map(function (d) { return [d.day, num(d.sessions)]; })) : h('p', { class: 'mut' }, 'No sessions yet.'))]);
+    });
+  }
+  function cases(live) {
+    var filt = h('div', { class: 'seg', role: 'group', 'aria-label': 'Show' }, [['open', 'Open'], ['in_review', 'In review'], ['appealed', 'Appealed'], ['actioned', 'Actioned'], ['dismissed', 'Dismissed'], ['', 'All']].map(function (x) {
+      return h('button', { type: 'button', 'aria-pressed': String(want === x[0]), onclick: function () { want = x[0]; load(); } }, x[1]);
+    }));
+    return call(XN + 'cases?limit=100' + (want ? '&status=' + want : '')).then(function (r) {
+      if (!live()) return;
+      if (r.status === 404) { put([offCard(r, 'Exchange')]); return; }
+      var rows = r.json.cases || [];
+      var list = rows.length ? lnTable(['Case', 'Reason', 'Reported person', 'Status', 'Opened', ''], rows.map(function (c) {
+        var who = c.reported.known ? c.reported.username + ' · ' + c.reported.mobile + ' · strikes ' + c.reported.strikes + (c.reported.banned ? ' · banned' : c.reported.suspendedUntil ? ' · paused' : '') : c.reported.uid + ' (account gone)';
+        return ['#' + c.id, reasonName(c.reason) + (c.severity >= 3 ? ' (high)' : ''), who, h('span', { class: 'badge ' + (c.status === 'open' ? 'warn' : c.status === 'appealed' ? 'bad' : 'mute') }, XST[c.status] || c.status), dt(c.openedAt), h('button', { class: 'btn sm', type: 'button', onclick: function () { open(c.id); } }, 'Open')];
+      })) : emptyBox('No cases here', 'Nothing to review in this list.');
+      put([filt, list]);
+    });
+  }
+  function open(id) {
+    call(XN + 'cases/' + id).then(function (r) {
+      if (r.status !== 200) { toast('Could not open (' + (r.json.error || r.status) + ').', true); return; }
+      var c = r.json.case, ev = r.json.events || [];
+      var note = h('textarea', { class: 'field', maxlength: 300, 'aria-label': 'Note', placeholder: 'A short note (saved with the decision).' });
+      var L;
+      function send(action, danger, label) {
+        var go = function () { call(XN + 'cases/' + id + '/action', { action: action, note: note.value.trim() }).then(function (res) { if (res.status === 200) { toast(label); L.close(); load(); } else toast('Not done (' + (res.json.error || res.status) + ').', true); }, lnFail); };
+        if (danger) confirmBox(label + '?', 'This changes the person’s account now.', label, true).then(function (ok) { if (ok) go(); }); else go();
+      }
+      function btn(label, action, cls, danger) { return h('button', { class: 'btn sm ' + cls, type: 'button', onclick: function () { send(action, danger, label); } }, label); }
+      var appealed = c.status === 'appealed', openCase = c.status === 'open' || c.status === 'in_review';
+      var buttons = h('div', { style: 'display:flex;flex-wrap:wrap;gap:8px' }, [btn('Add note', 'note', '', false)]);
+      if (openCase) [['Warn', 'warning', '', false], ['Pause 24 hours', 'suspend_24h', '', true], ['Pause 7 days', 'suspend_7d', '', true], ['Ban', 'ban', 'bad', true], ['Dismiss', 'dismiss', 'ok', false]].forEach(function (x) { buttons.appendChild(btn(x[0], x[1], x[2], x[3])); });
+      if (appealed) { buttons.appendChild(btn('Uphold appeal', 'uphold_appeal', 'ok', true)); buttons.appendChild(btn('Reject appeal', 'reject_appeal', 'bad', false)); }
+      var ev0 = c.evidence || {};
+      L = openLayer('drawer', 'xcT', h('div', { style: 'display:grid;gap:12px;padding:6px' }, [
+        h('div', { style: 'display:flex;align-items:center;gap:8px' }, [h('h2', { id: 'xcT', style: 'flex:1' }, 'Case #' + c.id + ' · ' + reasonName(c.reason)), h('button', { class: 'btn icon', type: 'button', 'data-autofocus': '', 'aria-label': 'Close', onclick: function () { L.close(); } }, icon('x', 18))]),
+        h('p', { class: 'mut' }, (XST[c.status] || c.status) + ' · opened ' + dt(c.openedAt) + (c.action ? ' · action ' + c.action : '')),
+        h('div', { style: 'border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:4px' }, [
+          h('b', null, c.reported.known ? c.reported.username + ' (' + c.reported.mobile + ')' : 'Reported person: ' + c.reported.uid), h('span', { class: 'mut' }, 'Strikes ' + (c.reported.strikes || 0) + ' · cases against this person ' + (r.json.history ? r.json.history.casesAgainst : 0)),
+          h('span', { class: 'mut' }, callLen(ev0.callSeconds || 0) + (ev0.callDate ? ' · ' + ev0.callDate : '')), ev0.note ? h('p', { style: 'white-space:pre-wrap;margin:4px 0 0' }, 'Reporter wrote: ' + ev0.note) : null]),
+        h('div', null, [h('div', { class: 'mut', style: 'font-weight:650;margin-bottom:6px' }, 'History'), h('ul', { style: 'padding-left:18px;display:grid;gap:4px;margin:0' }, ev.map(function (e) { var t = e.detail && (e.detail.text || e.detail.action || e.detail.to || e.detail.reason) || ''; return h('li', null, dt(e.at) + ' · ' + e.kind + ' (' + e.actor + ')' + (t ? ': ' + t : '')); }))]),
+        note, buttons]));
+    }, lnFail);
+  }
+  return { refresh: load };
+}
+var PAGES = { overview: pageOverview, reports: pageReports, people: pagePeople, activity: pageActivity, product: pageProduct, grievances: pageGrievances, learning: pageLearning, exchange: pageExchange, system: pageSystem };
 boot();
 })();
 </script>

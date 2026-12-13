@@ -1,0 +1,3910 @@
+{
+  "schema": "bolo.unit/1",
+  "version": 1,
+  "lang": "en",
+  "code": "OBJECTS",
+  "status": "draft",
+  "levelBand": "A1",
+  "title": {
+    "en": "Things and places around me",
+    "hi": "मेरे आस-पास की चीज़ें और जगहें"
+  },
+  "canDo": {
+    "en": "I can name things around me, say what I have and say where things are.",
+    "hi": "मैं अपने आस-पास की चीज़ों के नाम बता सकता/सकती हूँ, बता सकता/सकती हूँ कि मेरे पास क्या है और चीज़ें कहाँ हैं।"
+  },
+  "sets": [
+    {
+      "key": "core",
+      "title": {
+        "en": "Things, places and where they are",
+        "hi": "चीज़ें, जगहें और वे कहाँ हैं"
+      },
+      "itemIds": [
+        "objects.v.phone",
+        "objects.v.bag",
+        "objects.v.key",
+        "objects.v.wallet",
+        "objects.v.bottle",
+        "objects.v.table",
+        "objects.v.chair",
+        "objects.v.bed",
+        "objects.v.door",
+        "objects.v.window",
+        "objects.v.room",
+        "objects.v.kitchen",
+        "objects.v.fan",
+        "objects.v.umbrella",
+        "objects.v.market",
+        "objects.v.under",
+        "objects.v.have",
+        "objects.v.this",
+        "objects.v.that",
+        "objects.v.these",
+        "objects.v.those",
+        "objects.f.what_is_this",
+        "objects.f.its_a",
+        "objects.f.is_this_yours",
+        "objects.f.do_you_have",
+        "objects.f.i_dont_have",
+        "objects.f.there_is",
+        "objects.f.there_are",
+        "objects.f.next_to",
+        "objects.f.in_front_of",
+        "objects.f.i_lost_my"
+      ],
+      "patternIds": [
+        "objects.p.this_that",
+        "objects.p.a_an_plural",
+        "objects.p.have_dont",
+        "objects.p.there_is_are"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "objects.v.phone",
+      "type": "word",
+      "text": "phone",
+      "pos": "noun",
+      "gloss": "a device for calls and messages",
+      "meanings": {
+        "hi": "फ़ोन"
+      },
+      "examples": [
+        {
+          "text": "My phone is on the bed.",
+          "meanings": {
+            "hi": "मेरा फ़ोन बिस्तर पर है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "objects.v.bag",
+      "type": "word",
+      "text": "bag",
+      "pos": "noun",
+      "gloss": "something you carry things in",
+      "meanings": {
+        "hi": "बैग / थैला"
+      },
+      "examples": [
+        {
+          "text": "Her bag is under the chair.",
+          "meanings": {
+            "hi": "उसका बैग कुर्सी के नीचे है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "objects.v.key",
+      "type": "word",
+      "text": "key",
+      "pos": "noun",
+      "gloss": "a small metal thing that opens a lock",
+      "meanings": {
+        "hi": "चाबी"
+      },
+      "examples": [
+        {
+          "text": "I cannot find my room key.",
+          "meanings": {
+            "hi": "मुझे अपने कमरे की चाबी नहीं मिल रही।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "objects.v.wallet",
+      "type": "word",
+      "text": "wallet",
+      "pos": "noun",
+      "gloss": "a small case for money and cards",
+      "meanings": {
+        "hi": "बटुआ / पर्स"
+      },
+      "examples": [
+        {
+          "text": "My wallet is in my bag.",
+          "meanings": {
+            "hi": "मेरा बटुआ मेरे बैग में है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "objects.v.bottle",
+      "type": "word",
+      "text": "bottle",
+      "pos": "noun",
+      "gloss": "a container for water or other drinks",
+      "meanings": {
+        "hi": "बोतल"
+      },
+      "examples": [
+        {
+          "text": "Please bring a bottle of water.",
+          "meanings": {
+            "hi": "कृपया पानी की एक बोतल लाइए।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "objects.v.table",
+      "type": "word",
+      "text": "table",
+      "pos": "noun",
+      "gloss": "a flat piece of furniture on legs",
+      "meanings": {
+        "hi": "मेज़"
+      },
+      "examples": [
+        {
+          "text": "The tea is on the table.",
+          "meanings": {
+            "hi": "चाय मेज़ पर रखी है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "objects.v.chair",
+      "type": "word",
+      "text": "chair",
+      "pos": "noun",
+      "gloss": "a seat for one person",
+      "meanings": {
+        "hi": "कुर्सी"
+      },
+      "examples": [
+        {
+          "text": "This chair is very old.",
+          "meanings": {
+            "hi": "यह कुर्सी बहुत पुरानी है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "objects.v.bed",
+      "type": "word",
+      "text": "bed",
+      "pos": "noun",
+      "gloss": "a place to sleep",
+      "meanings": {
+        "hi": "बिस्तर / पलंग"
+      },
+      "examples": [
+        {
+          "text": "The bed is next to the window.",
+          "meanings": {
+            "hi": "बिस्तर खिड़की के पास है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "objects.v.door",
+      "type": "word",
+      "text": "door",
+      "pos": "noun",
+      "gloss": "you open it to enter a room",
+      "meanings": {
+        "hi": "दरवाज़ा"
+      },
+      "examples": [
+        {
+          "text": "Please close the door.",
+          "meanings": {
+            "hi": "कृपया दरवाज़ा बंद कीजिए।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "objects.v.window",
+      "type": "word",
+      "text": "window",
+      "pos": "noun",
+      "gloss": "an opening in a wall with glass",
+      "meanings": {
+        "hi": "खिड़की"
+      },
+      "examples": [
+        {
+          "text": "Open the window, it is hot.",
+          "meanings": {
+            "hi": "खिड़की खोलिए, गर्मी है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "objects.v.room",
+      "type": "word",
+      "text": "room",
+      "pos": "noun",
+      "gloss": "a space inside a building",
+      "meanings": {
+        "hi": "कमरा"
+      },
+      "examples": [
+        {
+          "text": "I share a room with my cousin.",
+          "meanings": {
+            "hi": "मैं अपने कज़िन के साथ कमरा बाँटता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "objects.v.kitchen",
+      "type": "word",
+      "text": "kitchen",
+      "pos": "noun",
+      "gloss": "the room where food is cooked",
+      "meanings": {
+        "hi": "रसोई"
+      },
+      "examples": [
+        {
+          "text": "The gas cylinder is in the kitchen.",
+          "meanings": {
+            "hi": "गैस सिलेंडर रसोई में है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "objects.v.fan",
+      "type": "word",
+      "text": "fan",
+      "pos": "noun",
+      "gloss": "a machine that moves air to cool you",
+      "meanings": {
+        "hi": "पंखा"
+      },
+      "examples": [
+        {
+          "text": "The fan is not working.",
+          "meanings": {
+            "hi": "पंखा काम नहीं कर रहा।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "objects.v.umbrella",
+      "type": "word",
+      "text": "umbrella",
+      "pos": "noun",
+      "gloss": "you hold it over your head in rain",
+      "meanings": {
+        "hi": "छाता"
+      },
+      "examples": [
+        {
+          "text": "Take an umbrella. It is raining.",
+          "meanings": {
+            "hi": "छाता ले लीजिए। बारिश हो रही है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "objects.v.market",
+      "type": "word",
+      "text": "market",
+      "pos": "noun",
+      "gloss": "a place where people buy and sell things",
+      "meanings": {
+        "hi": "बाज़ार / मंडी"
+      },
+      "examples": [
+        {
+          "text": "The vegetable market is near my house.",
+          "meanings": {
+            "hi": "सब्ज़ी मंडी मेरे घर के पास है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "objects.v.under",
+      "type": "word",
+      "text": "under",
+      "pos": "preposition",
+      "gloss": "lower than something, below it",
+      "meanings": {
+        "hi": "के नीचे"
+      },
+      "examples": [
+        {
+          "text": "The cat is under the table.",
+          "meanings": {
+            "hi": "बिल्ली मेज़ के नीचे है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "objects.v.have",
+      "type": "word",
+      "text": "have",
+      "pos": "verb",
+      "gloss": "to own something or hold it",
+      "meanings": {
+        "hi": "के पास होना"
+      },
+      "examples": [
+        {
+          "text": "I have a new phone.",
+          "meanings": {
+            "hi": "मेरे पास एक नया फ़ोन है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "objects.v.this",
+      "type": "word",
+      "text": "this",
+      "pos": "pronoun",
+      "gloss": "the thing that is near you",
+      "meanings": {
+        "hi": "यह (पास की चीज़)"
+      },
+      "examples": [
+        {
+          "text": "This is my phone.",
+          "meanings": {
+            "hi": "यह मेरा फ़ोन है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true,
+      "soundTags": [
+        "th"
+      ]
+    },
+    {
+      "id": "objects.v.that",
+      "type": "word",
+      "text": "that",
+      "pos": "pronoun",
+      "gloss": "the thing that is far from you",
+      "meanings": {
+        "hi": "वह (दूर की चीज़)"
+      },
+      "examples": [
+        {
+          "text": "That is a big temple.",
+          "meanings": {
+            "hi": "वह एक बड़ा मंदिर है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true,
+      "soundTags": [
+        "th"
+      ]
+    },
+    {
+      "id": "objects.v.these",
+      "type": "word",
+      "text": "these",
+      "pos": "pronoun",
+      "gloss": "the things that are near you",
+      "meanings": {
+        "hi": "ये (पास की चीज़ें)"
+      },
+      "examples": [
+        {
+          "text": "These are my keys.",
+          "meanings": {
+            "hi": "ये मेरी चाबियाँ हैं।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true,
+      "soundTags": [
+        "th"
+      ]
+    },
+    {
+      "id": "objects.v.those",
+      "type": "word",
+      "text": "those",
+      "pos": "pronoun",
+      "gloss": "the things that are far from you",
+      "meanings": {
+        "hi": "वे (दूर की चीज़ें)"
+      },
+      "examples": [
+        {
+          "text": "Those are your shoes.",
+          "meanings": {
+            "hi": "वे आपके जूते हैं।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true,
+      "soundTags": [
+        "th"
+      ]
+    },
+    {
+      "id": "objects.f.what_is_this",
+      "type": "phrase",
+      "text": "What is this?",
+      "pos": "phrase",
+      "gloss": "asks the name of a thing near you",
+      "meanings": {
+        "hi": "यह क्या है?"
+      },
+      "examples": [
+        {
+          "text": "What is this? It is a charger.",
+          "meanings": {
+            "hi": "यह क्या है? यह चार्जर है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "objects.f.its_a",
+      "type": "phrase",
+      "text": "It's a ...",
+      "pos": "phrase",
+      "gloss": "tells what a thing is",
+      "meanings": {
+        "hi": "यह एक ... है।"
+      },
+      "examples": [
+        {
+          "text": "It's a key. It is for the front door.",
+          "meanings": {
+            "hi": "यह एक चाबी है। यह सामने के दरवाज़े की है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "objects.f.is_this_yours",
+      "type": "phrase",
+      "text": "Is this yours?",
+      "pos": "phrase",
+      "gloss": "asks if a thing belongs to someone",
+      "meanings": {
+        "hi": "क्या यह आपका है?"
+      },
+      "examples": [
+        {
+          "text": "Excuse me, is this yours?",
+          "meanings": {
+            "hi": "माफ़ कीजिए, क्या यह आपका है?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "objects.f.do_you_have",
+      "type": "phrase",
+      "text": "Do you have a ...?",
+      "pos": "phrase",
+      "gloss": "asks if someone has something",
+      "meanings": {
+        "hi": "क्या आपके पास ... है?"
+      },
+      "examples": [
+        {
+          "text": "Do you have a pen?",
+          "meanings": {
+            "hi": "क्या आपके पास पेन है?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "objects.f.i_dont_have",
+      "type": "phrase",
+      "text": "I don't have ...",
+      "pos": "phrase",
+      "gloss": "says you do not own something",
+      "meanings": {
+        "hi": "मेरे पास ... नहीं है।"
+      },
+      "examples": [
+        {
+          "text": "I don't have a charger with me.",
+          "meanings": {
+            "hi": "मेरे पास चार्जर नहीं है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "objects.f.there_is",
+      "type": "phrase",
+      "text": "There is a ... here.",
+      "pos": "phrase",
+      "gloss": "says one thing is in a place",
+      "meanings": {
+        "hi": "यहाँ एक ... है।"
+      },
+      "examples": [
+        {
+          "text": "There is a fan in the room.",
+          "meanings": {
+            "hi": "कमरे में एक पंखा है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "objects.f.there_are",
+      "type": "phrase",
+      "text": "There are two ...",
+      "pos": "phrase",
+      "gloss": "says many things are in a place",
+      "meanings": {
+        "hi": "यहाँ दो/कई ... हैं।"
+      },
+      "examples": [
+        {
+          "text": "There are two beds in the room.",
+          "meanings": {
+            "hi": "कमरे में दो बिस्तर हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "objects.f.next_to",
+      "type": "phrase",
+      "text": "next to",
+      "pos": "phrase",
+      "gloss": "close beside something",
+      "meanings": {
+        "hi": "के बग़ल में / के पास"
+      },
+      "examples": [
+        {
+          "text": "The shop is next to the bank.",
+          "meanings": {
+            "hi": "दुकान बैंक के बग़ल में है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "objects.f.in_front_of",
+      "type": "phrase",
+      "text": "in front of",
+      "pos": "phrase",
+      "gloss": "before something, facing it",
+      "meanings": {
+        "hi": "के सामने"
+      },
+      "examples": [
+        {
+          "text": "My bike is in front of the gate.",
+          "meanings": {
+            "hi": "मेरी बाइक गेट के सामने खड़ी है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "objects.f.i_lost_my",
+      "type": "phrase",
+      "text": "I lost my ...",
+      "pos": "phrase",
+      "gloss": "says you cannot find your own thing",
+      "meanings": {
+        "hi": "मेरा ... खो गया है।"
+      },
+      "examples": [
+        {
+          "text": "I lost my wallet on the bus.",
+          "meanings": {
+            "hi": "मेरा बटुआ बस में खो गया।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    }
+  ],
+  "patterns": [
+    {
+      "id": "objects.p.this_that",
+      "title": {
+        "en": "This / That / These / Those",
+        "hi": "This / That / These / Those"
+      },
+      "formula": "This/That + is + one thing  |  These/Those + are + many things",
+      "explain": {
+        "en": "Use this and these for things near you. Use that and those for things far from you. This and that go with 'is'; these and those go with 'are'.",
+        "hi": "पास की चीज़ों के लिए this/these और दूर की चीज़ों के लिए that/those। this और that के साथ 'is'; these और those के साथ 'are'।"
+      },
+      "examples": [
+        {
+          "text": "This is my bag.",
+          "meanings": {
+            "hi": "यह मेरा बैग है।"
+          }
+        },
+        {
+          "text": "That is a big shop.",
+          "meanings": {
+            "hi": "वह एक बड़ी दुकान है।"
+          }
+        },
+        {
+          "text": "These are my keys.",
+          "meanings": {
+            "hi": "ये मेरी चाबियाँ हैं।"
+          }
+        },
+        {
+          "text": "Those are your shoes.",
+          "meanings": {
+            "hi": "वे आपके जूते हैं।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.be_verb",
+        "gram.plural_s"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "This are my keys.",
+          "right": "These are my keys."
+        },
+        {
+          "wrong": "That are a big shop.",
+          "right": "That is a big shop."
+        }
+      ]
+    },
+    {
+      "id": "objects.p.a_an_plural",
+      "title": {
+        "en": "a / an and plural -s",
+        "hi": "a / an और बहुवचन -s"
+      },
+      "formula": "a/an + one thing  |  number + thing-s",
+      "explain": {
+        "en": "Use 'a' or 'an' for one thing. For two or more, add -s: one key, two keys. Use 'an' before a vowel sound: an umbrella.",
+        "hi": "एक चीज़ के लिए 'a' या 'an'। दो या ज़्यादा के लिए -s लगाइए: one key, two keys। स्वर की आवाज़ से पहले 'an': an umbrella।"
+      },
+      "examples": [
+        {
+          "text": "I have a bottle.",
+          "meanings": {
+            "hi": "मेरे पास एक बोतल है।"
+          }
+        },
+        {
+          "text": "She has an umbrella.",
+          "meanings": {
+            "hi": "उसके पास एक छाता है।"
+          }
+        },
+        {
+          "text": "There are three chairs here.",
+          "meanings": {
+            "hi": "यहाँ तीन कुर्सियाँ हैं।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.articles",
+        "gram.plural_s"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I have two bottle.",
+          "right": "I have two bottles."
+        },
+        {
+          "wrong": "She has a umbrella.",
+          "right": "She has an umbrella."
+        }
+      ]
+    },
+    {
+      "id": "objects.p.have_dont",
+      "title": {
+        "en": "I have / I don't have / Do you have?",
+        "hi": "I have / I don't have / Do you have?"
+      },
+      "formula": "I have + thing  |  I don't have + thing  |  Do you have + thing?",
+      "explain": {
+        "en": "Use 'have' to say what you own. Make it negative with 'don't have'. Ask with 'Do you have ...?'. Do not add 'am' before have.",
+        "hi": "जो आपके पास है उसके लिए 'have'। नकारात्मक वाक्य में 'don't have'। पूछने के लिए 'Do you have ...?'। have से पहले 'am' न लगाएँ।"
+      },
+      "examples": [
+        {
+          "text": "I have a charger.",
+          "meanings": {
+            "hi": "मेरे पास चार्जर है।"
+          }
+        },
+        {
+          "text": "I don't have a pen.",
+          "meanings": {
+            "hi": "मेरे पास पेन नहीं है।"
+          }
+        },
+        {
+          "text": "Do you have a bottle of water?",
+          "meanings": {
+            "hi": "क्या आपके पास पानी की बोतल है?"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.be_verb",
+        "gram.question_form"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I am have a phone.",
+          "right": "I have a phone."
+        },
+        {
+          "wrong": "I no have a charger.",
+          "right": "I don't have a charger."
+        }
+      ]
+    },
+    {
+      "id": "objects.p.there_is_are",
+      "title": {
+        "en": "There is / There are + place",
+        "hi": "There is / There are + जगह"
+      },
+      "formula": "There is + one thing + place  |  There are + many things + place",
+      "explain": {
+        "en": "Use 'There is' for one thing and 'There are' for many. Then say where: on the table, in the room, under the bed, next to the door.",
+        "hi": "एक चीज़ के लिए 'There is' और कई के लिए 'There are'। फिर जगह बताइए: on the table, in the room, under the bed, next to the door।"
+      },
+      "examples": [
+        {
+          "text": "There is a fan in the room.",
+          "meanings": {
+            "hi": "कमरे में एक पंखा है।"
+          }
+        },
+        {
+          "text": "There are two bottles on the table.",
+          "meanings": {
+            "hi": "मेज़ पर दो बोतलें हैं।"
+          }
+        },
+        {
+          "text": "There is a shop next to the bank.",
+          "meanings": {
+            "hi": "बैंक के बग़ल में एक दुकान है।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.be_verb",
+        "gram.prepositions"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "There is two chairs.",
+          "right": "There are two chairs."
+        },
+        {
+          "wrong": "There are a fan in the kitchen.",
+          "right": "There is a fan in the kitchen."
+        }
+      ]
+    }
+  ],
+  "listening": [
+    {
+      "id": "objects.l.lost_and_found",
+      "title": {
+        "en": "At the lost and found",
+        "hi": "खोया-पाया काउंटर पर"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Lost and found. How can I help you?"
+        },
+        {
+          "speaker": "B",
+          "text": "I lost my bag at the bus stand."
+        },
+        {
+          "speaker": "A",
+          "text": "What colour is it?"
+        },
+        {
+          "speaker": "B",
+          "text": "It is black. There is a bottle in it."
+        },
+        {
+          "speaker": "A",
+          "text": "Is this your bag?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes! That's my bag. Thank you so much."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "objects.l.lost_and_found.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "What did the man lose?"
+          },
+          "options": [
+            "A bag",
+            "A phone",
+            "An umbrella"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "objects.l.lost_and_found.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What is inside the bag?"
+          },
+          "options": [
+            "A bottle",
+            "A phone",
+            "Keys"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "objects.l.room_for_rent",
+      "title": {
+        "en": "A room for rent",
+        "hi": "किराए का कमरा"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "This is the room. There is a bed next to the window."
+        },
+        {
+          "speaker": "B",
+          "text": "Is there a table?"
+        },
+        {
+          "speaker": "A",
+          "text": "Yes, there is a table and two chairs."
+        },
+        {
+          "speaker": "B",
+          "text": "Is there a fan?"
+        },
+        {
+          "speaker": "A",
+          "text": "Yes, there is a fan. But there is no kitchen in the room."
+        },
+        {
+          "speaker": "B",
+          "text": "Where is the kitchen?"
+        },
+        {
+          "speaker": "A",
+          "text": "It is downstairs."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "objects.l.room_for_rent.q1",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "Where is the bed?"
+          },
+          "options": [
+            "Next to the window",
+            "Under the window",
+            "Next to the door"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "objects.l.room_for_rent.q2",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What is NOT in the room?"
+          },
+          "options": [
+            "A fan",
+            "A kitchen",
+            "A table"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "objects.l.stationery_shop",
+      "title": {
+        "en": "At a stationery shop",
+        "hi": "स्टेशनरी की दुकान पर"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Excuse me, what is this?"
+        },
+        {
+          "speaker": "B",
+          "text": "It is a notebook."
+        },
+        {
+          "speaker": "A",
+          "text": "And what is that, on the top shelf?"
+        },
+        {
+          "speaker": "B",
+          "text": "That is a box of pens."
+        },
+        {
+          "speaker": "A",
+          "text": "How much are these pens?"
+        },
+        {
+          "speaker": "B",
+          "text": "They are fifteen rupees each."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "objects.l.stationery_shop.q1",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What is \"this\"?"
+          },
+          "options": [
+            "A notebook",
+            "A box of pens",
+            "A bag"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "objects.l.stationery_shop.q2",
+          "type": "tf",
+          "tier": "stretch",
+          "prompt": {
+            "en": "The pens cost fifty rupees each."
+          },
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "objects.l.where_is_my_phone",
+      "title": {
+        "en": "Where is my phone?",
+        "hi": "मेरा फ़ोन कहाँ है?"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Where is my phone?"
+        },
+        {
+          "speaker": "B",
+          "text": "Is it on the bed?"
+        },
+        {
+          "speaker": "A",
+          "text": "No, it is not there."
+        },
+        {
+          "speaker": "B",
+          "text": "Look. It is under the chair."
+        },
+        {
+          "speaker": "A",
+          "text": "Oh yes! Thank you. Do you have a charger?"
+        },
+        {
+          "speaker": "B",
+          "text": "No, I don't have one."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "objects.l.where_is_my_phone.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Where is the phone?"
+          },
+          "options": [
+            "Under the chair",
+            "On the bed",
+            "In the bag"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "objects.l.where_is_my_phone.q2",
+          "type": "tf",
+          "tier": "core",
+          "prompt": {
+            "en": "The flatmate has a charger."
+          },
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 1
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "objects.s.near_things",
+      "tier": "support",
+      "prompt": {
+        "en": "Name three things near you. Say \"This is a ...\" for each one.",
+        "hi": "अपने पास की तीन चीज़ों के नाम बताइए। हर एक के लिए \"This is a ...\" कहिए।"
+      },
+      "frames": [
+        "This is a ___.",
+        "This is an ___."
+      ],
+      "targetItemIds": [
+        "objects.v.this",
+        "objects.v.phone",
+        "objects.v.bottle",
+        "objects.v.bag"
+      ],
+      "targetPatternIds": [
+        "objects.p.this_that",
+        "objects.p.a_an_plural"
+      ],
+      "expectedTurns": 3,
+      "pronunciationFocus": {
+        "soundTag": "th",
+        "words": [
+          "this",
+          "that"
+        ]
+      }
+    },
+    {
+      "id": "objects.s.far_things",
+      "tier": "support",
+      "prompt": {
+        "en": "Name two things far from you with \"That is a ...\". Then say two things you have with \"I have a ...\".",
+        "hi": "अपने से दूर की दो चीज़ों के लिए \"That is a ...\" कहिए। फिर अपनी दो चीज़ों के लिए \"I have a ...\" कहिए।"
+      },
+      "frames": [
+        "That is a ___.",
+        "I have a ___."
+      ],
+      "targetItemIds": [
+        "objects.v.that",
+        "objects.v.have",
+        "objects.v.door",
+        "objects.v.window"
+      ],
+      "targetPatternIds": [
+        "objects.p.this_that",
+        "objects.p.have_dont"
+      ],
+      "expectedTurns": 3,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "objects.s.my_room",
+      "tier": "core",
+      "prompt": {
+        "en": "Describe your room or your house. Say what there is and where it is. Use on, under and next to.",
+        "hi": "अपना कमरा या घर बताइए। क्या-क्या है और कहाँ है। on, under और next to का इस्तेमाल कीजिए।"
+      },
+      "targetItemIds": [
+        "objects.v.room",
+        "objects.v.bed",
+        "objects.v.table",
+        "objects.f.next_to",
+        "objects.v.under"
+      ],
+      "targetPatternIds": [
+        "objects.p.there_is_are"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "objects.s.do_you_have_three",
+      "tier": "core",
+      "prompt": {
+        "en": "Ask me if I have a pen, a charger and a bottle. Then answer the same three questions about you.",
+        "hi": "मुझसे पूछिए कि क्या मेरे पास पेन, चार्जर और बोतल है। फिर इन्हीं तीन सवालों के अपने जवाब दीजिए।"
+      },
+      "targetItemIds": [
+        "objects.f.do_you_have",
+        "objects.f.i_dont_have",
+        "objects.v.bottle"
+      ],
+      "targetPatternIds": [
+        "objects.p.have_dont"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "objects.s.my_bag",
+      "tier": "stretch",
+      "prompt": {
+        "en": "Tell me what is in your bag. Say what you have and what you don't have. Use 'There are' for more than one thing.",
+        "hi": "बताइए कि आपके बैग में क्या है। क्या है और क्या नहीं है। एक से ज़्यादा चीज़ों के लिए \"There are\" इस्तेमाल कीजिए।"
+      },
+      "targetItemIds": [
+        "objects.v.bag",
+        "objects.v.wallet",
+        "objects.v.key",
+        "objects.f.i_dont_have"
+      ],
+      "targetPatternIds": [
+        "objects.p.have_dont",
+        "objects.p.there_is_are",
+        "objects.p.a_an_plural"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "objects.s.report_lost",
+      "tier": "stretch",
+      "prompt": {
+        "en": "You lost something at a railway station. Tell the officer what it is, what colour it is and where you lost it.",
+        "hi": "रेलवे स्टेशन पर आपकी कोई चीज़ खो गई है। अधिकारी को बताइए कि वह क्या है, किस रंग की है और कहाँ खोई।"
+      },
+      "targetItemIds": [
+        "objects.f.i_lost_my",
+        "objects.v.wallet",
+        "objects.v.bag",
+        "objects.f.in_front_of"
+      ],
+      "targetPatternIds": [
+        "objects.p.have_dont",
+        "objects.p.this_that"
+      ],
+      "expectedTurns": 6,
+      "pronunciationFocus": null
+    }
+  ],
+  "roleplays": [
+    {
+      "id": "objects.r.lost_wallet",
+      "title": {
+        "en": "Lost and found counter",
+        "hi": "खोया-पाया काउंटर"
+      },
+      "aiRole": "a lost-and-found clerk",
+      "learnerRole": "you",
+      "situation": {
+        "en": "You left your bag on a bus. You go to the lost-and-found counter and describe it.",
+        "hi": "आप बस में अपना बैग भूल गए। आप खोया-पाया काउंटर पर जाकर उसका वर्णन करते हैं।"
+      },
+      "goalTags": [
+        "daily",
+        "travel"
+      ],
+      "openingLine": "Lost and found. How can I help you?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 5
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 6,
+          "twist": {
+            "en": "The clerk shows two similar bags and you must say which one is yours and why."
+          }
+        }
+      },
+      "objectives": [
+        "say what you lost",
+        "describe it in one or two words",
+        "say what is inside",
+        "say thank you"
+      ]
+    },
+    {
+      "id": "objects.r.room_rent",
+      "title": {
+        "en": "Looking at a room for rent",
+        "hi": "किराए का कमरा देखना"
+      },
+      "aiRole": "a landlord",
+      "learnerRole": "you",
+      "situation": {
+        "en": "You visit a room for rent. You ask what there is in the room and where things are.",
+        "hi": "आप किराए का कमरा देखने जाते हैं। आप पूछते हैं कि कमरे में क्या-क्या है और चीज़ें कहाँ हैं।"
+      },
+      "goalTags": [
+        "daily",
+        "study"
+      ],
+      "openingLine": "Hello! Please come in. This is the room.",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 5
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 6,
+          "twist": {
+            "en": "The landlord says there is no fan in this room and shows you another room."
+          }
+        }
+      },
+      "objectives": [
+        "ask if there is a table, a fan or a bed",
+        "say what you like",
+        "ask where the kitchen is",
+        "say thank you"
+      ]
+    },
+    {
+      "id": "objects.r.flatmate_search",
+      "title": {
+        "en": "Helping a flatmate find things",
+        "hi": "फ्लैटमेट की चीज़ें ढूँढना"
+      },
+      "aiRole": "a flatmate",
+      "learnerRole": "you",
+      "situation": {
+        "en": "Your flatmate is in a hurry and cannot find his things. You tell him where each thing is.",
+        "hi": "आपका फ्लैटमेट जल्दी में है और अपनी चीज़ें नहीं ढूँढ पा रहा। आप उसे बताते हैं कि हर चीज़ कहाँ है।"
+      },
+      "goalTags": [
+        "daily"
+      ],
+      "openingLine": "Help! I cannot find my key and my wallet. Where are they?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 5
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 6,
+          "twist": {
+            "en": "He still cannot see the key, so you explain again with \"next to\" and \"under\"."
+          }
+        }
+      },
+      "objectives": [
+        "say where the key is",
+        "say where the wallet is",
+        "use on, under or next to",
+        "ask what else he needs"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "objects.x.voc-sup1",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "objects.v.phone",
+        "objects.v.bag",
+        "objects.v.key",
+        "objects.v.wallet",
+        "objects.v.bottle"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "phone",
+          "right": "फ़ोन"
+        },
+        {
+          "left": "bag",
+          "right": "बैग / थैला"
+        },
+        {
+          "left": "key",
+          "right": "चाबी"
+        },
+        {
+          "left": "wallet",
+          "right": "बटुआ / पर्स"
+        },
+        {
+          "left": "bottle",
+          "right": "बोतल"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "objects.x.voc-sup2",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "objects.v.table",
+        "objects.v.chair",
+        "objects.v.bed",
+        "objects.v.door",
+        "objects.v.window"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "table",
+          "right": "मेज़"
+        },
+        {
+          "left": "chair",
+          "right": "कुर्सी"
+        },
+        {
+          "left": "bed",
+          "right": "बिस्तर / पलंग"
+        },
+        {
+          "left": "door",
+          "right": "दरवाज़ा"
+        },
+        {
+          "left": "window",
+          "right": "खिड़की"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "objects.x.voc-sup3",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "objects.v.room",
+        "objects.v.kitchen",
+        "objects.v.fan",
+        "objects.v.umbrella",
+        "objects.v.market"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "room",
+          "right": "कमरा"
+        },
+        {
+          "left": "kitchen",
+          "right": "रसोई"
+        },
+        {
+          "left": "fan",
+          "right": "पंखा"
+        },
+        {
+          "left": "umbrella",
+          "right": "छाता"
+        },
+        {
+          "left": "market",
+          "right": "बाज़ार / मंडी"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "objects.x.voc-sup4",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "objects.v.under",
+        "objects.v.have",
+        "objects.v.this",
+        "objects.v.that",
+        "objects.v.these"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "under",
+          "right": "के नीचे"
+        },
+        {
+          "left": "have",
+          "right": "के पास होना"
+        },
+        {
+          "left": "this",
+          "right": "यह (पास की चीज़)"
+        },
+        {
+          "left": "that",
+          "right": "वह (दूर की चीज़)"
+        },
+        {
+          "left": "these",
+          "right": "ये (पास की चीज़ें)"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "objects.x.voc-sup5",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "objects.v.those",
+        "objects.f.what_is_this",
+        "objects.f.its_a",
+        "objects.f.is_this_yours",
+        "objects.f.do_you_have"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "those",
+          "right": "वे (दूर की चीज़ें)"
+        },
+        {
+          "left": "What is this?",
+          "right": "यह क्या है?"
+        },
+        {
+          "left": "It's a ...",
+          "right": "यह एक ... है।"
+        },
+        {
+          "left": "Is this yours?",
+          "right": "क्या यह आपका है?"
+        },
+        {
+          "left": "Do you have a ...?",
+          "right": "क्या आपके पास ... है?"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "objects.x.voc-sup6",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "objects.f.i_dont_have",
+        "objects.f.there_is",
+        "objects.f.there_are",
+        "objects.f.next_to",
+        "objects.f.in_front_of"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "I don't have ...",
+          "right": "मेरे पास ... नहीं है।"
+        },
+        {
+          "left": "There is a ... here.",
+          "right": "यहाँ एक ... है।"
+        },
+        {
+          "left": "There are two ...",
+          "right": "यहाँ दो/कई ... हैं।"
+        },
+        {
+          "left": "next to",
+          "right": "के बग़ल में / के पास"
+        },
+        {
+          "left": "in front of",
+          "right": "के सामने"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "objects.x.voc-sup7",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "objects.f.there_is",
+        "objects.f.there_are",
+        "objects.f.next_to",
+        "objects.f.in_front_of",
+        "objects.f.i_lost_my"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "There is a ... here.",
+          "right": "यहाँ एक ... है।"
+        },
+        {
+          "left": "There are two ...",
+          "right": "यहाँ दो/कई ... हैं।"
+        },
+        {
+          "left": "next to",
+          "right": "के बग़ल में / के पास"
+        },
+        {
+          "left": "in front of",
+          "right": "के सामने"
+        },
+        {
+          "left": "I lost my ...",
+          "right": "मेरा ... खो गया है।"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "objects.x.voc-sup8",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "objects.v.bag"
+      ],
+      "prompt": {
+        "en": "What does \"bag\" mean in Hindi?"
+      },
+      "options": [
+        "रसोई",
+        "बाज़ार / मंडी",
+        "बैग / थैला",
+        "बटुआ / पर्स"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"bag\": something you carry things in. Example: Her bag is under the chair."
+      }
+    },
+    {
+      "id": "objects.x.voc-sup9",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "objects.v.door"
+      ],
+      "prompt": {
+        "en": "What does \"door\" mean in Hindi?"
+      },
+      "options": [
+        "रसोई",
+        "बाज़ार / मंडी",
+        "दरवाज़ा",
+        "चाबी"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"door\": you open it to enter a room. Example: Please close the door."
+      }
+    },
+    {
+      "id": "objects.x.voc-sup10",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "objects.v.under"
+      ],
+      "prompt": {
+        "en": "What does \"under\" mean in Hindi?"
+      },
+      "options": [
+        "दरवाज़ा",
+        "रसोई",
+        "के नीचे",
+        "बाज़ार / मंडी"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"under\": lower than something, below it. Example: The cat is under the table."
+      }
+    },
+    {
+      "id": "objects.x.voc-sup11",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "objects.f.its_a"
+      ],
+      "prompt": {
+        "en": "What does \"It's a ...\" mean in Hindi?"
+      },
+      "options": [
+        "यहाँ दो/कई ... हैं।",
+        "मेरा ... खो गया है।",
+        "यह एक ... है।",
+        "क्या आपके पास ... है?"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"It's a ...\": tells what a thing is. Example: It's a key. It is for the front door."
+      }
+    },
+    {
+      "id": "objects.x.pro-sup1",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "objects.v.phone"
+      ],
+      "prompt": {
+        "en": "Say this word clearly. Listen first, then repeat."
+      },
+      "target": "phone",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"phone\"."
+      }
+    },
+    {
+      "id": "objects.x.pro-sup2",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "objects.v.table"
+      ],
+      "prompt": {
+        "en": "Say this word clearly. Listen first, then repeat."
+      },
+      "target": "table",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"table\"."
+      }
+    },
+    {
+      "id": "objects.x.pro-sup3",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "objects.v.room"
+      ],
+      "prompt": {
+        "en": "Say this word clearly. Listen first, then repeat."
+      },
+      "target": "room",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"room\"."
+      }
+    },
+    {
+      "id": "objects.x.pro-sup4",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "objects.v.under"
+      ],
+      "prompt": {
+        "en": "Say this word clearly. Listen first, then repeat."
+      },
+      "target": "under",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"under\"."
+      }
+    },
+    {
+      "id": "objects.x.pro-sup5",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "objects.v.those"
+      ],
+      "prompt": {
+        "en": "Say this word clearly. Listen first, then repeat."
+      },
+      "target": "those",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"those\"."
+      }
+    },
+    {
+      "id": "objects.x.pro-sup6",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "objects.f.i_dont_have"
+      ],
+      "prompt": {
+        "en": "Say this phrase slowly and clearly."
+      },
+      "target": "I don't have ...",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"I don't have ...\"."
+      }
+    },
+    {
+      "id": "objects.x.lis-sup1",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "objects.v.phone"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "phone",
+      "options": [
+        "phone",
+        "bag",
+        "bottle",
+        "bed"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "You should hear: \"phone\"."
+      }
+    },
+    {
+      "id": "objects.x.lis-sup2",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "objects.v.table"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "table",
+      "options": [
+        "table",
+        "bottle",
+        "door",
+        "kitchen"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "You should hear: \"table\"."
+      }
+    },
+    {
+      "id": "objects.x.lis-sup3",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "objects.v.room"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "room",
+      "options": [
+        "window",
+        "umbrella",
+        "bag",
+        "room"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "You should hear: \"room\"."
+      }
+    },
+    {
+      "id": "objects.x.lis-sup4",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "objects.v.under"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "under",
+      "options": [
+        "There are two ...",
+        "I lost my ...",
+        "under",
+        "key"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "You should hear: \"under\"."
+      }
+    },
+    {
+      "id": "objects.x.lis-sup5",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "objects.v.those"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "those",
+      "options": [
+        "these",
+        "What is this?",
+        "Do you have a ...?",
+        "those"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "You should hear: \"those\"."
+      }
+    },
+    {
+      "id": "objects.x.lis-sup6",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "objects.f.i_dont_have"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "I don't have ...",
+      "options": [
+        "I lost my ...",
+        "Is this yours?",
+        "I don't have ...",
+        "There are two ..."
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "You should hear: \"I don't have \"."
+      }
+    },
+    {
+      "id": "objects.x.voc-cor1",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "objects.v.phone",
+        "objects.v.bag",
+        "objects.v.key",
+        "objects.v.wallet",
+        "objects.v.bottle"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "phone",
+          "right": "a device for calls and messages"
+        },
+        {
+          "left": "bag",
+          "right": "something you carry things in"
+        },
+        {
+          "left": "key",
+          "right": "a small metal thing that opens a lock"
+        },
+        {
+          "left": "wallet",
+          "right": "a small case for money and cards"
+        },
+        {
+          "left": "bottle",
+          "right": "a container for water or other drinks"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "objects.x.voc-cor2",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "objects.v.table",
+        "objects.v.chair",
+        "objects.v.bed",
+        "objects.v.door",
+        "objects.v.window"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "table",
+          "right": "a flat piece of furniture on legs"
+        },
+        {
+          "left": "chair",
+          "right": "a seat for one person"
+        },
+        {
+          "left": "bed",
+          "right": "a place to sleep"
+        },
+        {
+          "left": "door",
+          "right": "you open it to enter a room"
+        },
+        {
+          "left": "window",
+          "right": "an opening in a wall with glass"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "objects.x.voc-cor3",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "objects.v.room",
+        "objects.v.kitchen",
+        "objects.v.fan",
+        "objects.v.umbrella",
+        "objects.v.market"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "room",
+          "right": "a space inside a building"
+        },
+        {
+          "left": "kitchen",
+          "right": "the room where food is cooked"
+        },
+        {
+          "left": "fan",
+          "right": "a machine that moves air to cool you"
+        },
+        {
+          "left": "umbrella",
+          "right": "you hold it over your head in rain"
+        },
+        {
+          "left": "market",
+          "right": "a place where people buy and sell things"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "objects.x.voc-cor4",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "objects.v.under",
+        "objects.v.have",
+        "objects.v.this",
+        "objects.v.that",
+        "objects.v.these"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "under",
+          "right": "lower than something, below it"
+        },
+        {
+          "left": "have",
+          "right": "to own something or hold it"
+        },
+        {
+          "left": "this",
+          "right": "the thing that is near you"
+        },
+        {
+          "left": "that",
+          "right": "the thing that is far from you"
+        },
+        {
+          "left": "these",
+          "right": "the things that are near you"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "objects.x.voc-cor5",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "objects.v.those",
+        "objects.f.what_is_this",
+        "objects.f.its_a",
+        "objects.f.is_this_yours",
+        "objects.f.do_you_have"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "those",
+          "right": "the things that are far from you"
+        },
+        {
+          "left": "What is this?",
+          "right": "asks the name of a thing near you"
+        },
+        {
+          "left": "It's a ...",
+          "right": "tells what a thing is"
+        },
+        {
+          "left": "Is this yours?",
+          "right": "asks if a thing belongs to someone"
+        },
+        {
+          "left": "Do you have a ...?",
+          "right": "asks if someone has something"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "objects.x.voc-cor6",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "objects.f.i_dont_have",
+        "objects.f.there_is",
+        "objects.f.there_are",
+        "objects.f.next_to",
+        "objects.f.in_front_of"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "I don't have ...",
+          "right": "says you do not own something"
+        },
+        {
+          "left": "There is a ... here.",
+          "right": "says one thing is in a place"
+        },
+        {
+          "left": "There are two ...",
+          "right": "says many things are in a place"
+        },
+        {
+          "left": "next to",
+          "right": "close beside something"
+        },
+        {
+          "left": "in front of",
+          "right": "before something, facing it"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "objects.x.voc-cor7",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "objects.f.there_is",
+        "objects.f.there_are",
+        "objects.f.next_to",
+        "objects.f.in_front_of",
+        "objects.f.i_lost_my"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "There is a ... here.",
+          "right": "says one thing is in a place"
+        },
+        {
+          "left": "There are two ...",
+          "right": "says many things are in a place"
+        },
+        {
+          "left": "next to",
+          "right": "close beside something"
+        },
+        {
+          "left": "in front of",
+          "right": "before something, facing it"
+        },
+        {
+          "left": "I lost my ...",
+          "right": "says you cannot find your own thing"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "objects.x.voc-cor8",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "objects.v.wallet"
+      ],
+      "prompt": {
+        "en": "Which meaning is right for \"wallet\"?"
+      },
+      "options": [
+        "a container for water or other drinks",
+        "a place to sleep",
+        "a space inside a building",
+        "a small case for money and cards"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"wallet\": a small case for money and cards. Example: My wallet is in my bag."
+      }
+    },
+    {
+      "id": "objects.x.voc-cor9",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "objects.v.room"
+      ],
+      "prompt": {
+        "en": "Which meaning is right for \"room\"?"
+      },
+      "options": [
+        "a place to sleep",
+        "a space inside a building",
+        "the room where food is cooked",
+        "a place where people buy and sell things"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"room\": a space inside a building. Example: I share a room with my cousin."
+      }
+    },
+    {
+      "id": "objects.x.voc-cor10",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "objects.v.this"
+      ],
+      "prompt": {
+        "en": "Which meaning is right for \"this\"?"
+      },
+      "options": [
+        "the thing that is near you",
+        "the thing that is far from you",
+        "a machine that moves air to cool you",
+        "lower than something, below it"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"this\": the thing that is near you. Example: This is my phone."
+      }
+    },
+    {
+      "id": "objects.x.voc-cor11",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "objects.f.do_you_have"
+      ],
+      "prompt": {
+        "en": "Which meaning is right for \"Do you have a ...?\"?"
+      },
+      "options": [
+        "before something, facing it",
+        "tells what a thing is",
+        "asks if someone has something",
+        "says one thing is in a place"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"Do you have a ...?\": asks if someone has something. Example: Do you have a pen?"
+      }
+    },
+    {
+      "id": "objects.x.pro-cor1",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "objects.v.wallet"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed."
+      },
+      "target": "My wallet is in my bag.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"wallet\"."
+      }
+    },
+    {
+      "id": "objects.x.pro-cor2",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "objects.v.door"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed."
+      },
+      "target": "Please close the door.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"door\"."
+      }
+    },
+    {
+      "id": "objects.x.pro-cor3",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "objects.v.umbrella"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed."
+      },
+      "target": "Take an umbrella. It is raining.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"umbrella\"."
+      }
+    },
+    {
+      "id": "objects.x.pro-cor4",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "objects.v.that"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed."
+      },
+      "target": "That is a big temple.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"that\"."
+      }
+    },
+    {
+      "id": "objects.x.pro-cor5",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "objects.f.is_this_yours"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed."
+      },
+      "target": "Excuse me, is this yours?",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"Is this yours?\"."
+      }
+    },
+    {
+      "id": "objects.x.pro-cor6",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "objects.f.next_to"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed."
+      },
+      "target": "The shop is next to the bank.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"next to\"."
+      }
+    },
+    {
+      "id": "objects.x.lis-cor1",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "objects.v.key"
+      ],
+      "prompt": {
+        "en": "Listen and pick the sentence you hear."
+      },
+      "audio": "I cannot find my room key.",
+      "options": [
+        "Please bring a bottle of water.",
+        "I cannot find my room key.",
+        "The bed is next to the window.",
+        "I share a room with my cousin."
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "You should hear: \"I cannot find my room key\"."
+      }
+    },
+    {
+      "id": "objects.x.lis-cor2",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "objects.v.bed"
+      ],
+      "prompt": {
+        "en": "Listen and pick the sentence you hear."
+      },
+      "audio": "The bed is next to the window.",
+      "options": [
+        "Please close the door.",
+        "The bed is next to the window.",
+        "The gas cylinder is in the kitchen.",
+        "The vegetable market is near my house."
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "You should hear: \"The bed is next to the window\"."
+      }
+    },
+    {
+      "id": "objects.x.lis-cor3",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "objects.v.fan"
+      ],
+      "prompt": {
+        "en": "Listen and pick the sentence you hear."
+      },
+      "audio": "The fan is not working.",
+      "options": [
+        "Her bag is under the chair.",
+        "Please bring a bottle of water.",
+        "The bed is next to the window.",
+        "The fan is not working."
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "You should hear: \"The fan is not working\"."
+      }
+    },
+    {
+      "id": "objects.x.lis-cor4",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "objects.v.this"
+      ],
+      "prompt": {
+        "en": "Listen and pick the sentence you hear."
+      },
+      "audio": "This is my phone.",
+      "options": [
+        "This is my phone.",
+        "Those are your shoes.",
+        "The gas cylinder is in the kitchen.",
+        "The vegetable market is near my house."
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "You should hear: \"This is my phone\"."
+      }
+    },
+    {
+      "id": "objects.x.lis-cor5",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "objects.f.its_a"
+      ],
+      "prompt": {
+        "en": "Listen and pick the sentence you hear."
+      },
+      "audio": "It's a key. It is for the front door.",
+      "options": [
+        "It's a key. It is for the front door.",
+        "What is this? It is a charger.",
+        "I don't have a charger with me.",
+        "The shop is next to the bank."
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "You should hear: \"It's a key. It is for the front door\"."
+      }
+    },
+    {
+      "id": "objects.x.lis-cor6",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "objects.f.there_are"
+      ],
+      "prompt": {
+        "en": "Listen and pick the sentence you hear."
+      },
+      "audio": "There are two beds in the room.",
+      "options": [
+        "I lost my wallet on the bus.",
+        "There are two beds in the room.",
+        "Excuse me, is this yours?",
+        "There is a fan in the room."
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "You should hear: \"There are two beds in the room\"."
+      }
+    },
+    {
+      "id": "objects.x.voc-str1",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "objects.v.phone",
+        "objects.v.bag",
+        "objects.v.key",
+        "objects.v.wallet",
+        "objects.v.bottle"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the right English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "फ़ोन",
+          "right": "phone"
+        },
+        {
+          "left": "बैग / थैला",
+          "right": "bag"
+        },
+        {
+          "left": "चाबी",
+          "right": "key"
+        },
+        {
+          "left": "बटुआ / पर्स",
+          "right": "wallet"
+        },
+        {
+          "left": "बोतल",
+          "right": "bottle"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "objects.x.voc-str2",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "objects.v.table",
+        "objects.v.chair",
+        "objects.v.bed",
+        "objects.v.door",
+        "objects.v.window"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the right English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "मेज़",
+          "right": "table"
+        },
+        {
+          "left": "कुर्सी",
+          "right": "chair"
+        },
+        {
+          "left": "बिस्तर / पलंग",
+          "right": "bed"
+        },
+        {
+          "left": "दरवाज़ा",
+          "right": "door"
+        },
+        {
+          "left": "खिड़की",
+          "right": "window"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "objects.x.voc-str3",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "objects.v.room",
+        "objects.v.kitchen",
+        "objects.v.fan",
+        "objects.v.umbrella",
+        "objects.v.market"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the right English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "कमरा",
+          "right": "room"
+        },
+        {
+          "left": "रसोई",
+          "right": "kitchen"
+        },
+        {
+          "left": "पंखा",
+          "right": "fan"
+        },
+        {
+          "left": "छाता",
+          "right": "umbrella"
+        },
+        {
+          "left": "बाज़ार / मंडी",
+          "right": "market"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "objects.x.voc-str4",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "objects.v.under",
+        "objects.v.have",
+        "objects.v.this",
+        "objects.v.that",
+        "objects.v.these"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the right English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "के नीचे",
+          "right": "under"
+        },
+        {
+          "left": "के पास होना",
+          "right": "have"
+        },
+        {
+          "left": "यह (पास की चीज़)",
+          "right": "this"
+        },
+        {
+          "left": "वह (दूर की चीज़)",
+          "right": "that"
+        },
+        {
+          "left": "ये (पास की चीज़ें)",
+          "right": "these"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "objects.x.voc-str5",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "objects.v.those",
+        "objects.f.what_is_this",
+        "objects.f.its_a",
+        "objects.f.is_this_yours",
+        "objects.f.do_you_have"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the right English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "वे (दूर की चीज़ें)",
+          "right": "those"
+        },
+        {
+          "left": "यह क्या है?",
+          "right": "What is this?"
+        },
+        {
+          "left": "यह एक ... है।",
+          "right": "It's a ..."
+        },
+        {
+          "left": "क्या यह आपका है?",
+          "right": "Is this yours?"
+        },
+        {
+          "left": "क्या आपके पास ... है?",
+          "right": "Do you have a ...?"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "objects.x.voc-str6",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "objects.f.i_dont_have",
+        "objects.f.there_is",
+        "objects.f.there_are",
+        "objects.f.next_to",
+        "objects.f.in_front_of"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the right English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "मेरे पास ... नहीं है।",
+          "right": "I don't have ..."
+        },
+        {
+          "left": "यहाँ एक ... है।",
+          "right": "There is a ... here."
+        },
+        {
+          "left": "यहाँ दो/कई ... हैं।",
+          "right": "There are two ..."
+        },
+        {
+          "left": "के बग़ल में / के पास",
+          "right": "next to"
+        },
+        {
+          "left": "के सामने",
+          "right": "in front of"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "objects.x.voc-str7",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "objects.f.there_is",
+        "objects.f.there_are",
+        "objects.f.next_to",
+        "objects.f.in_front_of",
+        "objects.f.i_lost_my"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the right English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "यहाँ एक ... है।",
+          "right": "There is a ... here."
+        },
+        {
+          "left": "यहाँ दो/कई ... हैं।",
+          "right": "There are two ..."
+        },
+        {
+          "left": "के बग़ल में / के पास",
+          "right": "next to"
+        },
+        {
+          "left": "के सामने",
+          "right": "in front of"
+        },
+        {
+          "left": "मेरा ... खो गया है।",
+          "right": "I lost my ..."
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once. Then cover one side and try to remember it."
+      }
+    },
+    {
+      "id": "objects.x.voc-str8",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "objects.v.table"
+      ],
+      "prompt": {
+        "en": "Which word or phrase fits this meaning: a flat piece of furniture on legs?"
+      },
+      "options": [
+        "window",
+        "fan",
+        "table",
+        "phone"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"table\": a flat piece of furniture on legs. Example: The tea is on the table."
+      }
+    },
+    {
+      "id": "objects.x.voc-str9",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "objects.v.fan"
+      ],
+      "prompt": {
+        "en": "Which word or phrase fits this meaning: a machine that moves air to cool you?"
+      },
+      "options": [
+        "wallet",
+        "chair",
+        "window",
+        "fan"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"fan\": a machine that moves air to cool you. Example: The fan is not working."
+      }
+    },
+    {
+      "id": "objects.x.voc-str10",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "objects.v.these"
+      ],
+      "prompt": {
+        "en": "Which word or phrase fits this meaning: the things that are near you?"
+      },
+      "options": [
+        "those",
+        "these",
+        "market",
+        "What is this?"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"these\": the things that are near you. Example: These are my keys."
+      }
+    },
+    {
+      "id": "objects.x.voc-str11",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "objects.f.there_is"
+      ],
+      "prompt": {
+        "en": "Which word or phrase fits this meaning: says one thing is in a place?"
+      },
+      "options": [
+        "next to",
+        "What is this?",
+        "Do you have a ...?",
+        "There is a ... here."
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"There is a ... here.\": says one thing is in a place. Example: There is a fan in the room."
+      }
+    },
+    {
+      "id": "objects.x.pro-str1",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "objects.v.chair"
+      ],
+      "prompt": {
+        "en": "Say both sentences smoothly. Keep your voice steady between them."
+      },
+      "target": "This chair is very old. The bed is next to the window.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"chair\"."
+      }
+    },
+    {
+      "id": "objects.x.pro-str2",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "objects.v.kitchen"
+      ],
+      "prompt": {
+        "en": "Say both sentences smoothly. Keep your voice steady between them."
+      },
+      "target": "The gas cylinder is in the kitchen. I share a room with my cousin.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"kitchen\"."
+      }
+    },
+    {
+      "id": "objects.x.pro-str3",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "objects.v.have"
+      ],
+      "prompt": {
+        "en": "Say both sentences smoothly. Keep your voice steady between them."
+      },
+      "target": "I have a new phone. Take an umbrella. It is raining.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"have\"."
+      }
+    },
+    {
+      "id": "objects.x.pro-str4",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "objects.f.what_is_this"
+      ],
+      "prompt": {
+        "en": "Say both sentences smoothly. Keep your voice steady between them."
+      },
+      "target": "What is this? It is a charger. I have a new phone.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"What is this?\"."
+      }
+    },
+    {
+      "id": "objects.x.pro-str5",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "objects.f.there_is"
+      ],
+      "prompt": {
+        "en": "Say both sentences smoothly. Keep your voice steady between them."
+      },
+      "target": "There is a fan in the room. These are my keys.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"There is a ... here.\"."
+      }
+    },
+    {
+      "id": "objects.x.pro-str6",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "objects.v.phone"
+      ],
+      "prompt": {
+        "en": "Say both sentences smoothly. Keep your voice steady between them."
+      },
+      "target": "My phone is on the bed. It's a key. It is for the front door.",
+      "explain": {
+        "en": "Aim to be clear, not fast. Stress the key word: \"phone\"."
+      }
+    },
+    {
+      "id": "objects.x.lis-str1",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "objects.v.bottle"
+      ],
+      "prompt": {
+        "en": "Listen. Which Hindi sentence has the same meaning?"
+      },
+      "audio": "Please bring a bottle of water.",
+      "options": [
+        "कृपया पानी की एक बोतल लाइए।",
+        "चाय मेज़ पर रखी है।",
+        "कृपया दरवाज़ा बंद कीजिए।",
+        "गैस सिलेंडर रसोई में है।"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker said: Please bring a bottle of water."
+      }
+    },
+    {
+      "id": "objects.x.lis-str2",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "objects.v.window"
+      ],
+      "prompt": {
+        "en": "Listen. Which Hindi sentence has the same meaning?"
+      },
+      "audio": "Open the window, it is hot.",
+      "options": [
+        "खिड़की खोलिए, गर्मी है।",
+        "कृपया पानी की एक बोतल लाइए।",
+        "बिस्तर खिड़की के पास है।",
+        "गैस सिलेंडर रसोई में है।"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker said: Open the window, it is hot."
+      }
+    },
+    {
+      "id": "objects.x.lis-str3",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "objects.v.market"
+      ],
+      "prompt": {
+        "en": "Listen. Which Hindi sentence has the same meaning?"
+      },
+      "audio": "The vegetable market is near my house.",
+      "options": [
+        "सब्ज़ी मंडी मेरे घर के पास है।",
+        "मेरा फ़ोन बिस्तर पर है।",
+        "मेरा बटुआ मेरे बैग में है।",
+        "यह कुर्सी बहुत पुरानी है।"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker said: The vegetable market is near my house."
+      }
+    },
+    {
+      "id": "objects.x.lis-str4",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "objects.v.these"
+      ],
+      "prompt": {
+        "en": "Listen. Which Hindi sentence has the same meaning?"
+      },
+      "audio": "These are my keys.",
+      "options": [
+        "यह मेरा फ़ोन है।",
+        "पंखा काम नहीं कर रहा।",
+        "बिल्ली मेज़ के नीचे है।",
+        "ये मेरी चाबियाँ हैं।"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "The speaker said: These are my keys."
+      }
+    },
+    {
+      "id": "objects.x.lis-str5",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "objects.f.do_you_have"
+      ],
+      "prompt": {
+        "en": "Listen. Which Hindi sentence has the same meaning?"
+      },
+      "audio": "Do you have a pen?",
+      "options": [
+        "कमरे में एक पंखा है।",
+        "मेरी बाइक गेट के सामने खड़ी है।",
+        "क्या आपके पास पेन है?",
+        "यह एक चाबी है। यह सामने के दरवाज़े की है।"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker said: Do you have a pen?"
+      }
+    },
+    {
+      "id": "objects.x.lis-str6",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "objects.f.in_front_of"
+      ],
+      "prompt": {
+        "en": "Listen. Which Hindi sentence has the same meaning?"
+      },
+      "audio": "My bike is in front of the gate.",
+      "options": [
+        "दुकान बैंक के बग़ल में है।",
+        "मेरी बाइक गेट के सामने खड़ी है।",
+        "यह एक चाबी है। यह सामने के दरवाज़े की है।",
+        "मेरे पास चार्जर नहीं है।"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker said: My bike is in front of the gate."
+      }
+    },
+    {
+      "id": "objects.x.gra-sup1",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "objects.v.bag",
+        "objects.v.this"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "is",
+        "bag.",
+        "This",
+        "my"
+      ],
+      "answer": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "explain": {
+        "en": "Correct order: This is my bag."
+      }
+    },
+    {
+      "id": "objects.x.gra-sup2",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "objects.v.umbrella"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "an",
+        "has",
+        "She",
+        "umbrella."
+      ],
+      "answer": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "explain": {
+        "en": "Correct order: She has an umbrella."
+      }
+    },
+    {
+      "id": "objects.x.gra-sup3",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "objects.v.door"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "the",
+        "close",
+        "Please",
+        "door."
+      ],
+      "answer": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "explain": {
+        "en": "Correct order: Please close the door."
+      }
+    },
+    {
+      "id": "objects.x.gra-cor1",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [
+        "objects.v.that"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "a",
+        "shop.",
+        "That",
+        "is",
+        "big"
+      ],
+      "answer": [
+        2,
+        3,
+        0,
+        4,
+        1
+      ],
+      "explain": {
+        "en": "Correct order: That is a big shop."
+      }
+    },
+    {
+      "id": "objects.x.gra-cor2",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [
+        "objects.v.bottle"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "a",
+        "of",
+        "Please",
+        "bottle",
+        "bring",
+        "water."
+      ],
+      "answer": [
+        2,
+        4,
+        0,
+        3,
+        1,
+        5
+      ],
+      "explain": {
+        "en": "Correct order: Please bring a bottle of water."
+      }
+    },
+    {
+      "id": "objects.x.gra-cor3",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [
+        "objects.v.table",
+        "objects.v.under"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "table.",
+        "under",
+        "cat",
+        "The",
+        "the",
+        "is"
+      ],
+      "answer": [
+        3,
+        2,
+        5,
+        1,
+        4,
+        0
+      ],
+      "explain": {
+        "en": "Correct order: The cat is under the table."
+      }
+    },
+    {
+      "id": "objects.x.gra-str1",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "objects.v.bottle",
+        "objects.v.have"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "Do",
+        "have",
+        "you",
+        "water?",
+        "a",
+        "of",
+        "bottle"
+      ],
+      "answer": [
+        0,
+        2,
+        1,
+        4,
+        6,
+        5,
+        3
+      ],
+      "explain": {
+        "en": "Correct order: Do you have a bottle of water?"
+      }
+    },
+    {
+      "id": "objects.x.gra-str2",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "objects.v.bag",
+        "objects.v.wallet"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "wallet",
+        "in",
+        "bag.",
+        "My",
+        "is",
+        "my"
+      ],
+      "answer": [
+        3,
+        0,
+        4,
+        1,
+        5,
+        2
+      ],
+      "explain": {
+        "en": "Correct order: My wallet is in my bag."
+      }
+    },
+    {
+      "id": "objects.x.gra-str3",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "objects.v.market"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "The",
+        "vegetable",
+        "near",
+        "my",
+        "market",
+        "is",
+        "house."
+      ],
+      "answer": [
+        0,
+        1,
+        4,
+        5,
+        2,
+        3,
+        6
+      ],
+      "explain": {
+        "en": "Correct order: The vegetable market is near my house."
+      }
+    },
+    {
+      "id": "objects.x.gra-sup4",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "objects.v.phone",
+        "objects.v.this"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "___ is my phone. (It is in my hand.)",
+      "options": [
+        "This",
+        "That",
+        "These"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'This' is for one thing that is near you."
+      }
+    },
+    {
+      "id": "objects.x.gra-sup5",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "objects.v.these"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "___ are my keys. (They are in my hand.)",
+      "options": [
+        "This",
+        "These",
+        "That"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'These' is for many things that are near you."
+      }
+    },
+    {
+      "id": "objects.x.gra-sup6",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "objects.v.umbrella",
+        "objects.v.have"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I have ___ umbrella.",
+      "options": [
+        "a",
+        "an",
+        "two"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'Umbrella' starts with a vowel sound, so we say 'an umbrella'."
+      }
+    },
+    {
+      "id": "objects.x.gra-sup7",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "objects.v.bottle",
+        "objects.v.have"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I have ___ bottle of water.",
+      "options": [
+        "a",
+        "an",
+        "these"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'Bottle' starts with a consonant sound, so we say 'a bottle'."
+      }
+    },
+    {
+      "id": "objects.x.gra-cor4",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [
+        "objects.v.room"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "There ___ two chairs in the room.",
+      "options": [
+        "is",
+        "are",
+        "am"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Use 'are' with two or more things."
+      }
+    },
+    {
+      "id": "objects.x.gra-cor5",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [
+        "objects.v.phone",
+        "objects.v.bed"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "The phone is ___ the bed. It is on top of it.",
+      "options": [
+        "on",
+        "under",
+        "behind"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'On' means on top of something."
+      }
+    },
+    {
+      "id": "objects.x.gra-cor6",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [
+        "objects.v.have"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I ___ a charger. Can I use yours?",
+      "options": [
+        "don't have",
+        "not have",
+        "am not have"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use 'don't have' to say you do not have something."
+      }
+    },
+    {
+      "id": "objects.x.gra-cor7",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [
+        "objects.v.those"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "___ are those boys over there?",
+      "options": [
+        "Who",
+        "What",
+        "Do"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use 'Who' to ask about people."
+      }
+    },
+    {
+      "id": "objects.x.gra-str4",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "objects.v.have"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "___ you have a pen?",
+      "options": [
+        "Are",
+        "Do",
+        "Does"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Ask with 'Do you have ...?'"
+      }
+    },
+    {
+      "id": "objects.x.gra-str5",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "objects.v.kitchen",
+        "objects.v.fan"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "There ___ a fan in the kitchen.",
+      "options": [
+        "is",
+        "are",
+        "am"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use 'is' for one thing."
+      }
+    },
+    {
+      "id": "objects.x.gra-str6",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "objects.v.door",
+        "objects.v.those"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "___ are my shoes over there, near the door.",
+      "options": [
+        "Those",
+        "This",
+        "That"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'Those' is for many things that are far from you."
+      }
+    },
+    {
+      "id": "objects.x.gra-str7",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "objects.v.table"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "Two ___ are on the table.",
+      "options": [
+        "bottle",
+        "bottles",
+        "a bottle"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "After 'two', add -s: two bottles."
+      }
+    },
+    {
+      "id": "objects.x.voc-str12",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "objects.v.key"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I cannot open the door. I lost my ___.",
+      "options": [
+        "key",
+        "fan",
+        "bed"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "You open a door with a key."
+      }
+    },
+    {
+      "id": "objects.x.voc-str13",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "objects.v.window"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "It is very hot. Please open the ___.",
+      "options": [
+        "window",
+        "wallet",
+        "phone"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "You open a window to let air in."
+      }
+    },
+    {
+      "id": "objects.x.voc-str14",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "objects.v.umbrella"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "It is raining. Take an ___.",
+      "options": [
+        "umbrella",
+        "kitchen",
+        "table"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "An umbrella keeps you dry."
+      }
+    },
+    {
+      "id": "objects.x.gra-str8",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "objects.v.table"
+      ],
+      "prompt": {
+        "en": "Which sentence is correct?"
+      },
+      "options": [
+        "There is two keys on the table.",
+        "There are two keys on the table.",
+        "There two keys on the table."
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Use 'There are' with two or more things."
+      }
+    },
+    {
+      "id": "objects.x.gra-str9",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [
+        "objects.v.these"
+      ],
+      "prompt": {
+        "en": "Which sentence is correct?"
+      },
+      "options": [
+        "These is my bags.",
+        "This are my bags.",
+        "These are my bags."
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Use 'These are' for many things near you."
+      }
+    }
+  ]
+}

@@ -5,10 +5,12 @@ import {
   MessagesSquare, Mic, Sparkles, SpellCheck, TextCursorInput, Type, Users, Zap, type LucideIcon,
 } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Check, Loader2, Minus, Square, X } from 'lucide-react';
+import { Loader2, Square } from 'lucide-react';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { MEDALS, avatarById } from '@/lib/data';
 import type { Difficulty } from '@/lib/api';
+import { useT, type Key } from '@/lib/i18n';
+import { useTd } from '@/lib/dataText';
 import { haptic, type Dna, type Medal } from '@/lib/store';
 
 const ICONS: Record<string, LucideIcon> = {
@@ -18,8 +20,9 @@ const ICONS: Record<string, LucideIcon> = {
 /** lucide icon for a `QUIZ_GAMES[].icon` / `BADGES[].icon` name (falls back to Sparkles). */
 export const quizIcon = (name: string): LucideIcon => ICONS[name] ?? Sparkles;
 
-export const SKILL_LABEL: Record<string, string> = { vocabulary: 'Vocabulary', grammar: 'Grammar', pronunciation: 'Pronunciation', listening: 'Listening', speaking: 'Speaking', conversation: 'Conversation' };
-export const DIFFICULTIES: { value: Difficulty; label: string; sub: string }[] = [{ value: 'easy', label: 'Easy', sub: '4 XP each' }, { value: 'medium', label: 'Medium', sub: '6 XP each' }, { value: 'hard', label: 'Hard', sub: '9 XP each' }];
+/** Skill names on the game cards (phrase-book keys). */
+export const SKILL_LABEL: Record<string, Key> = { vocabulary: 'play.skill.vocabulary', grammar: 'play.skill.grammar', pronunciation: 'play.skill.pronunciation', listening: 'play.skill.listening', speaking: 'play.skill.speaking', conversation: 'play.skill.conversation' };
+export const DIFFICULTIES: Difficulty[] = ['easy', 'medium', 'hard'];
 /**
  * The server's reward rules (CONTRACT-V4, section 2). The server alone decides XP and medals; these numbers are used
  * only to explain an answer it already gave ("this round added 4 of 24 XP: daily limit").
@@ -101,8 +104,9 @@ export function Avatar({ avatar, name, size = 40 }: { avatar: string; name: stri
 /** A medal disc in the catalogue's own colour (dimmed when not earned yet). */
 export function MedalDisc({ id, size = 48, dim = false }: { id: Medal; size?: number; dim?: boolean }) {
   const medal = MEDALS.find((x) => x.id === id) ?? MEDALS[0];
+  const t = useT(); const td = useTd();
   return (
-    <div className={`rounded-full grid place-items-center shrink-0 bg-ink/5 hairline ${dim ? 'opacity-40' : ''}`} style={{ width: size, height: size, color: medal.color, borderColor: dim ? undefined : medal.color }} role="img" aria-label={`${medal.title} medal`}>
+    <div className={`rounded-full grid place-items-center shrink-0 bg-ink/5 hairline ${dim ? 'opacity-40' : ''}`} style={{ width: size, height: size, color: medal.color, borderColor: dim ? undefined : medal.color }} role="img" aria-label={t('play.medalAria', { medal: td(medal.title) })}>
       <MedalGlyph size={size * 0.5} strokeWidth={2.2} />
     </div>
   );
@@ -142,32 +146,8 @@ export function ToneButton({ tone, icon, children, className = '', disabled, onP
   );
 }
 
-/**
- * Bottom feedback strip after an answer: tinted mint (right) or rose (wrong), a short message and the Continue action.
- * It sticks to the bottom edge of the round and runs edge to edge.
- */
-export function FeedbackBar({ tone, title, children, action }: { tone: 'mint' | 'rose' | 'neutral'; title: string; children?: ReactNode; action: ReactNode }) {
-  const reduce = useReducedMotion();
-  const tint = { mint: 'bg-mint/15 border-mint/40', rose: 'bg-rose/15 border-rose/40', neutral: 'bg-ink/5 border-ink/10' }[tone];
-  const head = { mint: 'text-mint', rose: 'text-rose', neutral: 'text-ink' }[tone];
-  const disc = { mint: 'bg-mint/20 text-mint', rose: 'bg-rose/20 text-rose', neutral: 'bg-ink/10 text-muted' }[tone];
-  const Glyph = tone === 'mint' ? Check : tone === 'rose' ? X : Minus;
-  return (
-    <motion.div initial={reduce ? { opacity: 0 } : { y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-      className="sticky bottom-0 z-10 -mx-5 mt-5 bg-surface rounded-t-[28px]">
-      <div className={`rounded-t-[28px] border-t-2 px-5 pt-4 pb-[max(18px,env(safe-area-inset-bottom))] ${tint}`}>
-        <div role="status" className="flex items-start gap-3">
-          <span aria-hidden className={`w-10 h-10 rounded-full grid place-items-center shrink-0 ${disc}`}><Glyph size={22} strokeWidth={3} /></span>
-          <div className="flex-1 min-w-0 pt-1">
-            <div className={`font-display font-extrabold text-[19px] leading-tight ${head}`}>{title}</div>
-            {children && <div className="text-[14px] text-ink/90 leading-snug mt-1.5">{children}</div>}
-          </div>
-        </div>
-        <div className="mt-4 space-y-3">{action}</div>
-      </div>
-    </motion.div>
-  );
-}
+/** Bottom feedback strip (moved to components/engage/FeedbackBar.tsx; same look, extra optional `bolo` slot). */
+export { FeedbackBar } from '@/components/engage/FeedbackBar';
 
 /**
  * Big round accent mic button with a 3D lip for the voice rounds. `state` only changes how it looks:

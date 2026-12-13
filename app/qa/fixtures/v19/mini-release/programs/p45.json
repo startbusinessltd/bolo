@@ -1,0 +1,197 @@
+{
+  "schema": "bolo.program/1",
+  "version": 1,
+  "code": "p45",
+  "durationDays": 45,
+  "label": {
+    "en": "45-Day Complete Learning",
+    "hi": "45 दिन पूर्ण सीखना"
+  },
+  "badge": "COMPLETE",
+  "goalText": {
+    "en": "A steady, complete path to speaking and understanding with confidence in real situations."
+  },
+  "dailyMinutes": {
+    "min": 30,
+    "target": 30,
+    "max": 30
+  },
+  "phases": [
+    {
+      "key": "s1",
+      "label": {
+        "en": "Foundation"
+      },
+      "days": [
+        1,
+        9
+      ]
+    },
+    {
+      "key": "s2",
+      "label": {
+        "en": "Everyday conversations"
+      },
+      "days": [
+        10,
+        18
+      ]
+    },
+    {
+      "key": "s3",
+      "label": {
+        "en": "Storytelling and opinion"
+      },
+      "days": [
+        19,
+        27
+      ]
+    },
+    {
+      "key": "s4",
+      "label": {
+        "en": "Interview and presentation"
+      },
+      "days": [
+        28,
+        36
+      ]
+    },
+    {
+      "key": "s5",
+      "label": {
+        "en": "Real situations and mock tests"
+      },
+      "days": [
+        37,
+        45
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "key": "vocab",
+      "min": 5,
+      "minMin": 3,
+      "ai": false,
+      "priority": 3
+    },
+    {
+      "key": "listening",
+      "min": 5,
+      "minMin": 3,
+      "ai": false,
+      "priority": 4
+    },
+    {
+      "key": "speaking",
+      "min": 10,
+      "minMin": 5,
+      "ai": true,
+      "priority": 1
+    },
+    {
+      "key": "roleplay",
+      "min": 7,
+      "minMin": 4,
+      "ai": true,
+      "priority": 2
+    },
+    {
+      "key": "wrapup",
+      "min": 3,
+      "minMin": 2,
+      "ai": false,
+      "priority": 5
+    }
+  ],
+  "extension": {
+    "min": 15,
+    "key": "ext"
+  },
+  "requiredBlocks": [
+    "speaking",
+    "roleplay"
+  ],
+  "newItemsCap": 8,
+  "exposureExtra": 4,
+  "revision": {
+    "ladderDays": [
+      1,
+      3,
+      7,
+      14
+    ],
+    "warmupItems": 4,
+    "afterMissed": {
+      "recapMinutes": [
+        5,
+        10
+      ]
+    }
+  },
+  "targets": {
+    "stage": {
+      "speaking": 70,
+      "listening": 70,
+      "overall": 75
+    },
+    "final": {
+      "speaking": 70,
+      "listening": 70,
+      "overall": 75
+    }
+  },
+  "gating": "hard",
+  "milestones": [
+    {
+      "key": "stage1",
+      "day": 9,
+      "kind": "stage",
+      "target": "stage"
+    },
+    {
+      "key": "stage2",
+      "day": 18,
+      "kind": "stage",
+      "target": "stage"
+    },
+    {
+      "key": "stage3",
+      "day": 27,
+      "kind": "stage",
+      "target": "stage"
+    },
+    {
+      "key": "stage4",
+      "day": 36,
+      "kind": "stage",
+      "target": "stage"
+    },
+    {
+      "key": "final",
+      "day": 45,
+      "kind": "final",
+      "target": "final"
+    }
+  ],
+  "weeklyReviewDays": [
+    9,
+    18,
+    27,
+    36
+  ],
+  "catchup": {
+    "optionA": true,
+    "optionB": null,
+    "absorbCapacity": 0,
+    "dayAbsorbs": null,
+    "lighterMinutes": null,
+    "compressMax": null
+  },
+  "finalUnlock": {
+    "minDoneShare": 0.9,
+    "gatesRequired": "passed"
+  },
+  "maxDaysPerIstDay": 1
+}

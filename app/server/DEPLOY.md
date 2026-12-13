@@ -403,3 +403,37 @@ Set `PUBLIC_URL` to the address people will open (default `https://bolo.bsoft.lt
 - **Data:** `certs.json` and `friends.json` in the data folder; both are in the account export and erased on account
   delete. Back them up with the rest of the folder.
 - **To switch off:** remove the line (or set it to `0`) and restart. Nothing is deleted; old certificate links answer 404 while off.
+
+## 12. Adaptive Learning: programs, learner, camera, exchange (milestones M1-M12)
+
+Status: **Beta-ready, not launched.** Everything is **built but OFF**. Needs **MySQL** (never Postgres), `AGE_GATE=1` and `MIN_AGE=18` (launch is 18+ only).
+Full docs: `docs/features/adaptive-learning-RUNBOOK.md` (steps), `-API.md`, `-DB.md`, `-ROLLOUT-PLAN.md`.
+
+**Migrations.** Run `node server/db/migrate.js up` from `app/` with the MYSQL_* settings. New files: `005` and `006` (calls) and `008` to `041` (usage columns, programs, units, days, releases, rules, assessments, learner tables, enrollments, blocks, revision, reports, switches, audit, signals, recommendations, exchange). `007` and `042` to `045` belong to the camera (below), `046` to the level plans. A fresh database applies 46 migrations in total. Back up the database first.
+
+**Seed the content (after the migrations, before any switch):**
+1. `node server/learning/tools/validate-content.mjs --strict` (must say PASS).
+2. `node server/learning/tools/seed-content.mjs --dry-run` (shows what would be written; changes nothing).
+3. `node server/learning/tools/seed-content.mjs` (writes as `draft`; running it again writes nothing). Add `--env-file <path>` if the MYSQL_* settings are not in the environment.
+4. After the English educator signs off: admin page, Learning tab, move each release `draft` -> `reviewed` -> `published`. Publishing needs a passing validator report. Nothing reaches a learner before `published`.
+
+**Switches (settings file, then restart):** `PROGRAMS_ON`, `LEARNER_ON`, `VISION_ON` (+ `VISION_PROVIDER`, empty = pending), `EXCHANGE_ON`, `CALL_CAPTIONS_ON`. All default `0`. If MySQL or the age gate is missing the server still starts, the routes answer 404, and `GET /api/features` gives the reason. Raise `DAILY_STT` / `FREE_DAILY_STT` (100 / 60 or more) before turning `PROGRAMS_ON` on, and set `DAILY_LESSON`, `DAILY_VISION` as in `.env.example`.
+
+**Level plans (`LEVELS_ON`, default `0`; needs `PROGRAMS_ON=1` and migration `046_level_progress`).** Every 5 lesson days are one level; the next one opens only after its lessons, its spoken practice and its checkpoint (`LEVEL_PASS_PCT`, default 70, per plan `LEVEL_PASS_PCT_P20` / `_P30` / `_P45`). With it on: no "one day per date" or "behind" lock, and the old milestone tests are not offered. Learners already on a plan are placed on their first read (levels with finished days count as passed, no score). Speaking sent through the server's speech-to-text is signed (`receipt`); other speech is accepted and counted as not verified. Set `AUTH_SECRET` so receipts survive a restart. To switch off: `LEVELS_ON=0` and restart; rows are kept.
+
+**Roll out in steps** (see ROLLOUT-PLAN): internal numbers, closed beta, 10%, 100%. Turn on `PROGRAMS_ON` and `LEARNER_ON` first; `EXCHANGE_ON` last (needs a person watching reports).
+
+**Rollback.** Switch off = set the switch to `0` and restart: routes answer 404, no data is deleted or changed, learners keep their progress. A bad content release: admin Learning tab, retire it or use rollback (learners already on it keep it). Do not run `migrate.js down` on a live database; the down lines are for test databases only.
+
+**Ports.** The tests use only 8970 to 8999 (never 8787 or 5199). The production API stays on 8787.
+
+**Account delete and export** cover every learning and exchange table (list in `adaptive-learning-DB.md`, with the known gaps).
+
+**Not stored, by design:** photos, spoken or typed learner speech (only short error samples, 30 days; signals 180 days).
+
+### Smart Camera Vision (photo scanning)
+- Settings (server only): `VISION_ON`, `VISION_PROVIDER=cloudflare`, `CF_ACCOUNT_ID`, `CF_AI_TOKEN` (Workers AI permission only). Keep `VISION_ON=0` until the checks in `docs/prd/smart-camera-vision-release.md` are done. Cost estimates: `AI_COST_VISION_INR`, `AI_COST_VISION_ASK_INR`.
+- Run `node server/db/migrate.js up` (migrations 007 `word_lessons`, 042 and 043 `visionask`, 044 `vision_blocks`, 045 `word_reports`) after a database dump.
+- Question limits: `DAILY_VISION_ASK`, `FREE_DAILY_VISION_ASK`, `VISION_ASK_PER_PHOTO`. Which photos were scanned is kept in memory: run one server process, and after a restart learners scan again before asking.
+- Word explanations use the `explain` text AI (`GROQ_API_KEY`, or your `AI_EXPLAIN_PROVIDERS`).
+- A paused account (blocked photos) that asks for a review: decide, then `node server/learning/tools/vision-unblock.mjs <10-digit mobile>`. A block for a child image needs legal advice on reporting duties before it is lifted or ignored.

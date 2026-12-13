@@ -26,23 +26,23 @@ const repo = registerRepo('usage', createUsageRepo(db, hist));
 const istDay = (t = Date.now()) => new Date(t + IST).toISOString().slice(0, 10);
 /** Seconds until the next midnight in India. */
 export const secondsToReset = (t = Date.now()) => Math.max(1, Math.ceil((DAY - ((t + IST) % DAY)) / 1000));
-const emptyDay = () => ({ chat: 0, stt: 0, tts: 0, other: 0, people: 0 });
+const emptyDay = () => ({ chat: 0, stt: 0, tts: 0, other: 0, vision: 0, lesson: 0, visionask: 0, people: 0 });
 const keyOf = (req) => (req.user?.mobile ? req.user.mobile : `ip:${crypto.createHash('sha256').update(String(req.ip || 'x')).digest('hex').slice(0, 16)}`);
 
 // ---------------------------------------------------------------- price table and budget (the owner's own estimate, not a bill)
 const price = (name) => { const v = Number(process.env[name]); return Number.isFinite(v) && v > 0 ? v : 0; };
 /** Rupees per use of each kind (0 = unknown). Read when used. */
-export const prices = () => ({ chat: price('AI_COST_CHAT_INR'), stt: price('AI_COST_STT_INR'), tts: price('AI_COST_TTS_INR'), other: price('AI_COST_OTHER_INR') });
-export const pricesSet = (p = prices()) => p.chat > 0 || p.stt > 0 || p.tts > 0 || p.other > 0;
+export const prices = () => ({ chat: price('AI_COST_CHAT_INR'), stt: price('AI_COST_STT_INR'), tts: price('AI_COST_TTS_INR'), other: price('AI_COST_OTHER_INR'), lesson: price('AI_COST_LESSON_INR'), vision: price('AI_COST_VISION_INR'), visionask: price('AI_COST_VISION_ASK_INR') });
+export const pricesSet = (p = prices()) => p.chat > 0 || p.stt > 0 || p.tts > 0 || p.other > 0 || p.lesson > 0 || p.vision > 0 || p.visionask > 0;
 export const budgetInr = () => price('AI_DAILY_BUDGET_INR');
 /** Estimated rupees for a day's counts (rounded to paise). */
-export const costOf = (c, p = prices()) => Math.round(((c.chat || 0) * p.chat + (c.stt || 0) * p.stt + (c.tts || 0) * p.tts + (c.other || 0) * p.other) * 100) / 100;
+export const costOf = (c, p = prices()) => Math.round(((c.chat || 0) * p.chat + (c.stt || 0) * p.stt + (c.tts || 0) * p.tts + (c.other || 0) * p.other + (c.lesson || 0) * (p.lesson || 0) + (c.vision || 0) * (p.vision || 0) + (c.visionask || 0) * (p.visionask || 0)) * 100) / 100;
 
 // Built-in prices (Groq, about Rs 88 per US dollar), used for the budget stop when the owner has not set AI_COST_*_INR. TTS is free of AI cost here.
-export const DEFAULT_PRICES = Object.freeze({ chat: 0.06, stt: 0.02, tts: 0, other: 0.05 });
+export const DEFAULT_PRICES = Object.freeze({ chat: 0.06, stt: 0.02, tts: 0, other: 0.05, lesson: 0.06, vision: 0.05, visionask: 0.05 });
 export const DEFAULT_BUDGET_INR = 400;
 /** The prices the budget uses: the owner's AI_COST_*_INR where set, the built-in ones otherwise. (prices() above stays "what the owner set": the admin cost columns use it.) */
-export const effectivePrices = () => { const p = prices(); return { chat: p.chat || DEFAULT_PRICES.chat, stt: p.stt || DEFAULT_PRICES.stt, tts: p.tts || DEFAULT_PRICES.tts, other: p.other || DEFAULT_PRICES.other }; };
+export const effectivePrices = () => { const p = prices(); return { chat: p.chat || DEFAULT_PRICES.chat, stt: p.stt || DEFAULT_PRICES.stt, tts: p.tts || DEFAULT_PRICES.tts, other: p.other || DEFAULT_PRICES.other, lesson: p.lesson || DEFAULT_PRICES.lesson, vision: p.vision || DEFAULT_PRICES.vision, visionask: p.visionask || DEFAULT_PRICES.visionask }; };
 /** Daily budget in rupees for all accounts together: AI_DAILY_BUDGET_INR (empty or not a number = 400, 0 = off). */
 export function dailyBudgetInr() {
   const raw = String(process.env.AI_DAILY_BUDGET_INR ?? '').trim();
@@ -83,7 +83,7 @@ function checkBudget() {
 }
 
 /**
- * Express middleware: counts one use of `kind` ('chat' | 'stt' | 'tts' | 'other') or answers 429 DAILY_LIMIT (503 DB_DOWN when MySQL cannot count it).
+ * Express middleware: counts one use of `kind` ('chat' | 'stt' | 'tts' | 'other' | 'lesson' | 'vision' | 'visionask') or answers 429 DAILY_LIMIT (503 DB_DOWN when MySQL cannot count it).
  * Once today's estimated cost of all accounts reaches the budget it answers 429 BUDGET first (nothing is counted). 'tts' is never stopped: it speaks
  * text that already exists, and lessons that need no AI do not pass here at all.
  */
@@ -130,7 +130,7 @@ export function usageOf(mobile) {
   const day = repo.peekDay();
   const row = repo.peekRow(mobile) || {};
   const L = limitsFor(mobile);
-  return { day, chat: row.chat || 0, stt: row.stt || 0, tts: row.tts || 0, other: row.other || 0, limitChat: L.chat, limitStt: L.stt, limitTts: L.tts, limitOther: L.other, resetsIn: secondsToReset() };
+  return { day, chat: row.chat || 0, stt: row.stt || 0, tts: row.tts || 0, other: row.other || 0, lesson: row.lesson || 0, vision: row.vision || 0, visionask: row.visionask || 0, limitChat: L.chat, limitStt: L.stt, limitTts: L.tts, limitOther: L.other, limitLesson: L.lesson, limitVision: L.vision, limitVisionask: L.visionask, resetsIn: secondsToReset() };
 }
 
 /** Account deletion: the counters of this account are removed (memory now, the file / the table before the promise resolves; both in dual mode). */
@@ -150,15 +150,15 @@ export function usageHistory(days) {
   for (let i = days - 1; i >= 0; i--) {
     const day = istDay(Date.now() - i * DAY);
     const r = all[day] || emptyDay();
-    const total = (r.chat || 0) + (r.stt || 0) + (r.tts || 0) + (r.other || 0);
+    const total = (r.chat || 0) + (r.stt || 0) + (r.tts || 0) + (r.other || 0) + (r.lesson || 0) + (r.vision || 0) + (r.visionask || 0);
     const cost = known ? costOf(r, p) : null;
     const people = r.people || 0;
-    rows.push({ day, tracked: !!first && day >= first, chat: r.chat || 0, stt: r.stt || 0, tts: r.tts || 0, other: r.other || 0, total, people, costInr: cost,
+    rows.push({ day, tracked: !!first && day >= first, chat: r.chat || 0, stt: r.stt || 0, tts: r.tts || 0, other: r.other || 0, lesson: r.lesson || 0, vision: r.vision || 0, visionask: r.visionask || 0, total, people, costInr: cost,
       callsPerPerson: people ? Math.round((total / people) * 10) / 10 : null, costPerPersonInr: known && people ? Math.round((cost / people) * 100) / 100 : null });
   }
   const sum = (f) => rows.reduce((a, r) => a + (f(r) || 0), 0);
   const personDays = sum((r) => r.people);
-  const totals = { chat: sum((r) => r.chat), stt: sum((r) => r.stt), tts: sum((r) => r.tts), other: sum((r) => r.other), total: sum((r) => r.total), personDays, costInr: known ? Math.round(sum((r) => r.costInr) * 100) / 100 : null };
+  const totals = { chat: sum((r) => r.chat), stt: sum((r) => r.stt), tts: sum((r) => r.tts), other: sum((r) => r.other), lesson: sum((r) => r.lesson), vision: sum((r) => r.vision), visionask: sum((r) => r.visionask), total: sum((r) => r.total), personDays, costInr: known ? Math.round(sum((r) => r.costInr) * 100) / 100 : null };
   const budget = budgetInr(); const t = rows[rows.length - 1];
   const stop = budgetState();
   const spent = known ? t.costInr : null;

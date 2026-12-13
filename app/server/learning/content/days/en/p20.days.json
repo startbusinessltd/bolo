@@ -1,0 +1,2632 @@
+{
+  "schema": "bolo.days/1",
+  "version": 1,
+  "lang": "en",
+  "program": "p20",
+  "days": [
+    {
+      "day": 1,
+      "type": "LESSON",
+      "phase": "ph1",
+      "title": {
+        "en": "Greetings, Names and Introductions",
+        "hi": "अभिवादन, नाम और परिचय"
+      },
+      "objective": {
+        "en": "I can greet someone and say my name in English.",
+        "hi": "मैं किसी का अभिवादन कर सकता/सकती हूँ और अंग्रेज़ी में अपना नाम बता सकता/सकती हूँ।"
+      },
+      "unitRefs": [
+        {
+          "unit": "GREET",
+          "set": "core",
+          "role": "primary"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "greet.v.hello",
+          "greet.v.goodbye",
+          "greet.v.name",
+          "greet.f.good_morning",
+          "greet.f.good_afternoon",
+          "greet.f.good_evening",
+          "greet.f.how_are_you",
+          "greet.f.im_fine",
+          "greet.f.whats_your_name",
+          "greet.f.my_name_is",
+          "greet.f.nice_to_meet_you",
+          "greet.f.see_you_tomorrow"
+        ],
+        "exposureItemIds": [
+          "greet.v.please",
+          "greet.v.alphabet"
+        ],
+        "patternIds": [
+          "greet.p.i_am",
+          "greet.p.good_time"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Greet five AI characters at different times of day and say your name each time. Then spell your own name letter by letter.",
+          "hi": "दिन के अलग-अलग समय पर पाँच AI पात्रों का अभिवादन करें और हर बार अपना नाम बताएँ। फिर अपना नाम अक्षर-अक्षर बोलकर बताएँ।"
+        },
+        "promptIds": [
+          "greet.s.time_greeting",
+          "greet.s.spell_name"
+        ],
+        "pronunciationFocus": {
+          "en": "The \"th\" in \"thank you\" and the long vowel in \"nice\".",
+          "hi": "\"thank you\" का \"th\" और \"nice\" की लंबी स्वर ध्वनि।"
+        },
+        "targetSeconds": 120
+      },
+      "listening": {
+        "task": {
+          "en": "Hear five short greetings and tap the correct reply. Then hear three names spelled out and type them.",
+          "hi": "पाँच छोटे अभिवादन सुनें और सही जवाब चुनें। फिर तीन नाम अक्षर-अक्षर सुनें और उन्हें टाइप करें।"
+        },
+        "scriptIds": [
+          "greet.l.office_morning",
+          "greet.l.spelling_call"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Use \"My name is ___\" or \"I am ___\". \"I am\" becomes \"I'm\".",
+          "hi": "\"My name is ___\" या \"I am ___\" का प्रयोग करें। \"I am\" छोटा होकर \"I'm\" बनता है।"
+        },
+        "patternIds": [
+          "greet.p.i_am",
+          "greet.p.good_time"
+        ],
+        "drill": {
+          "exerciseKind": "order_words",
+          "count": 4
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Meet Maya, a new neighbour, at the gate. Greet her, say your name, ask \"What's your name?\" and say \"Nice to meet you.\"",
+          "hi": "नई पड़ोसन माया से गेट पर मिलें। उसका अभिवादन करें, अपना नाम बताएँ, \"What's your name?\" पूछें और \"Nice to meet you.\" कहें।"
+        },
+        "roleplayId": "greet.r.meet_maya",
+        "aiPersona": {
+          "en": "Maya, a friendly new neighbour.",
+          "hi": "माया, एक मिलनसार नई पड़ोसन।"
+        },
+        "turns": 4,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Record your greeting three times and keep the clearest one. Say the alphabet aloud for five minutes. Save ten phrases to revision.",
+          "hi": "अपना अभिवादन तीन बार रिकॉर्ड करें और सबसे साफ़ वाला रखें। पाँच मिनट तक वर्णमाला बोलें। दस वाक्यांश रिवीज़न में सहेजें।"
+        },
+        "extensionTask": null
+      },
+      "expectedOutcome": {
+        "en": "I can greet people and introduce myself, and I can spell my name aloud.",
+        "hi": "मैं लोगों का अभिवादन कर सकता/सकती हूँ, अपना परिचय दे सकता/सकती हूँ और अपना नाम बोलकर बता सकता/सकती हूँ।"
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 2,
+      "type": "LESSON",
+      "phase": "ph1",
+      "title": {
+        "en": "About Me: Country, Age, Work or Study",
+        "hi": "मेरे बारे में: देश, उम्र, काम या पढ़ाई"
+      },
+      "objective": {
+        "en": "I can give basic facts about myself in full sentences.",
+        "hi": "मैं अपने बारे में बुनियादी बातें पूरे वाक्यों में बता सकता/सकती हूँ।"
+      },
+      "unitRefs": [
+        {
+          "unit": "PERSON",
+          "set": "facts",
+          "role": "primary"
+        },
+        {
+          "unit": "PERSON",
+          "set": "numbers",
+          "role": "secondary"
+        },
+        {
+          "unit": "GREET",
+          "set": "core",
+          "role": "review"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "person.f.where_from",
+          "person.f.im_from",
+          "person.f.how_old",
+          "person.f.years_old",
+          "person.f.what_do_you_do",
+          "person.f.im_a",
+          "person.f.i_work_in",
+          "person.f.i_study_at",
+          "person.f.i_live_in",
+          "person.v.thirteen",
+          "person.v.thirty",
+          "person.v.fifteen"
+        ],
+        "exposureItemIds": [
+          "person.v.fifty",
+          "person.v.student",
+          "person.v.teacher",
+          "person.v.job"
+        ],
+        "patternIds": [
+          "person.p.be_facts",
+          "person.p.in_at_facts"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Tell the AI five facts about yourself in full sentences: where you are from, how old you are and what you do.",
+          "hi": "AI को अपने बारे में पाँच बातें पूरे वाक्यों में बताएँ: आप कहाँ से हैं, आपकी उम्र क्या है और आप क्या करते हैं।"
+        },
+        "promptIds": [
+          "person.s.five_facts",
+          "person.s.age_work"
+        ],
+        "pronunciationFocus": {
+          "en": "Say 13 and 30, and 15 and 50, so that the listener can tell them apart.",
+          "hi": "13 और 30, तथा 15 और 50 को ऐसे बोलें कि सुनने वाला फ़र्क़ समझ सके।"
+        },
+        "targetSeconds": 120
+      },
+      "listening": {
+        "task": {
+          "en": "Hear Manoj introduce himself and say where he is from, how old he is and what he does. Then hear \"thirteen or thirty?\" pairs and choose the number you hear.",
+          "hi": "मनोज को अपना परिचय देते सुनें और बताएँ कि वह कहाँ से है, कितने साल का है और क्या करता है। फिर \"thirteen or thirty?\" जोड़े सुनें और सुना हुआ अंक चुनें।"
+        },
+        "scriptIds": [
+          "person.l.manoj_intro",
+          "person.l.thirteen_thirty"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "The verb \"to be\" in statements: I am, you are, he is. Fixed frames: \"I live in\", \"I work as\", \"I study\".",
+          "hi": "बयान में \"to be\" क्रिया: I am, you are, he is। तय ढाँचे: \"I live in\", \"I work as\", \"I study\"।"
+        },
+        "patternIds": [
+          "person.p.be_facts",
+          "person.p.in_at_facts"
+        ],
+        "drill": {
+          "exerciseKind": "gap_fill",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Job-fair desk: introduce yourself to an AI recruiter in five sentences covering name, age, city, and work or study.",
+          "hi": "जॉब फ़ेयर डेस्क: AI रिक्रूटर को पाँच वाक्यों में अपना परिचय दें: नाम, उम्र, शहर, और काम या पढ़ाई।"
+        },
+        "roleplayId": "person.r.job_fair_recruiter",
+        "aiPersona": {
+          "en": "A polite recruiter at a job fair.",
+          "hi": "जॉब फ़ेयर पर एक विनम्र रिक्रूटर।"
+        },
+        "turns": 5,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Write and record a five-sentence self-introduction. Replay it twice and fix the sentence the AI marked.",
+          "hi": "पाँच वाक्यों का अपना परिचय लिखें और रिकॉर्ड करें। उसे दो बार सुनें और AI द्वारा चिह्नित वाक्य ठीक करें।"
+        },
+        "extensionTask": null
+      },
+      "expectedOutcome": {
+        "en": "I can give a five-sentence introduction with my name, age, place, and work or study.",
+        "hi": "मैं अपना नाम, उम्र, जगह, और काम या पढ़ाई के साथ पाँच वाक्यों में परिचय दे सकता/सकती हूँ।"
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 3,
+      "type": "LESSON",
+      "phase": "ph1",
+      "title": {
+        "en": "Things Around Me: This, That, I Have",
+        "hi": "मेरे आसपास की चीज़ें: This, That, I Have"
+      },
+      "objective": {
+        "en": "I can name everyday objects and say what I have.",
+        "hi": "मैं रोज़मर्रा की चीज़ों के नाम बता सकता/सकती हूँ और कह सकता/सकती हूँ कि मेरे पास क्या है।"
+      },
+      "unitRefs": [
+        {
+          "unit": "OBJECTS",
+          "set": "core",
+          "role": "primary"
+        },
+        {
+          "unit": "PERSON",
+          "set": "facts",
+          "role": "review"
+        },
+        {
+          "unit": "GREET",
+          "set": "core",
+          "role": "review"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "objects.v.phone",
+          "objects.v.bag",
+          "objects.v.bottle",
+          "objects.v.key",
+          "objects.v.wallet",
+          "objects.v.table",
+          "objects.v.chair",
+          "objects.v.door",
+          "objects.f.is_this_yours",
+          "objects.f.its_a",
+          "objects.f.do_you_have",
+          "objects.f.i_dont_have"
+        ],
+        "exposureItemIds": [
+          "objects.v.umbrella",
+          "objects.v.market"
+        ],
+        "patternIds": [
+          "objects.p.this_that",
+          "objects.p.a_an_plural",
+          "objects.p.have_dont"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Name twelve objects in your room with \"This is a ___\". You may scan them with Smart Vision.",
+          "hi": "\"This is a ___\" बोलकर अपने कमरे की बारह चीज़ों के नाम बताएँ। चाहें तो Smart Vision से उन्हें स्कैन करें।"
+        },
+        "promptIds": [
+          "objects.s.near_things"
+        ],
+        "pronunciationFocus": {
+          "en": "Stress the first syllable: PHONE, WALLet, CHARger.",
+          "hi": "पहले अक्षर पर ज़ोर दें: PHONE, WALLet, CHARger।"
+        },
+        "targetSeconds": 90
+      },
+      "listening": {
+        "task": {
+          "en": "Hear a voice list eight things in a bag and tick the ones you hear. On the second listen, say whose bag it is and what is missing.",
+          "hi": "एक आवाज़ से बैग की आठ चीज़ों की सूची सुनें और सुनी हुई चीज़ों पर टिक करें। दूसरी बार सुनकर बताएँ कि बैग किसका है और क्या गायब है।"
+        },
+        "scriptIds": [
+          "objects.l.lost_and_found"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "\"This\" and \"that\" with a or an (a bag, an umbrella). \"I have\" and \"I don't have\".",
+          "hi": "\"This\" और \"that\" के साथ a या an (a bag, an umbrella)। \"I have\" और \"I don't have\"।"
+        },
+        "patternIds": [
+          "objects.p.this_that",
+          "objects.p.a_an_plural",
+          "objects.p.have_dont"
+        ],
+        "drill": {
+          "exerciseKind": "gap_fill",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Lost-and-found desk: describe your lost bag or phone (\"I have lost my bag. It is black.\") and answer two questions.",
+          "hi": "खोया-पाया डेस्क: अपने खोए बैग या फ़ोन का वर्णन करें (\"I have lost my bag. It is black.\") और दो सवालों के जवाब दें।"
+        },
+        "roleplayId": "objects.r.lost_wallet",
+        "aiPersona": {
+          "en": "A helpful desk clerk at a bus station.",
+          "hi": "बस स्टेशन का एक मददगार डेस्क क्लर्क।"
+        },
+        "turns": 6,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Say the names of ten objects at home in a one-minute recording. Write the a or an rule with three examples of your own.",
+          "hi": "घर की दस चीज़ों के नाम एक मिनट की रिकॉर्डिंग में बोलें। a या an का नियम अपने तीन उदाहरणों के साथ लिखें।"
+        },
+        "extensionTask": null
+      },
+      "expectedOutcome": {
+        "en": "I can name more than twenty everyday objects and make \"This is\" and \"I have\" sentences.",
+        "hi": "मैं बीस से ज़्यादा रोज़मर्रा की चीज़ों के नाम बता सकता/सकती हूँ और \"This is\" तथा \"I have\" वाले वाक्य बना सकता/सकती हूँ।"
+      },
+      "milestone": null,
+      "optional": {
+        "vision": {
+          "task": {
+            "en": "Scan an object near you with Smart Vision and say its English name in a full sentence.",
+            "hi": "Smart Vision से अपने पास की कोई चीज़ स्कैन करें और उसका अंग्रेज़ी नाम पूरे वाक्य में बोलें।"
+          },
+          "unit": "OBJECTS"
+        },
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 4,
+      "type": "LESSON",
+      "phase": "ph1",
+      "title": {
+        "en": "Family and People Around Me",
+        "hi": "मेरे आसपास का परिवार और लोग"
+      },
+      "objective": {
+        "en": "I can talk about family members and friends using he, she, my and her.",
+        "hi": "मैं he, she, my और her का प्रयोग करके परिवार के सदस्यों और दोस्तों के बारे में बात कर सकता/सकती हूँ।"
+      },
+      "unitRefs": [
+        {
+          "unit": "FAMILY",
+          "set": "core",
+          "role": "primary"
+        },
+        {
+          "unit": "OBJECTS",
+          "set": "core",
+          "role": "review"
+        },
+        {
+          "unit": "GREET",
+          "set": "core",
+          "role": "review"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "family.v.mother",
+          "family.v.father",
+          "family.v.brother",
+          "family.v.sister",
+          "family.v.husband",
+          "family.v.wife",
+          "family.v.friend",
+          "family.f.this_is_my",
+          "family.f.what_does_he_do",
+          "family.v.his",
+          "family.v.her",
+          "family.v.their"
+        ],
+        "exposureItemIds": [
+          "family.v.cousin"
+        ],
+        "patternIds": [
+          "family.p.he_she_they",
+          "family.p.possessives"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Describe four people: name, relation and job. Say \"He is...\" and \"She is...\" clearly.",
+          "hi": "चार लोगों का वर्णन करें: नाम, रिश्ता और काम। \"He is...\" और \"She is...\" साफ़ बोलें।"
+        },
+        "promptIds": [
+          "family.s.three_people"
+        ],
+        "pronunciationFocus": {
+          "en": "The \"-er\" ending in mother, brother, sister.",
+          "hi": "mother, brother, sister में \"-er\" का अंत।"
+        },
+        "targetSeconds": 120
+      },
+      "listening": {
+        "task": {
+          "en": "Hear a person introduce their family and fill in a family tree with names and jobs.",
+          "hi": "किसी व्यक्ति को अपने परिवार का परिचय देते सुनें और नाम तथा काम के साथ परिवार का वृक्ष भरें।"
+        },
+        "scriptIds": [
+          "family.l.family_tree"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "\"He is\" and \"She is\". The words my, your, his and her (\"Her name is Sunita\").",
+          "hi": "\"He is\" और \"She is\"। शब्द my, your, his और her (\"Her name is Sunita\")।"
+        },
+        "patternIds": [
+          "family.p.he_she_they",
+          "family.p.possessives"
+        ],
+        "drill": {
+          "exerciseKind": "gap_fill",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Show a family photo to a new friend (AI) and answer: Who is this? How old is he? What does she do?",
+          "hi": "एक नए दोस्त (AI) को परिवार की फ़ोटो दिखाएँ और जवाब दें: ये कौन हैं? वह कितने साल का है? वह क्या करती है?"
+        },
+        "roleplayId": "family.r.family_photo",
+        "aiPersona": {
+          "en": "A curious new friend who asks about the photo.",
+          "hi": "एक जिज्ञासु नया दोस्त जो फ़ोटो के बारे में पूछता है।"
+        },
+        "turns": 6,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Record your family tree in six sentences. Ask the AI one question: \"What is your sister's name?\"",
+          "hi": "अपने परिवार का वृक्ष छह वाक्यों में रिकॉर्ड करें। AI से एक सवाल पूछें: \"What is your sister's name?\""
+        },
+        "extensionTask": null
+      },
+      "expectedOutcome": {
+        "en": "I can talk about four people using he, she, my, his and her.",
+        "hi": "मैं he, she, my, his और her का प्रयोग करके चार लोगों के बारे में बात कर सकता/सकती हूँ।"
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 5,
+      "type": "LESSON_CHECKPOINT",
+      "phase": "ph1",
+      "title": {
+        "en": "Survival Phrases and Checkpoint 1",
+        "hi": "ज़रूरी बचाव वाक्य और चेकपॉइंट 1"
+      },
+      "objective": {
+        "en": "I can recover when I do not understand, and I can take the first checkpoint.",
+        "hi": "जब मुझे समझ न आए तो मैं स्थिति संभाल सकता/सकती हूँ, और मैं पहला चेकपॉइंट दे सकता/सकती हूँ।"
+      },
+      "unitRefs": [
+        {
+          "unit": "RESCUE",
+          "set": "core",
+          "role": "primary"
+        },
+        {
+          "unit": "GREET",
+          "set": "core",
+          "role": "review"
+        },
+        {
+          "unit": "PERSON",
+          "set": "facts",
+          "role": "review"
+        },
+        {
+          "unit": "OBJECTS",
+          "set": "core",
+          "role": "review"
+        },
+        {
+          "unit": "FAMILY",
+          "set": "core",
+          "role": "review"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "rescue.f.dont_understand",
+          "rescue.f.say_again",
+          "rescue.f.speak_slowly",
+          "rescue.f.help_me",
+          "rescue.f.do_you_speak_hindi",
+          "rescue.f.excuse_me",
+          "rescue.v.help",
+          "rescue.f.just_a_moment",
+          "rescue.f.write_down",
+          "rescue.v.again",
+          "rescue.f.didnt_catch",
+          "rescue.v.understand"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "rescue.p.can_you_please",
+          "rescue.p.dont_understand_pattern"
+        ],
+        "adaptive": {
+          "kind": "weak_items",
+          "count": 15
+        }
+      },
+      "speaking": {
+        "task": {
+          "en": "Use eight rescue phrases with an AI that speaks fast on purpose. Then Checkpoint 1: a two-minute spoken introduction with name, place, work or study, and family.",
+          "hi": "ऐसे AI के साथ आठ बचाव वाक्य इस्तेमाल करें जो जान-बूझकर तेज़ बोलता है। फिर चेकपॉइंट 1: नाम, जगह, काम या पढ़ाई और परिवार के साथ दो मिनट का मौखिक परिचय।"
+        },
+        "promptIds": [
+          "rescue.s.not_understand",
+          "rescue.s.tell_about_english"
+        ],
+        "pronunciationFocus": {
+          "en": "Polite, rising tone on \"Can you repeat that, please?\".",
+          "hi": "\"Can you repeat that, please?\" में विनम्र, ऊपर जाता स्वर।"
+        },
+        "targetSeconds": 120
+      },
+      "listening": {
+        "task": {
+          "en": "Checkpoint listening: five short questions such as \"What's your name?\" and \"Where are you from?\". Answer each one by voice.",
+          "hi": "चेकपॉइंट सुनना: \"What's your name?\" और \"Where are you from?\" जैसे पाँच छोटे सवाल। हर एक का जवाब बोलकर दें।"
+        },
+        "scriptIds": [
+          "rescue.l.slow_down"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Polite requests with \"Can you ___, please?\" and short commands such as \"Speak slowly.\"",
+          "hi": "\"Can you ___, please?\" वाले विनम्र अनुरोध और \"Speak slowly.\" जैसे छोटे आदेश।"
+        },
+        "patternIds": [
+          "rescue.p.can_you_please",
+          "rescue.p.dont_understand_pattern"
+        ],
+        "drill": {
+          "exerciseKind": "order_words",
+          "count": 5
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Phone call with a fast-speaking AI customer-care agent. Ask for repetition twice and spell your name once.",
+          "hi": "तेज़ बोलने वाले AI कस्टमर-केयर एजेंट के साथ फ़ोन कॉल। दो बार दोबारा बोलने को कहें और एक बार अपना नाम अक्षर-अक्षर बताएँ।"
+        },
+        "roleplayId": "rescue.r.noisy_phone",
+        "aiPersona": {
+          "en": "A fast-talking customer-care agent.",
+          "hi": "तेज़ बोलने वाला कस्टमर-केयर एजेंट।"
+        },
+        "turns": 6,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Review Days 1 to 4 with the AI-picked weak list of about 15 items. Redo any checkpoint task you missed.",
+          "hi": "दिन 1 से 4 को AI की चुनी कमज़ोर सूची (लगभग 15 आइटम) से दोहराएँ। चेकपॉइंट का जो काम छूटा हो उसे फिर करें।"
+        },
+        "extensionTask": null
+      },
+      "expectedOutcome": {
+        "en": "I can ask for help when I am lost in a conversation. Checkpoint 1 target (proposed): speaking and listening 60 out of 100 or higher; otherwise short targeted revision follows.",
+        "hi": "बातचीत में खो जाने पर मैं मदद माँग सकता/सकती हूँ। चेकपॉइंट 1 का लक्ष्य (प्रस्तावित): बोलना और सुनना दोनों में 100 में से 60 या अधिक; नहीं तो छोटा लक्षित रिवीज़न मिलेगा।"
+      },
+      "milestone": {
+        "key": "cp1"
+      },
+      "components": [
+        {
+          "kind": "speak_open",
+          "label": {
+            "en": "A two-minute spoken introduction",
+            "hi": "दो मिनट का मौखिक परिचय"
+          }
+        },
+        {
+          "kind": "listen_mcq",
+          "label": {
+            "en": "Five short listening questions answered by voice",
+            "hi": "आवाज़ से जवाब वाले पाँच छोटे सुनने के सवाल"
+          }
+        }
+      ],
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 6,
+      "type": "LESSON",
+      "phase": "ph2",
+      "title": {
+        "en": "My Daily Routine and Habits",
+        "hi": "मेरी दिनचर्या और आदतें"
+      },
+      "objective": {
+        "en": "I can describe an ordinary day in simple sentences.",
+        "hi": "मैं सरल वाक्यों में एक सामान्य दिन का वर्णन कर सकता/सकती हूँ।"
+      },
+      "unitRefs": [
+        {
+          "unit": "ROUTINE",
+          "set": "habits",
+          "role": "primary"
+        },
+        {
+          "unit": "RESCUE",
+          "set": "core",
+          "role": "review"
+        },
+        {
+          "unit": "FAMILY",
+          "set": "core",
+          "role": "review"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "routine.v.wake_up",
+          "routine.v.get_up",
+          "routine.v.breakfast",
+          "routine.v.go",
+          "routine.v.leave",
+          "routine.v.come",
+          "routine.v.dinner",
+          "routine.v.watch",
+          "routine.v.sleep",
+          "routine.v.always",
+          "routine.v.usually",
+          "routine.v.sometimes"
+        ],
+        "exposureItemIds": [
+          "routine.f.what_time_do_you"
+        ],
+        "patternIds": [
+          "routine.p.present_habits",
+          "routine.p.time_prepositions"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Describe your day in eight sentences: \"I wake up at... I go to...\".",
+          "hi": "अपना दिन आठ वाक्यों में बताएँ: \"I wake up at... I go to...\"।"
+        },
+        "promptIds": [
+          "routine.s.my_whole_day"
+        ],
+        "pronunciationFocus": {
+          "en": "Sentence stress on the verb and the time.",
+          "hi": "क्रिया और समय पर वाक्य का ज़ोर।"
+        },
+        "targetSeconds": 120
+      },
+      "listening": {
+        "task": {
+          "en": "Hear a 30-second routine and put six picture cards in the right order.",
+          "hi": "30 सेकंड की दिनचर्या सुनें और छह चित्र-कार्ड सही क्रम में लगाएँ।"
+        },
+        "scriptIds": [
+          "routine.l.meena_day"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Present simple with I, you, we, they (\"I go\", \"I don't go\"). Time phrases: at 7, in the morning, in the evening.",
+          "hi": "I, you, we, they के साथ simple present (\"I go\", \"I don't go\")। समय के वाक्यांश: at 7, in the morning, in the evening।"
+        },
+        "patternIds": [
+          "routine.p.present_habits",
+          "routine.p.time_prepositions"
+        ],
+        "drill": {
+          "exerciseKind": "gap_fill",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Talk to a new flatmate and agree on a morning schedule: \"I wake up at 6. Do you...?\"",
+          "hi": "नए फ़्लैटमेट से बात करें और सुबह का कार्यक्रम तय करें: \"I wake up at 6. Do you...?\""
+        },
+        "roleplayId": "routine.r.new_flatmate",
+        "aiPersona": {
+          "en": "A friendly new flatmate.",
+          "hi": "एक मिलनसार नया फ़्लैटमेट।"
+        },
+        "turns": 6,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Record \"My day\" in one minute with eight sentences. Write three negative sentences such as \"I don't eat lunch at home.\"",
+          "hi": "एक मिनट में आठ वाक्यों वाला \"My day\" रिकॉर्ड करें। \"I don't eat lunch at home.\" जैसे तीन नकारात्मक वाक्य लिखें।"
+        },
+        "extensionTask": null
+      },
+      "expectedOutcome": {
+        "en": "I can describe a normal day with simple present sentences.",
+        "hi": "मैं simple present वाक्यों में एक सामान्य दिन का वर्णन कर सकता/सकती हूँ।"
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 7,
+      "type": "LESSON",
+      "phase": "ph2",
+      "title": {
+        "en": "Time, Days and Appointments",
+        "hi": "समय, दिन और अपॉइंटमेंट"
+      },
+      "objective": {
+        "en": "I can say and understand times and days.",
+        "hi": "मैं समय और दिन बोल और समझ सकता/सकती हूँ।"
+      },
+      "unitRefs": [
+        {
+          "unit": "ROUTINE",
+          "set": "time",
+          "role": "primary"
+        },
+        {
+          "unit": "ROUTINE",
+          "set": "third_person",
+          "role": "secondary"
+        },
+        {
+          "unit": "ROUTINE",
+          "set": "habits",
+          "role": "review"
+        },
+        {
+          "unit": "PERSON",
+          "set": "facts",
+          "role": "review"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "routine.v.sixty",
+          "routine.v.twenty",
+          "routine.v.forty",
+          "routine.v.ninety",
+          "routine.v.clock",
+          "routine.f.what_time_is_it",
+          "routine.f.half_past",
+          "routine.f.at_oclock",
+          "routine.f.quarter_past",
+          "routine.f.quarter_to",
+          "routine.v.early",
+          "routine.v.late"
+        ],
+        "exposureItemIds": [
+          "routine.f.on_mondays",
+          "routine.f.every_day",
+          "routine.f.are_you_free",
+          "routine.v.weekend"
+        ],
+        "patternIds": [
+          "routine.p.time_prepositions",
+          "routine.p.third_person_s"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Say ten times aloud from clock pictures, then tell your weekly timetable.",
+          "hi": "घड़ी के चित्र देखकर दस समय बोलें, फिर अपनी साप्ताहिक समय-सारणी बताएँ।"
+        },
+        "promptIds": [
+          "routine.s.read_the_clock",
+          "routine.s.weekday_weekend"
+        ],
+        "pronunciationFocus": {
+          "en": "Fifteen and fifty, thirteen and thirty: stress the right syllable.",
+          "hi": "fifteen और fifty, thirteen और thirty: सही अक्षर पर ज़ोर दें।"
+        },
+        "targetSeconds": 120
+      },
+      "listening": {
+        "task": {
+          "en": "Hear six short announcements (train, class, shop opening) and write the time you hear in each.",
+          "hi": "छह छोटी घोषणाएँ (ट्रेन, क्लास, दुकान खुलना) सुनें और हर एक में सुना हुआ समय लिखें।"
+        },
+        "scriptIds": [
+          "routine.l.class_timetable"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "\"What time...?\", \"at\" with a time, \"on\" with a day. Third person: \"He starts at 9.\"",
+          "hi": "\"What time...?\", समय के साथ \"at\", दिन के साथ \"on\"। Third person: \"He starts at 9.\""
+        },
+        "patternIds": [
+          "routine.p.time_prepositions",
+          "routine.p.third_person_s"
+        ],
+        "drill": {
+          "exerciseKind": "gap_fill",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Book a clinic appointment by phone: \"Is the doctor free on Tuesday at 4?\"",
+          "hi": "फ़ोन पर क्लिनिक अपॉइंटमेंट बुक करें: \"Is the doctor free on Tuesday at 4?\""
+        },
+        "roleplayId": "routine.r.clinic_booking",
+        "aiPersona": {
+          "en": "A friendly clinic receptionist.",
+          "hi": "क्लिनिक की एक मिलनसार रिसेप्शनिस्ट।"
+        },
+        "turns": 6,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Describe a weekly timetable aloud in seven sentences. Do ten AI time-dictations.",
+          "hi": "सात वाक्यों में एक साप्ताहिक समय-सारणी बोलकर बताएँ। AI के दस समय-डिक्टेशन करें।"
+        },
+        "extensionTask": null
+      },
+      "expectedOutcome": {
+        "en": "I can say and understand clock times, days and simple schedules.",
+        "hi": "मैं घड़ी के समय, दिन और सरल समय-सारणी बोल और समझ सकता/सकती हूँ।"
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 8,
+      "type": "LESSON",
+      "phase": "ph2",
+      "title": {
+        "en": "Asking Questions: Who, What, Where, When",
+        "hi": "सवाल पूछना: Who, What, Where, When"
+      },
+      "objective": {
+        "en": "I can ask and answer simple everyday questions.",
+        "hi": "मैं रोज़मर्रा के सरल सवाल पूछ और उनके जवाब दे सकता/सकती हूँ।"
+      },
+      "unitRefs": [
+        {
+          "unit": "QUESTIONS",
+          "set": "core",
+          "role": "primary"
+        },
+        {
+          "unit": "ROUTINE",
+          "set": "time",
+          "role": "review"
+        },
+        {
+          "unit": "ROUTINE",
+          "set": "habits",
+          "role": "review"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "questions.v.who",
+          "questions.v.what",
+          "questions.v.where",
+          "questions.v.when",
+          "questions.v.why",
+          "questions.v.how",
+          "questions.f.do_you_like",
+          "questions.f.are_you_ready",
+          "questions.f.which_one",
+          "questions.f.yes_i_do",
+          "questions.f.no_i_dont",
+          "questions.f.where_is_the"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "questions.p.wh_questions",
+          "questions.p.short_answers"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Ask the AI ten questions about its day.",
+          "hi": "AI से उसके दिन के बारे में दस सवाल पूछें।"
+        },
+        "promptIds": [
+          "questions.s.interview_me"
+        ],
+        "pronunciationFocus": {
+          "en": "Rising tone on yes or no questions, falling tone on wh- questions.",
+          "hi": "हाँ-ना वाले सवालों में ऊपर जाता स्वर, wh- सवालों में नीचे आता स्वर।"
+        },
+        "targetSeconds": 120
+      },
+      "listening": {
+        "task": {
+          "en": "Hear eight questions and choose the right answer (A, B or C). Decide by voice alone whether each sentence is a question or a statement.",
+          "hi": "आठ सवाल सुनें और सही जवाब (A, B या C) चुनें। सिर्फ़ आवाज़ से तय करें कि हर वाक्य सवाल है या बयान।"
+        },
+        "scriptIds": [
+          "questions.l.quick_quiz"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Question formation: Wh- word plus do, does, are or is plus the subject. Short answers with \"do\" and \"don't\".",
+          "hi": "सवाल बनाना: Wh- शब्द + do, does, are या is + कर्ता। \"do\" और \"don't\" के छोटे जवाब।"
+        },
+        "patternIds": [
+          "questions.p.wh_questions",
+          "questions.p.short_answers"
+        ],
+        "drill": {
+          "exerciseKind": "order_words",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Interview a new neighbour: ask five questions to learn three facts (job, city, hobby).",
+          "hi": "नए पड़ोसी का इंटरव्यू लें: तीन बातें (काम, शहर, शौक) जानने के लिए पाँच सवाल पूछें।"
+        },
+        "roleplayId": "questions.r.interview_neighbour",
+        "aiPersona": {
+          "en": "A new neighbour who answers briefly.",
+          "hi": "एक नया पड़ोसी जो छोटे जवाब देता है।"
+        },
+        "turns": 6,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Write eight questions for a classmate. Ask three of them to the AI and record the answers.",
+          "hi": "सहपाठी के लिए आठ सवाल लिखें। उनमें से तीन AI से पूछें और जवाब रिकॉर्ड करें।"
+        },
+        "extensionTask": null
+      },
+      "expectedOutcome": {
+        "en": "I can ask and answer basic yes or no questions and wh- questions.",
+        "hi": "मैं बुनियादी हाँ-ना वाले और wh- सवाल पूछ और उनके जवाब दे सकता/सकती हूँ।"
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 9,
+      "type": "LESSON",
+      "phase": "ph2",
+      "title": {
+        "en": "Food and Drink Basics",
+        "hi": "खाना और पीना: बुनियादी बातें"
+      },
+      "objective": {
+        "en": "I can order food and say what I like and do not like.",
+        "hi": "मैं खाना ऑर्डर कर सकता/सकती हूँ और बता सकता/सकती हूँ कि मुझे क्या पसंद है और क्या नहीं।"
+      },
+      "unitRefs": [
+        {
+          "unit": "FOOD",
+          "set": "core",
+          "role": "primary"
+        },
+        {
+          "unit": "QUESTIONS",
+          "set": "core",
+          "role": "review"
+        },
+        {
+          "unit": "ROUTINE",
+          "set": "time",
+          "role": "review"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "food.v.water",
+          "food.v.tea",
+          "food.v.coffee",
+          "food.v.rice",
+          "food.v.bread",
+          "food.v.chicken",
+          "food.v.vegetables",
+          "food.v.fruit",
+          "food.ph.id_like",
+          "food.ph.dont_eat",
+          "food.v.hungry",
+          "food.v.thirsty"
+        ],
+        "exposureItemIds": [
+          "food.v.tasty",
+          "food.ph.i_want",
+          "food.ph.how_much"
+        ],
+        "patternIds": [
+          "food.p.some_any",
+          "food.p.like_because"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Order five items with \"I'd like...\". Talk about a favourite food: \"I like biryani because it is tasty.\"",
+          "hi": "\"I'd like...\" से पाँच चीज़ें ऑर्डर करें। अपने पसंदीदा खाने के बारे में बोलें: \"I like biryani because it is tasty.\""
+        },
+        "promptIds": [
+          "food.s.order_five",
+          "food.s.favourite_food"
+        ],
+        "pronunciationFocus": {
+          "en": "The words chicken, vegetable and sandwich.",
+          "hi": "शब्द chicken, vegetable और sandwich।"
+        },
+        "targetSeconds": 120
+      },
+      "listening": {
+        "task": {
+          "en": "Hear a menu read aloud and tick the items and prices. Hear three short orders and match them to pictures.",
+          "hi": "पढ़कर सुनाया गया मेन्यू सुनें और आइटम व दाम पर टिक करें। तीन छोटे ऑर्डर सुनें और उन्हें चित्रों से मिलाएँ।"
+        },
+        "scriptIds": [
+          "food.l.dhaba_menu",
+          "food.l.tea_stall"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "\"Some\" and \"any\" with food words. \"I like\" and \"I don't like\" with a reason using \"because\".",
+          "hi": "खाने के शब्दों के साथ \"some\" और \"any\"। \"because\" से कारण के साथ \"I like\" और \"I don't like\"।"
+        },
+        "patternIds": [
+          "food.p.some_any",
+          "food.p.like_because"
+        ],
+        "drill": {
+          "exerciseKind": "gap_fill",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Cafe: order tea and a snack, ask \"How much is it?\" and pay.",
+          "hi": "कैफ़े: चाय और स्नैक ऑर्डर करें, \"How much is it?\" पूछें और भुगतान करें।"
+        },
+        "roleplayId": "food.r.cafe_order",
+        "aiPersona": {
+          "en": "A friendly cafe waiter.",
+          "hi": "कैफ़े का मिलनसार वेटर।"
+        },
+        "turns": 6,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Create a six-item dinner menu and say it aloud. Learn five new food words; you may scan your kitchen with Smart Vision.",
+          "hi": "छह आइटम का डिनर मेन्यू बनाएँ और बोलकर सुनाएँ। खाने के पाँच नए शब्द सीखें; चाहें तो Smart Vision से रसोई स्कैन करें।"
+        },
+        "extensionTask": null
+      },
+      "expectedOutcome": {
+        "en": "I can order food and drink and say what I like and dislike.",
+        "hi": "मैं खाना-पीना ऑर्डर कर सकता/सकती हूँ और अपनी पसंद-नापसंद बता सकता/सकती हूँ।"
+      },
+      "milestone": null,
+      "optional": {
+        "vision": {
+          "task": {
+            "en": "Scan your kitchen with Smart Vision and name three foods you find.",
+            "hi": "Smart Vision से अपनी रसोई स्कैन करें और जो तीन खाने की चीज़ें मिलें उनके नाम बताएँ।"
+          },
+          "unit": "FOOD"
+        },
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 10,
+      "type": "LESSON_CHECKPOINT",
+      "phase": "ph2",
+      "title": {
+        "en": "Shopping and Prices and Checkpoint 2",
+        "hi": "खरीदारी और दाम, और चेकपॉइंट 2"
+      },
+      "objective": {
+        "en": "I can shop for simple items, and I can take the second checkpoint.",
+        "hi": "मैं सरल चीज़ें खरीद सकता/सकती हूँ, और मैं दूसरा चेकपॉइंट दे सकता/सकती हूँ।"
+      },
+      "unitRefs": [
+        {
+          "unit": "SHOP",
+          "set": "core",
+          "role": "primary"
+        },
+        {
+          "unit": "FOOD",
+          "set": "core",
+          "role": "review"
+        },
+        {
+          "unit": "ROUTINE",
+          "set": "habits",
+          "role": "review"
+        },
+        {
+          "unit": "ROUTINE",
+          "set": "time",
+          "role": "review"
+        },
+        {
+          "unit": "QUESTIONS",
+          "set": "core",
+          "role": "review"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "shop.ph.how_much_this",
+          "shop.ph.its_rupees",
+          "shop.v.cheap",
+          "shop.v.expensive",
+          "shop.ph.smaller_size",
+          "shop.ph.ill_take_it",
+          "shop.ph.pay_by_card",
+          "shop.v.thousand",
+          "shop.v.price",
+          "shop.v.discount",
+          "shop.v.cheaper",
+          "shop.ph.give_discount"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "shop.p.how_much_many",
+          "shop.p.this_these",
+          "shop.p.comparison"
+        ],
+        "adaptive": {
+          "kind": "weak_items",
+          "count": 15
+        }
+      },
+      "speaking": {
+        "task": {
+          "en": "Say ten prices aloud and ask for a discount politely in three turns. Checkpoint 2: three-minute spoken tasks on daily routine, ordering and prices.",
+          "hi": "दस दाम बोलकर बताएँ और तीन बार में विनम्रता से छूट माँगें। चेकपॉइंट 2: दिनचर्या, ऑर्डर देने और दामों पर तीन मिनट के बोलने वाले काम।"
+        },
+        "promptIds": [
+          "shop.s.say_prices",
+          "shop.s.bargain_three_turns"
+        ],
+        "pronunciationFocus": {
+          "en": "Clear numbers: 250 and 2,500, \"-teen\" and \"-ty\".",
+          "hi": "साफ़ अंक: 250 और 2,500, \"-teen\" और \"-ty\"।"
+        },
+        "targetSeconds": 180
+      },
+      "listening": {
+        "task": {
+          "en": "Checkpoint listening: five shop dialogues. Answer questions about the item, the size and the price.",
+          "hi": "चेकपॉइंट सुनना: दुकान की पाँच बातचीत। चीज़, साइज़ और दाम के बारे में सवालों के जवाब दें।"
+        },
+        "scriptIds": [
+          "shop.l.clothes_shop",
+          "shop.l.street_bargain",
+          "shop.l.shoe_payment"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "\"How much\" and \"how many\", \"this\" and \"these\", and simple comparison: cheap, cheaper.",
+          "hi": "\"How much\" और \"how many\", \"this\" और \"these\", और सरल तुलना: cheap, cheaper।"
+        },
+        "patternIds": [
+          "shop.p.how_much_many",
+          "shop.p.this_these",
+          "shop.p.comparison"
+        ],
+        "drill": {
+          "exerciseKind": "gap_fill",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Clothes shop: ask the price, ask for a size, ask for a discount, and pay by card or cash.",
+          "hi": "कपड़ों की दुकान: दाम पूछें, साइज़ पूछें, छूट माँगें, और कार्ड या नकद से भुगतान करें।"
+        },
+        "roleplayId": "shop.r.clothes_shop",
+        "aiPersona": {
+          "en": "A shopkeeper at a clothes shop.",
+          "hi": "कपड़ों की दुकान का दुकानदार।"
+        },
+        "turns": 6,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Review weak items from Days 6 to 9 with the AI-picked list. Say ten numbers between 100 and 1000.",
+          "hi": "दिन 6 से 9 की कमज़ोर चीज़ें AI की चुनी सूची से दोहराएँ। 100 से 1000 के बीच के दस अंक बोलें।"
+        },
+        "extensionTask": null
+      },
+      "expectedOutcome": {
+        "en": "I can shop for simple items. Checkpoint 2 target (proposed): speaking and listening 60 out of 100 or higher; otherwise short targeted revision follows.",
+        "hi": "मैं सरल चीज़ों की खरीदारी कर सकता/सकती हूँ। चेकपॉइंट 2 का लक्ष्य (प्रस्तावित): बोलना और सुनना दोनों में 100 में से 60 या अधिक; नहीं तो छोटा लक्षित रिवीज़न मिलेगा।"
+      },
+      "milestone": {
+        "key": "cp2"
+      },
+      "components": [
+        {
+          "kind": "speak_open",
+          "label": {
+            "en": "Three-minute spoken tasks: routine, ordering, prices",
+            "hi": "तीन मिनट के बोलने के काम: दिनचर्या, ऑर्डर, दाम"
+          }
+        },
+        {
+          "kind": "listen_mcq",
+          "label": {
+            "en": "Five shop dialogues with questions",
+            "hi": "सवालों के साथ दुकान की पाँच बातचीत"
+          }
+        }
+      ],
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 11,
+      "type": "LESSON",
+      "phase": "ph3",
+      "title": {
+        "en": "Places and Directions in Town",
+        "hi": "शहर में जगहें और रास्ता"
+      },
+      "objective": {
+        "en": "I can ask for directions and give simple directions.",
+        "hi": "मैं रास्ता पूछ सकता/सकती हूँ और सरल रास्ता बता सकता/सकती हूँ।"
+      },
+      "unitRefs": [
+        {
+          "unit": "DIRECT",
+          "set": "places",
+          "role": "primary"
+        },
+        {
+          "unit": "SHOP",
+          "set": "core",
+          "role": "review"
+        },
+        {
+          "unit": "QUESTIONS",
+          "set": "core",
+          "role": "review"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "direct.v.bank",
+          "direct.v.hospital",
+          "direct.v.station",
+          "direct.v.market",
+          "direct.v.pharmacy",
+          "direct.ph.where_is",
+          "direct.ph.turn_left",
+          "direct.ph.turn_right",
+          "direct.ph.go_straight",
+          "direct.ph.next_to",
+          "direct.ph.opposite",
+          "direct.ph.how_far"
+        ],
+        "exposureItemIds": [
+          "direct.ph.between"
+        ],
+        "patternIds": [
+          "direct.p.prepositions",
+          "direct.p.imperatives"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Give directions from a simple map in five steps. Ask politely: \"Excuse me, where is the pharmacy?\"",
+          "hi": "एक सरल नक़्शे से पाँच चरणों में रास्ता बताएँ। विनम्रता से पूछें: \"Excuse me, where is the pharmacy?\""
+        },
+        "promptIds": [
+          "direct.s.map_five_steps",
+          "direct.s.ask_pharmacy"
+        ],
+        "pronunciationFocus": {
+          "en": "Clear stress in turn LEFT, go STRAIGHT, next TO.",
+          "hi": "turn LEFT, go STRAIGHT, next TO में साफ़ ज़ोर।"
+        },
+        "targetSeconds": 120
+      },
+      "listening": {
+        "task": {
+          "en": "Follow three spoken direction clips by tracing the route on a map. Stop at the right building.",
+          "hi": "तीन बोले गए रास्ते के क्लिप सुनें और नक़्शे पर रास्ता खींचें। सही इमारत पर रुकें।"
+        },
+        "scriptIds": [
+          "direct.l.clip_pharmacy",
+          "direct.l.clip_post_office",
+          "direct.l.clip_station_landmark"
+        ],
+        "speeds": [
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Prepositions of place (next to, opposite, between). Commands: \"Turn left. Go straight.\"",
+          "hi": "जगह बताने वाले शब्द (next to, opposite, between)। आदेश: \"Turn left. Go straight.\""
+        },
+        "patternIds": [
+          "direct.p.prepositions",
+          "direct.p.imperatives"
+        ],
+        "drill": {
+          "exerciseKind": "gap_fill",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "A tourist (AI) asks you the way to the station. Answer using the map.",
+          "hi": "एक पर्यटक (AI) आपसे स्टेशन का रास्ता पूछता है। नक़्शे की मदद से जवाब दें।"
+        },
+        "roleplayId": "direct.r.tourist_station",
+        "aiPersona": {
+          "en": "A tourist who is a little lost.",
+          "hi": "एक पर्यटक जो थोड़ा रास्ता भटक गया है।"
+        },
+        "turns": 6,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Describe the route from your home to the nearest market in six recorded sentences.",
+          "hi": "अपने घर से सबसे पास के बाज़ार तक का रास्ता छह रिकॉर्ड किए वाक्यों में बताएँ।"
+        },
+        "extensionTask": null
+      },
+      "expectedOutcome": {
+        "en": "I can ask for and give simple directions.",
+        "hi": "मैं सरल रास्ता पूछ और बता सकता/सकती हूँ।"
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 12,
+      "type": "LESSON",
+      "phase": "ph3",
+      "title": {
+        "en": "Transport and Travel Tickets",
+        "hi": "परिवहन और यात्रा के टिकट"
+      },
+      "objective": {
+        "en": "I can buy a ticket and understand key travel announcements.",
+        "hi": "मैं टिकट खरीद सकता/सकती हूँ और यात्रा की मुख्य घोषणाएँ समझ सकता/सकती हूँ।"
+      },
+      "unitRefs": [
+        {
+          "unit": "DIRECT",
+          "set": "transport",
+          "role": "primary"
+        },
+        {
+          "unit": "DIRECT",
+          "set": "places",
+          "role": "review"
+        },
+        {
+          "unit": "FOOD",
+          "set": "core",
+          "role": "review"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "direct.v.ticket",
+          "direct.v.platform",
+          "direct.v.delay",
+          "direct.v.luggage",
+          "direct.v.taxi",
+          "direct.v.metro",
+          "direct.ph.one_ticket",
+          "direct.ph.what_time_leave",
+          "direct.ph.which_platform",
+          "direct.ph.how_long_take",
+          "direct.ph.right_bus",
+          "direct.v.bus_stop"
+        ],
+        "exposureItemIds": [
+          "direct.v.station",
+          "direct.ph.where_is"
+        ],
+        "patternIds": [
+          "direct.p.present_continuous",
+          "direct.p.going_to_travel"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Buy a ticket in four turns. Read four announcement-style sentences aloud.",
+          "hi": "चार बार की बातचीत में टिकट खरीदें। घोषणा जैसे चार वाक्य ज़ोर से पढ़ें।"
+        },
+        "promptIds": [
+          "direct.s.buy_ticket",
+          "direct.s.announcement_read"
+        ],
+        "pronunciationFocus": {
+          "en": "Word stress in PLATform and TICKet.",
+          "hi": "PLATform और TICKet में शब्द का ज़ोर।"
+        },
+        "targetSeconds": 120
+      },
+      "listening": {
+        "task": {
+          "en": "Hear a railway announcement about a delay and a platform change, then a sold-out train at the ticket counter. Say which platform, how late the train is, and what the traveller does next.",
+          "hi": "देरी और प्लेटफ़ॉर्म बदलने की रेलवे घोषणा सुनें, फिर टिकट काउंटर पर भरी हुई ट्रेन की बातचीत। बताएँ कि कौन-सा प्लेटफ़ॉर्म है, ट्रेन कितनी लेट है, और यात्री आगे क्या करता है।"
+        },
+        "scriptIds": [
+          "direct.l.railway_announcement",
+          "direct.l.sold_out"
+        ],
+        "speeds": [
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Present continuous for now (\"The train is coming\"). \"I'm going to ___\" for travel plans.",
+          "hi": "अभी की बात के लिए present continuous (\"The train is coming\")। यात्रा की योजना के लिए \"I'm going to ___\"।"
+        },
+        "patternIds": [
+          "direct.p.present_continuous",
+          "direct.p.going_to_travel"
+        ],
+        "drill": {
+          "exerciseKind": "gap_fill",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Ticket counter: buy a one-way ticket and ask the departure time and platform. The first train is sold out, so find another one.",
+          "hi": "टिकट काउंटर: एकतरफ़ा टिकट खरीदें और रवानगी का समय व प्लेटफ़ॉर्म पूछें। पहली ट्रेन भरी हुई है, इसलिए दूसरी ढूँढें।"
+        },
+        "roleplayId": "direct.r.ticket_counter",
+        "aiPersona": {
+          "en": "A busy ticket clerk.",
+          "hi": "एक व्यस्त टिकट क्लर्क।"
+        },
+        "turns": 6,
+        "twist": {
+          "en": "The first train is sold out.",
+          "hi": "पहली ट्रेन के टिकट खत्म हैं।"
+        }
+      },
+      "homework": {
+        "task": {
+          "en": "Plan a three-stop trip aloud with \"First, then, finally\". Replay it and find two mistakes.",
+          "hi": "\"First, then, finally\" के साथ तीन पड़ावों की यात्रा बोलकर योजना बनाएँ। उसे फिर सुनें और दो ग़लतियाँ खोजें।"
+        },
+        "extensionTask": null
+      },
+      "expectedOutcome": {
+        "en": "I can buy a ticket and understand key travel announcements.",
+        "hi": "मैं टिकट खरीद सकता/सकती हूँ और यात्रा की मुख्य घोषणाएँ समझ सकता/सकती हूँ।"
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 13,
+      "type": "LESSON",
+      "phase": "ph3",
+      "title": {
+        "en": "Restaurant Conversation: Order and Pay",
+        "hi": "रेस्तराँ में बातचीत: ऑर्डर और भुगतान"
+      },
+      "objective": {
+        "en": "I can hold a complete, polite restaurant conversation.",
+        "hi": "मैं रेस्तराँ में पूरी और विनम्र बातचीत कर सकता/सकती हूँ।"
+      },
+      "unitRefs": [
+        {
+          "unit": "FOOD",
+          "set": "restaurant",
+          "role": "primary"
+        },
+        {
+          "unit": "DIRECT",
+          "set": "transport",
+          "role": "review"
+        },
+        {
+          "unit": "DIRECT",
+          "set": "places",
+          "role": "review"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "food.v.menu",
+          "food.v.order",
+          "food.v.bill",
+          "food.v.dessert",
+          "food.ph.could_i_have",
+          "food.ph.is_it_spicy",
+          "food.ph.bill_please",
+          "food.ph.was_delicious",
+          "food.ph.recommend",
+          "food.ph.less_spicy",
+          "food.ph.not_ordered",
+          "food.ph.no_onion"
+        ],
+        "exposureItemIds": [
+          "food.ph.table_for_two",
+          "food.ph.pay_upi"
+        ],
+        "patternIds": [
+          "food.p.would_like"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Hold a full three-minute restaurant conversation. Make polite requests with \"Could I have...\".",
+          "hi": "तीन मिनट की पूरी रेस्तराँ बातचीत करें। \"Could I have...\" से विनम्र अनुरोध करें।"
+        },
+        "promptIds": [
+          "food.s.polite_requests"
+        ],
+        "pronunciationFocus": {
+          "en": "Clear \"-ed\" endings, for example in ordered and wanted.",
+          "hi": "ordered और wanted जैसे शब्दों में साफ़ \"-ed\" का अंत।"
+        },
+        "targetSeconds": 180
+      },
+      "listening": {
+        "task": {
+          "en": "Overhear a table conversation. Say what each person ordered and what the problem was (a wrong dish).",
+          "hi": "किसी मेज़ की बातचीत सुनें। बताएँ कि हर व्यक्ति ने क्या ऑर्डर किया और समस्या क्या थी (ग़लत व्यंजन)।"
+        },
+        "scriptIds": [
+          "food.l.wrong_dish"
+        ],
+        "speeds": [
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Polite requests: Could I, Can I, May I. \"I would like\" is more polite than \"I want\".",
+          "hi": "विनम्र अनुरोध: Could I, Can I, May I। \"I would like\", \"I want\" से ज़्यादा विनम्र है।"
+        },
+        "patternIds": [
+          "food.p.would_like"
+        ],
+        "drill": {
+          "exerciseKind": "order_words",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Restaurant: order for two, ask if a dish is spicy, politely report a wrong dish, and ask for the bill.",
+          "hi": "रेस्तराँ: दो लोगों के लिए ऑर्डर दें, पूछें कि व्यंजन तीखा है या नहीं, ग़लत व्यंजन की विनम्रता से शिकायत करें और बिल माँगें।"
+        },
+        "roleplayId": "food.r.restaurant_two",
+        "aiPersona": {
+          "en": "A polite restaurant waiter.",
+          "hi": "रेस्तराँ का विनम्र वेटर।"
+        },
+        "turns": 8,
+        "twist": {
+          "en": "The waiter brings the wrong dish.",
+          "hi": "वेटर ग़लत व्यंजन ले आता है।"
+        }
+      },
+      "homework": {
+        "task": {
+          "en": "Record the full restaurant dialogue again without notes. List five polite phrases you will use this week.",
+          "hi": "पूरी रेस्तराँ बातचीत बिना नोट्स के फिर रिकॉर्ड करें। इस हफ़्ते इस्तेमाल करने के लिए पाँच विनम्र वाक्यांश लिखें।"
+        },
+        "extensionTask": null
+      },
+      "expectedOutcome": {
+        "en": "I can complete a restaurant visit, including politely handling a problem.",
+        "hi": "मैं रेस्तराँ की पूरी यात्रा संभाल सकता/सकती हूँ, जिसमें किसी समस्या को विनम्रता से कहना भी शामिल है।"
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 14,
+      "type": "LESSON",
+      "phase": "ph3",
+      "title": {
+        "en": "Health and Emergencies: Asking Help",
+        "hi": "सेहत और आपात स्थिति: मदद माँगना"
+      },
+      "objective": {
+        "en": "I can describe a health problem and ask for help.",
+        "hi": "मैं सेहत की समस्या बता सकता/सकती हूँ और मदद माँग सकता/सकती हूँ।"
+      },
+      "unitRefs": [
+        {
+          "unit": "HEALTH",
+          "set": "core",
+          "role": "primary"
+        },
+        {
+          "unit": "FOOD",
+          "set": "restaurant",
+          "role": "review"
+        },
+        {
+          "unit": "DIRECT",
+          "set": "places",
+          "role": "review"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "health.v.headache",
+          "health.v.fever",
+          "health.v.stomach_ache",
+          "health.v.medicine",
+          "health.v.doctor",
+          "health.ph.feel_sick",
+          "health.ph.hurts_here",
+          "health.ph.call_ambulance",
+          "health.ph.need_help",
+          "health.v.tablet",
+          "health.v.cough",
+          "health.v.sore_throat"
+        ],
+        "exposureItemIds": [
+          "health.v.pharmacy"
+        ],
+        "patternIds": [
+          "health.p.symptoms",
+          "health.p.should"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Describe four symptoms with \"I have a...\" and \"My ... hurts\". Say the emergency phrases clearly and loudly.",
+          "hi": "\"I have a...\" और \"My ... hurts\" से चार लक्षण बताएँ। आपात वाक्य साफ़ और ऊँची आवाज़ में बोलें।"
+        },
+        "promptIds": [
+          "health.s.four_symptoms",
+          "health.s.emergency_phrases"
+        ],
+        "pronunciationFocus": {
+          "en": "Strong, clear voice on \"Call an ambulance!\" and \"I need help.\"",
+          "hi": "\"Call an ambulance!\" और \"I need help.\" पर मज़बूत, साफ़ आवाज़।"
+        },
+        "targetSeconds": 120
+      },
+      "listening": {
+        "task": {
+          "en": "Hear a doctor's advice (\"Take this medicine twice a day\"). Say how often, for how long, and what to avoid.",
+          "hi": "डॉक्टर की सलाह सुनें (\"Take this medicine twice a day\")। बताएँ कितनी बार, कितने समय तक, और किससे बचना है।"
+        },
+        "scriptIds": [
+          "health.l.clinic_visit"
+        ],
+        "speeds": [
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "\"I have\" plus a symptom, \"My ___ hurts\", and \"should\" or \"shouldn't\" for advice.",
+          "hi": "\"I have\" के साथ लक्षण, \"My ___ hurts\", और सलाह के लिए \"should\" या \"shouldn't\"।"
+        },
+        "patternIds": [
+          "health.p.symptoms",
+          "health.p.should"
+        ],
+        "drill": {
+          "exerciseKind": "gap_fill",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Doctor visit: explain your symptoms, answer three questions and understand the advice.",
+          "hi": "डॉक्टर से मुलाक़ात: अपने लक्षण बताएँ, तीन सवालों के जवाब दें और सलाह समझें।"
+        },
+        "roleplayId": "health.r.doctor_visit",
+        "aiPersona": {
+          "en": "A calm clinic doctor.",
+          "hi": "एक शांत क्लिनिक डॉक्टर।"
+        },
+        "turns": 6,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Memorise ten emergency phrases and record them. Save them to your must-know list.",
+          "hi": "दस आपात वाक्यांश याद करें और रिकॉर्ड करें। उन्हें अपनी ज़रूर-जानने-वाली सूची में सहेजें।"
+        },
+        "extensionTask": null
+      },
+      "expectedOutcome": {
+        "en": "I can describe a health problem and ask for help.",
+        "hi": "मैं सेहत की समस्या बता सकता/सकती हूँ और मदद माँग सकता/सकती हूँ।"
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 15,
+      "type": "LESSON_CHECKPOINT",
+      "phase": "ph3",
+      "title": {
+        "en": "Making Plans and Phone Calls and Checkpoint 3",
+        "hi": "योजना बनाना और फ़ोन कॉल, और चेकपॉइंट 3"
+      },
+      "objective": {
+        "en": "I can arrange to meet someone, and I can understand short phone messages.",
+        "hi": "मैं किसी से मिलने की योजना बना सकता/सकती हूँ, और छोटे फ़ोन संदेश समझ सकता/सकती हूँ।"
+      },
+      "unitRefs": [
+        {
+          "unit": "PHONE",
+          "set": "core",
+          "role": "primary"
+        },
+        {
+          "unit": "HEALTH",
+          "set": "core",
+          "role": "review"
+        },
+        {
+          "unit": "DIRECT",
+          "set": "transport",
+          "role": "review"
+        },
+        {
+          "unit": "DIRECT",
+          "set": "places",
+          "role": "review"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "phone.ph.are_you_free",
+          "phone.ph.lets_meet",
+          "phone.ph.sorry_cant",
+          "phone.ph.how_about",
+          "phone.ph.leave_message",
+          "phone.ph.hold_on",
+          "phone.v.message",
+          "phone.v.free",
+          "phone.v.invite",
+          "phone.ph.call_back",
+          "phone.ph.who_calling",
+          "phone.ph.speaking"
+        ],
+        "exposureItemIds": [],
+        "patternIds": [
+          "phone.p.suggestions",
+          "phone.p.can_cant"
+        ],
+        "adaptive": {
+          "kind": "weak_items",
+          "count": 15
+        }
+      },
+      "speaking": {
+        "task": {
+          "en": "Make and decline invitations. Say the time and place clearly on a phone-style call.",
+          "hi": "निमंत्रण दें और उन्हें विनम्रता से मना करें। फ़ोन जैसी कॉल पर समय और जगह साफ़ बोलें।"
+        },
+        "promptIds": [
+          "phone.s.make_invitation",
+          "phone.s.refuse_politely"
+        ],
+        "pronunciationFocus": {
+          "en": "Clear time and place words: \"Saturday at four, near the station.\"",
+          "hi": "समय और जगह के शब्द साफ़ बोलें: \"Saturday at four, near the station.\""
+        },
+        "targetSeconds": 120
+      },
+      "listening": {
+        "task": {
+          "en": "Checkpoint 3 listening: six voicemails at normal speed with different voices. Write the day, time and place from each.",
+          "hi": "चेकपॉइंट 3 सुनना: अलग-अलग आवाज़ों में सामान्य गति के छह वॉयसमेल। हर एक से दिन, समय और जगह लिखें।"
+        },
+        "scriptIds": [
+          "phone.l.voicemail_friend",
+          "phone.l.voicemail_clinic",
+          "phone.l.voicemail_cancel"
+        ],
+        "speeds": [
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Suggestions with \"Let's\" and \"How about\" plus an -ing word. \"Can\" and \"can't\".",
+          "hi": "\"Let's\" और \"How about\" + -ing शब्द से सुझाव। \"Can\" और \"can't\"।"
+        },
+        "patternIds": [
+          "phone.p.suggestions",
+          "phone.p.can_cant"
+        ],
+        "drill": {
+          "exerciseKind": "gap_fill",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Phone call: arrange a Saturday meeting. Your friend suggests a different time, so you negotiate.",
+          "hi": "फ़ोन कॉल: शनिवार की मुलाक़ात तय करें। आपका दोस्त दूसरा समय सुझाता है, इसलिए आप बातचीत से तय करें।"
+        },
+        "roleplayId": "phone.r.plan_saturday",
+        "aiPersona": {
+          "en": "A friend who is busy on Saturday morning.",
+          "hi": "एक दोस्त जो शनिवार सुबह व्यस्त है।"
+        },
+        "turns": 6,
+        "twist": {
+          "en": "Your friend suggests a different time.",
+          "hi": "आपका दोस्त दूसरा समय सुझाता है।"
+        }
+      },
+      "homework": {
+        "task": {
+          "en": "Review weak items from Days 11 to 14. Send an AI friend a voice invitation.",
+          "hi": "दिन 11 से 14 की कमज़ोर चीज़ें दोहराएँ। एक AI दोस्त को आवाज़ वाला निमंत्रण भेजें।"
+        },
+        "extensionTask": null
+      },
+      "expectedOutcome": {
+        "en": "I can make plans on a call. Checkpoint 3 target (proposed): listening 60 out of 100 or higher on short messages; otherwise short targeted revision follows.",
+        "hi": "मैं फ़ोन पर योजना बना सकता/सकती हूँ। चेकपॉइंट 3 का लक्ष्य (प्रस्तावित): छोटे संदेशों में सुनने में 100 में से 60 या अधिक; नहीं तो छोटा लक्षित रिवीज़न मिलेगा।"
+      },
+      "milestone": {
+        "key": "cp3"
+      },
+      "components": [
+        {
+          "kind": "listen_mcq",
+          "label": {
+            "en": "Six voicemails at normal speed: write day, time, place",
+            "hi": "सामान्य गति के छह वॉयसमेल: दिन, समय, जगह लिखें"
+          }
+        }
+      ],
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 16,
+      "type": "LESSON",
+      "phase": "ph4",
+      "title": {
+        "en": "Talking About Yesterday's Events",
+        "hi": "बीते कल की घटनाओं के बारे में बात"
+      },
+      "objective": {
+        "en": "I can tell a simple story about what I did.",
+        "hi": "मैं सरल कहानी में बता सकता/सकती हूँ कि मैंने क्या किया।"
+      },
+      "unitRefs": [
+        {
+          "unit": "PAST",
+          "set": "core",
+          "role": "primary"
+        },
+        {
+          "unit": "PHONE",
+          "set": "core",
+          "role": "review"
+        },
+        {
+          "unit": "HEALTH",
+          "set": "core",
+          "role": "review"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "past.v.yesterday",
+          "past.v.ago",
+          "past.v.went",
+          "past.v.ate",
+          "past.v.saw",
+          "past.v.bought",
+          "past.v.met",
+          "past.v.watched",
+          "past.ph.i_went_to",
+          "past.ph.i_didnt_go",
+          "past.v.walked",
+          "past.v.played"
+        ],
+        "exposureItemIds": [
+          "past.v.wanted"
+        ],
+        "patternIds": [
+          "past.p.past_regular",
+          "past.p.past_irregular",
+          "past.p.did_you"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Tell the AI what you did yesterday in six sentences. Drill eight common irregular past verbs.",
+          "hi": "AI को छह वाक्यों में बताएँ कि आपने कल क्या किया। आठ आम अनियमित भूतकाल क्रियाओं का अभ्यास करें।"
+        },
+        "promptIds": [
+          "past.s.yesterday_six",
+          "past.s.eight_verbs"
+        ],
+        "pronunciationFocus": {
+          "en": "The \"-ed\" sounds in walked, played, wanted.",
+          "hi": "walked, played, wanted में \"-ed\" की ध्वनियाँ।"
+        },
+        "targetSeconds": 120
+      },
+      "listening": {
+        "task": {
+          "en": "Hear someone talk about their weekend. Put five events in order and answer three detail questions.",
+          "hi": "किसी को अपने सप्ताहांत के बारे में बोलते सुनें। पाँच घटनाएँ सही क्रम में लगाएँ और तीन विवरण वाले सवालों के जवाब दें।"
+        },
+        "scriptIds": [
+          "past.l.weekend_story"
+        ],
+        "speeds": [
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Past simple: regular verbs with -ed plus eight irregular verbs. Negative with \"didn't\" and questions with \"Did you...?\"",
+          "hi": "Past simple: -ed वाली नियमित क्रियाएँ और आठ अनियमित क्रियाएँ। \"didn't\" से नकारात्मक और \"Did you...?\" से सवाल।"
+        },
+        "patternIds": [
+          "past.p.past_regular",
+          "past.p.past_irregular",
+          "past.p.did_you"
+        ],
+        "drill": {
+          "exerciseKind": "gap_fill",
+          "count": 8
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Monday-morning chat: tell a colleague what you did at the weekend and answer their follow-up questions.",
+          "hi": "सोमवार सुबह की बातचीत: सहकर्मी को बताएँ कि सप्ताहांत में आपने क्या किया और उनके अगले सवालों के जवाब दें।"
+        },
+        "roleplayId": "past.r.monday_chat",
+        "aiPersona": {
+          "en": "A friendly colleague who asks follow-up questions.",
+          "hi": "एक मिलनसार सहकर्मी जो आगे के सवाल पूछता है।"
+        },
+        "turns": 6,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Write and record \"My last weekend\" in eight sentences. Underline each past verb.",
+          "hi": "\"My last weekend\" आठ वाक्यों में लिखें और रिकॉर्ड करें। हर भूतकाल क्रिया के नीचे रेखा खींचें।"
+        },
+        "extensionTask": null
+      },
+      "expectedOutcome": {
+        "en": "I can talk about finished events using the simple past.",
+        "hi": "मैं simple past में पूरी हो चुकी घटनाओं के बारे में बात कर सकता/सकती हूँ।"
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 17,
+      "type": "LESSON",
+      "phase": "ph4",
+      "title": {
+        "en": "Plans and Future Goals",
+        "hi": "योजनाएँ और भविष्य के लक्ष्य"
+      },
+      "objective": {
+        "en": "I can talk about near-future plans and goals.",
+        "hi": "मैं नज़दीकी भविष्य की योजनाओं और लक्ष्यों के बारे में बात कर सकता/सकती हूँ।"
+      },
+      "unitRefs": [
+        {
+          "unit": "FUTURE",
+          "set": "core",
+          "role": "primary"
+        },
+        {
+          "unit": "PAST",
+          "set": "core",
+          "role": "review"
+        },
+        {
+          "unit": "PHONE",
+          "set": "core",
+          "role": "review"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "future.v.next",
+          "future.v.soon",
+          "future.v.dream",
+          "future.ph.going_to",
+          "future.ph.i_will",
+          "future.ph.want_to",
+          "future.ph.hope_to",
+          "future.v.plan",
+          "future.v.goal",
+          "future.ph.ill_help",
+          "future.v.career",
+          "future.ph.planning_to"
+        ],
+        "exposureItemIds": [
+          "future.v.tomorrow"
+        ],
+        "patternIds": [
+          "future.p.be_going_to",
+          "future.p.will_decision"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "State six plans for next week and one goal: \"I'm going to learn English to get a job.\"",
+          "hi": "अगले हफ़्ते की छह योजनाएँ और एक लक्ष्य बताएँ: \"I'm going to learn English to get a job.\""
+        },
+        "promptIds": [
+          "future.s.six_plans",
+          "future.s.one_goal"
+        ],
+        "pronunciationFocus": {
+          "en": "Linking in \"going to\" (gonna) at a natural, clear pace.",
+          "hi": "\"going to\" में शब्द जोड़कर बोलना, स्वाभाविक और साफ़ गति से।"
+        },
+        "targetSeconds": 120
+      },
+      "listening": {
+        "task": {
+          "en": "Hear three people's plans. Match each person to a goal and find the plan that changes.",
+          "hi": "तीन लोगों की योजनाएँ सुनें। हर व्यक्ति को उसके लक्ष्य से मिलाएँ और वह योजना ढूँढें जो बदल जाती है।"
+        },
+        "scriptIds": [
+          "future.l.three_plans"
+        ],
+        "speeds": [
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "\"Be going to\" plus a verb for plans. \"Will\" for quick decisions (\"I'll help you\").",
+          "hi": "योजनाओं के लिए \"be going to\" + क्रिया। तुरंत लिए फ़ैसले के लिए \"will\" (\"I'll help you\")।"
+        },
+        "patternIds": [
+          "future.p.be_going_to",
+          "future.p.will_decision"
+        ],
+        "drill": {
+          "exerciseKind": "gap_fill",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Mini interview: \"Where do you want to work next year? What are your plans?\"",
+          "hi": "छोटा इंटरव्यू: \"Where do you want to work next year? What are your plans?\""
+        },
+        "roleplayId": "future.r.mini_interview",
+        "aiPersona": {
+          "en": "An interviewer who asks about your plans.",
+          "hi": "एक इंटरव्यूअर जो आपकी योजनाओं के बारे में पूछता है।"
+        },
+        "turns": 6,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Write five goals for next month and say them aloud. The AI will ask two follow-up questions.",
+          "hi": "अगले महीने के पाँच लक्ष्य लिखें और बोलकर सुनाएँ। AI दो अगले सवाल पूछेगा।"
+        },
+        "extensionTask": null
+      },
+      "expectedOutcome": {
+        "en": "I can talk about near-future plans and goals.",
+        "hi": "मैं नज़दीकी भविष्य की योजनाओं और लक्ष्यों के बारे में बात कर सकता/सकती हूँ।"
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 18,
+      "type": "LESSON",
+      "phase": "ph4",
+      "title": {
+        "en": "Opinions, Likes and Describing",
+        "hi": "राय, पसंद और वर्णन"
+      },
+      "objective": {
+        "en": "I can give a simple opinion with a reason and describe things.",
+        "hi": "मैं कारण के साथ सरल राय दे सकता/सकती हूँ और चीज़ों का वर्णन कर सकता/सकती हूँ।"
+      },
+      "unitRefs": [
+        {
+          "unit": "OPINION",
+          "set": "core",
+          "role": "primary"
+        },
+        {
+          "unit": "FUTURE",
+          "set": "core",
+          "role": "review"
+        },
+        {
+          "unit": "PAST",
+          "set": "core",
+          "role": "review"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "opinion.v.favourite",
+          "opinion.v.interesting",
+          "opinion.v.boring",
+          "opinion.v.beautiful",
+          "opinion.v.tall",
+          "opinion.v.quiet",
+          "opinion.ph.like_because",
+          "opinion.ph.i_think",
+          "opinion.ph.i_agree",
+          "opinion.ph.i_dont_agree",
+          "opinion.v.friendly",
+          "opinion.v.useful"
+        ],
+        "exposureItemIds": [
+          "opinion.ph.in_my_opinion"
+        ],
+        "patternIds": [
+          "opinion.p.adjectives",
+          "opinion.p.opinion_reason",
+          "opinion.p.look_feel"
+        ],
+        "adaptive": null
+      },
+      "speaking": {
+        "task": {
+          "en": "Give opinions on three topics (food, city, film), each with a reason. Describe a person and a place with four adjectives. Pause between ideas.",
+          "hi": "तीन विषयों (खाना, शहर, फ़िल्म) पर कारण के साथ राय दें। चार विशेषणों से एक व्यक्ति और एक जगह का वर्णन करें। विचारों के बीच ठहरें।"
+        },
+        "promptIds": [
+          "opinion.s.three_opinions",
+          "opinion.s.describe_person",
+          "opinion.s.describe_place"
+        ],
+        "pronunciationFocus": {
+          "en": "Short pauses between ideas instead of filler sounds.",
+          "hi": "अतिरिक्त आवाज़ों की जगह विचारों के बीच छोटे ठहराव।"
+        },
+        "targetSeconds": 150
+      },
+      "listening": {
+        "task": {
+          "en": "Hear two friends politely disagree about a film. Mark who likes it and why.",
+          "hi": "दो दोस्तों को किसी फ़िल्म पर विनम्रता से असहमत होते सुनें। चिह्नित करें कि किसे पसंद है और क्यों।"
+        },
+        "scriptIds": [
+          "opinion.l.film_disagree"
+        ],
+        "speeds": [
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Adjectives before nouns, \"because\" for reasons, and \"I think\" plus a sentence.",
+          "hi": "संज्ञा से पहले विशेषण, कारण के लिए \"because\", और \"I think\" + वाक्य।"
+        },
+        "patternIds": [
+          "opinion.p.adjectives",
+          "opinion.p.opinion_reason",
+          "opinion.p.look_feel"
+        ],
+        "drill": {
+          "exerciseKind": "order_words",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Mini debate: choose between two holiday places and give two reasons for each.",
+          "hi": "छोटी बहस: दो छुट्टी की जगहों में से एक चुनें और हर एक के लिए दो कारण दें।"
+        },
+        "roleplayId": "opinion.r.holiday_debate",
+        "aiPersona": {
+          "en": "A friend who prefers the other place.",
+          "hi": "एक दोस्त जिसे दूसरी जगह पसंद है।"
+        },
+        "turns": 8,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Record a 90-second talk called \"My favourite place\". The AI will flag filler pauses and repeated words.",
+          "hi": "\"My favourite place\" पर 90 सेकंड की बात रिकॉर्ड करें। AI अतिरिक्त ठहराव और दोहराए गए शब्द चिह्नित करेगा।"
+        },
+        "extensionTask": null
+      },
+      "expectedOutcome": {
+        "en": "I can give an opinion with a reason and describe things simply.",
+        "hi": "मैं कारण के साथ राय दे सकता/सकती हूँ और चीज़ों का सरल वर्णन कर सकता/सकती हूँ।"
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 19,
+      "type": "LESSON",
+      "phase": "ph4",
+      "title": {
+        "en": "Full Conversation Challenge: Three Situations",
+        "hi": "पूरी बातचीत की चुनौती: तीन स्थितियाँ"
+      },
+      "objective": {
+        "en": "I can handle three everyday situations in a row.",
+        "hi": "मैं लगातार तीन रोज़मर्रा की स्थितियाँ संभाल सकता/सकती हूँ।"
+      },
+      "unitRefs": [
+        {
+          "unit": "OPENCONV",
+          "set": "challenge",
+          "role": "primary"
+        },
+        {
+          "unit": "TRAVELP",
+          "set": "sim",
+          "role": "secondary"
+        },
+        {
+          "unit": "OPINION",
+          "set": "core",
+          "role": "review"
+        },
+        {
+          "unit": "FUTURE",
+          "set": "core",
+          "role": "review"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [
+          "openconv.ph.what_is_more",
+          "openconv.ph.on_the_other_hand",
+          "openconv.ph.actually",
+          "openconv.ph.the_reason_is",
+          "openconv.ph.i_mean",
+          "openconv.ph.what_i_want_to_say",
+          "openconv.ph.first_of_all",
+          "openconv.ph.anyway",
+          "openconv.ph.after_that",
+          "openconv.ph.by_the_way"
+        ],
+        "exposureItemIds": [
+          "travelp.v.reservation",
+          "travelp.v.receptionist",
+          "travelp.v.recharge",
+          "travelp.ph.new_to_city"
+        ],
+        "patternIds": [
+          "opinion.p.opinion_reason",
+          "travelp.p.indirect_question"
+        ],
+        "adaptive": {
+          "kind": "weak_items",
+          "count": 40
+        }
+      },
+      "speaking": {
+        "task": {
+          "en": "Three back-to-back three-minute conversations: (1) introduction and plans, (2) a shop or restaurant, (3) directions and a small problem. The AI changes its speaking speed once.",
+          "hi": "लगातार तीन तीन-मिनट की बातचीत: (1) परिचय और योजनाएँ, (2) दुकान या रेस्तराँ, (3) रास्ता और एक छोटी समस्या। AI एक बार अपनी बोलने की गति बदलेगा।"
+        },
+        "promptIds": [
+          "openconv.s.free_chat_five"
+        ],
+        "pronunciationFocus": {
+          "en": "Keep a steady pace and clear word endings through all three talks.",
+          "hi": "तीनों बातचीत में एक स्थिर गति और शब्दों के साफ़ अंत रखें।"
+        },
+        "targetSeconds": 540
+      },
+      "listening": {
+        "task": {
+          "en": "In each conversation, answer one unexpected question. At the end, summarise the key facts you heard.",
+          "hi": "हर बातचीत में एक अप्रत्याशित सवाल का जवाब दें। अंत में सुनी हुई मुख्य बातों का सार बताएँ।"
+        },
+        "scriptIds": [
+          "openconv.l.weekend_chat"
+        ],
+        "speeds": [
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Link ideas with and, but, so, because. Correct yourself with \"I mean...\" and \"Sorry, I meant...\".",
+          "hi": "विचारों को and, but, so, because से जोड़ें। \"I mean...\" और \"Sorry, I meant...\" से खुद को सुधारें।"
+        },
+        "patternIds": [
+          "opinion.p.opinion_reason",
+          "travelp.p.indirect_question"
+        ],
+        "drill": {
+          "exerciseKind": "gap_fill",
+          "count": 6
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "Simulation \"First day in a new city\": hotel check-in, buying a SIM card, and asking directions to a cafe.",
+          "hi": "सिमुलेशन \"नए शहर में पहला दिन\": होटल चेक-इन, सिम कार्ड खरीदना और कैफ़े का रास्ता पूछना।"
+        },
+        "roleplayId": "travelp.r.new_city_first_day",
+        "aiPersona": {
+          "en": "A hotel clerk, a shop assistant and a passer-by, played by the AI in turn.",
+          "hi": "होटल क्लर्क, दुकान सहायक और राहगीर, जिन्हें AI बारी-बारी निभाता है।"
+        },
+        "turns": 10,
+        "twist": {
+          "en": "The AI changes its speaking speed once.",
+          "hi": "AI एक बार अपनी बोलने की गति बदलता है।"
+        }
+      },
+      "homework": {
+        "task": {
+          "en": "Redo your weakest scenario. Read the transcript and pick five phrases to learn.",
+          "hi": "अपना सबसे कमज़ोर दृश्य फिर करें। ट्रांसक्रिप्ट पढ़ें और सीखने के लिए पाँच वाक्यांश चुनें।"
+        },
+        "extensionTask": null
+      },
+      "expectedOutcome": {
+        "en": "I can handle three familiar situations in a row with some support, and I am ready for the final test.",
+        "hi": "मैं कुछ सहायता के साथ लगातार तीन जानी-पहचानी स्थितियाँ संभाल सकता/सकती हूँ, और मैं अंतिम परीक्षा के लिए तैयार हूँ।"
+      },
+      "milestone": null,
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    },
+    {
+      "day": 20,
+      "type": "FINAL",
+      "phase": "ph4",
+      "title": {
+        "en": "Final Assessment and Learning Report",
+        "hi": "अंतिम मूल्यांकन और लर्निंग रिपोर्ट"
+      },
+      "objective": {
+        "en": "I can show what I can do and plan my next step.",
+        "hi": "मैं दिखा सकता/सकती हूँ कि मैं क्या कर सकता/सकती हूँ और अपना अगला कदम तय कर सकता/सकती हूँ।"
+      },
+      "unitRefs": [
+        {
+          "unit": "OPENCONV",
+          "set": "final",
+          "role": "primary"
+        },
+        {
+          "unit": "TRAVELP",
+          "set": "sim",
+          "role": "review"
+        }
+      ],
+      "vocabPhrases": {
+        "newItemIds": [],
+        "exposureItemIds": [],
+        "patternIds": [
+          "travelp.p.polite_request"
+        ],
+        "adaptive": {
+          "kind": "weak_items",
+          "count": 25
+        }
+      },
+      "speaking": {
+        "task": {
+          "en": "Final speaking test of about eight minutes: a self-introduction, a picture description and two short roleplays.",
+          "hi": "करीब आठ मिनट की अंतिम बोलने की परीक्षा: आत्म-परिचय, चित्र का वर्णन और दो छोटे रोलप्ले।"
+        },
+        "promptIds": [
+          "openconv.s.my_day",
+          "openconv.s.city_village"
+        ],
+        "pronunciationFocus": {
+          "en": "Clear, steady speech; the report notes the sounds to work on next.",
+          "hi": "साफ़, स्थिर बोलचाल; रिपोर्ट में अगली बार अभ्यास की ध्वनियाँ बताई जाएँगी।"
+        },
+        "targetSeconds": 480
+      },
+      "listening": {
+        "task": {
+          "en": "Final listening test of about six minutes: eight audio items on questions, directions, prices and announcements.",
+          "hi": "करीब छह मिनट की अंतिम सुनने की परीक्षा: सवालों, रास्ते, दामों और घोषणाओं पर आठ ऑडियो आइटम।"
+        },
+        "scriptIds": [
+          "openconv.l.clinic_visit",
+          "openconv.l.shop_return",
+          "openconv.l.ticket_counter",
+          "openconv.l.hotel_checkin"
+        ],
+        "speeds": [
+          "slow",
+          "normal"
+        ]
+      },
+      "grammar": {
+        "pattern": {
+          "en": "Accuracy mini-test: fix ten short sentences (be or do, past simple, question order).",
+          "hi": "सटीकता की छोटी जाँच: दस छोटे वाक्य ठीक करें (be या do, past simple, सवाल का क्रम)।"
+        },
+        "patternIds": [
+          "travelp.p.polite_request"
+        ],
+        "drill": {
+          "exerciseKind": "gap_fill",
+          "count": 10
+        }
+      },
+      "roleplay": {
+        "scenario": {
+          "en": "A random final scenario at a clinic, a shop or a ticket counter.",
+          "hi": "क्लिनिक, दुकान या टिकट काउंटर पर एक यादृच्छिक अंतिम स्थिति।"
+        },
+        "roleplayId": "openconv.r.clinic",
+        "aiPersona": {
+          "en": "A clinic receptionist, a shopkeeper or a ticket clerk, chosen at random.",
+          "hi": "क्लिनिक रिसेप्शनिस्ट, दुकानदार या टिकट क्लर्क, जो यादृच्छिक रूप से चुना जाता है।"
+        },
+        "turns": 8,
+        "twist": null
+      },
+      "homework": {
+        "task": {
+          "en": "Open your Learning Report. Choose the next step: continue to the 45-Day Complete program or repeat your weak units.",
+          "hi": "अपनी लर्निंग रिपोर्ट खोलें। अगला कदम चुनें: 45-दिन वाले संपूर्ण प्रोग्राम में जाएँ या अपनी कमज़ोर यूनिट दोहराएँ।"
+        },
+        "extensionTask": null
+      },
+      "expectedOutcome": {
+        "en": "I receive a report with speaking, listening, vocabulary, grammar and pronunciation scores, my strengths and next steps. The goal is basic everyday communication; levels in the report are estimates. Final target (proposed): speaking and listening 60 out of 100 or higher.",
+        "hi": "मुझे बोलने, सुनने, शब्दावली, व्याकरण और उच्चारण के स्कोर, मेरी ताक़तें और अगले कदम वाली रिपोर्ट मिलती है। लक्ष्य बुनियादी रोज़मर्रा की बातचीत है; रिपोर्ट के स्तर अनुमान हैं। अंतिम लक्ष्य (प्रस्तावित): बोलना और सुनना दोनों में 100 में से 60 या अधिक।"
+      },
+      "milestone": {
+        "key": "final"
+      },
+      "components": [
+        {
+          "kind": "speak_open",
+          "label": {
+            "en": "Eight-minute speaking test: introduction, picture, two roleplays",
+            "hi": "आठ मिनट की बोलने की परीक्षा: परिचय, चित्र, दो रोलप्ले"
+          }
+        },
+        {
+          "kind": "listen_mcq",
+          "label": {
+            "en": "Six-minute listening test: eight audio items",
+            "hi": "छह मिनट की सुनने की परीक्षा: आठ ऑडियो आइटम"
+          }
+        },
+        {
+          "kind": "grammar_gap",
+          "label": {
+            "en": "Accuracy mini-test: ten sentences",
+            "hi": "सटीकता की छोटी जाँच: दस वाक्य"
+          }
+        }
+      ],
+      "optional": {
+        "vision": null,
+        "humanPartner": false
+      }
+    }
+  ]
+}

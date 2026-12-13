@@ -68,7 +68,15 @@ export function storeMode(name) {
 }
 
 /** True when at least one store needs MySQL (so the pool, the migration check and the startup check are needed). */
-export const needsMysql = () => KNOWN_STORES.some((s) => storeMode(s) !== 'json');
+export const needsMysql = () => KNOWN_STORES.some((s) => storeMode(s) !== 'json') || (learningSwitchOn() && mysqlConfigured());
+
+/** True when MYSQL_URL / MYSQL_HOST / MYSQL_DATABASE / MYSQL_PASSWORD is set on purpose (the defaults above do not count). */
+export const mysqlConfigured = () => ['MYSQL_URL', 'MYSQL_HOST', 'MYSQL_DATABASE', 'MYSQL_PASSWORD'].some((k) => str(k)) || KNOWN_STORES.some((s) => storeMode(s) !== 'json');
+
+/** Adaptive Learning switches (read here, not in server/learning, so this file stays free of cycles). All default off. */
+export const LEARNING_SWITCHES = ['PROGRAMS_ON', 'LEARNER_ON', 'VISION_ON', 'EXCHANGE_ON'];
+export const switchOn = (name) => ['1', 'true', 'yes', 'on'].includes(str(name).toLowerCase());
+export const learningSwitchOn = () => LEARNING_SWITCHES.some(switchOn);
 
 /** For tests only: forget the parsed settings so a changed environment is read again. */
 export function resetDbConfigForTests() { cached = null; }

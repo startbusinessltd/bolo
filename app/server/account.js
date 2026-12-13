@@ -1,5 +1,6 @@
 // Account deletion and data export (Google Play data-deletion rule, India's DPDP Act), and the crash-report intake.
 import crypto from 'node:crypto';
+import { pageLang } from './applang.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { allUsers, exportUser, flushUsers, hasUser, limit, removeUser, requireAuth } from './auth.js';
@@ -17,6 +18,18 @@ import { usageOf } from './usage.js';
 import { exportBilling } from './billing.js';
 import { track } from './events.js';
 import { exportGrievances } from './grievance.js';
+
+const EXPORTERS = [];
+/**
+ * Adaptive Learning (and later areas) add a part of the data export here: fn(mobile) returns the JSON to put under `name`
+ * (null or undefined = nothing to add). An exporter that throws makes the export answer 503 DB_DOWN rather than hand over a
+ * file with a part silently missing.
+ */
+export function registerExporter(name, fn) {
+  if (typeof name !== 'string' || !name || typeof fn !== 'function') throw new Error('registerExporter needs a name and a function');
+  const at = EXPORTERS.findIndex(([n]) => n === name);
+  if (at >= 0) EXPORTERS[at] = [name, fn]; else EXPORTERS.push([name, fn]);
+}
 
 /**
  * Permanently removes the account and everything stored for it. Used by POST /api/account/delete and by the under-13 path of the
@@ -80,7 +93,10 @@ export function mountAccount(app) {
   app.get('/api/account/export/file/:code', limit('accexportfile', 20, 3600000), (req, res) => {
     const hit = exportLinks.get(String(req.params.code || ''));
     exportLinks.delete(String(req.params.code || ''));
-    if (!hit || hit.until < Date.now()) return res.status(410).send('This download link has expired. Open Bolo and tap "Download my data" again.');
+    if (!hit || hit.until < Date.now()) {
+      res.setHeader('Vary', 'Accept-Language');
+      return res.status(410).send(pageLang(req) === 'hi' ? 'यह डाउनलोड लिंक अब काम नहीं करता। Bolo खोलिए और "मेरा डेटा डाउनलोड करें" फिर से दबाइए।' : 'This download link has expired. Open Bolo and tap "Download my data" again.');
+    }
     return sendExport(hit.mobile, res);
   });
 
@@ -115,6 +131,9 @@ export function mountAccount(app) {
     if (friends) out.friends = friends;
     const grievances = exportGrievances(mobile);                                    // DPDP grievance tickets, only when there are some
     if (grievances) out.grievances = grievances;
+    for (const [name, fn] of EXPORTERS) {
+      try { const v = await fn(mobile); if (v !== null && v !== undefined) out[name] = v; } catch (e) { console.error(`export: ${name} could not be read`, e?.code || e?.message); return res.status(503).json({ error: 'DB_DOWN' }); }
+    }
     if (out.savedData === undefined || out.tutorMemory === undefined) return res.status(503).json({ error: 'DB_DOWN' });
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     res.setHeader('Content-Disposition', 'attachment; filename="bolo-data.json"');

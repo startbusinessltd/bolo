@@ -3,7 +3,8 @@ import { AlarmClock, ChevronUp, Phone, PhoneOff, Sparkles } from 'lucide-react';
 import { useEffect, useMemo, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Img, Screen, item, spring, stagger } from '@/components/ui';
-import { companionById, langByCode } from '@/lib/data';
+import { companionById } from '@/lib/data';
+import { useLangName, useTd } from '@/lib/dataText';
 import { haptic, useStore } from '@/lib/store';
 import { snoozeReminder } from '@/lib/notify';
 import { useT, type Key } from '@/lib/i18n';
@@ -17,6 +18,8 @@ const DEEP = '8 14 34';
 
 export default function IncomingCall() {
   const tl = useT();
+  const td = useTd();
+  const ln = useLangName();
   const navigate = useNavigate();
   const reduce = useReducedMotion();
   const companion = companionById(useStore((s) => s.companionId));
@@ -58,7 +61,7 @@ export default function IncomingCall() {
           <h1 className="font-display font-extrabold text-[42px] leading-none tracking-tight">{companion.name}</h1>
           <p className="text-[15px] font-bold text-white/80">{tl('incoming.calling')}</p>
           <p className="mt-2 w-full px-4 py-3 rounded-[18px] bg-white/15 text-[15px] font-semibold leading-snug">
-            {name ? tl('incoming.letsTalkName', { name, topic: topic.toLowerCase(), lang: langByCode(learnLang).name }) : tl('incoming.letsTalk', { topic: topic.toLowerCase(), lang: langByCode(learnLang).name })}
+            {name ? tl('incoming.letsTalkName', { name, topic: td(topic).toLowerCase(), lang: ln(learnLang) }) : tl('incoming.letsTalk', { topic: td(topic).toLowerCase(), lang: ln(learnLang) })}
           </p>
         </motion.div>
 

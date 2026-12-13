@@ -1,3 +1,4 @@
+// i18n-source: course content (practice situations) is written in the language being learned; unit titles here are bilingual
 // English Path — B2 (professional + exams): 10 units. Hindi lines are a draft for review by a native speaker.
 import type { PathUnit, Exercise, KeyPhrase } from './types';
 

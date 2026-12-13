@@ -16,12 +16,12 @@ import { query } from '../pool.js';
 import { istDay } from '../canon.js';
 import { mirrorRepo, noteMismatch } from '../mirror.js';
 
-export const KINDS = ['chat', 'stt', 'tts', 'other'];
+export const KINDS = ['chat', 'stt', 'tts', 'other', 'vision', 'lesson', 'visionask'];
 const DAY = 86400000;
 const KEEP_DAYS = 90;
 const MAX_U32 = 4294967295;
-const emptyRow = () => ({ chat: 0, stt: 0, tts: 0, other: 0 });
-const emptyDay = () => ({ chat: 0, stt: 0, tts: 0, other: 0, people: 0 });
+const emptyRow = () => ({ chat: 0, stt: 0, tts: 0, other: 0, vision: 0, lesson: 0, visionask: 0 });
+const emptyDay = () => ({ chat: 0, stt: 0, tts: 0, other: 0, vision: 0, lesson: 0, visionask: 0, people: 0 });
 const col = (kind) => { if (!KINDS.includes(kind)) throw new Error(`unknown usage kind ${kind}`); return kind; };
 
 /**
@@ -50,7 +50,7 @@ export function jsonUsageRepo(db, hist) {
   let timer = null;
   const later = () => { if (!timer) { timer = setTimeout(() => { timer = null; db.save(); hist.save(); }, 2000); timer.unref(); } };
   // first start with this file on a day that already has counters: start today's totals from them
-  { const t = histToday(); if (db.data.day === istDay() && db.data.c && !(t.chat + t.stt + t.tts + t.other)) for (const r of Object.values(db.data.c)) { for (const k of KINDS) t[k] += r?.[k] || 0; t.people++; } }
+  { const t = histToday(); if (db.data.day === istDay() && db.data.c && !(t.chat + t.stt + t.tts + t.other + t.vision + t.lesson + t.visionask)) for (const r of Object.values(db.data.c)) { for (const k of KINDS) t[k] += r?.[k] || 0; t.people++; } }
 
   return {
     kind: 'json',
@@ -63,7 +63,7 @@ export function jsonUsageRepo(db, hist) {
       const all = today();
       const row = (all[key] ||= emptyRow());
       if (!mirror && (row[kind] || 0) >= max) return { ok: false, first: false, value: row[kind] || 0 };
-      const first = mirror ? !!mirror.first : !(row.back || row.chat || row.stt || row.tts || row.other);   // back = a refunded use: already counted as a person
+      const first = mirror ? !!mirror.first : !(row.back || row.chat || row.stt || row.tts || row.other || row.vision || row.lesson || row.visionask);   // back = a refunded use: already counted as a person
       row[kind] = (row[kind] || 0) + 1;
       const h = histToday(); h[kind] = (h[kind] || 0) + 1; if (first) h.people = (h.people || 0) + 1;
       later();
@@ -119,9 +119,9 @@ export function mysqlUsageRepo({ refreshMs = 10000 } = {}) {
   }
   async function loadTotals() {
     const cut = istDay(Date.now() - (KEEP_DAYS - 1) * DAY);
-    const [rows] = await query('SELECT day, chat, stt, tts, other, people, alerted FROM usage_totals WHERE day >= ? ORDER BY day', [cut]);
+    const [rows] = await query('SELECT day, chat, stt, tts, other, vision, lesson, visionask, people, alerted FROM usage_totals WHERE day >= ? ORDER BY day', [cut]);
     const days = {}; let alerted = '';
-    for (const r of rows) { days[r.day] = { chat: r.chat, stt: r.stt, tts: r.tts, other: r.other, people: r.people }; if (r.alerted) alerted = r.day; }
+    for (const r of rows) { days[r.day] = { chat: r.chat, stt: r.stt, tts: r.tts, other: r.other, vision: r.vision, lesson: r.lesson, visionask: r.visionask, people: r.people }; if (r.alerted) alerted = r.day; }
     cache.days = days; cache.alerted = alerted;
   }
   let timer = null;
@@ -137,8 +137,8 @@ export function mysqlUsageRepo({ refreshMs = 10000 } = {}) {
     async warm() {
       const d = roll();
       await prune();
-      const [rows] = await query('SELECT user_key, chat, stt, tts, other FROM usage_daily WHERE day = ?', [d]);
-      cache.rows = new Map(rows.map((r) => [r.user_key, { chat: r.chat, stt: r.stt, tts: r.tts, other: r.other }]));
+      const [rows] = await query('SELECT user_key, chat, stt, tts, other, vision, lesson, visionask FROM usage_daily WHERE day = ?', [d]);
+      cache.rows = new Map(rows.map((r) => [r.user_key, { chat: r.chat, stt: r.stt, tts: r.tts, other: r.other, vision: r.vision, lesson: r.lesson, visionask: r.visionask }]));
       await loadTotals();
       if (!timer && refreshMs > 0) {
         timer = setInterval(() => { void loadTotals().then(prune).catch((e) => console.error('db: usage totals refresh failed', e.code || e.message)); }, refreshMs);
@@ -186,8 +186,8 @@ export function mysqlUsageRepo({ refreshMs = 10000 } = {}) {
       return true;
     },
     async get(key, day) {
-      const [rows] = await query('SELECT chat, stt, tts, other FROM usage_daily WHERE user_key = ? AND day = ?', [key, day]);
-      return rows[0] ? { chat: rows[0].chat, stt: rows[0].stt, tts: rows[0].tts, other: rows[0].other } : null;
+      const [rows] = await query('SELECT chat, stt, tts, other, vision, lesson, visionask FROM usage_daily WHERE user_key = ? AND day = ?', [key, day]);
+      return rows[0] ? { chat: rows[0].chat, stt: rows[0].stt, tts: rows[0].tts, other: rows[0].other, vision: rows[0].vision, lesson: rows[0].lesson, visionask: rows[0].visionask } : null;
     },
     async markAlerted(day) {
       const [u] = await query('UPDATE usage_totals SET alerted = 1 WHERE day = ? AND alerted = 0', [day]);
@@ -198,27 +198,27 @@ export function mysqlUsageRepo({ refreshMs = 10000 } = {}) {
     },
     async put(key, day, row) {
       const r = { ...emptyRow(), ...row };
-      await query('INSERT INTO usage_daily (user_key, day, chat, stt, tts, other, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE chat = VALUES(chat), stt = VALUES(stt), tts = VALUES(tts), other = VALUES(other), updated_at = VALUES(updated_at)',
-        [key, day, r.chat, r.stt, r.tts, r.other, new Date()]);
-      if (day === roll()) cache.rows.set(key, { chat: r.chat, stt: r.stt, tts: r.tts, other: r.other });
+      await query('INSERT INTO usage_daily (user_key, day, chat, stt, tts, other, vision, lesson, visionask, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE chat = VALUES(chat), stt = VALUES(stt), tts = VALUES(tts), other = VALUES(other), vision = VALUES(vision), lesson = VALUES(lesson), visionask = VALUES(visionask), updated_at = VALUES(updated_at)',
+        [key, day, r.chat, r.stt, r.tts, r.other, r.vision, r.lesson, r.visionask, new Date()]);
+      if (day === roll()) cache.rows.set(key, { chat: r.chat, stt: r.stt, tts: r.tts, other: r.other, vision: r.vision, lesson: r.lesson, visionask: r.visionask });
     },
     async putTotals(day, row) {
       const r = { ...emptyDay(), ...row };
-      await query('INSERT INTO usage_totals (day, chat, stt, tts, other, people, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE chat = VALUES(chat), stt = VALUES(stt), tts = VALUES(tts), other = VALUES(other), people = VALUES(people), updated_at = VALUES(updated_at)',
-        [day, r.chat, r.stt, r.tts, r.other, r.people, new Date()]);
-      cache.days[day] = { chat: r.chat, stt: r.stt, tts: r.tts, other: r.other, people: r.people };
+      await query('INSERT INTO usage_totals (day, chat, stt, tts, other, vision, lesson, visionask, people, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE chat = VALUES(chat), stt = VALUES(stt), tts = VALUES(tts), other = VALUES(other), vision = VALUES(vision), lesson = VALUES(lesson), visionask = VALUES(visionask), people = VALUES(people), updated_at = VALUES(updated_at)',
+        [day, r.chat, r.stt, r.tts, r.other, r.vision, r.lesson, r.visionask, r.people, new Date()]);
+      cache.days[day] = { chat: r.chat, stt: r.stt, tts: r.tts, other: r.other, vision: r.vision, lesson: r.lesson, visionask: r.visionask, people: r.people };
     },
     async erase(key) {
       cache.rows.delete(key);
       await query('DELETE FROM usage_daily WHERE user_key = ?', [key]);
     },
     async list(day) {
-      const [rows] = await query('SELECT user_key, chat, stt, tts, other FROM usage_daily WHERE day = ? ORDER BY user_key', [day]);
-      return rows.map((r) => [r.user_key, { chat: r.chat, stt: r.stt, tts: r.tts, other: r.other }]);
+      const [rows] = await query('SELECT user_key, chat, stt, tts, other, vision, lesson, visionask FROM usage_daily WHERE day = ? ORDER BY user_key', [day]);
+      return rows.map((r) => [r.user_key, { chat: r.chat, stt: r.stt, tts: r.tts, other: r.other, vision: r.vision, lesson: r.lesson, visionask: r.visionask }]);
     },
     async history(fromDay) {
-      const [rows] = await query('SELECT day, chat, stt, tts, other, people FROM usage_totals WHERE day >= ? ORDER BY day', [fromDay]);
-      return Object.fromEntries(rows.map((r) => [r.day, { chat: r.chat, stt: r.stt, tts: r.tts, other: r.other, people: r.people }]));
+      const [rows] = await query('SELECT day, chat, stt, tts, other, vision, lesson, visionask, people FROM usage_totals WHERE day >= ? ORDER BY day', [fromDay]);
+      return Object.fromEntries(rows.map((r) => [r.day, { chat: r.chat, stt: r.stt, tts: r.tts, other: r.other, vision: r.vision, lesson: r.lesson, visionask: r.visionask, people: r.people }]));
     },
     async alertedDays() { const [rows] = await query('SELECT day FROM usage_totals WHERE alerted = 1 ORDER BY day'); return rows.map((r) => r.day); },
   };

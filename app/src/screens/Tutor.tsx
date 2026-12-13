@@ -10,7 +10,9 @@ import { COACH_MODES, COMPANIONS, LANGUAGES, companionById, langByCode, type Lan
 import { PLAY_BUILD } from '@/lib/config';
 import { haptic, useStore } from '@/lib/store';
 import { CorrectionModeSheet, correctionModeLabel } from './parts/TutorParts';
-import { useT, type Key, type TFn } from '@/lib/i18n';
+import { fmtDate, useT, type Key, type TFn } from '@/lib/i18n';
+import { useLangName, useTd } from '@/lib/dataText';
+import { useTopicText } from './parts/LoopCard';
 
 const COACH_ICON: Record<string, LucideIcon> = { AudioLines, GraduationCap, Briefcase, SpellCheck };
 
@@ -22,7 +24,7 @@ const live = (topic?: string) => `/live?mode=chat${topic ? `&topic=${encodeURICo
 
 function ago(when: number, t: TFn) {
   const d = Math.floor((Date.now() - when) / 86400000);
-  return d <= 0 ? t('tutor.today') : d === 1 ? t('tutor.yesterday') : d < 7 ? t('tutor.daysAgo', { n: d }) : new Date(when).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+  return d <= 0 ? t('tutor.today') : d === 1 ? t('tutor.yesterday') : d < 7 ? t('tutor.daysAgo', { n: d }) : fmtDate(t.lang, when);
 }
 
 function Row({ icon, label, value, onClick, tone }: { icon: ReactNode; label: string; value: string; onClick: () => void; tone: string }) {
@@ -41,6 +43,9 @@ function Row({ icon, label, value, onClick, tone }: { icon: ReactNode; label: st
 export default function Tutor() {
   const navigate = useNavigate();
   const t = useT();
+  const td = useTd();
+  const ln = useLangName();
+  const topicText = useTopicText();
   const companionId = useStore((s) => s.companionId);
   const tutorVoice = useStore((s) => s.tutorVoice);
   const learnLang = useStore((s) => s.learnLang);
@@ -99,14 +104,14 @@ export default function Tutor() {
   return (
     <Screen nav>
       <Aurora />
-      <motion.div variants={stagger} initial="hidden" animate="show" className="flex flex-col gap-3 pt-3 pb-6">
+      <motion.div variants={stagger} initial="hidden" animate="show" className="flex flex-col gap-3 pt-2 pb-4">
         <motion.div variants={item} className="mb-1">
           <p className="text-[14px] font-semibold text-muted">{t('tutor.eyebrow')}</p>
           <h1 className="font-display font-extrabold text-[26px] leading-[1.15] tracking-tight">{t.rich('tutor.title', { talk: <span className="text-cyan">{t('tutor.titleTalk')}</span> })}</h1>
         </motion.div>
 
         {/* hero: current tutor, change chip and the one primary action (same look as Home) */}
-        <motion.div variants={item} className="relative isolate overflow-hidden rounded-xl3 bg-cyan h-[220px] shadow-[0_6px_0_rgb(var(--accent-lip)/0.55)]">
+        <motion.div variants={item} className="relative isolate overflow-hidden rounded-xl3 bg-cyan h-hero shadow-[0_6px_0_rgb(var(--accent-lip)/0.55)]">
           <Img src={companion.image} className="absolute inset-0 -z-20 w-full h-full object-cover object-[50%_18%]" />
           <span aria-hidden className="absolute inset-0 -z-10" style={{ background: 'linear-gradient(180deg, rgba(8,14,34,0) 25%, rgba(8,14,34,.9) 100%)' }} />
           <motion.button whileTap={{ scale: 0.95 }} transition={spring} onClick={() => { haptic(); setSheet('companion'); }} aria-label={t('tutor.changeTutor')}
@@ -115,7 +120,7 @@ export default function Tutor() {
           </motion.button>
           <div className="absolute left-4 right-4 bottom-4 flex items-end gap-3 text-white">
             <div className="flex-1 min-w-0">
-              <div className="text-[11px] font-extrabold tracking-[0.08em] uppercase text-white/75 truncate">{t('tutor.yourTutor', { role: companion.role })}</div>
+              <div className="text-[11px] font-extrabold tracking-[0.08em] uppercase text-white/75 truncate">{t('tutor.yourTutor', { role: td(companion.role) })}</div>
               <p className="mt-0.5 font-display font-extrabold text-[24px] leading-tight">{companion.name}</p>
               <p className="text-[13px] text-white/80 line-clamp-2">“{companion.intro}”</p>
             </div>
@@ -156,8 +161,8 @@ export default function Tutor() {
         <motion.div variants={item} className="mt-2">
           <Card className="!py-1.5 !px-3.5 divide-y divide-ink/[0.06]">
             <Row tone="bg-cyan/10 text-cyan" icon={<AudioLines size={18} />} label={t('tutor.voice')} value={voiceLabel} onClick={() => navigate('/voices')} />
-            <Row tone="bg-mint/15 text-mint" icon={<Languages size={18} />} label={t('tutor.practising')} value={`${lang.name} · ${lang.native}`} onClick={() => setSheet('language')} />
-            <Row tone="bg-amber/15 text-amber" icon={<SlidersHorizontal size={18} />} label={t('tutor.whenHelp')} value={correctionModeLabel(correctionMode)} onClick={() => setSheet('correction')} />
+            <Row tone="bg-mint/15 text-mint" icon={<Languages size={18} />} label={t('tutor.practising')} value={ln(lang.code) === lang.native ? lang.native : `${ln(lang.code)} · ${lang.native}`} onClick={() => setSheet('language')} />
+            <Row tone="bg-amber/15 text-amber" icon={<SlidersHorizontal size={18} />} label={t('tutor.whenHelp')} value={td(correctionModeLabel(correctionMode))} onClick={() => setSheet('correction')} />
           </Card>
         </motion.div>
 
@@ -178,7 +183,7 @@ export default function Tutor() {
                   <Card key={s.id} onClick={() => navigate(`/recap/${s.id}`)} className="!rounded-[24px] !p-3 flex items-center gap-3">
                     <MiniOrb size={44} image={who.image}>{who.name[0]}</MiniOrb>
                     <div className="flex-1 min-w-0">
-                      <div className="font-display font-bold text-[15px] truncate">{s.topic || t('tutor.freeTalk')}</div>
+                      <div className="font-display font-bold text-[15px] truncate">{s.topic ? topicText(s.topic) : t('tutor.freeTalk')}</div>
                       <div className="text-[13px] text-muted truncate">{who.name} · {t('goal.minutes', { n: mins })} · {ago(s.date, t)}</div>
                     </div>
                     <ChevronRight size={20} className="text-dim shrink-0" />
@@ -202,7 +207,7 @@ export default function Tutor() {
                 <MiniOrb size={46} image={c.image} ring={on}>{c.name[0]}</MiniOrb>
                 <div className="flex-1 min-w-0">
                   <div className="font-display font-bold text-[16px]">{c.name}</div>
-                  <div className="text-[13px] text-muted truncate">{c.role}</div>
+                  <div className="text-[13px] text-muted truncate">{td(c.role)}</div>
                 </div>
                 {on ? <Check size={20} className="text-cyan" /> : locked && !PLAY_BUILD ? <Pill tone="amber">{t('tutor.proPreview')}</Pill> : null}
               </motion.button>
@@ -221,7 +226,7 @@ export default function Tutor() {
                 <Flag code={l.code} tag={l.tag} size={36} className={on ? '!ring-2 !ring-cyan' : ''} />
                 <span className="min-w-0">
                   <span className="block font-display font-bold text-[15px] leading-tight truncate">{l.native}</span>
-                  <span className="block text-[12px] text-muted truncate">{l.name}</span>
+                  <span className="block text-[12px] text-muted truncate">{ln(l.code)}</span>
                 </span>
               </motion.button>
             );

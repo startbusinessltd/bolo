@@ -99,7 +99,7 @@ export async function drawCertificate(cert: Cert, name: string): Promise<string>
 export function linkedInUrl(cert: Cert): string {
   const d = new Date(`${cert.date}T00:00:00Z`);
   const q = new URLSearchParams({
-    startTask: 'CERTIFICATION_NAME', name: `Bolo speaking level ${cert.level} (practice, score ${cert.score}/160)`, organizationName: 'Bolo',
+    startTask: 'CERTIFICATION_NAME', name: `Bolo speaking level ${cert.level} (practice, score ${cert.score}/160)`, organizationName: 'Bolo',   // i18n-ok: the certificate is English on purpose (shown to employers)
     issueYear: String(d.getUTCFullYear()), issueMonth: String(d.getUTCMonth() + 1), certUrl: cert.url, certId: prettyId(cert.id),
   });
   return `https://www.linkedin.com/profile/add?${q.toString()}`;

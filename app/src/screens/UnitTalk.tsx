@@ -19,6 +19,7 @@ import { useStore, type Turn } from '@/lib/store';
 import { audioCtx, ensureMic, listenOnce, speak, stopListening, stopSpeaking, talkSttLang } from '@/lib/voice';
 import { SKELETON, getLesson } from '@/lib/course/loader';
 import { feedback, POP, praise } from '@/lib/course/feedback';
+import { praiseLang } from './parts/LessonSteps';
 import type { SkelUnit } from '@/lib/course/types';
 import { localeGroup, type LocaleGroup } from './parts/localeGroup';
 
@@ -342,7 +343,7 @@ export default function UnitTalk() {
                 <div className="text-[44px]" aria-hidden>{unit?.emoji ?? '🎉'}</div>
                 <h2 className="font-display font-extrabold text-[24px] leading-tight">{S.doneTitle}</h2>
                 <p className="text-[16px] text-muted leading-snug">{S.doneBody}</p>
-                <p className="font-display font-bold text-[18px] text-mint">{praise(explainLang, learnerTurns)}</p>
+                <p className="font-display font-bold text-[18px] text-mint">{praise(praiseLang(ui, explainLang), learnerTurns)}</p>
                 {learned.length > 0 && (
                   <div className="w-full text-left mt-1">
                     <div className="text-[14px] font-semibold text-muted mb-1">{S.wordsTitle}</div>

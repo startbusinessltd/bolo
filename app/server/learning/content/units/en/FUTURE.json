@@ -1,0 +1,4083 @@
+{
+  "schema": "bolo.unit/1",
+  "version": 1,
+  "lang": "en",
+  "code": "FUTURE",
+  "status": "draft",
+  "levelBand": "A2",
+  "title": {
+    "en": "Future plans and goals",
+    "hi": "भविष्य की योजनाएँ और लक्ष्य"
+  },
+  "canDo": {
+    "en": "I can talk about my plans for tomorrow, next week and next year, say my goals, and make a quick decision or promise.",
+    "hi": "मैं कल, अगले हफ़्ते और अगले साल की अपनी योजनाओं और लक्ष्यों के बारे में बात कर सकता/सकती हूँ, और तुरंत कोई निर्णय या वादा कर सकता/सकती हूँ।"
+  },
+  "sets": [
+    {
+      "key": "core",
+      "title": {
+        "en": "Plans, goals and promises",
+        "hi": "योजनाएँ, लक्ष्य और वादे"
+      },
+      "itemIds": [
+        "future.v.tomorrow",
+        "future.v.tonight",
+        "future.v.soon",
+        "future.v.next",
+        "future.v.plan",
+        "future.v.goal",
+        "future.v.dream",
+        "future.v.hope",
+        "future.v.decide",
+        "future.v.career",
+        "future.v.save",
+        "future.v.learn",
+        "future.v.maybe",
+        "future.v.probably",
+        "future.ph.going_to",
+        "future.ph.i_will",
+        "future.ph.want_to",
+        "future.ph.hope_to",
+        "future.ph.id_like_to",
+        "future.ph.planning_to",
+        "future.ph.what_going_to_do",
+        "future.ph.not_sure",
+        "future.ph.ill_help",
+        "future.ph.in_years"
+      ],
+      "patternIds": [
+        "future.p.be_going_to",
+        "future.p.will_decision",
+        "future.p.want_hope_to",
+        "future.p.future_time"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "future.v.tomorrow",
+      "type": "word",
+      "text": "tomorrow",
+      "pos": "adverb",
+      "gloss": "the day after today",
+      "meanings": {
+        "hi": "कल (आने वाला)"
+      },
+      "examples": [
+        {
+          "text": "Tomorrow I have an interview at ten.",
+          "meanings": {
+            "hi": "कल सुबह दस बजे मेरा इंटरव्यू है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "future.v.tonight",
+      "type": "word",
+      "text": "tonight",
+      "pos": "adverb",
+      "gloss": "this evening or night",
+      "meanings": {
+        "hi": "आज रात, आज शाम"
+      },
+      "examples": [
+        {
+          "text": "Tonight we are going to cook biryani.",
+          "meanings": {
+            "hi": "आज रात हम बिरयानी बनाने वाले हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "future.v.soon",
+      "type": "word",
+      "text": "soon",
+      "pos": "adverb",
+      "gloss": "in a short time from now",
+      "meanings": {
+        "hi": "जल्द ही"
+      },
+      "examples": [
+        {
+          "text": "The new metro line will open soon.",
+          "meanings": {
+            "hi": "नई मेट्रो लाइन जल्द ही खुलेगी।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "future.v.next",
+      "type": "word",
+      "text": "next",
+      "pos": "adjective",
+      "gloss": "coming after this one",
+      "meanings": {
+        "hi": "अगला"
+      },
+      "examples": [
+        {
+          "text": "I am going to visit my village next month.",
+          "meanings": {
+            "hi": "मैं अगले महीने अपने गाँव जाने वाला हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "future.v.plan",
+      "type": "word",
+      "text": "plan",
+      "pos": "noun",
+      "gloss": "an idea of what you will do",
+      "meanings": {
+        "hi": "योजना"
+      },
+      "examples": [
+        {
+          "text": "What is your plan for the holidays?",
+          "meanings": {
+            "hi": "छुट्टियों के लिए आपकी क्या योजना है?"
+          }
+        },
+        {
+          "text": "My plan is to save money every month.",
+          "meanings": {
+            "hi": "मेरी योजना हर महीने पैसे बचाने की है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "future.v.goal",
+      "type": "word",
+      "text": "goal",
+      "pos": "noun",
+      "gloss": "something you want to achieve",
+      "meanings": {
+        "hi": "लक्ष्य"
+      },
+      "examples": [
+        {
+          "text": "My goal is to get a good job.",
+          "meanings": {
+            "hi": "मेरा लक्ष्य एक अच्छी नौकरी पाना है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "future.v.dream",
+      "type": "word",
+      "text": "dream",
+      "pos": "noun",
+      "gloss": "a big wish for your life",
+      "meanings": {
+        "hi": "सपना"
+      },
+      "examples": [
+        {
+          "text": "My dream is to open my own shop.",
+          "meanings": {
+            "hi": "मेरा सपना अपनी खुद की दुकान खोलने का है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "future.v.hope",
+      "type": "word",
+      "text": "hope",
+      "pos": "verb",
+      "gloss": "to want something good to happen",
+      "meanings": {
+        "hi": "आशा करना, उम्मीद करना"
+      },
+      "examples": [
+        {
+          "text": "I hope to pass the exam this year.",
+          "meanings": {
+            "hi": "मुझे उम्मीद है कि मैं इस साल परीक्षा पास कर लूँगा।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "future.v.decide",
+      "type": "word",
+      "text": "decide",
+      "pos": "verb",
+      "gloss": "to choose after you think",
+      "meanings": {
+        "hi": "तय करना, फ़ैसला करना"
+      },
+      "examples": [
+        {
+          "text": "I will decide after I talk to my family.",
+          "meanings": {
+            "hi": "मैं अपने परिवार से बात करके तय करूँगा।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "future.v.career",
+      "type": "word",
+      "text": "career",
+      "pos": "noun",
+      "gloss": "the work you do in your life",
+      "meanings": {
+        "hi": "करियर, पेशा"
+      },
+      "examples": [
+        {
+          "text": "She wants a career in teaching.",
+          "meanings": {
+            "hi": "वह शिक्षण में करियर बनाना चाहती है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "future.v.save",
+      "type": "word",
+      "text": "save",
+      "pos": "verb",
+      "gloss": "to keep money for later",
+      "meanings": {
+        "hi": "बचाना"
+      },
+      "examples": [
+        {
+          "text": "I save two thousand rupees every month.",
+          "meanings": {
+            "hi": "मैं हर महीने दो हज़ार रुपये बचाता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "future.v.learn",
+      "type": "word",
+      "text": "learn",
+      "pos": "verb",
+      "gloss": "to get new knowledge or a skill",
+      "meanings": {
+        "hi": "सीखना"
+      },
+      "examples": [
+        {
+          "text": "I am going to learn English to get a job.",
+          "meanings": {
+            "hi": "मैं नौकरी पाने के लिए अंग्रेज़ी सीखने वाला हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "future.v.maybe",
+      "type": "word",
+      "text": "maybe",
+      "pos": "adverb",
+      "gloss": "perhaps, not sure",
+      "meanings": {
+        "hi": "शायद"
+      },
+      "examples": [
+        {
+          "text": "Maybe I will go to Delhi next year.",
+          "meanings": {
+            "hi": "शायद मैं अगले साल दिल्ली जाऊँगा।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "future.v.probably",
+      "type": "word",
+      "text": "probably",
+      "pos": "adverb",
+      "gloss": "very likely",
+      "meanings": {
+        "hi": "संभवतः, ज़्यादातर संभावना है"
+      },
+      "examples": [
+        {
+          "text": "It will probably rain tomorrow evening.",
+          "meanings": {
+            "hi": "कल शाम को शायद बारिश होगी।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "future.ph.going_to",
+      "type": "phrase",
+      "text": "I'm going to ___.",
+      "pos": "phrase",
+      "gloss": "say a plan you have already made",
+      "meanings": {
+        "hi": "मैं ___ करने वाला/वाली हूँ।"
+      },
+      "examples": [
+        {
+          "text": "I'm going to start a computer course next week.",
+          "meanings": {
+            "hi": "मैं अगले हफ़्ते कंप्यूटर कोर्स शुरू करने वाला हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "future.ph.i_will",
+      "type": "phrase",
+      "text": "I will ___.",
+      "pos": "phrase",
+      "gloss": "make a promise or quick decision",
+      "meanings": {
+        "hi": "मैं ___ करूँगा/करूँगी।"
+      },
+      "examples": [
+        {
+          "text": "I will call you when I reach home.",
+          "meanings": {
+            "hi": "घर पहुँचकर मैं आपको फ़ोन करूँगा।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "future.ph.want_to",
+      "type": "phrase",
+      "text": "I want to ___.",
+      "pos": "phrase",
+      "gloss": "say what you wish to do",
+      "meanings": {
+        "hi": "मैं ___ करना चाहता/चाहती हूँ।"
+      },
+      "examples": [
+        {
+          "text": "I want to travel to Kerala next year.",
+          "meanings": {
+            "hi": "मैं अगले साल केरल घूमने जाना चाहता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "future.ph.hope_to",
+      "type": "phrase",
+      "text": "I hope to ___.",
+      "pos": "phrase",
+      "gloss": "say something good you wish for",
+      "meanings": {
+        "hi": "मुझे उम्मीद है कि मैं ___।"
+      },
+      "examples": [
+        {
+          "text": "I hope to get a promotion soon.",
+          "meanings": {
+            "hi": "मुझे उम्मीद है कि मुझे जल्द ही पदोन्नति मिलेगी।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "future.ph.id_like_to",
+      "type": "phrase",
+      "text": "I'd like to ___.",
+      "pos": "phrase",
+      "gloss": "say a wish in a polite way",
+      "meanings": {
+        "hi": "मैं ___ करना चाहूँगा/चाहूँगी।"
+      },
+      "examples": [
+        {
+          "text": "I'd like to work in a bank one day.",
+          "meanings": {
+            "hi": "मैं किसी दिन बैंक में काम करना चाहूँगा।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "future.ph.planning_to",
+      "type": "phrase",
+      "text": "I'm planning to ___.",
+      "pos": "phrase",
+      "gloss": "say that you are making a plan",
+      "meanings": {
+        "hi": "मैं ___ की योजना बना रहा/रही हूँ।"
+      },
+      "examples": [
+        {
+          "text": "I'm planning to buy a laptop in March.",
+          "meanings": {
+            "hi": "मैं मार्च में लैपटॉप खरीदने की योजना बना रहा हूँ।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "future.ph.what_going_to_do",
+      "type": "phrase",
+      "text": "What are you going to do?",
+      "pos": "phrase",
+      "gloss": "ask about someone's plans",
+      "meanings": {
+        "hi": "आप क्या करने वाले हैं?"
+      },
+      "examples": [
+        {
+          "text": "What are you going to do after college?",
+          "meanings": {
+            "hi": "कॉलेज के बाद आप क्या करने वाले हैं?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "future.ph.not_sure",
+      "type": "phrase",
+      "text": "I'm not sure yet.",
+      "pos": "phrase",
+      "gloss": "say that you have not decided",
+      "meanings": {
+        "hi": "मुझे अभी पक्का नहीं पता।"
+      },
+      "examples": [
+        {
+          "text": "Maybe Goa or Manali. I'm not sure yet.",
+          "meanings": {
+            "hi": "शायद गोवा या मनाली। मुझे अभी पक्का नहीं पता।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "future.ph.ill_help",
+      "type": "phrase",
+      "text": "I'll help you.",
+      "pos": "phrase",
+      "gloss": "offer help at the moment you speak",
+      "meanings": {
+        "hi": "मैं आपकी मदद करता हूँ / कर दूँगा।"
+      },
+      "examples": [
+        {
+          "text": "That bag looks heavy. I'll help you.",
+          "meanings": {
+            "hi": "वह थैला भारी लग रहा है। मैं आपकी मदद कर देता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "future.ph.in_years",
+      "type": "phrase",
+      "text": "In five years, I want to ___.",
+      "pos": "phrase",
+      "gloss": "talk about a long-term goal",
+      "meanings": {
+        "hi": "पाँच साल में मैं ___ करना चाहता/चाहती हूँ।"
+      },
+      "examples": [
+        {
+          "text": "In five years, I want to have my own business.",
+          "meanings": {
+            "hi": "पाँच साल में मैं अपना खुद का कारोबार करना चाहता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    }
+  ],
+  "patterns": [
+    {
+      "id": "future.p.be_going_to",
+      "title": {
+        "en": "be going to + verb",
+        "hi": "be going to + क्रिया"
+      },
+      "formula": "am / is / are + going to + base verb",
+      "explain": {
+        "en": "Use going to for a plan you have already made or something you can see will happen. Use am, is or are before going to.",
+        "hi": "पहले से सोची हुई योजना या जो होता दिख रहा है उसके लिए going to लगाते हैं। going to से पहले am, is या are आता है।"
+      },
+      "examples": [
+        {
+          "text": "I am going to learn English to get a better job.",
+          "meanings": {
+            "hi": "मैं बेहतर नौकरी पाने के लिए अंग्रेज़ी सीखने वाला हूँ।"
+          }
+        },
+        {
+          "text": "She is going to join a gym next week.",
+          "meanings": {
+            "hi": "वह अगले हफ़्ते जिम जाने वाली है।"
+          }
+        },
+        {
+          "text": "They are going to visit their grandparents in May.",
+          "meanings": {
+            "hi": "वे मई में अपने दादा-दादी से मिलने जाने वाले हैं।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.be_verb",
+        "gram.tense_mix"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I going to buy a phone.",
+          "right": "I am going to buy a phone."
+        },
+        {
+          "wrong": "She is going to buys a bag.",
+          "right": "She is going to buy a bag."
+        }
+      ]
+    },
+    {
+      "id": "future.p.will_decision",
+      "title": {
+        "en": "will for quick decisions and promises",
+        "hi": "तुरंत निर्णय और वादों के लिए will"
+      },
+      "formula": "will + base verb  |  will not = won't",
+      "explain": {
+        "en": "Use will when you decide at the moment you speak, offer help, or make a promise. The verb after will does not change. Won't means will not.",
+        "hi": "जब आप बोलते समय ही निर्णय लेते हैं, मदद की पेशकश करते हैं या वादा करते हैं, तब will लगाते हैं। will के बाद क्रिया नहीं बदलती। won't का मतलब will not है।"
+      },
+      "examples": [
+        {
+          "text": "It's hot. I'll open the window.",
+          "meanings": {
+            "hi": "गर्मी है। मैं खिड़की खोल देता हूँ।"
+          }
+        },
+        {
+          "text": "Don't worry, I will help you with the bags.",
+          "meanings": {
+            "hi": "चिंता मत कीजिए, मैं थैलों में आपकी मदद करूँगा।"
+          }
+        },
+        {
+          "text": "I won't be late tomorrow, I promise.",
+          "meanings": {
+            "hi": "मैं कल देर नहीं करूँगा, वादा करता हूँ।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.modal",
+        "gram.tense_mix"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I will to call you.",
+          "right": "I will call you."
+        },
+        {
+          "wrong": "She will goes tomorrow.",
+          "right": "She will go tomorrow."
+        }
+      ]
+    },
+    {
+      "id": "future.p.want_hope_to",
+      "title": {
+        "en": "want to, hope to, would like to",
+        "hi": "want to, hope to, would like to"
+      },
+      "formula": "want / hope / would like + to + base verb",
+      "explain": {
+        "en": "To talk about wishes and goals, use want to, hope to or would like to. Would like to is polite. After to, use the base verb.",
+        "hi": "इच्छाओं और लक्ष्यों के लिए want to, hope to या would like to लगाते हैं। would like to विनम्र है। to के बाद क्रिया का मूल रूप आता है।"
+      },
+      "examples": [
+        {
+          "text": "I want to become a nurse.",
+          "meanings": {
+            "hi": "मैं नर्स बनना चाहती हूँ।"
+          }
+        },
+        {
+          "text": "We hope to move to a bigger house next year.",
+          "meanings": {
+            "hi": "हमें उम्मीद है कि हम अगले साल बड़े घर में चले जाएँगे।"
+          }
+        },
+        {
+          "text": "I'd like to work in a hotel.",
+          "meanings": {
+            "hi": "मैं किसी होटल में काम करना चाहूँगा।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.modal",
+        "gram.word_order"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I want go to Mumbai.",
+          "right": "I want to go to Mumbai."
+        },
+        {
+          "wrong": "She hopes to getting a job.",
+          "right": "She hopes to get a job."
+        }
+      ]
+    },
+    {
+      "id": "future.p.future_time",
+      "title": {
+        "en": "Future time words",
+        "hi": "भविष्य बताने वाले समय के शब्द"
+      },
+      "formula": "tomorrow / next week / next month / in two years / soon",
+      "explain": {
+        "en": "Time words show when something will happen. We say tomorrow, next week and next year without a preposition. Use in with a length of time: in two years.",
+        "hi": "समय के शब्द बताते हैं कि कुछ कब होगा। tomorrow, next week और next year के पहले कोई preposition नहीं लगता। समय की अवधि के साथ in लगाते हैं: in two years।"
+      },
+      "examples": [
+        {
+          "text": "We are going to move next month.",
+          "meanings": {
+            "hi": "हम अगले महीने रहने की जगह बदलने वाले हैं।"
+          }
+        },
+        {
+          "text": "I will finish this course in two months.",
+          "meanings": {
+            "hi": "मैं यह कोर्स दो महीने में खत्म कर लूँगा।"
+          }
+        },
+        {
+          "text": "Tomorrow I will wake up at five.",
+          "meanings": {
+            "hi": "कल मैं पाँच बजे उठूँगा।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.prepositions"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I will go in next week.",
+          "right": "I will go next week."
+        },
+        {
+          "wrong": "See you at tomorrow.",
+          "right": "See you tomorrow."
+        }
+      ]
+    }
+  ],
+  "listening": [
+    {
+      "id": "future.l.three_plans",
+      "title": {
+        "en": "Three people talk about their plans"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Hi, I am Ritu. Next month I am going to start a computer course. My goal is a job in an office."
+        },
+        {
+          "speaker": "B",
+          "text": "I am Imran. Next year I want to open a small shop. I am saving money every month."
+        },
+        {
+          "speaker": "C",
+          "text": "And I am Sunita. This weekend I am going to visit my parents. Then, maybe, I will learn to swim."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "future.l.three_plans.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Who wants a job in an office?"
+          },
+          "options": [
+            "Ritu",
+            "Imran",
+            "Sunita"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "future.l.three_plans.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What does Imran want to do next year?"
+          },
+          "options": [
+            "Open a small shop",
+            "Start a course",
+            "Learn to swim"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "future.l.three_plans.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What is Sunita sure about?"
+          },
+          "options": [
+            "Visiting her parents this weekend",
+            "Learning to swim",
+            "Starting a course"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "future.l.plan_changes",
+      "title": {
+        "en": "A plan that changes"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Are you still going to travel to Shimla on Friday?"
+        },
+        {
+          "speaker": "B",
+          "text": "No, there is a change. My boss wants me at a meeting on Friday."
+        },
+        {
+          "speaker": "A",
+          "text": "Oh. So when are you going to go?"
+        },
+        {
+          "speaker": "B",
+          "text": "On Saturday morning. I will take the early bus at six."
+        },
+        {
+          "speaker": "A",
+          "text": "Okay, I will tell the hotel. They will keep your room."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "future.l.plan_changes.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "What is the problem?"
+          },
+          "options": [
+            "B has a meeting on Friday",
+            "The hotel is full",
+            "B is ill"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "future.l.plan_changes.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "When will B travel now?"
+          },
+          "options": [
+            "On Saturday morning",
+            "On Friday evening",
+            "On Sunday"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "future.l.plan_changes.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What will A do?"
+          },
+          "options": [
+            "Tell the hotel",
+            "Buy the ticket",
+            "Cancel the trip"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "future.l.career_counsellor",
+      "title": {
+        "en": "A talk with a career counsellor"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Welcome. Tell me, what do you want to do in the future?"
+        },
+        {
+          "speaker": "B",
+          "text": "I want to work in tourism. I like meeting new people."
+        },
+        {
+          "speaker": "A",
+          "text": "Good. What are you going to do first?"
+        },
+        {
+          "speaker": "B",
+          "text": "I am going to improve my English and take a short tourism course."
+        },
+        {
+          "speaker": "A",
+          "text": "And where do you hope to work in five years?"
+        },
+        {
+          "speaker": "B",
+          "text": "I hope to work as a guide in a big hotel."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "future.l.career_counsellor.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Which field does B like?"
+          },
+          "options": [
+            "Tourism",
+            "Banking",
+            "Cooking"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "future.l.career_counsellor.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What is B going to do first?"
+          },
+          "options": [
+            "Improve English and take a course",
+            "Start a business",
+            "Move to another city"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "future.l.career_counsellor.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What does B hope to be in five years?"
+          },
+          "options": [
+            "A guide in a big hotel",
+            "A bank manager",
+            "A teacher"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "future.l.festival_plans",
+      "title": {
+        "en": "Plans for a festival"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "What are you going to do for Diwali this year?"
+        },
+        {
+          "speaker": "B",
+          "text": "We will go to my grandmother's village. We are going to leave on Thursday."
+        },
+        {
+          "speaker": "A",
+          "text": "That sounds nice! What will you do there?"
+        },
+        {
+          "speaker": "B",
+          "text": "We will make sweets, light diyas and meet all the cousins."
+        },
+        {
+          "speaker": "A",
+          "text": "I will stay in the city. Maybe I will visit a friend."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "future.l.festival_plans.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Where will B go for Diwali?"
+          },
+          "options": [
+            "To the grandmother's village",
+            "To a hotel",
+            "To a beach"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "future.l.festival_plans.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "When will they leave?"
+          },
+          "options": [
+            "On Thursday",
+            "On Sunday",
+            "On Monday"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "future.l.festival_plans.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What are A's plans?"
+          },
+          "options": [
+            "Stay in the city and maybe visit a friend",
+            "Travel to the village",
+            "Go abroad"
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "future.s.six_plans",
+      "tier": "support",
+      "prompt": {
+        "en": "Tell me six plans for next week. Say one thing for each day, using I am going to..."
+      },
+      "frames": [
+        "I'm going to ___ on Monday.",
+        "On Tuesday I am going to ___."
+      ],
+      "targetItemIds": [
+        "future.ph.going_to",
+        "future.v.next",
+        "future.v.tomorrow"
+      ],
+      "targetPatternIds": [
+        "future.p.be_going_to",
+        "future.p.future_time"
+      ],
+      "expectedTurns": 6,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "future.s.one_goal",
+      "tier": "support",
+      "prompt": {
+        "en": "Tell me one goal and why it is important to you. Start with 'My goal is...'."
+      },
+      "frames": [
+        "My goal is to ___.",
+        "I am going to ___.",
+        "I want to ___ because ___."
+      ],
+      "targetItemIds": [
+        "future.v.goal",
+        "future.ph.want_to",
+        "future.ph.going_to"
+      ],
+      "targetPatternIds": [
+        "future.p.want_hope_to",
+        "future.p.be_going_to"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "future.s.quick_decision",
+      "tier": "support",
+      "prompt": {
+        "en": "Your friend carries heavy bags and says it is hot in the room. Offer help and decide quickly with I will..."
+      },
+      "frames": [
+        "I'll ___.",
+        "Don't worry, I will ___."
+      ],
+      "targetItemIds": [
+        "future.ph.i_will",
+        "future.ph.ill_help"
+      ],
+      "targetPatternIds": [
+        "future.p.will_decision"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "future.s.five_goals",
+      "tier": "core",
+      "prompt": {
+        "en": "Tell me five goals for next month and one goal for next year. Explain how you will try to reach one of them."
+      },
+      "targetItemIds": [
+        "future.v.goal",
+        "future.v.save",
+        "future.v.learn"
+      ],
+      "targetPatternIds": [
+        "future.p.be_going_to",
+        "future.p.future_time"
+      ],
+      "expectedTurns": 6,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "future.s.mini_interview",
+      "tier": "core",
+      "prompt": {
+        "en": "Answer these questions: Where do you want to work next year? What are your plans? Give two reasons."
+      },
+      "targetItemIds": [
+        "future.ph.want_to",
+        "future.ph.hope_to",
+        "future.v.career"
+      ],
+      "targetPatternIds": [
+        "future.p.want_hope_to"
+      ],
+      "expectedTurns": 6,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "future.s.linking_going_to",
+      "tier": "core",
+      "prompt": {
+        "en": "Say these sentences aloud and link the words smoothly: I am going to eat, she is going to leave, we are going to start."
+      },
+      "targetItemIds": [
+        "future.ph.going_to",
+        "future.v.soon"
+      ],
+      "targetPatternIds": [
+        "future.p.be_going_to"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "future.s.dream_five_years",
+      "tier": "stretch",
+      "prompt": {
+        "en": "Describe your dream life in five years: work, home and family. Say what you will do to reach it, and what may change."
+      },
+      "targetItemIds": [
+        "future.v.dream",
+        "future.ph.in_years",
+        "future.v.maybe",
+        "future.v.probably"
+      ],
+      "targetPatternIds": [
+        "future.p.want_hope_to",
+        "future.p.will_decision"
+      ],
+      "expectedTurns": 8,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "future.s.change_plan",
+      "tier": "stretch",
+      "prompt": {
+        "en": "You planned a trip, but something changed. Call a friend to explain the new plan and say what you are going to do instead."
+      },
+      "targetItemIds": [
+        "future.ph.not_sure",
+        "future.v.decide",
+        "future.v.plan"
+      ],
+      "targetPatternIds": [
+        "future.p.be_going_to",
+        "future.p.future_time"
+      ],
+      "expectedTurns": 7,
+      "pronunciationFocus": null
+    }
+  ],
+  "roleplays": [
+    {
+      "id": "future.r.mini_interview",
+      "title": {
+        "en": "A mini interview about your plans"
+      },
+      "aiRole": "interviewer",
+      "learnerRole": "interviewee",
+      "situation": {
+        "en": "A friendly interviewer asks about your plans. Answer about work, studies and goals for next year.",
+        "hi": "एक मिलनसार साक्षात्कारकर्ता आपकी योजनाओं के बारे में पूछता है। अगले साल के काम, पढ़ाई और लक्ष्यों के बारे में जवाब दीजिए।"
+      },
+      "goalTags": [
+        "work",
+        "study",
+        "confidence"
+      ],
+      "openingLine": "Hello! Please tell me, where do you want to work next year?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The interviewer says your first plan is hard, and you must explain a second plan."
+          }
+        }
+      },
+      "objectives": [
+        "state a plan with going to",
+        "give a goal",
+        "answer a follow-up question"
+      ]
+    },
+    {
+      "id": "future.r.career_counsellor",
+      "title": {
+        "en": "Talking to a career counsellor"
+      },
+      "aiRole": "career counsellor",
+      "learnerRole": "student",
+      "situation": {
+        "en": "You meet a career counsellor. Explain why you are learning English, what job you want, and your steps for the next year.",
+        "hi": "आप एक करियर काउंसलर से मिलते हैं। बताइए कि आप अंग्रेज़ी क्यों सीख रहे हैं, कौन-सी नौकरी चाहते हैं और अगले साल के आपके कदम क्या होंगे।"
+      },
+      "goalTags": [
+        "work",
+        "study",
+        "daily"
+      ],
+      "openingLine": "Welcome! Tell me about yourself and what you want to do in the future.",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The counsellor asks what you will do if the first plan does not work."
+          }
+        }
+      },
+      "objectives": [
+        "say your goal",
+        "say your steps",
+        "use hope to and want to"
+      ]
+    },
+    {
+      "id": "future.r.festival_plans",
+      "title": {
+        "en": "Making plans for a festival with a friend"
+      },
+      "aiRole": "friend",
+      "learnerRole": "you",
+      "situation": {
+        "en": "You and a friend talk about plans for a festival holiday. Say what you are going to do and make a promise to help.",
+        "hi": "आप और आपका दोस्त त्योहार की छुट्टी की योजनाओं के बारे में बात करते हैं। बताइए आप क्या करने वाले हैं और मदद का वादा कीजिए।"
+      },
+      "goalTags": [
+        "daily",
+        "confidence",
+        "travel"
+      ],
+      "openingLine": "Hi! The holidays are coming. What are you going to do?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "Your friend asks you to help with something at the same time as your own plan."
+          }
+        }
+      },
+      "objectives": [
+        "say your plans",
+        "make an offer with I will",
+        "agree on a day"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "future.x.1",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.v.tomorrow",
+        "future.v.tonight",
+        "future.v.soon",
+        "future.v.next",
+        "future.v.plan"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "tomorrow",
+          "right": "कल (आने वाला)"
+        },
+        {
+          "left": "tonight",
+          "right": "आज रात, आज शाम"
+        },
+        {
+          "left": "soon",
+          "right": "जल्द ही"
+        },
+        {
+          "left": "next",
+          "right": "अगला"
+        },
+        {
+          "left": "plan",
+          "right": "योजना"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "future.x.2",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.v.goal",
+        "future.v.dream",
+        "future.v.hope",
+        "future.v.decide",
+        "future.v.career"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "goal",
+          "right": "लक्ष्य"
+        },
+        {
+          "left": "dream",
+          "right": "सपना"
+        },
+        {
+          "left": "hope",
+          "right": "आशा करना, उम्मीद करना"
+        },
+        {
+          "left": "decide",
+          "right": "तय करना, फ़ैसला करना"
+        },
+        {
+          "left": "career",
+          "right": "करियर, पेशा"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "future.x.3",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.v.save",
+        "future.v.learn",
+        "future.v.maybe",
+        "future.v.probably",
+        "future.ph.going_to"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "save",
+          "right": "बचाना"
+        },
+        {
+          "left": "learn",
+          "right": "सीखना"
+        },
+        {
+          "left": "maybe",
+          "right": "शायद"
+        },
+        {
+          "left": "probably",
+          "right": "संभवतः, ज़्यादातर संभावना है"
+        },
+        {
+          "left": "I'm going to ___.",
+          "right": "मैं ___ करने वाला/वाली हूँ।"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "future.x.4",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.ph.i_will",
+        "future.ph.want_to",
+        "future.ph.hope_to",
+        "future.ph.id_like_to",
+        "future.ph.planning_to"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "I will ___.",
+          "right": "मैं ___ करूँगा/करूँगी।"
+        },
+        {
+          "left": "I want to ___.",
+          "right": "मैं ___ करना चाहता/चाहती हूँ।"
+        },
+        {
+          "left": "I hope to ___.",
+          "right": "मुझे उम्मीद है कि मैं ___।"
+        },
+        {
+          "left": "I'd like to ___.",
+          "right": "मैं ___ करना चाहूँगा/चाहूँगी।"
+        },
+        {
+          "left": "I'm planning to ___.",
+          "right": "मैं ___ की योजना बना रहा/रही हूँ।"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "future.x.5",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.ph.what_going_to_do",
+        "future.ph.not_sure",
+        "future.ph.ill_help",
+        "future.ph.in_years"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "What are you going to do?",
+          "right": "आप क्या करने वाले हैं?"
+        },
+        {
+          "left": "I'm not sure yet.",
+          "right": "मुझे अभी पक्का नहीं पता।"
+        },
+        {
+          "left": "I'll help you.",
+          "right": "मैं आपकी मदद करता हूँ / कर दूँगा।"
+        },
+        {
+          "left": "In five years, I want to ___.",
+          "right": "पाँच साल में मैं ___ करना चाहता/चाहती हूँ।"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "future.x.6",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.v.tomorrow"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'tomorrow'."
+      },
+      "options": [
+        "आशा करना, उम्मीद करना",
+        "आज रात, आज शाम",
+        "कल (आने वाला)"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'tomorrow' means the day after today.",
+        "hi": "'tomorrow' का मतलब है: कल (आने वाला)।"
+      }
+    },
+    {
+      "id": "future.x.7",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.v.tonight"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'tonight'."
+      },
+      "options": [
+        "आज रात, आज शाम",
+        "संभवतः, ज़्यादातर संभावना है",
+        "तय करना, फ़ैसला करना"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'tonight' means this evening or night.",
+        "hi": "'tonight' का मतलब है: आज रात, आज शाम।"
+      }
+    },
+    {
+      "id": "future.x.8",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.v.soon"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'soon'."
+      },
+      "options": [
+        "जल्द ही",
+        "कल (आने वाला)",
+        "करियर, पेशा"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'soon' means in a short time from now.",
+        "hi": "'soon' का मतलब है: जल्द ही।"
+      }
+    },
+    {
+      "id": "future.x.9",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.v.next"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'next'."
+      },
+      "options": [
+        "अगला",
+        "संभवतः, ज़्यादातर संभावना है",
+        "जल्द ही"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'next' means coming after this one.",
+        "hi": "'next' का मतलब है: अगला।"
+      }
+    },
+    {
+      "id": "future.x.10",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.v.plan"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'plan'."
+      },
+      "options": [
+        "आज रात, आज शाम",
+        "संभवतः, ज़्यादातर संभावना है",
+        "योजना"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'plan' means an idea of what you will do.",
+        "hi": "'plan' का मतलब है: योजना।"
+      }
+    },
+    {
+      "id": "future.x.11",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.v.goal"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'goal'."
+      },
+      "options": [
+        "सपना",
+        "तय करना, फ़ैसला करना",
+        "लक्ष्य"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'goal' means something you want to achieve.",
+        "hi": "'goal' का मतलब है: लक्ष्य।"
+      }
+    },
+    {
+      "id": "future.x.12",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.v.dream"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'dream'."
+      },
+      "options": [
+        "सपना",
+        "तय करना, फ़ैसला करना",
+        "संभवतः, ज़्यादातर संभावना है"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'dream' means a big wish for your life.",
+        "hi": "'dream' का मतलब है: सपना।"
+      }
+    },
+    {
+      "id": "future.x.13",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.v.hope"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'hope'."
+      },
+      "options": [
+        "कल (आने वाला)",
+        "शायद",
+        "आशा करना, उम्मीद करना"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'hope' means to want something good to happen.",
+        "hi": "'hope' का मतलब है: आशा करना, उम्मीद करना।"
+      }
+    },
+    {
+      "id": "future.x.14",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.v.decide"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'decide'."
+      },
+      "options": [
+        "तय करना, फ़ैसला करना",
+        "शायद",
+        "बचाना"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'decide' means to choose after you think.",
+        "hi": "'decide' का मतलब है: तय करना, फ़ैसला करना।"
+      }
+    },
+    {
+      "id": "future.x.15",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.v.career"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'career'."
+      },
+      "options": [
+        "कल (आने वाला)",
+        "तय करना, फ़ैसला करना",
+        "करियर, पेशा"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'career' means the work you do in your life.",
+        "hi": "'career' का मतलब है: करियर, पेशा।"
+      }
+    },
+    {
+      "id": "future.x.16",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.v.save"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'save'."
+      },
+      "options": [
+        "बचाना",
+        "कल (आने वाला)",
+        "संभवतः, ज़्यादातर संभावना है"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'save' means to keep money for later.",
+        "hi": "'save' का मतलब है: बचाना।"
+      }
+    },
+    {
+      "id": "future.x.17",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.v.learn"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'learn'."
+      },
+      "options": [
+        "सीखना",
+        "बचाना",
+        "शायद"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'learn' means to get new knowledge or a skill.",
+        "hi": "'learn' का मतलब है: सीखना।"
+      }
+    },
+    {
+      "id": "future.x.18",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.v.maybe"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'maybe'."
+      },
+      "options": [
+        "संभवतः, ज़्यादातर संभावना है",
+        "करियर, पेशा",
+        "शायद"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'maybe' means perhaps, not sure.",
+        "hi": "'maybe' का मतलब है: शायद।"
+      }
+    },
+    {
+      "id": "future.x.19",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.v.probably"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'probably'."
+      },
+      "options": [
+        "करियर, पेशा",
+        "कल (आने वाला)",
+        "संभवतः, ज़्यादातर संभावना है"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'probably' means very likely.",
+        "hi": "'probably' का मतलब है: संभवतः, ज़्यादातर संभावना है।"
+      }
+    },
+    {
+      "id": "future.x.20",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.v.tomorrow",
+        "future.v.tonight",
+        "future.v.soon",
+        "future.v.next",
+        "future.v.plan"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "tomorrow",
+          "right": "the day after today"
+        },
+        {
+          "left": "tonight",
+          "right": "this evening or night"
+        },
+        {
+          "left": "soon",
+          "right": "in a short time from now"
+        },
+        {
+          "left": "next",
+          "right": "coming after this one"
+        },
+        {
+          "left": "plan",
+          "right": "an idea of what you will do"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "future.x.21",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.v.goal",
+        "future.v.dream",
+        "future.v.hope",
+        "future.v.decide",
+        "future.v.career"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "goal",
+          "right": "something you want to achieve"
+        },
+        {
+          "left": "dream",
+          "right": "a big wish for your life"
+        },
+        {
+          "left": "hope",
+          "right": "to want something good to happen"
+        },
+        {
+          "left": "decide",
+          "right": "to choose after you think"
+        },
+        {
+          "left": "career",
+          "right": "the work you do in your life"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "future.x.22",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.v.save",
+        "future.v.learn",
+        "future.v.maybe",
+        "future.v.probably",
+        "future.ph.going_to"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "save",
+          "right": "to keep money for later"
+        },
+        {
+          "left": "learn",
+          "right": "to get new knowledge or a skill"
+        },
+        {
+          "left": "maybe",
+          "right": "perhaps, not sure"
+        },
+        {
+          "left": "probably",
+          "right": "very likely"
+        },
+        {
+          "left": "I'm going to ___.",
+          "right": "say a plan you have already made"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "future.x.23",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.ph.i_will",
+        "future.ph.want_to",
+        "future.ph.hope_to",
+        "future.ph.id_like_to",
+        "future.ph.planning_to"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "I will ___.",
+          "right": "make a promise or quick decision"
+        },
+        {
+          "left": "I want to ___.",
+          "right": "say what you wish to do"
+        },
+        {
+          "left": "I hope to ___.",
+          "right": "say something good you wish for"
+        },
+        {
+          "left": "I'd like to ___.",
+          "right": "say a wish in a polite way"
+        },
+        {
+          "left": "I'm planning to ___.",
+          "right": "say that you are making a plan"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "future.x.24",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.ph.what_going_to_do",
+        "future.ph.not_sure",
+        "future.ph.ill_help",
+        "future.ph.in_years"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "What are you going to do?",
+          "right": "ask about someone's plans"
+        },
+        {
+          "left": "I'm not sure yet.",
+          "right": "say that you have not decided"
+        },
+        {
+          "left": "I'll help you.",
+          "right": "offer help at the moment you speak"
+        },
+        {
+          "left": "In five years, I want to ___.",
+          "right": "talk about a long-term goal"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "future.x.25",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.v.tomorrow"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "___ I have an interview at ten.",
+      "options": [
+        "Yesterday",
+        "Tomorrow",
+        "Never"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'Tomorrow' fits because it means the day after today."
+      }
+    },
+    {
+      "id": "future.x.26",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.v.goal"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "My ___ is to get a good job.",
+      "options": [
+        "ticket",
+        "goal",
+        "dinner"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'goal' fits because it means something you want to achieve."
+      }
+    },
+    {
+      "id": "future.x.27",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.v.tomorrow",
+        "future.v.tonight",
+        "future.v.soon",
+        "future.v.next",
+        "future.v.plan"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "कल (आने वाला)",
+          "right": "tomorrow"
+        },
+        {
+          "left": "आज रात, आज शाम",
+          "right": "tonight"
+        },
+        {
+          "left": "जल्द ही",
+          "right": "soon"
+        },
+        {
+          "left": "अगला",
+          "right": "next"
+        },
+        {
+          "left": "योजना",
+          "right": "plan"
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "future.x.28",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.v.goal",
+        "future.v.dream",
+        "future.v.hope",
+        "future.v.decide",
+        "future.v.career"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "लक्ष्य",
+          "right": "goal"
+        },
+        {
+          "left": "सपना",
+          "right": "dream"
+        },
+        {
+          "left": "आशा करना, उम्मीद करना",
+          "right": "hope"
+        },
+        {
+          "left": "तय करना, फ़ैसला करना",
+          "right": "decide"
+        },
+        {
+          "left": "करियर, पेशा",
+          "right": "career"
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "future.x.29",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.v.save",
+        "future.v.learn",
+        "future.v.maybe",
+        "future.v.probably",
+        "future.ph.going_to"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "बचाना",
+          "right": "save"
+        },
+        {
+          "left": "सीखना",
+          "right": "learn"
+        },
+        {
+          "left": "शायद",
+          "right": "maybe"
+        },
+        {
+          "left": "संभवतः, ज़्यादातर संभावना है",
+          "right": "probably"
+        },
+        {
+          "left": "मैं ___ करने वाला/वाली हूँ।",
+          "right": "I'm going to ___."
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "future.x.30",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.ph.i_will",
+        "future.ph.want_to",
+        "future.ph.hope_to",
+        "future.ph.id_like_to",
+        "future.ph.planning_to"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "मैं ___ करूँगा/करूँगी।",
+          "right": "I will ___."
+        },
+        {
+          "left": "मैं ___ करना चाहता/चाहती हूँ।",
+          "right": "I want to ___."
+        },
+        {
+          "left": "मुझे उम्मीद है कि मैं ___।",
+          "right": "I hope to ___."
+        },
+        {
+          "left": "मैं ___ करना चाहूँगा/चाहूँगी।",
+          "right": "I'd like to ___."
+        },
+        {
+          "left": "मैं ___ की योजना बना रहा/रही हूँ।",
+          "right": "I'm planning to ___."
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "future.x.31",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.ph.what_going_to_do",
+        "future.ph.not_sure",
+        "future.ph.ill_help",
+        "future.ph.in_years"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "आप क्या करने वाले हैं?",
+          "right": "What are you going to do?"
+        },
+        {
+          "left": "मुझे अभी पक्का नहीं पता।",
+          "right": "I'm not sure yet."
+        },
+        {
+          "left": "मैं आपकी मदद करता हूँ / कर दूँगा।",
+          "right": "I'll help you."
+        },
+        {
+          "left": "पाँच साल में मैं ___ करना चाहता/चाहती हूँ।",
+          "right": "In five years, I want to ___."
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "future.x.32",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.v.tomorrow"
+      ],
+      "prompt": {
+        "en": "What does 'tomorrow' mean?"
+      },
+      "options": [
+        "in a short time from now",
+        "the day after today",
+        "the work you do in your life",
+        "an idea of what you will do"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Example: Tomorrow I have an interview at ten."
+      }
+    },
+    {
+      "id": "future.x.33",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.v.tonight"
+      ],
+      "prompt": {
+        "en": "What does 'tonight' mean?"
+      },
+      "options": [
+        "this evening or night",
+        "perhaps, not sure",
+        "in a short time from now",
+        "an idea of what you will do"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: Tonight we are going to cook biryani."
+      }
+    },
+    {
+      "id": "future.x.34",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.v.soon"
+      ],
+      "prompt": {
+        "en": "What does 'soon' mean?"
+      },
+      "options": [
+        "the day after today",
+        "to get new knowledge or a skill",
+        "a big wish for your life",
+        "in a short time from now"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Example: The new metro line will open soon."
+      }
+    },
+    {
+      "id": "future.x.35",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.v.next"
+      ],
+      "prompt": {
+        "en": "What does 'next' mean?"
+      },
+      "options": [
+        "coming after this one",
+        "to keep money for later",
+        "a big wish for your life",
+        "an idea of what you will do"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: I am going to visit my village next month."
+      }
+    },
+    {
+      "id": "future.x.36",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.v.plan"
+      ],
+      "prompt": {
+        "en": "What does 'plan' mean?"
+      },
+      "options": [
+        "something you want to achieve",
+        "this evening or night",
+        "very likely",
+        "an idea of what you will do"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Example: What is your plan for the holidays?"
+      }
+    },
+    {
+      "id": "future.x.37",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.v.goal"
+      ],
+      "prompt": {
+        "en": "What does 'goal' mean?"
+      },
+      "options": [
+        "this evening or night",
+        "the day after today",
+        "a big wish for your life",
+        "something you want to achieve"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Example: My goal is to get a good job."
+      }
+    },
+    {
+      "id": "future.x.38",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.v.dream"
+      ],
+      "prompt": {
+        "en": "What does 'dream' mean?"
+      },
+      "options": [
+        "in a short time from now",
+        "to choose after you think",
+        "to want something good to happen",
+        "a big wish for your life"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Example: My dream is to open my own shop."
+      }
+    },
+    {
+      "id": "future.x.39",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.v.hope"
+      ],
+      "prompt": {
+        "en": "What does 'hope' mean?"
+      },
+      "options": [
+        "perhaps, not sure",
+        "to keep money for later",
+        "to want something good to happen",
+        "to get new knowledge or a skill"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Example: I hope to pass the exam this year."
+      }
+    },
+    {
+      "id": "future.x.40",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.v.decide"
+      ],
+      "prompt": {
+        "en": "What does 'decide' mean?"
+      },
+      "options": [
+        "very likely",
+        "to choose after you think",
+        "this evening or night",
+        "in a short time from now"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Example: I will decide after I talk to my family."
+      }
+    },
+    {
+      "id": "future.x.41",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.v.career"
+      ],
+      "prompt": {
+        "en": "What does 'career' mean?"
+      },
+      "options": [
+        "to choose after you think",
+        "coming after this one",
+        "the work you do in your life",
+        "very likely"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Example: She wants a career in teaching."
+      }
+    },
+    {
+      "id": "future.x.42",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.v.save"
+      ],
+      "prompt": {
+        "en": "What does 'save' mean?"
+      },
+      "options": [
+        "very likely",
+        "to keep money for later",
+        "to want something good to happen",
+        "coming after this one"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Example: I save two thousand rupees every month."
+      }
+    },
+    {
+      "id": "future.x.43",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.v.learn"
+      ],
+      "prompt": {
+        "en": "What does 'learn' mean?"
+      },
+      "options": [
+        "in a short time from now",
+        "to get new knowledge or a skill",
+        "the work you do in your life",
+        "very likely"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Example: I am going to learn English to get a job."
+      }
+    },
+    {
+      "id": "future.x.44",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.v.maybe"
+      ],
+      "prompt": {
+        "en": "What does 'maybe' mean?"
+      },
+      "options": [
+        "the work you do in your life",
+        "to choose after you think",
+        "perhaps, not sure",
+        "in a short time from now"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Example: Maybe I will go to Delhi next year."
+      }
+    },
+    {
+      "id": "future.x.45",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.v.probably"
+      ],
+      "prompt": {
+        "en": "What does 'probably' mean?"
+      },
+      "options": [
+        "the day after today",
+        "coming after this one",
+        "in a short time from now",
+        "very likely"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Example: It will probably rain tomorrow evening."
+      }
+    },
+    {
+      "id": "future.x.46",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.v.tomorrow"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "___ I have an interview at ten.",
+      "options": [
+        "Already",
+        "Tomorrow",
+        "Never",
+        "Yesterday"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'Tomorrow' fits because it means the day after today."
+      }
+    },
+    {
+      "id": "future.x.47",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "future.v.goal"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "My ___ is to get a good job.",
+      "options": [
+        "weather",
+        "ticket",
+        "dinner",
+        "goal"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "'goal' fits because it means something you want to achieve."
+      }
+    },
+    {
+      "id": "future.x.48",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "I am ___ to learn English.",
+      "options": [
+        "going",
+        "go",
+        "will"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use am going to for a plan."
+      }
+    },
+    {
+      "id": "future.x.49",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "She is going to ___ a phone tomorrow.",
+      "options": [
+        "buy",
+        "buys",
+        "bought"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "After going to, use the base verb."
+      }
+    },
+    {
+      "id": "future.x.50",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "I ___ call you tonight, I promise.",
+      "options": [
+        "will",
+        "am",
+        "did"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use will to make a promise."
+      }
+    },
+    {
+      "id": "future.x.51",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "We are going to travel ___ month.",
+      "options": [
+        "next",
+        "in",
+        "at"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "We say next month without in."
+      }
+    },
+    {
+      "id": "future.x.52",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "It is hot. I ___ open the window.",
+      "options": [
+        "'ll",
+        "am going",
+        "was"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use I'll for a quick decision."
+      }
+    },
+    {
+      "id": "future.x.53",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "I want ___ become a doctor.",
+      "options": [
+        "to",
+        "for",
+        "at"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use want to + verb."
+      }
+    },
+    {
+      "id": "future.x.54",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "They ___ going to visit us in May.",
+      "options": [
+        "are",
+        "is",
+        "will"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "They takes are before going to."
+      }
+    },
+    {
+      "id": "future.x.55",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "I will not be late. I ___ be on time.",
+      "options": [
+        "will",
+        "won't",
+        "am"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The promise is positive: I will be on time."
+      }
+    },
+    {
+      "id": "future.x.56",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "She hopes ___ a good job next year.",
+      "options": [
+        "to get",
+        "getting",
+        "get"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "After hope, use to + verb."
+      }
+    },
+    {
+      "id": "future.x.57",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "I will finish the course ___ three months.",
+      "options": [
+        "in",
+        "on",
+        "at"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use in for a length of time from now."
+      }
+    },
+    {
+      "id": "future.x.58",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "I'm not sure yet, ___ I will go to Goa.",
+      "options": [
+        "but maybe",
+        "because",
+        "so"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "But maybe shows a possible plan."
+      }
+    },
+    {
+      "id": "future.x.59",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "My brother ___ going to start a business soon.",
+      "options": [
+        "is",
+        "are",
+        "am"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "My brother is he, so use is."
+      }
+    },
+    {
+      "id": "future.x.60",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "going",
+        "better",
+        "to",
+        "get",
+        "I",
+        "job",
+        "learn",
+        "English",
+        "am",
+        "a",
+        "to"
+      ],
+      "answer": [
+        4,
+        8,
+        0,
+        2,
+        6,
+        7,
+        10,
+        3,
+        9,
+        1,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: I am going to learn English to get a better job."
+      }
+    },
+    {
+      "id": "future.x.61",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "a",
+        "She",
+        "gym",
+        "join",
+        "going",
+        "next",
+        "week",
+        "is",
+        "to"
+      ],
+      "answer": [
+        1,
+        7,
+        4,
+        8,
+        3,
+        0,
+        2,
+        5,
+        6
+      ],
+      "explain": {
+        "en": "Correct sentence: She is going to join a gym next week."
+      }
+    },
+    {
+      "id": "future.x.62",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "visit",
+        "to",
+        "are",
+        "their",
+        "grandparents",
+        "going",
+        "in",
+        "They",
+        "May"
+      ],
+      "answer": [
+        7,
+        2,
+        5,
+        1,
+        0,
+        3,
+        4,
+        6,
+        8
+      ],
+      "explain": {
+        "en": "Correct sentence: They are going to visit their grandparents in May."
+      }
+    },
+    {
+      "id": "future.x.63",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "the",
+        "hot.",
+        "open",
+        "window",
+        "It's",
+        "I'll"
+      ],
+      "answer": [
+        4,
+        1,
+        5,
+        2,
+        0,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: It's hot. I'll open the window."
+      }
+    },
+    {
+      "id": "future.x.64",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "you",
+        "help",
+        "with",
+        "will",
+        "I",
+        "worry,",
+        "the",
+        "bags",
+        "Don't"
+      ],
+      "answer": [
+        8,
+        5,
+        4,
+        3,
+        1,
+        0,
+        2,
+        6,
+        7
+      ],
+      "explain": {
+        "en": "Correct sentence: Don't worry, I will help you with the bags."
+      }
+    },
+    {
+      "id": "future.x.65",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "be",
+        "won't",
+        "promise",
+        "I",
+        "late",
+        "tomorrow,",
+        "I"
+      ],
+      "answer": [
+        3,
+        1,
+        0,
+        4,
+        5,
+        6,
+        2
+      ],
+      "explain": {
+        "en": "Correct sentence: I won't be late tomorrow, I promise."
+      }
+    },
+    {
+      "id": "future.x.66",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "a",
+        "nurse",
+        "want",
+        "I",
+        "become",
+        "to"
+      ],
+      "answer": [
+        3,
+        2,
+        5,
+        4,
+        0,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: I want to become a nurse."
+      }
+    },
+    {
+      "id": "future.x.67",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "bigger",
+        "hope",
+        "year",
+        "next",
+        "to",
+        "to",
+        "move",
+        "house",
+        "We",
+        "a"
+      ],
+      "answer": [
+        8,
+        1,
+        4,
+        6,
+        5,
+        9,
+        0,
+        7,
+        3,
+        2
+      ],
+      "explain": {
+        "en": "Correct sentence: We hope to move to a bigger house next year."
+      }
+    },
+    {
+      "id": "future.x.68",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "to",
+        "hotel",
+        "work",
+        "a",
+        "in",
+        "I'd",
+        "like"
+      ],
+      "answer": [
+        5,
+        6,
+        0,
+        2,
+        4,
+        3,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: I'd like to work in a hotel."
+      }
+    },
+    {
+      "id": "future.x.69",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "next",
+        "going",
+        "month",
+        "to",
+        "We",
+        "move",
+        "are"
+      ],
+      "answer": [
+        4,
+        6,
+        1,
+        3,
+        5,
+        0,
+        2
+      ],
+      "explain": {
+        "en": "Correct sentence: We are going to move next month."
+      }
+    },
+    {
+      "id": "future.x.70",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "will",
+        "call",
+        "I",
+        "you"
+      ],
+      "answer": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: I will call you."
+      }
+    },
+    {
+      "id": "future.x.71",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "to",
+        "learn",
+        "going",
+        "She",
+        "is"
+      ],
+      "answer": [
+        3,
+        4,
+        2,
+        0,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: She is going to learn."
+      }
+    },
+    {
+      "id": "future.x.72",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "are",
+        "We",
+        "to",
+        "going",
+        "eat"
+      ],
+      "answer": [
+        1,
+        0,
+        3,
+        2,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: We are going to eat."
+      }
+    },
+    {
+      "id": "future.x.73",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "to",
+        "want",
+        "I",
+        "learn"
+      ],
+      "answer": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: I want to learn."
+      }
+    },
+    {
+      "id": "future.x.74",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "I",
+        "you",
+        "help",
+        "will"
+      ],
+      "answer": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: I will help you."
+      }
+    },
+    {
+      "id": "future.x.75",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "When is the visit?"
+      },
+      "audio": "I'm going to visit my grandmother tomorrow.",
+      "options": [
+        "Tomorrow",
+        "Yesterday",
+        "Last week"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Tomorrow is the day after today."
+      }
+    },
+    {
+      "id": "future.x.76",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What does the speaker offer?"
+      },
+      "audio": "I'll help you with the bags.",
+      "options": [
+        "Help with the bags",
+        "A taxi",
+        "Some tea"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "I will help is an offer."
+      }
+    },
+    {
+      "id": "future.x.77",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What is the goal?"
+      },
+      "audio": "Next year I want to start a small business.",
+      "options": [
+        "To start a small business",
+        "To learn English",
+        "To buy a car"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Want to shows a goal."
+      }
+    },
+    {
+      "id": "future.x.78",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "When must you be ready?"
+      },
+      "audio": "We are going to leave at six, so please be ready at five thirty.",
+      "options": [
+        "At 5:30",
+        "At 6:00",
+        "At 6:30"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Be ready at half past five."
+      }
+    },
+    {
+      "id": "future.x.79",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What does the speaker know?"
+      },
+      "audio": "I'm not sure yet. Maybe I'll go to Goa, or maybe I'll stay in Pune.",
+      "options": [
+        "Nothing for certain yet",
+        "They will go to Goa",
+        "They will stay in Pune"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Not sure yet and maybe."
+      }
+    },
+    {
+      "id": "future.x.80",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What does the speaker say about Friday?"
+      },
+      "audio": "I won't be able to come on Friday. How about Saturday?",
+      "options": [
+        "They cannot come",
+        "They will come early",
+        "They will call"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Won't be able to means cannot."
+      }
+    },
+    {
+      "id": "future.x.81",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "future.l.three_plans",
+      "audio": "Hi, I am Ritu. Next month I am going to start a computer course. My goal is a job in an office. I am Imran. Next year I want to open a small shop. I am saving money every month. And I am Sunita. This weekend I am going to visit my parents. Then, maybe, I will learn to swim.",
+      "prompt": {
+        "en": "Who wants a job in an office?"
+      },
+      "options": [
+        "Ritu",
+        "Imran",
+        "Sunita"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Three people talk about their plans' and check the answer."
+      }
+    },
+    {
+      "id": "future.x.82",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "future.l.three_plans",
+      "audio": "Hi, I am Ritu. Next month I am going to start a computer course. My goal is a job in an office. I am Imran. Next year I want to open a small shop. I am saving money every month. And I am Sunita. This weekend I am going to visit my parents. Then, maybe, I will learn to swim.",
+      "prompt": {
+        "en": "What does Imran want to do next year?"
+      },
+      "options": [
+        "Open a small shop",
+        "Start a course",
+        "Learn to swim"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Three people talk about their plans' and check the answer."
+      }
+    },
+    {
+      "id": "future.x.83",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "future.l.three_plans",
+      "audio": "Hi, I am Ritu. Next month I am going to start a computer course. My goal is a job in an office. I am Imran. Next year I want to open a small shop. I am saving money every month. And I am Sunita. This weekend I am going to visit my parents. Then, maybe, I will learn to swim.",
+      "prompt": {
+        "en": "What is Sunita sure about?"
+      },
+      "options": [
+        "Visiting her parents this weekend",
+        "Learning to swim",
+        "Starting a course"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Three people talk about their plans' and check the answer."
+      }
+    },
+    {
+      "id": "future.x.84",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "future.l.plan_changes",
+      "audio": "Are you still going to travel to Shimla on Friday? No, there is a change. My boss wants me at a meeting on Friday. Oh. So when are you going to go? On Saturday morning. I will take the early bus at six. Okay, I will tell the hotel. They will keep your room.",
+      "prompt": {
+        "en": "What is the problem?"
+      },
+      "options": [
+        "B has a meeting on Friday",
+        "The hotel is full",
+        "B is ill"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A plan that changes' and check the answer."
+      }
+    },
+    {
+      "id": "future.x.85",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "future.l.plan_changes",
+      "audio": "Are you still going to travel to Shimla on Friday? No, there is a change. My boss wants me at a meeting on Friday. Oh. So when are you going to go? On Saturday morning. I will take the early bus at six. Okay, I will tell the hotel. They will keep your room.",
+      "prompt": {
+        "en": "When will B travel now?"
+      },
+      "options": [
+        "On Saturday morning",
+        "On Friday evening",
+        "On Sunday"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A plan that changes' and check the answer."
+      }
+    },
+    {
+      "id": "future.x.86",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "future.l.plan_changes",
+      "audio": "Are you still going to travel to Shimla on Friday? No, there is a change. My boss wants me at a meeting on Friday. Oh. So when are you going to go? On Saturday morning. I will take the early bus at six. Okay, I will tell the hotel. They will keep your room.",
+      "prompt": {
+        "en": "What will A do?"
+      },
+      "options": [
+        "Tell the hotel",
+        "Buy the ticket",
+        "Cancel the trip"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A plan that changes' and check the answer."
+      }
+    },
+    {
+      "id": "future.x.87",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "future.l.career_counsellor",
+      "audio": "Welcome. Tell me, what do you want to do in the future? I want to work in tourism. I like meeting new people. Good. What are you going to do first? I am going to improve my English and take a short tourism course. And where do you hope to work in five years? I hope to work as a guide in a big hotel.",
+      "prompt": {
+        "en": "Which field does B like?"
+      },
+      "options": [
+        "Tourism",
+        "Banking",
+        "Cooking"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A talk with a career counsellor' and check the answer."
+      }
+    },
+    {
+      "id": "future.x.88",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "future.l.career_counsellor",
+      "audio": "Welcome. Tell me, what do you want to do in the future? I want to work in tourism. I like meeting new people. Good. What are you going to do first? I am going to improve my English and take a short tourism course. And where do you hope to work in five years? I hope to work as a guide in a big hotel.",
+      "prompt": {
+        "en": "What is B going to do first?"
+      },
+      "options": [
+        "Improve English and take a course",
+        "Start a business",
+        "Move to another city"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A talk with a career counsellor' and check the answer."
+      }
+    },
+    {
+      "id": "future.x.89",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "future.l.career_counsellor",
+      "audio": "Welcome. Tell me, what do you want to do in the future? I want to work in tourism. I like meeting new people. Good. What are you going to do first? I am going to improve my English and take a short tourism course. And where do you hope to work in five years? I hope to work as a guide in a big hotel.",
+      "prompt": {
+        "en": "What does B hope to be in five years?"
+      },
+      "options": [
+        "A guide in a big hotel",
+        "A bank manager",
+        "A teacher"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'A talk with a career counsellor' and check the answer."
+      }
+    },
+    {
+      "id": "future.x.90",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "future.l.festival_plans",
+      "audio": "What are you going to do for Diwali this year? We will go to my grandmother's village. We are going to leave on Thursday. That sounds nice! What will you do there? We will make sweets, light diyas and meet all the cousins. I will stay in the city. Maybe I will visit a friend.",
+      "prompt": {
+        "en": "Where will B go for Diwali?"
+      },
+      "options": [
+        "To the grandmother's village",
+        "To a hotel",
+        "To a beach"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Plans for a festival' and check the answer."
+      }
+    },
+    {
+      "id": "future.x.91",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "future.l.festival_plans",
+      "audio": "What are you going to do for Diwali this year? We will go to my grandmother's village. We are going to leave on Thursday. That sounds nice! What will you do there? We will make sweets, light diyas and meet all the cousins. I will stay in the city. Maybe I will visit a friend.",
+      "prompt": {
+        "en": "When will they leave?"
+      },
+      "options": [
+        "On Thursday",
+        "On Sunday",
+        "On Monday"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Plans for a festival' and check the answer."
+      }
+    },
+    {
+      "id": "future.x.92",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "future.l.festival_plans",
+      "audio": "What are you going to do for Diwali this year? We will go to my grandmother's village. We are going to leave on Thursday. That sounds nice! What will you do there? We will make sweets, light diyas and meet all the cousins. I will stay in the city. Maybe I will visit a friend.",
+      "prompt": {
+        "en": "What are A's plans?"
+      },
+      "options": [
+        "Stay in the city and maybe visit a friend",
+        "Travel to the village",
+        "Go abroad"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Plans for a festival' and check the answer."
+      }
+    },
+    {
+      "id": "future.x.93",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "future.v.tomorrow"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Tomorrow I have an interview at ten.",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "future.x.94",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "future.ph.ill_help"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "That bag looks heavy. I'll help you.",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "future.x.95",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "future.v.probably"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "It will probably rain tomorrow evening.",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "future.x.96",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "future.v.career"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "She wants a career in teaching.",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "future.x.97",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "future.v.soon"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "The new metro line will open soon.",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "future.x.98",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "future.ph.hope_to"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I hope to get a promotion soon.",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "future.x.99",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "future.v.save"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I save two thousand rupees every month.",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "future.x.100",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "future.v.tonight"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Tonight we are going to cook biryani.",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "future.x.101",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "future.ph.want_to"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I want to travel to Kerala next year.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "future.x.102",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "future.v.hope"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I hope to pass the exam this year.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "future.x.103",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "future.v.plan"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "What is your plan for the holidays?",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "future.x.104",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "future.ph.not_sure"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Maybe Goa or Manali. I'm not sure yet.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "future.x.105",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "future.v.maybe"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Maybe I will go to Delhi next year.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "future.x.106",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "future.v.dream"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "My dream is to open my own shop.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "future.x.107",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "future.ph.i_will"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I will call you when I reach home.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "future.x.108",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "future.ph.planning_to"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I'm planning to buy a laptop in March.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "future.x.109",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "future.v.plan"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "My plan is to save money every month.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "future.x.110",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "future.ph.what_going_to_do"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "What are you going to do after college?",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "future.x.111",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "future.v.next"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I am going to visit my village next month.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "future.x.112",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "future.v.decide"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I will decide after I talk to my family.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "future.x.113",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "future.ph.id_like_to"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I'd like to work in a bank one day.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "future.x.114",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "future.ph.going_to"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I'm going to start a computer course next week.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "future.x.115",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "future.v.learn"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I am going to learn English to get a job.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "future.x.116",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "future.ph.in_years"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "In five years, I want to have my own business.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    }
+  ]
+}

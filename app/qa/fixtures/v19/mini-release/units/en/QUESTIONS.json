@@ -1,0 +1,2332 @@
+{
+  "schema": "bolo.unit/1",
+  "version": 1,
+  "lang": "en",
+  "code": "QUESTIONS",
+  "status": "draft",
+  "levelBand": "A1",
+  "title": {
+    "en": "Asking questions",
+    "hi": "सवाल पूछना"
+  },
+  "canDo": {
+    "en": "I can ask simple questions about people, places, time and price."
+  },
+  "sets": [
+    {
+      "key": "core",
+      "title": {
+        "en": "Questions core"
+      },
+      "itemIds": [
+        "questions.v.who",
+        "questions.v.what",
+        "questions.v.where",
+        "questions.v.when",
+        "questions.v.why",
+        "questions.v.which",
+        "questions.v.ask",
+        "questions.v.answer",
+        "questions.f.how_much",
+        "questions.f.how_many",
+        "questions.f.can_i_ask",
+        "questions.f.do_you_speak",
+        "questions.v.question",
+        "questions.f.excuse_me"
+      ],
+      "patternIds": [
+        "questions.p.wh_question",
+        "questions.p.do_question"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "questions.v.who",
+      "type": "word",
+      "text": "who",
+      "pos": "pronoun",
+      "gloss": "a word to ask about a person",
+      "meanings": {
+        "hi": "कौन"
+      },
+      "examples": [
+        {
+          "text": "Who is that man?",
+          "meanings": {
+            "hi": "वह आदमी कौन है?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "questions.v.what",
+      "type": "word",
+      "text": "what",
+      "pos": "pronoun",
+      "gloss": "a word to ask about a thing",
+      "meanings": {
+        "hi": "क्या"
+      },
+      "examples": [
+        {
+          "text": "What is this?",
+          "meanings": {
+            "hi": "यह क्या है?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "questions.v.where",
+      "type": "word",
+      "text": "where",
+      "pos": "adverb",
+      "gloss": "a word to ask about a place",
+      "meanings": {
+        "hi": "कहाँ"
+      },
+      "examples": [
+        {
+          "text": "Where is the bus stop?",
+          "meanings": {
+            "hi": "बस स्टॉप कहाँ है?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "questions.v.when",
+      "type": "word",
+      "text": "when",
+      "pos": "adverb",
+      "gloss": "a word to ask about time",
+      "meanings": {
+        "hi": "कब"
+      },
+      "examples": [
+        {
+          "text": "When does the shop open?",
+          "meanings": {
+            "hi": "दुकान कब खुलती है?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "questions.v.why",
+      "type": "word",
+      "text": "why",
+      "pos": "adverb",
+      "gloss": "a word to ask for a reason",
+      "meanings": {
+        "hi": "क्यों"
+      },
+      "examples": [
+        {
+          "text": "Why are you late?",
+          "meanings": {
+            "hi": "आप देर से क्यों आए?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "questions.v.which",
+      "type": "word",
+      "text": "which",
+      "pos": "pronoun",
+      "gloss": "a word to choose from a group",
+      "meanings": {
+        "hi": "कौन सा"
+      },
+      "examples": [
+        {
+          "text": "Which bus goes to Pune?",
+          "meanings": {
+            "hi": "कौन सी बस पुणे जाती है?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "questions.v.ask",
+      "type": "word",
+      "text": "ask",
+      "pos": "verb",
+      "gloss": "to put a question to someone",
+      "meanings": {
+        "hi": "पूछना"
+      },
+      "examples": [
+        {
+          "text": "May I ask a question?",
+          "meanings": {
+            "hi": "क्या मैं एक सवाल पूछ सकता हूँ?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "questions.v.answer",
+      "type": "word",
+      "text": "answer",
+      "pos": "noun",
+      "gloss": "what you say after a question",
+      "meanings": {
+        "hi": "उत्तर"
+      },
+      "examples": [
+        {
+          "text": "Please give the answer.",
+          "meanings": {
+            "hi": "कृपया उत्तर दीजिए।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "questions.f.how_much",
+      "type": "phrase",
+      "text": "how much",
+      "pos": "phrase",
+      "gloss": "a question about price or amount",
+      "meanings": {
+        "hi": "कितना"
+      },
+      "examples": [
+        {
+          "text": "How much is this?",
+          "meanings": {
+            "hi": "यह कितने का है?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "questions.f.how_many",
+      "type": "phrase",
+      "text": "how many",
+      "pos": "phrase",
+      "gloss": "a question about a number of things",
+      "meanings": {
+        "hi": "कितने"
+      },
+      "examples": [
+        {
+          "text": "How many tickets do you need?",
+          "meanings": {
+            "hi": "आपको कितने टिकट चाहिए?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "questions.f.can_i_ask",
+      "type": "phrase",
+      "text": "can I ask",
+      "pos": "phrase",
+      "gloss": "polite words before a question",
+      "meanings": {
+        "hi": "क्या मैं पूछ सकता हूँ"
+      },
+      "examples": [
+        {
+          "text": "Can I ask a question?",
+          "meanings": {
+            "hi": "क्या मैं एक सवाल पूछ सकता हूँ?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "questions.f.do_you_speak",
+      "type": "phrase",
+      "text": "do you speak",
+      "pos": "phrase",
+      "gloss": "a question about a language",
+      "meanings": {
+        "hi": "क्या आप ... बोलते हैं"
+      },
+      "examples": [
+        {
+          "text": "Do you speak Hindi?",
+          "meanings": {
+            "hi": "क्या आप हिंदी बोलते हैं?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "questions.v.question",
+      "type": "word",
+      "text": "question",
+      "pos": "noun",
+      "gloss": "words you ask to learn something",
+      "meanings": {
+        "hi": "सवाल"
+      },
+      "examples": [
+        {
+          "text": "I have one question.",
+          "meanings": {
+            "hi": "मेरे पास एक सवाल है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": false
+    },
+    {
+      "id": "questions.f.excuse_me",
+      "type": "phrase",
+      "text": "excuse me",
+      "pos": "phrase",
+      "gloss": "polite words to get attention",
+      "meanings": {
+        "hi": "सुनिए"
+      },
+      "examples": [
+        {
+          "text": "Excuse me, where is the station?",
+          "meanings": {
+            "hi": "सुनिए, स्टेशन कहाँ है?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": false
+    }
+  ],
+  "patterns": [
+    {
+      "id": "questions.p.wh_question",
+      "title": {
+        "en": "Wh- + is/are + noun?"
+      },
+      "formula": "Wh- word + is/are + noun?",
+      "explain": {
+        "en": "Put the question word first, then is or are: Where is the bus stop?",
+        "hi": "सवाल वाला शब्द पहले आता है, फिर is या are।"
+      },
+      "examples": [
+        {
+          "text": "Where is the ticket counter?",
+          "meanings": {
+            "hi": "टिकट काउंटर कहाँ है?"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.question_form"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "Where the bus stop is?",
+          "right": "Where is the bus stop?"
+        }
+      ]
+    },
+    {
+      "id": "questions.p.do_question",
+      "title": {
+        "en": "Do / Does + subject + verb?"
+      },
+      "formula": "Do / Does + subject + verb?",
+      "explain": {
+        "en": "For yes-no questions use Do or Does first: Do you like chai?",
+        "hi": "हाँ-ना वाले सवाल Do या Does से शुरू करें।"
+      },
+      "examples": [
+        {
+          "text": "Do you like chai?",
+          "meanings": {
+            "hi": "क्या आपको चाय पसंद है?"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.question_form"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "You like chai?",
+          "right": "Do you like chai?"
+        }
+      ]
+    }
+  ],
+  "listening": [
+    {
+      "id": "questions.l.at_station",
+      "title": {
+        "en": "At the station",
+        "hi": "स्टेशन पर"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Excuse me, where is the ticket counter?"
+        },
+        {
+          "speaker": "B",
+          "text": "It is near the gate."
+        },
+        {
+          "speaker": "A",
+          "text": "How much is a ticket to Pune?"
+        },
+        {
+          "speaker": "B",
+          "text": "It is one hundred and fifty rupees."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "questions.l.at_station.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Where is the ticket counter?"
+          },
+          "options": [
+            "Near the shop",
+            "Near the gate",
+            "Near the bus"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "questions.l.at_station.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "How much is the ticket?"
+          },
+          "options": [
+            "100 rupees",
+            "50 rupees",
+            "150 rupees"
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "questions.l.chai_stall",
+      "title": {
+        "en": "At the chai stall",
+        "hi": "चाय की दुकान पर"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Do you have chai?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, we do. How many cups do you want?"
+        },
+        {
+          "speaker": "A",
+          "text": "Two cups, please."
+        },
+        {
+          "speaker": "B",
+          "text": "Okay. That is twenty rupees."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "questions.l.chai_stall.q1",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "How many cups does A want?"
+          },
+          "options": [
+            "Two",
+            "Three",
+            "One"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "questions.l.chai_stall.q2",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "How much does A pay?"
+          },
+          "options": [
+            "30 rupees",
+            "10 rupees",
+            "20 rupees"
+          ],
+          "answer": 2
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "questions.s.ask_basic",
+      "tier": "support",
+      "prompt": {
+        "en": "Ask me two simple questions with who and what."
+      },
+      "frames": [
+        "Who is ___?",
+        "What is ___?"
+      ],
+      "targetItemIds": [
+        "questions.v.who",
+        "questions.v.what"
+      ],
+      "targetPatternIds": [
+        "questions.p.wh_question"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "questions.s.ask_station",
+      "tier": "core",
+      "prompt": {
+        "en": "You are at a station. Ask for the place, the time and the price."
+      },
+      "frames": [
+        "Where is ___?"
+      ],
+      "targetItemIds": [
+        "questions.v.where",
+        "questions.v.when",
+        "questions.f.how_much"
+      ],
+      "targetPatternIds": [
+        "questions.p.wh_question",
+        "questions.p.do_question"
+      ],
+      "expectedTurns": 6,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "questions.s.interview",
+      "tier": "stretch",
+      "prompt": {
+        "en": "Interview me about my day. Ask five different questions."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "questions.v.who",
+        "questions.v.what",
+        "questions.v.where",
+        "questions.v.when",
+        "questions.f.how_many"
+      ],
+      "targetPatternIds": [
+        "questions.p.wh_question",
+        "questions.p.do_question"
+      ],
+      "expectedTurns": 8,
+      "pronunciationFocus": null
+    }
+  ],
+  "roleplays": [
+    {
+      "id": "questions.r.ticket_counter",
+      "title": {
+        "en": "Station enquiry"
+      },
+      "aiRole": "a ticket clerk",
+      "learnerRole": "you",
+      "situation": {
+        "en": "You are at a station. Ask the clerk about the bus, the time and the price."
+      },
+      "goalTags": [
+        "travel",
+        "daily"
+      ],
+      "openingLine": "Yes, how can I help you?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The other person changes the plan at the last moment."
+          }
+        }
+      },
+      "objectives": [
+        "ask where and when",
+        "ask the price"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "questions.x.001",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "questions.v.who"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"who\"."
+      },
+      "options": [
+        "a word to ask about a person",
+        "a word to ask about a thing",
+        "a word to ask about a place",
+        "a word to ask about time"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"who\" means: a word to ask about a person."
+      }
+    },
+    {
+      "id": "questions.x.002",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "questions.v.who"
+      ],
+      "prompt": {
+        "en": "What does \"who\" mean in Hindi?"
+      },
+      "options": [
+        "क्या",
+        "कौन",
+        "कहाँ",
+        "कब"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"who\" means कौन. Example: Who is that man?"
+      }
+    },
+    {
+      "id": "questions.x.003",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "questions.v.who"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "___ is that man?",
+      "options": [
+        "what",
+        "where",
+        "who",
+        "when"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The sentence is: Who is that man?"
+      }
+    },
+    {
+      "id": "questions.x.004",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "questions.v.what"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"what\"."
+      },
+      "options": [
+        "a word to ask about a place",
+        "a word to ask about a thing",
+        "a word to ask about time",
+        "a word to ask for a reason"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"what\" means: a word to ask about a thing."
+      }
+    },
+    {
+      "id": "questions.x.005",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "questions.v.what"
+      ],
+      "prompt": {
+        "en": "What does \"what\" mean in Hindi?"
+      },
+      "options": [
+        "कहाँ",
+        "कब",
+        "क्या",
+        "क्यों"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"what\" means क्या. Example: What is this?"
+      }
+    },
+    {
+      "id": "questions.x.006",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "questions.v.what"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "___ is this?",
+      "options": [
+        "where",
+        "when",
+        "why",
+        "what"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "The sentence is: What is this?"
+      }
+    },
+    {
+      "id": "questions.x.007",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "questions.v.where"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"where\"."
+      },
+      "options": [
+        "a word to ask about time",
+        "a word to ask for a reason",
+        "a word to ask about a place",
+        "a word to choose from a group"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"where\" means: a word to ask about a place."
+      }
+    },
+    {
+      "id": "questions.x.008",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "questions.v.where"
+      ],
+      "prompt": {
+        "en": "What does \"where\" mean in Hindi?"
+      },
+      "options": [
+        "कब",
+        "क्यों",
+        "कौन सा",
+        "कहाँ"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"where\" means कहाँ. Example: Where is the bus stop?"
+      }
+    },
+    {
+      "id": "questions.x.009",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "questions.v.where"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "___ is the bus stop?",
+      "options": [
+        "where",
+        "when",
+        "why",
+        "which"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The sentence is: Where is the bus stop?"
+      }
+    },
+    {
+      "id": "questions.x.010",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "questions.v.when"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"when\"."
+      },
+      "options": [
+        "a word to ask for a reason",
+        "a word to choose from a group",
+        "to put a question to someone",
+        "a word to ask about time"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"when\" means: a word to ask about time."
+      }
+    },
+    {
+      "id": "questions.x.011",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "questions.v.when"
+      ],
+      "prompt": {
+        "en": "What does \"when\" mean in Hindi?"
+      },
+      "options": [
+        "कब",
+        "क्यों",
+        "कौन सा",
+        "पूछना"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"when\" means कब. Example: When does the shop open?"
+      }
+    },
+    {
+      "id": "questions.x.012",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "questions.v.when"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "___ does the shop open?",
+      "options": [
+        "why",
+        "when",
+        "which",
+        "ask"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The sentence is: When does the shop open?"
+      }
+    },
+    {
+      "id": "questions.x.013",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "questions.v.why"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"why\"."
+      },
+      "options": [
+        "a word to ask for a reason",
+        "a word to choose from a group",
+        "to put a question to someone",
+        "what you say after a question"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"why\" means: a word to ask for a reason."
+      }
+    },
+    {
+      "id": "questions.x.014",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "questions.v.why"
+      ],
+      "prompt": {
+        "en": "What does \"why\" mean in Hindi?"
+      },
+      "options": [
+        "कौन सा",
+        "क्यों",
+        "पूछना",
+        "उत्तर"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"why\" means क्यों. Example: Why are you late?"
+      }
+    },
+    {
+      "id": "questions.x.015",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "questions.v.why"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "___ are you late?",
+      "options": [
+        "which",
+        "ask",
+        "why",
+        "answer"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The sentence is: Why are you late?"
+      }
+    },
+    {
+      "id": "questions.x.016",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "questions.v.which"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"which\"."
+      },
+      "options": [
+        "to put a question to someone",
+        "a word to choose from a group",
+        "what you say after a question",
+        "a question about price or amount"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"which\" means: a word to choose from a group."
+      }
+    },
+    {
+      "id": "questions.x.017",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "questions.v.which"
+      ],
+      "prompt": {
+        "en": "What does \"which\" mean in Hindi?"
+      },
+      "options": [
+        "पूछना",
+        "उत्तर",
+        "कौन सा",
+        "कितना"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"which\" means कौन सा. Example: Which bus goes to Pune?"
+      }
+    },
+    {
+      "id": "questions.x.018",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "questions.v.which"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "___ bus goes to Pune?",
+      "options": [
+        "ask",
+        "answer",
+        "how much",
+        "which"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "The sentence is: Which bus goes to Pune?"
+      }
+    },
+    {
+      "id": "questions.x.019",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "questions.v.ask"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"ask\"."
+      },
+      "options": [
+        "what you say after a question",
+        "a question about price or amount",
+        "to put a question to someone",
+        "a question about a number of things"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"ask\" means: to put a question to someone."
+      }
+    },
+    {
+      "id": "questions.x.020",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "questions.v.ask"
+      ],
+      "prompt": {
+        "en": "What does \"ask\" mean in Hindi?"
+      },
+      "options": [
+        "उत्तर",
+        "कितना",
+        "कितने",
+        "पूछना"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"ask\" means पूछना. Example: May I ask a question?"
+      }
+    },
+    {
+      "id": "questions.x.021",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "questions.v.ask"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "May I ___ a question?",
+      "options": [
+        "ask",
+        "answer",
+        "how much",
+        "how many"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The sentence is: May I ask a question?"
+      }
+    },
+    {
+      "id": "questions.x.022",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "questions.v.answer"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"answer\"."
+      },
+      "options": [
+        "a question about price or amount",
+        "a question about a number of things",
+        "polite words before a question",
+        "what you say after a question"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"answer\" means: what you say after a question."
+      }
+    },
+    {
+      "id": "questions.x.023",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "questions.v.answer"
+      ],
+      "prompt": {
+        "en": "What does \"answer\" mean in Hindi?"
+      },
+      "options": [
+        "उत्तर",
+        "कितना",
+        "कितने",
+        "क्या मैं पूछ सकता हूँ"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"answer\" means उत्तर. Example: Please give the answer."
+      }
+    },
+    {
+      "id": "questions.x.024",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "questions.v.answer"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "Please give the ___.",
+      "options": [
+        "how much",
+        "answer",
+        "how many",
+        "can I ask"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The sentence is: Please give the answer."
+      }
+    },
+    {
+      "id": "questions.x.025",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "questions.f.how_much"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"how much\"."
+      },
+      "options": [
+        "a question about price or amount",
+        "a question about a number of things",
+        "polite words before a question",
+        "a question about a language"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"how much\" means: a question about price or amount."
+      }
+    },
+    {
+      "id": "questions.x.026",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "questions.f.how_much"
+      ],
+      "prompt": {
+        "en": "What does \"how much\" mean in Hindi?"
+      },
+      "options": [
+        "कितने",
+        "कितना",
+        "क्या मैं पूछ सकता हूँ",
+        "क्या आप ... बोलते हैं"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"how much\" means कितना. Example: How much is this?"
+      }
+    },
+    {
+      "id": "questions.x.027",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "questions.f.how_much"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "___ is this?",
+      "options": [
+        "how many",
+        "can I ask",
+        "how much",
+        "do you speak"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The sentence is: How much is this?"
+      }
+    },
+    {
+      "id": "questions.x.028",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "questions.f.how_many"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"how many\"."
+      },
+      "options": [
+        "polite words before a question",
+        "a question about a number of things",
+        "a question about a language",
+        "a word to ask about a person"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"how many\" means: a question about a number of things."
+      }
+    },
+    {
+      "id": "questions.x.029",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "questions.f.how_many"
+      ],
+      "prompt": {
+        "en": "What does \"how many\" mean in Hindi?"
+      },
+      "options": [
+        "क्या मैं पूछ सकता हूँ",
+        "क्या आप ... बोलते हैं",
+        "कितने",
+        "कौन"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"how many\" means कितने. Example: How many tickets do you need?"
+      }
+    },
+    {
+      "id": "questions.x.030",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "questions.f.how_many"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "___ tickets do you need?",
+      "options": [
+        "can I ask",
+        "do you speak",
+        "who",
+        "how many"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "The sentence is: How many tickets do you need?"
+      }
+    },
+    {
+      "id": "questions.x.031",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "questions.f.can_i_ask"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"can I ask\"."
+      },
+      "options": [
+        "a question about a language",
+        "a word to ask about a person",
+        "polite words before a question",
+        "a word to ask about a thing"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"can I ask\" means: polite words before a question."
+      }
+    },
+    {
+      "id": "questions.x.032",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "questions.f.can_i_ask"
+      ],
+      "prompt": {
+        "en": "What does \"can I ask\" mean in Hindi?"
+      },
+      "options": [
+        "क्या आप ... बोलते हैं",
+        "कौन",
+        "क्या",
+        "क्या मैं पूछ सकता हूँ"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"can I ask\" means क्या मैं पूछ सकता हूँ. Example: Can I ask a question?"
+      }
+    },
+    {
+      "id": "questions.x.033",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "questions.f.can_i_ask"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "___ a question?",
+      "options": [
+        "can I ask",
+        "do you speak",
+        "who",
+        "what"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The sentence is: Can I ask a question?"
+      }
+    },
+    {
+      "id": "questions.x.034",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "questions.f.do_you_speak"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"do you speak\"."
+      },
+      "options": [
+        "a word to ask about a person",
+        "a word to ask about a thing",
+        "a word to ask about a place",
+        "a question about a language"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"do you speak\" means: a question about a language."
+      }
+    },
+    {
+      "id": "questions.x.035",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "questions.f.do_you_speak"
+      ],
+      "prompt": {
+        "en": "What does \"do you speak\" mean in Hindi?"
+      },
+      "options": [
+        "क्या आप ... बोलते हैं",
+        "कौन",
+        "क्या",
+        "कहाँ"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"do you speak\" means क्या आप ... बोलते हैं. Example: Do you speak Hindi?"
+      }
+    },
+    {
+      "id": "questions.x.036",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "questions.f.do_you_speak"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "___ Hindi?",
+      "options": [
+        "who",
+        "do you speak",
+        "what",
+        "where"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The sentence is: Do you speak Hindi?"
+      }
+    },
+    {
+      "id": "questions.x.037",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "questions.v.who"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "who",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"who\"."
+      }
+    },
+    {
+      "id": "questions.x.038",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "questions.v.who"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "Who is that man?",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: Who is that man?"
+      }
+    },
+    {
+      "id": "questions.x.039",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "questions.v.who"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "Who is that man?",
+      "explain": {
+        "en": "Keep a steady rhythm: Who is that man?"
+      }
+    },
+    {
+      "id": "questions.x.040",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "questions.v.what"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "what",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"what\"."
+      }
+    },
+    {
+      "id": "questions.x.041",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "questions.v.what"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "What is this?",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: What is this?"
+      }
+    },
+    {
+      "id": "questions.x.042",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "questions.v.what"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "What is this?",
+      "explain": {
+        "en": "Keep a steady rhythm: What is this?"
+      }
+    },
+    {
+      "id": "questions.x.043",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "questions.v.where"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "where",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"where\"."
+      }
+    },
+    {
+      "id": "questions.x.044",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "questions.v.where"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "Where is the bus stop?",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: Where is the bus stop?"
+      }
+    },
+    {
+      "id": "questions.x.045",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "questions.v.where"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "Where is the bus stop?",
+      "explain": {
+        "en": "Keep a steady rhythm: Where is the bus stop?"
+      }
+    },
+    {
+      "id": "questions.x.046",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "questions.v.when"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "when",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"when\"."
+      }
+    },
+    {
+      "id": "questions.x.047",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "questions.v.when"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "When does the shop open?",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: When does the shop open?"
+      }
+    },
+    {
+      "id": "questions.x.048",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "questions.v.when"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "When does the shop open?",
+      "explain": {
+        "en": "Keep a steady rhythm: When does the shop open?"
+      }
+    },
+    {
+      "id": "questions.x.049",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "questions.v.why"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "why",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"why\"."
+      }
+    },
+    {
+      "id": "questions.x.050",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "questions.v.why"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "Why are you late?",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: Why are you late?"
+      }
+    },
+    {
+      "id": "questions.x.051",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "questions.v.why"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "Why are you late?",
+      "explain": {
+        "en": "Keep a steady rhythm: Why are you late?"
+      }
+    },
+    {
+      "id": "questions.x.052",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "questions.v.which"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "which",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"which\"."
+      }
+    },
+    {
+      "id": "questions.x.053",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "questions.v.which"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "Which bus goes to Pune?",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: Which bus goes to Pune?"
+      }
+    },
+    {
+      "id": "questions.x.054",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "questions.v.which"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "Which bus goes to Pune?",
+      "explain": {
+        "en": "Keep a steady rhythm: Which bus goes to Pune?"
+      }
+    },
+    {
+      "id": "questions.x.055",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "questions.v.ask"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "ask",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"ask\"."
+      }
+    },
+    {
+      "id": "questions.x.056",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "questions.v.ask"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "May I ask a question?",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: May I ask a question?"
+      }
+    },
+    {
+      "id": "questions.x.057",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "questions.v.ask"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "May I ask a question?",
+      "explain": {
+        "en": "Keep a steady rhythm: May I ask a question?"
+      }
+    },
+    {
+      "id": "questions.x.058",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "questions.v.answer"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "answer",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"answer\"."
+      }
+    },
+    {
+      "id": "questions.x.059",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "questions.v.answer"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "Please give the answer.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: Please give the answer."
+      }
+    },
+    {
+      "id": "questions.x.060",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "questions.v.answer"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "Please give the answer.",
+      "explain": {
+        "en": "Keep a steady rhythm: Please give the answer."
+      }
+    },
+    {
+      "id": "questions.x.061",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "questions.f.how_much"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "how much",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"how much\"."
+      }
+    },
+    {
+      "id": "questions.x.062",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "questions.f.how_much"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "How much is this?",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: How much is this?"
+      }
+    },
+    {
+      "id": "questions.x.063",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "questions.f.how_much"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "How much is this?",
+      "explain": {
+        "en": "Keep a steady rhythm: How much is this?"
+      }
+    },
+    {
+      "id": "questions.x.064",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "questions.f.how_many"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "how many",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"how many\"."
+      }
+    },
+    {
+      "id": "questions.x.065",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "questions.f.how_many"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "How many tickets do you need?",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: How many tickets do you need?"
+      }
+    },
+    {
+      "id": "questions.x.066",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "questions.f.how_many"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "How many tickets do you need?",
+      "explain": {
+        "en": "Keep a steady rhythm: How many tickets do you need?"
+      }
+    },
+    {
+      "id": "questions.x.067",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "questions.f.can_i_ask"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "can I ask",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"can I ask\"."
+      }
+    },
+    {
+      "id": "questions.x.068",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "questions.f.can_i_ask"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "Can I ask a question?",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: Can I ask a question?"
+      }
+    },
+    {
+      "id": "questions.x.069",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "questions.f.can_i_ask"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "Can I ask a question?",
+      "explain": {
+        "en": "Keep a steady rhythm: Can I ask a question?"
+      }
+    },
+    {
+      "id": "questions.x.070",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "questions.f.do_you_speak"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "do you speak",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"do you speak\"."
+      }
+    },
+    {
+      "id": "questions.x.071",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "questions.f.do_you_speak"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "Do you speak Hindi?",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: Do you speak Hindi?"
+      }
+    },
+    {
+      "id": "questions.x.072",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "questions.f.do_you_speak"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "Do you speak Hindi?",
+      "explain": {
+        "en": "Keep a steady rhythm: Do you speak Hindi?"
+      }
+    },
+    {
+      "id": "questions.x.073",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "questions.v.who"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "who",
+      "options": [
+        "who",
+        "what",
+        "where",
+        "when"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "You should hear: \"who\"."
+      }
+    },
+    {
+      "id": "questions.x.074",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "questions.v.which"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "which",
+      "options": [
+        "ask",
+        "answer",
+        "which",
+        "how much"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "You should hear: \"which\"."
+      }
+    },
+    {
+      "id": "questions.x.075",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "questions.v.when"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "when",
+      "options": [
+        "why",
+        "which",
+        "ask",
+        "when"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "You should hear: \"when\"."
+      }
+    },
+    {
+      "id": "questions.x.076",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "questions.f.how_much"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "how much",
+      "options": [
+        "how many",
+        "how much",
+        "can I ask",
+        "do you speak"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "You should hear: \"how much\"."
+      }
+    },
+    {
+      "id": "questions.x.077",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "questions.v.ask"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "ask",
+      "options": [
+        "answer",
+        "how much",
+        "ask",
+        "how many"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "You should hear: \"ask\"."
+      }
+    },
+    {
+      "id": "questions.x.078",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "questions.f.do_you_speak"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "do you speak",
+      "options": [
+        "do you speak",
+        "who",
+        "what",
+        "where"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "You should hear: \"do you speak\"."
+      }
+    },
+    {
+      "id": "questions.x.079",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "___ is the bus stop?",
+      "options": [
+        "Why",
+        "Where",
+        "Who"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "In a question the helper word comes before the subject: Where is the bus stop?"
+      }
+    },
+    {
+      "id": "questions.x.080",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "___ is your name?",
+      "options": [
+        "What",
+        "Where",
+        "When"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "In a question the helper word comes before the subject: Where is the bus stop?"
+      }
+    },
+    {
+      "id": "questions.x.081",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "Where ___ the ticket counter?",
+      "options": [
+        "do",
+        "are",
+        "is"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "In a question the helper word comes before the subject: Where is the bus stop?"
+      }
+    },
+    {
+      "id": "questions.x.082",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "___ you speak Hindi?",
+      "options": [
+        "Does",
+        "Do",
+        "Are"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "In a question the helper word comes before the subject: Where is the bus stop?"
+      }
+    },
+    {
+      "id": "questions.x.083",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "How ___ tickets do you need?",
+      "options": [
+        "much",
+        "many",
+        "long"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "In a question the helper word comes before the subject: Where is the bus stop?"
+      }
+    },
+    {
+      "id": "questions.x.084",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "When ___ the shop open?",
+      "options": [
+        "do",
+        "is",
+        "does"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "In a question the helper word comes before the subject: Where is the bus stop?"
+      }
+    },
+    {
+      "id": "questions.x.085",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "is",
+        "the",
+        "bus",
+        "stop?",
+        "Where"
+      ],
+      "answer": [
+        4,
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": {
+        "en": "Correct order: Where is the bus stop?"
+      }
+    },
+    {
+      "id": "questions.x.086",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "you",
+        "speak",
+        "Hindi?",
+        "Do"
+      ],
+      "answer": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "explain": {
+        "en": "Correct order: Do you speak Hindi?"
+      }
+    },
+    {
+      "id": "questions.x.087",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "much",
+        "is",
+        "a",
+        "ticket",
+        "to",
+        "Pune?",
+        "How"
+      ],
+      "answer": [
+        6,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "explain": {
+        "en": "Correct order: How much is a ticket to Pune?"
+      }
+    }
+  ]
+}

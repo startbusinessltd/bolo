@@ -13,7 +13,7 @@ import { speak } from '@/lib/voice';
 
 const TXT = {
   en: {
-    title: 'Grammar Lab', intro: 'Short rules, real examples, 8 quick questions each.', done: 'done', best: 'Best',
+    title: 'Grammar Lab', intro: 'Short rules, real examples, 8 quick questions each.', done: 'done', best: 'Best', // i18n-ok: own en/hi table, picked by the app language
     rule: 'The rule', examples: 'Examples', listen: 'Listen', mistake: 'Common mistake', practise: 'Practise (8 questions)',
     question: 'Question', of: 'of', correct: 'Correct!', wrong: 'Not quite', next: 'Next', finish: 'See score',
     score: 'Your score', again: 'Try again', nextTopic: 'Next topic', allTopics: 'All topics', notFound: 'This topic was not found.',
@@ -21,7 +21,7 @@ const TXT = {
     levels: { A1: 'Beginner', A2: 'Elementary', B1: 'Intermediate', B2: 'Upper intermediate' } as Record<GrammarLevel, string>,
   },
   hi: {
-    title: 'ग्रामर लैब', intro: 'छोटे नियम, असली उदाहरण, हर विषय में 8 छोटे सवाल।', done: 'पूरे', best: 'सबसे अच्छा',
+    title: 'ग्रामर लैब', intro: 'छोटे नियम, असली उदाहरण, हर विषय में 8 छोटे सवाल।', done: 'पूरे', best: 'सबसे अच्छा', // i18n-ok: own en/hi table, picked by the app language
     rule: 'नियम', examples: 'उदाहरण', listen: 'सुनें', mistake: 'आम गलती', practise: 'अभ्यास करें (8 सवाल)',
     question: 'सवाल', of: '/', correct: 'सही!', wrong: 'सही नहीं', next: 'आगे', finish: 'स्कोर देखें',
     score: 'आपका स्कोर', again: 'फिर से करें', nextTopic: 'अगला विषय', allTopics: 'सभी विषय', notFound: 'यह विषय नहीं मिला।',

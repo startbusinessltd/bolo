@@ -1,0 +1,55 @@
+// Contract 4.6: every numeric key of the rules file with its allowed range [lo, hi]. Used by validator rule V16 and by
+// server/learning/rules.js (ADMIN_EDITABLE is a chosen subset of these paths).
+export const RULE_RANGES = {
+  'scoring.fluency.rateLoWpm': [1, 200], 'scoring.fluency.rateHiWpm': [2, 400], 'scoring.fluency.pauseMs': [200, 5000],
+  'scoring.fluency.pausesPerMinMax': [1, 60], 'scoring.fluency.restartsMax': [1, 20],
+  'scoring.fluency.w.rate': [0, 1], 'scoring.fluency.w.pause': [0, 1], 'scoring.fluency.w.restart': [0, 1],
+  'scoring.speaking.w.fluency': [0, 1], 'scoring.speaking.w.sentenceFormation': [0, 1], 'scoring.speaking.w.taskCompletion': [0, 1],
+  'scoring.communication.w.rubric': [0, 1], 'scoring.communication.w.moves': [0, 1],
+  'scoring.grammarSpoken.weightWhenDeterministicPresent': [0, 1],
+  'scoring.pronunciation.unclearBelow': [0, 1], 'scoring.pronunciation.minWords': [1, 50],
+  'scoring.listening.fastSpeedWeight': [1, 3], 'scoring.listening.transcriptBeforeAnswerPenalty': [0, 1],
+  'scoring.listening.replayPenaltyPerReplay': [0, 1], 'scoring.listening.replayPenaltyMax': [0, 1],
+  'scoring.ewma.dailyAlpha': [0.01, 1], 'scoring.ewma.assessmentAlpha': [0.01, 1], 'scoring.ewma.minEvidence': [1, 50],
+  'scoring.mastery.w.items': [0, 1], 'scoring.mastery.w.spoken': [0, 1], 'scoring.mastery.w.listening': [0, 1], 'scoring.mastery.w.recall': [0, 1],
+  'scoring.mastery.revisitKeepPrev': [0, 1],
+  'scoring.overallWeights.speaking': [0, 1], 'scoring.overallWeights.listening': [0, 1], 'scoring.overallWeights.vocabulary': [0, 1],
+  'scoring.overallWeights.grammar': [0, 1], 'scoring.overallWeights.pronunciation': [0, 1], 'scoring.overallWeights.communication': [0, 1],
+  'scoring.difficultyWeight.1': [0.1, 5], 'scoring.difficultyWeight.2': [0.1, 5], 'scoring.difficultyWeight.3': [0.1, 5], 'scoring.difficultyWeight.4': [0.1, 5], 'scoring.difficultyWeight.5': [0.1, 5],
+  'scoring.tierWeight.support': [0.1, 3], 'scoring.tierWeight.core': [0.1, 3], 'scoring.tierWeight.stretch': [0.1, 3],
+  'rules.R1.gapPoints': [5, 60], 'rules.R1.maxShiftMin': [0, 15], 'rules.R1.vocabMinMin': [0, 10],
+  'rules.R2.masteryBelow': [10, 90], 'rules.R2.reteachItems': [0, 15],
+  'rules.R3.masteryMin': [10, 90], 'rules.R3.masteryMax': [10, 100],
+  'rules.R4.masteryAbove': [50, 100], 'rules.R4.lessonsInRow': [1, 10],
+  'rules.R5.sameErrorCount': [2, 20], 'rules.R5.withinHours': [1, 720], 'rules.R5.drillMinutes': [1, 15],
+  'rules.R6.sameSoundCount': [2, 20], 'rules.R6.withinDays': [1, 60], 'rules.R6.wordScoreBelow': [0, 1],
+  'rules.R7.pausesPerMinAtLeast': [1, 60], 'rules.R7.restartsPerResponseAtLeast': [1, 20], 'rules.R7.lastBlocks': [1, 10],
+  'rules.R8.listeningBelow': [10, 100],
+  'rules.R9.maxDeferredPerDay': [0, 5],
+  'rules.R10.retestWithinHours': [1, 240], 'rules.R10.retestAvailableAfterHours': [0, 240], 'rules.R10.weakUnits': [1, 10], 'rules.R10.maxAttemptsBeforeHelp': [1, 10],
+  'recommend.placementAbove.overall': [0, 100], 'recommend.placementAbove.vocabulary': [0, 100], 'recommend.placementAbove.grammar': [0, 100],
+  'recommend.veryLow.overallBelow': [0, 100], 'recommend.veryLow.minutesBelow': [5, 120],
+  'recommend.deadlineDaysMax20': [1, 60], 'recommend.minutes20': [10, 120], 'recommend.deadlineDaysMin45': [1, 120],
+  'placement.creditAccuracy': [0.5, 1], 'placement.minItemsPerUnit': [1, 20], 'placement.creditedMastery': [0, 100],
+  'credit.byProgram.p20': [0, 100], 'credit.byProgram.p30': [0, 100], 'credit.byProgram.p45': [0, 100],
+  'catchup.oneDayRecapMin': [0, 30], 'catchup.oneDayRecapMinWhenWeak': [0, 30], 'catchup.weakItemsForLongRecap': [1, 50], 'catchup.welcomeBackMin': [0, 30],
+  'catchup.welcomeBackWeakItems': [0, 50], 'catchup.miniAssessmentItems': [1, 30], 'catchup.pauseAfterDays': [2, 60],
+  'gates.retestCooldownHours': [0, 240],
+  'assessment.initial.listening': [0, 20], 'assessment.initial.vocabulary': [0, 30], 'assessment.initial.grammar': [0, 30], 'assessment.initial.read_aloud': [0, 20],
+  'assessment.initial.speak': [0, 10], 'assessment.initial.startDifficulty': [1, 5], 'assessment.initial.maxMinutes': [1, 60],
+  'assessment.mini.vocabulary': [0, 20], 'assessment.mini.listening': [0, 20], 'assessment.mini.speak': [0, 10],
+  'planner.maxMinutesBelowPlan': [0, 1], 'planner.tutorMaxTurns.speaking': [2, 60], 'planner.tutorMaxTurns.roleplay': [2, 60],
+  'retention.errorSampleDays': [1, 365], 'retention.signalDays': [7, 730],
+  'intelligence.maxOpen': [1, 10], 'intelligence.expireDays': [1, 60], 'intelligence.grammarDrillMinTotal': [1, 100],
+  'intelligence.exchangeReadySpeaking': [0, 100], 'intelligence.exchangeReadyDaysDone': [0, 60], 'intelligence.aiFirstSpeakingBelow': [0, 100],
+};
+// Sizes of the assessment composition tables (counts of items per kind), checked as ranges too.
+const SIZES = { checkpoint: ['listening', 'vocabulary', 'grammar', 'speak', 'read_aloud'], listening_check: ['listening'], stage: ['listening', 'vocabulary', 'grammar', 'speak', 'read_aloud'], final: ['listening', 'vocabulary', 'grammar', 'speak', 'read_aloud'], retest: ['listening', 'vocabulary', 'grammar', 'speak'] };
+for (const [k, kinds] of Object.entries(SIZES)) for (const kind of kinds) RULE_RANGES[`assessment.checkpointSize.${k}.${kind}`] = [0, 30];
+// Keys that must exist although they are not plain numbers.
+export const RULE_REQUIRED_OTHER = [
+  'scoring.bands', 'scoring.clarificationPhrases', 'rules.R2.repeatAfterDays', 'rules.R2.tier', 'rules.R3.tier', 'rules.R4.tier', 'rules.R4.skipOptionalDrills',
+  'rules.R6.sound_map', 'rules.R7.action', 'rules.R8.slowFirstWithTranscriptAfter', 'rules.R9.trim', 'rules.R9.keepPriority', 'rules.R9.deferToNextDay',
+  'rules.R10.retestSize', 'errorPatterns', 'recommend.default', 'recommend.minutes30', 'recommend.work_goals', 'placement.onlyPrograms',
+  'planner.tierSwitchLearnerWins', 'planner.optionalDrillsDropFirst',
+];

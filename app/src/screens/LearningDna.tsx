@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { useTd } from '@/lib/dataText';
 import { Check, Flag, Target } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
@@ -32,6 +33,7 @@ function pos(lv: string): number {
 export default function LearningDna() {
   const navigate = useNavigate();
   const t = useT();
+  const td = useTd();
   const dna = useStore((s) => s.dna);
   const dailyGoal = useStore((s) => s.dailyGoal);
   const [shown, setShown] = useState(0);
@@ -119,11 +121,11 @@ export default function LearningDna() {
         <motion.div variants={item} className="grid grid-cols-2 gap-2">
           <div className="flex flex-col gap-1.5 min-w-0">
             <span className="font-display text-[11px] font-extrabold tracking-[0.08em] text-mint">{t('dna.strengths')}</span>
-            <span className="flex items-start gap-2 px-3 py-2.5 rounded-[14px] bg-mint/10 text-ink text-[13px] font-bold leading-snug"><Check size={16} strokeWidth={3} className="text-mint shrink-0 mt-px" aria-hidden />{dna.strength}</span>
+            <span className="flex items-start gap-2 px-3 py-2.5 rounded-[14px] bg-mint/10 text-ink text-[13px] font-bold leading-snug"><Check size={16} strokeWidth={3} className="text-mint shrink-0 mt-px" aria-hidden />{td(dna.strength)}</span>
           </div>
           <div className="flex flex-col gap-1.5 min-w-0">
             <span className="font-display text-[11px] font-extrabold tracking-[0.08em] text-rose">{t('dna.focus')}</span>
-            <span className="flex items-start gap-2 px-3 py-2.5 rounded-[14px] bg-rose/10 text-ink text-[13px] font-bold leading-snug"><Target size={16} className="text-rose shrink-0 mt-px" aria-hidden />{dna.focus}</span>
+            <span className="flex items-start gap-2 px-3 py-2.5 rounded-[14px] bg-rose/10 text-ink text-[13px] font-bold leading-snug"><Target size={16} className="text-rose shrink-0 mt-px" aria-hidden />{td(dna.focus)}</span>
           </div>
         </motion.div>
 
@@ -131,7 +133,7 @@ export default function LearningDna() {
         <motion.div variants={item} className="flex items-center gap-3 px-4 py-3.5 rounded-[20px] border-[1.5px] border-dashed border-cyan/30">
           <Flag size={22} className="text-amber shrink-0" aria-hidden />
           <p className="text-[13px] leading-snug text-ink min-w-0">
-            <b className="font-display">{t('dna.firstGoal')}</b> {dna.milestone} <span className="text-muted">{t.plural('dna.about', weeks, { m: dailyGoal })}</span>
+            <b className="font-display">{t('dna.firstGoal')}</b> {td(dna.milestone)} <span className="text-muted">{t.plural('dna.about', weeks, { m: dailyGoal })}</span>
           </p>
         </motion.div>
 

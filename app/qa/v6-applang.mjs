@@ -218,6 +218,33 @@ async function main() {
     await closePhone(browser);
   }
 
+  section('the app language is its own setting: kept after refresh, sign-out and sign-in; the tutor languages are not touched');
+  {
+    const acct = await signIn('9000051031');
+    await saveDoc(acct.token, { v: 1, onboarded: true, name: 'Meena', learnLang: 'en', explainLang: 'en', goals: ['travel'], intensity: 10, dailyGoal: 10, companionId: 'kai' });
+    const state = (page) => page.evaluate(async () => { const m = await import('/src/lib/store.ts'); const s = m.useStore.getState(); return { ui: s.uiLang, ex: s.explainLang, learn: s.learnLang, sent: m.tutorProfile().uiLang }; });
+    const login = (page) => page.evaluate(async (token, mobile) => {
+      const { useStore } = await import('/src/lib/store.ts'); const { restoreForLogin } = await import('/src/lib/cloud.ts');
+      useStore.getState().set({ token, phone: mobile, guest: false }); await restoreForLogin(8000);
+    }, acct.token, acct.user.mobile);
+    const one = await phone(['en-US', 'en']);
+    await openWelcome(one.page); await login(one.page);
+    await one.page.evaluate(async () => { const { setAppLang } = await import('/src/lib/i18n.ts'); setAppLang('hi'); const { cloudPush } = await import('/src/lib/cloud.ts'); await new Promise((r) => setTimeout(r, 300)); await cloudPush(); });
+    let v = await state(one.page);
+    check('choosing Hindi changes the app language only', v.ui === 'hi' && v.ex === 'en' && v.learn === 'en' && v.sent === 'hi', v);
+    await one.page.reload({ waitUntil: 'domcontentloaded' }); await sleep(1500);
+    check('after a refresh the app is still Hindi', (await htmlLang(one.page)) === 'hi' && (await state(one.page)).ui === 'hi', await state(one.page));
+    await one.page.evaluate(async () => { (await import('/src/lib/store.ts')).useStore.getState().reset(); });
+    await one.page.goto(`${WEB}/welcome`, { waitUntil: 'domcontentloaded' }); await one.page.waitForSelector('h1'); await sleep(600);
+    check('after sign-out the phone stays in Hindi', (await htmlLang(one.page)) === 'hi', await state(one.page));
+    await closePhone(one.browser);
+    const two = await phone(['en-US', 'en']);
+    await openWelcome(two.page); await login(two.page); await sleep(500);
+    v = await state(two.page);
+    check('signing in on another English phone brings Hindi from the account', v.ui === 'hi' && v.ex === 'en' && v.learn === 'en', v);
+    await closePhone(two.browser);
+  }
+
   section('Settings "App language" row and sheet (Phase 2: moved from Profile)');
   {
     const acct = await signIn('9000051030');
@@ -233,24 +260,24 @@ async function main() {
     await sleep(900);
     const sheet = await page.evaluate(() => { const d = document.querySelector('[role="dialog"]'); return d ? { label: d.getAttribute('aria-label'), text: d.innerText, radios: [...d.querySelectorAll('[role="radio"]')].map((r) => ({ t: r.textContent.trim(), on: r.getAttribute('aria-checked'), h: Math.round(r.getBoundingClientRect().height) })) } : null; });
     check('tap the row: a sheet opens with English and हिन्दी (English checked, 44 px+ targets)', opened && !!sheet && sheet.radios.length === 2 && sheet.radios[0].on === 'true' && sheet.radios.every((r) => r.h >= 44), sheet);
-    check('the sheet says this also sets how Kai explains things', !!sheet && /also sets the language Kai uses to explain things/.test(sheet.text), sheet?.text);
+    check('the sheet says only the app changes', !!sheet && /Only the app changes/.test(sheet.text), sheet?.text);
     check('360 px, English: Profile + sheet fit', (await page.evaluate(fitReport)).length === 0, await page.evaluate(fitReport));
     await page.screenshot({ path: path.join(SHOTS, 'profile-sheet-en-360.png') });
     await clickText(page, '[role="dialog"] [role="radio"]', '^हिन्दी'); await sleep(600);
     const after = await page.evaluate(() => { const d = document.querySelector('[role="dialog"]'); return { text: d?.innerText || '', on: [...(d?.querySelectorAll('[role="radio"]') || [])].map((r) => r.getAttribute('aria-checked')) }; });
     const ex = await page.evaluate(async () => (await import('/src/lib/store.ts')).useStore.getState().explainLang);
-    check('tap हिन्दी in the sheet: explainLang hi, sheet now in Hindi, हिन्दी checked', ex === 'hi' && /ऐप की भाषा|समझाने/.test(after.text) && after.on[1] === 'true', { ex, after });
+    check('tap हिन्दी in the sheet: sheet now in Hindi, हिन्दी checked, explain language untouched', ex === 'en' && /ऐप की भाषा|समझाने/.test(after.text) && after.on[1] === 'true', { ex, after });
     check('360 px, Hindi: Profile + sheet fit', (await page.evaluate(fitReport)).length === 0, await page.evaluate(fitReport));
     await page.screenshot({ path: path.join(SHOTS, 'profile-sheet-hi-360.png') });
     await clickText(page, '[role="dialog"] button', '^ठीक है$'); await sleep(800);
     const row = await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find((x) => /^(App language|ऐप की भाषा)/.test(x.textContent.trim())); return b ? { t: b.textContent.trim(), lang: b.querySelector('[lang]')?.lang } : null; });
     check('the row now reads "ऐप की भाषा · हिन्दी" (marked lang=hi)', !!row && row.t.startsWith('ऐप की भाषा') && row.t.endsWith('हिन्दी') && row.lang === 'hi', row);
     const chips = await page.evaluate(() => [...document.querySelectorAll('[aria-label="Explanation language"] button[aria-pressed="true"], [aria-label="समझाने की भाषा"] button[aria-pressed="true"]')].map((b) => b.textContent.trim()));
-    check('the Profile "Explain in" chips follow (only हिन्दी pressed)', chips.length === 1 && chips[0] === 'हिन्दी', chips);
+    check('the "Explain in" chips keep the explain language (only English pressed)', chips.length === 1 && chips[0] === 'English', chips);
     // the change is saved to the account (synced field)
     let saved = null;
-    for (let i = 0; i < 30 && saved !== 'hi'; i++) { await page.evaluate(async () => { const { cloudPush } = await import('/src/lib/cloud.ts'); await cloudPush(); }); saved = (await fetch(`${API}/api/me/data`, { headers: { Authorization: `Bearer ${acct.token}` } }).then(json)).data?.explainLang; if (saved !== 'hi') await sleep(500); }
-    check('the switch is saved to the account copy (explainLang hi on the server)', saved === 'hi', saved);
+    for (let i = 0; i < 30 && saved !== 'hi'; i++) { await page.evaluate(async () => { const { cloudPush } = await import('/src/lib/cloud.ts'); await cloudPush(); }); saved = (await fetch(`${API}/api/me/data`, { headers: { Authorization: `Bearer ${acct.token}` } }).then(json)).data?.uiLang; if (saved !== 'hi') await sleep(500); }
+    check('the switch is saved to the account copy (uiLang hi on the server)', saved === 'hi', saved);
     await closePhone(browser);
   }
 

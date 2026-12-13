@@ -113,7 +113,7 @@ async function tap(page, sel) {
   await sleep(300);
 }
 async function setLook(page, { lang = 'en', dark = false } = {}) {
-  await page.evaluate(async (lang, dark) => { const { useStore } = await import('/src/lib/store.ts'); const st = useStore.getState(); st.set({ explainLang: lang, settings: { ...st.settings, theme: dark ? 'dark' : 'light' } }); }, lang, dark);
+  await page.evaluate(async (lang, dark) => { const { useStore } = await import('/src/lib/store.ts'); const st = useStore.getState(); st.set({ explainLang: lang, uiLang: lang === 'hi' ? 'hi' : 'en', settings: { ...st.settings, theme: dark ? 'dark' : 'light' } }); }, lang, dark);
   await sleep(400);
 }
 async function layout(page) {

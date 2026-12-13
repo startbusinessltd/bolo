@@ -44,6 +44,8 @@ const int = (lo, hi) => (v) => (Number.isInteger(v) && v >= lo && v <= hi ? v : 
 const word = (re) => (v) => (typeof v === 'string' && re.test(v) ? v : undefined);
 const bool = (v) => (typeof v === 'boolean' ? v : undefined);
 const SIDE = oneOf('a', 'b');
+const PROG = oneOf('p20', 'p30', 'p45');
+const TIER = oneOf('support', 'core', 'stretch');
 /** from: who may send it ('client' = the phone may send it, 'server' = only the server writes it). need: props without which the event is dropped. */
 export const SPEC = {
   app_opened: { from: 'client', props: {} },
@@ -61,6 +63,25 @@ export const SPEC = {
   ai_call: { from: 'server', props: { task: word(/^[a-z_]{1,16}$/), provider: word(/^[a-z0-9_.-]{1,24}$/), model: word(/^[A-Za-z0-9_.:/-]{1,48}$/), latencyMs: int(0, 600000), ok: bool, degraded: bool, tokensIn: int(0, 1e7), tokensOut: int(0, 1e7) } },
   // FEAT-001: one spoken tutor turn, milliseconds per phase only (never text or audio). firstAudioMs = end of the learner's speech -> Kai's first sound.
   voice_turn: { from: 'client', props: { stream: bool, silenceMs: int(0, 60000), sttMs: int(0, 120000), replyMs: int(0, 120000), ttftMs: int(0, 120000), llmMs: int(0, 120000), ttsMs: int(0, 120000), firstAudioMs: int(0, 180000), provider: word(/^[a-z0-9_.-]{1,24}$/), model: word(/^[A-Za-z0-9_.:/-]{1,48}$/), degraded: bool, cut: bool, cutBy: oneOf('voice', 'tap') }, need: ['stream'] },
+  // Adaptive Learning (contract 9.4): enums, small whole numbers and unit codes only; never free text or a mobile number
+  program_recommended: { from: 'server', props: { program: PROG, rule: word(/^(R[0-9]{1,2}|P[1-7]|default)$/) }, need: ['program'] },
+  program_enrolled: { from: 'server', props: { program: PROG, placement: bool }, need: ['program'] },
+  program_day_started: { from: 'server', props: { program: PROG, day: int(1, 45), tier: TIER }, need: ['program', 'day'] },
+  program_day_completed: { from: 'server', props: { program: PROG, day: int(1, 45), minutes: int(0, 240) }, need: ['program', 'day'] },
+  program_milestone: { from: 'server', props: { program: PROG, key: word(/^[a-z0-9_]{1,24}$/), passed: bool, attempt: int(1, 20) }, need: ['program', 'key'] },
+  program_catchup: { from: 'server', props: { option: word(/^[a-z0-9_]{1,24}$/) } },
+  program_paused: { from: 'server', props: {} },
+  program_resumed: { from: 'server', props: {} },
+  program_switched: { from: 'server', props: { from: PROG, to: PROG } },
+  program_report_viewed: { from: 'client', props: {} },
+  assessment_scored: { from: 'server', props: { kind: word(/^[a-z_]{1,24}$/), partial: bool } },
+  vision_opened: { from: 'client', props: { state: oneOf('pending', 'ready') } },
+  vision_pending_shown: { from: 'client', props: {} },
+  exchange_profile_on: { from: 'server', props: {} },
+  exchange_invited: { from: 'server', props: {} },
+  exchange_accepted: { from: 'server', props: {} },
+  exchange_session_ended: { from: 'server', props: { minutes: int(0, 240) } },
+  exchange_report_filed: { from: 'server', props: {} },
 };
 const PLATFORMS = ['web', 'android', 'ios'];
 const cleanProps = (spec, props) => {

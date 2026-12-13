@@ -13,7 +13,7 @@ import { Navigate, useNavigate } from 'react-router-dom';
 import { Ring, Screen } from '@/components/ui';
 import { BEGINNER_PATH } from '@/lib/config';
 import { companionById } from '@/lib/data';
-import { useUiLang } from '@/lib/i18n';
+import { fmtNum, useT } from '@/lib/i18n';
 import { dueFixes, dueMisses, haptic, minutesTodayOf, useStore, voiceOf } from '@/lib/store';
 import { speak, stopSpeaking } from '@/lib/voice';
 import skeletonJson from '@/lib/course/skeleton.json';
@@ -30,7 +30,8 @@ const SKELETON = skeletonJson as unknown as Skeleton;
 
 export default function LearnPath() {
   const navigate = useNavigate();
-  const ui = useUiLang();
+  const t = useT();
+  const ui = t.lang;
   const S = useMemo(() => localeGroup(ui, 'path'), [ui]);
   const reduce = useReducedMotion();
   const course = useStore((s) => s.course);
@@ -112,8 +113,8 @@ export default function LearnPath() {
 
   return (
     <Screen nav back title={S.title}
-      right={<span role="img" aria-label={fmt(S.xp, { n: xp })} className="glass h-10 px-3 rounded-full inline-flex items-center gap-1.5 text-cyan font-display font-extrabold text-[15px] tabular-nums"><Zap size={16} fill="currentColor" aria-hidden />{xp.toLocaleString()}</span>}>
-      <div className="flex flex-col gap-4 pt-1 pb-6" data-learn-path>
+      right={<span role="img" aria-label={fmt(S.xp, { n: xp })} className="glass h-10 px-3 rounded-full inline-flex items-center gap-1.5 text-cyan font-display font-extrabold text-[15px] tabular-nums"><Zap size={16} fill="currentColor" aria-hidden />{fmtNum(ui, xp)}</span>}>
+      <div className="flex flex-col gap-sec pt-1 pb-4" data-learn-path>
         <WeekCard />
         <OfflineCard />
 
@@ -139,7 +140,7 @@ export default function LearnPath() {
           </Ring>
           <div className="flex-1 min-w-0">
             <div className="font-display font-extrabold text-[16px] leading-tight">{S.dailyGoal}</div>
-            <div className="text-[13px] text-muted tabular-nums">{mins} {fmt(S.minOf, { g: dailyGoal })}</div>
+            <div className="text-[13px] text-muted tabular-nums">{t('learnx.minOf', { mins, g: dailyGoal })}</div>
             <div className="mt-1.5 flex flex-wrap gap-1.5">
               <span className="h-7 px-2.5 rounded-full bg-amber/10 text-amber text-[13px] font-bold inline-flex items-center gap-1 tabular-nums" data-total-stars={stars}><Star size={14} fill="currentColor" aria-hidden />{fmt(S.starsTotal, { n: stars })}</span>
               {streak > 0 && <span className="h-7 px-2.5 rounded-full bg-rose/10 text-rose text-[13px] font-bold inline-flex items-center gap-1 tabular-nums"><Flame size={14} fill="currentColor" aria-hidden />{fmt(S.streak, { n: streak })}</span>}

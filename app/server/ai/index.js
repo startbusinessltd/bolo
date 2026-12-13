@@ -18,6 +18,8 @@ import { emit, off, on } from './events.js';
 export function redact(s) {
   let out = String(s ?? '');
   for (const k of secretValues()) out = out.split(k).join('***');
+  // a provider's error text may repeat the request: a photo must never reach a log
+  out = out.replace(/data:[\w/+.-]+;base64,[A-Za-z0-9+/=]*/g, 'data:***').replace(/\/9j\/[A-Za-z0-9+/=]{16,}/g, '***');
   return out.replace(/(Bearer\s+)[A-Za-z0-9._\-]{8,}/gi, '$1***');
 }
 const log = (...a) => console.error(...a.map((x) => (typeof x === 'string' ? redact(x) : x)));

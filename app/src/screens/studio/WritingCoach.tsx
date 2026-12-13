@@ -26,8 +26,8 @@ const TASKS: { id: TaskId; en: string; hi: string; prompt: { en: string; hi: str
 
 const TXT = {
   en: {
-    title: 'Writing Coach', pick: 'PICK A TASK', free: 'Free writing', freePrompt: 'Write anything in English: a few lines about your day, a plan, an idea.',
-    placeholder: 'Write here, or tap the mic and speak…', speak: 'Speak to write', listening: 'Listening… tap to stop', thinking: 'Writing it down…',
+    title: 'Writing Coach', pick: 'PICK A TASK', free: 'Free writing', freePrompt: 'Write anything in English: a few lines about your day, a plan, an idea.', // i18n-ok: own en/hi table, picked by the app language
+    placeholder: 'Write here, or tap the mic and speak…', speak: 'Speak to write', listening: 'Listening… tap to stop', thinking: 'Writing it down…', // i18n-ok: own en/hi table, picked by the app language
     micOff: 'The mic is off. Allow it in your browser, or type instead.', missed: 'I did not catch that. Try again.',
     check: 'Check my writing', checking: 'Checking…', tooShort: 'Write at least a few words first.',
     offline: 'Could not check right now. Check your internet and try again.', retry: 'Try again',
@@ -35,8 +35,8 @@ const TXT = {
     tip: 'TIP', rewrite: 'Rewrite it', save: 'Save new words', saved: 'Words saved', reference: 'Better version (for reference)', rewriteHint: 'Now write it again in your own words.',
   },
   hi: {
-    title: 'लेखन कोच', pick: 'एक काम चुनें', free: 'खुला लेखन', freePrompt: 'अंग्रेज़ी में कुछ भी लिखें: अपने दिन, किसी प्लान या किसी विचार के बारे में कुछ लाइनें।',
-    placeholder: 'यहाँ लिखें, या माइक दबाकर बोलें…', speak: 'बोलकर लिखें', listening: 'सुन रहा हूँ… रोकने के लिए दबाएँ', thinking: 'लिख रहा हूँ…',
+    title: 'लेखन कोच', pick: 'एक काम चुनें', free: 'खुला लेखन', freePrompt: 'अंग्रेज़ी में कुछ भी लिखें: अपने दिन, किसी प्लान या किसी विचार के बारे में कुछ लाइनें।', // i18n-ok: own en/hi table, picked by the app language
+    placeholder: 'यहाँ लिखें, या माइक दबाकर बोलें…', speak: 'बोलकर लिखें', listening: 'सुन रहा हूँ… रोकने के लिए दबाएँ', thinking: 'लिख रहा हूँ…', // i18n-ok: own en/hi table, picked by the app language
     micOff: 'माइक बंद है। ब्राउज़र में अनुमति दें, या टाइप करें।', missed: 'समझ नहीं आया। फिर से बोलें।',
     check: 'मेरा लेखन जाँचें', checking: 'जाँच रहा हूँ…', tooShort: 'पहले कुछ शब्द लिखें।',
     offline: 'अभी जाँच नहीं हो पाई। इंटरनेट देखें और फिर कोशिश करें।', retry: 'फिर कोशिश करें',

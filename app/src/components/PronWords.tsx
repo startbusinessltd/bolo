@@ -4,6 +4,7 @@
 // per-sound provider is on, a red/amber sound shows its short tip (v/w, z/j, th ...).
 import { AlertTriangle, Check, Minus } from 'lucide-react';
 import type { PronWord } from '@/lib/api';
+import { useT } from '@/lib/i18n';
 
 const LOOK = [
   { cls: 'border-mint/50 bg-mint/10 text-mint', line: '', Icon: Check },
@@ -14,11 +15,12 @@ const LOOK = [
 export interface PronLabels { clear: string; unclear: string; missed: string; }
 
 export function PronWords({ words, labels, onPlay, big = false }: { words: PronWord[]; labels: PronLabels; onPlay?: (w: string) => void; big?: boolean }) {
+  const t = useT();
   const name = [labels.clear, labels.unclear, labels.missed];
   const tips = words.flatMap((w) => (w.sounds ?? []).filter((s) => s.hint).map((s) => ({ w: w.w, ph: s.ph, hint: s.hint! }))).slice(0, 2);
   return (
     <div data-pron-words className="space-y-2">
-      <div className="flex flex-wrap justify-center gap-1.5" aria-label="Word by word">
+      <div className="flex flex-wrap justify-center gap-1.5" aria-label={t('pron.wordByWord')}>
         {words.map((w, i) => {
           const k = LOOK[w.s] ?? LOOK[0];
           return (

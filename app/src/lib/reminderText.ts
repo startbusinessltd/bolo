@@ -120,7 +120,7 @@ const build = (lang: ReminderLang, src: Record<ReminderKind, [string, string][]>
 /** The message pools: same ids in both languages (`daily1` is the same message in English and Hindi). */
 export const REMINDER_TEXT: Record<ReminderLang, Record<ReminderKind, ReminderLine[]>> = { en: build('en', EN), hi: build('hi', HI) };
 
-/** The reminder language for the app's explain language: Hindi for 'hi', English for everything else. */
+/** The reminder language for the app language: Hindi for 'hi', English for everything else. */
 export const reminderLang = (code: string | null | undefined): ReminderLang => (code === 'hi' ? 'hi' : 'en');
 
 /**

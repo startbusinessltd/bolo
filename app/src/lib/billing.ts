@@ -65,7 +65,7 @@ function start(b: Billing): Promise<boolean> {
       const t = body?.transaction || {};
       const productId = String(body?.id || body?.products?.[0]?.id || t.productId || '');
       const purchaseToken = String(t.purchaseToken || '');
-      if (!productId || !purchaseToken) { callback({ ok: false, code: 6778003, message: 'no token' }); return; }
+      if (!productId || !purchaseToken) { callback({ ok: false, code: 6778003, message: 'no token' }); return; }   // i18n-ok: internal validator reason, never shown
       api.verifyPlay(productId, purchaseToken).then((nb) => {
         keep(nb);
         callback({ ok: true, data: { id: productId, latest_receipt: true, transaction: t } });

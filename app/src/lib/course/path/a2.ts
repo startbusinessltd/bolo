@@ -1,3 +1,4 @@
+// i18n-source: course content (practice situations) is written in the language being learned; unit titles here are bilingual
 // English Path — level A2: 10 functional units (everyday life, college, first job).
 // Hindi lines are a draft for review by a native speaker.
 import type { Exercise, KeyPhrase, PathUnit } from './types';

@@ -9,13 +9,13 @@ import { Capacitor } from '@capacitor/core';
 import { LEGAL, apiUrl } from '@/lib/config';
 import { eventsBuildOff, eventsEnabled, setEventsConsent, syncEventsConsent } from '@/lib/events';
 import { haptic, measuredLevel, useStore, type Privacy as PrivacyPrefs } from '@/lib/store';
-import { translate, uiLangFor, type Key, type Params } from '@/lib/i18n';
+import { useT, type Key } from '@/lib/i18n';
 import { Avatar } from './parts/IdentityParts';
 
-const ROWS: { key: keyof PrivacyPrefs; label: string; on: string; off: string; icon: ReactNode; tint: string }[] = [
-  { key: 'showLevel', label: 'Show my level', on: 'Call partners see your level', off: 'Your level is hidden from others', icon: <BarChart3 size={19} />, tint: 'bg-cyan/10 text-cyan' },
-  { key: 'allowCalls', label: 'Allow community calls', on: 'You can be matched with learners', off: 'Nobody can be matched with you', icon: <PhoneCall size={19} />, tint: 'bg-mint/15 text-mint' },
-  { key: 'onLeaderboard', label: 'Appear on the leaderboard', on: 'Your name and XP are listed', off: 'You are not listed', icon: <Trophy size={19} />, tint: 'bg-amber/15 text-amber' },
+const ROWS: { key: keyof PrivacyPrefs; label: Key; on: Key; off: Key; icon: ReactNode; tint: string }[] = [
+  { key: 'showLevel', label: 'priv.row.level', on: 'priv.row.levelOn', off: 'priv.row.levelOff', icon: <BarChart3 size={19} />, tint: 'bg-cyan/10 text-cyan' },
+  { key: 'allowCalls', label: 'priv.row.calls', on: 'priv.row.callsOn', off: 'priv.row.callsOff', icon: <PhoneCall size={19} />, tint: 'bg-mint/15 text-mint' },
+  { key: 'onLeaderboard', label: 'priv.row.board', on: 'priv.row.boardOn', off: 'priv.row.boardOff', icon: <Trophy size={19} />, tint: 'bg-amber/15 text-amber' },
 ];
 
 /** Age gate (FEAT-007) safe mode: these switches are fixed off for a 13-17 account (the server enforces it). */
@@ -43,8 +43,8 @@ export default function Privacy() {
   const level = useStore((s) => measuredLevel(s.dna));   // '' = never measured: nothing is shown as a level then
   // Age gate (FEAT-007): a 13-17 account is in safe mode. Gate off (or 18+) = exactly as before.
   const minor = useStore((s) => s.ageGate && s.ageBand === '13-17');
-  const appLang = useStore((s) => uiLangFor(s.explainLang));
-  const tm = (k: Key, p?: Params) => translate(appLang, k, p);
+  const t = useT();
+  const appLang = t.lang;
   const [message, setMessage] = useState('');
   const [blocked, setBlocked] = useState<PublicUser[] | null>(null);   // null = loading
   const [busy, setBusy] = useState<string | null>(null);
@@ -61,7 +61,7 @@ export default function Privacy() {
     if (!alive.current) return;
     setImproveBusy(false);
     setImprove(eventsEnabled());
-    setImproveMsg(!ok ? 'Saved on this phone. Bolo will tell its server next time you are online.' : v ? 'Thank you. Usage counting is on again.' : 'Turned off. What Bolo had counted about you is deleted.');
+    setImproveMsg(!ok ? t('priv.savedPhone') : v ? t('priv.countOn') : t('priv.countOff'));
   };
 
   // A8 "Kai remembers me": the server's switch is the truth (read on open); off also clears this phone's list
@@ -76,8 +76,8 @@ export default function Privacy() {
       const st = useStore.getState();
       st.setSettings({ remember: v });
       if (!v) st.set({ memory: [], forgotten: [...st.forgotten, ...st.memory].slice(-50) });
-      if (alive.current) setMemMsg(v ? 'Kai will remember helpful things from your talks again.' : 'Done. Kai forgot everything and will not remember anything new.');
-    } catch { if (alive.current) setMemMsg('Could not change this. Please check your internet and try again.'); }
+      if (alive.current) setMemMsg(v ? t('priv.memOn') : t('priv.memOff'));
+    } catch { if (alive.current) setMemMsg(t('priv.memFail')); }
     if (alive.current) setMemBusy(false);
   };
   // A8 "Download my data": the server's file. In the phone app it opens in the phone's browser through a one-time link.
@@ -90,8 +90,8 @@ export default function Privacy() {
       const url = apiUrl(path);
       if (Capacitor.isNativePlatform()) window.open(url, '_blank');
       else { const a = document.createElement('a'); a.href = url; a.download = 'bolo-data.json'; document.body.appendChild(a); a.click(); a.remove(); }
-      if (alive.current) setDlMsg('Your file bolo-data.json is downloading. The link works once, for 5 minutes.');
-    } catch { if (alive.current) setDlMsg('Could not get your file. Please check your internet and try again.'); }
+      if (alive.current) setDlMsg(t('priv.dlOk'));
+    } catch { if (alive.current) setDlMsg(t('priv.dlFail')); }
     if (alive.current) setDlBusy(false);
   };
 
@@ -124,7 +124,7 @@ export default function Privacy() {
       catch {
         const now = useStore.getState().privacy;
         useStore.getState().set({ privacy: { ...now, [key]: was } });
-        if (alive.current) setMessage('Could not save that change, so it was undone. Please try again.');
+        if (alive.current) setMessage(t('priv.saveFail'));
       } finally {
         pending.current[key] -= 1;
         if (alive.current) setSaving(Object.keys(pending.current).filter((k) => pending.current[k] > 0));
@@ -136,7 +136,7 @@ export default function Privacy() {
     if (busy) return;
     setBusy(u.uid); setBlockMsg('');
     try { await api.unblock(u.uid); if (alive.current) setBlocked((all) => (all ? all.filter((x) => x.uid !== u.uid) : all)); }
-    catch { if (alive.current) setBlockMsg(`Could not unblock ${u.username}. Please try again.`); }
+    catch { if (alive.current) setBlockMsg(t('priv.unblockFail', { name: u.username })); }
     finally { if (alive.current) setBusy(null); }
   };
 
@@ -144,30 +144,30 @@ export default function Privacy() {
     <Screen>
       <motion.div variants={stagger} initial="hidden" animate="show" className="flex flex-col gap-2.5 pt-1 pb-8">
         <motion.div variants={item} className="mb-1.5">
-          <motion.button whileTap={{ scale: 0.92 }} onClick={() => { haptic(); goBack(navigate); }} aria-label="Back" className="glass w-11 h-11 rounded-[14px] grid place-items-center shrink-0"><ChevronLeft size={22} /></motion.button>
-          <p className="eyebrow mt-5">Settings</p>
-          <h1 className="font-display font-extrabold text-[30px] leading-[1.1] tracking-tight mt-1">Your privacy</h1>
-          <p className="text-[15px] text-muted mt-1.5">You decide what is shared</p>
+          <motion.button whileTap={{ scale: 0.92 }} onClick={() => { haptic(); goBack(navigate); }} aria-label={t('priv.back')} className="glass w-11 h-11 rounded-[14px] grid place-items-center shrink-0"><ChevronLeft size={22} /></motion.button>
+          <p className="eyebrow mt-5">{t('priv.settings')}</p>
+          <h1 className="font-display font-extrabold text-[30px] leading-[1.1] tracking-tight mt-1">{t('priv.title')}</h1>
+          <p className="text-[15px] text-muted mt-1.5">{t('priv.lead')}</p>
         </motion.div>
 
         {/* what others see */}
         <motion.div variants={item}>
           <div className="grad-btn rounded-[26px] p-4">
-            <div className="flex items-center gap-2 text-[12px] font-extrabold tracking-[0.08em] uppercase text-white/80"><Eye size={15} aria-hidden />What others can see</div>
+            <div className="flex items-center gap-2 text-[12px] font-extrabold tracking-[0.08em] uppercase text-white/80"><Eye size={15} aria-hidden />{t('priv.seen')}</div>
             {minor ? (
-              <p className="text-[15px] font-semibold mt-3" lang={appLang} data-testid="minor-seen">{tm('minor.privacy.seen')}</p>
+              <p className="text-[15px] font-semibold mt-3" lang={appLang} data-testid="minor-seen">{t('minor.privacy.seen')}</p>
             ) : username ? (
               <div className="flex items-center gap-3 mt-3">
                 <Avatar id={avatar} name={username} size={52} />
                 <div className="flex-1 min-w-0">
                   <div className="font-display font-extrabold text-[20px] leading-tight truncate">{username}</div>
-                  <div className="text-[13px] text-white/80 mt-0.5">{!privacy.showLevel ? 'Level hidden' : level ? `Level ${level}` : 'Level not measured yet'}</div>
+                  <div className="text-[13px] text-white/80 mt-0.5">{!privacy.showLevel ? t('priv.levelHidden') : level ? t('priv.level', { level }) : t('priv.levelNone')}</div>
                 </div>
               </div>
             ) : (
-              <p className="text-[15px] font-semibold mt-3">You have no community name yet, so other learners cannot see you at all.</p>
+              <p className="text-[15px] font-semibold mt-3">{t('priv.noName')}</p>
             )}
-            {!minor && <p className="text-[12px] text-white/85 mt-3 rounded-[14px] bg-white/15 px-3 py-2.5 flex items-start gap-2"><ShieldCheck size={15} className="shrink-0 mt-px" aria-hidden /><span>That is all. Your real name and mobile number are never shown to anyone.</span></p>}
+            {!minor && <p className="text-[12px] text-white/85 mt-3 rounded-[14px] bg-white/15 px-3 py-2.5 flex items-start gap-2"><ShieldCheck size={15} className="shrink-0 mt-px" aria-hidden /><span>{t('priv.thatsAll')}</span></p>}
           </div>
         </motion.div>
 
@@ -175,15 +175,15 @@ export default function Privacy() {
           <div className="glass rounded-[22px] p-4 flex flex-col gap-2.5">
             <div className="flex items-center gap-3.5">
               <span className="w-11 h-11 rounded-full grid place-items-center shrink-0 bg-cyan/10 text-cyan"><Mic size={19} aria-hidden /></span>
-              <h2 className="flex-1 font-display font-extrabold text-[15px]">How Bolo uses your voice</h2>
+              <h2 className="flex-1 font-display font-extrabold text-[15px]">{t('priv.voice')}</h2>
             </div>
             <ul className="flex flex-col gap-1.5 text-[14px] leading-snug list-disc pl-5 marker:text-dim">
-              <li>Your voice is processed only to understand you and to answer. It is not saved.</li>
-              <li>The text of your lessons, your words, memory, level and settings are saved to your account, so they come back on a new phone.</li>
-              <li>Calls with other learners are person to person and are never recorded.</li>
-              <li>You can delete your account and everything saved, any time.</li>
+              <li>{t('priv.voice1')}</li>
+              <li>{t('priv.voice2')}</li>
+              <li>{t('priv.voice3')}</li>
+              <li>{t('priv.voice4')}</li>
             </ul>
-            <a href={LEGAL.privacy} target="_blank" rel="noopener noreferrer" className="min-h-[44px] inline-flex items-center gap-1.5 text-[14px] font-bold text-cyan self-start">Privacy policy<ExternalLink size={15} aria-hidden /></a>
+            <a href={LEGAL.privacy} target="_blank" rel="noopener noreferrer" className="min-h-[44px] inline-flex items-center gap-1.5 text-[14px] font-bold text-cyan self-start">{t('priv.policy')}<ExternalLink size={15} aria-hidden /></a>
           </div>
         </motion.div>
 
@@ -192,7 +192,7 @@ export default function Privacy() {
           <motion.div key={to} variants={item}>
             <motion.button whileTap={{ scale: 0.98 }} onClick={() => { haptic(); navigate(to); }} data-testid={`privacy-${to.slice(1)}`} className="glass rounded-[22px] w-full min-h-[72px] px-4 py-3 flex items-center gap-3.5 text-left" lang={appLang}>
               <span className={`w-11 h-11 rounded-full grid place-items-center shrink-0 ${tint}`}>{icon}</span>
-              <span className="flex-1 min-w-0"><span className="block font-display font-extrabold text-[15px] leading-tight">{tm(title)}</span><span className="block text-[13px] text-muted mt-0.5">{tm(sub)}</span></span>
+              <span className="flex-1 min-w-0"><span className="block font-display font-extrabold text-[15px] leading-tight">{t(title)}</span><span className="block text-[13px] text-muted mt-0.5">{t(sub)}</span></span>
               <ChevronRight size={20} className="text-dim shrink-0" aria-hidden />
             </motion.button>
           </motion.div>
@@ -204,36 +204,36 @@ export default function Privacy() {
             <div className="flex items-center gap-3.5">
               <span className="w-11 h-11 rounded-full grid place-items-center shrink-0 bg-violet/15 text-violet"><HeartHandshake size={19} aria-hidden /></span>
               <div className="flex-1 min-w-0">
-                <h2 id="improve-title" className="font-display font-extrabold text-[15px] leading-tight">Help improve Bolo</h2>
+                <h2 id="improve-title" className="font-display font-extrabold text-[15px] leading-tight">{t('priv.improve')}</h2>
                 {minor
-                  ? <div className="text-[13px] text-muted mt-0.5" lang={appLang} data-testid="minor-improve">{tm('minor.privacy.improveOff')}</div>
-                  : <div className="text-[13px] text-muted mt-0.5">{improveBusy ? 'Saving' : eventsBuildOff() ? 'Off in this version of the app' : improve ? 'On: simple usage is counted' : 'Off: nothing is counted'}</div>}
+                  ? <div className="text-[13px] text-muted mt-0.5" lang={appLang} data-testid="minor-improve">{t('minor.privacy.improveOff')}</div>
+                  : <div className="text-[13px] text-muted mt-0.5">{improveBusy ? t('priv.saving') : eventsBuildOff() ? t('priv.improveBuildOff') : improve ? t('priv.improveOn') : t('priv.improveOff')}</div>}
               </div>
-              {minor ? <LockedSwitch label="Help improve Bolo" /> : eventsBuildOff() ? null : <Toggle on={improve} onChange={(v) => { if (!improveBusy) void changeImprove(v); }} label="Help improve Bolo" />}
+              {minor ? <LockedSwitch label={t('priv.improve')} /> : eventsBuildOff() ? null : <Toggle on={improve} onChange={(v) => { if (!improveBusy) void changeImprove(v); }} label={t('priv.improve')} />}
             </div>
-            {!minor && <p className="text-[14px] leading-snug">We count which screens you reach, how long your talks and calls last, and the app version. Never your voice, words, name or number.</p>}
-            {!minor && <p className="text-[14px] leading-snug text-muted">Kept 90 days. You can turn this off any time, and turning it off also deletes what was already counted about you.</p>}
+            {!minor && <p className="text-[14px] leading-snug">{t('priv.count1')}</p>}
+            {!minor && <p className="text-[14px] leading-snug text-muted">{t('priv.count2')}</p>}
             {improveMsg && !minor && <p role="status" className="text-[13px] text-muted leading-snug">{improveMsg}</p>}
             {minor && (
               <div className="rounded-[16px] bg-surface2 px-3.5 py-3 flex flex-col gap-1" lang={appLang} data-testid="minor-parent">
-                <p className="text-[14px] leading-snug flex items-start gap-2"><ShieldCheck size={16} className="text-mint shrink-0 mt-[2px]" aria-hidden /><span>{tm('minor.privacy.parent')}</span></p>
-                <a href={LEGAL.support} target="_blank" rel="noopener noreferrer" className="min-h-[44px] inline-flex items-center gap-1.5 text-[14px] font-bold text-cyan self-start"><LifeBuoy size={15} aria-hidden />{tm('minor.privacy.support')}<ExternalLink size={15} aria-hidden /></a>
+                <p className="text-[14px] leading-snug flex items-start gap-2"><ShieldCheck size={16} className="text-mint shrink-0 mt-[2px]" aria-hidden /><span>{t('minor.privacy.parent')}</span></p>
+                <a href={LEGAL.support} target="_blank" rel="noopener noreferrer" className="min-h-[44px] inline-flex items-center gap-1.5 text-[14px] font-bold text-cyan self-start"><LifeBuoy size={15} aria-hidden />{t('minor.privacy.support')}<ExternalLink size={15} aria-hidden /></a>
               </div>
             )}
-            <a href={LEGAL.privacy} target="_blank" rel="noopener noreferrer" className="min-h-[44px] inline-flex items-center gap-1.5 text-[14px] font-bold text-cyan self-start">Privacy policy<ExternalLink size={15} aria-hidden /></a>
+            <a href={LEGAL.privacy} target="_blank" rel="noopener noreferrer" className="min-h-[44px] inline-flex items-center gap-1.5 text-[14px] font-bold text-cyan self-start">{t('priv.policy')}<ExternalLink size={15} aria-hidden /></a>
           </section>
         </motion.div>
 
         {/* A8: memory consent and a copy of your data */}
-        <motion.h2 variants={item} className="eyebrow px-1 mt-3">Your data</motion.h2>
+        <motion.h2 variants={item} className="eyebrow px-1 mt-3">{t('priv.data')}</motion.h2>
         <motion.div variants={item}>
           <div className="glass rounded-[22px] min-h-[72px] px-4 py-3 flex items-center gap-3.5" data-testid="memory-switch">
             <span className="w-11 h-11 rounded-full grid place-items-center shrink-0 bg-violet/15 text-violet"><Brain size={19} aria-hidden /></span>
             <div className="flex-1 min-w-0">
-              <div className="font-display font-extrabold text-[15px] leading-tight">Kai remembers me</div>
-              <div className="text-[13px] text-muted mt-0.5">{minor ? 'Off in safe mode: nothing is remembered' : memBusy ? 'Saving' : remember ? 'Your tutor remembers helpful things you said (never phone numbers or addresses)' : 'Your tutor remembers nothing between talks'}</div>
+              <div className="font-display font-extrabold text-[15px] leading-tight">{t('priv.kai')}</div>
+              <div className="text-[13px] text-muted mt-0.5">{minor ? t('priv.kaiMinor') : memBusy ? t('priv.saving') : remember ? t('priv.kaiOn') : t('priv.kaiOff')}</div>
             </div>
-            {minor ? <LockedSwitch label="Kai remembers me" /> : <Toggle on={remember} onChange={(v) => { if (!memBusy) void changeRemember(v); }} label="Kai remembers me" />}
+            {minor ? <LockedSwitch label={t('priv.kai')} /> : <Toggle on={remember} onChange={(v) => { if (!memBusy) void changeRemember(v); }} label={t('priv.kai')} />}
           </div>
           {memMsg && <p role="status" className="text-[13px] text-muted px-1 mt-1.5">{memMsg}</p>}
         </motion.div>
@@ -241,26 +241,26 @@ export default function Privacy() {
           <button onClick={() => { if (!dlBusy) void download(); }} data-testid="download-data" className="glass w-full rounded-[22px] min-h-[72px] px-4 py-3 flex items-center gap-3.5 text-left">
             <span className="w-11 h-11 rounded-full grid place-items-center shrink-0 bg-cyan/10 text-cyan">{dlBusy ? <Loader2 size={19} className="animate-spin" aria-hidden /> : <Download size={19} aria-hidden />}</span>
             <span className="flex-1 min-w-0">
-              <span className="block font-display font-extrabold text-[15px] leading-tight">Download my data</span>
-              <span className="block text-[13px] text-muted mt-0.5">One file with everything Bolo keeps about you</span>
+              <span className="block font-display font-extrabold text-[15px] leading-tight">{t('priv.download')}</span>
+              <span className="block text-[13px] text-muted mt-0.5">{t('priv.downloadSub')}</span>
             </span>
             <ChevronRight size={18} className="text-dim shrink-0" aria-hidden />
           </button>
           {dlMsg && <p role="status" className="text-[13px] text-muted px-1 mt-1.5">{dlMsg}</p>}
         </motion.div>
 
-        <motion.h2 variants={item} className="eyebrow px-1 mt-3">Sharing</motion.h2>
+        <motion.h2 variants={item} className="eyebrow px-1 mt-3">{t('priv.sharing')}</motion.h2>
         {ROWS.map((r) => { const locked = minor && MINOR_LOCKED.includes(r.key); return (
           <motion.div key={r.key} variants={item}>
             <div className="glass rounded-[22px] min-h-[72px] px-4 py-3 flex items-center gap-3.5">
               <span className={`w-11 h-11 rounded-full grid place-items-center shrink-0 ${r.tint}`}>{r.icon}</span>
               <div className="flex-1 min-w-0">
-                <div className="font-display font-extrabold text-[15px] leading-tight">{r.label}</div>
+                <div className="font-display font-extrabold text-[15px] leading-tight">{t(r.label)}</div>
                 {locked
-                  ? <div className="text-[13px] text-muted mt-0.5" lang={appLang} data-testid={`minor-locked-${r.key}`}>{tm('minor.privacy.locked')}</div>
-                  : <div className="text-[13px] text-muted mt-0.5">{saving.includes(r.key) ? 'Saving' : privacy[r.key] ? r.on : r.off}</div>}
+                  ? <div className="text-[13px] text-muted mt-0.5" lang={appLang} data-testid={`minor-locked-${r.key}`}>{t('minor.privacy.locked')}</div>
+                  : <div className="text-[13px] text-muted mt-0.5">{saving.includes(r.key) ? t('priv.saving') : t(privacy[r.key] ? r.on : r.off)}</div>}
               </div>
-              {locked ? <LockedSwitch label={r.label} /> : <Toggle on={privacy[r.key]} onChange={(v) => change(r.key, v)} label={r.label} />}
+              {locked ? <LockedSwitch label={t(r.label)} /> : <Toggle on={privacy[r.key]} onChange={(v) => change(r.key, v)} label={t(r.label)} />}
             </div>
           </motion.div>
         ); })}
@@ -268,11 +268,11 @@ export default function Privacy() {
           {message && <motion.p role="alert" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="text-[13px] text-rose px-1">{message}</motion.p>}
         </AnimatePresence>
 
-        <motion.h2 variants={item} className="eyebrow px-1 mt-3">Identity</motion.h2>
+        <motion.h2 variants={item} className="eyebrow px-1 mt-3">{t('priv.identity')}</motion.h2>
         <motion.div variants={item}>
           <motion.button whileTap={{ scale: 0.98 }} onClick={() => navigate('/identity?from=profile')} className="glass rounded-[22px] w-full min-h-[72px] px-4 py-3 flex items-center gap-3.5 text-left">
             <span className="w-11 h-11 rounded-full grid place-items-center shrink-0 bg-violet/15 text-violet"><UserRoundPen size={19} /></span>
-            <span className="flex-1 min-w-0"><span className="block font-display font-extrabold text-[15px] leading-tight">{minor ? <span lang={appLang}>{tm('minor.privacy.identity')}</span> : username ? 'Change name or avatar' : 'Choose a name and avatar'}</span><span className="block text-[13px] text-muted mt-0.5">Your community identity</span></span>
+            <span className="flex-1 min-w-0"><span className="block font-display font-extrabold text-[15px] leading-tight">{minor ? <span lang={appLang}>{t('minor.privacy.identity')}</span> : username ? t('priv.changeName') : t('priv.chooseName')}</span><span className="block text-[13px] text-muted mt-0.5">{t('priv.identitySub')}</span></span>
             <ChevronRight size={20} className="text-dim shrink-0" />
           </motion.button>
         </motion.div>
@@ -281,21 +281,21 @@ export default function Privacy() {
           <div className="glass rounded-[22px] p-4 flex flex-col gap-3">
             <div className="flex items-center gap-3.5">
               <span className="w-11 h-11 rounded-full grid place-items-center shrink-0 bg-rose/10 text-rose"><Ban size={19} /></span>
-              <h2 className="flex-1 font-display font-extrabold text-[15px]">Blocked users</h2>
+              <h2 className="flex-1 font-display font-extrabold text-[15px]">{t('priv.blocked')}</h2>
               {blocked && blocked.length > 0 && <Pill>{blocked.length}</Pill>}
             </div>
             {blocked === null ? (
-              <div className="flex flex-col gap-3" role="status" aria-label="Loading blocked users">
+              <div className="flex flex-col gap-3" role="status" aria-label={t('priv.blockedLoading')}>
                 {[0, 1].map((i) => <div key={i} className="flex items-center gap-3"><Skeleton className="w-11 h-11 !rounded-full" /><Skeleton className="h-4 flex-1" /><Skeleton className="h-11 w-24 !rounded-full" /></div>)}
               </div>
             ) : blocked.length === 0 ? (
               <div className="flex items-center gap-3 rounded-[16px] bg-surface2 pl-3.5 pr-1.5 py-1.5 min-h-[56px]">
                 <ShieldCheck size={18} className="text-mint shrink-0" aria-hidden />
                 <div className="flex-1 min-w-0">
-                  <div className="text-[15px] font-bold leading-tight">No one blocked</div>
-                  <div className="text-[12px] text-muted leading-snug mt-0.5">Blocked learners can never be matched with you.</div>
+                  <div className="text-[15px] font-bold leading-tight">{t('priv.noBlocked')}</div>
+                  <div className="text-[12px] text-muted leading-snug mt-0.5">{t('priv.noBlockedSub')}</div>
                 </div>
-                <button onClick={() => { haptic(); void loadBlocks(); }} className="min-h-[44px] px-3.5 rounded-full inline-flex items-center gap-1.5 text-[14px] font-bold text-cyan shrink-0"><RotateCcw size={15} aria-hidden />Refresh</button>
+                <button onClick={() => { haptic(); void loadBlocks(); }} className="min-h-[44px] px-3.5 rounded-full inline-flex items-center gap-1.5 text-[14px] font-bold text-cyan shrink-0"><RotateCcw size={15} aria-hidden />{t('priv.refresh')}</button>
               </div>
             ) : (
               <ul className="flex flex-col gap-2">
@@ -303,12 +303,12 @@ export default function Privacy() {
                   <li key={u.uid} className="flex items-center gap-3 min-h-[56px] rounded-[16px] bg-surface2 pl-2.5 pr-1.5 py-1.5">
                     <Avatar id={u.avatar} name={u.username} size={40} />
                     <span className="flex-1 min-w-0 text-[15px] font-bold truncate">{u.username}</span>
-                    <Button variant="ghost" className="!w-auto !min-h-[44px] !px-4 !text-[14px]" disabled={busy !== null} icon={busy === u.uid ? <Loader2 size={15} className="animate-spin" /> : undefined} onClick={() => void unblock(u)} aria-label={`Unblock ${u.username}`}>Unblock</Button>
+                    <Button variant="ghost" className="!w-auto !min-h-[44px] !px-4 !text-[14px]" disabled={busy !== null} icon={busy === u.uid ? <Loader2 size={15} className="animate-spin" /> : undefined} onClick={() => void unblock(u)} aria-label={t('priv.unblockName', { name: u.username })}>{t('priv.unblock')}</Button>
                   </li>
                 ))}
               </ul>
             )}
-            {blocked && blocked.length >= BLOCK_LIMIT && <p role="status" className="text-[13px] text-amber leading-snug">Your block list is full ({BLOCK_LIMIT} learners). To block someone new, unblock someone here first.</p>}
+            {blocked && blocked.length >= BLOCK_LIMIT && <p role="status" className="text-[13px] text-amber leading-snug">{t('priv.full', { n: BLOCK_LIMIT })}</p>}
             {blockMsg && <p role="alert" className="text-[13px] text-rose">{blockMsg}</p>}
           </div>
         </motion.div>

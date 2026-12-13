@@ -11,6 +11,7 @@ import { useStore, voiceOf } from '@/lib/store';
 import { audioCtx, stopListening, stopSpeaking } from '@/lib/voice';
 import { familyOf, loadItems, type QuizItem } from '@/lib/quizbank';
 import { useT, type TFn } from '@/lib/i18n';
+import { useLangName, useTd } from '@/lib/dataText';
 import { DAILY_XP_CAP, DIFFICULTIES, SKILL_LABEL, XP_PER, difficultyFor, markDailyDone, medalRule, medalTitle, quizIcon, ToneButton, type Outcome } from './parts/QuizKit';
 import { McqRound, OrderRound, SpellRound } from './parts/QuizRounds';
 import { SAY_PASS, SPEAK_PASS, SayRound, SpeakRound } from './parts/QuizVoice';
@@ -35,6 +36,8 @@ export default function Quiz() {
   const { id = '' } = useParams();
   const navigate = useNavigate();
   const t = useT();
+  const td = useTd();
+  const ln = useLangName();
   const game = QUIZ_GAMES.find((x) => x.id === id);
   const fam = game ? familyOf(game.id) : null;
   const learnLang = useStore((s) => s.learnLang);
@@ -42,6 +45,7 @@ export default function Quiz() {
   const dna = useStore((s) => s.dna);
   const companionId = useStore((s) => s.companionId);
   const language = langByCode(learnLang);
+  const shownLang = ln(learnLang);
 
   const [stage, setStage] = useState<Stage>('setup');
   const [difficulty, setDifficulty] = useState<Difficulty>(() => difficultyFor(dna));
@@ -133,7 +137,7 @@ export default function Quiz() {
         // The overlay adds its `xp` to the local counter when it is closed, but the server total is already in the
         // store. Put the counter back once the overlay is gone, so XP is never invented on the client.
         const unsub = useStore.subscribe((s) => { if (s.pendingCelebration) return; unsub(); if (s.progress && s.xp !== s.progress.xp) s.set({ xp: s.progress.xp }); });
-        useStore.getState().celebrate({ kind: 'game', title: res.medal ? t('quiz.medalWon', { medal: medalTitle(res.medal) }) : t('quiz.newBadge'), sub: t('quiz.celebrateSub', { game: game.title, correct, total }), xp: res.gained });
+        useStore.getState().celebrate({ kind: 'game', title: res.medal ? t('quiz.medalWon', { medal: td(medalTitle(res.medal)) }) : t('quiz.newBadge'), sub: t('quiz.celebrateSub', { game: td(game.title), correct, total }), xp: res.gained });
       }, 1400);
     }
   };
@@ -159,25 +163,25 @@ export default function Quiz() {
     : stage === 'result'
       ? <div className="space-y-3"><ToneButton tone="mint" onClick={() => navigate('/games', { replace: true })}>{t('quiz.continue')}</ToneButton><Button variant="ghost" icon={<RotateCcw size={18} />} onClick={start} disabled={save.state === 'saving'}>{t('quiz.playAgain')}</Button></div>
       : undefined;
-  const words = game.title.split(' '); const tail = words.length > 1 ? words.pop() : undefined;
+  const words = td(game.title).split(' '); const tail = words.length > 1 ? words.pop() : undefined;
 
   return (
     <Screen back={stage === 'playing' ? undefined : back} footer={footer}
       title={stage === 'setup' ? undefined : stage === 'playing'
         // quiz header: close, a thick progress bar and the round count (the close button opens "Quit this game?")
         ? <div className="flex items-center gap-3 p-1 -ml-1"><IconButton label={t('welcome.back')} onClick={back}><X size={22} strokeWidth={2.6} /></IconButton><Bar value={(index / items.length) * 100} color="rgb(var(--mint))" className="flex-1 !h-3" /></div>
-        : game.title}
+        : td(game.title)}
       right={stage === 'playing' ? <span className="min-w-[44px] text-right text-[15px] font-display font-extrabold tabular-nums text-muted pr-1" aria-label={t('quiz.roundOf', { n: index + 1, total: items.length })}>{index + 1}<span className="text-dim font-bold">/{items.length}</span></span> : undefined}>
       {stage === 'setup' && (
         <motion.div variants={stagger} initial="hidden" animate="show" className="space-y-4 pb-4">
           <Aurora />
           <motion.div variants={itemV} className="pt-2">
-            <div className="flex items-center gap-2 mb-4"><IconBadge size={48}><Icon size={22} strokeWidth={2.2} /></IconBadge><Pill tone="accent">{SKILL_LABEL[game.skill]}</Pill></div>
-            <Title lead={game.blurb}>{words.join(' ')}{tail && <> <em>{tail}</em></>}</Title>
+            <div className="flex items-center gap-2 mb-4"><IconBadge size={48}><Icon size={22} strokeWidth={2.2} /></IconBadge><Pill tone="accent">{t(SKILL_LABEL[game.skill])}</Pill></div>
+            <Title lead={td(game.blurb)}>{words.join(' ')}{tail && <> <em>{tail}</em></>}</Title>
           </motion.div>
           <motion.div variants={itemV}>
             <div className="font-display font-bold text-[16px] mb-2.5">{t('quiz.difficulty')}</div>
-            <Segmented id="quiz-difficulty" options={DIFFICULTIES} value={difficulty} onChange={setDifficulty} />
+            <Segmented id="quiz-difficulty" options={DIFFICULTIES.map((value) => ({ value, label: t(`quiz.diff.${value}`), sub: t('play.diff.xpEach', { n: XP_PER[value] }) }))} value={difficulty} onChange={setDifficulty} />
           </motion.div>
           <motion.div variants={itemV} className="glass rounded-xl3 p-4">
             <div className="font-display font-bold text-[16px]">{t('quiz.howItWorks')}</div>
@@ -188,7 +192,7 @@ export default function Quiz() {
             </ol>
           </motion.div>
           {learnLang !== 'en' && game.id !== 'picture' && (
-            <motion.p variants={itemV} className="text-[13px] text-muted leading-snug flex items-start gap-2"><Info size={15} className="shrink-0 mt-0.5" />{fam === 'speak' ? t('quiz.speakNote', { lang: language.name }) : t('quiz.freshNote', { lang: language.name })}</motion.p>
+            <motion.p variants={itemV} className="text-[13px] text-muted leading-snug flex items-start gap-2"><Info size={15} className="shrink-0 mt-0.5" />{fam === 'speak' ? t('quiz.speakNote', { lang: shownLang }) : t('quiz.freshNote', { lang: shownLang })}</motion.p>
           )}
         </motion.div>
       )}
@@ -202,16 +206,16 @@ export default function Quiz() {
       )}
 
       {stage === 'failed' && (
-        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="pt-10 flex flex-col items-center text-center gap-4" role="alert">
+        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="pt-6 flex flex-col items-center text-center gap-3" role="alert">
           <div className="w-16 h-16 rounded-full grid place-items-center bg-amber/10 text-amber hairline"><WifiOff size={26} /></div>
-          <div className="font-display font-extrabold text-[20px] leading-tight">{t('quiz.failedTitle', { lang: language.name })}</div>
-          <p className="text-[15px] text-muted leading-snug max-w-[290px]">{t('quiz.failedBody', { lang: language.name })}</p>
+          <div className="font-display font-extrabold text-[20px] leading-tight">{t('quiz.failedTitle', { lang: shownLang })}</div>
+          <p className="text-[15px] text-muted leading-snug max-w-[290px]">{t('quiz.failedBody', { lang: shownLang })}</p>
         </motion.div>
       )}
 
       {stage === 'playing' && current && (
         <div className="min-h-full flex flex-col pt-2">
-          {fellBack && index === 0 && fam === 'speak' && <p className="text-[13px] text-muted leading-snug mb-3 flex items-start gap-2"><Info size={15} className="shrink-0 mt-0.5" />{t('quiz.taskInEnglish', { lang: language.name })}</p>}
+          {fellBack && index === 0 && fam === 'speak' && <p className="text-[13px] text-muted leading-snug mb-3 flex items-start gap-2"><Info size={15} className="shrink-0 mt-0.5" />{t('quiz.taskInEnglish', { lang: shownLang })}</p>}
           {/* one round at a time: the keyed wrapper remounts the round, so its audio, mic and timers always stop first */}
           <motion.div key={`${run}-${index}`} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.22 }} className="flex-1 flex flex-col">
             {(current.kind === 'mcq' || current.kind === 'listen') && <McqRound item={current} timed={game.engine === 'mcq' ? game.timed : undefined} paused={confirm} {...common} />}

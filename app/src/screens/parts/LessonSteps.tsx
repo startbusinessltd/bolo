@@ -13,6 +13,7 @@ import { api, type PronResult } from '@/lib/api';
 import { PronWords } from '@/components/PronWords';
 import { ensureMic, listenOnce, speak, stopListening, stopSpeaking } from '@/lib/voice';
 import { feedback, POP, praise } from '@/lib/course/feedback';
+import { useUiLang, type UiLang } from '@/lib/i18n';
 import { builtInEnglish, unitConcepts } from '@/lib/course/loader';
 import type { LessonFill, Meaning, Phrase, SkelConcept, SkelLesson, SkelUnit, Word } from '@/lib/course/types';
 import { FeedbackBar, MicButton, ToneButton, normWords, scoreSpeech } from './QuizKit';
@@ -164,6 +165,9 @@ export function say(ctx: LessonCtx, text: string) {
 }
 
 // ------------------------------------------------------------------ small pieces
+/** Kai's praise never mixes English and Hindi with the screen: Hindi app = Hindi; English app = English when the explain language is Hindi. */
+export const praiseLang = (app: UiLang, explain: string) => (app === 'hi' ? 'hi' : explain === 'hi' ? 'en' : explain);
+
 /** A concept's picture: /course/img/<id>.webp when the concept has one, the emoji when it has none or it fails to load. */
 export function Picture({ concept, alt, size = 72 }: { concept: SkelConcept; alt: string; size?: number }) {
   const [broken, setBroken] = useState(false);
@@ -216,12 +220,13 @@ export function PickStep({ ctx, step, onDone }: { ctx: LessonCtx; step: Extract<
   const choices = useMemo(() => choicesFor(ctx.skel, ctx.unit, step.id), [ctx.skel, ctx.unit, step.id]);
   const [picked, setPicked] = useState<string | null>(null);
   const reduce = useReducedMotion();
+  const app = useUiLang();
   useEffect(() => { say(ctx, w.text); return () => stopSpeaking(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [step.key]);
   const right = picked === step.id;
   const pick = (id: string) => { if (picked) return; setPicked(id); feedback(id === step.id ? 'correct' : 'wrong'); };
   return (
     <Shell bar={picked ? (
-      <FeedbackBar tone={right ? 'mint' : 'rose'} title={right ? praise(ctx.explain, ctx.count) : ctx.L.notQuite}
+      <FeedbackBar tone={right ? 'mint' : 'rose'} title={right ? praise(praiseLang(app, ctx.explain), ctx.count) : ctx.L.notQuite}
         action={<Continue ctx={ctx} tone={right ? 'mint' : 'coral'} onClick={() => onDone(right ? 'right' : 'wrong')} />}>
         <span className="block text-[17px]"><b>{w.text}</b> = {meaningOf(ctx, w.id)}</span>
         {!right && <span className="block mt-1">{ctx.L.comesBack}</span>}
@@ -250,6 +255,7 @@ export function BuildStep({ ctx, step, onDone }: { ctx: LessonCtx; step: Extract
   const bank = useMemo(() => bankFor(ctx.skel.id, p), [ctx.skel.id, p]);
   const [placed, setPlaced] = useState<number[]>([]);   // indexes into `bank`, in the order tapped
   const [checked, setChecked] = useState<null | boolean>(null);
+  const app = useUiLang();
   const answer = placed.map((i) => bank[i]);
   const check = () => {
     if (checked !== null || !placed.length) return;
@@ -261,7 +267,7 @@ export function BuildStep({ ctx, step, onDone }: { ctx: LessonCtx; step: Extract
   return (
     <Shell action={<ToneButton tone="accent" onClick={check} disabled={!placed.length} data-act="check">{ctx.L.check}</ToneButton>}
       bar={checked !== null ? (
-        <FeedbackBar tone={checked ? 'mint' : 'rose'} title={checked ? praise(ctx.explain, ctx.count) : ctx.L.notQuite}
+        <FeedbackBar tone={checked ? 'mint' : 'rose'} title={checked ? praise(praiseLang(app, ctx.explain), ctx.count) : ctx.L.notQuite}
           action={<Continue ctx={ctx} tone={checked ? 'mint' : 'coral'} onClick={() => onDone(checked ? 'right' : 'wrong')} />}>
           {!checked && <span className="block"><span className="text-muted">{ctx.L.rightAnswer}: </span><b className="text-[17px]">{phraseText(p)}</b></span>}
           {!checked && <span className="block mt-1">{ctx.L.comesBack}</span>}
@@ -301,6 +307,7 @@ export function SayStep({ ctx, step, onDone }: { ctx: LessonCtx; step: Extract<S
   const p = !fix && step.kind === 'say' && step.phrase ? phraseOf(ctx, step.id) : undefined;
   const text = fix ? fix.right : w ? w.text : p ? phraseText(p) : '';
   const concept = w ? conceptOf(ctx, w.id) : undefined;
+  const app = useUiLang();
   const [phase, setPhase] = useState<SayPhase>('idle');
   const [tries, setTries] = useState(0);
   const [heard, setHeard] = useState<string | null>(null);
@@ -352,7 +359,7 @@ export function SayStep({ ctx, step, onDone }: { ctx: LessonCtx; step: Extract<S
 
   const done = phase === 'result' && (passed || tries >= SAY_TRIES);
   const bar = done
-    ? <FeedbackBar tone={passed ? 'mint' : 'neutral'} title={passed ? praise(ctx.explain, ctx.count) : ctx.L.goodTry}
+    ? <FeedbackBar tone={passed ? 'mint' : 'neutral'} title={passed ? praise(praiseLang(app, ctx.explain), ctx.count) : ctx.L.goodTry}
       action={<Continue ctx={ctx} tone={passed ? 'mint' : 'accent'} onClick={() => onDone(passed ? 'passed' : 'gave-up')} />}>
       {!passed && ctx.L.goodTrySub}
     </FeedbackBar>

@@ -7,7 +7,8 @@ import { Button, EmptyState, Ring, Screen, goBack, item, spring, stagger } from 
 import { companionById } from '@/lib/data';
 import { haptic, useStore, type HeatWord, type Session } from '@/lib/store';
 import { speak } from '@/lib/voice';
-import { useT, type TFn } from '@/lib/i18n';
+import { fmtDate, useT, type TFn } from '@/lib/i18n';
+import { useTopicText } from './parts/LoopCard';
 
 function ago(t: TFn, ts: number) {
   const d0 = new Date(); d0.setHours(0, 0, 0, 0);
@@ -16,7 +17,7 @@ function ago(t: TFn, ts: number) {
   if (days === 1) return t('timeline.yesterday');
   if (days < 7) return t('timeline.daysAgo', { n: days });
   if (days < 35) return t('timeline.weeksAgo', { n: Math.floor(days / 7) });
-  return new Date(ts).toLocaleDateString(t.lang === 'hi' ? 'hi-IN' : undefined, { day: 'numeric', month: 'short' });
+  return fmtDate(t.lang, ts);
 }
 // FEAT-022: the pronunciation number counts only when it was measured (older sessions had a model's guess)
 const avgScore = (s: Session) => { if (!s.scores) return null; const v = [s.scores.fluency, s.scores.grammar, ...(s.measured && typeof s.scores.pronunciation === 'number' ? [s.scores.pronunciation] : [])]; return Math.round(v.reduce((a, b) => a + b, 0) / v.length); };
@@ -110,6 +111,7 @@ function Detail({ s, lang, name }: { s: Session; lang: string; name: string }) {
 
 export default function Timeline() {
   const t = useT();
+  const topicText = useTopicText();
   const navigate = useNavigate();
   const sessions = useStore((s) => s.sessions);
   const learnLang = useStore((s) => s.learnLang);
@@ -175,7 +177,7 @@ export default function Timeline() {
                 <motion.button layout="position" onClick={() => { haptic(); setOpen(on ? null : s.id); }} aria-expanded={on} className="w-full min-h-[48px] flex items-center gap-3 text-left">
                   <MiniOrb image={c.image} size={46}>{c.name[0]}</MiniOrb>
                   <span className="flex-1 min-w-0">
-                    <span className="block font-display font-extrabold text-[16px] truncate">{s.topic || t(KIND[s.kind])}</span>
+                    <span className="block font-display font-extrabold text-[16px] truncate">{s.topic ? topicText(s.topic) : t(KIND[s.kind])}</span>
                     <span className="block text-[13px] text-muted truncate">{c.name} · {ago(t, s.date)} · {t('timeline.min', { n: Math.max(1, Math.round(s.seconds / 60)) })} · {t(KIND[s.kind])}</span>
                   </span>
                   {score !== null

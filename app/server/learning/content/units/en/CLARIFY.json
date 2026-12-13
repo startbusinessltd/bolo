@@ -1,0 +1,5388 @@
+{
+  "schema": "bolo.unit/1",
+  "version": 1,
+  "lang": "en",
+  "code": "CLARIFY",
+  "status": "draft",
+  "levelBand": "B1",
+  "title": {
+    "en": "Handling misunderstandings, natural phrases and idioms",
+    "hi": "गलतफ़हमी सुलझाना, स्वाभाविक वाक्यांश और मुहावरे"
+  },
+  "canDo": {
+    "en": "I can ask people to repeat or explain, check that I understood and use a few common natural phrases.",
+    "hi": "मैं लोगों से दोहराने या समझाने को कह सकता/सकती हूँ, पक्का कर सकता/सकती हूँ कि मैं सही समझा/समझी और कुछ आम स्वाभाविक वाक्यांश इस्तेमाल कर सकता/सकती हूँ।"
+  },
+  "sets": [
+    {
+      "key": "core",
+      "title": {
+        "en": "Clarifying, checking and natural phrases"
+      },
+      "itemIds": [
+        "clarify.v.repeat",
+        "clarify.v.spell",
+        "clarify.v.confused",
+        "clarify.v.slowly",
+        "clarify.v.pronounce",
+        "clarify.v.meaning",
+        "clarify.v.misunderstanding",
+        "clarify.v.explain",
+        "clarify.v.clear",
+        "clarify.v.example",
+        "clarify.v.mention",
+        "clarify.v.rephrase",
+        "clarify.v.idiom",
+        "clarify.ph.sorry_catch",
+        "clarify.ph.say_again",
+        "clarify.ph.speak_slowly",
+        "clarify.ph.how_spell",
+        "clarify.ph.what_mean_by",
+        "clarify.ph.do_you_mean",
+        "clarify.ph.what_i_mean",
+        "clarify.ph.check_understood",
+        "clarify.ph.in_other_words",
+        "clarify.ph.not_follow",
+        "clarify.ph.give_example",
+        "clarify.ph.piece_of_cake",
+        "clarify.ph.under_weather",
+        "clarify.ph.call_it_day",
+        "clarify.ph.break_ice",
+        "clarify.ph.hit_books",
+        "clarify.ph.same_page"
+      ],
+      "patternIds": [
+        "clarify.p.clarify_questions",
+        "clarify.p.say_tell_check"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "clarify.v.repeat",
+      "type": "word",
+      "text": "repeat",
+      "pos": "verb",
+      "gloss": "to say or do again",
+      "meanings": {
+        "hi": "दोहराना"
+      },
+      "examples": [
+        {
+          "text": "Could you repeat the last number, please?",
+          "meanings": {
+            "hi": "क्या आप कृपया आख़िरी नंबर दोहरा सकते हैं?"
+          }
+        },
+        {
+          "text": "I had to say my name three times at the counter.",
+          "meanings": {
+            "hi": "मुझे काउंटर पर अपना नाम तीन बार बोलना पड़ा।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "clarify.v.spell",
+      "type": "word",
+      "text": "spell",
+      "pos": "verb",
+      "gloss": "to say the letters of a word",
+      "meanings": {
+        "hi": "स्पेलिंग बोलना"
+      },
+      "examples": [
+        {
+          "text": "How do you spell your surname?",
+          "meanings": {
+            "hi": "आपके उपनाम की स्पेलिंग क्या है?"
+          }
+        },
+        {
+          "text": "She said each letter of her name slowly for the hotel clerk.",
+          "meanings": {
+            "hi": "उसने होटल क्लर्क के लिए अपने नाम का हर अक्षर धीरे-धीरे बोला।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "clarify.v.confused",
+      "type": "word",
+      "text": "confused",
+      "pos": "adjective",
+      "gloss": "not sure what is happening",
+      "meanings": {
+        "hi": "उलझन में, भ्रमित"
+      },
+      "examples": [
+        {
+          "text": "I am confused because the two emails give different dates.",
+          "meanings": {
+            "hi": "मैं उलझन में हूँ क्योंकि दोनों ईमेल में अलग-अलग तारीख़ें हैं।"
+          }
+        },
+        {
+          "text": "The new students looked confused on the first day.",
+          "meanings": {
+            "hi": "पहले दिन नए छात्र उलझन में लग रहे थे।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "clarify.v.slowly",
+      "type": "word",
+      "text": "slowly",
+      "pos": "adverb",
+      "gloss": "at a low speed",
+      "meanings": {
+        "hi": "धीरे-धीरे"
+      },
+      "examples": [
+        {
+          "text": "Please speak slowly because the line is not clear.",
+          "meanings": {
+            "hi": "कृपया धीरे बोलिए क्योंकि लाइन साफ़ नहीं है।"
+          }
+        },
+        {
+          "text": "He explained the form slowly, step by step.",
+          "meanings": {
+            "hi": "उसने फ़ॉर्म एक-एक चरण करके धीरे-धीरे समझाया।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "clarify.v.pronounce",
+      "type": "word",
+      "text": "pronounce",
+      "pos": "verb",
+      "gloss": "to say a word in a certain way",
+      "meanings": {
+        "hi": "उच्चारण करना"
+      },
+      "examples": [
+        {
+          "text": "I do not know how to pronounce this word.",
+          "meanings": {
+            "hi": "मुझे नहीं पता कि इस शब्द का उच्चारण कैसे करना है।"
+          }
+        },
+        {
+          "text": "How do people say the name of this town?",
+          "meanings": {
+            "hi": "लोग इस क़स्बे का नाम कैसे बोलते हैं?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "clarify.v.meaning",
+      "type": "word",
+      "text": "meaning",
+      "pos": "noun",
+      "gloss": "what a word or sentence says",
+      "meanings": {
+        "hi": "मतलब, अर्थ"
+      },
+      "examples": [
+        {
+          "text": "I do not understand the meaning of this sentence.",
+          "meanings": {
+            "hi": "मुझे इस वाक्य का मतलब समझ नहीं आ रहा।"
+          }
+        },
+        {
+          "text": "The word has two different meanings in this story.",
+          "meanings": {
+            "hi": "इस कहानी में इस शब्द के दो अलग मतलब हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "clarify.v.misunderstanding",
+      "type": "word",
+      "text": "misunderstanding",
+      "pos": "noun",
+      "gloss": "when people understand something differently",
+      "meanings": {
+        "hi": "गलतफ़हमी"
+      },
+      "examples": [
+        {
+          "text": "There was a misunderstanding about the meeting time.",
+          "meanings": {
+            "hi": "मीटिंग के समय को लेकर गलतफ़हमी हो गई थी।"
+          }
+        },
+        {
+          "text": "A small misunderstanding made them both angry.",
+          "meanings": {
+            "hi": "एक छोटी-सी गलतफ़हमी से दोनों नाराज़ हो गए।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "clarify.v.explain",
+      "type": "word",
+      "text": "explain",
+      "pos": "verb",
+      "gloss": "to make something clear",
+      "meanings": {
+        "hi": "समझाना"
+      },
+      "examples": [
+        {
+          "text": "Could you explain this rule again, please?",
+          "meanings": {
+            "hi": "क्या आप कृपया यह नियम फिर से समझा सकते हैं?"
+          }
+        },
+        {
+          "text": "The teacher drew a picture to make it clear.",
+          "meanings": {
+            "hi": "टीचर ने उसे साफ़ करने के लिए एक चित्र बनाया।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "clarify.v.clear",
+      "type": "word",
+      "text": "clear",
+      "pos": "adjective",
+      "gloss": "easy to understand",
+      "meanings": {
+        "hi": "साफ़, स्पष्ट"
+      },
+      "examples": [
+        {
+          "text": "Your instructions are very clear, thank you.",
+          "meanings": {
+            "hi": "आपके निर्देश बहुत साफ़ हैं, धन्यवाद।"
+          }
+        },
+        {
+          "text": "I want a clear answer, not a long story.",
+          "meanings": {
+            "hi": "मुझे साफ़ जवाब चाहिए, लंबी कहानी नहीं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "clarify.v.example",
+      "type": "word",
+      "text": "example",
+      "pos": "noun",
+      "gloss": "a case that shows what you mean",
+      "meanings": {
+        "hi": "उदाहरण"
+      },
+      "examples": [
+        {
+          "text": "Can you give me an example of a good answer?",
+          "meanings": {
+            "hi": "क्या आप मुझे अच्छे जवाब का एक उदाहरण दे सकते हैं?"
+          }
+        },
+        {
+          "text": "For example, you can say sorry and ask again.",
+          "meanings": {
+            "hi": "जैसे, आप माफ़ी माँगकर दोबारा पूछ सकते हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "clarify.v.mention",
+      "type": "word",
+      "text": "mention",
+      "pos": "verb",
+      "gloss": "to say something briefly",
+      "meanings": {
+        "hi": "ज़िक्र करना"
+      },
+      "examples": [
+        {
+          "text": "You did not mention the price in your message.",
+          "meanings": {
+            "hi": "आपने अपने संदेश में दाम का ज़िक्र नहीं किया।"
+          }
+        },
+        {
+          "text": "She mentioned that the office is closed on Sunday.",
+          "meanings": {
+            "hi": "उसने बताया कि दफ़्तर रविवार को बंद रहता है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "clarify.v.rephrase",
+      "type": "word",
+      "text": "rephrase",
+      "pos": "verb",
+      "gloss": "to say it again in other words",
+      "meanings": {
+        "hi": "दूसरे शब्दों में कहना"
+      },
+      "examples": [
+        {
+          "text": "Let me rephrase my question so it is easier to answer.",
+          "meanings": {
+            "hi": "मैं अपना सवाल दूसरे शब्दों में कहता हूँ ताकि जवाब देना आसान हो।"
+          }
+        },
+        {
+          "text": "Could you say it in simpler words, please?",
+          "meanings": {
+            "hi": "क्या आप इसे सरल शब्दों में कह सकते हैं?"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "clarify.v.idiom",
+      "type": "word",
+      "text": "idiom",
+      "pos": "noun",
+      "gloss": "a group of words with a special meaning",
+      "meanings": {
+        "hi": "मुहावरा"
+      },
+      "examples": [
+        {
+          "text": "An idiom like piece of cake does not talk about real cake.",
+          "meanings": {
+            "hi": "पीस ऑफ़ केक जैसा मुहावरा असली केक के बारे में नहीं होता।"
+          }
+        },
+        {
+          "text": "Learning one idiom a day is a fun habit.",
+          "meanings": {
+            "hi": "रोज़ एक मुहावरा सीखना मज़ेदार आदत है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "clarify.ph.sorry_catch",
+      "type": "phrase",
+      "text": "Sorry, I didn't catch that",
+      "pos": "phrase",
+      "gloss": "say you did not hear well",
+      "meanings": {
+        "hi": "माफ़ कीजिए, मैं सुन नहीं पाया"
+      },
+      "examples": [
+        {
+          "text": "The announcement was loud and fast. Sorry, I didn't catch that.",
+          "meanings": {
+            "hi": "घोषणा तेज़ और जल्दी-जल्दी थी। माफ़ कीजिए, मैं सुन नहीं पाया।"
+          }
+        },
+        {
+          "text": "Sorry, I didn't catch that. Which platform was it?",
+          "meanings": {
+            "hi": "माफ़ कीजिए, मैं सुन नहीं पाया। कौन-सा प्लेटफ़ॉर्म था?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "clarify.ph.say_again",
+      "type": "phrase",
+      "text": "Could you say that again",
+      "pos": "phrase",
+      "gloss": "ask someone to repeat",
+      "meanings": {
+        "hi": "क्या आप फिर से बोल सकते हैं"
+      },
+      "examples": [
+        {
+          "text": "The platform number was unclear. Could you say that again?",
+          "meanings": {
+            "hi": "प्लेटफ़ॉर्म का नंबर साफ़ नहीं था। क्या आप फिर से बोल सकते हैं?"
+          }
+        },
+        {
+          "text": "Could you say that again a little slower?",
+          "meanings": {
+            "hi": "क्या आप इसे थोड़ा धीरे फिर से बोल सकते हैं?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "clarify.ph.speak_slowly",
+      "type": "phrase",
+      "text": "Could you speak more slowly",
+      "pos": "phrase",
+      "gloss": "ask someone to slow down",
+      "meanings": {
+        "hi": "क्या आप थोड़ा धीरे बोल सकते हैं"
+      },
+      "examples": [
+        {
+          "text": "You are speaking very fast. Could you speak more slowly, please?",
+          "meanings": {
+            "hi": "आप बहुत तेज़ बोल रहे हैं। क्या आप कृपया थोड़ा धीरे बोल सकते हैं?"
+          }
+        },
+        {
+          "text": "Could you speak more slowly? English is my third language.",
+          "meanings": {
+            "hi": "क्या आप थोड़ा धीरे बोल सकते हैं? अंग्रेज़ी मेरी तीसरी भाषा है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "clarify.ph.how_spell",
+      "type": "phrase",
+      "text": "How do you spell that",
+      "pos": "phrase",
+      "gloss": "ask for the letters of a word",
+      "meanings": {
+        "hi": "इसकी स्पेलिंग क्या है"
+      },
+      "examples": [
+        {
+          "text": "I do not know this name. How do you spell that?",
+          "meanings": {
+            "hi": "मुझे यह नाम नहीं पता। इसकी स्पेलिंग क्या है?"
+          }
+        },
+        {
+          "text": "How do you spell that? Is it with one L or two?",
+          "meanings": {
+            "hi": "इसकी स्पेलिंग क्या है? एक L है या दो?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "clarify.ph.what_mean_by",
+      "type": "phrase",
+      "text": "What do you mean by",
+      "pos": "phrase",
+      "gloss": "ask what a word or idea means",
+      "meanings": {
+        "hi": "आपका ... से क्या मतलब है"
+      },
+      "examples": [
+        {
+          "text": "The manager said we should touch base. What do you mean by touch base?",
+          "meanings": {
+            "hi": "मैनेजर ने कहा कि हमें संपर्क में रहना चाहिए। आपका \"touch base\" से क्या मतलब है?"
+          }
+        },
+        {
+          "text": "What do you mean by a flexible schedule?",
+          "meanings": {
+            "hi": "आपका लचीले शेड्यूल से क्या मतलब है?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "clarify.ph.do_you_mean",
+      "type": "phrase",
+      "text": "Do you mean",
+      "pos": "phrase",
+      "gloss": "check what the other person wants to say",
+      "meanings": {
+        "hi": "क्या आपका मतलब है"
+      },
+      "examples": [
+        {
+          "text": "You said the office is near the bank. Do you mean the one on Station Road?",
+          "meanings": {
+            "hi": "आपने कहा कि दफ़्तर बैंक के पास है। क्या आपका मतलब स्टेशन रोड वाले से है?"
+          }
+        },
+        {
+          "text": "Do you mean tomorrow morning or tomorrow evening?",
+          "meanings": {
+            "hi": "क्या आपका मतलब कल सुबह से है या कल शाम से?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "clarify.ph.what_i_mean",
+      "type": "phrase",
+      "text": "What I mean is",
+      "pos": "phrase",
+      "gloss": "explain your idea more clearly",
+      "meanings": {
+        "hi": "मेरा कहना यह है कि"
+      },
+      "examples": [
+        {
+          "text": "I think the plan is risky. What I mean is we may not have enough money.",
+          "meanings": {
+            "hi": "मुझे लगता है योजना जोखिम भरी है। मेरा कहना यह है कि हमारे पास पैसे कम पड़ सकते हैं।"
+          }
+        },
+        {
+          "text": "What I mean is, I can come, but only after six.",
+          "meanings": {
+            "hi": "मेरा कहना यह है कि मैं आ सकता हूँ, पर छह बजे के बाद।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "clarify.ph.check_understood",
+      "type": "phrase",
+      "text": "Let me check I understood",
+      "pos": "phrase",
+      "gloss": "repeat what you heard to be sure",
+      "meanings": {
+        "hi": "मैं पक्का कर लूँ कि मैं सही समझा"
+      },
+      "examples": [
+        {
+          "text": "Let me check I understood: the meeting is on Friday at ten, right?",
+          "meanings": {
+            "hi": "मैं पक्का कर लूँ कि मैं सही समझा: मीटिंग शुक्रवार को दस बजे है, ठीक?"
+          }
+        },
+        {
+          "text": "Let me check I understood. I bring two photos and my ID card.",
+          "meanings": {
+            "hi": "मैं पक्का कर लूँ कि मैं सही समझा। मुझे दो फ़ोटो और पहचान पत्र लाना है।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "clarify.ph.in_other_words",
+      "type": "phrase",
+      "text": "In other words",
+      "pos": "phrase",
+      "gloss": "say the same idea in a simpler way",
+      "meanings": {
+        "hi": "दूसरे शब्दों में"
+      },
+      "examples": [
+        {
+          "text": "The offer is valid for seven days. In other words, you must decide by Sunday.",
+          "meanings": {
+            "hi": "ऑफ़र सात दिन के लिए है। दूसरे शब्दों में, आपको रविवार तक फ़ैसला करना होगा।"
+          }
+        },
+        {
+          "text": "In other words, the shop is closed on Mondays.",
+          "meanings": {
+            "hi": "दूसरे शब्दों में, दुकान सोमवार को बंद रहती है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "clarify.ph.not_follow",
+      "type": "phrase",
+      "text": "I'm not sure I follow",
+      "pos": "phrase",
+      "gloss": "say you do not fully understand",
+      "meanings": {
+        "hi": "मुझे पूरी तरह समझ नहीं आया"
+      },
+      "examples": [
+        {
+          "text": "Sorry, I'm not sure I follow. Could you explain the last step?",
+          "meanings": {
+            "hi": "माफ़ कीजिए, मुझे पूरी तरह समझ नहीं आया। क्या आप आख़िरी चरण समझा सकते हैं?"
+          }
+        },
+        {
+          "text": "I'm not sure I follow, but I want to understand.",
+          "meanings": {
+            "hi": "मुझे पूरी तरह समझ नहीं आया, पर मैं समझना चाहता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "clarify.ph.give_example",
+      "type": "phrase",
+      "text": "Could you give me an example",
+      "pos": "phrase",
+      "gloss": "ask for a case that shows the idea",
+      "meanings": {
+        "hi": "क्या आप कोई उदाहरण दे सकते हैं"
+      },
+      "examples": [
+        {
+          "text": "I do not understand the rule. Could you give me an example?",
+          "meanings": {
+            "hi": "मुझे नियम समझ नहीं आया। क्या आप कोई उदाहरण दे सकते हैं?"
+          }
+        },
+        {
+          "text": "Could you give me an example of a polite email?",
+          "meanings": {
+            "hi": "क्या आप किसी विनम्र ईमेल का उदाहरण दे सकते हैं?"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "clarify.ph.piece_of_cake",
+      "type": "phrase",
+      "text": "a piece of cake",
+      "pos": "phrase",
+      "gloss": "something very easy to do",
+      "meanings": {
+        "hi": "बहुत आसान काम (मुहावरा)"
+      },
+      "examples": [
+        {
+          "text": "The English test was a piece of cake for her.",
+          "meanings": {
+            "hi": "अंग्रेज़ी का टेस्ट उसके लिए बहुत आसान था।"
+          }
+        },
+        {
+          "text": "Don't worry about the form; it is a piece of cake.",
+          "meanings": {
+            "hi": "फ़ॉर्म की चिंता मत कीजिए; यह बहुत आसान है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "clarify.ph.under_weather",
+      "type": "phrase",
+      "text": "under the weather",
+      "pos": "phrase",
+      "gloss": "feeling a little ill",
+      "meanings": {
+        "hi": "तबीयत थोड़ी ख़राब"
+      },
+      "examples": [
+        {
+          "text": "I am feeling a bit under the weather, so I will stay home today.",
+          "meanings": {
+            "hi": "मेरी तबीयत थोड़ी ख़राब है, इसलिए मैं आज घर पर रहूँगा।"
+          }
+        },
+        {
+          "text": "Priya is under the weather, so she will miss the class.",
+          "meanings": {
+            "hi": "प्रिया की तबीयत ख़राब है, इसलिए वह क्लास में नहीं आएगी।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "clarify.ph.call_it_day",
+      "type": "phrase",
+      "text": "call it a day",
+      "pos": "phrase",
+      "gloss": "stop working for today",
+      "meanings": {
+        "hi": "आज के लिए काम बंद करना"
+      },
+      "examples": [
+        {
+          "text": "We have worked since morning, so let us call it a day.",
+          "meanings": {
+            "hi": "हम सुबह से काम कर रहे हैं, तो आज के लिए बस करते हैं।"
+          }
+        },
+        {
+          "text": "The rain got heavy, so the workers decided to call it a day.",
+          "meanings": {
+            "hi": "बारिश तेज़ हो गई, इसलिए मज़दूरों ने काम बंद करने का फ़ैसला किया।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "clarify.ph.break_ice",
+      "type": "phrase",
+      "text": "break the ice",
+      "pos": "phrase",
+      "gloss": "start a friendly talk with new people",
+      "meanings": {
+        "hi": "बातचीत की शुरुआत करना"
+      },
+      "examples": [
+        {
+          "text": "At the party, a joke about the rain helped us break the ice.",
+          "meanings": {
+            "hi": "पार्टी में बारिश के बारे में एक मज़ाक से बातचीत शुरू हो गई।"
+          }
+        },
+        {
+          "text": "A cup of chai can break the ice at a first meeting.",
+          "meanings": {
+            "hi": "पहली मुलाक़ात में एक कप चाय बातचीत शुरू करवा देती है।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "clarify.ph.hit_books",
+      "type": "phrase",
+      "text": "hit the books",
+      "pos": "phrase",
+      "gloss": "start studying hard",
+      "meanings": {
+        "hi": "पूरे मन से पढ़ाई में लग जाना"
+      },
+      "examples": [
+        {
+          "text": "The exam is next week, so I must hit the books tonight.",
+          "meanings": {
+            "hi": "परीक्षा अगले हफ़्ते है, इसलिए मुझे आज रात से पढ़ाई में जुट जाना होगा।"
+          }
+        },
+        {
+          "text": "After the holidays, all students hit the books again.",
+          "meanings": {
+            "hi": "छुट्टियों के बाद सभी छात्र फिर पढ़ाई में लग गए।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "clarify.ph.same_page",
+      "type": "phrase",
+      "text": "on the same page",
+      "pos": "phrase",
+      "gloss": "agreeing and understanding the same thing",
+      "meanings": {
+        "hi": "एक ही बात पर सहमत होना"
+      },
+      "examples": [
+        {
+          "text": "Before we start, let us make sure we are on the same page.",
+          "meanings": {
+            "hi": "शुरू करने से पहले पक्का कर लें कि हम सब एक ही बात समझ रहे हैं।"
+          }
+        },
+        {
+          "text": "The team is finally on the same page about the deadline.",
+          "meanings": {
+            "hi": "टीम आख़िरकार समय-सीमा पर एकमत हो गई है।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    }
+  ],
+  "patterns": [
+    {
+      "id": "clarify.p.clarify_questions",
+      "title": {
+        "en": "Asking for repeat or meaning politely"
+      },
+      "formula": "Could you + verb? / What do you mean by + noun? / Do you mean + noun?",
+      "explain": {
+        "en": "Use \"Could you + plain verb\" to ask for repetition. Use \"What do you mean by...\" for a word or idea, and \"Do you mean...?\" to check a guess. Keep your voice friendly.",
+        "hi": "दोबारा सुनने के लिए \"Could you + सादी क्रिया\" लगाइए। किसी शब्द या बात के लिए \"What do you mean by...\" और अंदाज़ा जाँचने के लिए \"Do you mean...?\" कहिए। लहजा दोस्ताना रखिए।"
+      },
+      "examples": [
+        {
+          "text": "Could you say that again, please?",
+          "meanings": {
+            "hi": "क्या आप कृपया फिर से बोल सकते हैं?"
+          }
+        },
+        {
+          "text": "What do you mean by next week?",
+          "meanings": {
+            "hi": "आपका अगले हफ़्ते से क्या मतलब है?"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.question_form",
+        "gram.modal"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "What means this word?",
+          "right": "What does this word mean?"
+        },
+        {
+          "wrong": "Could you to repeat?",
+          "right": "Could you repeat that?"
+        }
+      ]
+    },
+    {
+      "id": "clarify.p.say_tell_check",
+      "title": {
+        "en": "Checking back with said and told"
+      },
+      "formula": "You said (that) + clause. / You told me (that) + clause.",
+      "explain": {
+        "en": "After \"said\" you can go straight to the sentence. After \"told\" you must say who was told. Never use \"said me\".",
+        "hi": "\"said\" के बाद सीधे वाक्य आ सकता है। \"told\" के बाद बताना पड़ता है कि किसे कहा। \"said me\" कभी मत कहिए।"
+      },
+      "examples": [
+        {
+          "text": "You said the meeting is at ten, right?",
+          "meanings": {
+            "hi": "आपने कहा था कि मीटिंग दस बजे है, ठीक?"
+          }
+        },
+        {
+          "text": "You told me the room number was twelve.",
+          "meanings": {
+            "hi": "आपने मुझे बताया था कि कमरा नंबर बारह था।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.word_order",
+        "gram.tense_mix"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "You said me the room is twelve.",
+          "right": "You told me the room is twelve."
+        },
+        {
+          "wrong": "You told the meeting is at ten.",
+          "right": "You said the meeting is at ten."
+        }
+      ]
+    }
+  ],
+  "listening": [
+    {
+      "id": "clarify.l.station_announcement",
+      "title": {
+        "en": "A fast announcement at the station"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Excuse me, sorry, I didn't catch that announcement. Which platform is the Pune train on?"
+        },
+        {
+          "speaker": "B",
+          "text": "I think they said platform four, but I am not sure."
+        },
+        {
+          "speaker": "A",
+          "text": "Do you mean the train is not on platform two any more?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, the platform has changed. Let me check the board for you."
+        },
+        {
+          "speaker": "A",
+          "text": "Thank you. Could you say the number again?"
+        },
+        {
+          "speaker": "B",
+          "text": "Platform four, and it leaves at ten past six."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "clarify.l.station_announcement.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Which platform is the Pune train on now?"
+          },
+          "options": [
+            "Four",
+            "Two",
+            "Six"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "clarify.l.station_announcement.q2",
+          "type": "tf",
+          "tier": "core",
+          "prompt": {
+            "en": "The platform did not change."
+          },
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "clarify.l.station_announcement.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What time does the train leave?"
+          },
+          "options": [
+            "6:10",
+            "4:10",
+            "6:40"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "clarify.l.spelling_name",
+      "title": {
+        "en": "Spelling a name on the phone"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Good morning, Hotel Sunrise. How can I help you?"
+        },
+        {
+          "speaker": "B",
+          "text": "Hello, I would like to book a room for Mr Kulkarni. Could you speak more slowly, please? I am noting it down."
+        },
+        {
+          "speaker": "A",
+          "text": "Sure. Kulkarni. K, U, L, K, A, R, N, I."
+        },
+        {
+          "speaker": "B",
+          "text": "Sorry, how do you spell that last part again?"
+        },
+        {
+          "speaker": "A",
+          "text": "R, N, I. Kulkarni."
+        },
+        {
+          "speaker": "B",
+          "text": "Thank you. Let me check I understood: Mr Kulkarni, two nights, from the twelfth."
+        },
+        {
+          "speaker": "A",
+          "text": "Yes, that is correct."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "clarify.l.spelling_name.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Why does the second person ask about spelling?"
+          },
+          "options": [
+            "To write the name correctly",
+            "To pay the bill",
+            "To change the room"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "clarify.l.spelling_name.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "How many nights is the booking?"
+          },
+          "options": [
+            "Two",
+            "Three",
+            "One"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "clarify.l.spelling_name.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What does he do at the end?"
+          },
+          "options": [
+            "He repeats the details to check",
+            "He cancels the booking",
+            "He asks for a discount"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "clarify.l.meeting_confusion",
+      "title": {
+        "en": "A confusing instruction in a meeting"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Please send the report to the client by the end of the day."
+        },
+        {
+          "speaker": "B",
+          "text": "Sorry, I'm not sure I follow. Do you mean today or tomorrow?"
+        },
+        {
+          "speaker": "A",
+          "text": "Oh, I mean today, before six o'clock."
+        },
+        {
+          "speaker": "B",
+          "text": "What do you mean by the report? Is it the sales report or the summary?"
+        },
+        {
+          "speaker": "A",
+          "text": "What I mean is the one-page summary. The sales report can wait."
+        },
+        {
+          "speaker": "B",
+          "text": "Understood. Let me check I understood: one-page summary, to the client, today before six."
+        },
+        {
+          "speaker": "A",
+          "text": "Exactly. Now we are on the same page."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "clarify.l.meeting_confusion.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Which report must be sent?"
+          },
+          "options": [
+            "The one-page summary",
+            "The sales report",
+            "The old report"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "clarify.l.meeting_confusion.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "By when must it be sent?"
+          },
+          "options": [
+            "Today before six",
+            "Tomorrow morning",
+            "Friday"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "clarify.l.meeting_confusion.q3",
+          "type": "gist",
+          "tier": "stretch",
+          "prompt": {
+            "en": "Why does B repeat the instruction at the end?"
+          },
+          "options": [
+            "To be sure both understand the same thing",
+            "To disagree",
+            "To ask for more time"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "clarify.l.idioms_chat",
+      "title": {
+        "en": "Two friends use idioms"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "How was your English test, Rohan?"
+        },
+        {
+          "speaker": "B",
+          "text": "It was a piece of cake. I finished early."
+        },
+        {
+          "speaker": "A",
+          "text": "Great! I am feeling a bit under the weather today, so I did not study."
+        },
+        {
+          "speaker": "B",
+          "text": "Why don't you rest? I will help you tomorrow."
+        },
+        {
+          "speaker": "A",
+          "text": "Thanks. We have the next test in a week, so I will hit the books on Sunday."
+        },
+        {
+          "speaker": "B",
+          "text": "Good. Let us call it a day now and have some chai."
+        },
+        {
+          "speaker": "A",
+          "text": "Good idea."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "clarify.l.idioms_chat.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "How was the test for Rohan?"
+          },
+          "options": [
+            "Very easy",
+            "Very hard",
+            "Cancelled"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "clarify.l.idioms_chat.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "Why does the friend say he is under the weather?"
+          },
+          "options": [
+            "He is a little ill.",
+            "The weather is cold.",
+            "He is angry."
+          ],
+          "answer": 0
+        },
+        {
+          "id": "clarify.l.idioms_chat.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What does \"call it a day\" mean here?"
+          },
+          "options": [
+            "Stop for today",
+            "Start a new day",
+            "Phone someone"
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "clarify.s.ask_repeat",
+      "tier": "support",
+      "prompt": {
+        "en": "A shopkeeper tells you the price very fast. Ask him to repeat it slowly and check the number."
+      },
+      "frames": [
+        "Sorry, I didn't catch ___.",
+        "Could you say ___?",
+        "So it is ___, right?"
+      ],
+      "targetItemIds": [
+        "clarify.ph.sorry_catch",
+        "clarify.ph.say_again",
+        "clarify.v.slowly"
+      ],
+      "targetPatternIds": [
+        "clarify.p.clarify_questions"
+      ],
+      "expectedTurns": 3,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "clarify.s.spell_my_name",
+      "tier": "support",
+      "prompt": {
+        "en": "You are on the phone booking a room. Spell your name and ask the other person to spell theirs."
+      },
+      "frames": [
+        "My name is ___. It is spelt ___.",
+        "How do you ___ that?"
+      ],
+      "targetItemIds": [
+        "clarify.ph.how_spell",
+        "clarify.v.spell"
+      ],
+      "targetPatternIds": [
+        "clarify.p.clarify_questions"
+      ],
+      "expectedTurns": 3,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "clarify.s.unclear_word",
+      "tier": "core",
+      "prompt": {
+        "en": "A colleague uses a word you do not know. Ask what it means, check your idea and ask for an example."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "clarify.ph.what_mean_by",
+        "clarify.ph.do_you_mean",
+        "clarify.ph.give_example"
+      ],
+      "targetPatternIds": [
+        "clarify.p.clarify_questions"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "clarify.s.check_instructions",
+      "tier": "core",
+      "prompt": {
+        "en": "Your teacher gives you homework instructions. Repeat them in your own words to check you understood."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "clarify.ph.check_understood",
+        "clarify.ph.in_other_words"
+      ],
+      "targetPatternIds": [
+        "clarify.p.say_tell_check"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "clarify.s.idiom_story",
+      "tier": "core",
+      "prompt": {
+        "en": "Tell a friend about your day using at least two of these: piece of cake, under the weather, call it a day, hit the books."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "clarify.ph.piece_of_cake",
+        "clarify.ph.under_weather",
+        "clarify.ph.call_it_day",
+        "clarify.ph.hit_books"
+      ],
+      "targetPatternIds": [],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "clarify.s.fix_misunderstanding",
+      "tier": "stretch",
+      "prompt": {
+        "en": "You and a friend planned to meet, but you each understood a different place. Explain what happened, find the problem and agree a new plan."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "clarify.v.misunderstanding",
+        "clarify.ph.what_i_mean",
+        "clarify.ph.same_page"
+      ],
+      "targetPatternIds": [
+        "clarify.p.say_tell_check"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "clarify.s.break_ice_talk",
+      "tier": "stretch",
+      "prompt": {
+        "en": "You are at a new class. Start a conversation with a stranger, then ask them to explain a word you did not understand."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "clarify.ph.break_ice",
+        "clarify.ph.not_follow",
+        "clarify.v.rephrase"
+      ],
+      "targetPatternIds": [
+        "clarify.p.clarify_questions"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "clarify.s.phone_confusion",
+      "tier": "stretch",
+      "prompt": {
+        "en": "You are on a bad phone line with a customer. Tell them you cannot hear well, ask them to repeat, and summarise their request to be sure."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "clarify.v.confused",
+        "clarify.v.repeat",
+        "clarify.ph.check_understood",
+        "clarify.ph.in_other_words"
+      ],
+      "targetPatternIds": [
+        "clarify.p.clarify_questions",
+        "clarify.p.say_tell_check"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    }
+  ],
+  "roleplays": [
+    {
+      "id": "clarify.r.station_noise",
+      "title": {
+        "en": "A noisy station"
+      },
+      "aiRole": "station clerk",
+      "learnerRole": "passenger",
+      "situation": {
+        "en": "The station is noisy and the clerk speaks fast. Get the train details by asking him to repeat and checking each detail.",
+        "hi": "स्टेशन पर शोर है और क्लर्क तेज़ बोलता है। उससे दोहराने को कहकर और हर बात जाँचकर ट्रेन की जानकारी लीजिए।"
+      },
+      "goalTags": [
+        "travel",
+        "daily"
+      ],
+      "openingLine": "Pune train, platform four, ten past six, hurry up, sir!",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The clerk says the platform has changed again."
+          }
+        }
+      },
+      "objectives": [
+        "ask him to repeat and speak slowly",
+        "check the platform and time",
+        "thank him"
+      ]
+    },
+    {
+      "id": "clarify.r.phone_spelling",
+      "title": {
+        "en": "Booking by phone"
+      },
+      "aiRole": "hotel receptionist",
+      "learnerRole": "guest",
+      "situation": {
+        "en": "You phone a hotel to book a room. The line is bad. Spell your name, repeat the dates and check the booking.",
+        "hi": "आप होटल में कमरा बुक करने के लिए फ़ोन करते हैं। लाइन ख़राब है। अपना नाम बोलकर बताइए, तारीख़ें दोहराइए और बुकिंग जाँच लीजिए।"
+      },
+      "goalTags": [
+        "travel",
+        "confidence"
+      ],
+      "openingLine": "Hello? Hotel Sunrise, who is this? I cannot hear you well.",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The receptionist writes the wrong date, and you must politely correct it."
+          }
+        }
+      },
+      "objectives": [
+        "spell your name",
+        "repeat the dates to check",
+        "ask the receptionist to confirm"
+      ]
+    },
+    {
+      "id": "clarify.r.meeting_unclear",
+      "title": {
+        "en": "An unclear instruction at work"
+      },
+      "aiRole": "team leader",
+      "learnerRole": "team member",
+      "situation": {
+        "en": "Your team leader gives an unclear task. Ask what he means, give your understanding and agree that you are on the same page.",
+        "hi": "आपका टीम लीडर एक अस्पष्ट काम देता है। पूछिए कि उसका क्या मतलब है, अपनी समझ बताइए और पक्का कीजिए कि आप दोनों एक ही बात समझ रहे हैं।"
+      },
+      "goalTags": [
+        "work",
+        "study"
+      ],
+      "openingLine": "Just wrap it up by evening and touch base with the client.",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The leader changes the deadline while you are repeating the task."
+          }
+        }
+      },
+      "objectives": [
+        "ask what he means by wrap it up",
+        "check your understanding",
+        "confirm the final plan"
+      ]
+    },
+    {
+      "id": "clarify.r.idiom_friends",
+      "title": {
+        "en": "Friends chat with idioms"
+      },
+      "aiRole": "friend",
+      "learnerRole": "friend",
+      "situation": {
+        "en": "A friend uses idioms you have just learned. Use two idioms and ask about one you do not know.",
+        "hi": "आपका दोस्त वही मुहावरे बोलता है जो आपने अभी सीखे हैं। दो मुहावरे इस्तेमाल कीजिए और एक अनजाने मुहावरे का मतलब पूछिए।"
+      },
+      "goalTags": [
+        "daily",
+        "confidence"
+      ],
+      "openingLine": "Hey! You look a bit under the weather. Was the test a piece of cake?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "Your friend uses a new idiom, and you must guess its meaning from the sentence."
+          }
+        }
+      },
+      "objectives": [
+        "use two idioms naturally",
+        "ask what an unknown idiom means",
+        "check the explanation"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "clarify.x.vs1",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.v.repeat"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"repeat\"."
+      },
+      "options": [
+        "at a low speed",
+        "to make something clear",
+        "to say it again in other words",
+        "to say or do again"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"repeat\" means to say or do again.",
+        "hi": "\"repeat\" का मतलब है दोहराना।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.vc2",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.v.repeat"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Could you ___ the last number, please?",
+      "options": [
+        "repair",
+        "remove",
+        "repeat",
+        "reply"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: Could you repeat the last number, please?",
+        "hi": "क्या आप कृपया आख़िरी नंबर दोहरा सकते हैं?"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.vs3",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.v.repeat"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "three",
+        "my",
+        "had",
+        "to",
+        "name",
+        "say",
+        "the",
+        "times",
+        "I",
+        "counter.",
+        "at"
+      ],
+      "answer": [
+        8,
+        2,
+        3,
+        5,
+        1,
+        4,
+        0,
+        7,
+        10,
+        6,
+        9
+      ],
+      "explain": {
+        "en": "Correct sentence: I had to say my name three times at the counter.",
+        "hi": "मुझे काउंटर पर अपना नाम तीन बार बोलना पड़ा।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.vs4",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.v.spell"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"spell\"."
+      },
+      "options": [
+        "to say the letters of a word",
+        "to say a word in a certain way",
+        "easy to understand",
+        "a group of words with a special meaning"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"spell\" means to say the letters of a word.",
+        "hi": "\"spell\" का मतलब है स्पेलिंग बोलना।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.vc5",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.v.spell"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "How do you ___ your surname?",
+      "options": [
+        "smell",
+        "spill",
+        "spend",
+        "spell"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: How do you spell your surname?",
+        "hi": "आपके उपनाम की स्पेलिंग क्या है?"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.vs6",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.v.spell"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "said",
+        "for",
+        "each",
+        "clerk.",
+        "slowly",
+        "letter",
+        "hotel",
+        "her",
+        "the",
+        "name",
+        "of",
+        "She"
+      ],
+      "answer": [
+        11,
+        0,
+        2,
+        5,
+        10,
+        7,
+        9,
+        4,
+        1,
+        8,
+        6,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: She said each letter of her name slowly for the hotel clerk.",
+        "hi": "उसने होटल क्लर्क के लिए अपने नाम का हर अक्षर धीरे-धीरे बोला।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.vs7",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.v.confused"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"confused\"."
+      },
+      "options": [
+        "say you did not hear well",
+        "not sure what is happening",
+        "what a word or sentence says",
+        "a case that shows what you mean"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"confused\" means not sure what is happening.",
+        "hi": "\"confused\" का मतलब है उलझन में, भ्रमित।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.vc8",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.v.confused"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I am ___ because the two emails give different dates.",
+      "options": [
+        "confused",
+        "confident",
+        "convinced",
+        "confirmed"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: I am confused because the two emails give different dates.",
+        "hi": "मैं उलझन में हूँ क्योंकि दोनों ईमेल में अलग-अलग तारीख़ें हैं।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.vs9",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.v.confused"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "looked",
+        "confused",
+        "day.",
+        "students",
+        "first",
+        "on",
+        "new",
+        "the",
+        "The"
+      ],
+      "answer": [
+        8,
+        6,
+        3,
+        0,
+        1,
+        5,
+        7,
+        4,
+        2
+      ],
+      "explain": {
+        "en": "Correct sentence: The new students looked confused on the first day.",
+        "hi": "पहले दिन नए छात्र उलझन में लग रहे थे।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.vs10",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.v.slowly"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"slowly\"."
+      },
+      "options": [
+        "ask someone to repeat",
+        "at a low speed",
+        "when people understand something differently",
+        "to say something briefly"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"slowly\" means at a low speed.",
+        "hi": "\"slowly\" का मतलब है धीरे-धीरे।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.vc11",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.v.slowly"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Please speak ___ because the line is not clear.",
+      "options": [
+        "slowness",
+        "quickly",
+        "slowly",
+        "slow"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: Please speak slowly because the line is not clear.",
+        "hi": "कृपया धीरे बोलिए क्योंकि लाइन साफ़ नहीं है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.vs12",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.v.slowly"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "the",
+        "He",
+        "form",
+        "step.",
+        "by",
+        "slowly,",
+        "explained",
+        "step"
+      ],
+      "answer": [
+        1,
+        6,
+        0,
+        2,
+        5,
+        7,
+        4,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: He explained the form slowly, step by step.",
+        "hi": "उसने फ़ॉर्म एक-एक चरण करके धीरे-धीरे समझाया।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.vs13",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.v.pronounce"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"pronounce\"."
+      },
+      "options": [
+        "to say a word in a certain way",
+        "to make something clear",
+        "to say it again in other words",
+        "ask someone to slow down"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"pronounce\" means to say a word in a certain way.",
+        "hi": "\"pronounce\" का मतलब है उच्चारण करना।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.vc14",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.v.pronounce"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I do not know how to ___ this word.",
+      "options": [
+        "promise",
+        "pronounce",
+        "announce",
+        "produce"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: I do not know how to pronounce this word.",
+        "hi": "मुझे नहीं पता कि इस शब्द का उच्चारण कैसे करना है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.vs15",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.v.pronounce"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "do",
+        "of",
+        "town?",
+        "How",
+        "name",
+        "the",
+        "people",
+        "say",
+        "this"
+      ],
+      "answer": [
+        3,
+        0,
+        6,
+        7,
+        5,
+        4,
+        1,
+        8,
+        2
+      ],
+      "explain": {
+        "en": "Correct sentence: How do people say the name of this town?",
+        "hi": "लोग इस क़स्बे का नाम कैसे बोलते हैं?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.vs16",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.v.meaning"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"meaning\"."
+      },
+      "options": [
+        "easy to understand",
+        "a group of words with a special meaning",
+        "ask for the letters of a word",
+        "what a word or sentence says"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"meaning\" means what a word or sentence says.",
+        "hi": "\"meaning\" का मतलब है मतलब, अर्थ।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.vc17",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.v.meaning"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I do not understand the ___ of this sentence.",
+      "options": [
+        "meaning",
+        "meeting",
+        "method",
+        "mention"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: I do not understand the meaning of this sentence.",
+        "hi": "मुझे इस वाक्य का मतलब समझ नहीं आ रहा।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.vs18",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.v.meaning"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "in",
+        "two",
+        "The",
+        "meanings",
+        "story.",
+        "has",
+        "this",
+        "word",
+        "different"
+      ],
+      "answer": [
+        2,
+        7,
+        5,
+        1,
+        8,
+        3,
+        0,
+        6,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: The word has two different meanings in this story.",
+        "hi": "इस कहानी में इस शब्द के दो अलग मतलब हैं।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.vs19",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.v.misunderstanding"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"misunderstanding\"."
+      },
+      "options": [
+        "say you did not hear well",
+        "ask what a word or idea means",
+        "when people understand something differently",
+        "a case that shows what you mean"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"misunderstanding\" means when people understand something differently.",
+        "hi": "\"misunderstanding\" का मतलब है गलतफ़हमी।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "clarify.x.vc20",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.v.misunderstanding"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "There was a ___ about the meeting time.",
+      "options": [
+        "misunderstand",
+        "understandable",
+        "misunderstanding",
+        "understand"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: There was a misunderstanding about the meeting time.",
+        "hi": "मीटिंग के समय को लेकर गलतफ़हमी हो गई थी।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "clarify.x.vs21",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.v.misunderstanding"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "angry.",
+        "made",
+        "both",
+        "small",
+        "misunderstanding",
+        "them",
+        "A"
+      ],
+      "answer": [
+        6,
+        3,
+        4,
+        1,
+        5,
+        2,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: A small misunderstanding made them both angry.",
+        "hi": "एक छोटी-सी गलतफ़हमी से दोनों नाराज़ हो गए।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "clarify.x.vs22",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.v.explain"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"explain\"."
+      },
+      "options": [
+        "to make something clear",
+        "to say something briefly",
+        "ask someone to repeat",
+        "check what the other person wants to say"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"explain\" means to make something clear.",
+        "hi": "\"explain\" का मतलब है समझाना।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.vc23",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.v.explain"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Could you ___ this rule again, please?",
+      "options": [
+        "exchange",
+        "expect",
+        "export",
+        "explain"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: Could you explain this rule again, please?",
+        "hi": "क्या आप कृपया यह नियम फिर से समझा सकते हैं?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.vs24",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.v.explain"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "clear.",
+        "to",
+        "picture",
+        "The",
+        "teacher",
+        "make",
+        "a",
+        "drew",
+        "it"
+      ],
+      "answer": [
+        3,
+        4,
+        7,
+        6,
+        2,
+        1,
+        5,
+        8,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: The teacher drew a picture to make it clear.",
+        "hi": "टीचर ने उसे साफ़ करने के लिए एक चित्र बनाया।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.vs25",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.v.clear"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"clear\"."
+      },
+      "options": [
+        "explain your idea more clearly",
+        "easy to understand",
+        "to say it again in other words",
+        "ask someone to slow down"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"clear\" means easy to understand.",
+        "hi": "\"clear\" का मतलब है साफ़, स्पष्ट।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.vc26",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.v.clear"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Your instructions are very ___, thank you.",
+      "options": [
+        "clear",
+        "cloudy",
+        "closed",
+        "crowded"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: Your instructions are very clear, thank you.",
+        "hi": "आपके निर्देश बहुत साफ़ हैं, धन्यवाद।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.vs27",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.v.clear"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "a",
+        "not",
+        "story.",
+        "answer,",
+        "long",
+        "a",
+        "I",
+        "clear",
+        "want"
+      ],
+      "answer": [
+        6,
+        8,
+        0,
+        7,
+        3,
+        1,
+        5,
+        4,
+        2
+      ],
+      "explain": {
+        "en": "Correct sentence: I want a clear answer, not a long story.",
+        "hi": "मुझे साफ़ जवाब चाहिए, लंबी कहानी नहीं।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.vs28",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.v.example"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"example\"."
+      },
+      "options": [
+        "ask for the letters of a word",
+        "repeat what you heard to be sure",
+        "a case that shows what you mean",
+        "a group of words with a special meaning"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"example\" means a case that shows what you mean.",
+        "hi": "\"example\" का मतलब है उदाहरण।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.vc29",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.v.example"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Can you give me an ___ of a good answer?",
+      "options": [
+        "elbow",
+        "example",
+        "umbrella",
+        "ice"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: Can you give me an example of a good answer?",
+        "hi": "क्या आप मुझे अच्छे जवाब का एक उदाहरण दे सकते हैं?"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.vs30",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.v.example"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "you",
+        "ask",
+        "For",
+        "and",
+        "again.",
+        "can",
+        "say",
+        "example,",
+        "sorry"
+      ],
+      "answer": [
+        2,
+        7,
+        0,
+        5,
+        6,
+        8,
+        3,
+        1,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: For example, you can say sorry and ask again.",
+        "hi": "जैसे, आप माफ़ी माँगकर दोबारा पूछ सकते हैं।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.vs31",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.v.mention"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"mention\"."
+      },
+      "options": [
+        "to say something briefly",
+        "say you did not hear well",
+        "ask what a word or idea means",
+        "say the same idea in a simpler way"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"mention\" means to say something briefly.",
+        "hi": "\"mention\" का मतलब है ज़िक्र करना।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.vc32",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.v.mention"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "You did not ___ the price in your message.",
+      "options": [
+        "march",
+        "mention",
+        "mix",
+        "measure"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: You did not mention the price in your message.",
+        "hi": "आपने अपने संदेश में दाम का ज़िक्र नहीं किया।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.vs33",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.v.mention"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "that",
+        "She",
+        "the",
+        "Sunday.",
+        "on",
+        "closed",
+        "mentioned",
+        "office",
+        "is"
+      ],
+      "answer": [
+        1,
+        6,
+        0,
+        2,
+        7,
+        8,
+        5,
+        4,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: She mentioned that the office is closed on Sunday.",
+        "hi": "उसने बताया कि दफ़्तर रविवार को बंद रहता है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.vs34",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.v.rephrase"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"rephrase\"."
+      },
+      "options": [
+        "ask someone to repeat",
+        "check what the other person wants to say",
+        "say you do not fully understand",
+        "to say it again in other words"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"rephrase\" means to say it again in other words.",
+        "hi": "\"rephrase\" का मतलब है दूसरे शब्दों में कहना।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "clarify.x.vc35",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.v.rephrase"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Let me ___ my question so it is easier to answer.",
+      "options": [
+        "rephrase",
+        "rebuild",
+        "refuse",
+        "remove"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: Let me rephrase my question so it is easier to answer.",
+        "hi": "मैं अपना सवाल दूसरे शब्दों में कहता हूँ ताकि जवाब देना आसान हो।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "clarify.x.vs36",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.v.rephrase"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "you",
+        "in",
+        "it",
+        "Could",
+        "please?",
+        "words,",
+        "simpler",
+        "say"
+      ],
+      "answer": [
+        3,
+        0,
+        7,
+        2,
+        1,
+        6,
+        5,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: Could you say it in simpler words, please?",
+        "hi": "क्या आप इसे सरल शब्दों में कह सकते हैं?"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "clarify.x.vs37",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.v.idiom"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"idiom\"."
+      },
+      "options": [
+        "explain your idea more clearly",
+        "ask for a case that shows the idea",
+        "a group of words with a special meaning",
+        "ask someone to slow down"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"idiom\" means a group of words with a special meaning.",
+        "hi": "\"idiom\" का मतलब है मुहावरा।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.vc38",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.v.idiom"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "An ___ like piece of cake does not talk about real cake.",
+      "options": [
+        "idol",
+        "island",
+        "iron",
+        "idiom"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: An idiom like piece of cake does not talk about real cake.",
+        "hi": "पीस ऑफ़ केक जैसा मुहावरा असली केक के बारे में नहीं होता।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.vs39",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.v.idiom"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "a",
+        "a",
+        "one",
+        "habit.",
+        "is",
+        "fun",
+        "Learning",
+        "day",
+        "idiom"
+      ],
+      "answer": [
+        6,
+        2,
+        8,
+        1,
+        7,
+        4,
+        0,
+        5,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: Learning one idiom a day is a fun habit.",
+        "hi": "रोज़ एक मुहावरा सीखना मज़ेदार आदत है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.vs40",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.sorry_catch"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"Sorry, I didn't catch that\"."
+      },
+      "options": [
+        "say you did not hear well",
+        "ask for the letters of a word",
+        "repeat what you heard to be sure",
+        "something very easy to do"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"Sorry, I didn't catch that\" means say you did not hear well.",
+        "hi": "\"Sorry, I didn't catch that\" का मतलब है माफ़ कीजिए, मैं सुन नहीं पाया।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.vc41",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.sorry_catch"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The announcement was loud and fast. ___.",
+      "options": [
+        "Sorry, I didn't eat that",
+        "Sorry, I didn't buy that",
+        "Sorry, I didn't cook that",
+        "Sorry, I didn't catch that"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: The announcement was loud and fast. Sorry, I didn't catch that.",
+        "hi": "घोषणा तेज़ और जल्दी-जल्दी थी। माफ़ कीजिए, मैं सुन नहीं पाया।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.vs42",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.sorry_catch"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "was",
+        "that.",
+        "Sorry,",
+        "Which",
+        "catch",
+        "it?",
+        "didn't",
+        "I",
+        "platform"
+      ],
+      "answer": [
+        2,
+        7,
+        6,
+        4,
+        1,
+        3,
+        8,
+        0,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: Sorry, I didn't catch that. Which platform was it?",
+        "hi": "माफ़ कीजिए, मैं सुन नहीं पाया। कौन-सा प्लेटफ़ॉर्म था?"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.vs43",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.say_again"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"Could you say that again\"."
+      },
+      "options": [
+        "feeling a little ill",
+        "ask someone to repeat",
+        "ask what a word or idea means",
+        "say the same idea in a simpler way"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"Could you say that again\" means ask someone to repeat.",
+        "hi": "\"Could you say that again\" का मतलब है क्या आप फिर से बोल सकते हैं।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.vc44",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.say_again"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The platform number was unclear. ___?",
+      "options": [
+        "Could you say that again",
+        "Could you sell that again",
+        "Could you stay that again",
+        "Could you wash that again"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: The platform number was unclear. Could you say that again?",
+        "hi": "प्लेटफ़ॉर्म का नंबर साफ़ नहीं था। क्या आप फिर से बोल सकते हैं?"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.vs45",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.say_again"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "a",
+        "little",
+        "again",
+        "that",
+        "you",
+        "Could",
+        "slower?",
+        "say"
+      ],
+      "answer": [
+        5,
+        4,
+        7,
+        3,
+        2,
+        0,
+        1,
+        6
+      ],
+      "explain": {
+        "en": "Correct sentence: Could you say that again a little slower?",
+        "hi": "क्या आप इसे थोड़ा धीरे फिर से बोल सकते हैं?"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.vs46",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.speak_slowly"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"Could you speak more slowly\"."
+      },
+      "options": [
+        "say you do not fully understand",
+        "stop working for today",
+        "ask someone to slow down",
+        "check what the other person wants to say"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"Could you speak more slowly\" means ask someone to slow down.",
+        "hi": "\"Could you speak more slowly\" का मतलब है क्या आप थोड़ा धीरे बोल सकते हैं।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.vc47",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.speak_slowly"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "You are speaking very fast. ___, please?",
+      "options": [
+        "Could you speak most slowly",
+        "Could you speak more slowly",
+        "Could you speak more quickly",
+        "Could you speak more fastly"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: You are speaking very fast. Could you speak more slowly, please?",
+        "hi": "आप बहुत तेज़ बोल रहे हैं। क्या आप कृपया थोड़ा धीरे बोल सकते हैं?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.vs48",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.speak_slowly"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "is",
+        "more",
+        "my",
+        "slowly?",
+        "speak",
+        "you",
+        "language.",
+        "third",
+        "English",
+        "Could"
+      ],
+      "answer": [
+        9,
+        5,
+        4,
+        1,
+        3,
+        8,
+        0,
+        2,
+        7,
+        6
+      ],
+      "explain": {
+        "en": "Correct sentence: Could you speak more slowly? English is my third language.",
+        "hi": "क्या आप थोड़ा धीरे बोल सकते हैं? अंग्रेज़ी मेरी तीसरी भाषा है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.vs49",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.how_spell"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"How do you spell that\"."
+      },
+      "options": [
+        "explain your idea more clearly",
+        "ask for a case that shows the idea",
+        "start a friendly talk with new people",
+        "ask for the letters of a word"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"How do you spell that\" means ask for the letters of a word.",
+        "hi": "\"How do you spell that\" का मतलब है इसकी स्पेलिंग क्या है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.vc50",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.how_spell"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I do not know this name. ___?",
+      "options": [
+        "How do you spill that",
+        "How do you spell that",
+        "How do you smell that",
+        "How do you sell that"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: I do not know this name. How do you spell that?",
+        "hi": "मुझे यह नाम नहीं पता। इसकी स्पेलिंग क्या है?"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.vs51",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.how_spell"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "you",
+        "L",
+        "or",
+        "Is",
+        "do",
+        "spell",
+        "that?",
+        "two?",
+        "it",
+        "with",
+        "one",
+        "How"
+      ],
+      "answer": [
+        11,
+        4,
+        0,
+        5,
+        6,
+        3,
+        8,
+        9,
+        10,
+        1,
+        2,
+        7
+      ],
+      "explain": {
+        "en": "Correct sentence: How do you spell that? Is it with one L or two?",
+        "hi": "इसकी स्पेलिंग क्या है? एक L है या दो?"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.vs52",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.what_mean_by"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"What do you mean by\"."
+      },
+      "options": [
+        "repeat what you heard to be sure",
+        "something very easy to do",
+        "start studying hard",
+        "ask what a word or idea means"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"What do you mean by\" means ask what a word or idea means.",
+        "hi": "\"What do you mean by\" का मतलब है आपका ... से क्या मतलब है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.vc53",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.what_mean_by"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The manager said we should touch base. ___ touch base?",
+      "options": [
+        "What do you mean by",
+        "What do you meant by",
+        "What you mean by",
+        "What does you mean by"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: The manager said we should touch base. What do you mean by touch base?",
+        "hi": "मैनेजर ने कहा कि हमें संपर्क में रहना चाहिए। आपका \"touch base\" से क्या मतलब है?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.vs54",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.what_mean_by"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "by",
+        "mean",
+        "do",
+        "schedule?",
+        "you",
+        "flexible",
+        "What",
+        "a"
+      ],
+      "answer": [
+        6,
+        2,
+        4,
+        1,
+        0,
+        7,
+        5,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: What do you mean by a flexible schedule?",
+        "hi": "आपका लचीले शेड्यूल से क्या मतलब है?"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.vs55",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.do_you_mean"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"Do you mean\"."
+      },
+      "options": [
+        "feeling a little ill",
+        "agreeing and understanding the same thing",
+        "check what the other person wants to say",
+        "say the same idea in a simpler way"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"Do you mean\" means check what the other person wants to say.",
+        "hi": "\"Do you mean\" का मतलब है क्या आपका मतलब है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.vc56",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.do_you_mean"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "You said the office is near the bank. ___ the one on Station Road?",
+      "options": [
+        "Are you mean",
+        "Does you mean",
+        "Do you means",
+        "Do you mean"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: You said the office is near the bank. Do you mean the one on Station Road?",
+        "hi": "आपने कहा कि दफ़्तर बैंक के पास है। क्या आपका मतलब स्टेशन रोड वाले से है?"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.vs57",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.do_you_mean"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "tomorrow",
+        "or",
+        "mean",
+        "Do",
+        "tomorrow",
+        "evening?",
+        "morning",
+        "you"
+      ],
+      "answer": [
+        3,
+        7,
+        2,
+        4,
+        6,
+        1,
+        0,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: Do you mean tomorrow morning or tomorrow evening?",
+        "hi": "क्या आपका मतलब कल सुबह से है या कल शाम से?"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.vs58",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.what_i_mean"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"What I mean is\"."
+      },
+      "options": [
+        "to say or do again",
+        "explain your idea more clearly",
+        "say you do not fully understand",
+        "stop working for today"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"What I mean is\" means explain your idea more clearly.",
+        "hi": "\"What I mean is\" का मतलब है मेरा कहना यह है कि।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.vc59",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.what_i_mean"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I think the plan is risky. ___ we may not have enough money.",
+      "options": [
+        "What mean I is",
+        "What I am mean is",
+        "What I mean is",
+        "What I means is"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: I think the plan is risky. What I mean is we may not have enough money.",
+        "hi": "मुझे लगता है योजना जोखिम भरी है। मेरा कहना यह है कि हमारे पास पैसे कम पड़ सकते हैं।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.vs60",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.what_i_mean"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "come,",
+        "can",
+        "but",
+        "What",
+        "mean",
+        "only",
+        "after",
+        "I",
+        "is,",
+        "six.",
+        "I"
+      ],
+      "answer": [
+        3,
+        10,
+        4,
+        8,
+        7,
+        1,
+        0,
+        2,
+        5,
+        6,
+        9
+      ],
+      "explain": {
+        "en": "Correct sentence: What I mean is, I can come, but only after six.",
+        "hi": "मेरा कहना यह है कि मैं आ सकता हूँ, पर छह बजे के बाद।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.vs61",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.check_understood"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"Let me check I understood\"."
+      },
+      "options": [
+        "to say the letters of a word",
+        "repeat what you heard to be sure",
+        "ask for a case that shows the idea",
+        "start a friendly talk with new people"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"Let me check I understood\" means repeat what you heard to be sure.",
+        "hi": "\"Let me check I understood\" का मतलब है मैं पक्का कर लूँ कि मैं सही समझा।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "clarify.x.vc62",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.check_understood"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "___: the meeting is on Friday at ten, right?",
+      "options": [
+        "Let me check I understood",
+        "Let me checking I understood",
+        "Let me check I understanded",
+        "Let me checks I understood"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: Let me check I understood: the meeting is on Friday at ten, right?",
+        "hi": "मैं पक्का कर लूँ कि मैं सही समझा: मीटिंग शुक्रवार को दस बजे है, ठीक?"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "clarify.x.vs63",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.check_understood"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "two",
+        "I",
+        "photos",
+        "ID",
+        "my",
+        "and",
+        "me",
+        "understood.",
+        "check",
+        "bring",
+        "card.",
+        "I",
+        "Let"
+      ],
+      "answer": [
+        12,
+        6,
+        8,
+        1,
+        7,
+        11,
+        9,
+        0,
+        2,
+        5,
+        4,
+        3,
+        10
+      ],
+      "explain": {
+        "en": "Correct sentence: Let me check I understood. I bring two photos and my ID card.",
+        "hi": "मैं पक्का कर लूँ कि मैं सही समझा। मुझे दो फ़ोटो और पहचान पत्र लाना है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "clarify.x.vs64",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.in_other_words"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"In other words\"."
+      },
+      "options": [
+        "start studying hard",
+        "not sure what is happening",
+        "say the same idea in a simpler way",
+        "something very easy to do"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"In other words\" means say the same idea in a simpler way.",
+        "hi": "\"In other words\" का मतलब है दूसरे शब्दों में।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.vc65",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.in_other_words"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The offer is valid for seven days. ___, you must decide by Sunday.",
+      "options": [
+        "At other words",
+        "In other words",
+        "On other words",
+        "In another words"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: The offer is valid for seven days. In other words, you must decide by Sunday.",
+        "hi": "ऑफ़र सात दिन के लिए है। दूसरे शब्दों में, आपको रविवार तक फ़ैसला करना होगा।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.vs66",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.in_other_words"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "Mondays.",
+        "the",
+        "is",
+        "shop",
+        "words,",
+        "closed",
+        "on",
+        "In",
+        "other"
+      ],
+      "answer": [
+        7,
+        8,
+        4,
+        1,
+        3,
+        2,
+        5,
+        6,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: In other words, the shop is closed on Mondays.",
+        "hi": "दूसरे शब्दों में, दुकान सोमवार को बंद रहती है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.vs67",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.not_follow"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"I'm not sure I follow\"."
+      },
+      "options": [
+        "feeling a little ill",
+        "agreeing and understanding the same thing",
+        "at a low speed",
+        "say you do not fully understand"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"I'm not sure I follow\" means say you do not fully understand.",
+        "hi": "\"I'm not sure I follow\" का मतलब है मुझे पूरी तरह समझ नहीं आया।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "clarify.x.vc68",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.not_follow"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Sorry, ___. Could you explain the last step?",
+      "options": [
+        "I'm not sure I following",
+        "I'm not sure I am follow",
+        "I'm not sure I follow",
+        "I'm not sure I fellow"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: Sorry, I'm not sure I follow. Could you explain the last step?",
+        "hi": "माफ़ कीजिए, मुझे पूरी तरह समझ नहीं आया। क्या आप आख़िरी चरण समझा सकते हैं?"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "clarify.x.vs69",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.not_follow"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "but",
+        "to",
+        "follow,",
+        "I",
+        "I'm",
+        "not",
+        "understand.",
+        "I",
+        "sure",
+        "want"
+      ],
+      "answer": [
+        4,
+        5,
+        8,
+        7,
+        2,
+        0,
+        3,
+        9,
+        1,
+        6
+      ],
+      "explain": {
+        "en": "Correct sentence: I'm not sure I follow, but I want to understand.",
+        "hi": "मुझे पूरी तरह समझ नहीं आया, पर मैं समझना चाहता हूँ।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "clarify.x.vs70",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.give_example"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"Could you give me an example\"."
+      },
+      "options": [
+        "stop working for today",
+        "to say or do again",
+        "to say a word in a certain way",
+        "ask for a case that shows the idea"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"Could you give me an example\" means ask for a case that shows the idea.",
+        "hi": "\"Could you give me an example\" का मतलब है क्या आप कोई उदाहरण दे सकते हैं।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "clarify.x.vc71",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.give_example"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I do not understand the rule. ___?",
+      "options": [
+        "Could you give me an example",
+        "Could you give me a exemple",
+        "Could you give me an examples",
+        "Could you gave me an example"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: I do not understand the rule. Could you give me an example?",
+        "hi": "मुझे नियम समझ नहीं आया। क्या आप कोई उदाहरण दे सकते हैं?"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "clarify.x.vs72",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.give_example"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "of",
+        "Could",
+        "polite",
+        "give",
+        "email?",
+        "you",
+        "example",
+        "an",
+        "me",
+        "a"
+      ],
+      "answer": [
+        1,
+        5,
+        3,
+        8,
+        7,
+        6,
+        0,
+        9,
+        2,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: Could you give me an example of a polite email?",
+        "hi": "क्या आप किसी विनम्र ईमेल का उदाहरण दे सकते हैं?"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "clarify.x.vs73",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.piece_of_cake"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"a piece of cake\"."
+      },
+      "options": [
+        "to say the letters of a word",
+        "what a word or sentence says",
+        "something very easy to do",
+        "start a friendly talk with new people"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"a piece of cake\" means something very easy to do.",
+        "hi": "\"a piece of cake\" का मतलब है बहुत आसान काम (मुहावरा)।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.vc74",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.piece_of_cake"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The English test was ___ for her.",
+      "options": [
+        "a cup of rain",
+        "a bag of cake",
+        "a road of cake",
+        "a piece of cake"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: The English test was a piece of cake for her.",
+        "hi": "अंग्रेज़ी का टेस्ट उसके लिए बहुत आसान था।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.vs75",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.piece_of_cake"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "form;",
+        "a",
+        "is",
+        "piece",
+        "it",
+        "cake.",
+        "worry",
+        "about",
+        "Don't",
+        "the",
+        "of"
+      ],
+      "answer": [
+        8,
+        6,
+        7,
+        9,
+        0,
+        4,
+        2,
+        1,
+        3,
+        10,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: Don't worry about the form; it is a piece of cake.",
+        "hi": "फ़ॉर्म की चिंता मत कीजिए; यह बहुत आसान है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.vs76",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.under_weather"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"under the weather\"."
+      },
+      "options": [
+        "when people understand something differently",
+        "feeling a little ill",
+        "start studying hard",
+        "not sure what is happening"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"under the weather\" means feeling a little ill.",
+        "hi": "\"under the weather\" का मतलब है तबीयत थोड़ी ख़राब।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.vc77",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.under_weather"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "I am feeling a bit ___, so I will stay home today.",
+      "options": [
+        "under the sun",
+        "inside the weather",
+        "under the weather",
+        "over the weather"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: I am feeling a bit under the weather, so I will stay home today.",
+        "hi": "मेरी तबीयत थोड़ी ख़राब है, इसलिए मैं आज घर पर रहूँगा।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.vs78",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.under_weather"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "weather,",
+        "class.",
+        "the",
+        "so",
+        "she",
+        "miss",
+        "the",
+        "will",
+        "Priya",
+        "is",
+        "under"
+      ],
+      "answer": [
+        8,
+        9,
+        10,
+        6,
+        0,
+        3,
+        4,
+        7,
+        5,
+        2,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: Priya is under the weather, so she will miss the class.",
+        "hi": "प्रिया की तबीयत ख़राब है, इसलिए वह क्लास में नहीं आएगी।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.vs79",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.call_it_day"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"call it a day\"."
+      },
+      "options": [
+        "stop working for today",
+        "agreeing and understanding the same thing",
+        "at a low speed",
+        "to make something clear"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"call it a day\" means stop working for today.",
+        "hi": "\"call it a day\" का मतलब है आज के लिए काम बंद करना।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.vc80",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.call_it_day"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "We have worked since morning, so let us ___.",
+      "options": [
+        "call it a day",
+        "make it a day",
+        "call it the day",
+        "shout it a day"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Full sentence: We have worked since morning, so let us call it a day.",
+        "hi": "हम सुबह से काम कर रहे हैं, तो आज के लिए बस करते हैं।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.vs81",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.call_it_day"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "so",
+        "rain",
+        "to",
+        "the",
+        "decided",
+        "a",
+        "workers",
+        "The",
+        "heavy,",
+        "got",
+        "it",
+        "call",
+        "day."
+      ],
+      "answer": [
+        7,
+        1,
+        9,
+        8,
+        0,
+        3,
+        6,
+        4,
+        2,
+        11,
+        10,
+        5,
+        12
+      ],
+      "explain": {
+        "en": "Correct sentence: The rain got heavy, so the workers decided to call it a day.",
+        "hi": "बारिश तेज़ हो गई, इसलिए मज़दूरों ने काम बंद करने का फ़ैसला किया।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.vs82",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.break_ice"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"break the ice\"."
+      },
+      "options": [
+        "to say a word in a certain way",
+        "easy to understand",
+        "start a friendly talk with new people",
+        "to say or do again"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"break the ice\" means start a friendly talk with new people.",
+        "hi": "\"break the ice\" का मतलब है बातचीत की शुरुआत करना।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "clarify.x.vc83",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.break_ice"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "At the party, a joke about the rain helped us ___.",
+      "options": [
+        "break the cold",
+        "break the ice",
+        "break the wall",
+        "break the water"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Full sentence: At the party, a joke about the rain helped us break the ice.",
+        "hi": "पार्टी में बारिश के बारे में एक मज़ाक से बातचीत शुरू हो गई।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "clarify.x.vs84",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.break_ice"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "break",
+        "meeting.",
+        "chai",
+        "ice",
+        "of",
+        "the",
+        "first",
+        "A",
+        "cup",
+        "can",
+        "at",
+        "a"
+      ],
+      "answer": [
+        7,
+        8,
+        4,
+        2,
+        9,
+        0,
+        5,
+        3,
+        10,
+        11,
+        6,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: A cup of chai can break the ice at a first meeting.",
+        "hi": "पहली मुलाक़ात में एक कप चाय बातचीत शुरू करवा देती है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "clarify.x.vs85",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.hit_books"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"hit the books\"."
+      },
+      "options": [
+        "to say the letters of a word",
+        "what a word or sentence says",
+        "a case that shows what you mean",
+        "start studying hard"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"hit the books\" means start studying hard.",
+        "hi": "\"hit the books\" का मतलब है पूरे मन से पढ़ाई में लग जाना।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "clarify.x.vc86",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.hit_books"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "The exam is next week, so I must ___ tonight.",
+      "options": [
+        "hit the wall",
+        "hit the post",
+        "hit the books",
+        "hit the shop"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Full sentence: The exam is next week, so I must hit the books tonight.",
+        "hi": "परीक्षा अगले हफ़्ते है, इसलिए मुझे आज रात से पढ़ाई में जुट जाना होगा।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "clarify.x.vs87",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.hit_books"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "the",
+        "books",
+        "the",
+        "students",
+        "hit",
+        "holidays,",
+        "After",
+        "all",
+        "again."
+      ],
+      "answer": [
+        6,
+        2,
+        5,
+        7,
+        3,
+        4,
+        0,
+        1,
+        8
+      ],
+      "explain": {
+        "en": "Correct sentence: After the holidays, all students hit the books again.",
+        "hi": "छुट्टियों के बाद सभी छात्र फिर पढ़ाई में लग गए।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "clarify.x.vs88",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.same_page"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"on the same page\"."
+      },
+      "options": [
+        "agreeing and understanding the same thing",
+        "not sure what is happening",
+        "when people understand something differently",
+        "to say something briefly"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"on the same page\" means agreeing and understanding the same thing.",
+        "hi": "\"on the same page\" का मतलब है एक ही बात पर सहमत होना।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "clarify.x.vc89",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.same_page"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits."
+      },
+      "stem": "Before we start, let us make sure we are ___.",
+      "options": [
+        "on the same paper",
+        "in the same page",
+        "at the same page",
+        "on the same page"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Full sentence: Before we start, let us make sure we are on the same page.",
+        "hi": "शुरू करने से पहले पक्का कर लें कि हम सब एक ही बात समझ रहे हैं।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "clarify.x.vs90",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "clarify.ph.same_page"
+      ],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "on",
+        "finally",
+        "The",
+        "team",
+        "page",
+        "same",
+        "the",
+        "is",
+        "about",
+        "the",
+        "deadline."
+      ],
+      "answer": [
+        2,
+        3,
+        7,
+        1,
+        0,
+        6,
+        5,
+        4,
+        8,
+        9,
+        10
+      ],
+      "explain": {
+        "en": "Correct sentence: The team is finally on the same page about the deadline.",
+        "hi": "टीम आख़िरकार समय-सीमा पर एकमत हो गई है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "clarify.x.gs1",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "Could you ___ that again?",
+      "options": [
+        "saying",
+        "said",
+        "say"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "After \"Could you\" use a plain verb.",
+        "hi": "\"Could you\" के बाद सादी क्रिया आती है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.gs2",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "How do you ___ your name?",
+      "options": [
+        "spelling",
+        "spells",
+        "spell"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "After \"do you\" use a plain verb.",
+        "hi": "\"do you\" के बाद सादी क्रिया आती है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.gs3",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "What do you ___ by that word?",
+      "options": [
+        "mean",
+        "means",
+        "meaning"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "After \"do you\" use a plain verb: mean.",
+        "hi": "\"do you\" के बाद सादी क्रिया: mean।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.gs4",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "Sorry, I ___ catch that.",
+      "options": [
+        "didn't to",
+        "not",
+        "didn't"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Use \"didn't\" for something that happened.",
+        "hi": "बीती बात के लिए \"didn't\" लगाइए।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.gs5",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "Do you ___ the blue one?",
+      "options": [
+        "mean",
+        "means",
+        "meant"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "After \"Do you\" use a plain verb.",
+        "hi": "\"Do you\" के बाद सादी क्रिया आती है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.gs6",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "Could you speak more ___?",
+      "options": [
+        "slowly",
+        "slowing",
+        "slowed"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use the adverb \"slowly\" after a verb.",
+        "hi": "क्रिया के बाद क्रिया-विशेषण \"slowly\" लगता है।"
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.gc7",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "You ___ the meeting is at ten, right?",
+      "options": [
+        "told",
+        "spoke",
+        "said"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"Said\" can be followed by a sentence.",
+        "hi": "\"said\" के बाद सीधे वाक्य आ सकता है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.gc8",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "You ___ me the room number is twelve.",
+      "options": [
+        "spoke",
+        "told",
+        "said"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"Told\" needs a person after it: told me.",
+        "hi": "\"told\" के बाद व्यक्ति आता है: told me।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.gc9",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "Sorry, I'm not sure I ___.",
+      "options": [
+        "following",
+        "to follow",
+        "follow"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "After \"I\" use a plain verb.",
+        "hi": "\"I\" के बाद सादी क्रिया आती है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.gc10",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "of",
+        "me",
+        "Could",
+        "you",
+        "an",
+        "example",
+        "that?",
+        "give"
+      ],
+      "answer": [
+        2,
+        3,
+        7,
+        1,
+        4,
+        5,
+        0,
+        6
+      ],
+      "explain": {
+        "en": "Could you + verb + me + an example.",
+        "hi": "Could you + क्रिया + me + an example।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.gc11",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "In other words, you ___ decide by Sunday.",
+      "options": [
+        "must",
+        "must to",
+        "musts"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"Must\" is followed by a plain verb.",
+        "hi": "\"Must\" के बाद सादी क्रिया आती है।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.gc12",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "step?",
+        "mean",
+        "by",
+        "the",
+        "do",
+        "you",
+        "What",
+        "second"
+      ],
+      "answer": [
+        6,
+        4,
+        5,
+        1,
+        2,
+        3,
+        7,
+        0
+      ],
+      "explain": {
+        "en": "What do you mean by + noun phrase.",
+        "hi": "What do you mean by + संज्ञा।"
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.gs13",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "you",
+        "by",
+        "report",
+        "the",
+        "I",
+        "me",
+        "understood:",
+        "Let",
+        "check",
+        "want",
+        "Friday."
+      ],
+      "answer": [
+        7,
+        5,
+        8,
+        4,
+        6,
+        0,
+        9,
+        3,
+        2,
+        1,
+        10
+      ],
+      "explain": {
+        "en": "Let me check I understood + the details.",
+        "hi": "Let me check I understood + ब्योरा।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "clarify.x.gs14",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "I am sorry, I ___ not hear the last sentence.",
+      "options": [
+        "could",
+        "will",
+        "shall"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"Could not hear\" talks about the past.",
+        "hi": "\"Could not hear\" बीती बात बताता है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "clarify.x.gs15",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "She told me that she ___ the file the day before.",
+      "options": [
+        "sends",
+        "will send",
+        "had sent"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "For something earlier than the story time use the past perfect.",
+        "hi": "कहानी के समय से पहले हुई बात के लिए past perfect लगता है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "clarify.x.gs16",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "you",
+        "is",
+        "said",
+        "that",
+        "I",
+        "think",
+        "the",
+        "meeting",
+        "Friday.",
+        "on"
+      ],
+      "answer": [
+        4,
+        5,
+        0,
+        2,
+        3,
+        6,
+        7,
+        1,
+        9,
+        8
+      ],
+      "explain": {
+        "en": "I think you said that + clause.",
+        "hi": "I think you said that + वाक्य।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "clarify.x.gs17",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word or phrase."
+      },
+      "stem": "Sorry, could you ___ that in simpler words?",
+      "options": [
+        "rephrase",
+        "rephrasing",
+        "to rephrase"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "After \"could you\" use a plain verb.",
+        "hi": "\"could you\" के बाद सादी क्रिया आती है।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "clarify.x.gs18",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order."
+      },
+      "tokens": [
+        "you",
+        "saying",
+        "that",
+        "should",
+        "we",
+        "Monday?",
+        "So",
+        "until",
+        "are",
+        "wait"
+      ],
+      "answer": [
+        6,
+        0,
+        8,
+        1,
+        2,
+        4,
+        3,
+        9,
+        7,
+        5
+      ],
+      "explain": {
+        "en": "So you are saying that + clause.",
+        "hi": "So you are saying that + वाक्य।"
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "clarify.x.ls1",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Which platform is the train on?"
+      },
+      "target": "The Pune train is on platform four.",
+      "options": [
+        "Fourteen",
+        "Four",
+        "Two"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"The Pune train is on platform four.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.ls2",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What does the speaker do?"
+      },
+      "target": "My name is Kulkarni, K U L K A R N I.",
+      "options": [
+        "Orders food",
+        "Spells his name",
+        "Asks the way"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"My name is Kulkarni, K U L K A R N I.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.ls3",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What does the speaker want?"
+      },
+      "target": "Sorry, could you say that again more slowly?",
+      "options": [
+        "The words said again, slowly",
+        "A cup of tea",
+        "A new seat"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"Sorry, could you say that again more slowly?\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.ls4",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "How was the work?"
+      },
+      "target": "It is a piece of cake. I finished in ten minutes.",
+      "options": [
+        "Very long",
+        "Very easy",
+        "Very difficult"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"It is a piece of cake. I finished in ten minutes.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.ls5",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "How does the speaker feel?"
+      },
+      "target": "I am feeling a bit under the weather today.",
+      "options": [
+        "A little ill",
+        "Very happy",
+        "Very hungry"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"I am feeling a bit under the weather today.\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.ls6",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What is the speaker checking?"
+      },
+      "target": "Do you mean the shop near the bus stand?",
+      "options": [
+        "Which shop",
+        "What time",
+        "How much"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"Do you mean the shop near the bus stand?\""
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.lc7",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What is the speaker unsure about?"
+      },
+      "target": "I'm sorry, I didn't catch the date. Is the meeting on the fifteenth or the fiftieth?",
+      "options": [
+        "The speaker's name",
+        "The date",
+        "The place"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"I'm sorry, I didn't catch the date. Is the meeting on the fifteenth or the fiftieth?\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.lc8",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "When can you come?"
+      },
+      "target": "The office is closed on Sunday. In other words, you must come on Saturday or Monday.",
+      "options": [
+        "Saturday or Monday",
+        "Only Sunday",
+        "Every day"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"The office is closed on Sunday. In other words, you must come on Saturday or Monday.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.lc9",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What does the team need?"
+      },
+      "target": "What I mean is we need more time, not more money.",
+      "options": [
+        "More money",
+        "More people",
+        "More time"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"What I mean is we need more time, not more money.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.lc10",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "When will he collect the copies?"
+      },
+      "target": "Let me check I understood. You want two copies, and you will collect them at five.",
+      "options": [
+        "Tomorrow",
+        "At five",
+        "At two"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"Let me check I understood. You want two copies, and you will collect them at five.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.lc11",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What do they decide?"
+      },
+      "target": "We have been working since morning, so let us call it a day.",
+      "options": [
+        "To start a new project",
+        "To work all night",
+        "To stop work for today"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"We have been working since morning, so let us call it a day.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.lc12",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Where is the class now?"
+      },
+      "target": "He told me that the class had moved to room fourteen.",
+      "options": [
+        "Room 4",
+        "Room 40",
+        "Room 14"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"He told me that the class had moved to room fourteen.\""
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.ls13",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What is confusing the speaker?"
+      },
+      "target": "I'm not sure I follow. You said the form is free, but then you mentioned a fee of fifty rupees.",
+      "options": [
+        "The form is too long.",
+        "The office is closed.",
+        "The form is free but has a fee."
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"I'm not sure I follow. You said the form is free, but then you mentioned a fee of fifty rupees.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "clarify.x.ls14",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Why did she make a joke?"
+      },
+      "target": "At the first meeting, she made a joke about the traffic to break the ice.",
+      "options": [
+        "To end the meeting",
+        "To complain about traffic",
+        "To start a friendly talk"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The speaker says: \"At the first meeting, she made a joke about the traffic to break the ice.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "clarify.x.ls15",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What will the speaker do this weekend?"
+      },
+      "target": "The exam is on Monday, so I will hit the books all weekend and skip the movie.",
+      "options": [
+        "Study hard",
+        "Watch a movie",
+        "Travel"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"The exam is on Monday, so I will hit the books all weekend and skip the movie.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "clarify.x.ls16",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What did the speaker mean?"
+      },
+      "target": "Sorry, there was a misunderstanding. I meant the nine o'clock train, not the nine o'clock bus.",
+      "options": [
+        "The nine o'clock train",
+        "The nine o'clock bus",
+        "The ten o'clock train"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says: \"Sorry, there was a misunderstanding. I meant the nine o'clock train, not the nine o'clock bus.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "clarify.x.ls17",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Why will he rephrase the task?"
+      },
+      "target": "Before we start, let me rephrase the task so everyone is on the same page.",
+      "options": [
+        "To change the date",
+        "So everyone understands it the same way",
+        "To make it longer"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"Before we start, let me rephrase the task so everyone is on the same page.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "clarify.x.ls18",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What happened?"
+      },
+      "target": "She said that she would call back, but she had not called by evening.",
+      "options": [
+        "She came to the office.",
+        "She did not call back.",
+        "She called early."
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The speaker says: \"She said that she would call back, but she had not called by evening.\""
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "clarify.x.ps1",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Sorry, I didn't catch that.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.ps2",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Could you say that again?",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.ps3",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "How do you spell that?",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.ps4",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Could you speak more slowly?",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.ps5",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Do you mean this one?",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.ps6",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "It was a piece of cake.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 1
+    },
+    {
+      "id": "clarify.x.pc7",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "What do you mean by a flexible schedule?",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.pc8",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Let me check I understood: the meeting is on Friday.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.pc9",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "In other words, you must decide by Sunday.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.pc10",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Could you give me an example of that, please?",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.pc11",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "I am feeling a bit under the weather today.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.pc12",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "What I mean is, I can come after six.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 2
+    },
+    {
+      "id": "clarify.x.ps13",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "I'm sorry, I'm not sure I follow. Could you explain the last step again?",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "clarify.x.ps14",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "You said the form was free, but I think you mentioned a fee.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "clarify.x.ps15",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "There was a misunderstanding, so let us make sure we are on the same page.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "clarify.x.ps16",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "The exam is next week, so I will hit the books every evening.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "clarify.x.ps17",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "Could you rephrase that in simpler words, because I am a little confused?",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    },
+    {
+      "id": "clarify.x.ps18",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Listen, then say this sentence clearly."
+      },
+      "target": "We have worked since morning, so let us call it a day and have some chai.",
+      "explain": {
+        "en": "Say each word clearly at a steady speed. Clear is better than fast."
+      },
+      "difficulty": 3
+    }
+  ]
+}

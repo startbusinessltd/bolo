@@ -5,11 +5,11 @@
 import { CloudDownload, CloudOff, Square, Trash2, WifiOff } from 'lucide-react';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { Bar } from '@/components/ui';
-import { useT } from '@/lib/i18n';
+import { fmtNum, useT } from '@/lib/i18n';
 import { cancelOffline, estimateBytes, offlineState, offlineSubscribe, OFFLINE_LESSONS, refreshOffline, removeOffline, saveOffline } from '@/lib/offline';
 import { haptic } from '@/lib/store';
 
-const mb = (bytes: number) => Math.max(0.1, Math.round(bytes / 1024 / 102.4) / 10).toLocaleString();
+const mb = (lang: string, bytes: number) => fmtNum(lang, Math.max(0.1, Math.round(bytes / 1024 / 102.4) / 10));
 
 /** true while the phone says it has no connection */
 function useOnline() {
@@ -52,7 +52,7 @@ export default function OfflineCard() {
           <div className="flex-1 min-w-0">
             <div className="font-display font-extrabold text-[17px] leading-tight">{st.saved && !st.running ? t('offline.saved') : t('offline.title')}</div>
             <div className="text-[14px] text-muted leading-snug min-h-[20px]" data-offline-size={st.saved ? st.saved.bytes : size ?? 0}>
-              {st.saved && !st.running ? t('offline.savedSub', { n: st.saved.lessons.length || OFFLINE_LESSONS.length, mb: mb(st.saved.bytes) }) : size !== null ? t('offline.sub', { mb: mb(size) }) : ''}
+              {st.saved && !st.running ? t('offline.savedSub', { n: st.saved.lessons.length || OFFLINE_LESSONS.length, mb: mb(t.lang, st.saved.bytes) }) : size !== null ? t('offline.sub', { mb: mb(t.lang, size) }) : ''}
             </div>
           </div>
         </div>

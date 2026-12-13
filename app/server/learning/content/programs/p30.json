@@ -1,0 +1,195 @@
+{
+  "schema": "bolo.program/1",
+  "version": 1,
+  "code": "p30",
+  "durationDays": 30,
+  "label": {
+    "en": "30-Day Balanced Learning",
+    "hi": "30 दिन संतुलित सीखना"
+  },
+  "badge": "RECOMMENDED",
+  "goalText": {
+    "en": "Basic speaking and understanding for everyday life."
+  },
+  "dailyMinutes": {
+    "min": 30,
+    "target": 40,
+    "max": 45
+  },
+  "phases": [
+    {
+      "key": "wk1",
+      "label": {
+        "en": "Foundation"
+      },
+      "days": [
+        1,
+        7
+      ]
+    },
+    {
+      "key": "wk2",
+      "label": {
+        "en": "Everyday life"
+      },
+      "days": [
+        8,
+        14
+      ]
+    },
+    {
+      "key": "wk3",
+      "label": {
+        "en": "Listening and real situations"
+      },
+      "days": [
+        15,
+        21
+      ]
+    },
+    {
+      "key": "wk4",
+      "label": {
+        "en": "Speaking confidence"
+      },
+      "days": [
+        22,
+        30
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "key": "warmup",
+      "min": 5,
+      "minMin": 3,
+      "ai": false,
+      "priority": 3
+    },
+    {
+      "key": "vocab",
+      "min": 6,
+      "minMin": 2,
+      "ai": false,
+      "priority": 5
+    },
+    {
+      "key": "speaking",
+      "min": 10,
+      "minMin": 5,
+      "ai": true,
+      "priority": 1
+    },
+    {
+      "key": "listening",
+      "min": 7,
+      "minMin": 3,
+      "ai": false,
+      "priority": 4
+    },
+    {
+      "key": "roleplay",
+      "min": 8,
+      "minMin": 4,
+      "ai": true,
+      "priority": 2
+    },
+    {
+      "key": "wrapup",
+      "min": 4,
+      "minMin": 2,
+      "ai": false,
+      "priority": 6
+    }
+  ],
+  "extension": null,
+  "requiredBlocks": [
+    "speaking",
+    "roleplay"
+  ],
+  "newItemsCap": 10,
+  "exposureExtra": 4,
+  "revision": {
+    "ladderDays": [
+      1,
+      3,
+      6
+    ],
+    "warmupItems": 8,
+    "afterMissed": {
+      "recapMinutes": [
+        5,
+        10
+      ]
+    }
+  },
+  "targets": {
+    "checkpoint": {
+      "speaking": 65,
+      "listening": 65
+    },
+    "listening_check": {
+      "listening": 65
+    },
+    "final": {
+      "speaking": 65,
+      "listening": 65
+    }
+  },
+  "gating": "soft",
+  "milestones": [
+    {
+      "key": "cp1",
+      "day": 6,
+      "kind": "checkpoint",
+      "target": "checkpoint"
+    },
+    {
+      "key": "cp2",
+      "day": 13,
+      "kind": "checkpoint",
+      "target": "checkpoint"
+    },
+    {
+      "key": "lc1",
+      "day": 17,
+      "kind": "listening_check",
+      "target": "listening_check"
+    },
+    {
+      "key": "cp3",
+      "day": 20,
+      "kind": "checkpoint",
+      "target": "checkpoint"
+    },
+    {
+      "key": "repair",
+      "day": 28,
+      "kind": "repair"
+    },
+    {
+      "key": "final",
+      "day": 30,
+      "kind": "final",
+      "target": "final"
+    }
+  ],
+  "weeklyReviewDays": [
+    7,
+    14,
+    21
+  ],
+  "catchup": {
+    "optionA": true,
+    "optionB": "absorb",
+    "absorbCapacity": 3,
+    "dayAbsorbs": 28,
+    "lighterMinutes": null,
+    "compressMax": null
+  },
+  "finalUnlock": {
+    "minDoneShare": 0.75,
+    "gatesRequired": "attempted"
+  },
+  "maxDaysPerIstDay": 1
+}

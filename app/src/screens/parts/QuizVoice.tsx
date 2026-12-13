@@ -12,6 +12,7 @@ import { ensureMic, listenOnce, speak, stopListening, stopSpeaking } from '@/lib
 import type { QuizItem } from '@/lib/quizbank';
 import { FeedbackBar, MicButton, RoundShell, ToneButton, WhyBox, normWords, scoreSpeech, type RoundProps } from './QuizKit';
 import { useT } from '@/lib/i18n';
+import { useLangName } from '@/lib/dataText';
 
 type Of<K extends QuizItem['kind']> = Extract<QuizItem, { kind: K }>;
 export const SAY_PASS = 70;
@@ -148,6 +149,7 @@ export function SpeakRound({ item, seconds, difficulty, langName, explainName, l
   item: Of<'speak'>; seconds: number; difficulty: Difficulty; langName: string; explainName: string; level: string; round: number; rounds: number;
 }) {
   const t = useT();
+  const ln = useLangName();
   const [phase, setPhase] = useState<SpeakPhase>('idle');
   const [problem, setProblem] = useState<null | 'denied' | 'silent' | 'stt'>(null);
   const [left, setLeft] = useState(seconds);
@@ -224,7 +226,7 @@ export function SpeakRound({ item, seconds, difficulty, langName, explainName, l
       )}
       <div className="glass rounded-2xl border-2 p-5">
         <p className="font-display font-extrabold text-[21px] leading-snug tracking-tight">{item.prompt}</p>
-        {phase === 'idle' && <p className="text-[13px] text-muted mt-2">{t('quiz.speakFor', { lang: langName, n: seconds })}</p>}
+        {phase === 'idle' && <p className="text-[13px] text-muted mt-2">{t('quiz.speakFor', { lang: ln(lang), n: seconds })}</p>}
       </div>
 
       {phase === 'recording' && (

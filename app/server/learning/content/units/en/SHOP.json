@@ -1,0 +1,4774 @@
+{
+  "schema": "bolo.unit/1",
+  "version": 1,
+  "lang": "en",
+  "code": "SHOP",
+  "status": "draft",
+  "levelBand": "A2",
+  "title": {
+    "en": "Shopping, money and prices",
+    "hi": "खरीदारी, पैसे और दाम"
+  },
+  "canDo": {
+    "en": "I can ask for prices, size and colour, compare two things, bargain politely, and pay in a shop.",
+    "hi": "मैं दाम, साइज़ और रंग पूछ सकता/सकती हूँ, दो चीज़ों की तुलना कर सकता/सकती हूँ, विनम्रता से मोलभाव कर सकता/सकती हूँ और दुकान पर भुगतान कर सकता/सकती हूँ।"
+  },
+  "sets": [
+    {
+      "key": "core",
+      "title": {
+        "en": "Shopping, prices and paying",
+        "hi": "खरीदारी, दाम और भुगतान"
+      },
+      "itemIds": [
+        "shop.v.price",
+        "shop.v.cheap",
+        "shop.v.expensive",
+        "shop.v.size",
+        "shop.v.colour",
+        "shop.v.discount",
+        "shop.v.change",
+        "shop.v.cash",
+        "shop.v.card",
+        "shop.v.receipt",
+        "shop.v.shopkeeper",
+        "shop.v.pay",
+        "shop.v.buy",
+        "shop.v.bargain",
+        "shop.v.cheaper",
+        "shop.v.thousand",
+        "shop.v.bag",
+        "shop.v.hundred",
+        "shop.ph.how_much_this",
+        "shop.ph.how_much_these",
+        "shop.ph.its_rupees",
+        "shop.ph.smaller_size",
+        "shop.ph.in_blue",
+        "shop.ph.ill_take_it",
+        "shop.ph.pay_by_card",
+        "shop.ph.cash_or_card",
+        "shop.ph.give_discount",
+        "shop.ph.too_expensive",
+        "shop.ph.have_change",
+        "shop.ph.just_looking",
+        "shop.ph.try_on"
+      ],
+      "patternIds": [
+        "shop.p.how_much_many",
+        "shop.p.this_these",
+        "shop.p.comparison",
+        "shop.p.prices"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "shop.v.price",
+      "type": "word",
+      "text": "price",
+      "pos": "noun",
+      "gloss": "how much something costs",
+      "meanings": {
+        "hi": "कीमत, दाम"
+      },
+      "examples": [
+        {
+          "text": "What is the price of this shirt?",
+          "meanings": {
+            "hi": "इस शर्ट का दाम क्या है?"
+          }
+        },
+        {
+          "text": "The price of tomatoes is high this week.",
+          "meanings": {
+            "hi": "इस हफ़्ते टमाटर का दाम ज़्यादा है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "shop.v.cheap",
+      "type": "word",
+      "text": "cheap",
+      "pos": "adjective",
+      "gloss": "not costing much money",
+      "meanings": {
+        "hi": "सस्ता"
+      },
+      "examples": [
+        {
+          "text": "These slippers are cheap, only eighty rupees.",
+          "meanings": {
+            "hi": "ये चप्पलें सस्ती हैं, सिर्फ़ अस्सी रुपये की।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "shop.v.expensive",
+      "type": "word",
+      "text": "expensive",
+      "pos": "adjective",
+      "gloss": "costing a lot of money",
+      "meanings": {
+        "hi": "महँगा"
+      },
+      "examples": [
+        {
+          "text": "That phone is too expensive for me.",
+          "meanings": {
+            "hi": "वह फ़ोन मेरे लिए बहुत महँगा है।"
+          }
+        },
+        {
+          "text": "Mangoes are expensive in the early season.",
+          "meanings": {
+            "hi": "शुरू के मौसम में आम महँगे होते हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "shop.v.size",
+      "type": "word",
+      "text": "size",
+      "pos": "noun",
+      "gloss": "how big or small something is",
+      "meanings": {
+        "hi": "साइज़, नाप"
+      },
+      "examples": [
+        {
+          "text": "What size do you wear?",
+          "meanings": {
+            "hi": "आप किस साइज़ के कपड़े पहनते हैं?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "shop.v.colour",
+      "type": "word",
+      "text": "colour",
+      "pos": "noun",
+      "gloss": "red, blue, green and so on",
+      "meanings": {
+        "hi": "रंग"
+      },
+      "examples": [
+        {
+          "text": "Do you have a different colour?",
+          "meanings": {
+            "hi": "क्या आपके पास कोई दूसरा रंग है?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "shop.v.discount",
+      "type": "word",
+      "text": "discount",
+      "pos": "noun",
+      "gloss": "a lower price than usual",
+      "meanings": {
+        "hi": "छूट, डिस्काउंट"
+      },
+      "examples": [
+        {
+          "text": "Is there any discount on two shirts?",
+          "meanings": {
+            "hi": "क्या दो शर्ट लेने पर कोई छूट है?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "shop.v.change",
+      "type": "word",
+      "text": "change",
+      "pos": "noun",
+      "gloss": "money the shopkeeper gives back to you",
+      "meanings": {
+        "hi": "बाकी पैसे, खुले पैसे"
+      },
+      "examples": [
+        {
+          "text": "I gave him five hundred, and he gave me change.",
+          "meanings": {
+            "hi": "मैंने उसे पाँच सौ दिए और उसने मुझे बाकी पैसे लौटाए।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "shop.v.cash",
+      "type": "word",
+      "text": "cash",
+      "pos": "noun",
+      "gloss": "money in notes and coins",
+      "meanings": {
+        "hi": "नकद, कैश"
+      },
+      "examples": [
+        {
+          "text": "I only have cash today.",
+          "meanings": {
+            "hi": "आज मेरे पास सिर्फ़ नकद है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "shop.v.card",
+      "type": "word",
+      "text": "card",
+      "pos": "noun",
+      "gloss": "a plastic card for paying",
+      "meanings": {
+        "hi": "कार्ड"
+      },
+      "examples": [
+        {
+          "text": "Do you take a card here?",
+          "meanings": {
+            "hi": "क्या यहाँ कार्ड चलता है?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "shop.v.receipt",
+      "type": "word",
+      "text": "receipt",
+      "pos": "noun",
+      "gloss": "paper that shows you paid",
+      "meanings": {
+        "hi": "रसीद"
+      },
+      "examples": [
+        {
+          "text": "Please keep the receipt for exchange.",
+          "meanings": {
+            "hi": "बदलने के लिए रसीद संभालकर रखिए।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "shop.v.shopkeeper",
+      "type": "word",
+      "text": "shopkeeper",
+      "pos": "noun",
+      "gloss": "a person who sells things in a shop",
+      "meanings": {
+        "hi": "दुकानदार"
+      },
+      "examples": [
+        {
+          "text": "The shopkeeper was very helpful.",
+          "meanings": {
+            "hi": "दुकानदार बहुत मददगार था।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "shop.v.pay",
+      "type": "word",
+      "text": "pay",
+      "pos": "verb",
+      "gloss": "to give money for something",
+      "meanings": {
+        "hi": "भुगतान करना, पैसे देना"
+      },
+      "examples": [
+        {
+          "text": "I will pay at the counter.",
+          "meanings": {
+            "hi": "मैं काउंटर पर पैसे दूँगा।"
+          }
+        },
+        {
+          "text": "You can pay by UPI or cash.",
+          "meanings": {
+            "hi": "आप यूपीआई या नकद से पैसे दे सकते हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "shop.v.buy",
+      "type": "word",
+      "text": "buy",
+      "pos": "verb",
+      "gloss": "to get something by paying money",
+      "meanings": {
+        "hi": "खरीदना"
+      },
+      "examples": [
+        {
+          "text": "I want to buy a bag for college.",
+          "meanings": {
+            "hi": "मैं कॉलेज के लिए एक बैग खरीदना चाहता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "shop.v.bargain",
+      "type": "word",
+      "text": "bargain",
+      "pos": "verb",
+      "gloss": "to ask for a lower price",
+      "meanings": {
+        "hi": "मोलभाव करना"
+      },
+      "examples": [
+        {
+          "text": "At the street market, people bargain a lot.",
+          "meanings": {
+            "hi": "सड़क के बाज़ार में लोग बहुत मोलभाव करते हैं।"
+          }
+        }
+      ],
+      "difficulty": 3,
+      "taught": true
+    },
+    {
+      "id": "shop.v.cheaper",
+      "type": "word",
+      "text": "cheaper",
+      "pos": "adjective",
+      "gloss": "costing less than another thing",
+      "meanings": {
+        "hi": "ज़्यादा सस्ता"
+      },
+      "examples": [
+        {
+          "text": "This blue shirt is cheaper than that one.",
+          "meanings": {
+            "hi": "यह नीली शर्ट उस वाली से ज़्यादा सस्ती है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "shop.v.thousand",
+      "type": "word",
+      "text": "thousand",
+      "pos": "number",
+      "gloss": "the number 1,000",
+      "meanings": {
+        "hi": "हज़ार"
+      },
+      "examples": [
+        {
+          "text": "The phone costs ten thousand rupees.",
+          "meanings": {
+            "hi": "यह फ़ोन दस हज़ार रुपये का है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "shop.v.bag",
+      "type": "word",
+      "text": "bag",
+      "pos": "noun",
+      "gloss": "a soft container to carry things",
+      "meanings": {
+        "hi": "थैला, बैग"
+      },
+      "examples": [
+        {
+          "text": "Do you want a bag for the vegetables?",
+          "meanings": {
+            "hi": "क्या आपको सब्ज़ियों के लिए थैला चाहिए?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "shop.v.hundred",
+      "type": "word",
+      "text": "hundred",
+      "pos": "number",
+      "gloss": "the number 100",
+      "meanings": {
+        "hi": "सौ"
+      },
+      "examples": [
+        {
+          "text": "The fare is two hundred rupees.",
+          "meanings": {
+            "hi": "किराया दो सौ रुपये है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "shop.ph.how_much_this",
+      "type": "phrase",
+      "text": "How much is this?",
+      "pos": "phrase",
+      "gloss": "ask the price of one thing",
+      "meanings": {
+        "hi": "यह कितने का है?"
+      },
+      "examples": [
+        {
+          "text": "Excuse me, how much is this?",
+          "meanings": {
+            "hi": "सुनिए, यह कितने का है?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "shop.ph.how_much_these",
+      "type": "phrase",
+      "text": "How much are these?",
+      "pos": "phrase",
+      "gloss": "ask the price of many things",
+      "meanings": {
+        "hi": "ये कितने के हैं?"
+      },
+      "examples": [
+        {
+          "text": "How much are these oranges?",
+          "meanings": {
+            "hi": "ये संतरे कितने के हैं?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "shop.ph.its_rupees",
+      "type": "phrase",
+      "text": "It's 250 rupees.",
+      "pos": "phrase",
+      "gloss": "say a price aloud",
+      "meanings": {
+        "hi": "यह 250 रुपये का है।"
+      },
+      "examples": [
+        {
+          "text": "It's 250 rupees for one kilo.",
+          "meanings": {
+            "hi": "यह एक किलो के 250 रुपये हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "shop.ph.smaller_size",
+      "type": "phrase",
+      "text": "Do you have a smaller size?",
+      "pos": "phrase",
+      "gloss": "ask for a different size",
+      "meanings": {
+        "hi": "क्या आपके पास छोटा साइज़ है?"
+      },
+      "examples": [
+        {
+          "text": "This is big for me. Do you have a smaller size?",
+          "meanings": {
+            "hi": "यह मेरे लिए बड़ा है। क्या आपके पास छोटा साइज़ है?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "shop.ph.in_blue",
+      "type": "phrase",
+      "text": "Do you have this in blue?",
+      "pos": "phrase",
+      "gloss": "ask for a different colour",
+      "meanings": {
+        "hi": "क्या यह नीले रंग में है?"
+      },
+      "examples": [
+        {
+          "text": "I like the style. Do you have this in blue?",
+          "meanings": {
+            "hi": "मुझे यह डिज़ाइन पसंद है। क्या यह नीले रंग में है?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "shop.ph.ill_take_it",
+      "type": "phrase",
+      "text": "I'll take it.",
+      "pos": "phrase",
+      "gloss": "say you will buy it",
+      "meanings": {
+        "hi": "मैं यह ले लूँगा/लूँगी।"
+      },
+      "examples": [
+        {
+          "text": "The size is perfect. I'll take it.",
+          "meanings": {
+            "hi": "साइज़ बिलकुल ठीक है। मैं यह ले लूँगा।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "shop.ph.pay_by_card",
+      "type": "phrase",
+      "text": "Can I pay by card?",
+      "pos": "phrase",
+      "gloss": "ask if a card is accepted",
+      "meanings": {
+        "hi": "क्या मैं कार्ड से पैसे दे सकता हूँ?"
+      },
+      "examples": [
+        {
+          "text": "It is a big bill. Can I pay by card?",
+          "meanings": {
+            "hi": "बिल बड़ा है। क्या मैं कार्ड से पैसे दे सकता हूँ?"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "shop.ph.cash_or_card",
+      "type": "phrase",
+      "text": "Cash or card?",
+      "pos": "phrase",
+      "gloss": "the shopkeeper asks how you will pay",
+      "meanings": {
+        "hi": "नकद या कार्ड?"
+      },
+      "examples": [
+        {
+          "text": "Cash or card? Either is fine.",
+          "meanings": {
+            "hi": "नकद या कार्ड? कोई भी चलेगा।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "shop.ph.give_discount",
+      "type": "phrase",
+      "text": "Can you give a discount?",
+      "pos": "phrase",
+      "gloss": "ask politely for a lower price",
+      "meanings": {
+        "hi": "क्या आप कुछ छूट दे सकते हैं?"
+      },
+      "examples": [
+        {
+          "text": "I am buying three. Can you give a discount?",
+          "meanings": {
+            "hi": "मैं तीन ले रहा हूँ। क्या आप कुछ छूट दे सकते हैं?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "shop.ph.too_expensive",
+      "type": "phrase",
+      "text": "That is too expensive.",
+      "pos": "phrase",
+      "gloss": "say the price is too high for you",
+      "meanings": {
+        "hi": "यह बहुत महँगा है।"
+      },
+      "examples": [
+        {
+          "text": "Sorry, that is too expensive for me.",
+          "meanings": {
+            "hi": "माफ़ कीजिए, यह मेरे लिए बहुत महँगा है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "shop.ph.have_change",
+      "type": "phrase",
+      "text": "Do you have change?",
+      "pos": "phrase",
+      "gloss": "ask if the shopkeeper has small money",
+      "meanings": {
+        "hi": "क्या आपके पास खुले पैसे हैं?"
+      },
+      "examples": [
+        {
+          "text": "I only have a five-hundred note. Do you have change?",
+          "meanings": {
+            "hi": "मेरे पास सिर्फ़ पाँच सौ का नोट है। क्या आपके पास खुले पैसे हैं?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "shop.ph.just_looking",
+      "type": "phrase",
+      "text": "I'm just looking.",
+      "pos": "phrase",
+      "gloss": "say you are not buying yet",
+      "meanings": {
+        "hi": "मैं बस देख रहा/रही हूँ।"
+      },
+      "examples": [
+        {
+          "text": "No, thank you. I'm just looking.",
+          "meanings": {
+            "hi": "नहीं, धन्यवाद। मैं बस देख रहा हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "shop.ph.try_on",
+      "type": "phrase",
+      "text": "Can I try this on?",
+      "pos": "phrase",
+      "gloss": "ask to wear clothes before buying",
+      "meanings": {
+        "hi": "क्या मैं इसे पहनकर देख सकता हूँ?"
+      },
+      "examples": [
+        {
+          "text": "I like this kurta. Can I try this on?",
+          "meanings": {
+            "hi": "मुझे यह कुर्ता पसंद है। क्या मैं इसे पहनकर देख सकता हूँ?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    }
+  ],
+  "patterns": [
+    {
+      "id": "shop.p.how_much_many",
+      "title": {
+        "en": "How much / How many",
+        "hi": "How much और How many"
+      },
+      "formula": "How much + uncountable / price  |  How many + plural",
+      "explain": {
+        "en": "Use How much for price and for things we cannot count. Use How many for things we can count.",
+        "hi": "दाम पूछने और न गिनी जाने वाली चीज़ों के लिए How much लगाते हैं। गिनी जाने वाली चीज़ों के लिए How many लगाते हैं।"
+      },
+      "examples": [
+        {
+          "text": "How much is this bag?",
+          "meanings": {
+            "hi": "यह बैग कितने का है?"
+          }
+        },
+        {
+          "text": "How many shirts do you want?",
+          "meanings": {
+            "hi": "आपको कितनी शर्टें चाहिए?"
+          }
+        },
+        {
+          "text": "How much sugar do we need?",
+          "meanings": {
+            "hi": "हमें कितनी चीनी चाहिए?"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.question_form",
+        "gram.plural_s"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "How many is this?",
+          "right": "How much is this?"
+        },
+        {
+          "wrong": "How much shirts?",
+          "right": "How many shirts?"
+        }
+      ]
+    },
+    {
+      "id": "shop.p.this_these",
+      "title": {
+        "en": "this / these and that / those",
+        "hi": "this / these और that / those"
+      },
+      "formula": "this, that + one thing  |  these, those + many things",
+      "explain": {
+        "en": "Use this and these for things near you. Use that and those for things far from you. This and that are for one thing, these and those for many.",
+        "hi": "पास की चीज़ों के लिए this और these, दूर की चीज़ों के लिए that और those। एक चीज़ के लिए this/that, कई चीज़ों के लिए these/those।"
+      },
+      "examples": [
+        {
+          "text": "I like this shirt, but I don't like that one.",
+          "meanings": {
+            "hi": "मुझे यह शर्ट पसंद है, पर वह वाली पसंद नहीं।"
+          }
+        },
+        {
+          "text": "These shoes are too tight.",
+          "meanings": {
+            "hi": "ये जूते बहुत तंग हैं।"
+          }
+        },
+        {
+          "text": "How much are those bananas?",
+          "meanings": {
+            "hi": "वे केले कितने के हैं?"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.plural_s",
+        "gram.be_verb"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "These shoe is nice.",
+          "right": "These shoes are nice."
+        },
+        {
+          "wrong": "This oranges are sweet.",
+          "right": "These oranges are sweet."
+        }
+      ]
+    },
+    {
+      "id": "shop.p.comparison",
+      "title": {
+        "en": "cheaper, bigger and the cheapest",
+        "hi": "cheaper, bigger और the cheapest"
+      },
+      "formula": "adjective + er + than  |  the + adjective + est",
+      "explain": {
+        "en": "For short words add -er and use than to compare two things. For the top one in a group, use the and -est. Bigger comes from big and cheaper from cheap.",
+        "hi": "दो चीज़ों की तुलना के लिए छोटे शब्दों में -er जोड़ें और than लगाएँ। समूह में सबसे ऊपर वाली चीज़ के लिए the और -est लगाएँ।"
+      },
+      "examples": [
+        {
+          "text": "This phone is cheaper than that phone.",
+          "meanings": {
+            "hi": "यह फ़ोन उस फ़ोन से सस्ता है।"
+          }
+        },
+        {
+          "text": "The red bag is bigger than the black bag.",
+          "meanings": {
+            "hi": "लाल बैग काले बैग से बड़ा है।"
+          }
+        },
+        {
+          "text": "This is the cheapest shop in the market.",
+          "meanings": {
+            "hi": "यह बाज़ार की सबसे सस्ती दुकान है।"
+          }
+        },
+        {
+          "text": "That jacket is more expensive than this one.",
+          "meanings": {
+            "hi": "वह जैकेट इस वाली से ज़्यादा महँगी है।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.word_order"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "This shirt is more cheap than that one.",
+          "right": "This shirt is cheaper than that one."
+        },
+        {
+          "wrong": "She is taller that me.",
+          "right": "She is taller than me."
+        }
+      ]
+    },
+    {
+      "id": "shop.p.prices",
+      "title": {
+        "en": "Saying prices and big numbers",
+        "hi": "दाम और बड़ी संख्याएँ बोलना"
+      },
+      "formula": "250 = two hundred and fifty  |  1,500 = one thousand five hundred",
+      "explain": {
+        "en": "Say the hundreds first, then the small number. We say and before the last two digits in many places: two hundred and fifty. Rupees comes at the end.",
+        "hi": "पहले सैकड़ा बोलिए, फिर बाकी संख्या। 250 को two hundred and fifty कहते हैं। rupees शब्द अंत में आता है।"
+      },
+      "examples": [
+        {
+          "text": "It is two hundred and fifty rupees.",
+          "meanings": {
+            "hi": "यह दो सौ पचास रुपये का है।"
+          }
+        },
+        {
+          "text": "The shoes cost one thousand five hundred rupees.",
+          "meanings": {
+            "hi": "जूतों की कीमत एक हज़ार पाँच सौ रुपये है।"
+          }
+        },
+        {
+          "text": "The tickets are eighty rupees each.",
+          "meanings": {
+            "hi": "टिकट अस्सी रुपये प्रति व्यक्ति हैं।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.plural_s"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "It is two hundreds rupees.",
+          "right": "It is two hundred rupees."
+        }
+      ]
+    }
+  ],
+  "listening": [
+    {
+      "id": "shop.l.clothes_shop",
+      "title": {
+        "en": "Price, size and colour in a clothes shop"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Good morning. Can I help you?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, how much is this shirt?"
+        },
+        {
+          "speaker": "A",
+          "text": "It is six hundred and fifty rupees."
+        },
+        {
+          "speaker": "B",
+          "text": "Do you have a smaller size? I wear medium."
+        },
+        {
+          "speaker": "A",
+          "text": "Yes, here is a medium. Do you want it in blue or white?"
+        },
+        {
+          "speaker": "B",
+          "text": "Blue, please. I will take it."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "shop.l.clothes_shop.q1",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "How much is the shirt?"
+          },
+          "options": [
+            "Six hundred and fifty rupees",
+            "Five hundred and sixty rupees",
+            "One thousand rupees"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "shop.l.clothes_shop.q2",
+          "type": "tf",
+          "tier": "support",
+          "prompt": {
+            "en": "The customer wants a medium size."
+          },
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "shop.l.clothes_shop.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "Which colour does the customer choose?"
+          },
+          "options": [
+            "White",
+            "Blue",
+            "Black"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "shop.l.street_bargain",
+      "title": {
+        "en": "Bargaining at a street market"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Sir, look at these bags. Very good quality!"
+        },
+        {
+          "speaker": "B",
+          "text": "How much is the brown one?"
+        },
+        {
+          "speaker": "A",
+          "text": "Four hundred rupees."
+        },
+        {
+          "speaker": "B",
+          "text": "That is too expensive. Can you give a discount?"
+        },
+        {
+          "speaker": "A",
+          "text": "For you, three hundred and fifty."
+        },
+        {
+          "speaker": "B",
+          "text": "Three hundred and I will take two bags."
+        },
+        {
+          "speaker": "A",
+          "text": "Okay, two bags for six hundred. Done."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "shop.l.street_bargain.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "What does the customer want to buy?"
+          },
+          "options": [
+            "Bags",
+            "Shoes",
+            "Shirts"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "shop.l.street_bargain.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What is the first price?"
+          },
+          "options": [
+            "Three hundred",
+            "Three hundred and fifty",
+            "Four hundred"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "shop.l.street_bargain.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "How much does the customer pay for two bags?"
+          },
+          "options": [
+            "Six hundred rupees",
+            "Seven hundred rupees",
+            "Three hundred rupees"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "shop.l.shoe_payment",
+      "title": {
+        "en": "Paying at the counter"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "These shoes are one thousand two hundred rupees."
+        },
+        {
+          "speaker": "B",
+          "text": "Can I pay by card?"
+        },
+        {
+          "speaker": "A",
+          "text": "Sorry, the card machine is not working today. Cash or UPI is fine."
+        },
+        {
+          "speaker": "B",
+          "text": "UPI is okay. Do you have a QR code?"
+        },
+        {
+          "speaker": "A",
+          "text": "Yes, it is on the counter. Do you want a bag?"
+        },
+        {
+          "speaker": "B",
+          "text": "No, thank you. But please give me the receipt."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "shop.l.shoe_payment.q1",
+          "type": "tf",
+          "tier": "support",
+          "prompt": {
+            "en": "The card machine is working."
+          },
+          "options": [
+            "True",
+            "False"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "shop.l.shoe_payment.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "How does the customer pay?"
+          },
+          "options": [
+            "By UPI",
+            "By card",
+            "By cheque"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "shop.l.shoe_payment.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What does the customer ask for at the end?"
+          },
+          "options": [
+            "A bag",
+            "A receipt",
+            "A discount"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "shop.l.vegetable_vendor",
+      "title": {
+        "en": "Buying vegetables from a vendor"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Tomatoes, forty rupees a kilo. Fresh tomatoes!"
+        },
+        {
+          "speaker": "B",
+          "text": "How much are the onions?"
+        },
+        {
+          "speaker": "A",
+          "text": "Thirty rupees a kilo."
+        },
+        {
+          "speaker": "B",
+          "text": "Two kilos of onions and one kilo of tomatoes, please."
+        },
+        {
+          "speaker": "A",
+          "text": "That is one hundred rupees. Do you have change? I have no small notes."
+        },
+        {
+          "speaker": "B",
+          "text": "I have a hundred-rupee note."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "shop.l.vegetable_vendor.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "How much are the tomatoes for one kilo?"
+          },
+          "options": [
+            "Thirty rupees",
+            "Forty rupees",
+            "Sixty rupees"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "shop.l.vegetable_vendor.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "How many kilos of onions does the customer buy?"
+          },
+          "options": [
+            "One",
+            "Two",
+            "Three"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "shop.l.vegetable_vendor.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "Why does the vendor ask about change?"
+          },
+          "options": [
+            "He has no small notes",
+            "The price is wrong",
+            "He wants a card"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "shop.l.two_phones",
+      "title": {
+        "en": "Comparing two phones in a shop"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "This phone is fifteen thousand rupees. It has a very good camera."
+        },
+        {
+          "speaker": "B",
+          "text": "And that one?"
+        },
+        {
+          "speaker": "A",
+          "text": "That one is cheaper. It is twelve thousand. The battery is bigger, but the camera is not as good."
+        },
+        {
+          "speaker": "B",
+          "text": "Hmm. I use the phone for calls and videos. I think I will take the cheaper one."
+        },
+        {
+          "speaker": "A",
+          "text": "Good choice. We also have a discount on covers."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "shop.l.two_phones.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Which phone is cheaper?"
+          },
+          "options": [
+            "The first phone",
+            "The second phone",
+            "They cost the same"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "shop.l.two_phones.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What is better on the cheaper phone?"
+          },
+          "options": [
+            "The battery",
+            "The camera",
+            "The colour"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "shop.l.two_phones.q3",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What does the customer decide?"
+          },
+          "options": [
+            "To buy the cheaper phone",
+            "To buy the expensive phone",
+            "To buy nothing"
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "shop.s.say_prices",
+      "tier": "support",
+      "prompt": {
+        "en": "Say these ten prices aloud: 45, 80, 120, 250, 399, 500, 650, 800, 999, 1000. Then tell me which one is your favourite and why."
+      },
+      "frames": [
+        "It is ___ rupees.",
+        "I like ___ because ___."
+      ],
+      "targetItemIds": [
+        "shop.v.hundred",
+        "shop.v.thousand",
+        "shop.ph.its_rupees"
+      ],
+      "targetPatternIds": [
+        "shop.p.prices"
+      ],
+      "expectedTurns": 5,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "shop.s.ask_price_shirt",
+      "tier": "support",
+      "prompt": {
+        "en": "You are at a clothes shop. Ask the price of a shirt, ask for a smaller size, and say you will take it."
+      },
+      "frames": [
+        "How much is ___?",
+        "Do you have a ___ size?",
+        "I'll take it."
+      ],
+      "targetItemIds": [
+        "shop.ph.how_much_this",
+        "shop.ph.smaller_size",
+        "shop.ph.ill_take_it"
+      ],
+      "targetPatternIds": [
+        "shop.p.how_much_many"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "shop.s.bargain_three_turns",
+      "tier": "core",
+      "prompt": {
+        "en": "Ask for a discount politely in three turns. Start with the price, say it is expensive, then ask for a discount."
+      },
+      "targetItemIds": [
+        "shop.ph.give_discount",
+        "shop.ph.too_expensive",
+        "shop.v.bargain"
+      ],
+      "targetPatternIds": [
+        "shop.p.prices"
+      ],
+      "expectedTurns": 6,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "shop.s.compare_two",
+      "tier": "core",
+      "prompt": {
+        "en": "Compare two products you know, such as two phones or two shoes. Say which is cheaper and which is better."
+      },
+      "targetItemIds": [
+        "shop.v.cheaper",
+        "shop.v.expensive",
+        "shop.v.cheap"
+      ],
+      "targetPatternIds": [
+        "shop.p.comparison"
+      ],
+      "expectedTurns": 6,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "shop.s.market_list",
+      "tier": "core",
+      "prompt": {
+        "en": "Imagine you are shopping for five things. Say what you buy, how many, and the price of each."
+      },
+      "targetItemIds": [
+        "shop.v.buy",
+        "shop.v.price",
+        "shop.v.bag"
+      ],
+      "targetPatternIds": [
+        "shop.p.how_much_many",
+        "shop.p.prices"
+      ],
+      "expectedTurns": 6,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "shop.s.payment_options",
+      "tier": "support",
+      "prompt": {
+        "en": "Tell me how you usually pay in shops: cash, card or UPI. Say why."
+      },
+      "frames": [
+        "I usually pay by ___.",
+        "I like it because ___."
+      ],
+      "targetItemIds": [
+        "shop.v.cash",
+        "shop.v.card",
+        "shop.v.pay"
+      ],
+      "targetPatternIds": [
+        "shop.p.this_these"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "shop.s.best_shop",
+      "tier": "stretch",
+      "prompt": {
+        "en": "Describe the cheapest shop and the best shop in your area. Compare them with at least three reasons."
+      },
+      "targetItemIds": [
+        "shop.v.cheaper",
+        "shop.v.expensive",
+        "shop.v.shopkeeper"
+      ],
+      "targetPatternIds": [
+        "shop.p.comparison"
+      ],
+      "expectedTurns": 7,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "shop.s.bad_deal",
+      "tier": "stretch",
+      "prompt": {
+        "en": "You bought something and the price was too high. Tell a friend what happened, what you said to the shopkeeper, and what you will do next time."
+      },
+      "targetItemIds": [
+        "shop.ph.too_expensive",
+        "shop.v.bargain",
+        "shop.v.receipt"
+      ],
+      "targetPatternIds": [
+        "shop.p.comparison",
+        "shop.p.this_these"
+      ],
+      "expectedTurns": 8,
+      "pronunciationFocus": null
+    }
+  ],
+  "roleplays": [
+    {
+      "id": "shop.r.clothes_shop",
+      "title": {
+        "en": "Buying a shirt"
+      },
+      "aiRole": "shop assistant",
+      "learnerRole": "customer",
+      "situation": {
+        "en": "You are in a clothes shop. Ask the price, ask for a different size and colour, ask for a discount, and pay by card or cash.",
+        "hi": "आप कपड़ों की दुकान में हैं। दाम पूछिए, अलग साइज़ और रंग माँगिए, छूट के लिए कहिए और कार्ड या नकद से भुगतान कीजिए।"
+      },
+      "goalTags": [
+        "daily",
+        "confidence",
+        "study"
+      ],
+      "openingLine": "Good morning! Are you looking for something special today?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The shop has your size only in a colour you do not like. Choose what to do."
+          }
+        }
+      },
+      "objectives": [
+        "ask the price",
+        "ask for size and colour",
+        "ask for a discount",
+        "choose how to pay"
+      ]
+    },
+    {
+      "id": "shop.r.street_market",
+      "title": {
+        "en": "Bargaining at a street market"
+      },
+      "aiRole": "street vendor",
+      "learnerRole": "buyer",
+      "situation": {
+        "en": "You want to buy a bag at a street market. The vendor says a high price. Bargain politely and agree a fair price.",
+        "hi": "आप सड़क के बाज़ार में एक बैग खरीदना चाहते हैं। दुकानदार ऊँचा दाम बताता है। विनम्रता से मोलभाव कीजिए और ठीक दाम पर सहमत हों।"
+      },
+      "goalTags": [
+        "daily",
+        "travel"
+      ],
+      "openingLine": "Come, come! Very good bags. Which one do you like?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The vendor will not go below his price unless you buy two bags."
+          }
+        }
+      },
+      "objectives": [
+        "say the price is high",
+        "ask for a discount",
+        "compare two bags"
+      ]
+    },
+    {
+      "id": "shop.r.phone_shop",
+      "title": {
+        "en": "Choosing a phone"
+      },
+      "aiRole": "phone shop assistant",
+      "learnerRole": "customer",
+      "situation": {
+        "en": "You want a new phone. Compare two phones by price, camera and battery, and decide which to buy.",
+        "hi": "आपको नया फ़ोन चाहिए। दाम, कैमरा और बैटरी के आधार पर दो फ़ोनों की तुलना कीजिए और तय कीजिए कि कौन-सा लेना है।"
+      },
+      "goalTags": [
+        "daily",
+        "work",
+        "study"
+      ],
+      "openingLine": "Hello! What kind of phone are you looking for?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "Your budget is smaller than you said. You must change your choice."
+          }
+        }
+      },
+      "objectives": [
+        "compare two phones",
+        "ask about the price",
+        "give a reason for the choice"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "shop.x.1",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.price",
+        "shop.v.cheap",
+        "shop.v.expensive",
+        "shop.v.size",
+        "shop.v.colour"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "price",
+          "right": "कीमत, दाम"
+        },
+        {
+          "left": "cheap",
+          "right": "सस्ता"
+        },
+        {
+          "left": "expensive",
+          "right": "महँगा"
+        },
+        {
+          "left": "size",
+          "right": "साइज़, नाप"
+        },
+        {
+          "left": "colour",
+          "right": "रंग"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "shop.x.2",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.discount",
+        "shop.v.change",
+        "shop.v.cash",
+        "shop.v.card",
+        "shop.v.receipt"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "discount",
+          "right": "छूट, डिस्काउंट"
+        },
+        {
+          "left": "change",
+          "right": "बाकी पैसे, खुले पैसे"
+        },
+        {
+          "left": "cash",
+          "right": "नकद, कैश"
+        },
+        {
+          "left": "card",
+          "right": "कार्ड"
+        },
+        {
+          "left": "receipt",
+          "right": "रसीद"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "shop.x.3",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.shopkeeper",
+        "shop.v.pay",
+        "shop.v.buy",
+        "shop.v.bargain",
+        "shop.v.cheaper"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "shopkeeper",
+          "right": "दुकानदार"
+        },
+        {
+          "left": "pay",
+          "right": "भुगतान करना, पैसे देना"
+        },
+        {
+          "left": "buy",
+          "right": "खरीदना"
+        },
+        {
+          "left": "bargain",
+          "right": "मोलभाव करना"
+        },
+        {
+          "left": "cheaper",
+          "right": "ज़्यादा सस्ता"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "shop.x.4",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.thousand",
+        "shop.v.bag",
+        "shop.v.hundred",
+        "shop.ph.how_much_this",
+        "shop.ph.how_much_these"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "thousand",
+          "right": "हज़ार"
+        },
+        {
+          "left": "bag",
+          "right": "थैला, बैग"
+        },
+        {
+          "left": "hundred",
+          "right": "सौ"
+        },
+        {
+          "left": "How much is this?",
+          "right": "यह कितने का है?"
+        },
+        {
+          "left": "How much are these?",
+          "right": "ये कितने के हैं?"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "shop.x.5",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.ph.its_rupees",
+        "shop.ph.smaller_size",
+        "shop.ph.in_blue",
+        "shop.ph.ill_take_it",
+        "shop.ph.pay_by_card"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "It's 250 rupees.",
+          "right": "यह 250 रुपये का है।"
+        },
+        {
+          "left": "Do you have a smaller size?",
+          "right": "क्या आपके पास छोटा साइज़ है?"
+        },
+        {
+          "left": "Do you have this in blue?",
+          "right": "क्या यह नीले रंग में है?"
+        },
+        {
+          "left": "I'll take it.",
+          "right": "मैं यह ले लूँगा/लूँगी।"
+        },
+        {
+          "left": "Can I pay by card?",
+          "right": "क्या मैं कार्ड से पैसे दे सकता हूँ?"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "shop.x.6",
+      "kind": "match_pairs",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.ph.cash_or_card",
+        "shop.ph.give_discount",
+        "shop.ph.too_expensive",
+        "shop.ph.have_change",
+        "shop.ph.just_looking",
+        "shop.ph.try_on"
+      ],
+      "prompt": {
+        "en": "Match each English word or phrase with its Hindi meaning."
+      },
+      "pairs": [
+        {
+          "left": "Cash or card?",
+          "right": "नकद या कार्ड?"
+        },
+        {
+          "left": "Can you give a discount?",
+          "right": "क्या आप कुछ छूट दे सकते हैं?"
+        },
+        {
+          "left": "That is too expensive.",
+          "right": "यह बहुत महँगा है।"
+        },
+        {
+          "left": "Do you have change?",
+          "right": "क्या आपके पास खुले पैसे हैं?"
+        },
+        {
+          "left": "I'm just looking.",
+          "right": "मैं बस देख रहा/रही हूँ।"
+        },
+        {
+          "left": "Can I try this on?",
+          "right": "क्या मैं इसे पहनकर देख सकता हूँ?"
+        }
+      ],
+      "explain": {
+        "en": "Say each pair aloud once after you match it."
+      }
+    },
+    {
+      "id": "shop.x.7",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.price"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'price'."
+      },
+      "options": [
+        "महँगा",
+        "रंग",
+        "कीमत, दाम"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'price' means how much something costs.",
+        "hi": "'price' का मतलब है: कीमत, दाम।"
+      }
+    },
+    {
+      "id": "shop.x.8",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.cheap"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'cheap'."
+      },
+      "options": [
+        "रसीद",
+        "खरीदना",
+        "सस्ता"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'cheap' means not costing much money.",
+        "hi": "'cheap' का मतलब है: सस्ता।"
+      }
+    },
+    {
+      "id": "shop.x.9",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.expensive"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'expensive'."
+      },
+      "options": [
+        "साइज़, नाप",
+        "महँगा",
+        "नकद, कैश"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'expensive' means costing a lot of money.",
+        "hi": "'expensive' का मतलब है: महँगा।"
+      }
+    },
+    {
+      "id": "shop.x.10",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.size"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'size'."
+      },
+      "options": [
+        "खरीदना",
+        "साइज़, नाप",
+        "सस्ता"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'size' means how big or small something is.",
+        "hi": "'size' का मतलब है: साइज़, नाप।"
+      }
+    },
+    {
+      "id": "shop.x.11",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.colour"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'colour'."
+      },
+      "options": [
+        "ज़्यादा सस्ता",
+        "रंग",
+        "भुगतान करना, पैसे देना"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'colour' means red, blue, green and so on.",
+        "hi": "'colour' का मतलब है: रंग।"
+      }
+    },
+    {
+      "id": "shop.x.12",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.discount"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'discount'."
+      },
+      "options": [
+        "नकद, कैश",
+        "छूट, डिस्काउंट",
+        "खरीदना"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'discount' means a lower price than usual.",
+        "hi": "'discount' का मतलब है: छूट, डिस्काउंट।"
+      }
+    },
+    {
+      "id": "shop.x.13",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.change"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'change'."
+      },
+      "options": [
+        "बाकी पैसे, खुले पैसे",
+        "रंग",
+        "नकद, कैश"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'change' means money the shopkeeper gives back to you.",
+        "hi": "'change' का मतलब है: बाकी पैसे, खुले पैसे।"
+      }
+    },
+    {
+      "id": "shop.x.14",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.cash"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'cash'."
+      },
+      "options": [
+        "सस्ता",
+        "हज़ार",
+        "नकद, कैश"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'cash' means money in notes and coins.",
+        "hi": "'cash' का मतलब है: नकद, कैश।"
+      }
+    },
+    {
+      "id": "shop.x.15",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.card"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'card'."
+      },
+      "options": [
+        "सस्ता",
+        "कार्ड",
+        "साइज़, नाप"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'card' means a plastic card for paying.",
+        "hi": "'card' का मतलब है: कार्ड।"
+      }
+    },
+    {
+      "id": "shop.x.16",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.receipt"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'receipt'."
+      },
+      "options": [
+        "रसीद",
+        "थैला, बैग",
+        "छूट, डिस्काउंट"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'receipt' means paper that shows you paid.",
+        "hi": "'receipt' का मतलब है: रसीद।"
+      }
+    },
+    {
+      "id": "shop.x.17",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.shopkeeper"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'shopkeeper'."
+      },
+      "options": [
+        "भुगतान करना, पैसे देना",
+        "दुकानदार",
+        "रसीद"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'shopkeeper' means a person who sells things in a shop.",
+        "hi": "'shopkeeper' का मतलब है: दुकानदार।"
+      }
+    },
+    {
+      "id": "shop.x.18",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.pay"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'pay'."
+      },
+      "options": [
+        "भुगतान करना, पैसे देना",
+        "थैला, बैग",
+        "छूट, डिस्काउंट"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'pay' means to give money for something.",
+        "hi": "'pay' का मतलब है: भुगतान करना, पैसे देना।"
+      }
+    },
+    {
+      "id": "shop.x.19",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.buy"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'buy'."
+      },
+      "options": [
+        "खरीदना",
+        "थैला, बैग",
+        "कार्ड"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'buy' means to get something by paying money.",
+        "hi": "'buy' का मतलब है: खरीदना।"
+      }
+    },
+    {
+      "id": "shop.x.20",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.bargain"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'bargain'."
+      },
+      "options": [
+        "कार्ड",
+        "मोलभाव करना",
+        "रसीद"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'bargain' means to ask for a lower price.",
+        "hi": "'bargain' का मतलब है: मोलभाव करना।"
+      }
+    },
+    {
+      "id": "shop.x.21",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.cheaper"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'cheaper'."
+      },
+      "options": [
+        "दुकानदार",
+        "ज़्यादा सस्ता",
+        "रसीद"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'cheaper' means costing less than another thing.",
+        "hi": "'cheaper' का मतलब है: ज़्यादा सस्ता।"
+      }
+    },
+    {
+      "id": "shop.x.22",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.thousand"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'thousand'."
+      },
+      "options": [
+        "सौ",
+        "मोलभाव करना",
+        "हज़ार"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'thousand' means the number 1,000.",
+        "hi": "'thousand' का मतलब है: हज़ार।"
+      }
+    },
+    {
+      "id": "shop.x.23",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.bag"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'bag'."
+      },
+      "options": [
+        "रंग",
+        "छूट, डिस्काउंट",
+        "थैला, बैग"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'bag' means a soft container to carry things.",
+        "hi": "'bag' का मतलब है: थैला, बैग।"
+      }
+    },
+    {
+      "id": "shop.x.24",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.hundred"
+      ],
+      "prompt": {
+        "en": "Choose the Hindi meaning of 'hundred'."
+      },
+      "options": [
+        "रंग",
+        "सौ",
+        "कार्ड"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'hundred' means the number 100.",
+        "hi": "'hundred' का मतलब है: सौ।"
+      }
+    },
+    {
+      "id": "shop.x.25",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.price",
+        "shop.v.cheap",
+        "shop.v.expensive",
+        "shop.v.size",
+        "shop.v.colour"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "price",
+          "right": "how much something costs"
+        },
+        {
+          "left": "cheap",
+          "right": "not costing much money"
+        },
+        {
+          "left": "expensive",
+          "right": "costing a lot of money"
+        },
+        {
+          "left": "size",
+          "right": "how big or small something is"
+        },
+        {
+          "left": "colour",
+          "right": "red, blue, green and so on"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "shop.x.26",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.discount",
+        "shop.v.change",
+        "shop.v.cash",
+        "shop.v.card",
+        "shop.v.receipt"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "discount",
+          "right": "a lower price than usual"
+        },
+        {
+          "left": "change",
+          "right": "money the shopkeeper gives back to you"
+        },
+        {
+          "left": "cash",
+          "right": "money in notes and coins"
+        },
+        {
+          "left": "card",
+          "right": "a plastic card for paying"
+        },
+        {
+          "left": "receipt",
+          "right": "paper that shows you paid"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "shop.x.27",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.shopkeeper",
+        "shop.v.pay",
+        "shop.v.buy",
+        "shop.v.bargain",
+        "shop.v.cheaper"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "shopkeeper",
+          "right": "a person who sells things in a shop"
+        },
+        {
+          "left": "pay",
+          "right": "to give money for something"
+        },
+        {
+          "left": "buy",
+          "right": "to get something by paying money"
+        },
+        {
+          "left": "bargain",
+          "right": "to ask for a lower price"
+        },
+        {
+          "left": "cheaper",
+          "right": "costing less than another thing"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "shop.x.28",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.thousand",
+        "shop.v.bag",
+        "shop.v.hundred",
+        "shop.ph.how_much_this",
+        "shop.ph.how_much_these"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "thousand",
+          "right": "the number 1,000"
+        },
+        {
+          "left": "bag",
+          "right": "a soft container to carry things"
+        },
+        {
+          "left": "hundred",
+          "right": "the number 100"
+        },
+        {
+          "left": "How much is this?",
+          "right": "ask the price of one thing"
+        },
+        {
+          "left": "How much are these?",
+          "right": "ask the price of many things"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "shop.x.29",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.ph.its_rupees",
+        "shop.ph.smaller_size",
+        "shop.ph.in_blue",
+        "shop.ph.ill_take_it",
+        "shop.ph.pay_by_card"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "It's 250 rupees.",
+          "right": "say a price aloud"
+        },
+        {
+          "left": "Do you have a smaller size?",
+          "right": "ask for a different size"
+        },
+        {
+          "left": "Do you have this in blue?",
+          "right": "ask for a different colour"
+        },
+        {
+          "left": "I'll take it.",
+          "right": "say you will buy it"
+        },
+        {
+          "left": "Can I pay by card?",
+          "right": "ask if a card is accepted"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "shop.x.30",
+      "kind": "match_pairs",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.ph.cash_or_card",
+        "shop.ph.give_discount",
+        "shop.ph.too_expensive",
+        "shop.ph.have_change",
+        "shop.ph.just_looking",
+        "shop.ph.try_on"
+      ],
+      "prompt": {
+        "en": "Match each word or phrase with its simple English meaning."
+      },
+      "pairs": [
+        {
+          "left": "Cash or card?",
+          "right": "the shopkeeper asks how you will pay"
+        },
+        {
+          "left": "Can you give a discount?",
+          "right": "ask politely for a lower price"
+        },
+        {
+          "left": "That is too expensive.",
+          "right": "say the price is too high for you"
+        },
+        {
+          "left": "Do you have change?",
+          "right": "ask if the shopkeeper has small money"
+        },
+        {
+          "left": "I'm just looking.",
+          "right": "say you are not buying yet"
+        },
+        {
+          "left": "Can I try this on?",
+          "right": "ask to wear clothes before buying"
+        }
+      ],
+      "explain": {
+        "en": "If two meanings feel close, look at the example sentence for each word."
+      }
+    },
+    {
+      "id": "shop.x.31",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.price"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "What is the ___ of this shirt?",
+      "options": [
+        "smell",
+        "price",
+        "holiday"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "'price' fits because it means how much something costs."
+      }
+    },
+    {
+      "id": "shop.x.32",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.cheap"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "These slippers are ___, only eighty rupees.",
+      "options": [
+        "heavy",
+        "tight",
+        "cheap"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'cheap' fits because it means not costing much money."
+      }
+    },
+    {
+      "id": "shop.x.33",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.discount"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "Is there any ___ on two shirts?",
+      "options": [
+        "holiday",
+        "story",
+        "discount"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "'discount' fits because it means a lower price than usual."
+      }
+    },
+    {
+      "id": "shop.x.34",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.price",
+        "shop.v.cheap",
+        "shop.v.expensive",
+        "shop.v.size",
+        "shop.v.colour"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "कीमत, दाम",
+          "right": "price"
+        },
+        {
+          "left": "सस्ता",
+          "right": "cheap"
+        },
+        {
+          "left": "महँगा",
+          "right": "expensive"
+        },
+        {
+          "left": "साइज़, नाप",
+          "right": "size"
+        },
+        {
+          "left": "रंग",
+          "right": "colour"
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "shop.x.35",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.discount",
+        "shop.v.change",
+        "shop.v.cash",
+        "shop.v.card",
+        "shop.v.receipt"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "छूट, डिस्काउंट",
+          "right": "discount"
+        },
+        {
+          "left": "बाकी पैसे, खुले पैसे",
+          "right": "change"
+        },
+        {
+          "left": "नकद, कैश",
+          "right": "cash"
+        },
+        {
+          "left": "कार्ड",
+          "right": "card"
+        },
+        {
+          "left": "रसीद",
+          "right": "receipt"
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "shop.x.36",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.shopkeeper",
+        "shop.v.pay",
+        "shop.v.buy",
+        "shop.v.bargain",
+        "shop.v.cheaper"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "दुकानदार",
+          "right": "shopkeeper"
+        },
+        {
+          "left": "भुगतान करना, पैसे देना",
+          "right": "pay"
+        },
+        {
+          "left": "खरीदना",
+          "right": "buy"
+        },
+        {
+          "left": "मोलभाव करना",
+          "right": "bargain"
+        },
+        {
+          "left": "ज़्यादा सस्ता",
+          "right": "cheaper"
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "shop.x.37",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.thousand",
+        "shop.v.bag",
+        "shop.v.hundred",
+        "shop.ph.how_much_this",
+        "shop.ph.how_much_these"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "हज़ार",
+          "right": "thousand"
+        },
+        {
+          "left": "थैला, बैग",
+          "right": "bag"
+        },
+        {
+          "left": "सौ",
+          "right": "hundred"
+        },
+        {
+          "left": "यह कितने का है?",
+          "right": "How much is this?"
+        },
+        {
+          "left": "ये कितने के हैं?",
+          "right": "How much are these?"
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "shop.x.38",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.ph.its_rupees",
+        "shop.ph.smaller_size",
+        "shop.ph.in_blue",
+        "shop.ph.ill_take_it",
+        "shop.ph.pay_by_card"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "यह 250 रुपये का है।",
+          "right": "It's 250 rupees."
+        },
+        {
+          "left": "क्या आपके पास छोटा साइज़ है?",
+          "right": "Do you have a smaller size?"
+        },
+        {
+          "left": "क्या यह नीले रंग में है?",
+          "right": "Do you have this in blue?"
+        },
+        {
+          "left": "मैं यह ले लूँगा/लूँगी।",
+          "right": "I'll take it."
+        },
+        {
+          "left": "क्या मैं कार्ड से पैसे दे सकता हूँ?",
+          "right": "Can I pay by card?"
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "shop.x.39",
+      "kind": "match_pairs",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.ph.cash_or_card",
+        "shop.ph.give_discount",
+        "shop.ph.too_expensive",
+        "shop.ph.have_change",
+        "shop.ph.just_looking",
+        "shop.ph.try_on"
+      ],
+      "prompt": {
+        "en": "Match each Hindi meaning with the English word or phrase."
+      },
+      "pairs": [
+        {
+          "left": "नकद या कार्ड?",
+          "right": "Cash or card?"
+        },
+        {
+          "left": "क्या आप कुछ छूट दे सकते हैं?",
+          "right": "Can you give a discount?"
+        },
+        {
+          "left": "यह बहुत महँगा है।",
+          "right": "That is too expensive."
+        },
+        {
+          "left": "क्या आपके पास खुले पैसे हैं?",
+          "right": "Do you have change?"
+        },
+        {
+          "left": "मैं बस देख रहा/रही हूँ।",
+          "right": "I'm just looking."
+        },
+        {
+          "left": "क्या मैं इसे पहनकर देख सकता हूँ?",
+          "right": "Can I try this on?"
+        }
+      ],
+      "explain": {
+        "en": "Try to say the English word before you look at the answer."
+      }
+    },
+    {
+      "id": "shop.x.40",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.price"
+      ],
+      "prompt": {
+        "en": "What does 'price' mean?"
+      },
+      "options": [
+        "to give money for something",
+        "money the shopkeeper gives back to you",
+        "how much something costs",
+        "a soft container to carry things"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Example: What is the price of this shirt?"
+      }
+    },
+    {
+      "id": "shop.x.41",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.cheap"
+      ],
+      "prompt": {
+        "en": "What does 'cheap' mean?"
+      },
+      "options": [
+        "how big or small something is",
+        "not costing much money",
+        "the number 1,000",
+        "a lower price than usual"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Example: These slippers are cheap, only eighty rupees."
+      }
+    },
+    {
+      "id": "shop.x.42",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.expensive"
+      ],
+      "prompt": {
+        "en": "What does 'expensive' mean?"
+      },
+      "options": [
+        "a lower price than usual",
+        "costing a lot of money",
+        "paper that shows you paid",
+        "red, blue, green and so on"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Example: That phone is too expensive for me."
+      }
+    },
+    {
+      "id": "shop.x.43",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.size"
+      ],
+      "prompt": {
+        "en": "What does 'size' mean?"
+      },
+      "options": [
+        "how big or small something is",
+        "how much something costs",
+        "a lower price than usual",
+        "a plastic card for paying"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: What size do you wear?"
+      }
+    },
+    {
+      "id": "shop.x.44",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.colour"
+      ],
+      "prompt": {
+        "en": "What does 'colour' mean?"
+      },
+      "options": [
+        "red, blue, green and so on",
+        "a person who sells things in a shop",
+        "money in notes and coins",
+        "costing less than another thing"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: Do you have a different colour?"
+      }
+    },
+    {
+      "id": "shop.x.45",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.discount"
+      ],
+      "prompt": {
+        "en": "What does 'discount' mean?"
+      },
+      "options": [
+        "red, blue, green and so on",
+        "a plastic card for paying",
+        "a lower price than usual",
+        "a soft container to carry things"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Example: Is there any discount on two shirts?"
+      }
+    },
+    {
+      "id": "shop.x.46",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.change"
+      ],
+      "prompt": {
+        "en": "What does 'change' mean?"
+      },
+      "options": [
+        "money the shopkeeper gives back to you",
+        "a plastic card for paying",
+        "the number 100",
+        "how big or small something is"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: I gave him five hundred, and he gave me change."
+      }
+    },
+    {
+      "id": "shop.x.47",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.cash"
+      ],
+      "prompt": {
+        "en": "What does 'cash' mean?"
+      },
+      "options": [
+        "how much something costs",
+        "money in notes and coins",
+        "a lower price than usual",
+        "paper that shows you paid"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Example: I only have cash today."
+      }
+    },
+    {
+      "id": "shop.x.48",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.card"
+      ],
+      "prompt": {
+        "en": "What does 'card' mean?"
+      },
+      "options": [
+        "red, blue, green and so on",
+        "the number 100",
+        "a plastic card for paying",
+        "costing a lot of money"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Example: Do you take a card here?"
+      }
+    },
+    {
+      "id": "shop.x.49",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.receipt"
+      ],
+      "prompt": {
+        "en": "What does 'receipt' mean?"
+      },
+      "options": [
+        "money the shopkeeper gives back to you",
+        "to get something by paying money",
+        "a soft container to carry things",
+        "paper that shows you paid"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Example: Please keep the receipt for exchange."
+      }
+    },
+    {
+      "id": "shop.x.50",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.shopkeeper"
+      ],
+      "prompt": {
+        "en": "What does 'shopkeeper' mean?"
+      },
+      "options": [
+        "costing less than another thing",
+        "how big or small something is",
+        "costing a lot of money",
+        "a person who sells things in a shop"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Example: The shopkeeper was very helpful."
+      }
+    },
+    {
+      "id": "shop.x.51",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.pay"
+      ],
+      "prompt": {
+        "en": "What does 'pay' mean?"
+      },
+      "options": [
+        "how big or small something is",
+        "the number 100",
+        "costing less than another thing",
+        "to give money for something"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Example: I will pay at the counter."
+      }
+    },
+    {
+      "id": "shop.x.52",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.buy"
+      ],
+      "prompt": {
+        "en": "What does 'buy' mean?"
+      },
+      "options": [
+        "costing less than another thing",
+        "to get something by paying money",
+        "a person who sells things in a shop",
+        "a soft container to carry things"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Example: I want to buy a bag for college."
+      }
+    },
+    {
+      "id": "shop.x.53",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.bargain"
+      ],
+      "prompt": {
+        "en": "What does 'bargain' mean?"
+      },
+      "options": [
+        "to ask for a lower price",
+        "a soft container to carry things",
+        "to get something by paying money",
+        "paper that shows you paid"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Example: At the street market, people bargain a lot."
+      }
+    },
+    {
+      "id": "shop.x.54",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.cheaper"
+      ],
+      "prompt": {
+        "en": "What does 'cheaper' mean?"
+      },
+      "options": [
+        "the number 1,000",
+        "a plastic card for paying",
+        "costing less than another thing",
+        "to ask for a lower price"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Example: This blue shirt is cheaper than that one."
+      }
+    },
+    {
+      "id": "shop.x.55",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.thousand"
+      ],
+      "prompt": {
+        "en": "What does 'thousand' mean?"
+      },
+      "options": [
+        "a lower price than usual",
+        "the number 1,000",
+        "money in notes and coins",
+        "costing a lot of money"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Example: The phone costs ten thousand rupees."
+      }
+    },
+    {
+      "id": "shop.x.56",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.bag"
+      ],
+      "prompt": {
+        "en": "What does 'bag' mean?"
+      },
+      "options": [
+        "money the shopkeeper gives back to you",
+        "how much something costs",
+        "a soft container to carry things",
+        "how big or small something is"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Example: Do you want a bag for the vegetables?"
+      }
+    },
+    {
+      "id": "shop.x.57",
+      "kind": "mcq_meaning",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.hundred"
+      ],
+      "prompt": {
+        "en": "What does 'hundred' mean?"
+      },
+      "options": [
+        "money in notes and coins",
+        "how big or small something is",
+        "to give money for something",
+        "the number 100"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "Example: The fare is two hundred rupees."
+      }
+    },
+    {
+      "id": "shop.x.58",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.price"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "What is the ___ of this shirt?",
+      "options": [
+        "holiday",
+        "smell",
+        "story",
+        "price"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "'price' fits because it means how much something costs."
+      }
+    },
+    {
+      "id": "shop.x.59",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.cheap"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "These slippers are ___, only eighty rupees.",
+      "options": [
+        "cheap",
+        "heavy",
+        "loud",
+        "tight"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'cheap' fits because it means not costing much money."
+      }
+    },
+    {
+      "id": "shop.x.60",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "shop.v.discount"
+      ],
+      "prompt": {
+        "en": "Choose the word or phrase that fits the gap."
+      },
+      "stem": "Is there any ___ on two shirts?",
+      "options": [
+        "discount",
+        "smell",
+        "story",
+        "holiday"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "'discount' fits because it means a lower price than usual."
+      }
+    },
+    {
+      "id": "shop.x.61",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "___ is this shirt?",
+      "options": [
+        "How much",
+        "How many",
+        "How long"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use How much to ask the price.",
+        "hi": "दाम पूछने के लिए How much लगाते हैं।"
+      }
+    },
+    {
+      "id": "shop.x.62",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "___ shoes are very comfortable.",
+      "options": [
+        "These",
+        "This",
+        "That"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Shoes is plural, so use these."
+      }
+    },
+    {
+      "id": "shop.x.63",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "This bag is ___ than that bag.",
+      "options": [
+        "cheaper",
+        "cheapest",
+        "more cheap"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Add -er to cheap and use than."
+      }
+    },
+    {
+      "id": "shop.x.64",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "I will pay by ___.",
+      "options": [
+        "card",
+        "cheap",
+        "size"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "You pay by card, cash or UPI."
+      }
+    },
+    {
+      "id": "shop.x.65",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "___ shirts do you want?",
+      "options": [
+        "How many",
+        "How much",
+        "How long"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Shirts can be counted, so use How many."
+      }
+    },
+    {
+      "id": "shop.x.66",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "How much ___ these oranges?",
+      "options": [
+        "are",
+        "is",
+        "do"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Oranges is plural, so use are."
+      }
+    },
+    {
+      "id": "shop.x.67",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "The red phone is ___ than the black one.",
+      "options": [
+        "bigger",
+        "big",
+        "biggest"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Compare two things with the -er form."
+      }
+    },
+    {
+      "id": "shop.x.68",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "It is two ___ rupees.",
+      "options": [
+        "hundred",
+        "hundreds",
+        "hundreded"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "After a number, hundred does not take -s.",
+        "hi": "संख्या के बाद hundred में -s नहीं लगता।"
+      }
+    },
+    {
+      "id": "shop.x.69",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "This is the ___ shop in the market; everything is very low-priced.",
+      "options": [
+        "cheapest",
+        "cheaper",
+        "cheap"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use the -est form for the lowest price in a group."
+      }
+    },
+    {
+      "id": "shop.x.70",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "How ___ money do you have in your bag?",
+      "options": [
+        "much",
+        "many",
+        "few"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Money cannot be counted, so use How much."
+      }
+    },
+    {
+      "id": "shop.x.71",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "I like ___ jacket, but I do not like those jackets.",
+      "options": [
+        "this",
+        "these",
+        "those"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "One jacket near you: this jacket."
+      }
+    },
+    {
+      "id": "shop.x.72",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the correct word for the gap."
+      },
+      "stem": "That laptop is ___ expensive than this one.",
+      "options": [
+        "more",
+        "most",
+        "very"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Long words use more... than."
+      }
+    },
+    {
+      "id": "shop.x.73",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "much",
+        "this",
+        "is",
+        "How",
+        "bag"
+      ],
+      "answer": [
+        3,
+        0,
+        2,
+        1,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: How much is this bag?"
+      }
+    },
+    {
+      "id": "shop.x.74",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "do",
+        "many",
+        "shirts",
+        "you",
+        "want",
+        "How"
+      ],
+      "answer": [
+        5,
+        1,
+        2,
+        0,
+        3,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: How many shirts do you want?"
+      }
+    },
+    {
+      "id": "shop.x.75",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "sugar",
+        "we",
+        "much",
+        "How",
+        "do",
+        "need"
+      ],
+      "answer": [
+        3,
+        2,
+        0,
+        4,
+        1,
+        5
+      ],
+      "explain": {
+        "en": "Correct sentence: How much sugar do we need?"
+      }
+    },
+    {
+      "id": "shop.x.76",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "don't",
+        "this",
+        "one",
+        "I",
+        "like",
+        "I",
+        "shirt,",
+        "but",
+        "that",
+        "like"
+      ],
+      "answer": [
+        5,
+        4,
+        1,
+        6,
+        7,
+        3,
+        0,
+        9,
+        8,
+        2
+      ],
+      "explain": {
+        "en": "Correct sentence: I like this shirt, but I don't like that one."
+      }
+    },
+    {
+      "id": "shop.x.77",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "tight",
+        "are",
+        "too",
+        "shoes",
+        "These"
+      ],
+      "answer": [
+        4,
+        3,
+        1,
+        2,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: These shoes are too tight."
+      }
+    },
+    {
+      "id": "shop.x.78",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "those",
+        "are",
+        "How",
+        "bananas",
+        "much"
+      ],
+      "answer": [
+        2,
+        4,
+        1,
+        0,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: How much are those bananas?"
+      }
+    },
+    {
+      "id": "shop.x.79",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "This",
+        "cheaper",
+        "phone",
+        "is",
+        "than",
+        "that",
+        "phone"
+      ],
+      "answer": [
+        0,
+        2,
+        3,
+        1,
+        4,
+        5,
+        6
+      ],
+      "explain": {
+        "en": "Correct sentence: This phone is cheaper than that phone."
+      }
+    },
+    {
+      "id": "shop.x.80",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "bag",
+        "black",
+        "The",
+        "the",
+        "is",
+        "bigger",
+        "red",
+        "bag",
+        "than"
+      ],
+      "answer": [
+        2,
+        6,
+        7,
+        4,
+        5,
+        8,
+        3,
+        1,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: The red bag is bigger than the black bag."
+      }
+    },
+    {
+      "id": "shop.x.81",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "market",
+        "shop",
+        "cheapest",
+        "is",
+        "the",
+        "in",
+        "This",
+        "the"
+      ],
+      "answer": [
+        6,
+        3,
+        4,
+        2,
+        1,
+        5,
+        7,
+        0
+      ],
+      "explain": {
+        "en": "Correct sentence: This is the cheapest shop in the market."
+      }
+    },
+    {
+      "id": "shop.x.82",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "more",
+        "jacket",
+        "this",
+        "one",
+        "That",
+        "is",
+        "than",
+        "expensive"
+      ],
+      "answer": [
+        4,
+        1,
+        5,
+        0,
+        7,
+        6,
+        2,
+        3
+      ],
+      "explain": {
+        "en": "Correct sentence: That jacket is more expensive than this one."
+      }
+    },
+    {
+      "id": "shop.x.83",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "hundred",
+        "and",
+        "fifty",
+        "two",
+        "is",
+        "It",
+        "rupees"
+      ],
+      "answer": [
+        5,
+        4,
+        3,
+        0,
+        1,
+        2,
+        6
+      ],
+      "explain": {
+        "en": "Correct sentence: It is two hundred and fifty rupees."
+      }
+    },
+    {
+      "id": "shop.x.84",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "cost",
+        "The",
+        "five",
+        "one",
+        "hundred",
+        "thousand",
+        "shoes",
+        "rupees"
+      ],
+      "answer": [
+        1,
+        6,
+        0,
+        3,
+        5,
+        2,
+        4,
+        7
+      ],
+      "explain": {
+        "en": "Correct sentence: The shoes cost one thousand five hundred rupees."
+      }
+    },
+    {
+      "id": "shop.x.85",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "are",
+        "eighty",
+        "each",
+        "tickets",
+        "The",
+        "rupees"
+      ],
+      "answer": [
+        4,
+        3,
+        0,
+        1,
+        5,
+        2
+      ],
+      "explain": {
+        "en": "Correct sentence: The tickets are eighty rupees each."
+      }
+    },
+    {
+      "id": "shop.x.86",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "shop.v.size"
+      ],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "do",
+        "wear",
+        "What",
+        "you",
+        "size"
+      ],
+      "answer": [
+        2,
+        4,
+        0,
+        3,
+        1
+      ],
+      "explain": {
+        "en": "Correct sentence: What size do you wear?"
+      }
+    },
+    {
+      "id": "shop.x.87",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [
+        "shop.v.cash"
+      ],
+      "prompt": {
+        "en": "Put the words in the correct order to make a sentence."
+      },
+      "tokens": [
+        "cash",
+        "have",
+        "only",
+        "I",
+        "today"
+      ],
+      "answer": [
+        3,
+        2,
+        1,
+        0,
+        4
+      ],
+      "explain": {
+        "en": "Correct sentence: I only have cash today."
+      }
+    },
+    {
+      "id": "shop.x.88",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What is the price?"
+      },
+      "audio": "It is three hundred rupees.",
+      "options": [
+        "300 rupees",
+        "30 rupees",
+        "3,000 rupees"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Three hundred is 300."
+      }
+    },
+    {
+      "id": "shop.x.89",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "How will the person pay?"
+      },
+      "audio": "I will pay by card.",
+      "options": [
+        "By card",
+        "By cash",
+        "By UPI"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The speaker says by card."
+      }
+    },
+    {
+      "id": "shop.x.90",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What does the customer want?"
+      },
+      "audio": "Do you have a smaller size in blue?",
+      "options": [
+        "A smaller blue one",
+        "A bigger red one",
+        "A cheaper bag"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Smaller size, blue colour."
+      }
+    },
+    {
+      "id": "shop.x.91",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Which payment is possible?"
+      },
+      "audio": "Sorry, we only take cash today.",
+      "options": [
+        "Cash only",
+        "Card only",
+        "Cash and card"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Only cash is accepted."
+      }
+    },
+    {
+      "id": "shop.x.92",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "How much more are the brown shoes?"
+      },
+      "audio": "The black shoes are eight hundred, and the brown ones are one thousand two hundred.",
+      "options": [
+        "400 rupees more",
+        "200 rupees more",
+        "1,200 rupees more"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "1,200 minus 800 is 400."
+      }
+    },
+    {
+      "id": "shop.x.93",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "prompt": {
+        "en": "What did the person buy?"
+      },
+      "audio": "I came for a phone cover, but I bought a charger as well.",
+      "options": [
+        "A cover and a charger",
+        "Only a cover",
+        "Only a charger"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The word as well means also."
+      }
+    },
+    {
+      "id": "shop.x.94",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "shop.l.clothes_shop",
+      "audio": "Good morning. Can I help you? Yes, how much is this shirt? It is six hundred and fifty rupees. Do you have a smaller size? I wear medium. Yes, here is a medium. Do you want it in blue or white? Blue, please. I will take it.",
+      "prompt": {
+        "en": "How much is the shirt?"
+      },
+      "options": [
+        "Six hundred and fifty rupees",
+        "Five hundred and sixty rupees",
+        "One thousand rupees"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Price, size and colour in a clothes shop' and check the answer."
+      }
+    },
+    {
+      "id": "shop.x.95",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "shop.l.clothes_shop",
+      "audio": "Good morning. Can I help you? Yes, how much is this shirt? It is six hundred and fifty rupees. Do you have a smaller size? I wear medium. Yes, here is a medium. Do you want it in blue or white? Blue, please. I will take it.",
+      "prompt": {
+        "en": "The customer wants a medium size."
+      },
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Price, size and colour in a clothes shop' and check the answer."
+      }
+    },
+    {
+      "id": "shop.x.96",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "shop.l.clothes_shop",
+      "audio": "Good morning. Can I help you? Yes, how much is this shirt? It is six hundred and fifty rupees. Do you have a smaller size? I wear medium. Yes, here is a medium. Do you want it in blue or white? Blue, please. I will take it.",
+      "prompt": {
+        "en": "Which colour does the customer choose?"
+      },
+      "options": [
+        "White",
+        "Blue",
+        "Black"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Listen again to the script 'Price, size and colour in a clothes shop' and check the answer."
+      }
+    },
+    {
+      "id": "shop.x.97",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "shop.l.street_bargain",
+      "audio": "Sir, look at these bags. Very good quality! How much is the brown one? Four hundred rupees. That is too expensive. Can you give a discount? For you, three hundred and fifty. Three hundred and I will take two bags. Okay, two bags for six hundred. Done.",
+      "prompt": {
+        "en": "What does the customer want to buy?"
+      },
+      "options": [
+        "Bags",
+        "Shoes",
+        "Shirts"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Bargaining at a street market' and check the answer."
+      }
+    },
+    {
+      "id": "shop.x.98",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "shop.l.street_bargain",
+      "audio": "Sir, look at these bags. Very good quality! How much is the brown one? Four hundred rupees. That is too expensive. Can you give a discount? For you, three hundred and fifty. Three hundred and I will take two bags. Okay, two bags for six hundred. Done.",
+      "prompt": {
+        "en": "What is the first price?"
+      },
+      "options": [
+        "Three hundred",
+        "Three hundred and fifty",
+        "Four hundred"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Listen again to the script 'Bargaining at a street market' and check the answer."
+      }
+    },
+    {
+      "id": "shop.x.99",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "shop.l.street_bargain",
+      "audio": "Sir, look at these bags. Very good quality! How much is the brown one? Four hundred rupees. That is too expensive. Can you give a discount? For you, three hundred and fifty. Three hundred and I will take two bags. Okay, two bags for six hundred. Done.",
+      "prompt": {
+        "en": "How much does the customer pay for two bags?"
+      },
+      "options": [
+        "Six hundred rupees",
+        "Seven hundred rupees",
+        "Three hundred rupees"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Bargaining at a street market' and check the answer."
+      }
+    },
+    {
+      "id": "shop.x.100",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "shop.l.shoe_payment",
+      "audio": "These shoes are one thousand two hundred rupees. Can I pay by card? Sorry, the card machine is not working today. Cash or UPI is fine. UPI is okay. Do you have a QR code? Yes, it is on the counter. Do you want a bag? No, thank you. But please give me the receipt.",
+      "prompt": {
+        "en": "The card machine is working."
+      },
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Listen again to the script 'Paying at the counter' and check the answer."
+      }
+    },
+    {
+      "id": "shop.x.101",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "shop.l.shoe_payment",
+      "audio": "These shoes are one thousand two hundred rupees. Can I pay by card? Sorry, the card machine is not working today. Cash or UPI is fine. UPI is okay. Do you have a QR code? Yes, it is on the counter. Do you want a bag? No, thank you. But please give me the receipt.",
+      "prompt": {
+        "en": "How does the customer pay?"
+      },
+      "options": [
+        "By UPI",
+        "By card",
+        "By cheque"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Paying at the counter' and check the answer."
+      }
+    },
+    {
+      "id": "shop.x.102",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "shop.l.shoe_payment",
+      "audio": "These shoes are one thousand two hundred rupees. Can I pay by card? Sorry, the card machine is not working today. Cash or UPI is fine. UPI is okay. Do you have a QR code? Yes, it is on the counter. Do you want a bag? No, thank you. But please give me the receipt.",
+      "prompt": {
+        "en": "What does the customer ask for at the end?"
+      },
+      "options": [
+        "A bag",
+        "A receipt",
+        "A discount"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Listen again to the script 'Paying at the counter' and check the answer."
+      }
+    },
+    {
+      "id": "shop.x.103",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "shop.l.vegetable_vendor",
+      "audio": "Tomatoes, forty rupees a kilo. Fresh tomatoes! How much are the onions? Thirty rupees a kilo. Two kilos of onions and one kilo of tomatoes, please. That is one hundred rupees. Do you have change? I have no small notes. I have a hundred-rupee note.",
+      "prompt": {
+        "en": "How much are the tomatoes for one kilo?"
+      },
+      "options": [
+        "Thirty rupees",
+        "Forty rupees",
+        "Sixty rupees"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Listen again to the script 'Buying vegetables from a vendor' and check the answer."
+      }
+    },
+    {
+      "id": "shop.x.104",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "shop.l.vegetable_vendor",
+      "audio": "Tomatoes, forty rupees a kilo. Fresh tomatoes! How much are the onions? Thirty rupees a kilo. Two kilos of onions and one kilo of tomatoes, please. That is one hundred rupees. Do you have change? I have no small notes. I have a hundred-rupee note.",
+      "prompt": {
+        "en": "How many kilos of onions does the customer buy?"
+      },
+      "options": [
+        "One",
+        "Two",
+        "Three"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Listen again to the script 'Buying vegetables from a vendor' and check the answer."
+      }
+    },
+    {
+      "id": "shop.x.105",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "shop.l.vegetable_vendor",
+      "audio": "Tomatoes, forty rupees a kilo. Fresh tomatoes! How much are the onions? Thirty rupees a kilo. Two kilos of onions and one kilo of tomatoes, please. That is one hundred rupees. Do you have change? I have no small notes. I have a hundred-rupee note.",
+      "prompt": {
+        "en": "Why does the vendor ask about change?"
+      },
+      "options": [
+        "He has no small notes",
+        "The price is wrong",
+        "He wants a card"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Buying vegetables from a vendor' and check the answer."
+      }
+    },
+    {
+      "id": "shop.x.106",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "shop.l.two_phones",
+      "audio": "This phone is fifteen thousand rupees. It has a very good camera. And that one? That one is cheaper. It is twelve thousand. The battery is bigger, but the camera is not as good. Hmm. I use the phone for calls and videos. I think I will take the cheaper one. Good choice. We also have a discount on covers.",
+      "prompt": {
+        "en": "Which phone is cheaper?"
+      },
+      "options": [
+        "The first phone",
+        "The second phone",
+        "They cost the same"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "Listen again to the script 'Comparing two phones in a shop' and check the answer."
+      }
+    },
+    {
+      "id": "shop.x.107",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "shop.l.two_phones",
+      "audio": "This phone is fifteen thousand rupees. It has a very good camera. And that one? That one is cheaper. It is twelve thousand. The battery is bigger, but the camera is not as good. Hmm. I use the phone for calls and videos. I think I will take the cheaper one. Good choice. We also have a discount on covers.",
+      "prompt": {
+        "en": "What is better on the cheaper phone?"
+      },
+      "options": [
+        "The battery",
+        "The camera",
+        "The colour"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Comparing two phones in a shop' and check the answer."
+      }
+    },
+    {
+      "id": "shop.x.108",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [],
+      "scriptId": "shop.l.two_phones",
+      "audio": "This phone is fifteen thousand rupees. It has a very good camera. And that one? That one is cheaper. It is twelve thousand. The battery is bigger, but the camera is not as good. Hmm. I use the phone for calls and videos. I think I will take the cheaper one. Good choice. We also have a discount on covers.",
+      "prompt": {
+        "en": "What does the customer decide?"
+      },
+      "options": [
+        "To buy the cheaper phone",
+        "To buy the expensive phone",
+        "To buy nothing"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Listen again to the script 'Comparing two phones in a shop' and check the answer."
+      }
+    },
+    {
+      "id": "shop.x.109",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "shop.v.cash"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I only have cash today.",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "shop.x.110",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "shop.v.size"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "What size do you wear?",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "shop.x.111",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "shop.v.colour"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Do you have a different colour?",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "shop.x.112",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "shop.ph.how_much_this"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Excuse me, how much is this?",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "shop.x.113",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "shop.v.card"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Do you take a card here?",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "shop.x.114",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "shop.ph.how_much_these"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "How much are these oranges?",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "shop.x.115",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "shop.v.shopkeeper"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "The shopkeeper was very helpful.",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "shop.x.116",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "shop.v.pay"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I will pay at the counter.",
+      "explain": {
+        "en": "Say it slowly and clearly."
+      }
+    },
+    {
+      "id": "shop.x.117",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "shop.v.expensive"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Mangoes are expensive in the early season.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "shop.x.118",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "shop.v.pay"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "You can pay by UPI or cash.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "shop.x.119",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "shop.v.discount"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Is there any discount on two shirts?",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "shop.x.120",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "shop.v.hundred"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "The fare is two hundred rupees.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "shop.x.121",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "shop.v.thousand"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "The phone costs ten thousand rupees.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "shop.x.122",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "shop.v.receipt"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "Please keep the receipt for exchange.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "shop.x.123",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "shop.v.cheap"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "These slippers are cheap, only eighty rupees.",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "shop.x.124",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "shop.v.price"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "What is the price of this shirt?",
+      "explain": {
+        "en": "Say it at a natural speed. Keep the word stress strong."
+      }
+    },
+    {
+      "id": "shop.x.125",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "shop.v.cheaper"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "This blue shirt is cheaper than that one.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "shop.x.126",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "shop.ph.give_discount"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I am buying three. Can you give a discount?",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "shop.x.127",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "shop.ph.try_on"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I like this kurta. Can I try this on?",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "shop.x.128",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "shop.v.change"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I gave him five hundred, and he gave me change.",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "shop.x.129",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "shop.ph.in_blue"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I like the style. Do you have this in blue?",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "shop.x.130",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "shop.ph.have_change"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "I only have a five-hundred note. Do you have change?",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "shop.x.131",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "shop.ph.pay_by_card"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "It is a big bill. Can I pay by card?",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    },
+    {
+      "id": "shop.x.132",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "shop.ph.smaller_size"
+      ],
+      "prompt": {
+        "en": "Listen, then say this sentence."
+      },
+      "target": "This is big for me. Do you have a smaller size?",
+      "explain": {
+        "en": "Say the whole sentence in one breath, with natural rhythm."
+      }
+    }
+  ]
+}

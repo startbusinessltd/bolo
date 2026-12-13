@@ -1,0 +1,2432 @@
+{
+  "schema": "bolo.unit/1",
+  "version": 1,
+  "lang": "en",
+  "code": "PERSON",
+  "status": "draft",
+  "levelBand": "A1",
+  "title": {
+    "en": "About me",
+    "hi": "मेरे बारे में"
+  },
+  "canDo": {
+    "en": "I can tell my country, age, work or study, and say simple numbers."
+  },
+  "sets": [
+    {
+      "key": "facts",
+      "title": {
+        "en": "Facts about me"
+      },
+      "itemIds": [
+        "person.v.country",
+        "person.v.age",
+        "person.v.student",
+        "person.v.teacher",
+        "person.v.work",
+        "person.v.number",
+        "person.v.twenty",
+        "person.v.ten",
+        "person.v.hundred",
+        "person.f.phone_number"
+      ],
+      "patternIds": [
+        "person.p.i_am",
+        "person.p.i_work_in"
+      ]
+    },
+    {
+      "key": "self_intro",
+      "title": {
+        "en": "Self-introduction"
+      },
+      "itemIds": [
+        "person.v.work",
+        "person.v.number",
+        "person.v.twenty",
+        "person.v.ten",
+        "person.f.i_am_from",
+        "person.f.years_old",
+        "person.f.i_work_in",
+        "person.f.i_study_at",
+        "person.v.hundred",
+        "person.f.phone_number"
+      ],
+      "patternIds": [
+        "person.p.i_am",
+        "person.p.i_work_in"
+      ]
+    },
+    {
+      "key": "numbers",
+      "title": {
+        "en": "Numbers"
+      },
+      "itemIds": [
+        "person.v.teacher",
+        "person.v.work",
+        "person.v.number",
+        "person.v.twenty",
+        "person.v.ten",
+        "person.f.i_am_from",
+        "person.f.years_old",
+        "person.f.i_work_in",
+        "person.f.i_study_at",
+        "person.v.hundred",
+        "person.f.phone_number"
+      ],
+      "patternIds": [
+        "person.p.how_old"
+      ]
+    },
+    {
+      "key": "core",
+      "title": {
+        "en": "All items"
+      },
+      "itemIds": [
+        "person.v.country",
+        "person.v.age",
+        "person.v.student",
+        "person.v.teacher",
+        "person.v.work",
+        "person.v.number",
+        "person.v.twenty",
+        "person.v.ten",
+        "person.f.i_am_from",
+        "person.f.years_old",
+        "person.f.i_work_in",
+        "person.f.i_study_at",
+        "person.v.hundred",
+        "person.f.phone_number"
+      ],
+      "patternIds": [
+        "person.p.i_am",
+        "person.p.i_work_in",
+        "person.p.how_old"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "person.v.country",
+      "type": "word",
+      "text": "country",
+      "pos": "noun",
+      "gloss": "the land where you live",
+      "meanings": {
+        "hi": "देश"
+      },
+      "examples": [
+        {
+          "text": "My country is India.",
+          "meanings": {
+            "hi": "मेरा देश भारत है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "person.v.age",
+      "type": "word",
+      "text": "age",
+      "pos": "noun",
+      "gloss": "how many years old you are",
+      "meanings": {
+        "hi": "उम्र"
+      },
+      "examples": [
+        {
+          "text": "My age is twenty.",
+          "meanings": {
+            "hi": "मेरी उम्र बीस साल है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "person.v.student",
+      "type": "word",
+      "text": "student",
+      "pos": "noun",
+      "gloss": "a person who studies",
+      "meanings": {
+        "hi": "विद्यार्थी"
+      },
+      "examples": [
+        {
+          "text": "I am a student.",
+          "meanings": {
+            "hi": "मैं एक विद्यार्थी हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "person.v.teacher",
+      "type": "word",
+      "text": "teacher",
+      "pos": "noun",
+      "gloss": "a person who teaches",
+      "meanings": {
+        "hi": "शिक्षक"
+      },
+      "examples": [
+        {
+          "text": "My teacher is kind.",
+          "meanings": {
+            "hi": "मेरे शिक्षक दयालु हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "person.v.work",
+      "type": "word",
+      "text": "work",
+      "pos": "verb",
+      "gloss": "to do a job",
+      "meanings": {
+        "hi": "काम करना"
+      },
+      "examples": [
+        {
+          "text": "I work in a shop.",
+          "meanings": {
+            "hi": "मैं एक दुकान में काम करता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "person.v.number",
+      "type": "word",
+      "text": "number",
+      "pos": "noun",
+      "gloss": "a figure like 5 or 20",
+      "meanings": {
+        "hi": "संख्या"
+      },
+      "examples": [
+        {
+          "text": "My phone number is on this card.",
+          "meanings": {
+            "hi": "मेरा फ़ोन नंबर इस कार्ड पर है।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "person.v.twenty",
+      "type": "word",
+      "text": "twenty",
+      "pos": "number",
+      "gloss": "the number 20",
+      "meanings": {
+        "hi": "बीस"
+      },
+      "examples": [
+        {
+          "text": "I have twenty rupees.",
+          "meanings": {
+            "hi": "मेरे पास बीस रुपये हैं।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "person.v.ten",
+      "type": "word",
+      "text": "ten",
+      "pos": "number",
+      "gloss": "the number 10",
+      "meanings": {
+        "hi": "दस"
+      },
+      "examples": [
+        {
+          "text": "Ten people are on the bus.",
+          "meanings": {
+            "hi": "बस में दस लोग हैं।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "person.f.i_am_from",
+      "type": "phrase",
+      "text": "I am from",
+      "pos": "phrase",
+      "gloss": "words to say your home place",
+      "meanings": {
+        "hi": "मैं ... से हूँ"
+      },
+      "examples": [
+        {
+          "text": "I am from Jaipur.",
+          "meanings": {
+            "hi": "मैं जयपुर से हूँ।"
+          }
+        }
+      ],
+      "difficulty": 1,
+      "taught": true
+    },
+    {
+      "id": "person.f.years_old",
+      "type": "phrase",
+      "text": "years old",
+      "pos": "phrase",
+      "gloss": "words used to tell your age",
+      "meanings": {
+        "hi": "साल का"
+      },
+      "examples": [
+        {
+          "text": "I am twenty years old.",
+          "meanings": {
+            "hi": "मैं बीस साल का हूँ।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "person.f.i_work_in",
+      "type": "phrase",
+      "text": "I work in",
+      "pos": "phrase",
+      "gloss": "words to say where you work",
+      "meanings": {
+        "hi": "मैं ... में काम करता हूँ"
+      },
+      "examples": [
+        {
+          "text": "I work in a bank.",
+          "meanings": {
+            "hi": "मैं एक बैंक में काम करता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "person.f.i_study_at",
+      "type": "phrase",
+      "text": "I study at",
+      "pos": "phrase",
+      "gloss": "words to say where you study",
+      "meanings": {
+        "hi": "मैं ... में पढ़ता हूँ"
+      },
+      "examples": [
+        {
+          "text": "I study at a college in Delhi.",
+          "meanings": {
+            "hi": "मैं दिल्ली के एक कॉलेज में पढ़ता हूँ।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": true
+    },
+    {
+      "id": "person.v.hundred",
+      "type": "word",
+      "text": "hundred",
+      "pos": "number",
+      "gloss": "the number 100",
+      "meanings": {
+        "hi": "सौ"
+      },
+      "examples": [
+        {
+          "text": "The ticket costs one hundred rupees.",
+          "meanings": {
+            "hi": "टिकट की कीमत सौ रुपये है।"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": false
+    },
+    {
+      "id": "person.f.phone_number",
+      "type": "phrase",
+      "text": "phone number",
+      "pos": "phrase",
+      "gloss": "the digits you call",
+      "meanings": {
+        "hi": "फ़ोन नंबर"
+      },
+      "examples": [
+        {
+          "text": "What is your phone number?",
+          "meanings": {
+            "hi": "आपका फ़ोन नंबर क्या है?"
+          }
+        }
+      ],
+      "difficulty": 2,
+      "taught": false
+    }
+  ],
+  "patterns": [
+    {
+      "id": "person.p.i_am",
+      "title": {
+        "en": "I am + job, age or place"
+      },
+      "formula": "I + am + job / age",
+      "explain": {
+        "en": "Use I am to say your job or your age.",
+        "hi": "अपना काम या उम्र बताने के लिए I am बोलें।"
+      },
+      "examples": [
+        {
+          "text": "I am a student.",
+          "meanings": {
+            "hi": "मैं एक विद्यार्थी हूँ।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.be_verb"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I student.",
+          "right": "I am a student."
+        }
+      ]
+    },
+    {
+      "id": "person.p.i_work_in",
+      "title": {
+        "en": "I work in / I study at"
+      },
+      "formula": "I + work in / study at + place",
+      "explain": {
+        "en": "Use in for a city or a building, and at for a college.",
+        "hi": "शहर या इमारत के लिए in और कॉलेज के लिए at बोलें।"
+      },
+      "examples": [
+        {
+          "text": "I work in a bank.",
+          "meanings": {
+            "hi": "मैं एक बैंक में काम करता हूँ।"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.prepositions"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "I work on a bank.",
+          "right": "I work in a bank."
+        }
+      ]
+    },
+    {
+      "id": "person.p.how_old",
+      "title": {
+        "en": "How old are you?"
+      },
+      "formula": "How old + are + you?",
+      "explain": {
+        "en": "Ask the age of a person with How old are you?",
+        "hi": "उम्र पूछने के लिए How old are you? बोलें।"
+      },
+      "examples": [
+        {
+          "text": "How old are you?",
+          "meanings": {
+            "hi": "आपकी उम्र कितनी है?"
+          }
+        }
+      ],
+      "errorKeys": [
+        "gram.question_form"
+      ],
+      "commonErrors": [
+        {
+          "wrong": "How old you are?",
+          "right": "How old are you?"
+        }
+      ]
+    }
+  ],
+  "listening": [
+    {
+      "id": "person.l.new_classmate",
+      "title": {
+        "en": "A new classmate",
+        "hi": "नया सहपाठी"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Hi, where are you from?"
+        },
+        {
+          "speaker": "B",
+          "text": "I am from Jaipur. I am twenty years old."
+        },
+        {
+          "speaker": "A",
+          "text": "What do you do?"
+        },
+        {
+          "speaker": "B",
+          "text": "I study at a college in Delhi."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "person.l.new_classmate.q1",
+          "type": "mcq",
+          "tier": "support",
+          "prompt": {
+            "en": "Where is the speaker from?"
+          },
+          "options": [
+            "Delhi",
+            "Pune",
+            "Jaipur"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "person.l.new_classmate.q2",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "How old is the speaker?"
+          },
+          "options": [
+            "Twelve",
+            "Twenty",
+            "Thirty"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "person.l.phone_number",
+      "title": {
+        "en": "A phone number",
+        "hi": "फ़ोन नंबर"
+      },
+      "script": [
+        {
+          "speaker": "A",
+          "text": "What is your phone number?"
+        },
+        {
+          "speaker": "B",
+          "text": "My number is nine, eight, one, two, three, four, five, six, seven, zero."
+        },
+        {
+          "speaker": "A",
+          "text": "Nine, eight, one, two, three. Is that right?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, that is right. Thank you."
+        }
+      ],
+      "speeds": {
+        "slow": 0.8,
+        "normal": 1
+      },
+      "questions": [
+        {
+          "id": "person.l.phone_number.q1",
+          "type": "mcq",
+          "tier": "core",
+          "prompt": {
+            "en": "What does A ask for?"
+          },
+          "options": [
+            "A phone number",
+            "A bus ticket",
+            "A name"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "person.l.phone_number.q2",
+          "type": "mcq",
+          "tier": "stretch",
+          "prompt": {
+            "en": "What is the first number?"
+          },
+          "options": [
+            "Eight",
+            "One",
+            "Nine"
+          ],
+          "answer": 2
+        }
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "person.s.my_facts",
+      "tier": "support",
+      "prompt": {
+        "en": "Tell me your name, age and country."
+      },
+      "frames": [
+        "I am ___ years old.",
+        "I am from ___."
+      ],
+      "targetItemIds": [
+        "person.v.country",
+        "person.v.age",
+        "person.f.i_am_from",
+        "person.f.years_old"
+      ],
+      "targetPatternIds": [
+        "person.p.i_am"
+      ],
+      "expectedTurns": 4,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "person.s.my_work",
+      "tier": "core",
+      "prompt": {
+        "en": "Tell me about your work or study in four sentences."
+      },
+      "frames": [
+        "I study at ___."
+      ],
+      "targetItemIds": [
+        "person.v.student",
+        "person.v.work",
+        "person.f.i_work_in",
+        "person.f.i_study_at"
+      ],
+      "targetPatternIds": [
+        "person.p.i_work_in"
+      ],
+      "expectedTurns": 6,
+      "pronunciationFocus": null
+    },
+    {
+      "id": "person.s.intro_60",
+      "tier": "stretch",
+      "prompt": {
+        "en": "Give a one-minute introduction about yourself: name, age, place, work or study."
+      },
+      "frames": [],
+      "targetItemIds": [
+        "person.v.country",
+        "person.v.age",
+        "person.f.i_am_from",
+        "person.f.years_old"
+      ],
+      "targetPatternIds": [
+        "person.p.i_am",
+        "person.p.i_work_in"
+      ],
+      "expectedTurns": 8,
+      "pronunciationFocus": null
+    }
+  ],
+  "roleplays": [
+    {
+      "id": "person.r.new_colleague",
+      "title": {
+        "en": "New colleague at the tea stall"
+      },
+      "aiRole": "a new colleague",
+      "learnerRole": "you",
+      "situation": {
+        "en": "You meet a new colleague at a tea stall and exchange simple details."
+      },
+      "goalTags": [
+        "work",
+        "daily"
+      ],
+      "openingLine": "Hello! Where are you from?",
+      "tiers": {
+        "support": {
+          "aiSpeed": "slow",
+          "hints": true,
+          "turns": 4
+        },
+        "core": {
+          "aiSpeed": "normal",
+          "hints": false,
+          "turns": 6
+        },
+        "stretch": {
+          "aiSpeed": "fast",
+          "hints": false,
+          "turns": 8,
+          "twist": {
+            "en": "The other person changes the plan at the last moment."
+          }
+        }
+      },
+      "objectives": [
+        "say where you are from",
+        "say your work"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "person.x.001",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "person.v.country"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"country\"."
+      },
+      "options": [
+        "the land where you live",
+        "how many years old you are",
+        "a person who studies",
+        "a person who teaches"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"country\" means: the land where you live."
+      }
+    },
+    {
+      "id": "person.x.002",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "person.v.country"
+      ],
+      "prompt": {
+        "en": "What does \"country\" mean in Hindi?"
+      },
+      "options": [
+        "उम्र",
+        "देश",
+        "विद्यार्थी",
+        "शिक्षक"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"country\" means देश. Example: My country is India."
+      }
+    },
+    {
+      "id": "person.x.003",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "person.v.country"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "My ___ is India.",
+      "options": [
+        "age",
+        "student",
+        "country",
+        "teacher"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The sentence is: My country is India."
+      }
+    },
+    {
+      "id": "person.x.004",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "person.v.age"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"age\"."
+      },
+      "options": [
+        "a person who studies",
+        "how many years old you are",
+        "a person who teaches",
+        "to do a job"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"age\" means: how many years old you are."
+      }
+    },
+    {
+      "id": "person.x.005",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "person.v.age"
+      ],
+      "prompt": {
+        "en": "What does \"age\" mean in Hindi?"
+      },
+      "options": [
+        "विद्यार्थी",
+        "शिक्षक",
+        "उम्र",
+        "काम करना"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"age\" means उम्र. Example: My age is twenty."
+      }
+    },
+    {
+      "id": "person.x.006",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "person.v.age"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "My ___ is twenty.",
+      "options": [
+        "student",
+        "teacher",
+        "work",
+        "age"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "The sentence is: My age is twenty."
+      }
+    },
+    {
+      "id": "person.x.007",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "person.v.student"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"student\"."
+      },
+      "options": [
+        "a person who teaches",
+        "to do a job",
+        "a person who studies",
+        "a figure like 5 or 20"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"student\" means: a person who studies."
+      }
+    },
+    {
+      "id": "person.x.008",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "person.v.student"
+      ],
+      "prompt": {
+        "en": "What does \"student\" mean in Hindi?"
+      },
+      "options": [
+        "शिक्षक",
+        "काम करना",
+        "संख्या",
+        "विद्यार्थी"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"student\" means विद्यार्थी. Example: I am a student."
+      }
+    },
+    {
+      "id": "person.x.009",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "person.v.student"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I am a ___.",
+      "options": [
+        "student",
+        "teacher",
+        "work",
+        "number"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The sentence is: I am a student."
+      }
+    },
+    {
+      "id": "person.x.010",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "person.v.teacher"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"teacher\"."
+      },
+      "options": [
+        "to do a job",
+        "a figure like 5 or 20",
+        "the number 20",
+        "a person who teaches"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"teacher\" means: a person who teaches."
+      }
+    },
+    {
+      "id": "person.x.011",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "person.v.teacher"
+      ],
+      "prompt": {
+        "en": "What does \"teacher\" mean in Hindi?"
+      },
+      "options": [
+        "शिक्षक",
+        "काम करना",
+        "संख्या",
+        "बीस"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"teacher\" means शिक्षक. Example: My teacher is kind."
+      }
+    },
+    {
+      "id": "person.x.012",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "person.v.teacher"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "My ___ is kind.",
+      "options": [
+        "work",
+        "teacher",
+        "number",
+        "twenty"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The sentence is: My teacher is kind."
+      }
+    },
+    {
+      "id": "person.x.013",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "person.v.work"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"work\"."
+      },
+      "options": [
+        "to do a job",
+        "a figure like 5 or 20",
+        "the number 20",
+        "the number 10"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"work\" means: to do a job."
+      }
+    },
+    {
+      "id": "person.x.014",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "person.v.work"
+      ],
+      "prompt": {
+        "en": "What does \"work\" mean in Hindi?"
+      },
+      "options": [
+        "संख्या",
+        "काम करना",
+        "बीस",
+        "दस"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"work\" means काम करना. Example: I work in a shop."
+      }
+    },
+    {
+      "id": "person.x.015",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "person.v.work"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I ___ in a shop.",
+      "options": [
+        "number",
+        "twenty",
+        "work",
+        "ten"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The sentence is: I work in a shop."
+      }
+    },
+    {
+      "id": "person.x.016",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "person.v.number"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"number\"."
+      },
+      "options": [
+        "the number 20",
+        "a figure like 5 or 20",
+        "the number 10",
+        "words to say your home place"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"number\" means: a figure like 5 or 20."
+      }
+    },
+    {
+      "id": "person.x.017",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "person.v.number"
+      ],
+      "prompt": {
+        "en": "What does \"number\" mean in Hindi?"
+      },
+      "options": [
+        "बीस",
+        "दस",
+        "संख्या",
+        "मैं ... से हूँ"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"number\" means संख्या. Example: My phone number is on this card."
+      }
+    },
+    {
+      "id": "person.x.018",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "person.v.number"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "My phone ___ is on this card.",
+      "options": [
+        "twenty",
+        "ten",
+        "I am from",
+        "number"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "The sentence is: My phone number is on this card."
+      }
+    },
+    {
+      "id": "person.x.019",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "person.v.twenty"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"twenty\"."
+      },
+      "options": [
+        "the number 10",
+        "words to say your home place",
+        "the number 20",
+        "words used to tell your age"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"twenty\" means: the number 20."
+      }
+    },
+    {
+      "id": "person.x.020",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "person.v.twenty"
+      ],
+      "prompt": {
+        "en": "What does \"twenty\" mean in Hindi?"
+      },
+      "options": [
+        "दस",
+        "मैं ... से हूँ",
+        "साल का",
+        "बीस"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"twenty\" means बीस. Example: I have twenty rupees."
+      }
+    },
+    {
+      "id": "person.x.021",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "person.v.twenty"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I have ___ rupees.",
+      "options": [
+        "twenty",
+        "ten",
+        "I am from",
+        "years old"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The sentence is: I have twenty rupees."
+      }
+    },
+    {
+      "id": "person.x.022",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "person.v.ten"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"ten\"."
+      },
+      "options": [
+        "words to say your home place",
+        "words used to tell your age",
+        "words to say where you work",
+        "the number 10"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"ten\" means: the number 10."
+      }
+    },
+    {
+      "id": "person.x.023",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "person.v.ten"
+      ],
+      "prompt": {
+        "en": "What does \"ten\" mean in Hindi?"
+      },
+      "options": [
+        "दस",
+        "मैं ... से हूँ",
+        "साल का",
+        "मैं ... में काम करता हूँ"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"ten\" means दस. Example: Ten people are on the bus."
+      }
+    },
+    {
+      "id": "person.x.024",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "person.v.ten"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "___ people are on the bus.",
+      "options": [
+        "I am from",
+        "ten",
+        "years old",
+        "I work in"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The sentence is: Ten people are on the bus."
+      }
+    },
+    {
+      "id": "person.x.025",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "person.f.i_am_from"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"I am from\"."
+      },
+      "options": [
+        "words to say your home place",
+        "words used to tell your age",
+        "words to say where you work",
+        "words to say where you study"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"I am from\" means: words to say your home place."
+      }
+    },
+    {
+      "id": "person.x.026",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "person.f.i_am_from"
+      ],
+      "prompt": {
+        "en": "What does \"I am from\" mean in Hindi?"
+      },
+      "options": [
+        "साल का",
+        "मैं ... से हूँ",
+        "मैं ... में काम करता हूँ",
+        "मैं ... में पढ़ता हूँ"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"I am from\" means मैं ... से हूँ. Example: I am from Jaipur."
+      }
+    },
+    {
+      "id": "person.x.027",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "person.f.i_am_from"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "___ Jaipur.",
+      "options": [
+        "years old",
+        "I work in",
+        "I am from",
+        "I study at"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "The sentence is: I am from Jaipur."
+      }
+    },
+    {
+      "id": "person.x.028",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "person.f.years_old"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"years old\"."
+      },
+      "options": [
+        "words to say where you work",
+        "words used to tell your age",
+        "words to say where you study",
+        "the land where you live"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "\"years old\" means: words used to tell your age."
+      }
+    },
+    {
+      "id": "person.x.029",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "person.f.years_old"
+      ],
+      "prompt": {
+        "en": "What does \"years old\" mean in Hindi?"
+      },
+      "options": [
+        "मैं ... में काम करता हूँ",
+        "मैं ... में पढ़ता हूँ",
+        "साल का",
+        "देश"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"years old\" means साल का. Example: I am twenty years old."
+      }
+    },
+    {
+      "id": "person.x.030",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "person.f.years_old"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I am twenty ___.",
+      "options": [
+        "I work in",
+        "I study at",
+        "country",
+        "years old"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "The sentence is: I am twenty years old."
+      }
+    },
+    {
+      "id": "person.x.031",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "person.f.i_work_in"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"I work in\"."
+      },
+      "options": [
+        "words to say where you study",
+        "the land where you live",
+        "words to say where you work",
+        "how many years old you are"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "\"I work in\" means: words to say where you work."
+      }
+    },
+    {
+      "id": "person.x.032",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "person.f.i_work_in"
+      ],
+      "prompt": {
+        "en": "What does \"I work in\" mean in Hindi?"
+      },
+      "options": [
+        "मैं ... में पढ़ता हूँ",
+        "देश",
+        "उम्र",
+        "मैं ... में काम करता हूँ"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"I work in\" means मैं ... में काम करता हूँ. Example: I work in a bank."
+      }
+    },
+    {
+      "id": "person.x.033",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "person.f.i_work_in"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "___ a bank.",
+      "options": [
+        "I work in",
+        "I study at",
+        "country",
+        "age"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "The sentence is: I work in a bank."
+      }
+    },
+    {
+      "id": "person.x.034",
+      "kind": "mcq_meaning",
+      "tier": "support",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "person.f.i_study_at"
+      ],
+      "prompt": {
+        "en": "Choose the meaning of \"I study at\"."
+      },
+      "options": [
+        "the land where you live",
+        "how many years old you are",
+        "a person who studies",
+        "words to say where you study"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "\"I study at\" means: words to say where you study."
+      }
+    },
+    {
+      "id": "person.x.035",
+      "kind": "mcq_meaning",
+      "tier": "core",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "person.f.i_study_at"
+      ],
+      "prompt": {
+        "en": "What does \"I study at\" mean in Hindi?"
+      },
+      "options": [
+        "मैं ... में पढ़ता हूँ",
+        "देश",
+        "उम्र",
+        "विद्यार्थी"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "\"I study at\" means मैं ... में पढ़ता हूँ. Example: I study at a college in Delhi."
+      }
+    },
+    {
+      "id": "person.x.036",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "vocabulary",
+      "itemRefs": [
+        "person.f.i_study_at"
+      ],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "___ a college in Delhi.",
+      "options": [
+        "country",
+        "I study at",
+        "age",
+        "student"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "The sentence is: I study at a college in Delhi."
+      }
+    },
+    {
+      "id": "person.x.037",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "person.v.country"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "country",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"country\"."
+      }
+    },
+    {
+      "id": "person.x.038",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "person.v.country"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "My country is India.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: My country is India."
+      }
+    },
+    {
+      "id": "person.x.039",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "person.v.country"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "My country is India.",
+      "explain": {
+        "en": "Keep a steady rhythm: My country is India."
+      }
+    },
+    {
+      "id": "person.x.040",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "person.v.age"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "age",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"age\"."
+      }
+    },
+    {
+      "id": "person.x.041",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "person.v.age"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "My age is twenty.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: My age is twenty."
+      }
+    },
+    {
+      "id": "person.x.042",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "person.v.age"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "My age is twenty.",
+      "explain": {
+        "en": "Keep a steady rhythm: My age is twenty."
+      }
+    },
+    {
+      "id": "person.x.043",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "person.v.student"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "student",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"student\"."
+      }
+    },
+    {
+      "id": "person.x.044",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "person.v.student"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "I am a student.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: I am a student."
+      }
+    },
+    {
+      "id": "person.x.045",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "person.v.student"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "I am a student.",
+      "explain": {
+        "en": "Keep a steady rhythm: I am a student."
+      }
+    },
+    {
+      "id": "person.x.046",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "person.v.teacher"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "teacher",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"teacher\"."
+      }
+    },
+    {
+      "id": "person.x.047",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "person.v.teacher"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "My teacher is kind.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: My teacher is kind."
+      }
+    },
+    {
+      "id": "person.x.048",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "person.v.teacher"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "My teacher is kind.",
+      "explain": {
+        "en": "Keep a steady rhythm: My teacher is kind."
+      }
+    },
+    {
+      "id": "person.x.049",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "person.v.work"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "work",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"work\"."
+      }
+    },
+    {
+      "id": "person.x.050",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "person.v.work"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "I work in a shop.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: I work in a shop."
+      }
+    },
+    {
+      "id": "person.x.051",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "person.v.work"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "I work in a shop.",
+      "explain": {
+        "en": "Keep a steady rhythm: I work in a shop."
+      }
+    },
+    {
+      "id": "person.x.052",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "person.v.number"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "number",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"number\"."
+      }
+    },
+    {
+      "id": "person.x.053",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "person.v.number"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "My phone number is on this card.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: My phone number is on this card."
+      }
+    },
+    {
+      "id": "person.x.054",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "person.v.number"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "My phone number is on this card.",
+      "explain": {
+        "en": "Keep a steady rhythm: My phone number is on this card."
+      }
+    },
+    {
+      "id": "person.x.055",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "person.v.twenty"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "twenty",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"twenty\"."
+      }
+    },
+    {
+      "id": "person.x.056",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "person.v.twenty"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "I have twenty rupees.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: I have twenty rupees."
+      }
+    },
+    {
+      "id": "person.x.057",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "person.v.twenty"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "I have twenty rupees.",
+      "explain": {
+        "en": "Keep a steady rhythm: I have twenty rupees."
+      }
+    },
+    {
+      "id": "person.x.058",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "person.v.ten"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "ten",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"ten\"."
+      }
+    },
+    {
+      "id": "person.x.059",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "person.v.ten"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "Ten people are on the bus.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: Ten people are on the bus."
+      }
+    },
+    {
+      "id": "person.x.060",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "person.v.ten"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "Ten people are on the bus.",
+      "explain": {
+        "en": "Keep a steady rhythm: Ten people are on the bus."
+      }
+    },
+    {
+      "id": "person.x.061",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "person.f.i_am_from"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "I am from",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"I am from\"."
+      }
+    },
+    {
+      "id": "person.x.062",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "person.f.i_am_from"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "I am from Jaipur.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: I am from Jaipur."
+      }
+    },
+    {
+      "id": "person.x.063",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "person.f.i_am_from"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "I am from Jaipur.",
+      "explain": {
+        "en": "Keep a steady rhythm: I am from Jaipur."
+      }
+    },
+    {
+      "id": "person.x.064",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "person.f.years_old"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "years old",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"years old\"."
+      }
+    },
+    {
+      "id": "person.x.065",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "person.f.years_old"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "I am twenty years old.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: I am twenty years old."
+      }
+    },
+    {
+      "id": "person.x.066",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "person.f.years_old"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "I am twenty years old.",
+      "explain": {
+        "en": "Keep a steady rhythm: I am twenty years old."
+      }
+    },
+    {
+      "id": "person.x.067",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "person.f.i_work_in"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "I work in",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"I work in\"."
+      }
+    },
+    {
+      "id": "person.x.068",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "person.f.i_work_in"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "I work in a bank.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: I work in a bank."
+      }
+    },
+    {
+      "id": "person.x.069",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "person.f.i_work_in"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "I work in a bank.",
+      "explain": {
+        "en": "Keep a steady rhythm: I work in a bank."
+      }
+    },
+    {
+      "id": "person.x.070",
+      "kind": "say_it",
+      "tier": "support",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "person.f.i_study_at"
+      ],
+      "prompt": {
+        "en": "Say this word or phrase clearly. Listen first, then repeat."
+      },
+      "target": "I study at",
+      "explain": {
+        "en": "Aim to be clear, not fast: \"I study at\"."
+      }
+    },
+    {
+      "id": "person.x.071",
+      "kind": "say_it",
+      "tier": "core",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "person.f.i_study_at"
+      ],
+      "prompt": {
+        "en": "Say this sentence clearly."
+      },
+      "target": "I study at a college in Delhi.",
+      "explain": {
+        "en": "Say the whole sentence in one smooth line: I study at a college in Delhi."
+      }
+    },
+    {
+      "id": "person.x.072",
+      "kind": "say_it",
+      "tier": "stretch",
+      "skill": "pronunciation",
+      "itemRefs": [
+        "person.f.i_study_at"
+      ],
+      "prompt": {
+        "en": "Say this sentence at a normal speed without stopping."
+      },
+      "target": "I study at a college in Delhi.",
+      "explain": {
+        "en": "Keep a steady rhythm: I study at a college in Delhi."
+      }
+    },
+    {
+      "id": "person.x.073",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "person.v.country"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "country",
+      "options": [
+        "country",
+        "age",
+        "student",
+        "teacher"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "You should hear: \"country\"."
+      }
+    },
+    {
+      "id": "person.x.074",
+      "kind": "listen_pick",
+      "tier": "support",
+      "skill": "listening",
+      "itemRefs": [
+        "person.v.number"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "number",
+      "options": [
+        "twenty",
+        "ten",
+        "number",
+        "I am from"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "You should hear: \"number\"."
+      }
+    },
+    {
+      "id": "person.x.075",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "person.v.teacher"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "teacher",
+      "options": [
+        "work",
+        "number",
+        "twenty",
+        "teacher"
+      ],
+      "answer": 3,
+      "explain": {
+        "en": "You should hear: \"teacher\"."
+      }
+    },
+    {
+      "id": "person.x.076",
+      "kind": "listen_pick",
+      "tier": "core",
+      "skill": "listening",
+      "itemRefs": [
+        "person.f.i_am_from"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "I am from",
+      "options": [
+        "years old",
+        "I am from",
+        "I work in",
+        "I study at"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "You should hear: \"I am from\"."
+      }
+    },
+    {
+      "id": "person.x.077",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "person.v.twenty"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "twenty",
+      "options": [
+        "ten",
+        "I am from",
+        "twenty",
+        "years old"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "You should hear: \"twenty\"."
+      }
+    },
+    {
+      "id": "person.x.078",
+      "kind": "listen_pick",
+      "tier": "stretch",
+      "skill": "listening",
+      "itemRefs": [
+        "person.f.i_study_at"
+      ],
+      "prompt": {
+        "en": "Listen and pick the word or phrase you hear."
+      },
+      "audio": "I study at",
+      "options": [
+        "I study at",
+        "country",
+        "age",
+        "student"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "You should hear: \"I study at\"."
+      }
+    },
+    {
+      "id": "person.x.079",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I ___ a student.",
+      "options": [
+        "am",
+        "is",
+        "are"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use am with I, is with he, she, it, and are with you, we, they."
+      }
+    },
+    {
+      "id": "person.x.080",
+      "kind": "gap_fill",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "How old ___ you?",
+      "options": [
+        "is",
+        "are",
+        "am"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "In a question the helper word comes before the subject: Where is the bus stop?"
+      }
+    },
+    {
+      "id": "person.x.081",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "She ___ twenty years old.",
+      "options": [
+        "are",
+        "am",
+        "is"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Use am with I, is with he, she, it, and are with you, we, they."
+      }
+    },
+    {
+      "id": "person.x.082",
+      "kind": "gap_fill",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I work ___ a bank.",
+      "options": [
+        "in",
+        "on",
+        "under"
+      ],
+      "answer": 0,
+      "explain": {
+        "en": "Use at for clock time and places, in for cities and buildings, from for the home place."
+      }
+    },
+    {
+      "id": "person.x.083",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "My brother ___ in a shop in Pune.",
+      "options": [
+        "work",
+        "works",
+        "working"
+      ],
+      "answer": 1,
+      "explain": {
+        "en": "With he, she and it, the verb takes -s or -es: she goes, he starts."
+      }
+    },
+    {
+      "id": "person.x.084",
+      "kind": "gap_fill",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Choose the word or words that fit the gap."
+      },
+      "stem": "I am ___ engineer.",
+      "options": [
+        "a",
+        "the",
+        "an"
+      ],
+      "answer": 2,
+      "explain": {
+        "en": "Use an before a vowel sound (an engineer) and a before a consonant sound (a student)."
+      }
+    },
+    {
+      "id": "person.x.085",
+      "kind": "order_words",
+      "tier": "support",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "am",
+        "from",
+        "India.",
+        "I"
+      ],
+      "answer": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "explain": {
+        "en": "Correct order: I am from India."
+      }
+    },
+    {
+      "id": "person.x.086",
+      "kind": "order_words",
+      "tier": "core",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "work",
+        "in",
+        "a",
+        "bank",
+        "in",
+        "Pune.",
+        "I"
+      ],
+      "answer": [
+        6,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "explain": {
+        "en": "Correct order: I work in a bank in Pune."
+      }
+    },
+    {
+      "id": "person.x.087",
+      "kind": "order_words",
+      "tier": "stretch",
+      "skill": "grammar",
+      "itemRefs": [],
+      "prompt": {
+        "en": "Put the words in the right order to make a sentence."
+      },
+      "tokens": [
+        "study",
+        "at",
+        "a",
+        "college",
+        "in",
+        "Delhi.",
+        "I"
+      ],
+      "answer": [
+        6,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "explain": {
+        "en": "Correct order: I study at a college in Delhi."
+      }
+    }
+  ]
+}

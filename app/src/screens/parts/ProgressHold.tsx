@@ -3,8 +3,10 @@ import { motion } from 'framer-motion';
 import type { ReactNode } from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { haptic } from '@/lib/store';
+import { useT } from '@/lib/i18n';
 
-export function HoldButton({ children, icon, onConfirm, ms = 1200, done = false, doneLabel = 'Done', hint = 'Press and hold to confirm', holdingHint = 'Keep holding…' }: { children: ReactNode; icon?: ReactNode; onConfirm: () => void; ms?: number; done?: boolean; doneLabel?: string; hint?: string; holdingHint?: string }) {
+export function HoldButton({ children, icon, onConfirm, ms = 1200, done = false, doneLabel, hint, holdingHint }: { children: ReactNode; icon?: ReactNode; onConfirm: () => void; ms?: number; done?: boolean; doneLabel?: string; hint?: string; holdingHint?: string }) {
+  const t = useT();
   const [holding, setHolding] = useState(false);
   const timer = useRef<number | null>(null);
   const cb = useRef(onConfirm); cb.current = onConfirm;
@@ -28,8 +30,8 @@ export function HoldButton({ children, icon, onConfirm, ms = 1200, done = false,
       <motion.span aria-hidden className="absolute inset-0 origin-left bg-rose/20" initial={false} animate={{ scaleX: holding ? 1 : 0 }} transition={holding ? { duration: ms / 1000, ease: 'linear' } : { duration: 0.2 }} />
       <span className="relative shrink-0">{icon}</span>
       <span className="relative flex-1 min-w-0">
-        <span className="block font-display text-[15px] font-extrabold">{done ? doneLabel : children}</span>
-        {!done && <span className="block text-[12px] opacity-80">{holding ? holdingHint : hint}</span>}
+        <span className="block font-display text-[15px] font-extrabold">{done ? doneLabel ?? t('play.hold.done') : children}</span>
+        {!done && <span className="block text-[12px] opacity-80">{holding ? holdingHint ?? t('play.hold.holding') : hint ?? t('play.hold.hint')}</span>}
       </span>
     </button>
   );

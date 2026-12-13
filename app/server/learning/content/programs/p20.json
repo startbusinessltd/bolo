@@ -1,0 +1,189 @@
+{
+  "schema": "bolo.program/1",
+  "version": 1,
+  "code": "p20",
+  "durationDays": 20,
+  "label": {
+    "en": "20-Day Intensive Learning",
+    "hi": "20 दिन गहन सीखना"
+  },
+  "badge": "INTENSIVE",
+  "goalText": {
+    "en": "A fast start in speaking and understanding for everyday situations."
+  },
+  "dailyMinutes": {
+    "min": 45,
+    "target": 55,
+    "max": 60
+  },
+  "phases": [
+    {
+      "key": "ph1",
+      "label": {
+        "en": "Foundation"
+      },
+      "days": [
+        1,
+        5
+      ]
+    },
+    {
+      "key": "ph2",
+      "label": {
+        "en": "Daily life"
+      },
+      "days": [
+        6,
+        10
+      ]
+    },
+    {
+      "key": "ph3",
+      "label": {
+        "en": "Real situations"
+      },
+      "days": [
+        11,
+        15
+      ]
+    },
+    {
+      "key": "ph4",
+      "label": {
+        "en": "Confidence"
+      },
+      "days": [
+        16,
+        20
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "key": "warmup",
+      "min": 5,
+      "minMin": 3,
+      "ai": false,
+      "priority": 3
+    },
+    {
+      "key": "vocab",
+      "min": 8,
+      "minMin": 3,
+      "ai": false,
+      "priority": 6
+    },
+    {
+      "key": "speaking",
+      "min": 12,
+      "minMin": 6,
+      "ai": true,
+      "priority": 1
+    },
+    {
+      "key": "listening",
+      "min": 8,
+      "minMin": 4,
+      "ai": false,
+      "priority": 5
+    },
+    {
+      "key": "grammar",
+      "min": 7,
+      "minMin": 3,
+      "ai": false,
+      "priority": 4
+    },
+    {
+      "key": "roleplay",
+      "min": 10,
+      "minMin": 5,
+      "ai": true,
+      "priority": 2
+    },
+    {
+      "key": "wrapup",
+      "min": 5,
+      "minMin": 2,
+      "ai": false,
+      "priority": 7
+    }
+  ],
+  "extension": null,
+  "requiredBlocks": [
+    "speaking",
+    "roleplay"
+  ],
+  "newItemsCap": 12,
+  "exposureExtra": 4,
+  "revision": {
+    "ladderDays": [
+      1,
+      3
+    ],
+    "warmupItems": 8,
+    "afterMissed": {
+      "recapMinutes": [
+        5,
+        10
+      ]
+    }
+  },
+  "targets": {
+    "checkpoint": {
+      "speaking": 60,
+      "listening": 60
+    },
+    "listening_check": {
+      "listening": 60
+    },
+    "final": {
+      "speaking": 60,
+      "listening": 60
+    }
+  },
+  "gating": "soft",
+  "milestones": [
+    {
+      "key": "cp1",
+      "day": 5,
+      "kind": "checkpoint",
+      "target": "checkpoint"
+    },
+    {
+      "key": "cp2",
+      "day": 10,
+      "kind": "checkpoint",
+      "target": "checkpoint"
+    },
+    {
+      "key": "cp3",
+      "day": 15,
+      "kind": "checkpoint",
+      "target": "checkpoint",
+      "targetOverride": {
+        "listening": 60
+      }
+    },
+    {
+      "key": "final",
+      "day": 20,
+      "kind": "final",
+      "target": "final"
+    }
+  ],
+  "weeklyReviewDays": [],
+  "catchup": {
+    "optionA": true,
+    "optionB": "lighter",
+    "absorbCapacity": 0,
+    "dayAbsorbs": null,
+    "lighterMinutes": 25,
+    "compressMax": 3
+  },
+  "finalUnlock": {
+    "minDoneShare": 0.75,
+    "gatesRequired": "attempted"
+  },
+  "maxDaysPerIstDay": 1
+}

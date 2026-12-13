@@ -8,6 +8,7 @@ import { api } from '@/lib/api';
 import { LANGUAGES, langByCode, type LangCode, type Language } from '@/lib/data';
 import { haptic, useStore } from '@/lib/store';
 import { useT } from '@/lib/i18n';
+import { useLangName } from '@/lib/dataText';
 import { ensureMic, listenOnce, speak, stopListening, stopSpeaking } from '@/lib/voice';
 import { Heading, StepBar } from './parts/OnboardParts';
 
@@ -39,8 +40,8 @@ function noPhoneVoice(code: string): boolean {
 export default function LanguagePick() {
   const navigate = useNavigate();
   const t = useT();
-  // A language's name is not translated: English UI shows the English name, other UIs the language's own name.
-  const nm = (l: Language) => (t.lang === 'en' ? l.name : l.native);
+  const ln = useLangName();
+  const nm = (l: Language) => ln(l.code);   // the language's name in the app language
   const set = useStore((s) => s.set);
   const explainLang = useStore((s) => s.explainLang);
   // Start on the language already saved in the store, so the hero and the checked row show straight away.
@@ -155,7 +156,7 @@ export default function LanguagePick() {
                 <Flag code={l.code} tag={l.tag} size={40} />
                 <span className="flex-1 min-w-0 flex flex-col">
                   <span className="font-display font-extrabold text-[17px] text-ink leading-tight truncate">{l.native}</span>
-                  <span className="text-[13px] font-semibold text-muted">{l.name}</span>
+                  <span className="text-[13px] font-semibold text-muted">{nm(l)}</span>
                 </span>
                 {on ? <span className="shrink-0 w-7 h-7 rounded-full bg-mint text-bg grid place-items-center"><Check size={15} strokeWidth={3.2} /></span>
                   : l.mithi ? <span className="shrink-0 px-2.5 py-1 rounded-full bg-cyan/10 text-cyan text-[11px] font-extrabold [html[lang=hi]_&]:text-[13px]">{t('language.tag.mithi')}</span>

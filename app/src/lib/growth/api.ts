@@ -1,9 +1,10 @@
 // Phase 4 growth: the calls to the server (server/growth/*) and which features the server has switched on.
+import { uiLangOf } from '@/lib/i18n';
 import { create } from 'zustand';
 import { ApiError, timedFetch } from '@/lib/api';
 import { authHeaders } from '@/lib/config';
 import { AGE_BLOCKS, applyAgeBlock } from '@/lib/age';
-import type { Turn } from '@/lib/store';
+import { useStore, type Turn } from '@/lib/store';
 
 export interface GrowthFlags { certs: boolean; tracks: boolean; friends: boolean }
 export interface Cert { id: string; level: string; levelName: string; score: number; skills: Record<'speaking' | 'listening' | 'grammar' | 'vocabulary' | 'pronunciation', number>; lang: string; confidence: number; date: string; url: string }
@@ -31,7 +32,7 @@ export const growthApi = {
   preview: (code: string) => call<InvitePreview>(`/api/friends/invite/${encodeURIComponent(code)}`),
   accept: (code: string) => call<{ ok: true; already: boolean; friends: Friend[] }>('/api/friends/accept', { code }),
   remove: (id: string) => call<{ ok: true; friends: Friend[] }>('/api/friends/remove', { id }),
-  band: (transcript: Turn[]) => call<Band | { degraded: true }>('/api/track/band', { transcript: transcript.map(({ role, content }) => ({ role, content })) }),
+  band: (transcript: Turn[]) => call<Band | { degraded: true }>('/api/track/band', { transcript: transcript.map(({ role, content }) => ({ role, content })), uiLang: uiLangOf(useStore.getState()) }),
 };
 
 /** The server's switches. Unknown until the first answer; an older server (404) or no answer = everything off. */

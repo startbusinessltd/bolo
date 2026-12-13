@@ -1,0 +1,1277 @@
+{
+  "schema": "bolo.bank/1",
+  "version": 1,
+  "lang": "en",
+  "items": [
+    {
+      "code": "A-L-001",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "GREET",
+      "difficulty": 1,
+      "variantGroup": "L-greet-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Hello! My name is Ravi."
+        },
+        {
+          "speaker": "B",
+          "text": "Hello, Ravi. I am Asha."
+        }
+      ],
+      "speed": "slow",
+      "question": {
+        "en": "What is the man's name?"
+      },
+      "options": [
+        "Ravi",
+        "Asha",
+        "Amit"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-L-002",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "GREET",
+      "difficulty": 1,
+      "variantGroup": "L-greet-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Good morning, madam."
+        },
+        {
+          "speaker": "B",
+          "text": "Good morning. How are you?"
+        },
+        {
+          "speaker": "A",
+          "text": "I am fine, thanks."
+        }
+      ],
+      "speed": "slow",
+      "question": {
+        "en": "What time of day is it?"
+      },
+      "options": [
+        "Evening",
+        "Morning",
+        "Night"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-L-003",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "GREET",
+      "difficulty": 2,
+      "variantGroup": "L-greet-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Thanks for the chai."
+        },
+        {
+          "speaker": "B",
+          "text": "You are welcome."
+        }
+      ],
+      "speed": "slow",
+      "question": {
+        "en": "What does B say?"
+      },
+      "options": [
+        "I am sorry.",
+        "Goodbye.",
+        "You are welcome."
+      ],
+      "answer": 2
+    },
+    {
+      "code": "A-L-004",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "PERSON",
+      "difficulty": 1,
+      "variantGroup": "L-person-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Where are you from?"
+        },
+        {
+          "speaker": "B",
+          "text": "I am from Jaipur."
+        }
+      ],
+      "speed": "slow",
+      "question": {
+        "en": "Where is B from?"
+      },
+      "options": [
+        "Jaipur",
+        "Delhi",
+        "Pune"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-L-005",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "PERSON",
+      "difficulty": 2,
+      "variantGroup": "L-person-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "How old is your brother?"
+        },
+        {
+          "speaker": "B",
+          "text": "He is twenty years old."
+        }
+      ],
+      "speed": "slow",
+      "question": {
+        "en": "How old is the brother?"
+      },
+      "options": [
+        "Twelve",
+        "Twenty",
+        "Thirty"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-L-006",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "PERSON",
+      "difficulty": 2,
+      "variantGroup": "L-person-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "What do you do?"
+        },
+        {
+          "speaker": "B",
+          "text": "I work in a bank in Pune."
+        }
+      ],
+      "speed": "normal",
+      "question": {
+        "en": "Where does B work?"
+      },
+      "options": [
+        "In a school",
+        "In a bank",
+        "In a shop"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-L-007",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "ROUTINE",
+      "difficulty": 3,
+      "variantGroup": "L-routine-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "When does your sister wake up?"
+        },
+        {
+          "speaker": "B",
+          "text": "She wakes up at six, then she studies."
+        }
+      ],
+      "speed": "normal",
+      "question": {
+        "en": "What does the sister do after waking up?"
+      },
+      "options": [
+        "She studies",
+        "She sleeps",
+        "She cooks"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-L-008",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "ROUTINE",
+      "difficulty": 3,
+      "variantGroup": "L-routine-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "How do you go to college?"
+        },
+        {
+          "speaker": "B",
+          "text": "I go by bus. It leaves at eight."
+        }
+      ],
+      "speed": "normal",
+      "question": {
+        "en": "What time does the bus leave?"
+      },
+      "options": [
+        "Seven",
+        "Eight",
+        "Nine"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-L-009",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "ROUTINE",
+      "difficulty": 4,
+      "variantGroup": "L-routine-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Do you drink chai in the evening?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, every day, at about five o'clock."
+        }
+      ],
+      "speed": "normal",
+      "question": {
+        "en": "When does B drink chai?"
+      },
+      "options": [
+        "At five in the morning",
+        "At night",
+        "At five in the evening"
+      ],
+      "answer": 2
+    },
+    {
+      "code": "A-L-010",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "ROUTINE",
+      "difficulty": 4,
+      "variantGroup": "L-routine-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "What does Ravi do on Sundays?"
+        },
+        {
+          "speaker": "B",
+          "text": "He sleeps late and then visits his grandmother."
+        }
+      ],
+      "speed": "normal",
+      "question": {
+        "en": "Who does Ravi visit?"
+      },
+      "options": [
+        "His teacher",
+        "His grandmother",
+        "His friend"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-L-011",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "QUESTIONS",
+      "difficulty": 3,
+      "variantGroup": "L-questions-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Excuse me, which bus goes to Pune?"
+        },
+        {
+          "speaker": "B",
+          "text": "Bus number twelve."
+        }
+      ],
+      "speed": "normal",
+      "question": {
+        "en": "Which bus goes to Pune?"
+      },
+      "options": [
+        "Number 2",
+        "Number 12",
+        "Number 20"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-L-012",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "QUESTIONS",
+      "difficulty": 4,
+      "variantGroup": "L-questions-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "When does the shop open?"
+        },
+        {
+          "speaker": "B",
+          "text": "It opens at ten in the morning."
+        }
+      ],
+      "speed": "normal",
+      "question": {
+        "en": "What time does the shop open?"
+      },
+      "options": [
+        "Nine",
+        "Ten",
+        "Eleven"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-L-013",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "QUESTIONS",
+      "difficulty": 5,
+      "variantGroup": "L-questions-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "How many tickets do you need?"
+        },
+        {
+          "speaker": "B",
+          "text": "Three tickets, please. How much is that?"
+        },
+        {
+          "speaker": "A",
+          "text": "It is four hundred and fifty rupees."
+        }
+      ],
+      "speed": "normal",
+      "question": {
+        "en": "How much do three tickets cost?"
+      },
+      "options": [
+        "350 rupees",
+        "450 rupees",
+        "540 rupees"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-L-014",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "QUESTIONS",
+      "difficulty": 5,
+      "variantGroup": "L-questions-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Why are you late today?"
+        },
+        {
+          "speaker": "B",
+          "text": "The bus did not come. I waited for forty minutes."
+        }
+      ],
+      "speed": "fast",
+      "question": {
+        "en": "How long did B wait?"
+      },
+      "options": [
+        "Forty minutes",
+        "Fourteen minutes",
+        "Four minutes"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-L-015",
+      "kind": "listen_mcq",
+      "skill": "listening",
+      "unit": "QUESTIONS",
+      "difficulty": 5,
+      "variantGroup": "L-questions-a",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Where is the clinic and when does it close?"
+        },
+        {
+          "speaker": "B",
+          "text": "It is near the market and it closes at eight."
+        }
+      ],
+      "speed": "normal",
+      "question": {
+        "en": "When does the clinic close?"
+      },
+      "options": [
+        "At six",
+        "At seven",
+        "At eight"
+      ],
+      "answer": 2
+    },
+    {
+      "code": "A-V-001",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "GREET",
+      "difficulty": 1,
+      "variantGroup": "V-greet-a",
+      "prompt": {
+        "en": "Choose the closest meaning of \"hello\"."
+      },
+      "options": [
+        "a word to greet someone",
+        "what people call you",
+        "a person you know and like",
+        "the early part of the day"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-V-002",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "GREET",
+      "difficulty": 1,
+      "variantGroup": "V-greet-a",
+      "prompt": {
+        "en": "Choose the closest meaning of \"name\"."
+      },
+      "options": [
+        "a person you know and like",
+        "the early part of the day",
+        "what people call you",
+        "a word to show you are grateful"
+      ],
+      "answer": 2
+    },
+    {
+      "code": "A-V-003",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "GREET",
+      "difficulty": 1,
+      "variantGroup": "V-greet-a",
+      "prompt": {
+        "en": "Choose the closest meaning of \"friend\"."
+      },
+      "options": [
+        "a person you know and like",
+        "the early part of the day",
+        "a word to show you are grateful",
+        "a word you say after a mistake"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-V-004",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "GREET",
+      "difficulty": 1,
+      "variantGroup": "V-greet-a",
+      "prompt": {
+        "en": "Choose the closest meaning of \"morning\"."
+      },
+      "options": [
+        "a word to show you are grateful",
+        "a word you say after a mistake",
+        "the early part of the day",
+        "a kind word for a new guest"
+      ],
+      "answer": 2
+    },
+    {
+      "code": "A-V-005",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "GREET",
+      "difficulty": 1,
+      "variantGroup": "V-greet-a",
+      "prompt": {
+        "en": "Choose the closest meaning of \"thanks\"."
+      },
+      "options": [
+        "a word to show you are grateful",
+        "a word you say after a mistake",
+        "a kind word for a new guest",
+        "a greeting for the early day"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-V-006",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "PERSON",
+      "difficulty": 1,
+      "variantGroup": "V-person-a",
+      "prompt": {
+        "en": "Choose the closest meaning of \"country\"."
+      },
+      "options": [
+        "how many years old you are",
+        "the land where you live",
+        "a person who studies",
+        "a person who teaches"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-V-007",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "PERSON",
+      "difficulty": 1,
+      "variantGroup": "V-person-a",
+      "prompt": {
+        "en": "Choose the closest meaning of \"age\"."
+      },
+      "options": [
+        "a person who studies",
+        "a person who teaches",
+        "to do a job",
+        "how many years old you are"
+      ],
+      "answer": 3
+    },
+    {
+      "code": "A-V-008",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "PERSON",
+      "difficulty": 1,
+      "variantGroup": "V-person-a",
+      "prompt": {
+        "en": "Choose the closest meaning of \"student\"."
+      },
+      "options": [
+        "a person who teaches",
+        "a person who studies",
+        "to do a job",
+        "a figure like 5 or 20"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-V-009",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "PERSON",
+      "difficulty": 1,
+      "variantGroup": "V-person-a",
+      "prompt": {
+        "en": "Choose the closest meaning of \"teacher\"."
+      },
+      "options": [
+        "to do a job",
+        "a figure like 5 or 20",
+        "the number 20",
+        "a person who teaches"
+      ],
+      "answer": 3
+    },
+    {
+      "code": "A-V-010",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "PERSON",
+      "difficulty": 1,
+      "variantGroup": "V-person-a",
+      "prompt": {
+        "en": "Choose the closest meaning of \"work\"."
+      },
+      "options": [
+        "a figure like 5 or 20",
+        "to do a job",
+        "the number 20",
+        "the number 10"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-V-011",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "ROUTINE",
+      "difficulty": 1,
+      "variantGroup": "V-routine-a",
+      "prompt": {
+        "en": "Choose the closest meaning of \"wake up\"."
+      },
+      "options": [
+        "the first meal of the day",
+        "a big vehicle for many people",
+        "to stop sleeping",
+        "to learn from books"
+      ],
+      "answer": 2
+    },
+    {
+      "code": "A-V-012",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "ROUTINE",
+      "difficulty": 1,
+      "variantGroup": "V-routine-a",
+      "prompt": {
+        "en": "Choose the closest meaning of \"breakfast\"."
+      },
+      "options": [
+        "the first meal of the day",
+        "a big vehicle for many people",
+        "to learn from books",
+        "to begin something"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-V-013",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "ROUTINE",
+      "difficulty": 1,
+      "variantGroup": "V-routine-a",
+      "prompt": {
+        "en": "Choose the closest meaning of \"bus\"."
+      },
+      "options": [
+        "to learn from books",
+        "to begin something",
+        "a big vehicle for many people",
+        "to rest with closed eyes"
+      ],
+      "answer": 2
+    },
+    {
+      "code": "A-V-014",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "ROUTINE",
+      "difficulty": 1,
+      "variantGroup": "V-routine-a",
+      "prompt": {
+        "en": "Choose the closest meaning of \"study\"."
+      },
+      "options": [
+        "to learn from books",
+        "to begin something",
+        "to rest with closed eyes",
+        "the time after the afternoon"
+      ],
+      "answer": 0
+    },
+    {
+      "code": "A-V-015",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "ROUTINE",
+      "difficulty": 1,
+      "variantGroup": "V-routine-a",
+      "prompt": {
+        "en": "Choose the closest meaning of \"start\"."
+      },
+      "options": [
+        "to rest with closed eyes",
+        "the time after the afternoon",
+        "to begin something",
+        "every time, without a break"
+      ],
+      "answer": 2
+    },
+    {
+      "code": "A-V-016",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "QUESTIONS",
+      "difficulty": 1,
+      "variantGroup": "V-questions-a",
+      "prompt": {
+        "en": "Choose the closest meaning of \"who\"."
+      },
+      "options": [
+        "a word to ask about a thing",
+        "a word to ask about a place",
+        "a word to ask about time",
+        "a word to ask about a person"
+      ],
+      "answer": 3
+    },
+    {
+      "code": "A-V-017",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "QUESTIONS",
+      "difficulty": 1,
+      "variantGroup": "V-questions-a",
+      "prompt": {
+        "en": "Choose the closest meaning of \"what\"."
+      },
+      "options": [
+        "a word to ask about a place",
+        "a word to ask about a thing",
+        "a word to ask about time",
+        "a word to ask for a reason"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-V-018",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "QUESTIONS",
+      "difficulty": 1,
+      "variantGroup": "V-questions-a",
+      "prompt": {
+        "en": "Choose the closest meaning of \"where\"."
+      },
+      "options": [
+        "a word to ask about time",
+        "a word to ask for a reason",
+        "a word to choose from a group",
+        "a word to ask about a place"
+      ],
+      "answer": 3
+    },
+    {
+      "code": "A-V-019",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "QUESTIONS",
+      "difficulty": 1,
+      "variantGroup": "V-questions-a",
+      "prompt": {
+        "en": "Choose the closest meaning of \"when\"."
+      },
+      "options": [
+        "a word to ask for a reason",
+        "a word to ask about time",
+        "a word to choose from a group",
+        "to put a question to someone"
+      ],
+      "answer": 1
+    },
+    {
+      "code": "A-V-020",
+      "kind": "vocab_mcq",
+      "skill": "vocabulary",
+      "unit": "QUESTIONS",
+      "difficulty": 1,
+      "variantGroup": "V-questions-a",
+      "prompt": {
+        "en": "Choose the closest meaning of \"why\"."
+      },
+      "options": [
+        "a word to choose from a group",
+        "to put a question to someone",
+        "what you say after a question",
+        "a word to ask for a reason"
+      ],
+      "answer": 3
+    },
+    {
+      "code": "A-G-001",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "GREET",
+      "difficulty": 1,
+      "variantGroup": "G-greet-a",
+      "stem": "___ are you today?",
+      "options": [
+        "How",
+        "What",
+        "Who"
+      ],
+      "answer": 0,
+      "errorKey": "gram.question_form"
+    },
+    {
+      "code": "A-G-002",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "GREET",
+      "difficulty": 1,
+      "variantGroup": "G-greet-a",
+      "stem": "I ___ Ravi.",
+      "options": [
+        "am",
+        "is",
+        "are"
+      ],
+      "answer": 0,
+      "errorKey": "gram.be_verb"
+    },
+    {
+      "code": "A-G-003",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "GREET",
+      "difficulty": 2,
+      "variantGroup": "G-greet-a",
+      "stem": "My name ___ Asha.",
+      "options": [
+        "am",
+        "is",
+        "are"
+      ],
+      "answer": 1,
+      "errorKey": "gram.be_verb"
+    },
+    {
+      "code": "A-G-004",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "GREET",
+      "difficulty": 2,
+      "variantGroup": "G-greet-a",
+      "stem": "How ___ you, Meera?",
+      "options": [
+        "is",
+        "am",
+        "are"
+      ],
+      "answer": 2,
+      "errorKey": "gram.question_form"
+    },
+    {
+      "code": "A-G-005",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "GREET",
+      "difficulty": 3,
+      "variantGroup": "G-greet-a",
+      "stem": "They ___ my friends from college.",
+      "options": [
+        "is",
+        "are",
+        "am"
+      ],
+      "answer": 1,
+      "errorKey": "gram.be_verb"
+    },
+    {
+      "code": "A-G-006",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "PERSON",
+      "difficulty": 1,
+      "variantGroup": "G-person-a",
+      "stem": "I ___ a student.",
+      "options": [
+        "am",
+        "is",
+        "are"
+      ],
+      "answer": 0,
+      "errorKey": "gram.be_verb"
+    },
+    {
+      "code": "A-G-007",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "PERSON",
+      "difficulty": 1,
+      "variantGroup": "G-person-a",
+      "stem": "How old ___ you?",
+      "options": [
+        "is",
+        "are",
+        "am"
+      ],
+      "answer": 1,
+      "errorKey": "gram.question_form"
+    },
+    {
+      "code": "A-G-008",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "PERSON",
+      "difficulty": 2,
+      "variantGroup": "G-person-a",
+      "stem": "She ___ twenty years old.",
+      "options": [
+        "are",
+        "am",
+        "is"
+      ],
+      "answer": 2,
+      "errorKey": "gram.be_verb"
+    },
+    {
+      "code": "A-G-009",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "PERSON",
+      "difficulty": 2,
+      "variantGroup": "G-person-a",
+      "stem": "I work ___ a bank.",
+      "options": [
+        "in",
+        "on",
+        "under"
+      ],
+      "answer": 0,
+      "errorKey": "gram.prepositions"
+    },
+    {
+      "code": "A-G-010",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "PERSON",
+      "difficulty": 3,
+      "variantGroup": "G-person-a",
+      "stem": "My brother ___ in a shop in Pune.",
+      "options": [
+        "work",
+        "works",
+        "working"
+      ],
+      "answer": 1,
+      "errorKey": "gram.third_person_s"
+    },
+    {
+      "code": "A-G-011",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "ROUTINE",
+      "difficulty": 1,
+      "variantGroup": "G-routine-a",
+      "stem": "I ___ up at six.",
+      "options": [
+        "wake",
+        "wakes",
+        "waking"
+      ],
+      "answer": 0,
+      "errorKey": "gram.third_person_s"
+    },
+    {
+      "code": "A-G-012",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "ROUTINE",
+      "difficulty": 1,
+      "variantGroup": "G-routine-a",
+      "stem": "The bus leaves ___ eight.",
+      "options": [
+        "in",
+        "at",
+        "on"
+      ],
+      "answer": 1,
+      "errorKey": "gram.prepositions"
+    },
+    {
+      "code": "A-G-013",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "ROUTINE",
+      "difficulty": 2,
+      "variantGroup": "G-routine-a",
+      "stem": "She ___ breakfast at nine.",
+      "options": [
+        "eat",
+        "eating",
+        "eats"
+      ],
+      "answer": 2,
+      "errorKey": "gram.third_person_s"
+    },
+    {
+      "code": "A-G-014",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "ROUTINE",
+      "difficulty": 2,
+      "variantGroup": "G-routine-a",
+      "stem": "We ___ chai every evening.",
+      "options": [
+        "drink",
+        "drinks",
+        "drinking"
+      ],
+      "answer": 0,
+      "errorKey": "gram.tense_mix"
+    },
+    {
+      "code": "A-G-015",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "ROUTINE",
+      "difficulty": 3,
+      "variantGroup": "G-routine-a",
+      "stem": "He ___ to college by bus.",
+      "options": [
+        "go",
+        "goes",
+        "going"
+      ],
+      "answer": 1,
+      "errorKey": "gram.third_person_s"
+    },
+    {
+      "code": "A-G-016",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "QUESTIONS",
+      "difficulty": 1,
+      "variantGroup": "G-questions-a",
+      "stem": "___ is the bus stop?",
+      "options": [
+        "Why",
+        "Where",
+        "Who"
+      ],
+      "answer": 1,
+      "errorKey": "gram.question_form"
+    },
+    {
+      "code": "A-G-017",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "QUESTIONS",
+      "difficulty": 1,
+      "variantGroup": "G-questions-a",
+      "stem": "___ is your name?",
+      "options": [
+        "What",
+        "Where",
+        "When"
+      ],
+      "answer": 0,
+      "errorKey": "gram.question_form"
+    },
+    {
+      "code": "A-G-018",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "QUESTIONS",
+      "difficulty": 2,
+      "variantGroup": "G-questions-a",
+      "stem": "Where ___ the ticket counter?",
+      "options": [
+        "do",
+        "are",
+        "is"
+      ],
+      "answer": 2,
+      "errorKey": "gram.question_form"
+    },
+    {
+      "code": "A-G-019",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "QUESTIONS",
+      "difficulty": 2,
+      "variantGroup": "G-questions-a",
+      "stem": "___ you speak Hindi?",
+      "options": [
+        "Does",
+        "Do",
+        "Are"
+      ],
+      "answer": 1,
+      "errorKey": "gram.question_form"
+    },
+    {
+      "code": "A-G-020",
+      "kind": "grammar_gap",
+      "skill": "grammar",
+      "unit": "QUESTIONS",
+      "difficulty": 3,
+      "variantGroup": "G-questions-a",
+      "stem": "How ___ tickets do you need?",
+      "options": [
+        "much",
+        "many",
+        "long"
+      ],
+      "answer": 1,
+      "errorKey": "gram.question_form"
+    },
+    {
+      "code": "A-R-001",
+      "kind": "read_aloud",
+      "skill": "pronunciation",
+      "unit": "GREET",
+      "difficulty": 1,
+      "variantGroup": "R-a",
+      "target": "Good morning, how are you?"
+    },
+    {
+      "code": "A-R-002",
+      "kind": "read_aloud",
+      "skill": "pronunciation",
+      "unit": "GREET",
+      "difficulty": 1,
+      "variantGroup": "R-a",
+      "target": "My name is Asha."
+    },
+    {
+      "code": "A-R-003",
+      "kind": "read_aloud",
+      "skill": "pronunciation",
+      "unit": "GREET",
+      "difficulty": 2,
+      "variantGroup": "R-a",
+      "target": "Thank you very much."
+    },
+    {
+      "code": "A-R-004",
+      "kind": "read_aloud",
+      "skill": "pronunciation",
+      "unit": "PERSON",
+      "difficulty": 2,
+      "variantGroup": "R-a",
+      "target": "I am from Jaipur and I study in Delhi."
+    },
+    {
+      "code": "A-R-005",
+      "kind": "read_aloud",
+      "skill": "pronunciation",
+      "unit": "ROUTINE",
+      "difficulty": 3,
+      "variantGroup": "R-b",
+      "target": "She wakes up at six and starts work at nine."
+    },
+    {
+      "code": "A-R-006",
+      "kind": "read_aloud",
+      "skill": "pronunciation",
+      "unit": "QUESTIONS",
+      "difficulty": 2,
+      "variantGroup": "R-b",
+      "target": "Where is the ticket counter?"
+    },
+    {
+      "code": "A-R-007",
+      "kind": "read_aloud",
+      "skill": "pronunciation",
+      "unit": "QUESTIONS",
+      "difficulty": 3,
+      "variantGroup": "R-b",
+      "target": "How much is a ticket to Pune?"
+    },
+    {
+      "code": "A-R-008",
+      "kind": "read_aloud",
+      "skill": "pronunciation",
+      "unit": "OPENCONV",
+      "difficulty": 4,
+      "variantGroup": "R-b",
+      "target": "Sorry, can you repeat that slowly, please?"
+    },
+    {
+      "code": "A-S-001",
+      "kind": "speak_open",
+      "skill": "speaking",
+      "unit": "GREET",
+      "difficulty": 1,
+      "variantGroup": "S-intro",
+      "prompt": {
+        "en": "Tell me about your day in a few sentences."
+      },
+      "minWords": 12,
+      "scoresAlso": [
+        "communication"
+      ]
+    },
+    {
+      "code": "A-S-002",
+      "kind": "speak_open",
+      "skill": "speaking",
+      "unit": "PERSON",
+      "difficulty": 2,
+      "variantGroup": "S-intro",
+      "prompt": {
+        "en": "Introduce yourself: name, city and work or study."
+      },
+      "minWords": 15,
+      "scoresAlso": [
+        "communication"
+      ]
+    },
+    {
+      "code": "A-S-003",
+      "kind": "speak_open",
+      "skill": "speaking",
+      "unit": "GREET",
+      "difficulty": 1,
+      "variantGroup": "S-intro",
+      "prompt": {
+        "en": "Say hello and tell me about your family."
+      },
+      "minWords": 10,
+      "scoresAlso": [
+        "communication"
+      ]
+    },
+    {
+      "code": "A-S-004",
+      "kind": "speak_open",
+      "skill": "speaking",
+      "unit": "QUESTIONS",
+      "difficulty": 3,
+      "variantGroup": "S-scene",
+      "prompt": {
+        "en": "You are at a bus stop. Ask a stranger about the next bus."
+      },
+      "minWords": 12,
+      "scoresAlso": [
+        "communication"
+      ]
+    },
+    {
+      "code": "A-S-005",
+      "kind": "speak_open",
+      "skill": "speaking",
+      "unit": "ROUTINE",
+      "difficulty": 3,
+      "variantGroup": "S-scene",
+      "prompt": {
+        "en": "Tell me what you do every morning, step by step."
+      },
+      "minWords": 20,
+      "scoresAlso": [
+        "communication"
+      ]
+    },
+    {
+      "code": "A-S-006",
+      "kind": "speak_open",
+      "skill": "speaking",
+      "unit": "OPENCONV",
+      "difficulty": 4,
+      "variantGroup": "S-scene",
+      "prompt": {
+        "en": "Describe a place you like in your city and say why."
+      },
+      "minWords": 25,
+      "scoresAlso": [
+        "communication"
+      ]
+    }
+  ]
+}

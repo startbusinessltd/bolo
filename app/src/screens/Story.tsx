@@ -6,6 +6,7 @@ import { Button, Img, Screen, goBack, item, spring, stagger } from '@/components
 import { HERO, STORY } from '@/lib/data';
 import { haptic, useStore } from '@/lib/store';
 import { useT } from '@/lib/i18n';
+import { useTd } from '@/lib/dataText';
 import { audioCtx, ensureMic } from '@/lib/voice';
 import { HeroPhoto, SectionTitle } from './parts/ExploreParts';
 import StoryPlayer from './parts/ExploreStoryPlayer';
@@ -13,6 +14,7 @@ import StoryPlayer from './parts/ExploreStoryPlayer';
 export default function Story() {
   const navigate = useNavigate();
   const t = useT();
+  const td = useTd();
   const storyProgress = useStore((s) => s.storyProgress);
   const current = Math.min(4, storyProgress); // index of the episode to play next
   const [selected, setSelected] = useState(current);
@@ -37,8 +39,8 @@ export default function Story() {
         <div className="relative">
         <HeroPhoto image={HERO.story} alt="" height={330} onBack={() => goBack(navigate)}>
           <div className="inline-flex items-center h-6 px-2.5 rounded-full bg-amber text-black/85 text-[11px] font-extrabold tracking-[0.08em] uppercase">{t('story.seasonBadge')}</div>
-          <h1 className="font-display font-extrabold text-[34px] leading-[1.05] tracking-tight mt-1.5">{STORY.title}</h1>
-          <p className="text-[14px] text-ink/75 mt-1.5 leading-snug">{STORY.blurb}</p>
+          <h1 className="font-display font-extrabold text-[34px] leading-[1.05] tracking-tight mt-1.5">{td(STORY.title)}</h1>
+          <p className="text-[14px] text-ink/75 mt-1.5 leading-snug">{td(STORY.blurb)}</p>
         </HeroPhoto>
         {/* covers the anti-aliased seam where the photo fade meets the page */}
         <span aria-hidden className="absolute inset-x-0 -bottom-px h-[3px] bg-bg pointer-events-none" />
@@ -69,7 +71,7 @@ export default function Story() {
                   </span>
                   <span className="flex-1 min-w-0">
                     <span className="block text-[11px] font-bold tracking-[0.06em] uppercase text-muted">{t('story.episodeN', { n: e.number })}</span>
-                    <span className="block font-display font-bold text-[16px] leading-tight mt-0.5">{e.title}</span>
+                    <span className="block font-display font-bold text-[16px] leading-tight mt-0.5">{td(e.title)}</span>
                     <span className={`block text-[13px] mt-1 ${isCurrent ? 'text-cyan font-semibold' : 'text-muted'}`}>{locked ? t('story.unlocksAfter', { n: e.number - 1 }) : isCurrent ? t('story.upNext') : t('story.played')}</span>
                   </span>
                   {locked ? <Lock size={18} className="text-dim shrink-0" aria-label={t('path.stLocked')} /> : played ? <span className="w-9 h-9 rounded-full grid place-items-center bg-mint/15 text-mint shrink-0"><Check size={16} strokeWidth={3} /></span> : <span className="w-9 h-9 rounded-full grid place-items-center grad-btn shrink-0"><Play size={14} fill="currentColor" className="ml-0.5" /></span>}

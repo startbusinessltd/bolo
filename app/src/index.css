@@ -33,8 +33,31 @@
   --nav-on: 170 198 255;
   --page-bg: linear-gradient(180deg, #0F1D44 0%, #091024 45%, #070C1C 100%);
 }
+
+/* Spacing tokens (one set for every screen). Text size and 44 px touch targets are never reduced here.
+   Tall phones get the roomy values; short or narrow ones the tight values; landscape phones drop the frame. */
+:root {
+  --page-x: clamp(14px, 4vw, 20px);
+  --page-top: max(8px, env(safe-area-inset-top));
+  --page-bottom: max(16px, env(safe-area-inset-bottom));
+  --sec-gap: 12px; --card-pad: 14px; --ctl-gap: 8px;
+  --hdr-h: 52px; --hdr-btn: 44px;
+  --foot-top: 8px; --foot-bottom: max(10px, env(safe-area-inset-bottom));
+  --safe-l: env(safe-area-inset-left); --safe-r: env(safe-area-inset-right);
+  --stage-card-min: 320px; --hero-h: 200px; --badge: 150px;
+}
+@media (min-height: 760px) { :root { --sec-gap: 16px; --card-pad: 16px; --stage-card-min: 380px; --hero-h: 220px; } }
+@media (min-width: 430px) and (min-height: 820px) { :root { --page-x: 22px; --sec-gap: 18px; --card-pad: 18px; --ctl-gap: 10px; --stage-card-min: 420px; } }
+@media (max-width: 360px), (max-height: 700px) { :root { --page-x: 14px; --sec-gap: 10px; --card-pad: 12px; --ctl-gap: 8px; --hdr-h: 48px; --stage-card-min: 300px; --hero-h: 150px; --badge: 112px; } }
+@media (max-height: 500px) { :root { --hdr-h: 44px; --sec-gap: 8px; --page-top: 8px; --stage-card-min: 240px; --hero-h: 110px; --badge: 96px; } }
+
+/* The stage: full screen on phones; a centred 640 px column on tablets; the phone frame on large pointer screens. */
+#stage { width: 100%; height: 100%; height: 100dvh; }
+@media (min-width: 640px) and (min-height: 501px) { #stage { width: 412px; height: min(880px, 96vh); height: min(880px, calc(100dvh - 32px)); border-radius: 44px; border: 1px solid rgb(var(--ink) / 0.10); box-shadow: 0 40px 120px rgb(0 0 0 / 0.55); } }
+@media (min-width: 768px) and (min-height: 501px) and (not ((min-width: 1024px) and (pointer: fine))) { #stage { width: min(640px, 100%); height: 100%; height: 100dvh; border-radius: 0; border: 0; box-shadow: none; } }
+@media (max-height: 500px) { #stage { width: 100%; height: 100%; height: 100dvh; border-radius: 0; border: 0; box-shadow: none; } }
 * { -webkit-tap-highlight-color: transparent; }
-html, body, #root { height: 100%; }
+html, body, #root { height: 100%; height: 100dvh; }
 body { margin: 0; background: rgb(var(--bg)); color: rgb(var(--ink)); font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overscroll-behavior: none; }
 button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 2px solid rgb(var(--cyan)); outline-offset: 2px; border-radius: 12px; }
@@ -56,6 +79,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .btn-mango { background: #FFB84D; color: #3A2200; box-shadow: 0 5px 0 #C98A2A; }
   .btn-coral { background: #FF6B7A; color: #3D0610; box-shadow: 0 5px 0 #C23A4B; }
   .btn-mint:active, .btn-mango:active, .btn-coral:active { transform: translateY(3px); box-shadow: 0 2px 0 rgb(0 0 0 / 0.25); }
+  /* side padding that never goes under a notch or rounded corner (landscape) */
+  .pad-x { padding-left: max(var(--page-x), var(--safe-l)); padding-right: max(var(--page-x), var(--safe-r)); }
+  /* the bottom bar holding the main action: compact, safe-area aware */
+  .action-bar { flex-shrink: 0; padding: var(--foot-top) max(var(--page-x), var(--safe-r)) var(--foot-bottom) max(var(--page-x), var(--safe-l)); }
   .eyebrow { font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(var(--muted)); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }

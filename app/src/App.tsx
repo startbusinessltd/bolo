@@ -79,6 +79,9 @@ import ConsentSheet from '@/components/ConsentSheet';
 import { listenForInviteLinks } from '@/lib/growth/links';
 import { loadBilling } from '@/lib/billing';
 import { BottomNav, ONBOARD_ROUTES, TABS, goToLogin } from '@/components/ui';
+import { journeyRoutes } from '@/screens/journey/routes';       // adaptive learning journey (M7); lazy screens inside
+import { exchangeRoutes } from '@/screens/exchange/routes';     // Human Language Exchange (M10); lazy screens inside
+import { visionRoutes } from '@/screens/vision/routes';         // Smart Vision camera (M8); lazy screens inside
 
 /** The tab screens' code, fetched in the background after sign-in so the first tap on a tab never flashes an empty screen. */
 const TAB_LOADERS = [loadHome, loadExplore, loadTutor, loadCallLobby, loadGames, loadProfile, ...(BEGINNER_PATH ? [loadLearnPath] : [])];
@@ -215,7 +218,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <div className="h-full w-full grid place-items-center bg-[radial-gradient(circle_at_50%_0%,rgb(var(--surface2)/0.6),transparent_60%)]">
         {/* Phone-sized stage on desktop, full screen on mobile */}
-        <div id="stage" className="relative w-full h-full sm:w-[412px] sm:h-[min(880px,96vh)] sm:rounded-[44px] sm:border sm:border-ink/10 sm:shadow-[0_40px_120px_rgb(0_0_0/0.55)] overflow-hidden bg-bg page-bg isolate">
+        <div id="stage" className="relative overflow-hidden bg-bg page-bg isolate">
           <AnimatePresence initial={false}>
             <RouteLayer key={visitKey}>
             <ErrorBoundary key={visitKey} onHome={() => navigate(useStore.getState().token && useStore.getState().onboarded && location.pathname !== '/home' ? '/home' : '/', { replace: true })}>
@@ -282,6 +285,9 @@ export default function App() {
               <Route path="/track/:id" element={<Gate><Track /></Gate>} />
               <Route path="/friends" element={<Gate><Friends /></Gate>} />
               <Route path="/f/:code" element={<FriendInvite />} />
+              {journeyRoutes.map((r) => <Route key={r.path} path={r.path} element={<Gate>{r.element}</Gate>} />)}
+              {exchangeRoutes.map((r) => <Route key={r.path} path={r.path} element={<Gate>{r.element}</Gate>} />)}
+              {visionRoutes.map((r) => <Route key={r.path} path={r.path} element={<Gate>{r.element}</Gate>} />)}
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
             </Suspense>

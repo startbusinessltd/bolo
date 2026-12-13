@@ -366,7 +366,6 @@ export function listenOnce(opts: { noSpeechMs?: number; endSilenceMs?: number; m
 
 // --------------------------------------------------------- conversation hook
 export type { Trouble };
-export const DAILY_LIMIT_TEXT = 'You have used today’s free talk time. It comes back tomorrow.';
 const troubleOf = (e: unknown): Trouble => troubleKind(e, typeof navigator === 'undefined' || navigator.onLine !== false);
 /** The tutor answered, but only with its "I cannot think right now" stand-in line: that is a failure, not a turn. */
 const unusable = (r: ChatReply | null | undefined) => !r || typeof r.reply !== 'string' || !r.reply.trim() || r.degraded === true;

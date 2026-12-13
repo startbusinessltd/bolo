@@ -78,9 +78,12 @@ export default function Celebration() {
   useEffect(() => { if (c) { haptic([30, 40, 30, 40, 80]); setCopied(false); } }, [c]);
 
   const close = () => { if (!c) return; if (!useStore.getState().progress) addXp(c.xp); celebrate(null); };   // with server-side progress the XP is already counted
+  // the streak milestone is written by the store in English, so its two lines are said here in the app language
+  const title = c?.kind === 'streak' ? t('play.celebrate.streakTitle', { n: streak }) : c?.title ?? '';
+  const sub = c?.kind === 'streak' ? t('play.celebrate.streakSub') : c?.sub ?? '';
   const share = async () => {
     if (!c) return;
-    const text = t('celebration.shareText', { title: c.title, n: c.xp });
+    const text = t('celebration.shareText', { title, n: c.xp });
     try {
       if (typeof navigator.share === 'function') { await navigator.share({ text }); return; }
       await navigator.clipboard.writeText(text); setCopied(true);
@@ -95,14 +98,14 @@ export default function Celebration() {
   return (
     <AnimatePresence>
       {c && (
-        <motion.div key="celebration" role="dialog" aria-modal="true" aria-label={c.title} data-kind={kind} className="absolute inset-0 z-[60] flex flex-col items-center px-5 pt-[max(48px,env(safe-area-inset-top))] pb-[max(24px,env(safe-area-inset-bottom))] text-center bg-bg/95 overflow-y-auto no-scrollbar"
+        <motion.div key="celebration" role="dialog" aria-modal="true" aria-label={title} data-kind={kind} className="absolute inset-0 z-[60] flex flex-col items-center pad-x pt-[max(20px,env(safe-area-inset-top))] pb-[max(16px,env(safe-area-inset-bottom))] text-center bg-bg/95 overflow-y-auto no-scrollbar"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
           {!reduce && <Confetti />}
 
           <div className="flex-1 min-h-[16px]" />
 
           {/* the badge: a big 3D mango squircle */}
-          <motion.div className="relative btn-mango w-[150px] h-[150px] rounded-[46px] flex flex-col items-center justify-center gap-1"
+          <motion.div className="relative btn-mango w-badge h-badge rounded-[46px] flex flex-col items-center justify-center gap-1"
             initial={reduce ? false : { scale: 0.6, rotate: -10 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 14, delay: 0.1 }}>
             {isLesson ? (
               <span className="flex items-end gap-1" role="img" aria-label={t('celebration.stars', { n: stars })} data-celebration-stars={stars}>
@@ -117,11 +120,11 @@ export default function Celebration() {
             {isStreak && <span className="font-display font-extrabold text-[38px] leading-none tabular-nums">{streak}</span>}
           </motion.div>
 
-          <motion.h2 className="relative font-display font-extrabold text-[28px] leading-tight tracking-tight mt-7" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}>{c.title}</motion.h2>
+          <motion.h2 className="relative font-display font-extrabold text-[28px] leading-tight tracking-tight mt-7" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}>{title}</motion.h2>
           <motion.div className="relative mt-2 inline-flex items-center px-4 py-1.5 rounded-full bg-amber/15 text-amber font-display font-extrabold text-[15px] tabular-nums" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.4, type: 'spring', stiffness: 300, damping: 20 }}>
             +<CountUp to={c.xp} duration={1.2} /> XP
           </motion.div>
-          {c.sub && <motion.p className="relative text-[15px] text-muted mt-3 max-w-[300px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}>{c.sub}</motion.p>}
+          {sub && <motion.p className="relative text-[15px] text-muted mt-3 max-w-[300px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}>{sub}</motion.p>}
 
           {isStreak && (
             <motion.div className="relative w-full mt-5" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55 }}>
@@ -144,7 +147,7 @@ export default function Celebration() {
             <span aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/10" />
             <div className="relative p-4 flex flex-col gap-1.5 text-white max-w-[75%]">
               <span className="text-[11px] font-extrabold tracking-[0.08em] uppercase text-white/80">{t('celebration.shareCard')}</span>
-              <span className="font-display font-extrabold text-[19px] leading-tight">{c.title}</span>
+              <span className="font-display font-extrabold text-[19px] leading-tight">{title}</span>
               <span className="font-display font-extrabold text-[18px] tracking-tight">bolo<span className="text-amber">.</span></span>
             </div>
           </motion.div>
