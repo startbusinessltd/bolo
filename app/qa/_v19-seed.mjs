@@ -18,6 +18,8 @@ export async function learningDb() {
   await q(db, "UPDATE DB.content_releases SET status = 'published', published_at = NOW(3)");
   return db;
 }
-export const learningServer = (port, db, env = {}) => startServer(port, { ...myEnv(db), PROGRAMS_ON: '1', ...AGE18, BOLO_TEST_LLM: 'stub', ...env });
+// tests walk many course days within one real day, so the daily AI allowances are raised (a test of a limit passes its own value in env)
+const ROOMY = { DAILY_CHAT: '100000', DAILY_STT: '100000', DAILY_TTS: '100000', DAILY_OTHER: '100000', DAILY_LESSON: '100000' };
+export const learningServer = (port, db, env = {}) => startServer(port, { ...myEnv(db), PROGRAMS_ON: '1', ...AGE18, BOLO_TEST_LLM: 'stub', ...ROOMY, ...env });
 /** A new adult test account: { mobile, token }. */
 export async function adult(s) { const u = await signIn(s); const r = await setAdult(s, u); if (r.status !== 200) throw new Error(`age failed ${r.status}`); return u; }

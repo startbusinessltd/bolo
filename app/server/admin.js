@@ -206,6 +206,7 @@ export function mountAdmin(app, getUsers, sysInfo = async () => ({}), statusOf =
   mountLearningAdmin(app, { adminGate, maskMobile });
 
   app.get('/api/admin/access', adminGate, async (req, res) => {
+    await accessBusy;   // a sign-in that was just answered must already be in the list
     const n = intIn(req.query.limit, 100, 1, 200);
     const rows = parseLines(await tailLines(ACCESS, 64)).reverse().slice(0, n)
       .map((r) => ({ at: String(r.at || ''), ok: r.ok === true, kind: String(r.kind || ''), who: String(r.who || '').slice(0, 8) }));
