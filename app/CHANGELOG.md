@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Level plans (`LEVELS_ON`, off): the 20/30/45-day plans have 5-day levels that open one after another; a level needs its lessons, real speaking and a checkpoint of 70 or more, with revision after a fail. Migration 046.
 - App language (Hindi / English) is now its own setting, saved with the account and separate from the learning and explain languages; screens, system messages and server text follow it. Checks: `qa/i18n-check.mjs`, `qa/i18n-walk.mjs`. Report: `docs/reports/language-audit-2026-12-13.md`.
 - Smart Camera Vision fixes: wrong-object reports are always counted (migration 045); blocked words are refused in questions and dropped from scan results; one retry when Cloudflare is busy; a contact button on every refused photo; uses and features in both languages; long object names no longer break Explain or Ask.
 - Smart Camera Vision, milestone 8 (`VISION_ON` stays 0): the admin analytics page shows questions asked, refused photos by type and words reported wrong; the built-in cost estimate per scan and question is now Rs 0.05 (was 0.23); release checklist in `docs/prd/smart-camera-vision-release.md`.

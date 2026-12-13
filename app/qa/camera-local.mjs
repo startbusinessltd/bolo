@@ -14,7 +14,7 @@ if (m.code !== 0) { console.log('Database setup failed', m.out.slice(-300)); awa
 // the 20 / 30 / 45 day courses: put the draft course content into this throwaway database as published (never do this on a live one)
 run('server/learning/tools/seed-content.mjs', ['--status', 'published'], myEnv(db));
 await q(db, "UPDATE DB.content_releases SET status = 'published', published_at = NOW(3)");
-const s = await startServer(API, { ...myEnv(db), VISION_ON: '1', PROGRAMS_ON: '1', LEARNER_ON: '1', VISION_PROVIDER: 'cloudflare', AGE_GATE: '1', MIN_AGE: '18' });
+const s = await startServer(API, { ...myEnv(db), VISION_ON: '1', PROGRAMS_ON: '1', LEARNER_ON: '1', LEVELS_ON: '1', VISION_PROVIDER: 'cloudflare', AGE_GATE: '1', MIN_AGE: '18' });
 if (s.exited) { console.log('Server did not start', s.log().slice(-400)); await dropAll(); process.exit(1); }
 const web = spawn(process.execPath, [path.join(APP, 'node_modules', 'vite', 'bin', 'vite.js'), '--port', String(WEB), '--strictPort'], { cwd: APP, env: { ...process.env, BOLO_API_TARGET: s.base }, stdio: 'ignore' });
 console.log(`Ready: open http://127.0.0.1:${WEB}  (sign in with 9000000001; the code fills in by itself). Ctrl+C to stop.`);

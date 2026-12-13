@@ -1,6 +1,6 @@
 # Level-based learning plans (20 / 30 / 45 days)
 
-Status: **Stage 1 (audit and design). Waiting for the owner's approval. No code or database change made.**
+Status: **approved and built (2026-12-13), `LEVELS_ON` off. Tested on a computer with stub AI; not on a real phone, microphone or AI, and not deployed.**
 Date: 2026-12-13. Paths are under `app/`.
 
 ## 1. What exists today
