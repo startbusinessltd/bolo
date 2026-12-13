@@ -48,7 +48,8 @@ export function BoloReact({ mood, line, size = 56, face = 'parrot' }: BoloReactP
   const badgePx = Math.max(18, Math.round(size * 0.38));
   return (
     <div data-testid="bolo-react" data-mood={mood} data-companion={comp.id} className="flex items-center gap-3">
-      <motion.div key={`${mood}:${line ?? ''}`} role="img" aria-label={`${name}, ${et(`engage.bolo.mood.${mood}`)}`}
+      {/* no picture on the supportive (wrong answer) reaction: only Bolo's encouraging line */}
+      {mood !== 'supportive' && <motion.div key={`${mood}:${line ?? ''}`} role="img" aria-label={`${name}, ${et(`engage.bolo.mood.${mood}`)}`}
         animate={reduce ? undefined : BOUNCE[mood]} className="relative shrink-0" style={{ width: size + 8, height: size + 8 }}>
         <span aria-hidden data-testid="bolo-ring" className="absolute inset-0 rounded-full border-[3px]" style={{ borderColor: RING[mood] }} />
         <span className="absolute inset-1 grid place-items-center">
@@ -64,12 +65,12 @@ export function BoloReact({ mood, line, size = 56, face = 'parrot' }: BoloReactP
             <Sparkles size={Math.round(size * 0.34)} strokeWidth={2.4} />
           </motion.span>
         )}
-      </motion.div>
+      </motion.div>}
       <div aria-live="polite" className="min-w-0 flex-1">
         {line && (
           <motion.p key={line} data-testid="bolo-line" initial={reduce ? false : { opacity: 0, scale: 0.92, x: -6 }} animate={{ opacity: 1, scale: 1, x: 0 }} transition={{ duration: 0.2 }}
             className="relative inline-block max-w-full rounded-[16px] bg-surface2 px-3.5 py-2 text-[14px] font-semibold leading-snug [html[lang=hi]_&]:leading-[1.5] text-ink">
-            <span aria-hidden className="absolute -left-1 top-1/2 -mt-1.5 w-3 h-3 rotate-45 bg-surface2 rounded-[3px]" />
+            {mood !== 'supportive' && <span aria-hidden className="absolute -left-1 top-1/2 -mt-1.5 w-3 h-3 rotate-45 bg-surface2 rounded-[3px]" />}
             <span className="sr-only">{et('engage.bolo.says', { name })}: </span>{line}
           </motion.p>
         )}

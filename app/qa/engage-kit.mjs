@@ -158,10 +158,10 @@ async function main() {
   await page.evaluate(() => { window.__clicks.liveB = 0; }); await page.click('[data-testid=live-b]').catch(() => {});
   check('tapping the matched live card does nothing', (await page.evaluate(() => window.__clicks.liveB)) === 0);
 
-  const moods = { idle: false, happy: true, excited: true, supportive: true, proud: true };
+  const moods = { idle: false, happy: true, excited: true, supportive: false, proud: true };   // supportive draws no picture
   for (const [m, badge] of Object.entries(moods)) {
-    const ok = (await attr(page, `[data-testid=mood-${m}] [data-testid=bolo-react]`, 'data-mood')) === m && ((await count(page, `[data-testid=mood-${m}] [data-testid=bolo-badge]`)) === 1) === badge && (await count(page, `[data-testid=mood-${m}] [data-testid=bolo-ring]`)) === 1;
-    check(`BoloReact mood ${m}: ring${badge ? ' + badge icon' : ', no badge'}`, ok);
+    const ok = (await attr(page, `[data-testid=mood-${m}] [data-testid=bolo-react]`, 'data-mood')) === m && ((await count(page, `[data-testid=mood-${m}] [data-testid=bolo-badge]`)) === 1) === badge && (await count(page, `[data-testid=mood-${m}] [data-testid=bolo-ring]`)) === (m === 'supportive' ? 0 : 1);
+    check(`BoloReact mood ${m}: ${m === 'supportive' ? 'no picture' : `ring${badge ? ' + badge icon' : ', no badge'}`}`, ok);
   }
   // CHANGED (matching-game redesign, docs/prd/premium-word-matching.md): Bolo's face is now the original parrot (BoloMascot, inline SVG) instead of the companion photo.
   // The companion id is still reported in data-companion; the photo stays available through the `face="companion"` prop (tutor chat) and is not drawn by default.
