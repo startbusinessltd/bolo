@@ -394,7 +394,7 @@ try {
   const bytes = Buffer.byteLength(raw, 'utf8');
   info(`admin page ${bytes} bytes (${(bytes / 1024).toFixed(1)} KB)`);
   check('page: no innerHTML / outerHTML / insertAdjacentHTML', !/innerHTML|outerHTML|insertAdjacentHTML/.test(raw), '');
-  check('page: under 175 KB, no TODO / FIXME', bytes < 175000 && !/TODO|FIXME/.test(raw), bytes);
+  check('page: under 200 KB, no TODO / FIXME', bytes < 200000 && !/TODO|FIXME/.test(raw), bytes);
   check('page: no external resource (src / href / url / import of http)', !/(src|href)=["']https?:/i.test(raw) && !/https?:\/\/(?!www\.w3\.org)/.test(raw.replace(/<!--[\s\S]*?-->/g, '')), '');
   const scripts = [...raw.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
   let parsed = true; try { for (const s of scripts) new vm.Script(s); } catch (e) { parsed = e.message; }

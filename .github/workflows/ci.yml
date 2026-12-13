@@ -212,7 +212,7 @@ jobs:
           set -e
           mysql -h 127.0.0.1 -P 3306 -uroot -pci-root-only-in-this-job -e "
             SET GLOBAL max_allowed_packet = 67108864;
-            CREATE USER 'bolo_test'@'%' IDENTIFIED BY 'ci-test-only-in-this-job';
+            CREATE USER 'bolo_test'@'%' IDENTIFIED WITH mysql_native_password BY 'ci-test-only-in-this-job';
             GRANT CREATE, DROP, ALTER, INDEX, REFERENCES, SELECT, INSERT, UPDATE, DELETE, CREATE TEMPORARY TABLES, LOCK TABLES ON \`bolo\_test%\`.* TO 'bolo_test'@'%';"
           mysql -h 127.0.0.1 -P 3306 -uroot -pci-root-only-in-this-job -e "SELECT VERSION(), @@character_set_server, @@max_allowed_packet"
 
@@ -264,7 +264,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: ${{ env.NODE_VERSION }}
+          node-version: '24'   # qa/v19-vision.mjs imports .ts files directly
           cache: npm
           cache-dependency-path: app/package-lock.json
       - name: Install packages (npm ci)
@@ -276,7 +276,7 @@ jobs:
           set -e
           mysql -h 127.0.0.1 -P 3306 -uroot -pci-root-only-in-this-job -e "
             SET GLOBAL max_allowed_packet = 67108864;
-            CREATE USER 'bolo_test'@'%' IDENTIFIED BY 'ci-test-only-in-this-job';
+            CREATE USER 'bolo_test'@'%' IDENTIFIED WITH mysql_native_password BY 'ci-test-only-in-this-job';
             GRANT CREATE, DROP, ALTER, INDEX, REFERENCES, SELECT, INSERT, UPDATE, DELETE, CREATE TEMPORARY TABLES, LOCK TABLES ON \`bolo\_test%\`.* TO 'bolo_test'@'%';"
       - name: Make the log folder
         run: mkdir -p "$LOGS"

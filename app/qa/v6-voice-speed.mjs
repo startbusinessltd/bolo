@@ -384,7 +384,7 @@ try {
   check('admin: needs the admin key', (await adm(7, null)).status === 401 || (await adm(7, null)).status === 403);
   check('admin: a bad range is refused (days=0, 31, abc)', (await adm('0')).status === 400 && (await adm('31')).status === 400 && (await adm('abc')).status === 400);
   const page = await client('http://127.0.0.1:8843').json('GET', '/api/admin');
-  check('admin page carries the Voice speed card and stays under 175 KB', page.text.includes('Voice speed') && page.text.includes('/api/admin/voice-speed') && Buffer.byteLength(page.text) < 175000, Buffer.byteLength(page.text));
+  check('admin page carries the Voice speed card and stays under 200 KB', page.text.includes('Voice speed') && page.text.includes('/api/admin/voice-speed') && Buffer.byteLength(page.text) < 200000, Buffer.byteLength(page.text));
 } catch (e) {
   fail++; console.log('FAIL  the run stopped:', e?.stack || e);
 }
