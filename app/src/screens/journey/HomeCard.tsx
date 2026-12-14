@@ -2,7 +2,7 @@
 // (GET /api/features) and the account is an adult. Shows "Day X of N / Continue" when a path runs, "Start a learning path" when none does.
 // States: loading (small skeleton), error (one line + retry), none, active, behind, paused, finished. Off = renders nothing.
 import { motion } from 'framer-motion';
-import { ChevronRight, CloudOff, Compass } from 'lucide-react';
+import { ArrowRight, CalendarDays, ChevronRight, CloudOff, Compass, Crown } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Bar, Skeleton, spring } from '@/components/ui';
@@ -35,8 +35,8 @@ export function JourneyHomeCard() {
   if (!show) return null;
 
   const go = () => { haptic(); navigate(level ? nextPath(lv.data!, level.n) : '/journey'); };
-  const shell = 'relative overflow-hidden w-full rounded-[26px] px-3.5 py-3 flex items-center gap-3 text-left hairline shadow-[var(--card-shadow)]';
-  const tint = { background: 'linear-gradient(135deg, rgb(var(--amber) / 0.16), rgb(var(--surface)) 70%)' };
+  const shell = 'relative overflow-hidden w-full rounded-2xl px-3 py-1.5 flex items-center gap-2.5 text-left hairline shadow-[var(--card-shadow)]';
+  const tint = { background: 'rgb(255 176 40 / 0.16)', borderColor: 'rgb(255 176 40 / 0.35)' };
 
   if (cur === undefined || (running && lv.state === 'loading')) return <div data-journey-card="loading" role="status" aria-label={l('learning.common.loading')}><Skeleton className="h-[84px] w-full" /></div>;
   if (problem) {
@@ -74,14 +74,17 @@ export function JourneyHomeCard() {
   const cta = state === 'none' ? '' : state === 'active' || state === 'behind' ? l('learning.card.continue') : '';
   return (
     <motion.button whileTap={{ scale: 0.98 }} transition={spring} onClick={go} data-journey-card={state} aria-label={`${title}. ${sub}`} className={shell} style={tint}>
-      <span aria-hidden className="shrink-0 w-[52px] h-[52px] rounded-[18px] bg-surface grid place-items-center text-amber shadow-[var(--card-shadow)]"><Compass size={26} /></span>
+      <span aria-hidden className="shrink-0 w-11 h-11 rounded-xl bg-amber/15 grid place-items-center text-amber">{state === 'none' ? <CalendarDays size={22} /> : <Compass size={22} />}</span>
       <span className="flex-1 min-w-0">
-        <span className="block text-[11px] font-extrabold tracking-[0.08em] uppercase text-amber truncate">{l('learning.card.eyebrow')}</span>
-        <span className="block font-display font-extrabold text-[17px] leading-tight">{title}</span>
-        <span className="block mt-0.5 text-[13px] text-muted leading-snug line-clamp-2">{sub}</span>
-        {e && state !== 'none' && <Bar value={e.daysTotal ? (e.learningDaysDone / e.daysTotal) * 100 : 0} color="rgb(var(--mint))" className="mt-2 !h-2" />}
+        <span className="flex items-center gap-1 text-[10px] font-extrabold tracking-[0.06em] uppercase text-amber"><Crown size={10} fill="currentColor" aria-hidden />{l('learning.card.eyebrow')}</span>
+        <span className="block font-display font-extrabold text-[15px] leading-tight">{title}</span>
+        <span className="flex items-end gap-2">
+          <span className="flex-1 min-w-0 text-[11px] text-muted leading-snug line-clamp-2">{sub}</span>
+          {state === 'none' && <span className="shrink-0 inline-flex items-center gap-1 h-7 px-3 rounded-full grad-btn text-[11.5px] font-display font-extrabold">{l('learning.card.choose')}<ArrowRight size={13} strokeWidth={2.8} aria-hidden /></span>}
+        </span>
+        {e && state !== 'none' && <Bar value={e.daysTotal ? (e.learningDaysDone / e.daysTotal) * 100 : 0} color="rgb(var(--mint))" className="mt-1.5 !h-1.5" />}
       </span>
-      {cta ? <span className="shrink-0 px-3 h-9 rounded-full grad-btn grid place-items-center text-[13px] font-display font-extrabold">{cta}</span> : <ChevronRight size={20} className="text-dim shrink-0" aria-hidden />}
+      {cta ? <span className="shrink-0 px-3 h-8 rounded-full grad-btn grid place-items-center text-[12px] font-display font-extrabold">{cta}</span> : state !== 'none' && <ChevronRight size={18} className="text-dim shrink-0" aria-hidden />}
     </motion.button>
   );
 }

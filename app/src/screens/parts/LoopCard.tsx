@@ -2,7 +2,7 @@
 // see the report — tuned by who they are (student / job seeker / working / daily life). Ticks come from real activity
 // today only (words saved today, a role-play finished today); nothing is ticked as a guess.
 import { motion } from 'framer-motion';
-import { BarChart3, BookOpen, Check, ChevronRight, Drama, Users } from 'lucide-react';
+import { BarChart3, BookOpen, BriefcaseBusiness, Check, ChevronRight, Drama, GraduationCap, House, Laptop, Users } from 'lucide-react';
 import { useCallback, useMemo } from 'react';
 import { spring } from '@/components/ui';
 import { nextUnit } from '@/lib/course/path';
@@ -51,6 +51,7 @@ const TITLE: Record<LearnerType | '', Key> = {
   '': 'loop.title.none',
 };
 const TYPE_SHORT: Record<LearnerType, Key> = { student: 'loop.type.student', jobseeker: 'loop.type.jobseeker', professional: 'loop.type.professional', daily: 'loop.type.daily' };
+const TYPE_ICON = { student: GraduationCap, jobseeker: BriefcaseBusiness, professional: Laptop, daily: House } as const;
 const startOfToday = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); };
 
 export function LoopCard({ go, course, people }: { go: (to: string) => void; course: boolean; people: boolean }) {
@@ -87,36 +88,41 @@ export function LoopCard({ go, course, people }: { go: (to: string) => void; cou
   // The path is a line of stops, not a box: only the next stop is raised, so there is one obvious thing to do.
   return (
     <section data-testid="loop-card" data-type={type || 'none'}>
-      <div className="flex items-baseline justify-between gap-3 mb-2.5">
-        <h2 className="font-display font-extrabold text-[17px] leading-tight">{t(TITLE[type])}</h2>
+      <div className="flex items-baseline justify-between gap-3 mb-1.5">
+        <h2 className="font-display font-extrabold text-[15px] leading-tight">{t(TITLE[type])}</h2>
         <span className="text-[13px] font-bold text-muted tabular-nums whitespace-nowrap">{doneCount} / {steps.length}</span>
       </div>
-      {!type && (
-        <div className="mb-3" data-testid="loop-who">
-          <p className="text-[13px] text-muted">{t('loop.who')}</p>
-          <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label={t('loop.iam')}>
-            {LEARNER_TYPES.map((x) => (
-              <button key={x.id} onClick={() => pickType(x.id)} data-type={x.id} className="min-h-[44px] px-3.5 rounded-full bg-cyan/10 text-cyan font-display font-extrabold text-[13px]">{t(TYPE_SHORT[x.id])}</button>
-            ))}
-          </div>
+      <div className="mb-2">
+        {!type && <p className="mb-2 text-[13px] text-muted" data-testid="loop-who">{t('loop.who')}</p>}
+        <div className="flex gap-1.5" role="group" aria-label={t('loop.iam')}>
+          {LEARNER_TYPES.map((x) => {
+            const Icon = TYPE_ICON[x.id];
+            return (
+              <button key={x.id} onClick={() => { if (x.id !== type) pickType(x.id); }} data-type={x.id} aria-pressed={x.id === type} className="flex-auto min-w-0 min-h-[44px] -my-1.5 flex items-stretch py-1.5">
+                <span className={`w-full min-h-[32px] py-1 px-1.5 rounded-full flex items-center justify-center gap-1 font-display font-extrabold text-[10.5px] leading-[1.15] text-center ${x.id === type ? 'grad-btn' : 'bg-cyan/10 text-cyan'}`}>
+                  <Icon size={14} className="shrink-0" aria-hidden />{t(TYPE_SHORT[x.id])}
+                </span>
+              </button>
+            );
+          })}
         </div>
-      )}
+      </div>
       <ol className="flex flex-col">
         {steps.map((s, i) => (
           <li key={s.id} className="relative">
-            {i < steps.length - 1 && <span aria-hidden className={`absolute left-[29px] top-1/2 h-full w-[2px] ${s.done ? 'bg-mint' : 'bg-ink/15'}`} />}
+            {i < steps.length - 1 && <span aria-hidden className={`absolute left-[25px] top-1/2 h-full w-[2px] ${s.done ? 'bg-mint' : 'bg-ink/15'}`} />}
             <motion.button whileTap={{ scale: 0.98 }} transition={spring} onClick={() => go(s.to)} data-step={s.id}
               aria-label={t(s.done ? 'loop.stepDone' : 'loop.step', { n: i + 1, title: s.title, sub: s.sub })}
-              className={`relative w-full min-h-[60px] rounded-xl2 px-3 py-2.5 flex items-center gap-3 text-left ${s === next ? 'glass !border-cyan/50' : ''}`}>
-              <span className={`relative w-9 h-9 shrink-0 rounded-full grid place-items-center ${s.done ? 'bg-mint text-surface' : s === next ? 'bg-cyan text-surface' : 'bg-surface text-dim border-2 border-ink/15'}`}>
-                {s.done ? <Check size={17} strokeWidth={3.2} /> : <s.Icon size={17} />}
+              className={`relative w-full min-h-[48px] rounded-2xl px-3 py-1.5 flex items-center gap-2.5 text-left ${s === next ? 'glass !border-cyan/50' : ''}`}>
+              <span className={`relative w-7 h-7 shrink-0 rounded-full grid place-items-center ${s.done ? 'bg-mint text-surface' : s === next ? 'bg-cyan text-surface' : 'bg-surface text-dim border-2 border-ink/15'}`}>
+                {s.done ? <Check size={14} strokeWidth={3.2} /> : <s.Icon size={14} />}
               </span>
               <span className="flex-1 min-w-0">
-                <span className={`block font-display font-extrabold text-[15px] leading-snug line-clamp-2 ${s.done ? 'text-muted' : ''}`}>{s.title}</span>
-                <span className="block text-[12.5px] text-muted truncate">{s.sub}</span>
+                <span className={`block font-display font-extrabold text-[13px] leading-snug line-clamp-2 ${s.done ? 'text-muted' : ''}`}>{s.title}</span>
+                <span className="block text-[11px] text-muted truncate">{s.sub}</span>
               </span>
               {s === next
-                ? <span aria-hidden className="shrink-0 h-9 px-3.5 rounded-xl grad-btn inline-flex items-center font-display font-extrabold text-[13px]">{t('loop.start')}</span>
+                ? <span aria-hidden className="shrink-0 h-8 px-3 rounded-full grad-btn inline-flex items-center font-display font-extrabold text-[12px]">{t('loop.start')}</span>
                 : <ChevronRight size={18} className="text-dim shrink-0" aria-hidden />}
             </motion.button>
           </li>

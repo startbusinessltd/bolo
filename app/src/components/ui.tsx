@@ -291,7 +291,7 @@ export function BottomNav() {
       </div>
       <motion.button whileTap={{ scale: 0.94 }} transition={spring} onClick={() => { haptic(); navigate('/tutor'); }} aria-label={tc('nav.talkTo', { name: tutorName })} aria-current={onTutor ? 'page' : undefined}
         className="pointer-events-auto shrink-0 w-[62px] h-[62px] rounded-full grid place-items-center text-white"
-        style={{ background: 'radial-gradient(circle at 32% 26%, #CFE6FF 0%, #6FA8FF 30%, #3468F5 65%, #1C3FB8 100%)', boxShadow: `0 0 0 4px rgb(var(--bg)), ${NAV_SHADOW}` }}>
+        style={{ background: 'rgb(var(--accent-solid))', boxShadow: `0 0 0 4px rgb(var(--bg)), ${NAV_SHADOW}` }}>
         <Mic size={26} />
       </motion.button>
     </nav>

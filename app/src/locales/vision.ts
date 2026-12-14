@@ -3,6 +3,12 @@
 // Honest copy: no fluency or exam claims, nothing about "AI sees everything"; the photo is described as sent for analysis and not saved.
 
 export const visionEn = {
+  'vision.home.title': 'Smart Camera',
+  'vision.home.tagline': 'Discover the world. Learn through it.',
+  'vision.home.desc': 'Scan real objects and learn their names, meanings and uses.',
+  'vision.home.cta': 'Scan Anything',
+  'vision.home.word': 'Cup',
+  'vision.home.phrase': 'A mug',
   'vision.title': 'Smart Vision',
   'vision.tileTag': 'Camera',
   'vision.tileTitle': 'Smart Vision',
@@ -213,6 +219,12 @@ export const visionEn = {
 export type VisionKey = keyof typeof visionEn;
 
 export const visionHi: Record<VisionKey, string> = {
+  'vision.home.title': 'स्मार्ट कैमरा',
+  'vision.home.tagline': 'दुनिया देखिए, उसी से सीखिए।',
+  'vision.home.desc': 'आसपास की चीज़ें स्कैन करें और उनके नाम, अर्थ और उपयोग सीखें।',
+  'vision.home.cta': 'कुछ भी स्कैन करें',
+  'vision.home.word': 'Cup (कप)',
+  'vision.home.phrase': 'A mug (मग)',
   'vision.title': 'स्मार्ट विज़न',
   'vision.tileTag': 'कैमरा',
   'vision.tileTitle': 'स्मार्ट विज़न',

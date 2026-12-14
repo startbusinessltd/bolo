@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { courseText } from './parts/PathParts';
-import { BookOpen, CalendarCheck, Check, ChevronDown, ChevronRight, Flame, Gamepad2, MessagesSquare, Phone, Route, Search, Snowflake, Star, Users, X, Zap } from 'lucide-react';
+import { ArrowRight, BookOpen, CalendarCheck, Check, ChevronDown, ChevronRight, Flame, Gamepad2, MessagesSquare, Phone, Route, Search, Snowflake, Star, Users, X, Zap } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { MiniOrb } from '@/components/Orb';
@@ -20,6 +20,8 @@ import WeekCard from './parts/WeekCard';
 import { LoopCard, useTopicText } from './parts/LoopCard';
 import { GrowthHome } from './growth/GrowthCards';
 import { JourneyHomeCard } from './journey/HomeCard';
+import { SmartCameraCard } from './parts/SmartCameraCard';
+import { MountainArt, TrophyArt } from './parts/HomeArt';
 
 const SKELETON = skeletonJson as unknown as CourseSkeleton;
 // The "Continue your course" card strings live in src/locales (course.*), in the app language.
@@ -114,6 +116,10 @@ export default function Home() {
   const firstDay = sessionCount === 0;
 
   // Continue learning: the next unfinished day of the server-side weekly plan (undefined = loading, null = unavailable).
+  // streak and XP: ask the server again each time Home opens (the same read Games does; a failure keeps the saved numbers)
+  const token = useStore((s) => s.token);
+  useEffect(() => { if (token) api.progress().catch(() => { /* offline or old server: the last saved numbers stay */ }); }, [token]);
+
   const [week, setWeek] = useState<Plan | null | undefined>(undefined);
   const [planWhy, setPlanWhy] = useState<FailKind>('unavailable');
   // an older server has no community calls: the tile says so instead of inviting a search that cannot work
@@ -160,29 +166,41 @@ export default function Home() {
   const line = firstDay ? companion.intro : memory ? t('home.tellMore', { memory }) : t('home.tellDay');   // the intro is the companion speaking (the language being learned)
 
   return (
-    <Screen nav>
-      <motion.div variants={stagger} initial="hidden" animate="show" className="flex flex-col gap-6 pt-3 pb-4">
-        <div className="flex flex-col gap-3">
-          {/* header: profile avatar, greeting, streak and XP */}
-          <motion.div variants={item} className="flex items-center gap-3">
-            <button onClick={() => go('/profile')} aria-label={t('home.openProfile')} className="shrink-0 w-11 h-11 rounded-full grad-btn grid place-items-center font-display font-extrabold text-[17px]">
-              {(name || t('home.friend'))[0].toUpperCase()}
-            </button>
+    <Screen nav className="theme-home">
+      <motion.div variants={stagger} initial="hidden" animate="show" className="flex flex-col gap-4 pt-1.5 pb-3">
+        <div className="flex flex-col gap-2.5">
+          {/* header: brand, streak, XP and the profile avatar */}
+          <motion.header variants={item} className="flex items-center gap-2">
             <div className="flex-1 min-w-0">
-              <p className="text-[12px] font-semibold text-muted truncate">{firstDay ? t('home.day1') : t(greeting())}</p>
-              <h1 className="font-display font-extrabold text-[20px] leading-tight tracking-tight truncate">{firstDay ? t('home.startSmall') : (name || t('home.friend'))}</h1>
+              <p className="font-display font-extrabold text-[23px] leading-none tracking-[-0.04em]">bolo<span className="text-amber">.</span></p>
+              <p className="mt-0.5 text-[10px] font-bold text-muted truncate">{t('home.tagline')}</p>
             </div>
-            <div className="flex items-center gap-3 shrink-0 font-display font-extrabold text-[15px] tabular-nums">
-              <span role="img" aria-label={t('home.streakAria', { n: streak })} className="inline-flex items-center gap-1 text-amber">
-                <Flame size={17} fill="currentColor" />{streak}
+            <div className="flex items-center gap-1.5 shrink-0 font-display font-extrabold text-[13px] tabular-nums">
+              <span role="img" aria-label={t('home.streakAria', { n: streak })} data-testid="home-streak" className="inline-flex items-center gap-1 h-8 px-2.5 rounded-full bg-amber/15 text-amber">
+                <Flame size={15} fill="currentColor" />{streak}
               </span>
               {!firstDay && (
-                <span role="img" aria-label={`${xp} XP`} className="inline-flex items-center gap-1 text-cyan">
-                  <Zap size={17} fill="currentColor" />{fmtNum(t.lang, xp)}
+                <span role="img" aria-label={`${xp} XP`} data-testid="home-xp" className="inline-flex items-center gap-1 h-8 px-2.5 rounded-full bg-cyan/10 text-cyan">
+                  <Zap size={15} fill="currentColor" />{fmtNum(t.lang, xp)}
                 </span>
               )}
             </div>
-          </motion.div>
+            <button onClick={() => go('/profile')} aria-label={t('home.openProfile')} className="shrink-0 w-11 h-11 -my-0.5 grid place-items-center">
+              <span className="w-10 h-10 rounded-full grad-btn grid place-items-center font-display font-extrabold text-[16px] ring-2 ring-surface">{(name || t('home.friend'))[0].toUpperCase()}</span>
+            </button>
+          </motion.header>
+
+          {/* greeting banner with the real streak; opens Progress */}
+          <motion.button variants={item} whileTap={{ scale: 0.98 }} onClick={() => go('/progress')} data-testid="home-greeting"
+            className="relative overflow-hidden w-full rounded-2xl pl-2 pr-2.5 py-2 flex items-center gap-2 text-left border border-cyan/15 bg-cyan/[0.13]">
+            <MountainArt className="absolute right-6 bottom-0 w-[96px] h-[44px] pointer-events-none" />
+            <TrophyArt className="shrink-0 w-[46px] h-[46px]" />
+            <span className="relative flex-1 min-w-0">
+              <h1 className="font-display font-extrabold text-[14.5px] leading-tight">{firstDay ? t('home.startSmall') : t('home.hello', { greet: t(greeting()), name: name || t('home.friend') })}</h1>
+              <span className="block mt-0.5 text-[11.5px] text-muted leading-snug">{firstDay ? t('home.day1') : streak > 0 ? t('home.streakLine', { n: streak }) : t('home.streakStart')}</span>
+            </span>
+            <span aria-hidden className="relative shrink-0 w-7 h-7 rounded-full bg-surface grid place-items-center text-cyan"><ChevronRight size={17} strokeWidth={2.8} /></span>
+          </motion.button>
 
           {/* FEAT-005 v2: a streak freeze saved the streak (once per saved day, closable) */}
           <FreezeNotice />
@@ -199,35 +217,41 @@ export default function Home() {
 
           {/* the tutor stage: speaking comes first. Long press opens the tutor switcher. */}
           <motion.section variants={item} aria-label={t('home.talkWithName', { name: companion.name })} onPointerDown={pressStart} onPointerUp={pressEnd} onPointerLeave={pressEnd} onPointerCancel={pressEnd} onContextMenu={(e) => e.preventDefault()}
-            className="relative isolate overflow-hidden rounded-xl3 bg-[#101B45] text-white select-none touch-manipulation">
-            <div className="relative min-h-[160px] px-4 pt-3 pb-3 flex flex-col">
-              <span aria-hidden className="absolute -z-10 top-0 bottom-0 right-0 w-[52%] bg-[#22306B]">
-                <Img src={companion.image} className="absolute inset-0 w-full h-full object-cover object-[50%_15%]" />
-                <span className="absolute inset-0" style={{ background: 'linear-gradient(90deg, #101B45 0%, rgba(16,27,69,0) 60%)' }} />
-              </span>
+            className="relative isolate overflow-hidden rounded-2xl bg-[#101B45] text-white select-none touch-manipulation">
+            <span aria-hidden className="absolute -z-10 top-0 bottom-0 right-0 w-[46%] bg-[#22306B] rounded-l-[64px]" />
+            <span aria-hidden className="absolute -z-10 bottom-0 right-2 w-[36%] h-[86%] overflow-hidden rounded-t-full bg-[#2F448F]">
+              <Img src={companion.image} className="absolute inset-0 w-full h-full object-cover object-[50%_20%]" />
+            </span>
+            <span aria-hidden className="absolute right-2 top-2 px-2 py-1 rounded-xl rounded-bl-sm bg-white text-[#101B45] text-[11px] font-display font-extrabold">{t('home.letsTalk')}</span>
+            <div className="relative px-3.5 pt-2 pb-2.5 flex flex-col items-start">
               {firstDay ? (
-                <span className="text-[12px] font-bold text-[#8FE9C6]">{t('home.firstCall')}</span>
+                <span className="text-[11px] font-bold text-[#8FE9C6]">{t('home.firstCall')}</span>
               ) : (
-                <button onClick={openSwitch} aria-label={t('home.switch')} className="self-start min-h-[44px] -mt-2 inline-flex items-center gap-1.5 text-[13px] font-extrabold text-[#8FE9C6]">
+                <button onClick={openSwitch} aria-label={t('home.switch')} className="self-start min-h-[44px] -my-2.5 inline-flex items-center gap-1.5 text-[12px] font-extrabold text-[#8FE9C6]">
                   <span className="w-2 h-2 rounded-full bg-[#34E0A1]" />{companion.name}<ChevronDown size={15} strokeWidth={3} />
                 </button>
               )}
-              <p className="mt-1 w-[62%] font-display font-extrabold text-[21px] leading-[1.25] tracking-tight line-clamp-4">“{line}”</p>
-              <p className="mt-auto pt-3 w-[62%] text-[12px] text-white/70 truncate">{!firstDay && memory ? t('home.remembers', { name: companion.name }) : td(companion.role)}</p>
-            </div>
-            <div className="px-4 pb-3">
+              <p className="mt-1.5 w-[60%] font-display font-extrabold text-[17px] leading-[1.2] tracking-tight line-clamp-2">“{line}”</p>
+              <p className="mt-0.5 w-[60%] text-[11px] leading-4 text-white/70 truncate">{!firstDay && memory ? t('home.remembers', { name: companion.name }) : td(companion.role)}{!firstDay && <span className="font-bold text-white tabular-nums"> · {t('home.minToday', { mins, g: dailyGoal })}</span>}</p>
               <motion.button whileTap={{ scale: 0.97 }} transition={spring} onClick={talk} aria-label={t('home.talkTo', { name: companion.name })}
-                className="btn-mint w-full min-h-[52px] rounded-2xl inline-flex items-center justify-center gap-2 font-display font-extrabold text-[17px]">
-                <Phone size={20} fill="currentColor" strokeWidth={0} />{firstDay ? t('home.startFirstCall') : t('home.startTalking')}
+                className="mt-1 -mb-0.5 min-h-[44px] flex items-center">
+                <span className="btn-mint min-h-[36px] px-4 rounded-full inline-flex items-center justify-center gap-1.5 font-display font-extrabold text-[13.5px]">
+                  <Phone size={16} fill="currentColor" strokeWidth={0} />{firstDay ? t('home.startFirstCall') : t('home.startTalking')}<ArrowRight size={15} strokeWidth={2.8} />
+                </span>
               </motion.button>
-              {!firstDay && (
-                <div role="progressbar" aria-label={t('home.dailyGoal')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(goalPct)} className="mt-3 flex items-baseline justify-between gap-3 text-[13px]">
-                  <span className="font-display font-extrabold tabular-nums whitespace-nowrap">{t('home.minToday', { mins, g: dailyGoal })}</span>
-                  <span className="text-white/70 truncate">{goalPct >= 100 ? t('home.goalReached') : t('home.minToGo', { n: toGo })}</span>
-                </div>
-              )}
             </div>
+            {!firstDay && (
+              <div role="progressbar" aria-label={t('home.dailyGoal')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(goalPct)} aria-valuetext={goalPct >= 100 ? t('home.goalReached') : t('home.minToGo', { n: toGo })}
+                className="absolute inset-x-0 bottom-0 h-1 bg-white/15">
+                <span aria-hidden className="block h-full bg-[#34E0A1]" style={{ width: `${goalPct}%` }} />
+              </div>
+            )}
           </motion.section>
+
+          {/* the camera: opens the existing /camera flow; nothing when the server has it off */}
+          <motion.div variants={item} className="empty:hidden">
+            <SmartCameraCard onOpen={() => go('/camera')} />
+          </motion.div>
         </div>
 
         {/* the Bolo Learning Loop: learn -> practise with AI -> real person -> report, tuned to who the learner is */}
@@ -278,7 +302,7 @@ export default function Home() {
             <div className="grid grid-cols-7 gap-1.5" role="img" aria-label={t('home.practisedAria', { n: activeDays })}>
               {weekDays.map((d, i) => (
                 <div key={i} className="flex flex-col items-center gap-1.5">
-                  <span className={`w-full h-10 rounded-xl grid place-items-center ${d.m > 0 ? 'bg-mint text-surface' : d.today ? 'border-2 border-dashed border-cyan' : 'bg-ink/[0.07]'}`}>
+                  <span className={`w-full h-7 rounded-lg grid place-items-center ${d.m > 0 ? 'bg-mint text-surface' : d.today ? 'border-2 border-dashed border-cyan' : 'bg-ink/[0.07]'}`}>
                     {d.m > 0 ? <Check size={16} strokeWidth={3.5} /> : null}
                   </span>
                   <span className={`text-[11px] font-bold ${d.today ? 'text-cyan' : 'text-dim'}`}>{d.label}</span>
@@ -297,7 +321,7 @@ export default function Home() {
         {!firstDay && (
           <motion.section variants={item} aria-label={t('home.situation')}>
             <Head title={t('home.situation')} onMore={() => go('/explore')} />
-            <div className="-mx-5 px-5 flex gap-3 overflow-x-auto no-scrollbar snap-x scroll-px-5">
+            <div className="-mx-[var(--page-x)] px-[var(--page-x)] flex gap-3 overflow-x-auto no-scrollbar snap-x scroll-px-[var(--page-x)]">
               {featured && <LessonCard image={featured.image} meta={`${featured.level} · ${t('goal.minutes', { n: featured.minutes })}`} title={td(featured.title)} onClick={() => go(`/scenario/${featured.id}`)} />}
               <LessonCard image={episode.image} meta={t('home.storyMeta', { s: episode.season, e: episode.number })} title={td(episode.title)} onClick={() => go('/story')} />
               {quick.slice(1).map((s) => (
@@ -310,7 +334,7 @@ export default function Home() {
         {!firstDay && (
           <motion.section variants={item} aria-label={t('home.explore')}>
             <motion.button whileTap={{ scale: 0.98 }} transition={spring} onClick={() => go('/explore')} aria-label={t('home.exploreAria')}
-              className="w-full min-h-[52px] rounded-2xl bg-ink/[0.06] px-4 flex items-center gap-3 text-left">
+              className="w-full min-h-[44px] rounded-xl bg-ink/[0.06] px-3 flex items-center gap-3 text-left">
               <Search size={19} className="text-dim shrink-0" />
               <span className="flex-1 min-w-0 text-[14px] text-muted truncate">{t('home.exploreHint')}</span>
             </motion.button>
@@ -321,8 +345,8 @@ export default function Home() {
                 { label: t('home.cat.games'), to: '/games', Icon: Gamepad2 },
                 { label: t('home.cat.people'), to: oldServer ? '/explore' : '/community', Icon: Users },
               ].map(({ label, to, Icon }) => (
-                <motion.button key={label} whileTap={{ scale: 0.94 }} transition={spring} onClick={() => go(to)} aria-label={label} className="min-h-[76px] flex flex-col items-center justify-center gap-2">
-                  <span className="glass w-12 h-12 rounded-2xl grid place-items-center text-cyan"><Icon size={22} /></span>
+                <motion.button key={label} whileTap={{ scale: 0.94 }} transition={spring} onClick={() => go(to)} aria-label={label} className="min-h-[60px] flex flex-col items-center justify-center gap-1">
+                  <span className="glass w-10 h-10 rounded-xl grid place-items-center text-cyan"><Icon size={22} /></span>
                   <span className="text-[12px] font-bold leading-none">{label}</span>
                 </motion.button>
               ))}
@@ -362,8 +386,8 @@ export default function Home() {
 function Head({ title, note, onMore }: { title: string; note?: string; onMore?: () => void }) {
   const t = useT();
   return (
-    <div className="flex items-center justify-between gap-3 mb-2.5">
-      <h2 className="font-display font-extrabold text-[17px] leading-tight">{title}</h2>
+    <div className="flex items-center justify-between gap-3 mb-1.5">
+      <h2 className="font-display font-extrabold text-[15px] leading-tight">{title}</h2>
       {note && <span className="text-[13px] font-bold text-muted tabular-nums">{note}</span>}
       {onMore && <button onClick={onMore} className="shrink-0 min-h-[44px] -my-3 pl-3 inline-flex items-center gap-0.5 text-[13px] font-bold text-cyan">{t('home.seeAll')}<ChevronRight size={16} /></button>}
     </div>
@@ -373,11 +397,11 @@ function Head({ title, note, onMore }: { title: string; note?: string; onMore?: 
 /** One tappable line of a grouped list. */
 function Row({ icon, title, sub, badge, onClick, ariaLabel }: { icon: ReactNode; title: string; sub: string; badge?: number; onClick: () => void; ariaLabel?: string }) {
   return (
-    <button onClick={onClick} aria-label={ariaLabel} className="w-full min-h-[64px] px-3 py-2.5 flex items-center gap-3 text-left active:bg-ink/[0.04]">
-      <span aria-hidden className="w-10 h-10 shrink-0 rounded-xl overflow-hidden grid place-items-center bg-cyan/10 text-cyan">{icon}</span>
+    <button onClick={onClick} aria-label={ariaLabel} className="w-full min-h-[52px] px-3 py-1.5 flex items-center gap-2.5 text-left active:bg-ink/[0.04]">
+      <span aria-hidden className="w-8 h-8 shrink-0 rounded-lg overflow-hidden grid place-items-center bg-cyan/10 text-cyan">{icon}</span>
       <span className="flex-1 min-w-0">
-        <span className="block font-display font-extrabold text-[15px] leading-tight truncate">{title}</span>
-        <span className="block mt-0.5 text-[12.5px] text-muted truncate">{sub}</span>
+        <span className="block font-display font-extrabold text-[13.5px] leading-tight truncate">{title}</span>
+        <span className="block text-[11px] text-muted truncate">{sub}</span>
       </span>
       {badge ? <span className="shrink-0 min-w-[24px] h-6 px-1.5 rounded-full bg-amber/15 text-amber text-[12px] font-extrabold grid place-items-center tabular-nums">{badge}</span> : null}
       <ChevronRight size={18} className="text-dim shrink-0" aria-hidden />
@@ -388,12 +412,12 @@ function Row({ icon, title, sub, badge, onClick, ariaLabel }: { icon: ReactNode;
 /** Photo card in the side-scrolling practice row; text sits under the photo so it stays readable. */
 function LessonCard({ image, meta, title, onClick }: { image: string; meta: string; title: string; onClick: () => void }) {
   return (
-    <motion.button whileTap={{ scale: 0.97 }} transition={spring} onClick={onClick} className="w-[148px] shrink-0 snap-start text-left self-start">
-      <span className="relative block w-full h-[148px] rounded-2xl overflow-hidden bg-cyan/15">
+    <motion.button whileTap={{ scale: 0.97 }} transition={spring} onClick={onClick} className="w-[118px] shrink-0 snap-start text-left self-start">
+      <span className="relative block w-full h-[88px] rounded-xl overflow-hidden bg-cyan/15">
         <Img src={image} className="absolute inset-0 w-full h-full object-cover" />
       </span>
-      <span className="block mt-2 text-[11.5px] font-bold text-muted">{meta}</span>
-      <span className="block font-display font-extrabold text-[14px] leading-snug line-clamp-2">{title}</span>
+      <span className="block mt-1 text-[10.5px] font-bold text-muted">{meta}</span>
+      <span className="block font-display font-extrabold text-[12.5px] leading-snug line-clamp-2">{title}</span>
     </motion.button>
   );
 }

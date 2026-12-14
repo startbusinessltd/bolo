@@ -86,3 +86,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .eyebrow { font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(var(--muted)); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+
+/* one flat round shape in the top corner, as in the design (no gradient) */
+.theme-home::before { content: ''; position: absolute; top: -190px; left: -90px; width: 360px; height: 300px; border-radius: 50%; background: rgb(var(--cyan) / 0.10); pointer-events: none; }
