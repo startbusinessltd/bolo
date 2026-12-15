@@ -73,7 +73,7 @@ export function LessonCard({ image, title, subtitle, tags, pro, onClick, classNa
         {pro && <span className="absolute top-2 right-2"><ProBadge /></span>}
       </span>
       <span className="block px-1.5 mt-3 font-display font-bold text-[15px] leading-tight line-clamp-2">{title}</span>
-      {subtitle && <span className="block px-1.5 mt-1 text-[13px] text-muted truncate">{subtitle}</span>}
+      {subtitle && <span className="block px-1.5 mt-1 text-[13px] text-muted line-clamp-2">{subtitle}</span>}
       {tags && <span className="flex flex-wrap gap-1.5 px-1.5 mt-2.5">{tags}</span>}
     </motion.button>
   );

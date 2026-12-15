@@ -95,11 +95,11 @@ export default function VoiceSelect() {
           <h1 className="font-display font-extrabold text-[28px] leading-[1.15] tracking-tight text-ink mt-1">{t('voices.title')}</h1>
         </motion.div>
 
-        <motion.div variants={item} className="flex gap-2 overflow-x-auto no-scrollbar -mx-5 px-5" role="group" aria-label={t('voices.filterGender')}>
+        <motion.div variants={item} className="flex gap-2 overflow-x-auto no-scrollbar -mx-[var(--page-x)] px-[var(--page-x)]" role="group" aria-label={t('voices.filterGender')}>
           {GENDER_FILTERS.map((g) => <Chip key={g.id} active={gender === g.id} onClick={() => setGender(g.id)} className="shrink-0">{t(g.label)}</Chip>)}
         </motion.div>
         {styles.length > 1 && (
-          <motion.div variants={item} className="flex gap-2 overflow-x-auto no-scrollbar -mx-5 px-5" role="group" aria-label={t('voices.filterStyle')}>
+          <motion.div variants={item} className="flex gap-2 overflow-x-auto no-scrollbar -mx-[var(--page-x)] px-[var(--page-x)]" role="group" aria-label={t('voices.filterStyle')}>
             <Chip active={!style} onClick={() => setStyle('')} className="shrink-0">{t('voices.anyStyle')}</Chip>
             {styles.map((st) => <Chip key={st} active={style === st} onClick={() => setStyle(st)} className="shrink-0">{td(cap(st))}</Chip>)}
           </motion.div>

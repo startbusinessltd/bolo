@@ -114,7 +114,7 @@ export default function Explore() {
         )}
       </AnimatePresence>
 
-      <div className="-mx-5 px-5 mt-4 flex gap-2 overflow-x-auto no-scrollbar pb-1">
+      <div className="-mx-[var(--page-x)] px-[var(--page-x)] mt-4 flex gap-2 overflow-x-auto no-scrollbar pb-1">
         {FILTERS.map((f) => <Chip key={f.id} active={filter === f.id} onClick={() => setFilter(f.id)} className="shrink-0">{t(f.label)}</Chip>)}
       </div>
 
@@ -167,7 +167,7 @@ export default function Explore() {
               ) : undefined}>
                 {t('explore.filter.scenarios')} <span className="text-muted font-semibold text-[14px]">· {shown.length}</span>
               </SectionTitle>
-              <div className={filter === 'scenarios' ? 'grid grid-cols-2 gap-3' : '-mx-5 px-5 flex gap-3 overflow-x-auto no-scrollbar pb-2'}>
+              <div className={filter === 'scenarios' ? 'grid grid-cols-2 gap-3' : '-mx-[var(--page-x)] px-[var(--page-x)] flex gap-3 overflow-x-auto no-scrollbar pb-2'}>
                 {shown.map((s) => (
                   <LessonCard key={s.id} image={s.image} title={td(s.title)} subtitle={td(s.place)} pro={locked(s)} onClick={() => navigate(`/scenario/${s.id}`)}
                     className={filter === 'scenarios' ? 'w-full' : 'w-[190px] shrink-0'}
@@ -203,7 +203,7 @@ export default function Explore() {
           {filter === 'companions' && companions.length > 0 && (
             <motion.section variants={item}>
               <SectionTitle>{t('explore.filter.companions')}</SectionTitle>
-              <div className="-mx-5 px-5 flex gap-3 overflow-x-auto no-scrollbar pb-2">
+              <div className="-mx-[var(--page-x)] px-[var(--page-x)] flex gap-3 overflow-x-auto no-scrollbar pb-2">
                 {companions.map((c) => (
                   <PhotoTile key={c.id} image={c.image} tag={t('explore.tag.companion')} tone="mint" title={c.name} meta={td(c.role).replace(/^The /, '')} pro={!!c.pro && plan === 'free'}
                     onClick={() => navigate(`/companion/${c.id}`)} className="w-[140px] h-[180px] shrink-0" imgClass="object-[50%_20%]" />

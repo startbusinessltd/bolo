@@ -103,7 +103,7 @@ export default function Goal() {
 
         <motion.div variants={item} className="mt-6">
           <SectionLabel>{t('goal.explainLabel')}</SectionLabel>
-          <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-5 px-5">
+          <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-[var(--page-x)] px-[var(--page-x)]">
             {explainOptions.map((c) => {
               const on = explainShown === c;
               return (

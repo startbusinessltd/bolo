@@ -2,7 +2,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Heart, Lightbulb, Loader2, Mic, MicOff, Pause, Play, RotateCcw, Trophy, Volume2, Zap } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { Button, Chip, CountUp, IconBadge, PhotoCard, Ring, Screen, Title, Wave, item, spring, stagger } from '@/components/ui';
+import { Button, Chip, CountUp, IconBadge, PhotoCard, Ring, Screen, Title, Wave, goBack, item, spring, stagger } from '@/components/ui';
 import type { OrbState } from '@/components/Orb';
 import { haptic } from '@/lib/store';
 import { companionById, gameById, langByCode } from '@/lib/data';
@@ -185,7 +185,7 @@ export default function GameArena() {
   const footer = status === 'ready'
     ? <Button icon={<Play size={18} />} onClick={begin} disabled={starting}>{starting ? t('gamearena.gettingReady') : t('path.start')}</Button>
     : status === 'over'
-      ? <div className="space-y-3"><ToneButton tone="mint" onClick={() => navigate('/explore')}>{t('goal.continue')}</ToneButton><Button variant="ghost" icon={<RotateCcw size={18} />} onClick={begin} disabled={starting}>{t('gamearena.playAgain')}</Button></div>
+      ? <div className="space-y-3"><ToneButton tone="mint" onClick={() => goBack(navigate)}>{t('goal.continue')}</ToneButton><Button variant="ghost" icon={<RotateCcw size={18} />} onClick={begin} disabled={starting}>{t('gamearena.playAgain')}</Button></div>
       : undefined;
 
   const titleWords = td(game.title).split(' ');
@@ -229,8 +229,8 @@ export default function GameArena() {
         {/* board */}
         <div className="relative flex-1 min-h-0">
           {status === 'ready' && (
-            // -mx-5 px-5: the scroller spans the full width so the cards' soft shadows are not clipped into a hard-edged block
-            <motion.div variants={stagger} initial="hidden" animate="show" className="h-full overflow-y-auto no-scrollbar -mx-5 px-5 flex flex-col">
+            // -mx-[var(--page-x)] px-[var(--page-x)]: the scroller spans the full width so the cards' soft shadows are not clipped into a hard-edged block
+            <motion.div variants={stagger} initial="hidden" animate="show" className="h-full overflow-y-auto no-scrollbar -mx-[var(--page-x)] px-[var(--page-x)] flex flex-col">
               <div className="my-auto space-y-3 py-3">
               <motion.div variants={item}>
                 <PhotoCard image={game.image} side="cover" minH={280}>

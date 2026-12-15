@@ -22,7 +22,7 @@ export function FeedbackBar({ tone, title, children, action, bolo }: FeedbackBar
   const Glyph = tone === 'mint' ? Check : tone === 'rose' ? X : Minus;
   return (
     <motion.div data-testid="feedback-bar" data-tone={tone} initial={reduce ? { opacity: 0 } : { y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-      className="sticky bottom-0 z-10 -mx-5 mt-5 bg-surface rounded-t-[28px]">
+      className="sticky bottom-0 z-10 -mx-[var(--page-x)] mt-5 bg-surface rounded-t-[28px]">
       <div className={`rounded-t-[28px] border-t-2 px-5 pt-4 pb-[max(18px,env(safe-area-inset-bottom))] ${tint}`}>
         {bolo && <div className="mb-3">{bolo}</div>}
         <div role="status" className="flex items-start gap-3">

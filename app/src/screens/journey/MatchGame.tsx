@@ -288,7 +288,7 @@ function BoardView({ b, info, n, mode, practice, learnLang, autoSpeak, setAutoSp
       </div>
       <span role="status" className="sr-only">{et('engage.match.matchedOf', { n: b.doneN, total: n })}</span>
       {showBar && (
-        <div data-testid="match-bar" className="sticky bottom-0 z-10 -mx-5 px-4 pt-3 pb-[max(10px,env(safe-area-inset-bottom))] bg-gradient-to-t from-bg via-bg/90 to-transparent pointer-events-none">
+        <div data-testid="match-bar" className="sticky bottom-0 z-10 -mx-[var(--page-x)] px-4 pt-3 pb-[max(10px,env(safe-area-inset-bottom))] bg-gradient-to-t from-bg via-bg/90 to-transparent pointer-events-none">
           <AnimatePresence initial={false}>
             {b.hintLine && (
               <motion.p key={b.hintLine.text} data-testid="match-hint-line" data-level={b.hintLine.shape?.level ?? 0} role="status" initial={reduce ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}

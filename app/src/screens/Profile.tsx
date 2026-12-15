@@ -129,7 +129,7 @@ export default function Profile() {
         <Group>{tl('profile.tutor')}</Group>
         <Row icon={<MiniOrb image={companion.image} size={44}>{companion.name[0]}</MiniOrb>} tint="" title={tl.plural('profile.remembers', s.memory.length, { name: companion.name })} sub={tl('profile.remembersSub')} onClick={() => setMemOpen(true)} right={<span className="text-[14px] font-display font-extrabold text-amber shrink-0">{tl('profile.manage')}</span>} />
         <RowCard>
-          <Row flat icon={<Sparkles size={19} />} tint="bg-violet/15 text-violet" title={companion.name} sub={td(companion.role)} onClick={() => navigate('/explore')} />
+          <Row flat icon={<Sparkles size={19} />} tint="bg-violet/15 text-violet" title={companion.name} sub={td(companion.role)} onClick={() => navigate('/companion')} />
           <Row flat icon={<AudioLines size={19} />} tint="bg-cyan/10 text-cyan" title={tl('profile.voice')} sub={voiceLabel} onClick={() => navigate('/voices')} />
           <Row flat icon={<PhoneIncoming size={19} />} tint="bg-mint/15 text-mint" title={tl('profile.callPreview')} sub={tl('profile.callPreviewSub', { name: companion.name })} onClick={() => navigate('/call')} />
         </RowCard>
